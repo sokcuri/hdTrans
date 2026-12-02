@@ -153,3 +153,4 @@ Copyright (c) Sokcuri (소쿠릿, https://github.com/sokcuri)
 목록에 추가하고 싶으면 이슈로 알려 주세요.
 
 - [hdTrans 일본어 번역](https://chromewebstore.google.com/detail/hdtrans-%EC%9D%BC%EB%B3%B8%EC%96%B4-%EB%B2%88%EC%97%AD/bcdkkloifhaoahiekaahepkmkhfaafcd) (Chrome 확장, [laskaflask](https://github.com/laskaflask/hdtrans-browser-extension)): 일본어 웹 페이지를 브라우저 안에서 한국어로 번역합니다.
+- [MekiCopy](https://github.com/tchinso/MekiCopy) (Windows 번역 도구, [tchinso](https://github.com/tchinso)): 화면 OCR, 음성 인식, 영상 자막 만들기로 일본어·영어·중국어를 한국어로 번역합니다. 일본어 번역 엔진으로 hdTrans를 고를 수 있습니다.
