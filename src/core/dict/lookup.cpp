@@ -129,12 +129,15 @@ Candidates Snapshot::GetWordInfo(std::string_view text, LookupMode mode, const L
     if (Healthy()) out = GetWordInfoImpl(text, mode, ctx);
     if (Healthy()) return out;
     const auto fallback = Fallback();
-    return fallback ? fallback->GetWordInfo(text, mode, ctx) : Candidates{};
+    if (!fallback) return {};
+    LookupContext own = ctx;
+    own.memo = nullptr;  // of this snapshot
+    return fallback->GetWordInfo(text, mode, own);
 }
 
-Candidates Snapshot::GetWordInfoImpl(std::string_view text, LookupMode mode, const LookupContext& ctx) const {
+void Snapshot::BaseCandidates(std::string_view text, LookupMode mode, const LookupContext& ctx, std::vector<Candidate>& list,
+                              int& found) const {
     Pool pool;
-    Candidates result;
     // User-dictionary matches.
     int out = kNil;
     int userCount = 0;
@@ -242,7 +245,31 @@ Candidates Snapshot::GetWordInfoImpl(std::string_view text, LookupMode mode, con
         if (lists[tag] != kNil) out = lists[tag];
         else if (lists[kBucketCount + tag] != kNil) out = lists[kBucketCount + tag];
     }
-    result.count = userCount + count;
+    found = userCount + count;
+    list.clear();
+    list.reserve(pool.nodes.size());
+    for (int c = out; c != kNil; c = pool.Child(c)) list.push_back(pool.At(c));
+}
+
+Candidates Snapshot::GetWordInfoImpl(std::string_view text, LookupMode mode, const LookupContext& ctx) const {
+    Candidates result;
+    std::vector<Candidate>& list = result.list;
+    if (ctx.memo != nullptr && text.size() <= LookupMemo::kLongest) {
+        LookupMemo::Slot& slot = ctx.memo->At(text, mode);
+        if (!slot.set || slot.mode != mode || slot.text != text) {
+            BaseCandidates(text, mode, ctx, slot.list, slot.count);
+            slot.set = Healthy();
+            slot.mode = mode;
+            slot.text = text;
+        }
+        list = slot.list;
+        for (Candidate& c : list) {
+            if (c.source.data() != nullptr) c.source = text.substr(0, c.source.size());
+        }
+        result.count = slot.count;
+    } else {
+        BaseCandidates(text, mode, ctx, list, result.count);
+    }
 
     // Plain and name entries.
     std::vector<const UserEntry*> owned;
@@ -263,22 +290,20 @@ Candidates Snapshot::GetWordInfoImpl(std::string_view text, LookupMode mode, con
     }
     if (ctx.skip.fn) std::erase_if(owned, [&](const UserEntry* e) { return ctx.skip(*e); });
 
-    std::vector<Candidate>& list = result.list;
-    list.reserve(pool.nodes.size() + owned.size());
-    if (owned.empty()) {
-        for (int c = out; c != kNil; c = pool.Child(c)) list.push_back(pool.At(c));
-        return result;
-    }
+    if (owned.empty()) return result;
 
     // A base candidate with the key and class digit of an owned entry is dropped (an
     // ending only with its subclass as well), except for end rows: the base
     // candidates stay behind them. Force entries come first among the owned ones;
     // rank[i] is the number of owned entries placed before kept[i].
     std::stable_sort(owned.begin(), owned.end(), [](const UserEntry* a, const UserEntry* b) { return a->force && !b->force; });
+    std::vector<Candidate> base;
+    base.swap(list);
+    list.reserve(base.size() + owned.size());
     std::vector<int> kept, rank;
     int dropped = 0;
-    for (int r = out; r != kNil; r = pool.Child(r)) {
-        const Candidate& c = pool.At(r);
+    for (std::size_t r = 0; r < base.size(); r++) {
+        const Candidate& c = base[r];
         const PartCode rp = c.codes->part;
         bool shadowed = false;
         int n = 0;
@@ -293,12 +318,12 @@ Candidates Snapshot::GetWordInfoImpl(std::string_view text, LookupMode mode, con
             dropped++;
             continue;
         }
-        kept.push_back(r);
+        kept.push_back(static_cast<int>(r));
         rank.push_back(n);
     }
     for (std::size_t k = 0; k <= owned.size(); k++) {
         for (std::size_t i = 0; i < kept.size(); i++) {
-            if (static_cast<std::size_t>(rank[i]) == k) list.push_back(pool.At(kept[i]));
+            if (static_cast<std::size_t>(rank[i]) == k) list.push_back(base[static_cast<std::size_t>(kept[i])]);
         }
         if (k < owned.size()) {
             const UserEntry* e = owned[k];

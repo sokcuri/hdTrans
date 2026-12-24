@@ -589,6 +589,36 @@ HD_TEST(UserTextKeyLengths) {
     HD_CHECK_EQ(lengths(overlay.Search(repeat("猫", 16), LookupMode::General)), "45 ");
 }
 
+// A lookup through a memo gives what one without gives, of the text just remembered as well, with views into the
+// text it was asked for.
+HD_TEST(SnapshotLookupMemo) {
+    const LoadResult r = LoadFoldersTsv({Folder()});
+    HD_REQUIRE(r.snapshot != nullptr);
+    CodeTable table;
+    std::vector<UserEntry> entries;
+    entries.push_back(Entry(table, "学", "배움", "E300", 1));
+    const UserText plain(std::move(entries));
+    LookupContext without, with;
+    without.plain = with.plain = &plain;
+    LookupMemo memo;
+    with.memo = &memo;
+    std::vector<std::string> texts{"", "学生です", "行くの", "東京と", "霧島さん", "アリスさん", "Dragon", "D", "V"};
+    texts.push_back("学生" + std::string(LookupMemo::kLongest, 'a'));
+    for (int round = 0; round < 2; round++) {
+        for (const std::string& text : texts) {
+            for (const LookupMode mode : {LookupMode::General, LookupMode::AdjectivalNounEnding, LookupMode::AdjectiveEnding,
+                                          LookupMode::VerbEnding, LookupMode::PrefixVerb}) {
+                const std::string copy = text;  // another buffer each time
+                const Candidates want = r.snapshot->GetWordInfo(copy, mode, without), got = r.snapshot->GetWordInfo(copy, mode, with);
+                HD_CHECK_EQ(Show(got), Show(want));
+                for (std::size_t k = 0; k < got.list.size() && k < want.list.size(); k++) {
+                    if (got.list[k].user == nullptr) HD_CHECK(got.list[k].source.data() == want.list[k].source.data());
+                }
+            }
+        }
+    }
+}
+
 HD_TEST(SnapshotStrategies) {
     std::vector<File> files;
     files.push_back(MakeFile("base.tsv", kHeader + "犬\t견\tN110\t\t\tGN\t1\n犬小屋\t개집\tN110\t\t\tGN\t2\n"));

@@ -1288,6 +1288,8 @@ std::string TranslateBody(const dict::Snapshot& snap, pipeline::DocumentContext&
     pipeline::LineContext ctx = pipeline::ContextOf(doc, lookup);
     if (narrated) ctx.narrated = *narrated;
     if (options.filters) ctx.lookup.user = options.filters->User();
+    const auto memo = std::make_unique<dict::LookupMemo>();
+    ctx.lookup.memo = memo.get();
     ctx.exclamationNa = !options.reference && options.wordImprovements.exclamationNa;
     ctx.dialectForms = !options.reference && options.wordImprovements.dialectForms;
 
