@@ -27,6 +27,8 @@ struct CgLiteral {
         std::string text;
     };
     bool negated = false;
+    // Each alternative is snd, t=, s= or an exact st=, which are read off the decision without its features.
+    bool plain = false;
     std::vector<Alternative> alternatives;
 };
 
@@ -54,6 +56,10 @@ std::span<const CgRule> BuiltinCgRules(bool hand, bool learned);
 // The index of the candidate of decision that replaces the chosen one, or -1: the chosen
 // candidate's provenance may be replaced and the rules remove it.
 int CgReplacement(const MisreadDecision& decision, std::span<const CgRule> rules);
+
+// Whether some rule may match a candidate of decision, by its plain literals alone: where none may,
+// CgReplacement is -1.
+bool CgTouches(const MisreadDecision& decision, std::span<const CgRule> rules);
 
 // The pass (Flush, cgRules / cgLearned): every replacement of the chain's decisions, decided
 // before any is made.

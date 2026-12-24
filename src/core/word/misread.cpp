@@ -304,7 +304,7 @@ std::string SoundReading(const Item& it, const MisreadContext& context) {
     return sound;
 }
 
-std::vector<MisreadDecision> MisreadDecisions(const Chain& chain, const MisreadModel& model) {
+std::vector<MisreadDecision> MisreadChoices(const Chain& chain) {
     std::vector<MisreadDecision> out;
     for (Item* it = chain.head; it != nullptr; it = it->next) {
         if (it->Fixed()) continue;
@@ -312,18 +312,31 @@ std::vector<MisreadDecision> MisreadDecisions(const Chain& chain, const MisreadM
         AddWordDecision(it, c, out);
         AddEndingDecision(it, c, out);
     }
+    return out;
+}
+
+const Entry* MisreadEntry(const MisreadDecision& d, const MisreadCandidate& c) {
+    if (c.slot < 0) return nullptr;
+    return d.kind == MisreadDecisionKind::Word ? d.item->group->At(c.slot) : d.item->DirectEntry(c.slot);
+}
+
+void DescribeDecisions(std::span<MisreadDecision> decisions) {
     NearestWords nearest;
-    for (MisreadDecision& d : out) {
+    for (MisreadDecision& d : decisions) {
         std::vector<std::string> shared;
         ItemFeatures(d, nearest, shared);
         for (MisreadCandidate& cand : d.candidates) {
-            const Entry* e = cand.slot < 0 ? nullptr
-                             : d.kind == MisreadDecisionKind::Word ? d.item->group->At(cand.slot)
-                                                                    : d.item->DirectEntry(cand.slot);
             cand.features = shared;
-            CandidateFeatures(d, cand, e, cand.features);
-            cand.score = MisreadScore(model, cand.features);
+            CandidateFeatures(d, cand, MisreadEntry(d, cand), cand.features);
         }
+    }
+}
+
+std::vector<MisreadDecision> MisreadDecisions(const Chain& chain, const MisreadModel& model) {
+    std::vector<MisreadDecision> out = MisreadChoices(chain);
+    DescribeDecisions(out);
+    for (MisreadDecision& d : out) {
+        for (MisreadCandidate& cand : d.candidates) cand.score = MisreadScore(model, cand.features);
     }
     return out;
 }
