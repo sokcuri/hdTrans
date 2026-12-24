@@ -37,9 +37,9 @@ lexical:suki-katte	「よくも好き勝手言ってくれたわねーっ！」	
 lexical:suki-katte	好きにしていいよ。	has:마음대로 해도	keep	lookup
 lexical:suki-katte	勝手に入るな。	has:마음대로 들어가지	keep	lookup
 lexical:compound-verbs	俺の脇腹を思い切り蹴り飛ばした。	has:걷어찼다	fix	lookup
-lexical:compound-verbs	アールがラピスのお尻を蹴っ飛ばす。	has:걷어찬다	fix	lookup
+lexical:compound-verbs	アールがアリスのお尻を蹴っ飛ばす。	has:걷어찬다	fix	lookup
 lexical:compound-verbs	叶わない未来なんて、蹴り飛ばしてさ！	has:걷어차	fix	lookup
-lexical:compound-verbs	セリカは背後から蹴り飛ばされる。	has:걷어차인다	fix	lookup
+lexical:compound-verbs	ユリカは背後から蹴り飛ばされる。	has:걷어차인다	fix	lookup
 lexical:compound-verbs	いつまでも、鳴りやまなかった……	has:그치지 않았다	fix	lookup
 lexical:compound-verbs	アラームは鳴り止まない。	has:그치지 않는다	fix	lookup
 lexical:compound-verbs	ボールを蹴った。	has:공을 찼다	keep	lookup

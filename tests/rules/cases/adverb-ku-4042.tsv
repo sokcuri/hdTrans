@@ -2,8 +2,8 @@
 rule	input	expected	kind	layer
 cx:adverb-ku:10	あっけなく、三上悟は死んだ。	has:허무하게,	fix	rewrites
 cx:adverb-ku:10	激しく、彼は叫んだ。	has:격렬하게,	fix	rewrites
-cx:adverb-ku:10	珍しく、桜庭が場を盛り上げる役に回った。	has:드물게,	fix	rewrites
-cx:adverb-ku:10	めずらしく、白崎が口ごもった。	has:드물게,	fix	rewrites
+cx:adverb-ku:10	珍しく、松田が場を盛り上げる役に回った。	has:드물게,	fix	rewrites
+cx:adverb-ku:10	めずらしく、藤田が口ごもった。	has:드물게,	fix	rewrites
 cx:adverb-ku:20	だから……優しく、してください……」	has:다정하게,	fix	rewrites
 cx:adverb-ku:20	そこから…柔らかく、揉み込んでみてくれるかな？	has:부드럽게,	fix	rewrites
 cx:adverb-ku:20	小さく、頷き返す。	has:작게,	fix	rewrites

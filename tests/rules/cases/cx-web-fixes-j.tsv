@@ -36,7 +36,7 @@ cx:web-fixes-j:50	「ターシャ！」とさけぶと「ダー！」とター�
 cx:web-fixes-j:50	滝本はニッコリ笑いながらうなずいて返す、しかし目の奥は笑っていない。	has:끄덕여 대답한다	fix	rewrites
 cx:web-fixes-j:50	俺も笑顔で返し、森下さんの手をきゅっと握った。	has:나도 웃는 얼굴로 대답해,	fix	rewrites
 cx:web-fixes-j:50	借りた本を急いで返した。	!rule:cx:web-fixes-j:50	keep	rewrites
-cx:web-fixes-j:50	肩をすくめ望月さんを見ると、にっこりと笑って返された。	!rule:cx:web-fixes-j:50	keep	rewrites
+cx:web-fixes-j:50	肩をすくめ岡田さんを見ると、にっこりと笑って返された。	!rule:cx:web-fixes-j:50	keep	rewrites
 cx:web-fixes-j:50	帝国に指つき瓶を返すの。	!rule:cx:web-fixes-j:50	keep	rewrites
 cx:web-fixes-j:60	「同じ学生としてこの学園に通ったこと、皆様に良くしていただいたこと、感謝に堪えません。御機嫌よう」	has:감사하기 그지없습니다. 안녕히 계세요」	fix	rewrites
 cx:web-fixes-j:60	「ごきげんよう、フィリップ様」	!rule:cx:web-fixes-j:60	keep	rewrites
@@ -88,7 +88,7 @@ cx:web-fixes-j:125	「なんだって？　優先チャンネルだぞ、混線�
 cx:web-fixes-j:125	「……なんて？」	has:「……뭐라고?」	fix	rewrites
 cx:web-fixes-j:125	なんてきれいな花なんだ！	!rule:cx:web-fixes-j:125	keep	rewrites
 cx:web-fixes-j:125	そんなことを言うなんて信じられない。	!rule:cx:web-fixes-j:125	keep	rewrites
-cx:web-fixes-j:127	「ちなみに、嬉野さんはなんて？」	has:「참고로, 우레시노 씨는 뭐래?」	fix	rewrites
+cx:web-fixes-j:127	「ちなみに、小野さんはなんて？」	has:「참고로, 오노 씨는 뭐래?」	fix	rewrites
 cx:web-fixes-j:127	先生はなんて言ったの？	!rule:cx:web-fixes-j:127	keep	rewrites
 cx:web-fixes-j:135	誰と誰が婚約だって？	has:누구와 누가 약혼이라고?	fix	rewrites
 cx:web-fixes-j:135	午後9時です。ほんっと能代は私がいないとねぇ。…え？逆だって？	has:…어? 반대라고?	fix	rewrites
@@ -116,7 +116,7 @@ cx:web-fixes-j:175	迷惑な話だ。	!rule:cx:web-fixes-j:175	keep	rewrites
 cx:web-fixes-j:177	迷惑なんか気にしない。	has:민폐 같은 건 신경 쓰지 않는다	fix	rewrites
 cx:web-fixes-j:177	それは迷惑なんだよ。	!rule:cx:web-fixes-j:177	keep	rewrites
 cx:web-fixes-j:180	「間に合わなかったのね……しかも、今までで一番最悪のタイミングだわ。」	has:지금까지 중에서 제일 최악의 타이밍	fix	rewrites
-cx:web-fixes-j:180	佳奈の腰をしっかり支えると、今までで一番深く、強く沈めた。	has:지금까지 중에서 제일 깊고	fix	rewrites
+cx:web-fixes-j:180	由佳の腰をしっかり支えると、今までで一番深く、強く沈めた。	has:지금까지 중에서 제일 깊고	fix	rewrites
 cx:web-fixes-j:180	これまでで最高の出来だ。	has:지금까지 중에서 최고의	fix	rewrites
 cx:web-fixes-j:180	今まで何してた？	!rule:cx:web-fixes-j:180	keep	rewrites
 cx:web-fixes-j:180	今まで通りでいい。	!rule:cx:web-fixes-j:180	keep	rewrites

@@ -6,7 +6,7 @@ lex:hane-kana	ウサギがぴょんとはねた。	has:폴짝 뛰었다	fix	look
 lex:hane-kana	ぴょんぴょんはねる。	has:폴짝폴짝 뛴다	fix	sound
 lex:hane-kana	魚がぴちぴちはねている。	has:팔팔 뛰고 있다	fix	lookup
 lex:hane-kana	びくんとはねた。	움찔 뛰었다.	fix	lookup
-lex:hane-kana	千莉の腰がはねる。	lacks:잔다	fix	lookup
+lex:hane-kana	由佳の腰がはねる。	lacks:잔다	fix	lookup
 lex:hane-kana	ピョンとはねていた髪が、どうにかまとまってくれた。	has:폴짝 뛰던 머리카락이	fix	lookup
 lex:hane-kana	はねるように走った。	has:뛰	fix	lookup
 lex:hane-kana	跳ねた子供	뛴 아이	fix	conjugation
@@ -39,7 +39,7 @@ lex:hane-hit	上前をはねる。	has:가로챈다	fix	senses
 lex:hane-splash	芝居がはねた後、飲みに行った。	has:연극이 끝난 후	fix	senses
 lex:hane-splash	血がはねた。	피가 튀었다.	fix	senses
 lex:hane-splash	舞台で跳ねた。	무대에서 뛰었다.	keep	senses
-lex:hane-kana	ブラジャーがはだけ、桜庭の乳房が露わになる。	has:브래지어가 열려	keep	lookup
+lex:hane-kana	ブラジャーがはだけ、松田の乳房が露わになる。	has:브래지어가 열려	keep	lookup
 lex:hane-kana	「話相手くらいにはなれるから」	has:될 수 있으니까	keep	lookup
 lex:hane-kana	積極的にはなれず、友達止まりだった。	has:되지 못하고	keep	lookup
 lex:hane-kana	上着をはおった。	윗도리를 걸쳤다.	fix	lookup

@@ -31,7 +31,7 @@ const dict::Snapshot* Dictionary() {
          "義姉\t시누이\tN110\tVHn\t\tGN\t8\n"
          "アヤメ\t붓꽃\tN110\tQAL\t\tGN\t9\n"
          "雷\t번개\tN110\tVFr\t\tGN\t10\n"
-         "高峰\t고봉\tN110\t\t\tGN\t22\n"
+         "高原\t고원\tN110\t\t\tGN\t22\n"
          "潮\t조수\tN110\t\t\tGN\t26\n"
          "風\t바람\tN110\tVFr\t\tGN\t27\n"
          "元気\t건강%A1@\tG8L0\t\t\tGN\t23\n"
@@ -53,7 +53,7 @@ const dict::Snapshot* Dictionary() {
          "まるゆ\t마루유\tN130\tQPNVHn\tWb\tGN\t19\n"
          "鈴谷\t스즈야\tN130\tQPNVHn\tWb\tGN\t20\n"
          "雷\t이카즈치\tN130\tQPNVHn\tWb\tGN\t21\n"
-         "高峰\t타카미네\tN130\tQPNVHn\tWa\tGN\t24\n"
+         "高原\t타카하라\tN130\tQPNVHn\tWa\tGN\t24\n"
          "潮\t우시오\tN130\tQPNVHn\tWb\tGN\t28\n"
          "風\t펑\tN130\tQPNVHn\tWb\tGN\t29\n"
          "元気\t겐키\tN130\tQPNVHn\tWb\tGN\t25\n"
@@ -85,10 +85,10 @@ HD_TEST(names_name_cues) {
         {"時雨、出撃するよ。", {{"時雨", '~'}}},
         {"夕立ちゃん、遅いよ", {{"夕立", '-'}}},
         // Strong cues of a plain noun hold through the document.
-        {"高峰「行くよ」", {{"高峰", '+'}}},
+        {"高原「行くよ」", {{"高原", '+'}}},
         // An honorific holds in its line; the name registry weighs honorifics across lines.
-        {"高峰君、待って", {{"高峰", '-'}}},
-        {"戦艦高峰です", {{"高峰", '+'}}},
+        {"高原君、待って", {{"高原", '-'}}},
+        {"戦艦高原です", {{"高原", '+'}}},
         {"アヤメと名乗った", {{"アヤメ", '+'}}},
         {"聖女アヤメの旅", {{"アヤメ", '+'}}},
         {"元気、出撃！", {}},
@@ -99,8 +99,8 @@ HD_TEST(names_name_cues) {
         {"雷よ！", {}},
         {"「アヤメ、来て」", {}},
         {"「大丈夫か、アヤメ」", {{"アヤメ", '-'}}},
-        {"「ありがとう、高峰」", {{"高峰", '-'}}},
-        {"「高峰、テントは？」", {{"高峰", '-'}}},
+        {"「ありがとう、高原」", {{"高原", '-'}}},
+        {"「高原、テントは？」", {{"高原", '-'}}},
         {"「鈴谷」「村雨」「夕立」の旗艦", {{"鈴谷", '-'}, {"村雨", '-'}, {"夕立", '-'}}},
         // Not cued: a time word called at the start, a number after a ship type, a longer
         // word, a weak shape inside a sentence, a single kanji called.
@@ -110,21 +110,21 @@ HD_TEST(names_name_cues) {
         {"これは睦月です。", {}},
         {"雷、落ちた", {}},
         {"時雨が降る", {}},
-        {"高峰、テントは？", {{"高峰", '-'}}},
+        {"高原、テントは？", {{"高原", '-'}}},
         // Person verbs: the active forms of the lemmas of name.person-verb (spec LEX-4820); no passive or
         // potential (見える is no 見る), no wish, no てある, and after は no verb that takes an object
         // without one in を.
-        {"高峰が語った。", {{"高峰", '-'}}},
-        {"高峰が逃げようとした。", {{"高峰", '-'}}},
-        {"高峰は俺を見つめた。", {{"高峰", '-'}}},
-        {"高峰は見つめた。", {}},
-        {"高峰が見えた。", {}},
-        {"高峰が見たい。", {}},
-        {"高峰が書いてある。", {}},
-        {"高峰が読める。", {}},
+        {"高原が語った。", {{"高原", '-'}}},
+        {"高原が逃げようとした。", {{"高原", '-'}}},
+        {"高原は俺を見つめた。", {{"高原", '-'}}},
+        {"高原は見つめた。", {}},
+        {"高原が見えた。", {}},
+        {"高原が見たい。", {}},
+        {"高原が書いてある。", {}},
+        {"高原が読める。", {}},
         // A verb of moving on one's own is no cue for a word that names a vehicle or an animal.
         {"小舟が近づいてくる。", {}},
-        {"高峰が近づいてきた。", {{"高峰", '-'}}},
+        {"高原が近づいてきた。", {{"高原", '-'}}},
         {"げ、アヤメ！？", {}},
         {"海防艦計3隻", {}},
         {"32村雨改二", {}},
@@ -142,12 +142,12 @@ HD_TEST(names_name_cues) {
         // with more than a name and an honorific in its brackets is none.
         {"（アヤメ）待って", {{"アヤメ", '+'}}},
         {"⚟（アヤメ）待って", {{"アヤメ", '+'}}},
-        {"[無線](高峰)了解", {{"高峰", '+'}}},
-        {"(高峰／アヤメ)はい", {{"高峰", '+'}, {"アヤメ", '+'}}},
-        {"(高峰さん)はい", {{"高峰", '+'}}},
+        {"[無線](高原)了解", {{"高原", '+'}}},
+        {"(高原／アヤメ)はい", {{"高原", '+'}, {"アヤメ", '+'}}},
+        {"(高原さん)はい", {{"高原", '+'}}},
         {"アヤメ≫待って", {{"アヤメ", '+'}}},
         {"≫アヤメ：待って", {{"アヤメ", '+'}}},
-        {"》高峰：はい", {{"高峰", '+'}}},
+        {"》高原：はい", {{"高原", '+'}}},
         {"(潮)はい", {{"潮", '-'}}},
         {"(つむぎ)はい", {{"つむぎ", '~'}}},
         {"（アヤメ）", {}},
@@ -155,7 +155,7 @@ HD_TEST(names_name_cues) {
         {"（アヤメ）は、きれい", {}},
         {"(続)航空火力艦の運用", {}},
         {"花の(アヤメ)だ", {}},
-        {"(高峰の母)はい", {}},
+        {"(高原の母)はい", {}},
         // A person sense that is no Japanese reading cues nothing.
         {"駆逐艦風", {}},
     };
@@ -190,40 +190,40 @@ HD_TEST(names_status_field_values) {
 HD_TEST(names_caption_reading_cue_passage) {
     const dict::Snapshot* snap = Dictionary();
     HD_REQUIRE(snap != nullptr);
-    const std::vector<std::string> lines = {"[無線]（高峰(たかみね)）では皆さん", "（恭(きょう)）はい"};
+    const std::vector<std::string> lines = {"[無線]（高原(たかはら)）では皆さん", "（恭(きょう)）はい"};
     const auto doc = pipeline::BuildDocument(*snap, lines);
     HD_REQUIRE(doc != nullptr);
     HD_CHECK(doc->cued.empty());
     names::internal::RubyMatch reading;
     HD_REQUIRE(names::internal::FindReading(lines[0], 0, reading));
     HD_CHECK_EQ(reading.begin, std::string("[無線]（").size());
-    HD_CHECK_EQ(reading.end, std::string("[無線]（高峰(たかみね)").size());
-    HD_CHECK(reading.base == "高峰" && reading.reading == "たかみね");
+    HD_CHECK_EQ(reading.end, std::string("[無線]（高原(たかはら)").size());
+    HD_CHECK(reading.base == "高原" && reading.reading == "たかはら");
 
     const auto facts = pipeline::ReadLine(*doc, lines[0]);
-    HD_CHECK_EQ(facts.text, "[無線]（타카미네）では皆さん");
-    HD_CHECK(facts.cued == std::vector<std::string>{"高峰"});
+    HD_CHECK_EQ(facts.text, "[無線]（타카하라）では皆さん");
+    HD_CHECK(facts.cued == std::vector<std::string>{"高原"});
     const auto lookup = pipeline::LookupOf(*doc, facts);
-    HD_CHECK(lookup.cued.contains("高峰"));
+    HD_CHECK(lookup.cued.contains("高原"));
     const auto ctx = pipeline::ContextOf(*doc, lookup);
     HD_REQUIRE(ctx.lookup.cued != nullptr);
-    HD_CHECK(ctx.lookup.cued->contains("高峰"));
+    HD_CHECK(ctx.lookup.cued->contains("高原"));
     const auto chunks = pipeline::Segment({{facts.text, output::SpanText}});
     HD_REQUIRE(chunks.size() == 2);
     HD_REQUIRE(chunks[0].size() == 1 && chunks[1].size() == 1);
-    HD_CHECK_EQ(chunks[0][0].text, "[無線]（타카미네）");
+    HD_CHECK_EQ(chunks[0][0].text, "[無線]（타카하라）");
     HD_CHECK_EQ(chunks[1][0].text, "では皆さん");
     const auto protectedChunks = pipeline::Segment(pipeline::Protect(facts.text, ctx, *snap));
     HD_REQUIRE(protectedChunks.size() == 2);
     HD_CHECK_EQ(protectedChunks[1][0].text, "では皆さん");
-    const auto asideFacts = pipeline::ReadLine(*doc, "（拍手と歓声）（高峰(たかみね)）では皆さん");
+    const auto asideFacts = pipeline::ReadLine(*doc, "（拍手と歓声）（高原(たかはら)）では皆さん");
     const auto asideLookup = pipeline::LookupOf(*doc, asideFacts);
     const auto asideContext = pipeline::ContextOf(*doc, asideLookup);
     const auto asideChunks = pipeline::Segment(pipeline::Protect(asideFacts.text, asideContext, *snap));
     HD_REQUIRE(asideChunks.size() == 2);
     std::string asideHead;
     for (const auto& piece : asideChunks[0]) asideHead += piece.text;
-    HD_CHECK_EQ(asideHead, "（拍手と歓声）（타카미네）");
+    HD_CHECK_EQ(asideHead, "（拍手と歓声）（타카하라）");
     HD_CHECK_EQ(asideChunks[1][0].text, "では皆さん");
 
     const auto explicitOnly = pipeline::ReadLine(*doc, lines[1]);
@@ -250,33 +250,33 @@ HD_TEST(names_caption_reading_cue_passage) {
     HD_CHECK(standalone.cued.empty());
     HD_CHECK(doc->cued.empty());
 
-    const auto prefixKeys = snap->PersonKeysAt("高峰の母");
+    const auto prefixKeys = snap->PersonKeysAt("高原の母");
     HD_REQUIRE(!prefixKeys.empty());
-    HD_CHECK(prefixKeys.back() < std::string("高峰の母").size());
+    HD_CHECK(prefixKeys.back() < std::string("高原の母").size());
     pipeline::LineFacts prefixOnly;
-    prefixOnly.cued = {"高峰の母"};
-    HD_CHECK(!pipeline::LookupOf(*doc, prefixOnly).cued.contains("高峰の母"));
+    prefixOnly.cued = {"高原の母"};
+    HD_CHECK(!pipeline::LookupOf(*doc, prefixOnly).cued.contains("高原の母"));
 
-    const std::vector<std::string> lexicalLines = {"（高峰）はい"};
+    const std::vector<std::string> lexicalLines = {"（高原）はい"};
     const auto lexicalDoc = pipeline::BuildDocument(*snap, lexicalLines);
     HD_REQUIRE(lexicalDoc != nullptr);
-    HD_CHECK(lexicalDoc->cued.contains("高峰"));
+    HD_CHECK(lexicalDoc->cued.contains("高原"));
     const auto added = pipeline::ReadLine(*lexicalDoc, lines[1]);
     const auto addedLookup = pipeline::LookupOf(*lexicalDoc, added);
-    HD_CHECK(addedLookup.cued.contains("高峰"));
+    HD_CHECK(addedLookup.cued.contains("高原"));
     HD_CHECK(!addedLookup.cued.contains("恭"));
-    HD_CHECK(lexicalDoc->cued.contains("高峰"));
-    // A common word (高峰 고봉) that one speaker label names, in a document that also writes it in its
+    HD_CHECK(lexicalDoc->cued.contains("高原"));
+    // A common word (高原 고원) that one speaker label names, in a document that also writes it in its
     // common sense, is the name only where it stands where a person stands (spec LEX-5175).
-    const std::vector<std::string> commonLines = {"（高峰）はい", "高峰の下で休んだ。"};
+    const std::vector<std::string> commonLines = {"（高原）はい", "高原の下で休んだ。"};
     const auto commonDoc = pipeline::BuildDocument(*snap, commonLines);
     HD_REQUIRE(commonDoc != nullptr);
-    HD_CHECK(!commonDoc->cued.contains("高峰"));
-    HD_CHECK(commonDoc->slotted.contains("高峰"));
-    const auto labelled = pipeline::LookupOf(*commonDoc, pipeline::ReadLine(*commonDoc, "（高峰）はい"));
-    HD_CHECK(labelled.cued.contains("高峰"));
-    const auto peak = pipeline::LookupOf(*commonDoc, pipeline::ReadLine(*commonDoc, "高峰の下で休んだ。"));
-    HD_CHECK(!peak.cued.contains("高峰"));
+    HD_CHECK(!commonDoc->cued.contains("高原"));
+    HD_CHECK(commonDoc->slotted.contains("高原"));
+    const auto labelled = pipeline::LookupOf(*commonDoc, pipeline::ReadLine(*commonDoc, "（高原）はい"));
+    HD_CHECK(labelled.cued.contains("高原"));
+    const auto peak = pipeline::LookupOf(*commonDoc, pipeline::ReadLine(*commonDoc, "高原の下で休んだ。"));
+    HD_CHECK(!peak.cued.contains("高原"));
     HD_CHECK(!lexicalDoc->cued.contains("恭"));
 }
 

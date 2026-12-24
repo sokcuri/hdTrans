@@ -21,7 +21,7 @@ normalize:mixed-vowel-run	かわいいぃぃ	귀여워	keep	normalize
 normalize:mixed-vowel-run	かわいぃぃぃ	has:귀여워	keep	normalize
 normalize:mixed-vowel-run	「……まぁあれもロミオとジュリエットみたいなものかしら……？」	has:뭐 저것도	keep	normalize
 normalize:mixed-vowel-run	はぁああん！　とても…痛い…	has:하아아앙	keep	normalize
-normalize:mixed-vowel-run	「私も、京太郎が、世界で、一番、好き……はああぁん……っ！」	has:하아아앙	keep	normalize
+normalize:mixed-vowel-run	「私も、健太郎が、世界で、一番、好き……はああぁん……っ！」	has:하아아앙	keep	normalize
 normalize:mixed-vowel-run	あああぁぁ	아아아아아	keep	normalize
 normalize:mixed-vowel-run	「ひっ、くうぅぅぅ……っ！」	lacks:먹	keep	normalize
 normalize:mixed-vowel-run	いい天気だね	has:좋은 날씨	keep	normalize

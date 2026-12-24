@@ -1,5 +1,5 @@
 rule	input	expected	kind	layer
-dict:novel-iikagen:2	「小太刀、いい加減仕事に戻れ」	has:이제 좀 일로	fix	local
+dict:novel-iikagen:2	「長谷川、いい加減仕事に戻れ」	has:이제 좀 일로	fix	local
 dict:novel-iikagen:2	いい加減この不毛なやり取りにはうんざりなんだが	has:이제 좀	fix	local
 dict:novel-iikagen:2	なぁ いい加減 ルルって呼べよぉ	has:이제 좀	fix	local
 dict:novel-iikagen:2	つーか、いい加減、からかうのはやめ	has:이제 좀,	fix	local

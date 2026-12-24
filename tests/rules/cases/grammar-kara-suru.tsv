@@ -1,8 +1,8 @@
 # 규칙: GRM-93
 rule	input	expected	kind	layer
 cx:kara-suru:20	手足の緩み具合からすると、そんな気がするんだけど……	has:상태로 보면,	fix	rewrites
-cx:kara-suru:20	「まー……皐月の性格からすると、ありうるわね」	has:성격으로 보면,	fix	rewrites
-cx:kara-suru:10	「白崎さんからすると、筧さんって、優しい人なんですね」	has:시라사키 씨 입장에서 보면,	fix	rewrites
+cx:kara-suru:20	「まー……美月の性格からすると、ありうるわね」	has:성격으로 보면,	fix	rewrites
+cx:kara-suru:10	「藤田さんからすると、堤さんって、優しい人なんですね」	has:후지타 씨 입장에서 보면,	fix	rewrites
 cx:kara-suru:20	たしかに、今の話からすると、納得してしまいそうな感じだ。	has:이야기로 보면,	fix	rewrites
 cx:kara-suru:10	「ま……ゆうくんからしてみれば、おばさんだもんね……」	has:군 입장에서 보면,	fix	rewrites
 cx:kara-suru:10	笑い事じゃないだろうけどなｗ本人からしたらｗ	has:본인 입장에서 보면	fix	rewrites
@@ -20,7 +20,7 @@ cx:kara-suru-verb:20	「俺からしたら、ただの夢って気がしなく�
 cx:kara-suru-verb:20	立地からすると考えられないくらいに安い	rule:cx:kara-suru-verb:20=2면	fix	rewrites
 cx:kara-suru:10	かといって、青海さんからしてきたわけでもない。	!rule:cx:kara-suru:10	keep	rewrites
 cx:kara-suru:20	まずハンドマッサージからしてやろう。	!rule:cx:kara-suru:20	keep	rewrites
-cx:kara-suru:10	たまには、未散からしてもらいたい……	!rule:cx:kara-suru:10	keep	rewrites
+cx:kara-suru:10	たまには、美穂からしてもらいたい……	!rule:cx:kara-suru:10	keep	rewrites
 cx:kara-suru:20	手触りからして、ザ・高級といった感じだ。	!rule:cx:kara-suru:20	keep	rewrites
 cx:kara-suru:20	それは学校へ戻ってからするとしよう。	!rule:cx:kara-suru:20	keep	rewrites
 cx:kara-suru:20	「掃除は明日からすれば間に合う」	!rule:cx:kara-suru:20	keep	rewrites

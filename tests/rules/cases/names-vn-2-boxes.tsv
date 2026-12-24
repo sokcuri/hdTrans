@@ -5,13 +5,13 @@ names:name-box	【幸】：「ねえ」	has:【사치】	fix	lookup
 names:name-box	【幸】『ねえ』	has:【사치】	fix	lookup
 names:name-box	【愛】「え？　あたし？　なんで？」	has:【아이】	fix	lookup
 names:name-box	【朧】「ううぅん……」	has:【오보로】	fix	lookup
-names:name-box	【慶】「朔夜、動いていい？」	has:【케이】	fix	lookup
+names:name-box	【慶】「和也、動いていい？」	has:【케이】	fix	lookup
 names:name-box	【采】「……も、……もう駄目………、」	has:【아야】	fix	lookup
 names:name-box	【月】「おはよう」	has:【츠키】	fix	lookup
 names:name-box	【花】「きれい」	has:【하나】	fix	lookup
 names:name-box	【衣更】「みたいです」	lacks:의갱	fix	lookup
-names:name-box	【綺衣】「ええと……ええと……」	has:【키이】	fix	lookup
-names:name-box	【蒔菜】「あー……うん……」	has:【마키나】	fix	lookup
+names:name-box	【芽衣】「ええと……ええと……」	has:【메이】	fix	lookup
+names:name-box	【若菜】「あー……うん……」	has:【와카나】	fix	lookup
 names:name-box	【陽高】「そうか」	lacks:양고	fix	lookup
 names:name-box	【鉄平】「おう、話はついたがーー？」	has:【텟페이】	fix	lookup
 names:name-box	【幸】ねえ、待って	lacks:사치	keep	lookup

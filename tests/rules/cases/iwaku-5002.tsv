@@ -25,4 +25,4 @@ compose:iwaku-apart	相良いわく	has:사가라 왈	fix	compose
 cx:sense-cues-1:363	いやね。曰くのある牛舎が近くに建ってたなと思い出して	has:사연이 있는 외양간	fix	rewrites
 cx:sense-cues-1:363	何か曰くのあることらしいとは感づいた	has:뭔가 사연이 있는	fix	rewrites
 cx:sense-cues-1:363	あの空家には何かの曰くがあるらしいような気もするのであった。	has:사연이 있는	fix	rewrites
-cx:sense-cues-1:363	曰く、高峰には尊敬する空手部の先輩がいたらしい。	!rule:cx:sense-cues-1:363	keep	rewrites
+cx:sense-cues-1:363	曰く、高木には尊敬する空手部の先輩がいたらしい。	!rule:cx:sense-cues-1:363	keep	rewrites

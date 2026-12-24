@@ -42,7 +42,7 @@ ending:書くじゃないのよ	「そうじゃないのよ」	lacks:그렇잖�
 ending:書くじゃないのよ	「同じじゃないのよ」	lacks:같잖아	keep	builtin-ending
 cx:tte-echo:10	「ありがとうって、なるべく伝えるようにしてるかな」	has:고마워라고	fix	rewrites
 cx:tte-echo:10	「ごめんって、何度も言ったでしょ」	has:미안이라고	fix	rewrites
-cx:tte-echo:10	「よろしくお願いします……って、筧くん、聞いてる？」	lacks:부탁드립니다……라고	keep	rewrites
+cx:tte-echo:10	「よろしくお願いします……って、堤くん、聞いてる？」	lacks:부탁드립니다……라고	keep	rewrites
 cx:tte-echo:10	「気にするなって」	lacks:라니	keep	rewrites
 cx:tte-echo:20	「どうって……それはふたりとも、わかってるでしょ？」	has:어떻게라니	fix	rewrites
 cx:tte-echo:20	「かなりって、どのくらいんね。」	has:꽤라니	fix	rewrites

@@ -12,7 +12,7 @@ dict:crit-lex	彼等にとって何がしかの有益なものがあった	has:�
 dict:crit-lex	脚を引き摺りながら路地裏の更に奥に逃げる。	has:뒷골목의 더욱 안쪽	fix	lookup
 dict:crit-lex	路地裏に隠れていたのを発見した。	has:뒷골목에 숨어	fix	lookup
 dict:crit-lex	お医者様たちが大慌てでなだれ込んで来る。	has:몰려들어 온다	fix	lookup
-dict:crit-lex	先頭のセリカのカウントで室内になだれ込む。	has:실내에 몰려든다	fix	lookup
+dict:crit-lex	先頭のユリカのカウントで室内になだれ込む。	has:실내에 몰려든다	fix	lookup
 dict:crit-lex	敵が雪崩れ込んだ。	has:적이 몰려들었다	fix	lookup
 dict:crit-lex	沙都子が粋がって見せて。	has:허세를 부려 보여	fix	lookup
 dict:crit-lex	粋がるなよ。	has:허세를 부리지 마	fix	lookup
@@ -28,7 +28,7 @@ dict:crit-lex	まるで崩落する洞窟に置き去りにされたように	ha
 dict:crit-lex	一部崩落、車通行不可か	has:일부 붕괴	fix	lookup
 dict:crit-lex	ＦＴＡＡＰを採り上げた付属文書	has:다룬 부속 문서	fix	lookup
 dict:crit-lex	この問題を採り上げます。	has:다룹니다	fix	lookup
-dict:crit-lex	俺は左手を、佳奈すけの太腿に差し込んだ。	has:허벅지에	fix	lookup
+dict:crit-lex	俺は左手を、由佳すけの太腿に差し込んだ。	has:허벅지에	fix	lookup
 dict:crit-lex	太腿を撫でた後	has:허벅지를 쓰다듬은	fix	lookup
 dict:crit-lex	泣き寝入りする者もいれば	has:억울함을 삼키는 사람	fix	lookup
 dict:crit-lex	ここの勇者に恥をかかす事もないだろう。	has:창피를 주는 일도	fix	lookup
@@ -98,7 +98,7 @@ pack:crit-lex:6	いい年になりますように	has:좋은 해가 되기를	ke
 pack:crit-lex:2	煙幕で稼げる時間などたかが知れている。	has:뻔하다	fix	packs
 pack:crit-lex:2	加速もたかが知れている。	has:가속도 뻔하다	fix	packs
 pack:crit-lex:2	渡せる数はたかが知れてる	lacks:알려져	fix	packs
-pack:crit-lex:23	微笑みをたたえたまま、佳奈は俺を見る。	has:미소를 머금은 채로	fix	packs
+pack:crit-lex:23	微笑みをたたえたまま、由佳は俺を見る。	has:미소를 머금은 채로	fix	packs
 pack:crit-lex:24	目に涙をたたえて言った。	has:눈물을 머금고	fix	packs
 pack:crit-lex:23	英雄をたたえる。	has:영웅을 기린다	keep	packs
 dict:crit-lex	路地裏で倒れてたあなたをここへ運んだ。	has:뒷골목에서 쓰러져	fix	lookup

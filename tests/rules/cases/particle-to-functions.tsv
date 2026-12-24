@@ -64,6 +64,6 @@ cx:line-initial-to:10	と私が頭を下げると、彼は笑った。	라고 �
 cx:noun-to:10	誰かと会話する。	누군가와 대화한다.	fix	rewrites
 cx:noun-to:10	もっと未来と話したい。	좀 더 미래와 이야기하고 싶다.	fix	rewrites
 cx:noun-to:10	勇者と言った。	용사라고 말했다.	keep	rewrites
-cx:noun-to:20	ラピスと名乗った少女。	라피스라고 자칭한 소녀.	fix	rewrites
+cx:noun-to:20	アリスと名乗った少女。	앨리스라고 자칭한 소녀.	fix	rewrites
 cx:noun-to:20	異世界と仮定して考える。	이세계라고 가정하고 생각한다.	fix	rewrites
 cx:noun-to:20	勇者と戦う。	용사와 싸운다.	keep	rewrites

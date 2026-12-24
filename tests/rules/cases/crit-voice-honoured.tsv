@@ -22,7 +22,7 @@ voice:honoured-subject	姫様が助けられた。	lacks:셨다	keep	voice
 voice:honoured-subject	先生は書かれている名前を読み上げた。	lacks:계시는	keep	voice
 voice:honoured-subject	模様が描かれた箱。	has:그려진 상자	keep	voice
 voice:honoured-subject	歴代の教母様とアヴェの国王様がまつられているんだ。	lacks:계시는	keep	voice
-voice:honoured-subject	階段教室に俺と多岐川さんが残された。	has:남겨졌다	keep	voice
+voice:honoured-subject	階段教室に俺と五十嵐さんが残された。	has:남겨졌다	keep	voice
 voice:honoured-subject	彼が辞められた。	lacks:셨다	keep	voice
 voice:honoured-subject	先生は手紙を書かれた。	has:쓰셨다	keep	voice
 voice:honoured-subject	駅に着かれました。	has:도착하셨습니다	fix	voice

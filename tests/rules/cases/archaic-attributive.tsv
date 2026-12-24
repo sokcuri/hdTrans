@@ -14,7 +14,7 @@ cx:archaic-shi:20	決心し今朝の計画を提案した	!rule:cx:archaic-shi:2
 cx:archaic-shi:20	携帯を操作し一通のメールを表示させた	!rule:cx:archaic-shi:20	keep	rewrites
 cx:archaic-shi:20	全てをお任せし安心した	!rule:cx:archaic-shi:20	keep	rewrites
 cx:archaic-shi:20	あいつに任せしよう	!rule:cx:archaic-shi:20	keep	rewrites
-cx:archaic-shi:20	天音はなおもマキに幅寄せし、ほとんど車体が擦れるほど接近している。	!rule:cx:archaic-shi:20	keep	rewrites
+cx:archaic-shi:20	琴音はなおもマキに幅寄せし、ほとんど車体が擦れるほど接近している。	!rule:cx:archaic-shi:20	keep	rewrites
 cx:archaic-shi:20	座布団を強く握りしめるのぞみ。	!rule:cx:archaic-shi:20	keep	rewrites
 cx:archaic-shi:10	悪しき性格を備えし者、ですね	rule:cx:archaic-shi:10=8	fix	rewrites
 cx:archaic-shi:10	同じ血を受け継ぎし者ならば	같은 피를 계승한 자라면	fix	rewrites
@@ -30,7 +30,7 @@ pattern:学生ごとき	「お前ごときが私に選ばれたことを感謝�
 pattern:学生ごとき	伯爵令息ごときに、侮られる訳にはいかないのだ	has:얕보일	fix	lookup
 pattern:学生ごとき	駆逐艦ごとき、我の主砲で…。	구축함 따위, 나의 주포로….	fix	lookup
 pattern:学生ごとき	人間ごときに負けるものか。	인간 따위에 질까 보냐.	fix	lookup
-pattern:学生ごとき	白崎が、菩薩のごとき笑みを浮かべる。	시라사키가, 보살과 같은 미소를 짓는다.	keep	lookup
+pattern:学生ごとき	藤田が、菩薩のごとき笑みを浮かべる。	후지타가, 보살과 같은 미소를 짓는다.	keep	lookup
 pattern:学生ごとき	ことごとく失敗した	죄다 실패했다	keep	lookup
 pattern:学生のごとし	夢のごとし。	꿈 같다.	fix	lookup
 pattern:書くが如き	それは騎士が主君に誓いを立てるが如き行為。	그것은 기사가 주군에게 맹세하는 듯한 행위.	fix	lookup

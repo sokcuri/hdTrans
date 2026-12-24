@@ -4,7 +4,7 @@ names:kana-given	同居していた動画配信業川端かな子さん（３６
 names:kana-given	東洋大の奥村みさ客員研究員は話した。	도요 대학의 오쿠무라 미사 객원 연구원은 이야기했다.	fix	lookup
 names:kana-given	では 東海林るりさんは	그럼 쇼오지 루리 씨는	fix	lookup
 names:kana-given	斉藤るりさんですよね？	사이토 루리 씨군요?	fix	lookup
-names:kana-given	図書部部長の白崎つぐみさんです	has:츠구미 씨	fix	lookup
+names:kana-given	図書部部長の藤田つぐみさんです	has:츠구미 씨	fix	lookup
 names:kana-given	森ゆうこ氏が会見した。	모리 유우코 씨가 회견했다.	fix	lookup
 names:kana-given	山本さくら選手が優勝した。	야마모토 사쿠라 선수가 우승했다.	fix	lookup
 names:kana-given	田中ゆみ子容疑者を逮捕した。	타나카 유미코 용의자를 체포했다.	fix	lookup
@@ -14,7 +14,7 @@ names:kana-given	村田あおい被告に判決。	무라타 아오이 피고에
 names:kana-given	鈴木みゆきちゃんが来た。	스즈키 미유키짱이 왔다.	fix	lookup
 names:kana-given	木村みどり教授の講演	키무라 미도리 교수의 강연	fix	lookup
 names:kana-given	潮崎かずきさん	시오자키 카즈키 씨	keep	lookup
-names:kana-given	御園もこっちを見ていた。	미소노도 이쪽을 보고 있었다.	keep	lookup
+names:kana-given	水野もこっちを見ていた。	미즈노도 이쪽을 보고 있었다.	keep	lookup
 names:kana-given	上田からは監督が来た。	has:우에다에게서는	keep	lookup
 names:kana-given	山本さえ選手には勝てない。	has:야마모토마저	keep	lookup
 names:kana-given	森からさん付けで呼ばれた。	has:에서	keep	lookup

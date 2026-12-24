@@ -16,7 +16,7 @@ voice:nagara	喝采を浴びせられながら、彼は舞台を降りた。	has
 voice:nagara	褒められながら育った。	칭찬받으면서 자랐다.	fix	conjugation
 voice:nagara	エルは頭を撫でられながら、顔を赤く染めた。	has:쓰다듬어지면서	fix	conjugation
 voice:nagara	水結に背中を押されながら、商店街を進む。	has:등을 밀리면서	fix	conjugation
-voice:nagara	きれいな顔を歪ませながら、皐月は苦しげな声を漏らした。	has:일그러지게 하면서	fix	conjugation
+voice:nagara	きれいな顔を歪ませながら、美月は苦しげな声を漏らした。	has:일그러지게 하면서	fix	conjugation
 voice:nagara	食べながら歩く。	먹으면서 걷는다.	keep	conjugation
 voice:suffered	毎日罵声を浴びせられる。	매일 욕설을 듣는다.	fix	voice
 voice:suffered	観客から罵声を浴びせられる！	관객에게서 욕설을 듣는다!	fix	voice

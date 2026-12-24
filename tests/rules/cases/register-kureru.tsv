@@ -18,7 +18,7 @@ register:REG-16	「待ってくれますか？」	「기다려 주시겠어요?�
 register:REG-16	「教えてくれませんか？」	「가르쳐 주지 않으시겠어요?」	keep	register
 register:REG-16	「来てくれたんですか？」	「와 주셨어요?」	keep	register
 register:REG-16	「先輩、来てくれたんですか？」	「선배, 와 주셨어요?」	keep	register
-register:REG-16	「御園さん、この歌を歌ってくれませんか？」	has:불러 주지 않으시겠어요?」	keep	register
+register:REG-16	「小野さん、この歌を歌ってくれませんか？」	has:불러 주지 않으시겠어요?」	keep	register
 register:REG-16	「本当に来てくれたんですか？　嬉しいです」	「정말 와 주셨어요? 기뻐요」	keep	register
 register:REG-16	「なんか手伝ってくれますか？」	has:도와 주시겠어요?」	keep	register
 register:REG-16	「寮母さんなんかを呼んでくれますか？」	has:불러 주시겠어요?」	keep	register

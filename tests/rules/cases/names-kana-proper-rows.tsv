@@ -1,6 +1,6 @@
 # 규칙: LEX-8160
 rule	input	expected	kind	layer
-lookup:kana-proper-rows	首をひねりながら桜庭が言う。	고개를 갸웃하면서 사쿠라바가 말한다.	fix	lookup
+lookup:kana-proper-rows	首をひねりながら松田が言う。	고개를 갸웃하면서 마츠다가 말한다.	fix	lookup
 lookup:kana-proper-rows	そう言いながらも、首をひねりながらラーメンをすする。	lacks:리나	fix	lookup
 lookup:kana-proper-rows	男は手紙を受け取らなかったばかりか、ひどい言葉を投げつけた。	has:뿐만 아니라	fix	lookup
 lookup:kana-proper-rows	「そりゃしんどいな……」	「그야 힘드네……」	fix	lookup
@@ -28,7 +28,7 @@ lookup:kana-proper-rows	見たまみちゃん	has:본 마미	keep	lookup
 lookup:kana-proper-rows	神宮司さんまで	진구우지 씨까지	keep	lookup
 lookup:kana-proper-rows	そしてりなは帰った。	그리고 리나는 돌아갔다.	keep	lookup
 lookup:kana-proper-rows	だからりなは怒ったんだ。	그러니까 리나는 화낸 거야.	keep	lookup
-lookup:kana-proper-rows	桜庭りなです。	사쿠라바 리나입니다.	keep	lookup
+lookup:kana-proper-rows	松田りなです。	마츠다 리나입니다.	keep	lookup
 lookup:kana-proper-rows	それからりかは黙った。	그리고 리카는 입을 다물었다.	keep	lookup
 lookup:kana-proper-rows	妹はりかって言うの。	여동생은 리카라고 말해.	keep	lookup
 lookup:kana-proper-rows	やっぱりりなちゃんだ。	역시 리나짱이다.	keep	lookup

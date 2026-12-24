@@ -27,7 +27,7 @@ sense:作成	《確認しました。血液が不要な身体を作成します�
 sense:作成	その身体を作成する。	has:그 몸을 생성한다	fix	senses
 sense:作成	報告書を作成する。	보고서를 작성한다.	keep	senses
 sense:爽やか	笑顔で俺に向かって歩いて来る、爽やかな青年。	has:산뜻한 청년	fix	senses
-sense:爽やか	小太刀もまた爽やかな笑顔になった。	has:산뜻한 웃는 얼굴	fix	senses
+sense:爽やか	長谷川もまた爽やかな笑顔になった。	has:산뜻한 웃는 얼굴	fix	senses
 sense:爽やか	爽やかな朝の空気を切り裂きながら走る。	has:상쾌한 아침	keep	senses
 dict:w:31100	その時、俺の死にかけの脳細胞が、閃のように重要な事柄を思い出す。	has:섬광처럼	fix	defaults
 dict:w:31101	目視も出来ない、小さな次元の亀裂。	has:육안 확인도 할 수 없는	fix	defaults
@@ -37,7 +37,7 @@ cx:novel-fixes-3:127	真っ青な空が広がる。	!rule:cx:novel-fixes-3:127	k
 dict:jisjk:125269	会社の研修会で意気投合してね。	has:의기투합	fix	defaults
 dict:jisjk:155067	沢渡さんは突然の事態に茫然自失になっているようだが、	has:망연자실	fix	defaults
 dict:jisjk:61369	苦笑いでも、泣き顔よかマシだ。	has:쓴웃음이라도	fix	defaults
-dict:jisjk:61369	玉藻が苦笑いを浮かべる。	has:쓴웃음을 짓는다	fix	defaults
+dict:jisjk:61369	美咲が苦笑いを浮かべる。	has:쓴웃음을 짓는다	fix	defaults
 dict:jisjk:103266	大学を出て一応大手と言われるゼネコンに入社し、	has:종합건설회사에 입사해	fix	defaults
 dict:jisjk:13809	沢渡さんの様子を見ようとしたが、視界が霞んでよく見えない。	has:시야가 흐려져 잘 안 보인다	fix	defaults
 dict:jisjk:13809	霞む遠景から軽く判断しただけでも	has:흐려지는 원경으로부터	fix	defaults

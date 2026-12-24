@@ -72,7 +72,7 @@ cx:novel-fixes-3:80	ちょっと行ってくる。	!rule:cx:novel-fixes-3:80	kee
 cx:novel-fixes-3:95	俺の魔力は水弾二発分という事になる。	!rule:cx:novel-fixes-3:95	keep	rewrites
 cx:novel-fixes-3:95	つまり、俺はここまで歩いてやってきたという事になる。	!rule:cx:novel-fixes-3:95	keep	rewrites
 cx:novel-fixes-3:140	「私の事、興味があるの？」	!rule:cx:novel-fixes-3:140	keep	rewrites
-cx:novel-fixes-3:140	アールと会っていた事、ラピスの事、俺は聞かれた事には全て答えた。	!rule:cx:novel-fixes-3:140	keep	rewrites
+cx:novel-fixes-3:140	アールと会っていた事、アリスの事、俺は聞かれた事には全て答えた。	!rule:cx:novel-fixes-3:140	keep	rewrites
 cx:novel-fixes-3:140	「お前の事、話したよ」	!rule:cx:novel-fixes-3:140	keep	rewrites
 cx:novel-fixes-3:140	「彼の事、心配だ」	!rule:cx:novel-fixes-3:140	keep	rewrites
 cx:novel-fixes-3:140	坊ちゃんの事、宜しく頼むよ！	has:도련님을, 잘 부탁	fix	rewrites

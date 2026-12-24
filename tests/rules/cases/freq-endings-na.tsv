@@ -90,7 +90,7 @@ cx:na-observed:65	知ってるな？	has:알고 있지?	fix	rewrites
 cx:na-observed:65	分かってるな？	has:알고 있지?	fix	rewrites
 cx:na-observed:66	できるな。	has:할 수 있군.	keep	rewrites
 cx:na-observed:65	待ってるな。	has:기다리고 있구나.	keep	rewrites
-cx:na-observed:69	意外と見てるな、白崎。	has:보고 있네, 시라사키	fix	rewrites
+cx:na-observed:69	意外と見てるな、藤田。	has:보고 있네, 후지타	fix	rewrites
 cx:na-observed:69	寝てるな、こいつ。	has:자고 있네, 이 녀석	fix	rewrites
 cx:na-observed:69	見てるな！	has:보고 있구나!	keep	rewrites
 cx:na-observed:61	来るなー！	has:오지 마	keep	rewrites

@@ -35,7 +35,7 @@ cx:homograph-kara:20	ごめん｡ 俺たちも もう空だ｡ はい…｡	!rul
 cx:homograph-kara:20	その時、一筋の閃光が夜空で弾けた。	!rule:cx:homograph-kara:20	keep	rewrites
 cx:homograph-kara:30	俺とお前の空の財布が叫び声を立てたと言うことだ。	나와 네 빈 지갑이 비명을 세웠다고 하는 것이다.	fix	rewrites
 cx:homograph-kara:30	それから彼は足許に落ちた空の財布を踏んで、つかつかと賭博台の前に進んで行きました。	그리고 그는 발 밑에 떨어진 빈 지갑을 밟고, 성큼성큼 도박대가 앞으로 나아갔습니다.	fix	rewrites
-cx:homograph-kara:30	年寄り臭いことを言って、佳奈すけが、空のペットボトルをゴミ箱めがけて投げた。	늙어 구린 말을 하고, 카나스케가, 빈 페트병을 쓰레기통 노려 던졌다.	fix	rewrites
+cx:homograph-kara:30	年寄り臭いことを言って、由佳すけが、空のペットボトルをゴミ箱めがけて投げた。	늙어 구린 말을 하고, 유카스케가, 빈 페트병을 쓰레기통 노려 던졌다.	fix	rewrites
 cx:homograph-kara:30	突然、森下さんが空の食器を手にして立ち上がった。	갑자기, 모리시타 씨가 빈 식기를 손에 들어 일어섰다.	fix	rewrites
 cx:homograph-kara:30	み空の彼方、かしこには、	!rule:cx:homograph-kara:30	keep	rewrites
 cx:homograph-kara:30	「アニメとか……架空のキャラクターにだよ」	!rule:cx:homograph-kara:30	keep	rewrites
@@ -136,16 +136,16 @@ dict:word:ichigyou:line	その外、諏訪明神を信仰し、「諏訪南宮�
 dict:word:ichigyou:line	とう〳〵みつ子は一行も書けなかつた。	!rule:dict:word:ichigyou:line	keep	local
 dict:jisjk:202061	椿の木、桜、杉、そんな植え込みを通して青い瓦斯の下を行ったり来たり、笑ったりするお娘さんの姿が見えた、ひるま見る時よりも美しかった、	츠바키의 목, 앵, 삼, 그런 수풀을 통해 푸른 가스 아래를 가거나 오거나, 웃거나 하는 따님의 모습이 보인, 낮 볼 때보다 아름다웠다,	fix	local
 dict:jisjk:202061	男の方が千鳥足で川の近くを行ったり来たり。危なかっしいです	남자가 갈짓자 걸음으로 강의 근처를 가거나 오거나. 위험한 빌려주어 있고입니다	fix	local
-dict:jisjk:202061	佳奈は本のページを行ったり来たりさせながらもじもじする。	has:가거나 오거나	fix	local
+dict:jisjk:202061	由佳は本のページを行ったり来たりさせながらもじもじする。	has:가거나 오거나	fix	local
 dict:jisjk:202061	今日、どうして私が来栖くんに校長室と倉庫を行ったり来たりさせ続けたと思ってるの？	오늘, 왜 내가 쿠루스 군에게 교장실과 창고를 가거나 오거나 계속 시켰다고 생각해?	fix	local
 dict:jisjk:202061	クロエは授業とデイリープラネットを行ったりきたりさ ロイスは...	클로이는 수업과 데일리 플라넷을 가거나 상처 로이스는...	fix	local
 dict:jisjk:202061	男の方が千鳥足で川の近くを行ったり来たり。	남자가 갈짓자 걸음으로 강의 근처를 가거나 오거나.	fix	local
 dict:jisjk:202061	シンクロ率は５％前後を行ったりきたり≫	싱크로율은 5% 전후를 가거나 상처≫	fix	local
-dict:jisjk:202061	小太刀が含み笑いを洩らしながら、部室を行ったり来たりする。	코다치가 킥킥 웃음을 누설하면서, 동아리방을 왔다 갔다한다.	keep	local
+dict:jisjk:202061	長谷川が含み笑いを洩らしながら、部室を行ったり来たりする。	하세가와가 킥킥 웃음을 누설하면서, 동아리방을 왔다 갔다한다.	keep	local
 dict:jisjk:202061	創眞、こちらとそちらを行ったり来たりすることになると思うわ。よろしくね	창진, 이쪽과 그쪽을 왔다 갔다하게 된다고 생각해. 잘 부탁해	keep	local
 dict:jisjk:202061	リズムが動物園の檻の中で同じ場所を行ったり来たりする白熊を思い出させます。	리듬이 동물원의 우리 안에서 같은 장소를 왔다 갔다하는 백곰을 생각나게 합니다.	keep	local
 dict:jisjk:202061	創眞、こちらとそちらを行ったり来たりすることになると思うわ。	창진, 이쪽과 그쪽을 왔다 갔다하게 된다고 생각해.	keep	local
 dict:jisjk:202061	事実、はしゃいで橋を行ったり来たりする千里には付いていかず、俺の隣でじっとしている。	사실, 까불며 떠들어 다리를 왔다 갔다하는 천리에는 붙어 가지 않고, 내 옆에서 가만히 있다.	keep	local
-cx:homograph-kara:10	返答しているが、明らかに桜庭は上の空だった。	!rule:cx:homograph-kara:10	keep	rewrites
+cx:homograph-kara:10	返答しているが、明らかに松田は上の空だった。	!rule:cx:homograph-kara:10	keep	rewrites
 cx:homograph-kara:10	空はどんよりとした曇り空で心なしか湿っぽい。	!rule:cx:homograph-kara:10	keep	rewrites
-cx:homograph-kara:15	返答しているが、明らかに桜庭は上の空だった。	!rule:cx:homograph-kara:15	keep	rewrites
+cx:homograph-kara:15	返答しているが、明らかに松田は上の空だった。	!rule:cx:homograph-kara:15	keep	rewrites

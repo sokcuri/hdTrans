@@ -31,7 +31,7 @@ dict:jisjk:263863	例の、障壁＜ゲート＞がこの近辺にあるので�
 dict:jisjk:263863	もう昼ではないか。	lacks:하는	keep	lookup
 dict:jisjk:263863	提督、少し疲れているのではないか？	lacks:하는	keep	lookup
 dict:jisjk:263863	普段の鍛錬が足りないのではないか。	lacks:하는	keep	lookup
-cx:corpus-fixes-1:210	「筧さんって、最初の頃は女の子に興味があるのかわかりませんでしたよね」	has:있는지 몰랐군요	fix	rewrites
+cx:corpus-fixes-1:210	「堤さんって、最初の頃は女の子に興味があるのかわかりませんでしたよね」	has:있는지 몰랐군요	fix	rewrites
 cx:corpus-fixes-1:210	「昨日は何も食べませんでしたよね」	!rule:cx:corpus-fixes-1:210	keep	rewrites
 cx:corpus-fixes-1:210	初めまして……では、ありませんでしたね」	!rule:cx:corpus-fixes-1:210	keep	rewrites
 cx:corpus-fixes-1:210	「頬の上気を感じましたし、平静とは言えませんでしたね」	!rule:cx:corpus-fixes-1:210	keep	rewrites

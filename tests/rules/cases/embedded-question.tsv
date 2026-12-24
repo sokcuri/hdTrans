@@ -19,7 +19,7 @@ cx:novel-fixes-4:180	いや、他のクラブはどういうやり方なのか�
 cx:novel-fixes-4:180	まずノストラがどの程度の強さなのかを把握しておく必要があるのね」	has:강함인지를	fix	rewrites
 cx:novel-fixes-4:180	「ただ、今のところ、脅しだけですし……どこまで本気なのかは……」	has:진심인지는	fix	rewrites
 cx:novel-fixes-4:180	てっきり最初は今が何時なのかをたずねてくると思っていたのだけれど、	has:몇시인지를	fix	rewrites
-cx:novel-fixes-4:180	何が佳奈すけにとって一番なのかは、やはり本人が決めることだと思う。	has:제일인지는	fix	rewrites
+cx:novel-fixes-4:180	何が由佳すけにとって一番なのかは、やはり本人が決めることだと思う。	has:제일인지는	fix	rewrites
 rewrite:embedded-question	382さんたちが、本当は何をしたのか	382 씨들이, 사실은 무엇을 한 건가	keep	rewrites
 rewrite:embedded-question	……この俺が、犯人だとでも言うのか？	……이 내가, 범인이라고라도 말하는 건가?	keep	rewrites
 rewrite:embedded-question	…これってさ、全部手作りなのかい？」	…이것은, 전부 수제인가 있고?」	keep	rewrites
@@ -38,5 +38,5 @@ rewrite:embedded-question	「俺にはそんな権利すらないのかよ？」
 rewrite:embedded-question	「単に飲み込めないんじゃないのか？」	「단지 삼킬 수 없는 거 아니야?」	keep	rewrites
 rewrite:embedded-question	「危機管理対策本部できてないのか？」	「위기 관리 대책 본부 하지 못한 거야?」	keep	rewrites
 rewrite:embedded-question	暴力沙汰とかには…ならなかったのか？	폭력 사태라든지에는…안 되었던 건가?	keep	rewrites
-rewrite:embedded-question	「紡凪が、蒼くんを守ったのかも……」	「방지가, 아오이 군을 지켰을지도……」	keep	rewrites
+rewrite:embedded-question	「美咲が、蒼くんを守ったのかも……」	「미사키가, 아오이 군을 지켰을지도……」	keep	rewrites
 rewrite:embedded-question	「絵は親に指示されてやってたのか？」	「그림은 부모에게 지시받아 주고 있었던 거야?」	keep	rewrites

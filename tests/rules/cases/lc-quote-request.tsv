@@ -3,14 +3,14 @@ rule	input	expected	kind	layer
 cx:lc-quote-request:20	食品部が試食してみてくれって	has:시식해 봐 달라고	fix	rewrites
 cx:lc-quote-request:20	日本国籍、せめて日本語が堪能な人にしてくれって。	has:해 달라고.	fix	rewrites
 cx:lc-quote-request:20	「のぞみ、バイトが遅くなるからご飯は食べててくれって」	has:먹고 있어 달라고	fix	rewrites
-cx:lc-quote-request:20	辛くなったときは、きちんと伝えてくれって、未散に言ってあります	has:전해 달라고,	fix	rewrites
+cx:lc-quote-request:20	辛くなったときは、きちんと伝えてくれって、美穂に言ってあります	has:전해 달라고,	fix	rewrites
 cx:lc-quote-request:20	秘書にこの服に合うテッポー買ってきてくれって言ったら	has:사 와 달라고 말	fix	rewrites
 cx:lc-quote-request:20	向こうは更新してくれって言ってる	has:갱신해 달라고 말하고	fix	rewrites
 cx:lc-quote-request:20	おいミドリ、こっちも助けてくれって言ってるだろ	has:도와 달라고 말하잖아	fix	rewrites
 cx:lc-quote-request:20	狙ってくれって言ってるようなものなの！	has:노려 달라고	fix	rewrites
 cx:lc-quote-request:20	え？ もっと喋ってくれって？	has:말해 달라고?	fix	rewrites
 cx:lc-quote-request:20	おーい、こいつに何か言ってくれって！	has:말해 달라고!	fix	rewrites
-cx:lc-quote-request:20	「ラピスに頼まれたんだ。おまえが死にそうだから助けてくれって」	has:도와 달라고	fix	rewrites
+cx:lc-quote-request:20	「アリスに頼まれたんだ。おまえが死にそうだから助けてくれって」	has:도와 달라고	fix	rewrites
 cx:lc-quote-request:20	それとも、疲れたから休憩させてくれって、敵にお願いするか？	has:시켜 달라고,	fix	rewrites
 cx:lc-quote-request:10	サプライズでスピーチしてくれって依頼が来た	has:스피치해 달라는 의뢰	fix	rewrites
 cx:lc-quote-request:30	あの 俺も撮ってよってたまに話すんですけどね	has:찍어 달라고	fix	rewrites

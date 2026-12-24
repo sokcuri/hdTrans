@@ -4,7 +4,7 @@ normalize:kansai-ee	「それならええよ」	「그렇다면 좋아」	fix	no
 normalize:kansai-ee	「ええよ」	「좋아」	fix	normalize
 normalize:kansai-ee	「準備はええか？　始めるでー」	「준비는 됐나? 시작할 거야―」	fix	normalize
 normalize:kansai-ee	「いくで、準備はええか」	「가는 걸로, 준비는 됐나」	fix	normalize
-normalize:kansai-ee	「お、アラタ、ええやんアンタんとこの新人。」	has:아라타, 좋아	fix	normalize
+normalize:kansai-ee	「お、カズヤ、ええやんアンタんとこの新人。」	has:카즈야, 좋아	fix	normalize
 normalize:kansai-ee	「どうつっこんだらええねん。」	has:좋겠네	fix	normalize
 normalize:kansai-ee	「張り切るんはええけど、目標がひっくいなぁ」	has:좋지만	fix	normalize
 normalize:kansai-ee	「もうええわ……。」	「이제 돼…….」	fix	normalize

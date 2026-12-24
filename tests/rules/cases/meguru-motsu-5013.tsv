@@ -9,7 +9,7 @@ cx:crit-fixes-1:20	ただ１匹 不服従の犬 ファキイルを巡る物語	h
 cx:crit-fixes-1:20	島を巡る旅に出た。	!rule:cx:crit-fixes-1:20	keep	rewrites
 cx:crit-fixes-1:20	昭和５年　歌人の与謝野鉄幹　晶子夫妻は山陰地方を巡る旅の途中にこの地を訪れました。	has:지방을 도는 여행	keep	rewrites
 cx:crit-fixes-1:20	これは 浅草を巡る こっちは鎌倉	!rule:cx:crit-fixes-1:20	keep	rewrites
-cx:crit-fixes-1:20	頭を巡るのは、先日の白崎とのやりとりだ。	has:머리를 도는 것은	keep	rewrites
+cx:crit-fixes-1:20	頭を巡るのは、先日の藤田とのやりとりだ。	has:머리를 도는 것은	keep	rewrites
 cx:crit-fixes-1:15	ウエノ銀行の破綻を巡っては、３日から預金の返還などを求める抗議活動が広がった。	has:파탄을 둘러싸고는	fix	rewrites
 cx:crit-fixes-1:15	鉄道の運賃改定を巡っては、東京地下鉄も２９年３月の値上げを目指すと発表している。	has:운임 개정을 둘러싸고는	fix	rewrites
 cx:crit-fixes-1:15	武部大臣を巡っては文春オンラインが	has:대신을 둘러싸고는	fix	rewrites

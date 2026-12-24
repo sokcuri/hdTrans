@@ -7,7 +7,7 @@ dict:result-awake:1	隊長が起きてるなら、まるゆもご一緒します
 dict:result-awake:1	照月が起きてるので、大丈夫です	테루즈키가 깨어 있기 때문에, 괜찮습니다	fix	local
 dict:result-awake:1	……いたっ！もー起きてるよぉ！	……아얏! 정말 깨어 있어!	fix	local
 dict:result-awake:1	まだ、起きているだろうか。	아직, 깨어 있을까.	fix	local
-dict:result-awake:1	でも、佳奈はもう起きていた。	하지만, 카나는 이미 깨어 있었다.	fix	local
+dict:result-awake:1	でも、由佳はもう起きていた。	하지만, 유카는 이미 깨어 있었다.	fix	local
 dict:result-awake:1	「……なんだ、起きてるじゃない」	「……뭐야, 깨어 있잖아」	fix	local
 dict:result-awake:1	何が起きてる？！	무슨 일이 일어나고 있어?!	keep	local
 dict:result-awake:1	こんな事態は起きていないだろう。	이런 사태는 일어나지 않을 것이다.	keep	local

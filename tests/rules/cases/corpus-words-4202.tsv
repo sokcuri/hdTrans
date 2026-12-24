@@ -7,7 +7,7 @@ cx:corpus-fixes-1:120	多国籍艦隊は、少し大変。	!rule:cx:corpus-fixes
 cx:corpus-fixes-1:120	ああ、勿論、俺と同年代で日本国籍の子だ。	!rule:cx:corpus-fixes-1:120	keep	rewrites
 cx:corpus-fixes-1:150	「大きくなってからやったら、すごくきちんとしたストーリーと世界観なのがわかったよ」	has:세계관인 걸 알았어	fix	rewrites
 cx:corpus-fixes-1:150	意外にポンコツなのが最近判明した。	!rule:cx:corpus-fixes-1:150	keep	rewrites
-cx:corpus-fixes-1:150	「だとしても、標的がアラタなのが不可解ですね」	!rule:cx:corpus-fixes-1:150	keep	rewrites
+cx:corpus-fixes-1:150	「だとしても、標的がカズヤなのが不可解ですね」	!rule:cx:corpus-fixes-1:150	keep	rewrites
 cx:corpus-fixes-1:150	いや、いい奴だが…少し世話焼きなのが玉に瑕だが。	!rule:cx:corpus-fixes-1:150	keep	rewrites
 cx:corpus-fixes-1:200	大聖堂へと続く回廊の片隅を、二人の人物が移動していた。	has:대성당으로 이어지는 회랑	fix	rewrites
 cx:corpus-fixes-1:200	向こうの世界の地下へ続く階段を飛び降りる勢いで駆け下りたんだって	has:지하로 이어지는 계단	fix	rewrites

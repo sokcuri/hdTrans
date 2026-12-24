@@ -60,7 +60,7 @@ cx:crit-fixes-1:90	助けてくれた。	!rule:cx:crit-fixes-1:90	keep	rewrites
 cx:crit-fixes-1:90	助けようとした。	!rule:cx:crit-fixes-1:90	keep	rewrites
 cx:crit-fixes-1:100	「あっぶな！　どうにかかわしたのよさっ」	「위험해! 어떻게든 피했어」	fix	rewrites
 cx:crit-fixes-1:100	俺はとっさに後ろに下がってかわす。	나는 순간에 뒤로 물러나 피한다.	fix	rewrites
-cx:crit-fixes-1:100	ナオの手加減のない攻撃を、セリカは軽々とかわしカウンターを決める。	has:가볍게 피해 카운터	fix	rewrites
+cx:crit-fixes-1:100	ナオの手加減のない攻撃を、ユリカは軽々とかわしカウンターを決める。	has:가볍게 피해 카운터	fix	rewrites
 cx:crit-fixes-1:100	答えずにかわしたいところだが……。	대답하지 않고 피하고 싶지만…….	fix	rewrites
 cx:crit-fixes-1:100	言葉をかわした。	!rule:cx:crit-fixes-1:100	keep	rewrites
 cx:crit-fixes-1:100	視線をかわす二人。	!rule:cx:crit-fixes-1:100	keep	rewrites
@@ -80,7 +80,7 @@ cx:crit-fixes-1:125	寒いと思う。	!rule:cx:crit-fixes-1:125	keep	rewrites
 voice:shorter-te	後ろから掴まれて、動けない。	뒤에서 잡혀, 움직일 수 없다.	fix	voice
 voice:shorter-te	鎖に繋がれて、動けない。	쇠사슬에 연결되어, 움직일 수 없다.	fix	voice
 voice:shorter-te	エルはここにいない。だが、今日まで一緒に戦ってきた。忌々しいＰｅＴＳという呪いで繋がれたまま。	has:저주로 연결된 채로	fix	voice
-voice:shorter-te	「筧さんと繋がれたから……」	「카케이 씨와 연결될 수 있었으니까……」	keep	voice
+voice:shorter-te	「堤さんと繋がれたから……」	「츠츠미 씨와 연결될 수 있었으니까……」	keep	voice
 voice:shorter-te	佐藤さんと繋がれて嬉しい。	사토 씨와 연결될 수 있어서 기쁘다.	keep	voice
 voice:shorter-te	手すりに掴まれても怖い。	난간에 매달릴 수 있어도 무섭다.	keep	voice
 voice:shorter-te	リビングを出ようとすると、腕を掴まれた。	거실을 나오려고 하자, 팔을 잡혔다.	keep	voice
@@ -150,7 +150,7 @@ cx:crit-fixes-1:100	トドメを刺すはずの爪を、エルが紙一重でか
 cx:crit-fixes-1:100	予想外の方向から繰り出された斬撃を、ユーキは危うくかわした。	has:하마터면 피했다	fix	rewrites
 cx:crit-fixes-1:100	突きはどうにかかわしたものの、バランスを崩したところを打たれてしまった。	has:어떻게든 피했지만	fix	rewrites
 cx:crit-fixes-1:100	遅れて、頬から鮮血が噴き出す。かわしきれず、刃の先端がかすめたのだ。	has:피하지 못하고	fix	rewrites
-cx:crit-fixes-1:100	セリカが飛びかかるが、アールは何事もなかったようにかわし、セリカの腹に膝蹴りを打ち込んだ。	has:없는 것처럼 피해,	fix	rewrites
+cx:crit-fixes-1:100	ユリカが飛びかかるが、アールは何事もなかったようにかわし、ユリカの腹に膝蹴りを打ち込んだ。	has:없는 것처럼 피해,	fix	rewrites
 cx:crit-fixes-1:100	さり気なくかわすのが信条の梨花ちゃん。	has:아무렇지도 않게 피하는 것이	fix	rewrites
 cx:crit-fixes-1:100	固い握手がかわされた。	!rule:cx:crit-fixes-1:100	keep	rewrites
 cx:crit-fixes-1:100	互いにかわした約束。	!rule:cx:crit-fixes-1:100	keep	rewrites

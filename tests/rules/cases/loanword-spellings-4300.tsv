@@ -26,7 +26,7 @@ dict:jisjk:260762	「柏木のプレゼンしたゲームはどんなクソゲ�
 dict:jisjk:50305	ダイヤ・運賃・	has:다이아	fix	lookup
 dict:jisjk:50305	「ダイヤが遅れているんだ。	has:다이아	fix	lookup
 dict:jisjk:48977	「スタッフの同行はないんですか？	has:스태프	fix	lookup
-dict:jisjk:43516	カナリがインカムの向こうで沈黙する。	has:인컴	fix	lookup
+dict:jisjk:43516	カオリがインカムの向こうで沈黙する。	has:인컴	fix	lookup
 dict:jisjk:43516	ちょっと、なんでインカムつけたままなの？	has:인컴	fix	lookup
 dict:jisjk:129363	ショートカットを起動するべきか、否か。	has:숏컷	fix	lookup
 dict:jisjk:129363	一応すぐに逃げられるようにワープアイテムをショートカットには入れて。	has:숏컷	fix	lookup
@@ -36,7 +36,7 @@ dict:jisjk:103321	そんな御大がそもそもなんでサバイバルゲー�
 dict:jisjk:114026	今ミドリさんと松はまだファストフード店内？	has:패스트푸드	fix	lookup
 dict:jisjk:114026	戻ってるってかファストフード店に入った充電できるし	has:패스트푸드	fix	lookup
 dict:jisjk:129482	ジェットコースター ロマンス	has:제트코스터	fix	lookup
-dict:jisjk:129482	ラピスがジェットコースターを見て興奮している。	has:제트코스터	fix	lookup
+dict:jisjk:129482	アリスがジェットコースターを見て興奮している。	has:제트코스터	fix	lookup
 dict:jisjk:131867	ナッツとフルーツでクールダウンしながら、彼らはまた雑談を再開する。	has:너츠	fix	lookup
 dict:jisjk:59386	平が 氏と言われ、自分の一族のルーツを示すものだが、箔付けの為に勝手に名乗る事が多かった。	has:루츠	fix	lookup
 dict:w:2941	「あ、圭一くん、カチューシャ落ちそうだよ。	has:카츄샤	fix	lookup
@@ -87,7 +87,7 @@ lex:ルックス	リーダーシップがあり、ルックスもまあまあ	ha
 lex:セオリー	セオリー通りじゃなく、自分の頭で考える。	has:시어리대로	keep	lookup
 lex:スウェット	スウェットを掴む手の力が強くなる。	has:스웨트를	keep	lookup
 dict:jisjk:49921	このターキーも食べて？	has:터키도	keep	lookup
-lex:シールド	セリカがシールドで俺を庇い、銃弾を防いでくれる。	has:실드로	keep	lookup
+lex:シールド	ユリカがシールドで俺を庇い、銃弾を防いでくれる。	has:실드로	keep	lookup
 lex:メトロノーム	メトロノーム	has:메트로놈	keep	lookup
 dict:jisjk:373466	その途中、ふとロースカツが呟く。	has:로스카츠가	fix	lookup
 dict:jisjk:373466	お前は相変わらずみたいだな『ロースカツ』」	has:『로스카츠』	fix	lookup

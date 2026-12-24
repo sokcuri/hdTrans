@@ -1,8 +1,8 @@
 # 규칙: LEX-8123, GRM-102
 rule	input	expected	kind	layer
-lookup:dasou-appearance	白崎が、血が出そうなほど唇を噛む。	시라사키가, 피가 나올 것 같을 만큼 입술을 깨문다.	fix	lookup
+lookup:dasou-appearance	藤田が、血が出そうなほど唇を噛む。	후지타가, 피가 나올 것 같을 만큼 입술을 깨문다.	fix	lookup
 lookup:dasou-appearance	「待て、このままだと出そうだ……」	「기다려, 이대로라면 나올 것 같아……」	fix	lookup
-lookup:dasou-appearance	玉藻の身体は湯気が出そうなほど熱い。	타마모의 몸은 김이 나올 것 같을 만큼 뜨겁다.	fix	lookup
+lookup:dasou-appearance	美咲の身体は湯気が出そうなほど熱い。	미사키의 몸은 김이 나올 것 같을 만큼 뜨겁다.	fix	lookup
 lookup:dasou-appearance	「現実に影響が出そうなら、介入する」	「현실에 영향이 나올 것 같으면, 개입해」	fix	lookup
 lookup:dasou-appearance	「いま清書したら、山ほど誤字が出そうだ」	「지금 정서하면, 산더미처럼 오자가 나올 것 같아」	fix	lookup
 lookup:dasou-appearance	ボタンから煙が出そうなレベルだ。	버튼으로부터 연기가 나올 것 같은 레벨이다.	fix	lookup

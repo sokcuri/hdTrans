@@ -15,7 +15,7 @@ pack:clause-patterns:35930	彼に先に帰られてしまった。	has:그가 �
 pack:clause-patterns:35930	母に先に寝られた。	has:어머니가 먼저 잤다	fix	voice
 pack:clause-patterns:35930	子供たちに暴れられて大変だった。	has:아이들이 날뛰어	fix	voice
 pack:clause-patterns:35930	太郎に泣かれて困った。	has:타로가 울어	fix	voice
-pack:clause-patterns:35930	桜庭に去られた。	has:사쿠라바가 떠났다	fix	voice
+pack:clause-patterns:35930	松田に去られた。	has:마츠다가 떠났다	fix	voice
 pack:clause-patterns:35930	田中さんに泣かれた。	has:타나카 씨가 울었다	fix	voice
 pack:clause-patterns:35932	客に急に来られても困る。	has:손님이 갑자기 와도	fix	voice
 pack:clause-patterns:35932	「女子目当ての男子にわんさか来られても困るし」	has:남자가 잔뜩 와도	fix	voice
@@ -28,7 +28,7 @@ pack:clause-patterns:35930	部長は東京へ行かれた。	has:가셨다	keep	
 pack:clause-patterns:35930	親に死なれた。	has:돌아가셨다	keep	voice
 pack:clause-patterns:35930	子供を泣かせた。	has:아이를 울렸다	keep	voice
 pack:clause-patterns:35930	明日は来られる？	has:올 수 있어	keep	voice
-grammar:voice-lexical-undergone	「イク……イっちゃうよぅ……っ、筧さんに掻き回されて、千莉に、見られながら……っ」	has:보여지면서	fix	voice
+grammar:voice-lexical-undergone	「イク……イっちゃうよぅ……っ、堤さんに掻き回されて、美香に、見られながら……っ」	has:보여지면서	fix	voice
 grammar:voice-lexical-undergone	見られながら食べるのは嫌だ。	lacks:볼 수	fix	voice
 grammar:voice-lexical-undergone	膣に指を入れられたまま、つぐみは首を振る。	lacks:넣을 수	fix	voice
 grammar:voice-lexical-undergone	「だって、目的を伏せられたまま連れてこられたのが撮影スタジオみたいな部屋で」	has:덮인 채로	fix	voice

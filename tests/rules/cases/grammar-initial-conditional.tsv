@@ -22,7 +22,7 @@ cx:initial-conditional:10	「んー……だとしたら、今日は終わりか
 cx:initial-conditional:10	だとすれば、傭兵として自由に生きられるのではないだろうか？	has:그렇다면, 용병으로서	fix	rewrites
 cx:initial-conditional:10	「はぁ。だとしたら、もっと感じてください」	has:하아. 그렇다면,	fix	rewrites
 cx:initial-conditional:30	「となれば、当然私たちの出番ということになる」	has:「그렇게 되면,	fix	rewrites
-cx:initial-conditional:10	「……タナトスじゃない……としたら、誰だあいつ？」	has:……그렇다면,	fix	rewrites
+cx:initial-conditional:10	「……カオリじゃない……としたら、誰だあいつ？」	has:……그렇다면,	fix	rewrites
 cx:initial-conditional:30	となれば……そうだな、傭兵にしよう。	has:그렇게 되면……	fix	rewrites
 cx:initial-conditional:30	となったら、もう逃げるしかない	has:그렇게 되면,	fix	rewrites
 cx:initial-conditional:20	「であれば！　であればまだ方法があります！」	!rule:cx:initial-conditional:20	keep	rewrites

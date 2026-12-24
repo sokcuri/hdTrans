@@ -11,7 +11,7 @@ lexical:adjectival-noun-particle	状況はもう懲り懲りと口から飛び�
 lexical:adjectival-noun-particle	「できるだけ穏便と言っても、既にパニック状態になってますね」	lacks:온편	fix	lookup
 lexical:adjectival-noun-particle	妖艶とも言える表情に興奮が高まる。	has:요염하다고도	fix	lookup
 lexical:adjectival-noun-particle	気丈を装っている彼女…。	has:다부짐을	fix	lookup
-lexical:adjectival-noun-particle	佳奈すけも、御園の不機嫌を察知したらしく話題を切り替える。	lacks:불기분	fix	lookup
+lexical:adjectival-noun-particle	由佳すけも、水野の不機嫌を察知したらしく話題を切り替える。	lacks:불기분	fix	lookup
 lexical:adjectival-noun-particle	根底には人嫌いがあるのだろうし	has:싫어함이	fix	lookup
 lexical:adjectival-noun-particle	「その程度で、嫌いはしないわ」	lacks:싫은은	fix	lookup
 lexical:adjectival-noun-particle	…見え見えのワナだな。	has:뻔한 함정	fix	lookup
@@ -25,7 +25,7 @@ lexical:adjectival-noun-particle	駄目なんて言うな。	has:안 된다니	k
 lexical:adjectival-noun-particle	駄目って言った。	has:안 된다고	keep	lookup
 lexical:adjectival-noun-particle	ダメとか言うな。	has:안 돼라든가	keep	lookup
 lexical:adjectival-noun-particle	今まで積み上げてきた好意に、ここ数日の言動が駄目を押した形だった。	has:다짐한	keep	lookup
-lexical:adjectival-noun-particle	御園は、飄々とした顔でギザの腹を触っている。	lacks:초연하다고	keep	lookup
+lexical:adjectival-noun-particle	水野は、飄々とした顔でギザの腹を触っている。	lacks:초연하다고	keep	lookup
 lexical:adjectival-noun-particle	先生の言葉は、切実となって、胸に入り込みました。	lacks:절실하다고	keep	lookup
 lexical:adjectival-noun-particle	「彼にとっては、それが不幸せの始まりだったんだ」	has:불행의 시작	keep	lookup
 lexical:adjectival-noun-particle	堂々と歩く。	has:당당히	keep	lookup

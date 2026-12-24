@@ -139,7 +139,7 @@ HD_TEST(register_dialogue_lines) {
     const reg::Data* d = reg::LoadedData();
     HD_REQUIRE(d != nullptr);
     HD_CHECK(reg::DialogueLine(d->reader, "「お、意外と素直だな」"));
-    HD_CHECK(reg::DialogueLine(d->reader, "　【筧】「いや、もういいです」"));
+    HD_CHECK(reg::DialogueLine(d->reader, "　【榊】「いや、もういいです」"));
     HD_CHECK(reg::DialogueLine(d->reader, "『正解！』と鈴木が手で○を作った。"));
     HD_CHECK(!reg::DialogueLine(d->reader, "彼は「行く」と言った。"));
     HD_CHECK(!reg::DialogueLine(d->reader, "雨の音に目を覚ました。"));

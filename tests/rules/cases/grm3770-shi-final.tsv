@@ -1,7 +1,7 @@
 # 규칙: GRM-3770
 rule	input	expected	kind	layer
 cx:narration-style-1:2	「いえ、風見さんがもしそうなったとき、私が動揺しないように忠告してくれたのだと思いますし」	「아뇨, 카자미 씨가 만약 그렇게 됐을 때, 제가 동요하지 않도록 충고해 줬던 것이라고 생각하기도 하고요」	fix	rewrites
-cx:narration-style-1:2	「桜庭先輩、私のことは『さより』って呼んで下さい。紛らわしいと思いますし」	「사쿠라바 선배, 저는 『사요리』라고 불러 주세요. 혼동하기 쉽다고 생각하기도 하고요」	fix	rewrites
+cx:narration-style-1:2	「岡本先輩、私のことは『さより』って呼んで下さい。紛らわしいと思いますし」	「오카모토 선배, 저는 『사요리』라고 불러 주세요. 혼동하기 쉽다고 생각하기도 하고요」	fix	rewrites
 cx:narration-style-1:2	いえ、風見さんがもしそうなったとき、私が動揺しないように忠告してくれたのだと思いますし。	아뇨, 카자미 씨가 만약 그렇게 되었을 때, 제가 동요하지 않도록 충고해 주었던 것이라고 생각하고.	keep	rewrites
 cx:narration-style-1:3	「その制服、魅音なんかには絶対に似合わないと思うけど。…詩音ちゃんにはよく似合ってると思うしさ。」	「그 제복, 미온같은 것에는 절대로 어울리지 않는다고 생각하는데. …시온짱에게는 잘 어울리고 있다고 생각하기도 하고.」	fix	rewrites
 cx:narration-style-1:3	「もちろん！　そういう休日の過ごし方もあっていいと思うし」	「물론! 그런 휴일의 보내는 방식도 있어 좋다고 생각하기도 하고」	fix	rewrites
@@ -21,9 +21,9 @@ cx:narration-style-1:9	いや、俺なんかじゃ、そもそも身の回りの
 cx:narration-style-1:10	「ああ、写真は別の機会にも使えるしな」	「아, 사진은 다른 기회에도 쓸 수 있잖아」	fix	rewrites
 cx:narration-style-1:10	「いや、海外から連れてくるかもしれないだろ。爺さん、海外にも人脈あるし」	「아니, 해외에서 데려올지도 모르지. 할아버지, 해외에도 인맥 있잖아」	fix	rewrites
 cx:narration-style-1:10	ああ、写真は別の機会にも使えるしな。	아, 사진은 다른 기회에도 쓸 수 있고.	keep	rewrites
-cx:narration-style-1:12	「う、うん、そうだね。高峰くんも待ってるし」	「으, 응, 그러게. 타카미네 군도 기다리고 있잖아」	fix	rewrites
+cx:narration-style-1:12	「う、うん、そうだね。高木くんも待ってるし」	「으, 응, 그러게. 타카기 군도 기다리고 있잖아」	fix	rewrites
 cx:narration-style-1:12	「でも、さっきから腰を引いて俺に抱きついてるし」	「하지만, 조금 전부터 허리를 빼 나에게 달라붙고 있잖아」	fix	rewrites
-cx:narration-style-1:12	う、うん、そうだね。高峰くんも待ってるし。	으, 응, 그러게. 타카미네 군도 기다리고 있고.	keep	rewrites
+cx:narration-style-1:12	う、うん、そうだね。高木くんも待ってるし。	으, 응, 그러게. 타카기 군도 기다리고 있고.	keep	rewrites
 cx:narration-style-1:13	「店が閉まってると、当然お客も少なくなるしね」	「가게가 닫혀 있으면, 당연히 손님도 적게 되잖아」	fix	rewrites
 cx:narration-style-1:13	店が閉まってると、当然お客も少なくなるしね。	가게가 닫혀 있으면, 당연히 손님도 적게 되기도 하고.	keep	rewrites
 cx:narration-style-1:14	「でもまあ、仕事だしな」	「하지만 뭐, 일이잖아」	fix	rewrites
@@ -56,13 +56,13 @@ cx:narration-style-1:40	それに、今から食材を買いに行かなけれ�
 cx:narration-style-1:41	「それがいい。性格も人それぞれなら理想像も人それぞれだろうし」	「그게 좋다. 성격도 사람마다 제각각이라면 이상상도 사람마다 제각각일 테니까」	fix	rewrites
 cx:narration-style-1:41	「で、でもあれは近いうちにってことだろうし」	「이, 이기도 할 수 있는은 가까운 시일내에라는 것일 테니까」	fix	rewrites
 cx:narration-style-1:41	それがいい。性格も人それぞれなら理想像も人それぞれだろうし。	그것이 좋다. 성격도 사람마다 제각각이라면 이상상도 사람마다 제각각일 테고.	keep	rewrites
-cx:narration-style-1:42	「筧は悪くないよ。私が羊飼いになったから忘れたわけだし」	「카케이는 나쁘지 않아. 내가 양치기가 됐으니까 잊은 거잖아」	fix	rewrites
-cx:narration-style-1:42	筧は悪くないよ。私が羊飼いになったから忘れたわけだし。	카케이는 나쁘지 않아. 내가 양치기가 되었으니까 잊은 거고.	keep	rewrites
+cx:narration-style-1:42	「辻は悪くないよ。私が羊飼いになったから忘れたわけだし」	「츠지는 나쁘지 않아. 내가 양치기가 됐으니까 잊은 거잖아」	fix	rewrites
+cx:narration-style-1:42	辻は悪くないよ。私が羊飼いになったから忘れたわけだし。	츠지는 나쁘지 않아. 내가 양치기가 되었으니까 잊은 거고.	keep	rewrites
 cx:narration-style-1:43	「ってか、夢にルールもなにもないか……架子だっているわけだし」	「그보다, 꿈에 룰도 아무것도 없는가……가자라고 있는 거잖아」	fix	rewrites
 cx:narration-style-1:43	ってか、夢にルールもなにもないか……架子だっているわけだし。	그보다, 꿈에 룰도 아무것도 없는가……가자라고 있는 거고.	keep	rewrites
-cx:narration-style-1:60	「最後の最後に、二つの部をまとめたのは望月さんですし」	「마지막의 마지막에, 두 개의 부를 정리한 건 모치즈키 씨거든요」	fix	rewrites
+cx:narration-style-1:60	「最後の最後に、二つの部をまとめたのは岡田さんですし」	「마지막의 마지막에, 두 개의 부를 정리한 건 오카다 씨거든요」	fix	rewrites
 cx:narration-style-1:60	「牛丼屋さんって女一人だとちょっと勇気いるじゃないですか。男の戦場って感じですし」	「소고기 덮밥집은 여자 혼자라면 조금 용기 있잖아요. 남자의 전장이라는 느낌이거든요」	fix	rewrites
-cx:narration-style-1:60	最後の最後に、二つの部をまとめたのは望月さんですし。	마지막의 마지막에, 두 개의 부를 정리한 것은 모치즈키 씨이고.	keep	rewrites
+cx:narration-style-1:60	最後の最後に、二つの部をまとめたのは岡田さんですし。	마지막의 마지막에, 두 개의 부를 정리한 것은 오카다 씨이고.	keep	rewrites
 cx:shi-list:9	「いいんですよ。俺は食事に来ただけですし」	「좋아요. 나는 식사하러 왔을 뿐이거든요」	fix	rewrites
 cx:shi-list:9	「この話がなくたって、どうせサマコンには参加させられてましたし」	「이 이야기가 없어도, 어차피 사마콘에는 참가하게 되고 있었거든요」	fix	rewrites
 cx:shi-list:9	いいんですよ。俺は食事に来ただけですし。	좋아요. 나는 식사하러 왔을 뿐이고요.	keep	rewrites
@@ -76,8 +76,8 @@ rewrite:sentence-final-shi	「来るかもしれませんしね」	「올지도 
 rewrite:sentence-final-shi	「変わらなそうですし」	「변함없어 보이고」	keep	rewrites
 rewrite:sentence-final-shi	「どんなところでも狙えるし」	「어떤 곳에서도 노릴 수 있잖아」	keep	rewrites
 rewrite:sentence-final-shi	「外でも求めてくるし」	「밖에서도 구해 오잖아」	fix	rewrites
-rewrite:sentence-final-shi	「筧くんも、いつも助けてくれてるし」	「카케이 군도, 언제나 도와 주고 있잖아」	fix	rewrites
-rewrite:sentence-final-shi	「実行委員会との交渉も、全部桜庭任せだったし」	「실행위원회와의 교섭도, 전부 사쿠라바 맡김이었고」	fix	rewrites
+rewrite:sentence-final-shi	「堤くんも、いつも助けてくれてるし」	「츠츠미 군도, 언제나 도와 주고 있잖아」	fix	rewrites
+rewrite:sentence-final-shi	「実行委員会との交渉も、全部松田任せだったし」	「실행위원회와의 교섭도, 전부 마츠다 맡김이었고」	fix	rewrites
 rewrite:sentence-final-shi	「詩音ちゃんにはよく似合ってると思うしさ」	「시온짱에게는 잘 어울리고 있다고 생각하기도 하고」	fix	rewrites
 rewrite:sentence-final-shi	「ゆっくり暮らしてもいいしね」	「천천히 살아도 괜찮기도 하고」	keep	rewrites
 rewrite:sentence-final-shi	「想像したことだって、ないとは言えないし」	「상상한 것도, 없다고는 말할 수 없고」	keep	rewrites

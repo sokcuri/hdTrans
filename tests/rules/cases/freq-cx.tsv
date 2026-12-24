@@ -36,7 +36,7 @@ builtin-pattern:書いてたまるものか	嬉しくてたまらない。	기�
 builtin-pattern:書いてたまるものか	可愛くてたまらないんだ。	귀여워서 견딜 수 없다.	keep	builtin-pattern
 builtin-pattern:書いてたまるものか	疲れがたまるものだ。	피로가 쌓이는 것이다.	keep	builtin-pattern
 cx:freq-cx:36	「その辺でいいじゃないですか。あんまりいじめないであげて下さい」	has:괴롭히지 말아 주세요	fix	rewrites
-cx:freq-cx:38	「ともかく、御園を責めないでやってくれ」	has:탓하지 말아 줘	fix	rewrites
+cx:freq-cx:38	「ともかく、吉野を責めないでやってくれ」	has:탓하지 말아 줘	fix	rewrites
 cx:freq-cx:39	「彼らも任務なのでね。恨まないでやってほしい」	has:원망하지 말아 줬으면 좋겠어	fix	rewrites
 cx:freq-cx:36	怒らないであげてください。	화내지 말아 주세요.	fix	rewrites
 cx:freq-cx:35	そっとしておいて、起こさないであげよう。	has:깨우지 않고 두자.	fix	rewrites
@@ -45,7 +45,7 @@ cx:freq-cx:35	見ないであげたい。	보지 않고 두고 싶다.	fix	rewri
 cx:freq-cx:35	食べないであげる。	먹지 않고 둔다.	fix	rewrites
 cx:freq-cx:30	心配しないであげて。	걱정하지 말아 줘.	fix	rewrites
 cx:freq-cx:32	「ともかく、あいつの善意だけは誤解しないでやってくれ」	has:오해하지 말아 줘	fix	rewrites
-cx:freq-cx:32	「白崎を誤解しないでやってほしい」	has:오해하지 말아	fix	rewrites
+cx:freq-cx:32	「藤田を誤解しないでやってほしい」	has:오해하지 말아	fix	rewrites
 cx:freq-cx:32	誤解しないでやってください。	오해하지 말아 주세요.	fix	rewrites
 cx:freq-cx:33	誤解しないでやって。	오해하지 말아 줘.	fix	rewrites
 cx:freq-cx:33	誤解しないでやってよ。	오해하지 말아 줘.	fix	rewrites

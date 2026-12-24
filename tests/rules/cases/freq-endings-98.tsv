@@ -7,7 +7,7 @@ cx:nan-noda:20	何なのだ	has:뭐야	fix	rewrites
 cx:nan-noda:10	なんなのですか？	has:뭐	keep	rewrites
 cx:nan-noda:10	何なのだろう、この顔は。	has:뭘까	keep	rewrites
 cx:tasou-ni:10	何か言いたそうにしていた。	has:말하고 싶은 듯이	fix	rewrites
-cx:tasou-ni:10	白崎が喋りたそうにしている。	has:말하고 싶은 듯이	fix	rewrites
+cx:tasou-ni:10	藤田が喋りたそうにしている。	has:말하고 싶은 듯이	fix	rewrites
 cx:tasou-ni:10	彼女は帰りたそうにしている。	has:돌아가고 싶은 듯이	fix	rewrites
 cx:tasou-ni:10	猫が外に出たそうにしている。	has:나가고 싶은 듯이	keep	rewrites
 cx:tasou-ni:10	くすぐったそうに笑う。	has:낯간지러운 듯이	keep	rewrites
@@ -50,7 +50,7 @@ dict:freq-endings-98	いくら丼を食べた。	has:연어알 덮밥	keep	looku
 -	他の人間より突出して秀でている	lacks:내미고	keep	lookup
 -	言いかねる。	has:말하기 곤란하다	fix	lookup
 -	スカートが短いので目のやり場に困る。	has:곤란하다	fix	lookup
--	返答に困る千莉がかわいかった。	has:곤란한 천리	fix	lookup
+-	返答に困る由佳がかわいかった。	has:곤란한 유카	fix	lookup
 -	同性じゃないと話しにくいこともある	has:거북한 일	keep	lookup
 -	足手まといだ。	has:방해가 된다	fix	lookup
 -	何よ、アタシが足手まといだって言うの？	has:방해가 된다고	fix	lookup

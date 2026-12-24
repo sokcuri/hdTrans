@@ -24,7 +24,7 @@ cx:without:17	なしでいい	!rule:cx:without:17	keep	rewrites
 cx:without:50	あのギアなし男を	has:기어 없는	fix	rewrites
 cx:without:50	訳あり物件	사연 있는 물건	fix	rewrites
 cx:without:50	問題なし	문제 없음	keep	rewrites
-cx:without:60	水着なしの桜庭は助けられない	수영복 없는 사쿠라바는 도울 수 없다	fix	rewrites
+cx:without:60	水着なしの岡本は助けられない	수영복 없는 오카모토는 도울 수 없다	fix	rewrites
 cx:without:60	ただの節操なしのスケベ野郎だ！！	그냥 절조 없는 색골 놈이야!!	fix	rewrites
 cx:without:60	訳ありの品	사연 있는 물건	fix	rewrites
 cx:without:60	文句無しの神ゲー	!rule:cx:without:60	keep	rewrites

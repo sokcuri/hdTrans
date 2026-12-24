@@ -21,7 +21,7 @@ cx:yo-intent:20	「だめでしょうそんなことしちゃ！　ほんとに�
 cx:yo-intent:15	「……煙に乗って母星に帰るよ」	「……연기를 타 모성에 돌아갈게」	fix	rewrites
 cx:yo-intent:20	「誰が泣いてたって？　適当言うんじゃないよ、ブチコロスよ」	「누가 울고 있었다고? 적당 말하지 않아, 확 죽일 거야」	fix	rewrites
 cx:yo-intent:20	「う、受かったら、ずっと『大島』って呼ぶよ……」	「하, 합격하면, 계속 『오오시마』라고 부를 거야……」	fix	rewrites
-cx:yo-intent:20	「セリカを放してっ、先生たち呼ぶよ！」	「세리카를 놓아, 선생님들 부를 거야!」	fix	rewrites
+cx:yo-intent:20	「ユリカを放してっ、先生たち呼ぶよ！」	「유리카를 놓아, 선생님들 부를 거야!」	fix	rewrites
 cx:yo-intent:15	「僕も、もう帰るよ。	「나도, 이제 돌아갈게.	fix	rewrites
 cx:yo-intent:15	え…。 とにかく帰るよ。	어…. 어쨌든 돌아갈게.	fix	rewrites
 cx:yo-intent:15	これからすぐ送って帰るよ。	지금부터 바로 보내 돌아갈게.	fix	rewrites

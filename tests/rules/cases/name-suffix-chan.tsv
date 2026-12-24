@@ -12,7 +12,7 @@ cx:chan-kin:10	赤ちゃんが泣いている。	아기가 울고 있다.	keep	r
 cx:chan-kin:20	ちゃんと閉まっているならとりあえず落ち着け	lacks:짱	fix	rewrites
 cx:chan-kin:20	「あのね、千莉ちゃん」	has:짱	keep	rewrites
 compose:name-suffix-space	那珂ちゃんお仕事続けるよ。	has:짱 일	fix	compose
-compose:name-suffix-space	「わーい、筧さん大好きっ」	「와아, 카케이 씨 너무 좋아」	fix	compose
+compose:name-suffix-space	「わーい、堤さん大好きっ」	「와아, 츠츠미 씨 너무 좋아」	fix	compose
 compose:name-suffix-space	ミドリさん即レス	미도리 씨 즉답	fix	compose
 compose:name-suffix-space	「みいちゃんおはよー」	「미이짱 안녕~」	fix	compose
 compose:name-suffix-space	ポポちゃん@GOLDEN_is_GOD☆	포포짱@GOLDEN_is_GOD☆	keep	compose

@@ -1,6 +1,6 @@
 # 규칙: LEX-8172
 rule	input	expected	kind	layer
-phrase:tsu-wake	「つーわけで、小太刀、一緒に弁解を頼む」	「그런 이유로, 작은 칼, 함께 변명을 부탁해」	fix	fixed
+phrase:tsu-wake	「つーわけで、長谷川、一緒に弁解を頼む」	「그런 이유로, 하세가와, 함께 변명을 부탁해」	fix	fixed
 phrase:tsu-wake	つうわけで、よろしく	그런 이유로, 잘 부탁드립니다	fix	fixed
 phrase:tsu-wake	つーことで、解散	그런 이유로, 해산	fix	fixed
 phrase:tsu-wake	つーか、なんで	그보다, 왜	keep	fixed

@@ -1,6 +1,6 @@
 # 규칙: LEX-31
 rule	input	expected	kind	layer
-sound:end-row-after-particle	ラピスがぴょんぴょんと反復横跳びのような仕草をする。	has:폴짝폴짝	keep	sound
+sound:end-row-after-particle	アリスがぴょんぴょんと反復横跳びのような仕草をする。	has:폴짝폴짝	keep	sound
 sound:end-row-after-particle	またキツネ耳がぴょこぴょこする。	또 여우 귀가 깡충깡충한다.	keep	sound
 sound:end-row-after-particle	うさぎがぴょんと跳ねた。	토끼가 폴짝 뛰었다.	fix	sound
 sound:end-row-after-particle	彼はぴょんと飛んだ。	그는 폴짝 날았다.	fix	sound

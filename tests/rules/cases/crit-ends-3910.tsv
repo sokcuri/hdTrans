@@ -1,6 +1,6 @@
 # 규칙: GRM-3910, GRM-3911, LEX-4809
 rule	input	expected	kind	layer
-cx:meaning-flips-1:190	「ここで、御園らしき人物を見かけたって噂を聞いたんだ」	「여기서, 미소노 같은 인물을 보았다는 소문을 들은 거야」	fix	rewrites
+cx:meaning-flips-1:190	「ここで、吉野らしき人物を見かけたって噂を聞いたんだ」	「여기서, 요시노 같은 인물을 보았다는 소문을 들은 거야」	fix	rewrites
 cx:meaning-flips-1:190	最近、甲州の金がよく採れるようになったって噂を聞いたのよ。	최근, 코우슈우의 돈이 잘 얻게 되었다는 소문을 들었어.	fix	rewrites
 cx:meaning-flips-1:190	見かけたって分からない	봐도 모른다	keep	rewrites
 cx:meaning-flips-1:192	なにが私に起ころうと	뭐가 나에게 일어나든	fix	rewrites

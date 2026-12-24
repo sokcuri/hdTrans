@@ -23,7 +23,7 @@ compose:sound-before-comma	っと！………お、誰かが下に来るぞ。	h
 compose:sound-before-comma	「あ、と……お、起きた？」	has:……이, 일어났어	fix	compose
 compose:sound-before-comma	≪び、びっくりしたー。≫	has:≪비, 놀랐어	fix	compose
 compose:sound-before-comma	そう言って、ぽ、と頬を紅潮させる。	has:, 포, 	fix	compose
-compose:sound-before-comma	がばり、と御園が身体を起こした。	lacks:리,	keep	compose
+compose:sound-before-comma	がばり、と水野が身体を起こした。	lacks:리,	keep	compose
 compose:sound-before-comma	がばり、起き上がった。	벌떡, 일어났다.	keep	compose
 compose:sound-before-comma	「[・]人[・]間[・]な[・]ら[・]ば、ね」	lacks:바,	keep	compose
 compose:sound-before-comma	司令官！新しい艦娘が…あ、はい！	has:…아, 네	fix	compose
@@ -84,11 +84,11 @@ pre-select:unplaced-run-after-noun	昨日ぱんにゃを見た	어제 판냐를 
 pre-select:unplaced-doubled-sound	わふわふした顔をしている。	has:와후와후	fix	pre-select
 pre-select:unplaced-doubled-sound	「私の耳をもふもふするのはやめていただけませんか、くすぐったいので。」	has:모후모후	fix	pre-select
 pre-select:unplaced-doubled-sound	《フフフッ ほどほどに あっぱれ あっぱれ》	has:앗파레	fix	pre-select
-pre-select:unplaced-run-after-noun	高峰ばりに手を合わす。	lacks:바리	keep	pre-select
-pre-select:unplaced-run-after-noun	スポーツ飲料のＣＭばりの爽やかさで、小太刀が立ち去った。	lacks:바리	keep	pre-select
+pre-select:unplaced-run-after-noun	高木ばりに手を合わす。	lacks:바리	keep	pre-select
+pre-select:unplaced-run-after-noun	スポーツ飲料のＣＭばりの爽やかさで、長谷川が立ち去った。	lacks:바리	keep	pre-select
 pre-select:unplaced-run-after-noun	視線を走らす。	lacks:라스	keep	pre-select
 pre-select:unplaced-run-after-noun	新参はROMってろ	lacks:테로	keep	pre-select
-pre-select:unplaced-run-after-noun	「まったく……ほら、美冬んちに行くわよっ！！」	lacks:치에	keep	pre-select
+pre-select:unplaced-run-after-noun	「まったく……ほら、美春んちに行くわよっ！！」	lacks:치에	keep	pre-select
 pre-select:unplaced-run-after-noun	あんなに朝食べたのにもうお腹がすいてきちゃった。	lacks:베타	keep	pre-select
 pre-select:unplaced-run-after-noun	お前の為す術 全てが お前には視えぬのだな。	lacks:에누	keep	pre-select
 pre-select:unplaced-run-after-noun	「日本語ペラペラって条件付ければ？」	lacks:레바	keep	pre-select

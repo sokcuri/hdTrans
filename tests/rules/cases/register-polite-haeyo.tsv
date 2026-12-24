@@ -12,7 +12,7 @@ register:REG-25	「え、と……俺、走ってました？」	has:달리고 �
 register:REG-25	「なんだか気を遣わせてしまってすみません」	has:미안해요」	fix	register
 register:REG-25	「あれは、爆弾処理班が必要なくらい危険なものなんです」	has:위험한 거예요」	fix	register
 register:REG-25	「嫌そうに見えましたか？」	has:보였어요?」	fix	register
-register:REG-25	「模擬戦でセリカにも勝ちました！」	has:이겼어요!」	fix	register
+register:REG-25	「模擬戦でカオリにも勝ちました！」	has:이겼어요!」	fix	register
 register:REG-25	「昨日は行きませんでした」	has:않았어요」	fix	register
 register:REG-25	「それは知りませんでした」	has:몰랐어요」	fix	register
 register:REG-25	「保安官が本業です。外交官は副業ですね」	has:본업이에요.	fix	register
@@ -95,7 +95,7 @@ register:REG-25	「あ、鈴木さんの分のお茶を忘れてしまいまし�
 register:REG-25	「電波って言われてしまいました」	「전파라는 말을 들어버렸어요」	fix	register
 register:REG-25	「言っちゃいました」	「말해버렸어요」	fix	register
 register:REG-25	「でも、負けてしまいました」	「하지만, 져버렸어요」	fix	register
-register:REG-25	「京太郎さん、お昼は食べちゃいました？」	「교타로 씨, 점심은 먹어버렸어요?」	fix	register
+register:REG-25	「健太郎さん、お昼は食べちゃいました？」	「켄타로 씨, 점심은 먹어버렸어요?」	fix	register
 register:REG-25	「途中で転んじゃいました」	「도중에 넘어져버렸어요」	fix	register
 register:REG-25	「すごく暑くなっちゃいました」	「정말 더워져버렸어요」	fix	register
 register:REG-25	「すっかり遅くなっちゃいましたね」	lacks:버렸습니다	fix	register
