@@ -259,12 +259,11 @@ if(NOT EMSCRIPTEN)
         add_test(NAME cli.propose-names COMMAND sh "${CMAKE_CURRENT_SOURCE_DIR}/tests/propose_names.sh" "$<TARGET_FILE:hdtrans_cli>"
             "${CMAKE_CURRENT_SOURCE_DIR}/dicts")
         add_test(NAME tools.selfbase COMMAND sh "${CMAKE_CURRENT_SOURCE_DIR}/tests/selfbase.sh" "$<TARGET_FILE:hdtrans_cli>")
-        add_test(NAME dicts.ids COMMAND sh "${CMAKE_CURRENT_SOURCE_DIR}/tests/dict_ids.sh" "${CMAKE_CURRENT_SOURCE_DIR}/dicts")
         find_program(HDTRANS_PYTHON python3)
         if(HDTRANS_PYTHON)
             foreach(tool union-tsv accept-cases chrf rule-ids verdicts count-class hygiene pass-mutation
                     construction-cases audit blind new-pairs perf-budget perf-base fuzz variants nn-rows
-                    kana-spelling affected sets judge-packet spec-ids)
+                    kana-spelling affected sets judge-packet spec-ids row-ids case-expect)
                 add_test(NAME tools.${tool} COMMAND "${HDTRANS_PYTHON}" -I
                     "${CMAKE_CURRENT_SOURCE_DIR}/tools/${tool}.py" --self-test)
             endforeach()
@@ -275,6 +274,10 @@ if(NOT EMSCRIPTEN)
                 "$<TARGET_FILE:hdtrans_cli>")
             add_test(NAME tools.check-fix COMMAND sh "${CMAKE_CURRENT_SOURCE_DIR}/tests/check-fix.sh"
                 "$<TARGET_FILE:hdtrans_cli>")
+            # Every id of the dictionaries and builtin tables names one row, and no row is there twice, but
+            # for the allowance (tools/row-ids-allowance.tsv).
+            add_test(NAME dicts.ids COMMAND "${HDTRANS_PYTHON}" -I
+                "${CMAKE_CURRENT_SOURCE_DIR}/tools/row-ids.py" --check "${CMAKE_CURRENT_SOURCE_DIR}")
             # Every noun row that does not read as a bare noun has gram Nn or an allowance (tools/nn-allowance.tsv).
             add_test(NAME dicts.nn-rows COMMAND "${HDTRANS_PYTHON}" -I
                 "${CMAKE_CURRENT_SOURCE_DIR}/tools/nn-rows.py" --check)
@@ -294,6 +297,10 @@ if(NOT EMSCRIPTEN)
             # Every rule id has one section in spec/, and the case files name only ids that have one.
             add_test(NAME spec.ids COMMAND "${HDTRANS_PYTHON}" -I
                 "${CMAKE_CURRENT_SOURCE_DIR}/tools/spec-ids.py" --check "${CMAKE_CURRENT_SOURCE_DIR}")
+            # No fix or keep rule case expects Japanese, a dictionary code, doubled spaces or nothing, but for
+            # the allowance (tools/case-expect-allowance.tsv).
+            add_test(NAME rules.expectations COMMAND "${HDTRANS_PYTHON}" -I
+                "${CMAKE_CURRENT_SOURCE_DIR}/tools/case-expect.py" --check "${CMAKE_CURRENT_SOURCE_DIR}")
             # Every row of the construction table has a fix and a keep rule case.
             add_test(NAME rules.constructions COMMAND "${HDTRANS_PYTHON}" -I
                 "${CMAKE_CURRENT_SOURCE_DIR}/tools/construction-cases.py" --check)

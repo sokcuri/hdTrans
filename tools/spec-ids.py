@@ -6,11 +6,14 @@
 
 A rule id is the first word of a `## ` heading in spec/*.md that looks like AREA-NUMBER
 (GRM-3910, LEX-4809). Two headings with the same id fail: parallel branches that took the
-same number need one of them renumbered. A case file under tests/rules/ names the ids it tests
+same number need one of them renumbered. A `## ` heading that starts with an id but is not
+`## ID title` (`## GRM-1: title`) fails, since its id would go unread. A case file under tests/rules/ names the ids it tests
 in a `# 규칙:` line (ids separated by commas or spaces); an id there with no section fails.
 Each problem prints as `path:line: message`.
 Exit: 0 clean, 1 problems, 2 invalid arguments.
 """
+import contextlib
+import io
 import os
 import re
 import sys
@@ -18,11 +21,12 @@ import tempfile
 
 ID = re.compile(r"^[A-Z]+-\d+$")
 HEADING = re.compile(r"^## ([A-Z]+-\d+)(?=\s|$)")
+NEAR = re.compile(r"^##\s*\[?[A-Za-z]+-\d+")
 CASES = re.compile(r"^#\s*규칙:\s*(.*)$")
 
 
-def spec_ids(root):
-    """The rule ids of the spec headings: id -> [(path, line)]."""
+def spec_ids(root, problems=None):
+    """The rule ids of the spec headings: id -> [(path, line)]; adds the headings not read to problems."""
     ids = {}
     spec = os.path.join(root, "spec")
     for name in sorted(os.listdir(spec)):
@@ -34,6 +38,8 @@ def spec_ids(root):
                 m = HEADING.match(line)
                 if m:
                     ids.setdefault(m.group(1), []).append((os.path.relpath(path, root), n))
+                elif problems is not None and NEAR.match(line):
+                    problems.append(f"{os.path.relpath(path, root)}:{n}: not a `## ID title` heading: {line.strip()}")
     return ids
 
 
@@ -61,7 +67,7 @@ def case_refs(root):
 
 def check(root):
     problems = []
-    ids = spec_ids(root)
+    ids = spec_ids(root, problems)
     for rid, places in sorted(ids.items()):
         if len(places) > 1:
             first = f"{places[0][0]}:{places[0][1]}"
@@ -91,6 +97,22 @@ def self_test():
         got = check(root)
         assert got == ["spec/b.md:3: GRM-1 is already the heading at spec/a.md:3",
                        "tests/rules/cases/y.tsv:1: LEX-9 has no section in spec/"], got
+
+        def status():
+            with contextlib.redirect_stdout(io.StringIO()):
+                return main(["spec-ids.py", "--check", root])
+
+        assert status() == 1
+        # The same heading twice in one file, and headings whose id would go unread.
+        os.remove(os.path.join(root, "tests/rules/cases/y.tsv"))
+        write("spec/b.md", "## LEX-3 three\n\n## LEX-3 three\n")
+        assert check(root) == ["spec/b.md:3: LEX-3 is already the heading at spec/b.md:1"], check(root)
+        assert status() == 1
+        write("spec/b.md", "## LEX-3 three\n##GRM-1 a\n## GRM-1: b\n")
+        assert check(root) == ["spec/b.md:2: not a `## ID title` heading: ##GRM-1 a",
+                               "spec/b.md:3: not a `## ID title` heading: ## GRM-1: b"], check(root)
+        write("spec/b.md", "## LEX-3 three\n")
+        assert status() == 0
     print("spec-ids self-test: ok")
     return 0
 
