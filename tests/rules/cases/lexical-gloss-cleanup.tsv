@@ -231,13 +231,13 @@ dict:jisjk:244968	出突っ張りの俳優。	전 장면 출연의 배우.	fix	l
 dict:jisjk:244968	出突っ張りを避けた。	전 장면 출연을 피했다.	fix	lookup
 dict:jisjk:244968	舞台で出突っ張りだ。	무대에서 전 장면 출연이다.	fix	lookup
 dict:jisjk:244968	出突っ張りで疲れた。	전 장면 출연으로 지쳤다.	fix	lookup
-dict:jisjk:244977	出突っ張りの配役。	전 장면 출연의 배역.	fix	lookup
-dict:jisjk:244977	出突っ張りは大変だ。	전 장면 출연은 힘들다.	fix	lookup
-dict:jisjk:244977	今回は出突っ張りだ。	이번에는 전 장면 출연이다.	fix	lookup
-dict:jisjk:244977	出突っ張りが続いた。	전 장면 출연이 계속되었다.	fix	lookup
-dict:jisjk:244977	出突っ張りに驚いた。	전 장면 출연에 놀랐다.	fix	lookup
-dict:jisjk:244977	出突っ張りを覚悟した。	전 장면 출연을 각오했다.	fix	lookup
-dict:jisjk:244977	出ずっぱりが続いた。	연속 출연이 계속되었다.	keep	lookup
+dict:jisjk:244968	出突っ張りの配役。	전 장면 출연의 배역.	fix	lookup
+dict:jisjk:244968	出突っ張りは大変だ。	전 장면 출연은 힘들다.	fix	lookup
+dict:jisjk:244968	今回は出突っ張りだ。	이번에는 전 장면 출연이다.	fix	lookup
+dict:jisjk:244968	出突っ張りが続いた。	전 장면 출연이 계속되었다.	fix	lookup
+dict:jisjk:244968	出突っ張りに驚いた。	전 장면 출연에 놀랐다.	fix	lookup
+dict:jisjk:244968	出突っ張りを覚悟した。	전 장면 출연을 각오했다.	fix	lookup
+dict:jisjk:244968	出ずっぱりが続いた。	연속 출연이 계속되었다.	keep	lookup
 dict:jisjk:40414	うぐいすが鳴く。	휘파람새가 운다.	fix	defaults
 dict:jisjk:40414	うぐいすを見た。	휘파람새를 보았다.	fix	defaults
 dict:jisjk:40414	うぐいすが飛ぶ。	휘파람새가 난다.	fix	defaults

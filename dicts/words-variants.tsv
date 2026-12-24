@@ -144,7 +144,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 ジャガ薯	감자	I110	VFdQAL		GN							jisjk:41161
 じゃが薯	감자	I110	VFdQAL		GN							jisjk:41161
 好者	호사가	N110	VHn		GN							jisjk:196568
-好者	호사가	N110	VHn		GN							jisjk:196581
 ズブ濡れ	흠뻑 젖음	I110			GN							jisjk:112011
 漫ろ歩き	산책	N110		Hd	GN							jisjk:200773
 其他	그 외	N110			GN							jisjk:6529
@@ -336,7 +335,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 アフター・ケア	애프터 케어	N110			GN							jisjk:42815
 アフター・ケア	애프터케어	N110			GN							jisjk:42816
 アフターヌーン	애프터눈	N110			GN							jisjk:42820
-アフターヌーン	애프터눈	N110			GN							jisjk:42821
 アフロ・ヘア	아프로 헤어	N110			GN							jisjk:42828
 アフロ・ヘアー	아프로 헤어	N110			GN							jisjk:42828
 アップザイレン	어프자이렌	N110			GN							jisjk:42847
@@ -465,7 +463,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 インテレクチャル	인텔렉츄얼	N110			GN							jisjk:43702
 インディア・ペーパー	인도지	N110			GN							jisjk:157392
 インデアン	인디언	N110	VHn		GN							jisjk:43703
-インデアン	인디언	N110	VHn		GN							jisjk:43704
 インデクス	인덱스	N110			GN							jisjk:43709
 インデキス	인덱스	N110			GN							jisjk:43709
 インドア・スポーツ	실내 스포츠	N110	VRw		GN							jisjk:157425
@@ -475,9 +472,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 インヘルノ	인페르노	N110			GN				xxx llm	1		w:2196
 インフォーマル・ドレス	약식 예복	N110	VCp		GN							jisjk:157462
 インフォーメーション	인포메이션	N110			GN							jisjk:43746
-インフォーメーション	인포메이션	N110			GN							jisjk:43747
 インフォーメーシオン	인포메이션	N110			GN							jisjk:43746
-インフォーメーシオン	인포메이션	N110			GN							jisjk:43747
 インプリメンテイション	임플리멘테이션	N110			IT							jisjk:260210
 インプレメント	인플리맨트	N110			IT							jisjk:260211
 インプロヴィゼーション	즉흥 음악	N110	USoQMU		GN							jisjk:157482
@@ -1544,9 +1539,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 スクランブルド・エッグズ	달걀 볶음	N110	VFd		GN							jisjk:129784
 スクランブルド・エッグズ	스크램블 에그	N110			GN				xxx llm	1		w:5000
 スプリクト	스크립트	N110			GN							jisjk:48830
-スプリクト	스크립트	N110			GN							jisjk:48831
 スクリユー	스크루	N110			GN							jisjk:48835
-スクリユー	스크루	N110			GN							jisjk:48836
 スクリュー・プロペラ	스크루 프로펠러	N110			GN							jisjk:48840
 スクアット	스쿼트	N110			GN							jisjk:48853
 スケート・リンク	스케이트 링크	N110	VRw		GN							jisjk:129794
@@ -3217,7 +3210,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 ラウンド・ナンバー	어림수	N110			GN				xxx llm	1		w:10018
 ラガー・ビール	라거 비어	N110	VFd		GN							jisjk:58774
 ラジェーター	라디에이터	N110			GN							jisjk:58791
-ラジェーター	라디에이터	N110			GN							jisjk:58792
 ラジェーター	라디에이터	N110			GN				xxx llm	1		w:10040
 ラジオ・カー	라디오카	N110			GN							jisjk:58798
 ラジオカーボン・テスト	라디오카본 테스트	N110	UTh		GN							jisjk:135474
@@ -3679,7 +3671,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 引取り人	인수자	I110	VHn		GN							jisjk:80198
 引き数	인수	N110			IT							jisjk:31392
 引卒	인솔	N110			GN							jisjk:31395
-引卒	인솔	N110			GN							jisjk:31396
 飲みまわ	술집을 돌며 마&AE@	M428			GN				llm			w:25857
 飲干	다 마&AE@	M443			GN							jisjk:267713
 飲口	맛	N110			GN							jisjk:257341
@@ -3729,13 +3720,9 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 うそ吐き	거짓말쟁이	N110	VHn		GN							jisjk:88853
 うっ積	울적	N110	UFl		GN							jisjk:203674
 うな丼	장어 덮밥	N110	VFd		GN							jisjk:126994
-うな丼	장어 덮밥	N110	VFd		GN							jisjk:126997
 うなぎ丼	장어 덮밥	N110	VFd		GN							jisjk:126994
-うなぎ丼	장어 덮밥	N110	VFd		GN							jisjk:126997
 鰻どんぶり	장어 덮밥	N110	VFd		GN							jisjk:126994
-鰻どんぶり	장어 덮밥	N110	VFd		GN							jisjk:126997
 鰻どん	장어 덮밥	N110	VFd		GN							jisjk:126994
-鰻どん	장어 덮밥	N110	VFd		GN							jisjk:126997
 馬舎	마구간	N110			GN				llm			w:13266
 雲ゆき	동향	I110			GN							jisjk:105722
 くも助	가마꾼	N110	VHn		GN							jisjk:30295
@@ -3927,7 +3914,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 花燭	화촉	N110	VEI		GN							jisjk:39600
 貨弊	화폐	N110	VMo		GN							jisjk:169247
 霞ケ関	가스미가세키	N110	VPl		GN							jisjk:213241
-霞ケ関	가스미가세키	N110	VPl		GN							jisjk:213242
 にわか仕込み	벼락치기	N110			GN							jisjk:248314
 俄仕込み	벼락치기	N110			GN							jisjk:248314
 にわか成金	벼락 부자	I110			GN							jisjk:77229
@@ -5489,7 +5475,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 のり込	&AR@	M425			GN							jisjk:358123
 のり出	나&AD@	M413			GN							jisjk:93756
 乗上げ	올라&FI@	M417			GN							jisjk:93748
-乗上げ	올라&FI@	M417			GN							jisjk:93749
 乗上げ	좌초&C6@	M417			GN	735	||1 &&3 S-1== "に" D-2== "암초" P-2== "1**"	乗り上げ가 암초로 번역된 명사의 に 뒤에 오면 좌초되다를 고른다. (미발동: rare-word)				jisjk:93750
 乗上げ	올라&AR@	M427			GN				xxx llm	1		w:11253
 乗りおくれ	놓&AO@	M4U7			GN							jisjk:115321
@@ -5654,7 +5639,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 水がめ座	물병 자리	I110			GN							jisjk:101193
 炊飯機	밥솥	I110	VCkVEI		GN							jisjk:86860
 酔払い	술주정꾼	N110	VHn		GN							jisjk:13138
-酔払い	술주정꾼	N110	VHn		GN							jisjk:13139
 酔払	몹시 취&AV@	M420			GN							jisjk:95535
 ずい分	상당히	E300			GN							jisjk:123263
 水水し	싱싱$AB@	H7U0			GN				llm			w:20147
@@ -6237,9 +6221,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 長つづき	지속&C6@	M439			GN							jisjk:82380
 長つづき	오래&A1@	M419	UMe		GN							jisjk:144092
 頂きもの	선물	N110			GN							jisjk:125565
-頂きもの	선물	N110			GN							jisjk:152820
 頂物	선물	N110			GN							jisjk:125565
-頂物	선물	N110			GN							jisjk:152820
 頂だい	&FD@	M449			GN							jisjk:140186
 鳥観	조감	N110			GN							jisjk:33737
 珍らし	드$J5@	H7U0			GN	274	||2 &&6 U+0== "く" P+1== "1**" G+1== "Hd" S+2== "する" P+2== "4**" Y+0= "1게" &&3 U+0== "く" P+1== "4**" Y+0= "1게"	「珍し」가 「く」형으로 동사나 동작명사와 「する」 앞에 오면 어미를 ‘-게’로 바꿔 ‘드물게’를 만든다.				jisjk:5943
@@ -6596,7 +6578,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 浪打際	물가	I110	VPl		GN							jisjk:87512
 浪打ち際	물가	I110	VPl		GN							jisjk:87512
 波乱バンジョー	파란만장	I110			GN							jisjk:87496
-波乱バンジョー	파란만장	I110			GN							jisjk:87498
 バカを見	손해를 &AY@	M427		Pn	GN							jisjk:346703
 ばかを見	손해를 &AY@	M427		Pn	GN							jisjk:346703
 ばか者	바보	N110			GN							w:25941
@@ -7222,7 +7203,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 憂欝症	우울증	N110	QHP		GN							jisjk:155901
 あらん限り	있는 한 전부	N110			GN							jisjk:124952
 あり得べき	있을 수 있는	E0H0			GN							jisjk:147215
-あり得べき	있을 수 있는	E0H0			GN							jisjk:149720
 あり余	남아 &K9@	M418			GN							jisjk:94316
 有りあま	남아 &K9@	M418			GN							jisjk:94316
 あり様	모양	N110			GN							jisjk:30701
@@ -9385,7 +9365,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 ヴァンパイヤ	뱀파이어	N110	VHn		GN							jisjk:341580
 粉灰	골회	N110	VAm		GN							jisjk:182479
 粉灰	잘게 부숨	N110			GN							jisjk:182554
-粉灰	골회	N110	VAm		GN							jisjk:182580
 馬ふん	마분	N110	VBp		GN							jisjk:21214
 馬ふん	말똥	N110			GN				xxx llm	1		w:25929
 馬ぐそ	마분	N110	VBp		GN							jisjk:21214
@@ -9396,7 +9375,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 石コロ	자갈	I110			GN							jisjk:74129
 雌蕋	암꽃술	I110	QAL		GN							jisjk:82158
 字づら	자면	N110	UTs		GN							jisjk:193920
-字づら	자면	N110	UTs		GN							jisjk:194104
 盗汗	식은 땀	N110	VBp		GN							jisjk:36653
 幾たり	몇 사람	N110	VHn		GN							jisjk:17696
 幾歳	몇 년	N110	UMe		GN							jisjk:17690
@@ -10215,9 +10193,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 捨てどころ	버릴 만한 곳	N110	VPl		GN							jisjk:196767
 捨て処	버릴 만한 곳	N110	VPl		GN							jisjk:196767
 ちゃめっ気	장난기	I110			GN							jisjk:85568
-ちゃめっ気	장난기	I110			GN							jisjk:85569
 茶目っけ	장난기	I110			GN							jisjk:85568
-茶目っけ	장난기	I110			GN							jisjk:85569
 茶たく	찻잔 받침	N110			GN							jisjk:35176
 茶どころ	차의 명산지	N110			GN							jisjk:35170
 茶処	차의 명산지	N110			GN							jisjk:35170
@@ -11417,7 +11393,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 くじ運	당첨 운	N110			GN							jisjk:175925
 尖り声	성난 목소리	I110	UHr		GN							jisjk:41338
 雨あい	비가 멎은 사이	N110	UMeVSs		GN							jisjk:124723
-雨あい	비가 멎은 사이	N110	UMeVSs		GN							jisjk:124784
 雨あい	아메마	N130	QCTVPl		GN							jisjk:270650
 雨おおい	덮개	N110	VPe		GN							jisjk:124730
 雨曝し	비맞게 내버려 둠	I110			GN							jisjk:108948
@@ -11465,7 +11440,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 向う意気	경쟁심	I110	UFl		GN							jisjk:88798
 むこう意気	경쟁심	I110	UFl		GN							jisjk:88798
 香々	야채 절임	N110	VFd		GN							jisjk:180153
-香々	야채 절임	N110	VFd		GN							jisjk:180176
 型わく	거푸집	N110	VBlVPe		GN							jisjk:228867
 型どおり	판에 박은 듯함	N110	UTsSFl		GN							jisjk:168635
 掛矢	큰 메	N110	VPe		GN							jisjk:167934
@@ -11628,9 +11602,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 生きのこり	생존	N110			GN							jisjk:8401
 いき残り	생존	N110			GN							jisjk:8401
 なまり節	가다랭이포	N110			GN							jisjk:247386
-なまり節	가다랭이포	N110			GN							jisjk:247390
 生り節	가다랭이포	N110			GN							jisjk:247386
-生り節	가다랭이포	N110			GN							jisjk:247390
 生番	생번	N110	VHn		GN							jisjk:238702
 生蛮	생번	N110	VHn		GN							jisjk:238702
 生麸	밀기울	N110			GN							jisjk:247385
@@ -12236,11 +12208,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 移し変え	바&C3@	M447			GN							jisjk:145794
 移しかえ	바&C3@	M447			GN							jisjk:145794
 枝分れ	분기	N110		Hd	GN							jisjk:162725
-枝分れ	분기	N110		Hd	GN							jisjk:162726
 枝わかれ	분기	N110		Hd	GN							jisjk:162725
-枝わかれ	분기	N110		Hd	GN							jisjk:162726
 肢分かれ	분기	N110		Hd	GN							jisjk:162725
-肢分かれ	분기	N110		Hd	GN							jisjk:162726
 おおい隠	덮어 가&AA@	M433			GN							jisjk:93076
 おおい隠	감&CL@	M443			GN							jisjk:145458
 覆いかく	덮어 가&AA@	M433			GN							jisjk:93076
@@ -12348,7 +12317,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 食事どき	끼니때	N110			GN							w:25820
 職につ	취직을 &AV@	M421			GN							jisjk:122409
 尻つぼみ	아래로 갈수록 좁아짐	N110			GN							jisjk:235817
-尻つぼみ	아래로 갈수록 좁아짐	N110			GN							jisjk:235820
 進退窮ま	진퇴 유곡에 빠&AL@	M428			GN							jisjk:136835
 進退極ま	진퇴 유곡에 빠&AL@	M428			GN							jisjk:136835
 進退谷ま	진퇴 유곡에 빠&AL@	M428			GN							jisjk:136835
@@ -13240,7 +13208,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 御天道さま	태양	N110	VSs		GN							jisjk:165632
 通函	상품 배달 상자	N110			GN							jisjk:37101
 飽く無き	끝없는	E0H0			GN							jisjk:121754
-飽く無き	끝없는	E0H0			GN							jisjk:123401
 あけ烏	새벽 까마귀	N110	UMeVAm		GN							jisjk:124151
 明け烏	새벽 까마귀	N110	UMeVAm		GN							jisjk:124151
 エイジアン	아시안	N110	VPl		GN							jisjk:156982
@@ -13280,7 +13247,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 自由濶達	자유 활달	N110			GN							jisjk:237194
 生々世々	많은 세월	N110	UClUMe		GN							jisjk:235270
 生々流転	생생유전	N110			GN							jisjk:235275
-生々流転	생생유전	N110			GN							jisjk:238575
 おんば日傘	애지중지 키우는 일	N110			GN							jisjk:166417
 無位無冠	무위 무관	N110			GN							jisjk:252901
 野心満満	야심 만만%A1@	G8U0			GN							jisjk:147242
@@ -13458,7 +13424,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 押紙	부전	N110	ULw		GN							jisjk:165329
 顔謝	얼굴에 사정하기	N110			GN							jisjk:115051
 はっ水	발수	N110			GN							jisjk:249772
-はっ水	발수	N110			GN							jisjk:371208
 いても立ってもいられな	안절부절 못$AB@	H7N0			GN							jisjk:121762
 ぶち開け	활짝 열&AA@	M427	VBl		GN							jisjk:143688
 ぶち明け	활짝 열&AA@	M427	VBl		GN							jisjk:143688
@@ -13973,9 +13938,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 何はさて置き	우선	E300			GN							w:11875
 何は扨措き	우선	E300			GN							w:11875
 シッポを巻	꽁무니를 &AC@	M421			GN							jisjk:117472
-シッポを巻	꽁무니를 &AC@	M421			GN							jisjk:121360
 尻尾をま	꽁무니를 &AC@	M421			GN							jisjk:117472
-尻尾をま	꽁무니를 &AC@	M421			GN							jisjk:121360
 活舌	발음 연습	N110			GN							jisjk:39738
 後を絶たな	끊이지를 $D7@	H7U0			GN							jisjk:116948
 後をたたな	끊이지를 $D7@	H7U0			GN							jisjk:116948
@@ -14521,7 +14484,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 パエージャ	파에야	N110	VFd		GN							w:7332
 嗔恚	분노	N110			GN							jisjk:236270
 清白	무	N110	VPt		GN							jisjk:238066
-清白	무	N110	VPt		GN							jisjk:255557
 不幸中のさいわい	불행중의 다행	A9D0			GN							jisjk:341244
 サーガ	사가	N110			GN							jisjk:100478
 御饌津神	곡신	N110	VHn		GN							jisjk:252218
@@ -14669,13 +14631,9 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 のこり少な	얼마 남지 $D7@	H7N0	UMe		GN							jisjk:122298
 コンサルテイション	상담	N110			GN							jisjk:128657
 そっぽ向	외면&AV@	M421			GN							jisjk:117616
-そっぽ向	외면&AV@	M421			GN							jisjk:138023
 ソッポを向	외면&AV@	M421			GN							jisjk:117616
-ソッポを向	외면&AV@	M421			GN							jisjk:138023
 ソッポ向	외면&AV@	M421			GN							jisjk:117616
-ソッポ向	외면&AV@	M421			GN							jisjk:138023
 外方向	외면&AV@	M421			GN							jisjk:117616
-外方向	외면&AV@	M421			GN							jisjk:138023
 掛茶屋	찻집	N110	VBlVFd		GN							jisjk:167906
 摂心	접심	N110	UCl		GN							jisjk:239146
 掛落	가사	N110	UCl		GN							jisjk:229409
@@ -14799,7 +14757,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 かぶり笠	삿갓	N110	VCp		GN							jisjk:229198
 思い遣られ	걱정스&LX@	M427			GN							jisjk:363911
 萬子	만지	N130	VPl		GN							jisjk:221828
-萬子	만지	N130	VPl		GN							jisjk:221829
 萬子	만자	N110			GN							jisjk:230871
 ラジオ・ビーコン	무선 표지	N110	VEl		GN							jisjk:135480
 花筺	꽃바구니	N110			GN							jisjk:249902
@@ -15060,7 +15017,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 ゴルフ・コース	골프 코스	N110	VRwVPl		GN							jisjk:128808
 道草をく	시간낭비를 &AV@	M420			GN							jisjk:118101
 休憩を取	휴식&AV@	M428		Pn	GN							jisjk:342907
-休憩を取	휴식&AV@	M428		Pn	GN							jisjk:342908
 ベビー・フード	이유식	N110	VFd		GN							jisjk:134055
 火蓋をき	시작&C6@	M428			GN							jisjk:117941
 火ぶたをき	시작&C6@	M428			GN							jisjk:117941
@@ -15069,7 +15025,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 潮際河豚	해수어	N110	VAm		GN							jisjk:235204
 青田うり	입도선매	I110			GN							jisjk:86275
 噎び泣き	오열	I110			GN							jisjk:78271
-噎び泣き	오열	I110			GN							jisjk:78272
 力つき	힘이 다&AV@	M427			GN							jisjk:139756
 笑みをたたえ	웃음을 &CA@	M447	SFl		GN							jisjk:146870
 腹がす	헛헛&AV@	M421			GN							w:22404
@@ -15186,9 +15141,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 御祈り	기도	I110			GN				xxx llm	1		w:276
 枯尾花	마른 참억새	N110	VPt		GN							jisjk:229563
 はめ合い	감합	N110		Hd	GN							jisjk:162013
-はめ合い	감합	N110		Hd	GN							jisjk:162014
 嵌め合い	감합	N110		Hd	GN							jisjk:162013
-嵌め合い	감합	N110		Hd	GN							jisjk:162014
 都合の宜し	적당$AB@	H7U0		Pn	GN							jisjk:375122
 気印	미치광이	N110	VHnSFl		GN							jisjk:172208
 き印	미치광이	N110	VHnSFl		GN							jisjk:172208
@@ -17138,7 +17091,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 ナンキン条約	남경 조약	N110			GN							jisjk:247527
 枡組	격자 짜임	N110			GN				llm			w:13109
 月夜見	달	N110	VSsVPl		GN							jisjk:243833
-月夜見	달	N110	VSsVPl		GN							jisjk:243877
 舞立	날아 &E6@	M414			GN							jisjk:92832
 腐食銅板	부식동판	I110	VMa		GN							jisjk:70920
 御灯	등명	N110	UCl	Hd	GN							jisjk:252133
@@ -17295,7 +17247,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 酒皶	주사	N110	UTi		GN							w:24834
 酒皻	주사	N110	UTi		GN							w:24834
 秋ナス	가을 가지	N110	VPtVFd		GN							jisjk:124077
-秋ナス	가을 가지	N110	VPtVFd		GN							jisjk:124080
 ざくろ鼻	주부코	N110	VBp		GN							jisjk:186379
 弓庭	활터	N110	VPl		GN							jisjk:17139
 肥担桶	거름통	I110			GN							jisjk:71587
@@ -17613,7 +17564,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 聖霊会	우란분재	N110	UCl		GN							jisjk:191361
 精霊船	정령주	N110	VBl		GN							jisjk:235502
 春早手	봄에 아주 심하게 부는 바람	N110	VSs		GN							jisjk:250252
-春早手	봄에 아주 세게 부는 바람	N110	VSs		GN							jisjk:250253
+春早手	봄에 아주 세게 부는 바람	N110	VSs		GN							jisjk:250252
 まだら雪	드문드문 내리는 눈	N110	VSs		GN					-1		jisjk:249651
 まだら雪	여기저기 녹아 남은 눈	N110	VSs		GN							jisjk:251758
 はだれ雪	드문드문 내리는 눈	N110	VSs		GN					-1		jisjk:249651
@@ -17843,9 +17794,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 パワー・スペクトル	파워 스펙트럼	N110			GN							jisjk:53927
 パワー・スペクトラム	파워 스펙트럼	N110			GN							jisjk:53927
 ヨシ原	갈대밭	N110	VPl		GN							jisjk:124385
-ヨシ原	갈대밭	N110	VPl		GN							jisjk:124410
 アシ原	갈대밭	N110	VPl		GN							jisjk:124385
-アシ原	갈대밭	N110	VPl		GN							jisjk:124410
 相好をくず	싱글벙글&AV@	M423			GN							jisjk:137963
 仙台萩	콩과의 다년초	N110	VPt		GN							jisjk:239491
 捻くれ者	비뚤어진 사람	N110			GN				llm			w:1046
@@ -17873,7 +17822,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 素破	도둑	N110	VHn		GN							jisjk:238109
 透波	도둑	N110	VHn		GN							jisjk:238109
 閑処	한적한 곳	N110	VPl		GN							jisjk:170354
-閑処	한적한 곳	N110	VPl		GN							jisjk:170430
 聞えよがし	들으라는 듯	I110			GN							jisjk:69279
 聞えよがし	들으라는 듯%A1@	G8U0			GN							jisjk:120068
 田舎味噌	보리누룩으로 만든 된장	N110	VFd		GN							jisjk:126052
@@ -17897,9 +17845,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 ソシアル・ダンス	사교춤	N110	UAr		GN							jisjk:130503
 ソーシャル・ダンス	사교춤	N110	UAr		GN							jisjk:130503
 刷毛塗り	브러시 칠	N110		Hd	GN							jisjk:164238
-刷毛塗り	브러시 칠	N110		Hd	GN							jisjk:164239
 ハケ塗り	브러시 칠	N110		Hd	GN							jisjk:164238
-ハケ塗り	브러시 칠	N110		Hd	GN							jisjk:164239
 ディキンソニア	디킨소니아	N110			GN							w:6158
 うその皮	새빨간 거짓말	N110	UTs		GN							jisjk:126776
 掠奪婚	약탈혼	N110			GN							jisjk:255829
@@ -19251,7 +19197,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 何とも無	아무렇지도 $D7@	E7U0			GN				xxx llm	1		w:11871
 比類無	비할 데 $FA@	H7N0			GN							jisjk:122640
 攻合	서로 공격&AV@	M420	VTw		GN							jisjk:138302
-攻合	서로 공격&AV@	M420	VTw		GN							jisjk:140381
 相掛かり	쌍방이 동시에 공격	N110	VRw		GN							jisjk:226678
 相がかり	쌍방이 동시에 공격	N110	VRw		GN							jisjk:226678
 相掛り	쌍방이 동시에 공격	N110	VRw		GN							jisjk:226678
@@ -19463,9 +19408,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 御悔み	애도의 말	N110			GN				llm			w:248
 捉え方	 파악 방법	N110			GN							jisjk:151507
 杖を突	지팡이를 &HQ@	M421			GN							jisjk:116447
-杖を突	지팡이를 &HQ@	M421			GN							jisjk:140336
 杖を付	지팡이를 &HQ@	M421			GN							jisjk:116447
-杖を付	지팡이를 &HQ@	M421			GN							jisjk:140336
 のろ鹿	노루	N110			GN							w:6866
 獐鹿	노루	N110			GN							w:6866
 食料安全保障	식량 안전 보장	N110			BZ							jisjk:351482
@@ -19567,7 +19510,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 鉦たたき	꽹과리를 침	N110	VRw		GN							jisjk:229094
 買増	더 &AX@	M443			GN							jisjk:351101
 輯録	집록	N110			GN							jisjk:102761
-輯録	집록	N110			GN							jisjk:102762
 言えなくも無	말할 수 없는 것은 아$A3@	H7N0			GN							jisjk:121595
 いえなくも無	말할 수 없는 것은 아$A3@	H7N0			GN							jisjk:121595
 アジ・プロ	선전 선동	N110	UTs		GN							jisjk:42482
@@ -20075,7 +20017,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 筋まき	조파	N110		Hd	GN							jisjk:196663
 条まき	조파	N110		Hd	GN							jisjk:196663
 神漏伎	남자 신들	N110	VHnUCl		GN							jisjk:229333
-神漏伎	남자 신들	N110	VHnUCl		GN							jisjk:229343
 レーゼ・シナリオ	레제 시나리오	N110	UAr		GN							jisjk:135847
 魔法士	마법사	N110	UAq		GN							jisjk:202972
 枯れすすき	마른 억새	N110	VPt		GN							jisjk:169791
@@ -20481,7 +20422,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 舞々虫	달팽이	N110	VAm		GN							jisjk:251539
 舞々蛾	나방	N110	VAm		GN							jisjk:251536
 舞々螺	달팽이	N110	VAm		GN							jisjk:251537
-舞々螺	달팽이	N110	VAm		GN							jisjk:251538
 色色と	다양하게	E300			GN							jisjk:149004
 色色と	여러모로	E300			GN				xxx llm	1		w:22601
 色色とほんとにサンキュー	여러 가지로 정말로 생큐	A9D0			GN							jisjk:264115

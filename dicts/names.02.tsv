@@ -74435,7 +74435,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 藤あけみ	후지 아케미	N130	QPNVHn		GN							names.702122
 藤あや子	후지 아야코	N130	QPNVHn		GN							names.702123
 藤かんな	후지 칸나	N130	QPNVHn		GN							names.702124
-藤かんな	후지 칸나	N130	QPNVHn		GN							names.702125
 藤たまき	후지 다마키	N130	QPNVHn		GN							names.702126
 藤ちょこ	후지쵸코	N130	QPNVHn	Wb	GN							names.702127
 藤ちょこ	후지 초코	N130	QPNVHn		GN							names.702128
@@ -75812,7 +75811,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 藤平光一	도헤이 고이치	N130	QPNVHn		GN							names.703500
 藤平大和	후지히라 야마토	N130	QPNVHn		GN						ふじひらやまと	names.703501
 藤平尚真	후지히라 쇼마	N130	QPNVHn		GN							names.703502
-藤平尚真	후지히라 쇼마	N130	QPNVHn		GN							names.703503
 藤平華乃	후지히라 카노	N130	QPNVHn		GN							names.703504
 藤影せつな	후지카게 세츠나	N130	QPNVHn		GN						ふじかげせつな	names.703505
 藤志郎	토시로	N130	QPNVHn	Wb	GN							names.703506
@@ -87631,7 +87629,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 賢狼	호로	N130	QPNVHn	Wb	GN							names.715535
 賢狼	히로	N130	QPNVHn	Wb	GN							names.715536
 賢狼ホロ	현랑 호로	N130	QPNVHn	Wb	GN							names.715537
-賢狼ホロ	현랑 호로	N130	QPNVHn	Wb	GN							names.715538
 賢王キングバーン	현왕 킹 번	N110			GN						けんおうきんぐばーん	names.715539
 賢王ポロン	현왕 포롱	N130	QPNVHn		GN							names.715540
 賢瑞官カルダーン	현서관 카르단	N130	QPNVHn		GN							names.715541
@@ -111512,7 +111509,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 関西テレビ制作・火曜夜9時枠の連続ドラマ	간사이TV 화요일 밤 9시 드라마	N130	QWK		GN							names.739748
 関西テレビ放送	간사이TV 방송	N130	VGt		GN							names.739749
 関西テレビ放送株式会社	간사이TV 방송	N130	VGt		GN							names.739750
-関西テレビ放送株式会社	간사이TV 방송	N130	VGt		GN							names.739751
 関西パビリオン	간사이 파빌리온	N130	QCTVPl		GN							names.739752
 関西六大学野球連盟	간사이 6대학 야구 연맹	N130	VGt		GN							names.739753
 関西医大	간사이 의대	N130	VGt		GN						かんさいいだい	names.739754
@@ -122879,7 +122875,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 飛梅伝説	비매 전설	N110			GN						とびうめでんせつ	names.751338
 飛機	비행기	N110			GN							names.751339
 飛段	히단	N130	QPNVHn	Wb	GN						ひだん	names.751340
-飛段	히단	N130	QPNVHn	Wb	GN						ひだん	names.751341
 飛水峡信号場	히스이쿄 신호장	N130	QCTVPl		GN							names.751342
 飛永	토비나가	N130	QPNVHn	Wa	GN						とびなが	names.751343
 飛永翼	츠바사 도비나가	N130	QPNVHn		GN							names.751344

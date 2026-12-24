@@ -9,7 +9,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 ブルジョアー	부르주아	N110	VHn		GN			LEX-3220				loanword-gloss-repairs:6
 ブルジョア革命	부르주아 혁명	N110			GN			LEX-3220				loanword-gloss-repairs:7
 ブルゾン	블루종	N110			GN			LEX-3220				loanword-gloss-repairs:8
-ブレンダー	블렌더	N110			GN			LEX-3220				loanword-gloss-repairs:9
 フォリオ	폴리오	N110			GN			LEX-3220				loanword-gloss-repairs:10
 フリークス	프릭스	N110	VHn		GN			LEX-3220				loanword-gloss-repairs:11
 ブルーズ	블루스	N110			GN			LEX-3220				loanword-gloss-repairs:12
@@ -38,7 +37,4 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 ブチロラクトン	부티로락톤	N110			GN			LEX-3220				loanword-gloss-repairs:35
 ブラスリー	브라스리	N110			GN			LEX-3220				loanword-gloss-repairs:36
 ブルーチップスタンプ	블루칩 스탬프	N110			GN			LEX-3220				loanword-gloss-repairs:37
-ブレーンフィットネス	브레인 피트니스	N110	QHP		GN			LEX-3220				loanword-gloss-repairs:38
-ブロックタックル	블록 태클	N110			GN			LEX-3220				loanword-gloss-repairs:39
 ブロードバンド方式	브로드밴드 방식	N110			GN			LEX-3220				loanword-gloss-repairs:40
-プット・オプション付き	풋옵션부	N110			GN			LEX-3220				loanword-gloss-repairs:41
