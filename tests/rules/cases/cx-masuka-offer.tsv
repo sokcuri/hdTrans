@@ -17,7 +17,7 @@ cx:masuka-offer:5	「お茶を召し上がりますか？」	「차를 드시겠
 cx:masuka-offer:5	いかがあそばしますか。	어떻게 하시겠습니까.	fix	rewrites
 cx:masuka-offer:10	「どこに行きますか？」	「어디에 가요?」	keep	rewrites
 cx:masuka-offer:10	「何を食べますか？」	「뭘 먹어요?」	keep	rewrites
-cx:masuka-offer:10	「今の話、堤君はどう思いますか？」	「지금의 이야기, 츠츠미 군은 어떻게 생각해요?」	keep	rewrites
+cx:masuka-offer:10	「今の話、槙君はどう思いますか？」	「지금의 이야기, 마키 군은 어떻게 생각해요?」	keep	rewrites
 cx:masuka-offer:10	「マスター、指示はありますか？」	「마스터, 지시는 있습니까?」	keep	rewrites
 cx:masuka-offer:10	「このメモの暗号、解読できますか？」	「이 메모의 암호, 해독할 수 있어요?」	keep	rewrites
 cx:masuka-offer:10	「その大仕事の内容、教えてもらえますか？」	!rule:cx:masuka-offer:10	keep	rewrites

@@ -1,7 +1,7 @@
 # 규칙: REG-3, REG-12
 rule	input	expected	kind	layer
 register:REG-12	「間に合わない。急げよ」	has:늦어. 서둘러	fix	register
-register:REG-12	「話が進まない。辻、説明してくれ」	has:진행되지 않아.	fix	register
+register:REG-12	「話が進まない。槙、説明してくれ」	has:진행되지 않아.	fix	register
 register:REG-12	「わからない。そこのゲーセンの横の道から出てきたけど」	has:몰라.	fix	register
 register:REG-12	「いいや、ちがう。教官を刺したんだ」	「아니, 아니다. 교관을 찌른 거야」	keep	register
 register:REG-12	「よし、では今日の放課後、全員で北の蔵へ行く。準備を怠るな」	「좋아, 그럼 오늘의 방과 후, 전원이 북쪽의 창고에 간다. 준비를 게을리하지 마」	keep	register

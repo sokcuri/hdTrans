@@ -1,7 +1,7 @@
 # 규칙: LEX-4908
 rule	input	expected	kind	layer
 cx:verb-args-2:10	「あたし、九原さんに聞きたいことがあって」	has:씨에게 묻고 싶은	fix	rewrites
-cx:verb-args-2:10	後でユリカに聞いてくれ。今夜はゆっくり休んで	has:에게 물어	fix	rewrites
+cx:verb-args-2:10	後でミレイに聞いてくれ。今夜はゆっくり休んで	has:에게 물어	fix	rewrites
 cx:verb-args-2:10	先生に聞いたんだよ	has:들었어	keep	rewrites
 cx:verb-args-2:15	「あの……念のため聞きますけど、聞かないっていう選択肢もあるんですか？」	has:만약을 위해 묻는데요	fix	rewrites
 cx:verb-args-2:15	もう一つだけ 念のために聞いておきたいんだけど	has:물어 두고 싶은데	fix	rewrites

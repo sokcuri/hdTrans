@@ -20,16 +20,16 @@ names:person-pair	刀と小太刀を持っていた。	has:작은 칼	keep	looku
 names:person-call	「平野、いい加減仕事に戻れ」	has:히라노	fix	lookup
 names:person-call	「平野、ちょっと手伝ってくれ」	has:히라노	fix	lookup
 names:person-call	「凪、早く来い！」	has:나기	fix	lookup
-names:person-call	「おい、辻、考えて発言しろ」	has:츠지	fix	lookup
+names:person-call	「おい、槙、考えて発言しろ」	has:마키	fix	lookup
 names:person-call	「凪、伏せろっ！」	has:나기	fix	lookup
-names:person-call	「堤、残ってくれ」	has:츠츠미	fix	lookup
+names:person-call	「槙、残ってくれ」	has:마키	fix	lookup
 names:person-call	「千里、待ってください」	has:치사토	fix	lookup
 names:person-call	「まあ、落ち着け平野。俺もこいつの頭の中身はわからない」	has:히라노	fix	lookup
 names:person-call	「戻れ、平野！」	has:히라노	fix	lookup
 names:person-call	「……ち、千里？」	has:치사토	fix	lookup
 names:person-call	「た、高峰？」	has:타카미네	fix	lookup
 names:person-call	およ、提督？睦月、呼んだ？	has:무츠키	fix	lookup
-names:person-call	「堤、今まで読んだ本の数は？」	has:츠츠미	fix	lookup
+names:person-call	「槙、今まで読んだ本の数は？」	has:마키	fix	lookup
 names:person-call	「凪、お茶でも飲むか？　俺が淹れるよ」	has:나기	fix	lookup
 names:person-call	「え、千里？」	has:천리	keep	lookup
 names:person-call	「昼間、何してた？」	has:낮	keep	lookup

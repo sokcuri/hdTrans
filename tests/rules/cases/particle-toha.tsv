@@ -31,7 +31,7 @@ cx:toha:20	大森社長とは彼の別の姿であり、	has:사장이란	keep	r
 cx:toha:20	提督とは、艦隊を指揮する人だ。	lacks:제독이라니	keep	rewrites
 cx:toha:25	「で、その子とはどこまでいったんですか？」	has:아이와는	fix	rewrites
 cx:toha:25	その後七瀬未来とはどうなりました？	has:미래와는	fix	rewrites
-cx:toha:25	通信妨害が続いていて、カズヤとは連絡が取れないでいる。	has:카즈야와는	fix	rewrites
+cx:toha:25	通信妨害が続いていて、タクヤとは連絡が取れないでいる。	has:타쿠야와는	fix	rewrites
 cx:toha:25	合宿の間、ふたりとはいろいろありすぎた。	has:사람과는	fix	rewrites
 cx:toha:25	相方とはどなたですか!?	has:파트너란	keep	rewrites
 cx:toha:25	サメ好きのメイドとは一体何なのか	has:메이드란	keep	rewrites

@@ -28,7 +28,7 @@ normalize:old-imperative	控えい！	삼가라!	keep	normalize
 normalize:old-imperative	本物の宝石を使って作られているから、キラキラと輝いてとってもきれい。	has:예쁘다	keep	normalize
 normalize:old-imperative	私のせい。	내 탓.	keep	normalize
 normalize:old-imperative	誰のせい？	누구의 탓?	keep	normalize
-constraint:ita-before-ndesu	「あ、堤さんいたんですね」	has:있었군요	fix	lookup
+constraint:ita-before-ndesu	「あ、槙さんいたんですね」	has:있었군요	fix	lookup
 constraint:ita-before-ndesu	司令官、まだここにいたんですね。	has:여기에 있었군요	fix	lookup
 constraint:ita-before-ndesu	駅にいたんじゃね？	has:있던 거 아니야	fix	lookup
 constraint:ita-before-ndesu	どうして被害者は 夜の9時すぎに現場にいたんでしょうか。	has:있었을까요	fix	lookup

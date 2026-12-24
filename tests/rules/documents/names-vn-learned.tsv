@@ -5,16 +5,16 @@ names:learned-carry	凪がにっこり笑う。\nそして凪の体温が伝わ�
 names:learned-carry	凪がにっこり笑う。\n立ち上がった凪を、後ろから抱く。	has:나기를	fix	fixed
 names:learned-carry	凪がにっこり笑う。\n「今度は凪とさせてくれ」	has:나기와	fix	fixed
 names:learned-carry	凪がにっこり笑う。\n海が凪いでいる。	has:바다가 잔잔	keep	fixed
-names:learned-carry	辻くんの好み、調べてみようよ。\n各々、辻を憎からず思っていた。	has:츠지를	fix	fixed
-names:learned-carry	辻くんの好み、調べてみようよ。\n「しょーがねえな、俺も辻狙いで行くか」	has:츠지	fix	fixed
-names:learned-carry	榊さーん、止めて下さいよ。\n「そうそう、もうすぐ榊由佳だしね」	has:사카키	fix	fixed
-names:learned-carry	辻さん、こっち。\n「全部冗談。辻とはただの隣人、それだけ」	has:츠지	fix	fixed
+names:learned-carry	槙くんの好み、調べてみようよ。\n各々、槙を憎からず思っていた。	has:마키를	fix	fixed
+names:learned-carry	槙くんの好み、調べてみようよ。\n「しょーがねえな、俺も槙狙いで行くか」	has:마키	fix	fixed
+names:learned-carry	槙さーん、止めて下さいよ。\n「そうそう、もうすぐ槙由佳だしね」	has:마키	fix	fixed
+names:learned-carry	槙さん、こっち。\n「全部冗談。槙とはただの隣人、それだけ」	has:마키	fix	fixed
 names:learned-carry	ご機嫌な凪が、くるりと回って俺を見る。\n凪が笑った。	has:나기가, 빙그르	fix	fixed
 names:learned-carry	千里が笑った。\n山を越えて3千里を歩いた。	has:3천리	keep	fixed
-names:learned-kana	榊さん、こっち。\n「さかきさんっ、だめっ」	has:「사카키 씨	fix	fixed
-names:learned-kana	榊さん、こっち。\n「は、はいっ……嬉しいですっ……さかきさんっ」	has:……사카키 씨	fix	fixed
-names:learned-kana	榊さん、こっち。\n「さかきさん……」	has:「사카키 씨	fix	fixed
-names:learned-kana	堤さん、こっち。\n声をかけいさんで行った。	lacks:츠츠미 씨로	keep	fixed
+names:learned-kana	簗さん、こっち。\n「やなさんっ、だめっ」	has:「야나 씨	fix	fixed
+names:learned-kana	簗さん、こっち。\n「は、はいっ……嬉しいですっ……やなさんっ」	has:……야나 씨	fix	fixed
+names:learned-kana	簗さん、こっち。\n「やなさん……」	has:「야나 씨	fix	fixed
+names:learned-kana	簗さん、こっち。\nいやなさんぽだ。	has:싫은 산책이다	keep	fixed
 names:learned-kana	やっぱりすごいよ、つぐみは。\nつぐみの手を握る。\n「いや、つぐみらしいと思う」	has:츠구미답다	fix	fixed
 names:learned-kana	やっぱりすごいよ、つぐみは。\nつぐみの手を握る。\n「その時つぐみが考えてたのは、助けようってことだけだった」	has:츠구미가 생각	fix	fixed
 names:learned-kana	やっぱりすごいよ、つぐみは。\nつぐみの手を握る。\n彼は口をつぐみ、黙った。	has:그는 입을 다물	keep	fixed
@@ -23,7 +23,7 @@ names:learned-kana	めぐみさんが来た。\n自然のめぐみに感謝す�
 names:learned-kana	のぞみさんが来た。\n最後ののぞみを捨てない。	has:희망	keep	fixed
 names:name-box	【凪】「今度はあたしの番ね」\n凪が人差し指を立てた。	has:나기가 집게	fix	fixed
 names:name-box	【千里】「おはよう」\n【千里】「行こう」\n千里に言われた。	has:치사토에게	fix	fixed
-names:name-box	【辻】：「おはよう」\n辻は来ないの？	has:츠지는	fix	fixed
+names:name-box	【槙】：「おはよう」\n槙は来ないの？	has:마키는	fix	fixed
 names:learned-carry	空ちゃん、おはよう。\n空は青い。	has:하늘은 푸르	keep	fixed
 names:learned-carry	島さん、おはよう。\n島に渡る船に乗った。	has:섬에	keep	fixed
 names:learned-carry	なぎさちゃん、おはよう。\nなぎさを歩いた。	has:물가를	keep	fixed
@@ -32,7 +32,7 @@ names:name-box	【海】「行こう」\n海に行こう。	has:바다에	keep	f
 names:name-box	【泉】「待って」\n泉の水を飲んだ。	has:샘	keep	fixed
 names:learned-kana	真央さん、どうも。\nまおうさまが来た。	has:마왕	keep	fixed
 names:learned-kana	真央さん、どうも。\nまおうさま、お待ちください。	has:마왕	keep	fixed
-names:learned-kana	由佳さん、おはよう。\nゆかさん、行こう。	has:유카 씨, 가자	fix	fixed
+names:learned-kana	加奈さん、おはよう。\nかなさん、行こう。	has:카나 씨, 가자	fix	fixed
 names:name-box	【幸】「何？」\n幸ちゃん、待って。	has:【사치】	fix	fixed
 names:name-box	【月】「おはよう」\n月が出た。	has:달이	keep	fixed
 names:name-box	【中】「おはよう」\n中に入った。	lacks:나카	keep	fixed

@@ -2,7 +2,7 @@
 rule	input	expected	kind	layer
 cx:kara-suru:20	手足の緩み具合からすると、そんな気がするんだけど……	has:상태로 보면,	fix	rewrites
 cx:kara-suru:20	「まー……美月の性格からすると、ありうるわね」	has:성격으로 보면,	fix	rewrites
-cx:kara-suru:10	「藤田さんからすると、堤さんって、優しい人なんですね」	has:후지타 씨 입장에서 보면,	fix	rewrites
+cx:kara-suru:10	「藤田さんからすると、槙さんって、優しい人なんですね」	has:후지타 씨 입장에서 보면,	fix	rewrites
 cx:kara-suru:20	たしかに、今の話からすると、納得してしまいそうな感じだ。	has:이야기로 보면,	fix	rewrites
 cx:kara-suru:10	「ま……ゆうくんからしてみれば、おばさんだもんね……」	has:군 입장에서 보면,	fix	rewrites
 cx:kara-suru:10	笑い事じゃないだろうけどなｗ本人からしたらｗ	has:본인 입장에서 보면	fix	rewrites

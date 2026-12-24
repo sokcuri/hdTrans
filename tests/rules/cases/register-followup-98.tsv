@@ -24,7 +24,7 @@ register:REG-43	「選挙では、ご迷惑をおかけしました」	「선거
 register:REG-43	「ご心配をおかけしました」	「걱정을 끼쳤습니다」	fix	register
 register:REG-43	「ご説明しました」	「설명했습니다」	fix	register
 register:REG-43	「ご連絡しました」	「연락했습니다」	fix	register
-register:REG-43	「ふふふ、そんな堤さんのためにナイスなものをご用意しました」	has:준비했습니다」	fix	register
+register:REG-43	「ふふふ、そんな槙さんのためにナイスなものをご用意しました」	has:준비했습니다」	fix	register
 register:REG-43	「私もご一緒してもいいですか？」	has:괜찮습니까?」	fix	register
 register:REG-43	「ええ。お騒がせしました」	「네. 시끄럽게 했습니다」	fix	register
 register:REG-43	「お知らせしました」	「알렸습니다」	fix	register
@@ -84,12 +84,12 @@ register:REG-45	「犯人なんです」	「범인이에요」	keep	register
 register:REG-45	彼が犯人なのです。	그가 범인인 겁니다.	keep	register
 register:REG-45	「彼が犯人なのです。逃げましょう」	「그가 범인인 겁니다. 도망칩시다」	keep	register
 register:REG-45	「指先が震えて、うまく動かないんです。それに」	has:움직이지 않아요. 게다가」	keep	register
-register:REG-45	「でも、どうして堤先輩なのかと聞かれても答えられません」	has:대답할 수 없어요」	keep	register
+register:REG-45	「でも、どうして槙先輩なのかと聞かれても答えられません」	has:대답할 수 없어요」	keep	register
 register:REG-46	「えへへ、買っちゃいました♪」	「에헤헤, 사버렸어요♪」	fix	register
 register:REG-46	「楽しかったです♪」	「즐거웠어요♪」	fix	register
 register:REG-46	「正解でーす♪」	「정답이에요~♪」	fix	register
 register:REG-46	「気のせいです♪」	「기분 탓이에요♪」	fix	register
-register:REG-46	「もちろんです、堤さん♪」	has:물론이에요, 츠츠미 씨♪」	fix	register
+register:REG-46	「もちろんです、槙さん♪」	has:물론이에요, 마키 씨♪」	fix	register
 register:REG-46	「到着でーす♪」	「도착이에요~♪」	fix	register
 register:REG-46	「大好きです♥」	「정말 좋아해요♥」	fix	register
 register:REG-46	「えへへ、アリス助かった♪」	「에헤헤, 앨리스 살았다♪」	keep	register

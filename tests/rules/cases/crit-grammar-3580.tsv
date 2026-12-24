@@ -80,7 +80,7 @@ cx:crit-fixes-1:125	寒いと思う。	!rule:cx:crit-fixes-1:125	keep	rewrites
 voice:shorter-te	後ろから掴まれて、動けない。	뒤에서 잡혀, 움직일 수 없다.	fix	voice
 voice:shorter-te	鎖に繋がれて、動けない。	쇠사슬에 연결되어, 움직일 수 없다.	fix	voice
 voice:shorter-te	エルはここにいない。だが、今日まで一緒に戦ってきた。忌々しいＰｅＴＳという呪いで繋がれたまま。	has:저주로 연결된 채로	fix	voice
-voice:shorter-te	「堤さんと繋がれたから……」	「츠츠미 씨와 연결될 수 있었으니까……」	keep	voice
+voice:shorter-te	「槙さんと繋がれたから……」	「마키 씨와 연결될 수 있었으니까……」	keep	voice
 voice:shorter-te	佐藤さんと繋がれて嬉しい。	사토 씨와 연결될 수 있어서 기쁘다.	keep	voice
 voice:shorter-te	手すりに掴まれても怖い。	난간에 매달릴 수 있어도 무섭다.	keep	voice
 voice:shorter-te	リビングを出ようとすると、腕を掴まれた。	거실을 나오려고 하자, 팔을 잡혔다.	keep	voice

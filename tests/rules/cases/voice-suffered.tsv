@@ -28,7 +28,7 @@ pack:clause-patterns:35930	部長は東京へ行かれた。	has:가셨다	keep	
 pack:clause-patterns:35930	親に死なれた。	has:돌아가셨다	keep	voice
 pack:clause-patterns:35930	子供を泣かせた。	has:아이를 울렸다	keep	voice
 pack:clause-patterns:35930	明日は来られる？	has:올 수 있어	keep	voice
-grammar:voice-lexical-undergone	「イク……イっちゃうよぅ……っ、堤さんに掻き回されて、美香に、見られながら……っ」	has:보여지면서	fix	voice
+grammar:voice-lexical-undergone	「イク……イっちゃうよぅ……っ、槙さんに掻き回されて、由佳に、見られながら……っ」	has:보여지면서	fix	voice
 grammar:voice-lexical-undergone	見られながら食べるのは嫌だ。	lacks:볼 수	fix	voice
 grammar:voice-lexical-undergone	膣に指を入れられたまま、つぐみは首を振る。	lacks:넣을 수	fix	voice
 grammar:voice-lexical-undergone	「だって、目的を伏せられたまま連れてこられたのが撮影スタジオみたいな部屋で」	has:덮인 채로	fix	voice

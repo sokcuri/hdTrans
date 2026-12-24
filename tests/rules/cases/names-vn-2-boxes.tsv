@@ -10,8 +10,8 @@ names:name-box	【采】「……も、……もう駄目………、」	has:【
 names:name-box	【月】「おはよう」	has:【츠키】	fix	lookup
 names:name-box	【花】「きれい」	has:【하나】	fix	lookup
 names:name-box	【衣更】「みたいです」	lacks:의갱	fix	lookup
-names:name-box	【芽衣】「ええと……ええと……」	has:【메이】	fix	lookup
-names:name-box	【若菜】「あー……うん……」	has:【와카나】	fix	lookup
+names:name-box	【瑚衣】「ええと……ええと……」	has:【고이】	fix	lookup
+names:name-box	【紗菜】「あー……うん……」	has:【사나】	fix	lookup
 names:name-box	【陽高】「そうか」	lacks:양고	fix	lookup
 names:name-box	【鉄平】「おう、話はついたがーー？」	has:【텟페이】	fix	lookup
 names:name-box	【幸】ねえ、待って	lacks:사치	keep	lookup

@@ -3,7 +3,7 @@ rule	input	expected	kind	layer
 names:speaking-topic	しかし白木は思う。	하지만 시라키는 생각한다.	fix	names
 names:speaking-topic	たぶん、千里は本気でそう思ってるんだろう。	아마, 치사토는 진심으로 그렇게 생각하는 걸까.	fix	names
 names:speaking-topic	「平野も言っていた通り、外を歩くと目に付く」	「히라노도 말해 있었던 대로, 밖을 걸으면 눈에 띄어」	fix	names
-names:speaking-topic	「石川もこう言っている。	「이시카와도 이렇게 말한다.	fix	names
+names:speaking-topic	「利根川もこう言っている。	「토네가와도 이렇게 말한다.	fix	names
 names:speaking-topic	羽入ははっきり言った。	하뉴는 분명히 말했다.	fix	names
 names:speaking-topic	昼間も言われたことだけど、改めてメールをくれるとちょっと嬉しい。	lacks:히루마	keep	names
 names:speaking-topic	「昼間も言ったけど、俺、青海さんのこと、そういう目で見てないから」	lacks:히루마	keep	names

@@ -102,7 +102,7 @@ normalize:kansai-mau	被害が出てまうよ？	has:나와버려	fix	normalize
 normalize:kansai-mau	あの膜張ってまうやんけ。	has:펴버리잖아	fix	normalize
 normalize:kansai-mau	来てまったな。	has:와버렸	fix	normalize
 normalize:character-tic	みんなのよさを知る。	lacks:모두의 거	keep	normalize
-normalize:western-no-end	「堤くんね。これからもよろしく」	has:츠츠미 군	keep	normalize
+normalize:western-no-end	「槙くんね。これからもよろしく」	has:마키 군	keep	normalize
 normalize:western-no-end	「そう、ゆうくんよ」	has:군	keep	normalize
 normalize:western-no-end	「……ホントにペコジマくんね」	has:페코지마 군	keep	normalize
 normalize:kansai-ya-past	ほんまやったんか。	has:진짜였	fix	normalize
