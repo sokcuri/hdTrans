@@ -39,7 +39,7 @@ std::string_view WithoutLengthening(std::string_view k) {
 
 bool IsKana(char32_t r) { return IsHiraganaRune(r) || IsKatakanaRune(r) || r == U'～'; }
 
-bool In(char32_t r, std::u32string_view set) { return set.find(r) != std::u32string_view::npos; }
+bool In(char32_t r, std::u32string_view set) { return text::OneOf(r, set); }
 
 // Whether character p starts an utterance: the start of the text, or after an opening or closing
 // bracket, a sentence end, a comma, a dash or a heart, spaces before p skipped.

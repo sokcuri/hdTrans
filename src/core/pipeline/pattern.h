@@ -74,7 +74,7 @@ std::string Cat(std::initializer_list<std::string_view> parts);
 
 inline text::Rune At(std::string_view s, size_t pos) { return text::DecodeRune(s.substr(pos)); }
 
-inline bool In(char32_t c, std::u32string_view set) { return set.find(c) != std::u32string_view::npos; }
+inline bool In(char32_t c, std::u32string_view set) { return text::OneOf(c, set); }
 
 // Advances pos past lit when s continues with it at pos.
 inline bool Lit(std::string_view s, size_t& pos, std::string_view lit) {
