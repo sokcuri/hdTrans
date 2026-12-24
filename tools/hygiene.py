@@ -28,10 +28,10 @@ import tempfile
 
 BUILTIN = {
     "marker": r"^(<<<<<<<|>>>>>>>|=======$)",
-    "abs-path": r"/(Users|home)/[^/\s]+/",
+    "abs-path": r"(?<![\w}])/(Users|home)/[^/\s]+/",
     "middle-dot": r"·",
     "instruction": r"\b(the )?users? (wants?|asked|requested|said|told)\b|\bas (requested|asked|instructed)\b|"
-                   r"사용자(가|의) (요청|지시)|요청(에 따라|대로|하신)|지시(에 따라|대로|하신|한 대로)|"
+                   r"사용자(가|의) (요청|지시)|요청(에 따라|대로|하신)|지시(에 따라(?!라)|대로|하신|한 대로)|"
                    r"\b(per|by) (the )?(instructions?|prompts?)\b",
 }
 
@@ -114,34 +114,40 @@ def git(*args):
     return r.stdout
 
 
+# What the self-test looks for, put together here so that this file holds no hit of its own.
+ASKED = "as " + "requested"
+HOME_PATH = "/Us" + "ers/someone/x"
+
+
 def self_test():
     checks = {k: re.compile(v, re.I) for k, v in BUILTIN.items()}
-    diff = ("+++ b/a.md\n@@ -1,0 +3,3 @@\n+ok line\n+as requested, the rows\n+see /Users/someone/x\n"
+    diff = (f"+++ b/a.md\n@@ -1,0 +3,3 @@\n+ok line\n+{ASKED}, the rows\n+see {HOME_PATH}\n"
             "+++ b/dicts/user.tsv\n@@ -0,0 +1 @@\n+user dictionary rows\n")
     hits = scan_diff(diff, checks)
-    assert hits == ["a.md:4: instruction: as requested, the rows", "a.md:5: abs-path: see /Users/someone/x"], hits
+    assert hits == [f"a.md:4: instruction: {ASKED}, the rows", f"a.md:5: abs-path: see {HOME_PATH}"], hits
+    assert not checks["abs-path"].search("$tmp/home/Library/Caches")
     assert scan_paths(["tools/a.py", "--in", "a b.txt"]) == ["--in: stray-path: added path",
                                                               "a b.txt: stray-path: added path"]
-    table = ["#! layer=words", "# as requested, x", "key\tko\tnote", "as requested\ta\tLEX-1", "b\tc\tas requested",
-             "as requested\td\tn\t// see /home/me/x"]
+    table = ["#! layer=words", f"# {ASKED}, x", "key\tko\tnote", f"{ASKED}\ta\tLEX-1", f"b\tc\t{ASKED}",
+             f"{ASKED}\td\tn\t// see {HOME_PATH}"]
     hits = scan_text("dicts/a.tsv", notes(table), checks)
-    assert hits == ["dicts/a.tsv:2: instruction: # as requested, x", "dicts/a.tsv:5: instruction: as requested",
-                    "dicts/a.tsv:6: abs-path: see /home/me/x"], hits
+    assert hits == [f"dicts/a.tsv:2: instruction: # {ASKED}, x", f"dicts/a.tsv:5: instruction: {ASKED}",
+                    f"dicts/a.tsv:6: abs-path: see {HOME_PATH}"], hits
     here = os.getcwd()
     with tempfile.TemporaryDirectory() as root:
         os.chdir(root)
         try:
             git("init", "-q")
-            for path, data in (("a.md", b"ok\nas requested\n"), ("b.bin", b"\0as requested\n"), ("c.md", b"as requested\n"),
-                               ("third_party/d.md", b"as requested\n")):
+            for path, data in (("a.md", f"ok\n{ASKED}\n"), ("b.bin", f"\0{ASKED}\n"), ("c.md", f"{ASKED}\n"),
+                               ("third_party/d.md", f"{ASKED}\n")):
                 os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
                 with open(path, "wb") as f:
-                    f.write(data)
+                    f.write(data.encode())
             git("add", "a.md", "b.bin", "third_party/d.md")
             hits = scan_tree([], checks)
         finally:
             os.chdir(here)
-    assert hits == ["a.md:2: instruction: as requested"], hits
+    assert hits == [f"a.md:2: instruction: {ASKED}"], hits
     print("self-test ok")
     return 0
 
