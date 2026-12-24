@@ -467,7 +467,13 @@ struct SoundRow {
     // The Korean is in 해요 speech (fourth column haeyo: そうですそうです 맞아요 맞아요), which copies said
     // apart do not take, as said on their own (그렇습니다).
     bool haeyo = false;
+    // What the key and the Korean say of the row's repeats (NoteRepeats).
+    bool abab = false;      // an ono row of a key ABAB with a Korean of two equal blocks (うずうず 근질근질)
+    bool twice = false;     // the key is one unit said twice (UnitKey)
+    size_t repeated = 0;    // the characters of the syllable the key repeats at its end (RepeatedUnit), 0 for none
 };
+// Fills in abab, twice and repeated of a row read from the tables.
+void NoteRepeats(SoundRow& row);
 
 // The rows of the sound lexicon whose key starts with the katakana c, longer keys
 // first, rows of equal length in file order (sound.tsv, then phrases.tsv).

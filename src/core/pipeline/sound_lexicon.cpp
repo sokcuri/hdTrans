@@ -90,6 +90,7 @@ void AddRows(Lexicon& lex, std::string_view file, bool phrases, bool extra) {
                 opts = sp == std::string_view::npos ? std::string_view() : opts.substr(sp + 1);
             }
         }
+        NoteRepeats(row);
         const char32_t first = row.key[0];
         lex[first].push_back(std::move(row));
     }
