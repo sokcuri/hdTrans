@@ -560,6 +560,35 @@ HD_TEST(UserTextSparseOverlay) {
     HD_CHECK_EQ(base.Honorific("さんへ")->target, "씨");
 }
 
+// Keys on both sides of the length the index tells apart, of characters in and past the BMP, by themselves and in an
+// overlay.
+HD_TEST(UserTextKeyLengths) {
+    CodeTable table;
+    const auto repeat = [](std::string_view s, int n) {
+        std::string out;
+        for (int i = 0; i < n; i++) out += s;
+        return out;
+    };
+    std::vector<std::string> keys{"犬", "犬a", "𠮷", "𠮷野"};
+    for (const int n : {2, 9, 10, 11, 12, 40}) keys.push_back(repeat("犬", n));
+    std::vector<UserEntry> entries;
+    for (const std::string& key : keys) entries.push_back(Entry(table, key, "가", "N110", static_cast<int>(entries.size()) + 1));
+    const UserText base(entries);
+    const UserText overlay(base, {Entry(table, "犬犬犬", "나", "N110", 1), Entry(table, repeat("猫", 15), "나", "N110", 2)});
+    const auto lengths = [](const std::vector<const UserEntry*>& found) {
+        std::string s;
+        for (const UserEntry* e : found) s += std::to_string(e->key.size()) + " ";
+        return s;
+    };
+    HD_CHECK_EQ(lengths(base.Search(repeat("犬", 50), LookupMode::General)), "120 36 33 30 27 6 3 ");
+    HD_CHECK_EQ(lengths(base.Search(repeat("犬", 11), LookupMode::General)), "33 30 27 6 3 ");
+    HD_CHECK_EQ(lengths(base.Search("犬a", LookupMode::General)), "4 3 ");
+    HD_CHECK_EQ(lengths(base.Search("𠮷野家", LookupMode::General)), "7 4 ");
+    HD_CHECK_EQ(lengths(base.Search("猫", LookupMode::General)), "");
+    HD_CHECK_EQ(lengths(overlay.Search(repeat("犬", 10), LookupMode::General)), "30 27 9 6 3 ");
+    HD_CHECK_EQ(lengths(overlay.Search(repeat("猫", 16), LookupMode::General)), "45 ");
+}
+
 HD_TEST(SnapshotStrategies) {
     std::vector<File> files;
     files.push_back(MakeFile("base.tsv", kHeader + "犬\t견\tN110\t\t\tGN\t1\n犬小屋\t개집\tN110\t\t\tGN\t2\n"));

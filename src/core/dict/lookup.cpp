@@ -37,17 +37,21 @@ int GobiInfValue(int8_t kind) {
 
 // Candidates linked through child indexes while a lookup orders them.
 struct Pool {
-    std::vector<Candidate> c;
-    std::vector<int> child;
+    struct Node {
+        Candidate c;
+        int child = kNil;
+    };
+    std::vector<Node> nodes;
 
+    Pool() { nodes.reserve(32); }
     int Add(const Candidate& x) {
-        c.push_back(x);
-        child.push_back(kNil);
-        return static_cast<int>(c.size()) - 1;
+        nodes.push_back({x, kNil});
+        return static_cast<int>(nodes.size()) - 1;
     }
-    int8_t Tag(int i) const { return c[static_cast<std::size_t>(i)].codes->part.At(0); }
-    std::size_t SourceLen(int i) const { return c[static_cast<std::size_t>(i)].source.size(); }
-    int& Child(int i) { return child[static_cast<std::size_t>(i)]; }
+    Candidate& At(int i) { return nodes[static_cast<std::size_t>(i)].c; }
+    int8_t Tag(int i) const { return nodes[static_cast<std::size_t>(i)].c.codes->part.At(0); }
+    std::size_t SourceLen(int i) const { return nodes[static_cast<std::size_t>(i)].c.source.size(); }
+    int& Child(int i) { return nodes[static_cast<std::size_t>(i)].child; }
     int Tail(int i) {
         while (Child(i) != kNil) i = Child(i);
         return i;
@@ -86,14 +90,14 @@ int MergeCandidates(Pool& p, int current, int incoming, std::string_view prior) 
         last = x;
     };
     auto markXXX = [&](int x) {
-        Candidate& c = p.c[static_cast<std::size_t>(x)];
+        Candidate& c = p.At(x);
         c.codes = c.codes->withXXX;
     };
     while (current != kNil && incoming != kNil) {
         const int8_t c = p.Tag(current), i = p.Tag(incoming);
         const std::size_t cl = p.SourceLen(current), il = p.SourceLen(incoming);
-        const Candidate& cur = p.c[static_cast<std::size_t>(current)];
-        const Candidate& inc = p.c[static_cast<std::size_t>(incoming)];
+        const Candidate& cur = p.At(current);
+        const Candidate& inc = p.At(incoming);
         if (c < i || (c == i && cl > il)) {
             take(current);
             current = p.Child(current);
@@ -157,9 +161,7 @@ Candidates Snapshot::GetWordInfoImpl(std::string_view text, LookupMode mode, con
     int count = 0;
     base_.Prefixes(query, [&](int k, std::size_t n) {
         std::string_view source = query.substr(0, n);
-        for (const std::string_view sk : kSentinelKeys) {
-            if (source == sk) source = {};
-        }
+        if (std::ranges::find(kSentinelKeys, source) != kSentinelKeys.end()) source = {};
         const Respelling* sp = Place(source);
         int mList = kNil;
         std::array<int, kBucketCount> insertAfter;
@@ -184,13 +186,13 @@ Candidates Snapshot::GetWordInfoImpl(std::string_view text, LookupMode mode, con
             const int bucket = tag - 'A';
             if (tag == 'M') {
                 const int weight = GobiInfValue(major.At(3));
-                if (mList == kNil || weight > GobiInfValue(pool.c[static_cast<std::size_t>(mList)].codes->part.At(3))) {
+                if (mList == kNil || weight > GobiInfValue(pool.At(mList).codes->part.At(3))) {
                     pool.Child(data) = mList;
                     mList = data;
                 } else {
                     int scan = mList;
                     while (pool.Child(scan) != kNil &&
-                           weight <= GobiInfValue(pool.c[static_cast<std::size_t>(pool.Child(scan))].codes->part.At(3))) {
+                           weight <= GobiInfValue(pool.At(pool.Child(scan)).codes->part.At(3))) {
                         scan = pool.Child(scan);
                     }
                     pool.Child(data) = pool.Child(scan);
@@ -262,8 +264,9 @@ Candidates Snapshot::GetWordInfoImpl(std::string_view text, LookupMode mode, con
     if (ctx.skip.fn) std::erase_if(owned, [&](const UserEntry* e) { return ctx.skip(*e); });
 
     std::vector<Candidate>& list = result.list;
+    list.reserve(pool.nodes.size() + owned.size());
     if (owned.empty()) {
-        for (int c = out; c != kNil; c = pool.Child(c)) list.push_back(pool.c[static_cast<std::size_t>(c)]);
+        for (int c = out; c != kNil; c = pool.Child(c)) list.push_back(pool.At(c));
         return result;
     }
 
@@ -275,7 +278,7 @@ Candidates Snapshot::GetWordInfoImpl(std::string_view text, LookupMode mode, con
     std::vector<int> kept, rank;
     int dropped = 0;
     for (int r = out; r != kNil; r = pool.Child(r)) {
-        const Candidate& c = pool.c[static_cast<std::size_t>(r)];
+        const Candidate& c = pool.At(r);
         const PartCode rp = c.codes->part;
         bool shadowed = false;
         int n = 0;
@@ -295,7 +298,7 @@ Candidates Snapshot::GetWordInfoImpl(std::string_view text, LookupMode mode, con
     }
     for (std::size_t k = 0; k <= owned.size(); k++) {
         for (std::size_t i = 0; i < kept.size(); i++) {
-            if (static_cast<std::size_t>(rank[i]) == k) list.push_back(pool.c[static_cast<std::size_t>(kept[i])]);
+            if (static_cast<std::size_t>(rank[i]) == k) list.push_back(pool.At(kept[i]));
         }
         if (k < owned.size()) {
             const UserEntry* e = owned[k];
