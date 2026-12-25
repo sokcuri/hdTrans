@@ -16012,7 +16012,7 @@ word.over-kana-text	おとちゃん
 word.over-kana-text	おとくん
 word.over-kana-text	おとさま
 word.over-kana-text	たねさま
-//= particle.kana-word-after	Particles of two kana or more after which a word spelled in kana starts as its own word, where the kana before them is no particle of kKanaBefore (口からもんくを, 持ちながられいせいな; spec LEX-6801): not なんか or だい, which are as often words of their own.
+//= particle.kana-word-after	Particles of two kana or more after which a word spelled in kana starts as its own word, where the kana before them is no particle of kKanaBefore (口からもんくを, 持ちながられいせいな; spec LEX-6801): not なんか or だい, which are as often words of their own; and the forms of される, させる and みたい, before which a noun spelled in kana is a word of its own (spec LEX-8702).
 particle.kana-word-after	から
 particle.kana-word-after	まで
 particle.kana-word-after	より
@@ -16027,6 +16027,15 @@ particle.kana-word-after	しか
 particle.kana-word-after	ばかり
 particle.kana-word-after	くらい
 particle.kana-word-after	ぐらい
+particle.kana-word-after	される
+particle.kana-word-after	された
+particle.kana-word-after	されて
+particle.kana-word-after	されな
+particle.kana-word-after	されま
+particle.kana-word-after	させる
+particle.kana-word-after	させた
+particle.kana-word-after	させて
+particle.kana-word-after	みたい
 //= name.title-after	Honorifics, titles and roles written right after a full name (川端かな子さん, 川端かな子容疑者, 奥村みさ客員研究員, 森ゆうこ選手), which show a surname and a given name in hiragana before them to be one person (spec LEX-6900).
 name.title-after	さん
 name.title-after	ちゃん

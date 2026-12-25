@@ -1,0 +1,8 @@
+# 규칙: LEX-8702
+rule	input	expected	kind	layer
+lookup:kana-noun-before-auxiliary	ゆうかいされた	has:유괴되	fix	lookup
+lookup:kana-noun-before-auxiliary	どうくつみたいだ	has:동굴 같다	fix	lookup
+lookup:kana-noun-before-auxiliary	れんしゅうさせて	has:연습시켜	fix	lookup
+lookup:kana-noun-before-auxiliary	目をそらさせて	has:시선을 피하게	keep	lookup
+lookup:kana-noun-before-auxiliary	こわされた	has:깨뜨려	keep	lookup
+lookup:kana-noun-before-auxiliary	空がきれいだ	has:하늘	keep	lookup
