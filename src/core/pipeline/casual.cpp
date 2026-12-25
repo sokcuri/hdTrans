@@ -2091,6 +2091,8 @@ bool JaneeStem(std::string_view s, size_t pos, const RunLookup& runs) {
             if (text::RuneCount(stem) < 2 || In(text::DecodeRune(stem).cp, U"ぁぃぅぇぉゃゅょゎっん")) continue;
             // The causative させる follows a noun of doing whatever kana ends it (横取りさせんじゃねえ).
             if (IsHiraganaRune(lead) && !In(lead, U"にでがはもへをとて") && stem != "させ") continue;
+            // A stem in す right after a kanji is the end of that kanji's own verb in す (泣かす, 動かす, 笑かす).
+            if (IsKanjiClass(lead) && stem.ends_with("す")) continue;
         }
         // A past before the ん (いたんじゃねえの, 来たんじゃねえか) is no stem (至る, 来たる).
         if (stem.ends_with("た") || stem.ends_with("だ")) return false;
