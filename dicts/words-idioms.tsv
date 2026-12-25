@@ -614,7 +614,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 濡れ手であわ	땀 안 흘리고 얻는 이익	N110			GN				llm			i:609
 閨秀作家	여류 작가	N110			GN				llm			i:610
 乱射乱撃	난사	N110			GN				llm			i:611
-聞き捨てならない	그냥 넘길 수 없는 말이야	A9D0			GN				llm			i:612
 軽妙洒脱	경묘쇄탈	N110			GN				llm			i:613
 軽薄短小	경박단소	N110			GN				llm			i:614
 難行苦行	난행고행	N110			GN				llm			i:615
@@ -4402,7 +4401,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 縁も所縁もない	아무런 연고도 없는	A9D0			GN				llm			i:4395
 見境なく	주책없이	E300			GN							i:4396
 見境無く	함부로	E300			GN							i:4397
-駒を進め	다음 단계로 나아&A1@	M427		Pn	GN				llm			i:4398
+駒を進め	말을 움직&AJ@	M427		Pn	GN				llm			i:4398
 心が通じ	마음이 통&AV@	M427			GN							i:4399
 思い出の品	추억의 물건	N110			GN				llm			i:4400
 握手を交わ	악수를 나&C4@	M423		Pn	GN				llm			i:4401
