@@ -1,0 +1,139 @@
+# 규칙: LEX-8327
+rule	input	expected	kind	layer
+segmentation:kana-verb-gaps	壁にもたれかかり、	has:벽에 기대어	fix	lookup
+segmentation:kana-verb-gaps	鍋がふきこぼれた。	has:끓어 넘쳤다	fix	lookup
+segmentation:kana-verb-gaps	世間をにぎわせた言葉	has:떠들썩하게 한	fix	lookup
+segmentation:kana-verb-gaps	雨のぐずついた天気	has:꾸물거	fix	lookup
+segmentation:kana-verb-gaps	謎をひもとく。	has:수수께끼를 푼다	fix	lookup
+segmentation:kana-verb-gaps	どつかれそうだ	has:얻어맞을	fix	lookup
+segmentation:kana-verb-gaps	ばかげた話だ。	has:어처구니없는	fix	lookup
+segmentation:kana-verb-gaps	これ、あっためる？	has:데워	fix	lookup
+segmentation:kana-verb-gaps	脇腹をかすっただけだ	has:스쳤을 뿐	fix	lookup
+segmentation:kana-verb-gaps	明かりがともる。	has:켜진	fix	lookup
+segmentation:kana-verb-gaps	はたと気づいた。	has:문득	fix	lookup
+segmentation:kana-verb-gaps	きちっとスーツを着込む	has:깔끔히	fix	lookup
+segmentation:kana-verb-gaps	このとおり、元気です。	has:이렇게	fix	lookup
+segmentation:kana-verb-gaps	目ぼしい食べ物	has:쓸 만한	fix	lookup
+segmentation:kana-verb-gaps	「勉強むつかしい」	has:어려워	fix	lookup
+segmentation:kana-verb-gaps	どでかいペットボトル	has:엄청나게 큰	fix	lookup
+segmentation:kana-verb-gaps	正々堂々とやりあいますよ	has:맞붙	fix	lookup
+segmentation:kana-verb-gaps	何かする人	has:뭔가 하는	keep	lookup
+segmentation:kana-verb-gaps	勉強とかする	has:공부라든지	keep	lookup
+segmentation:kana-verb-gaps	被弾を物ともせず、	lacks:켜지	keep	lookup
+segmentation:kana-verb-gaps	夢の国はたとえ遠くても	has:비록	keep	lookup
+segmentation:kana-verb-gaps	ときめきかけた	has:두근거리	keep	lookup
+segmentation:kana-verb-gaps	ごろんと寝転ぶ	has:드러눕	keep	lookup
+segmentation:kana-verb-gaps	思いやりあう	has:배려	keep	lookup
+segmentation:kana-verb-gaps	靴のひもとか	has:끈이라든지	keep	lookup
+segmentation:kana-verb-gaps	何泊かする予定だが	lacks:스치	keep	lookup
+segmentation:kana-verb-gaps	あくまでこれはたとえですから	lacks:문득	keep	lookup
+segmentation:kana-verb-gaps	彼女もそっと笑った。	has:그녀도 살며시	keep	lookup
+segmentation:kana-verb-gaps	今日もそっとしておこう。	has:오늘도 가만히	keep	lookup
+segmentation:kana-verb-gaps	証拠はこのとおりだ。	lacks:이렇게다	keep	lookup
+segmentation:kana-verb-gaps	結果はこのとおりです。	lacks:이렇게입니다	keep	lookup
+segmentation:kana-verb-gaps	報酬もこのとおりだ	lacks:이렇게다	keep	lookup
+segmentation:kana-verb-gaps	このとおりの道。	lacks:이렇게의	keep	lookup
+segmentation:kana-verb-gaps	このとおりは広い。	lacks:이렇게는	keep	lookup
+segmentation:kana-verb-gaps	このとおり、謝る。	has:이렇게	fix	lookup
+segmentation:kana-verb-gaps	このとおりにやれ。	has:이대로	fix	lookup
+segmentation:kana-verb-gaps	彼ともりあがる。	has:고조	keep	lookup
+segmentation:kana-verb-gaps	二人ともらない。	lacks:켜	keep	lookup
+segmentation:kana-verb-gaps	荷物ともって行く。	lacks:켜	keep	lookup
+segmentation:kana-verb-gaps	何だっこの野郎。	lacks:포옹	keep	lookup
+segmentation:kana-verb-gaps	誰だっこんなことしたのは。	lacks:포옹	keep	lookup
+segmentation:kana-verb-gaps	ひもとくつを買った。	has:끈과 구두	keep	lookup
+segmentation:kana-verb-gaps	酒をたしなみ、	has:술을 즐기고	keep	lookup
+segmentation:kana-verb-gaps	縄をぶっちぎった。	has:뜯	keep	lookup
+segmentation:kana-verb-gaps	鎖をぶっちぎれ。	has:뜯	keep	lookup
+segmentation:kana-verb-gaps	紙をぶっちぎった。	has:뜯	keep	lookup
+segmentation:kana-verb-gaps	午後の授業をぶっちぎった。	has:수업을 빼먹었다	fix	lookup
+segmentation:kana-verb-gaps	きもいわけがない。	lacks:징그러워	keep	lookup
+segmentation:kana-verb-gaps	きもいわね。	has:징그러워	fix	lookup
+segmentation:kana-verb-gaps	おやめくださいませ。	has:그만해 주세요	fix	lookup
+segmentation:kana-verb-gaps	ねっとりした。	has:끈적했다	keep	lookup
+segmentation:kana-verb-gaps	灯籠にともります。	has:켜집니다	fix	lookup
+segmentation:kana-verb-gaps	手を動かすんじゃねえ！	has:움직이지	keep	lookup
+segmentation:kana-verb-gaps	人を驚かすんじゃねえよ。	has:놀라게	keep	lookup
+segmentation:kana-verb-gaps	人を脅かすんじゃねえ！	has:위협	keep	lookup
+segmentation:kana-verb-gaps	秘密を明かすんじゃねえ！	has:밝히지	keep	lookup
+segmentation:kana-verb-gaps	俺を寝かすんじゃねえ！	has:재우지	keep	lookup
+segmentation:kana-verb-gaps	こと抜かすんじゃねえ！	has:지껄이지	keep	lookup
+segmentation:kana-verb-gaps	耳をかすんじゃねえ。	has:빌려주지	keep	lookup
+segmentation:kana-verb-gaps	体をこすんじゃねえ。	has:비비지	keep	lookup
+segmentation:kana-verb-gaps	彼を起こすんじゃねえ。	has:깨우지	fix	lookup
+segmentation:kana-verb-gaps	見過ごすんじゃねえ。	has:간과하지	fix	lookup
+segmentation:kana-verb-gaps	誰がかするか。	lacks:스치	keep	lookup
+segmentation:kana-verb-gaps	声がかすれた。	lacks:스치	keep	lookup
+segmentation:kana-verb-gaps	どうにかすれば。	has:어떻게든	keep	lookup
+segmentation:kana-verb-gaps	かすっただけです。	has:스쳤을 뿐	fix	lookup
+segmentation:kana-verb-gaps	対人ならかすっただけで致命傷だ。	has:스친 것만으로	fix	lookup
+segmentation:kana-verb-gaps	エルにはかすりもしないだろう。	has:스치지도	fix	lookup
+segmentation:kana-verb-gaps	このとおりなら。	has:이 대로	keep	lookup
+segmentation:kana-verb-gaps	このとおりなので。	has:이 대로	keep	lookup
+segmentation:kana-verb-gaps	このとおりよ。	has:이 대로	keep	lookup
+segmentation:kana-verb-gaps	このとおりなんだ。	has:이 대로	keep	lookup
+segmentation:kana-verb-gaps	このとおりか。	has:이 대로	keep	lookup
+segmentation:kana-verb-gaps	このとおり頼む。	has:이렇게	fix	lookup
+segmentation:kana-verb-gaps	文句をやりあう。	lacks:맞붙	keep	lookup
+segmentation:kana-verb-gaps	毎日をやりあって。	lacks:맞붙	keep	lookup
+segmentation:kana-verb-gaps	冗談をやりあう。	lacks:맞붙	keep	lookup
+segmentation:kana-verb-gaps	敵とやりあう。	has:맞붙	fix	lookup
+segmentation:kana-verb-gaps	きもいわし。	has:정어리	keep	lookup
+segmentation:kana-verb-gaps	全部で切りました。	has:전부	keep	lookup
+segmentation:kana-verb-gaps	これはいらない。	has:필요 없다	keep	lookup
+segmentation:kana-verb-gaps	はいらない部屋。	has:들어가지 않는	keep	lookup
+segmentation:kana-verb-gaps	次には始まる。	has:다음에는	keep	lookup
+segmentation:kana-verb-gaps	車でもっと遠くへ	has:좀 더	keep	lookup
+segmentation:kana-verb-gaps	誰でももらえる。	has:누구나 받을	keep	lookup
+segmentation:kana-verb-gaps	子供でもごはんを作る。	has:아이라도 밥	keep	lookup
+segmentation:kana-verb-gaps	今日はじめじめする。	has:눅눅	keep	lookup
+segmentation:kana-verb-gaps	僕だけは絶対に行く。	has:나만은	keep	lookup
+segmentation:kana-verb-gaps	昨日したくせに。	has:했으면서	keep	lookup
+segmentation:kana-verb-gaps	いつもよりはさみが重い。	has:가위	keep	lookup
+segmentation:kana-verb-gaps	二分ちょうど。	has:정확히	keep	lookup
+segmentation:kana-verb-gaps	ひとつまみの塩	has:약간의 소금	keep	lookup
+segmentation:kana-verb-gaps	きっと、そうなんだろう。	has:그렇겠지	keep	lookup
+segmentation:kana-verb-gaps	そういうんじゃない	lacks:말하지 마	keep	lookup
+segmentation:kana-verb-gaps	友だちもともに来た	has:함께 왔다	keep	lookup
+segmentation:kana-verb-gaps	静かなんだ。	has:조용하다	keep	lookup
+segmentation:kana-verb-gaps	すぐれものになっています。	has:뛰어난 것	keep	lookup
+segmentation:kana-verb-gaps	このすぐれものを買う。	has:뛰어난 것	keep	lookup
+segmentation:kana-verb-gaps	結婚したいきさつ	lacks:혀	keep	lookup
+segmentation:kana-verb-gaps	離婚したいきさつを聞く。	lacks:혀	keep	lookup
+segmentation:kana-verb-gaps	共にしたくだらない冒険は	lacks:혀	keep	lookup
+segmentation:kana-verb-gaps	おねえさんがかいたえだよ。	lacks:보람	keep	lookup
+segmentation:kana-verb-gaps	けがをしたといいます。	has:부상을 입었다	keep	lookup
+segmentation:kana-verb-gaps	これでよしっと。	lacks:쉿	keep	lookup
+segmentation:kana-verb-gaps	サプライズを台なしにしかけた	has:엉망으로 하려고	keep	lookup
+segmentation:kana-verb-gaps	壁にしかけた。	lacks:시작	keep	lookup
+segmentation:kana-verb-gaps	俺にしかられた。	has:야단맞았다	keep	lookup
+segmentation:kana-verb-gaps	さくらとかえでは姉妹だ。	lacks:바꾸	keep	lookup
+segmentation:kana-verb-gaps	だとすれば、当選する	lacks:다 그렇	keep	lookup
+segmentation:kana-verb-gaps	ムダな抵抗はよしたまえ。	has:그만두게	keep	lookup
+segmentation:kana-verb-gaps	早くだしたまえよ。	has:빨리 내게	keep	lookup
+segmentation:kana-verb-gaps	今日もめいが来た。	has:오늘도	keep	lookup
+segmentation:kana-verb-gaps	私はめいです。	has:저는	keep	lookup
+segmentation:kana-verb-gaps	何かるいに言った？	has:뭔가	keep	lookup
+segmentation:kana-verb-gaps	誰かゆいを見た？	lacks:가려	keep	lookup
+segmentation:kana-verb-gaps	誰かれいを見た？	has:누군가	keep	lookup
+segmentation:kana-verb-gaps	こうしょうかよ。	lacks:짊어	keep	lookup
+segmentation:kana-verb-gaps	一律でかけられている。	lacks:나가	keep	lookup
+segmentation:kana-verb-gaps	今日はめかしこんだ。	has:오늘은	keep	lookup
+segmentation:kana-verb-gaps	千里とかわした約束	lacks:피한	keep	lookup
+segmentation:kana-verb-gaps	もちもちだと気づかずにもってかえった。	lacks:그러므로	keep	lookup
+segmentation:kana-verb-gaps	あしたからします。	has:내일부터	keep	lookup
+segmentation:kana-verb-gaps	あしたからした。	has:내일부터	keep	lookup
+segmentation:kana-verb-gaps	あしたばかりみる。	has:내일만	keep	lookup
+segmentation:kana-verb-gaps	あしたでたくさんだ。	has:내일	keep	lookup
+segmentation:kana-verb-gaps	れんしゅうはあしたからしません。	has:내일부터	keep	lookup
+segmentation:kana-verb-gaps	おさらいからします。	has:복습	keep	lookup
+segmentation:kana-verb-gaps	きょうしつからした。	lacks:익게	keep	lookup
+segmentation:kana-verb-gaps	ひとつからします。	has:하나	keep	lookup
+segmentation:kana-verb-gaps	ふたつからします。	has:둘	keep	lookup
+segmentation:kana-verb-gaps	おやつからします。	has:간식	keep	lookup
+segmentation:kana-verb-gaps	きょうだいからします。	lacks:화나	keep	lookup
+segmentation:kana-verb-gaps	じょうほうからします。	has:정보	keep	lookup
+segmentation:kana-verb-gaps	にわからした。	has:정원	keep	lookup
+segmentation:kana-verb-gaps	ほっぺたからした。	has:뺨	keep	lookup
+segmentation:kana-verb-gaps	よよよが。	has:요요요	keep	lookup
+segmentation:kana-verb-gaps	ひとりよがりな考え。	has:독선	fix	lookup
