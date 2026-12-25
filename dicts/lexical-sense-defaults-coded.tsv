@@ -1,0 +1,112 @@
+#! layer=base
+# 기본 뜻이 틀렸던 낱말 가운데 문법 코드가 필요한 행
+key	ko	pos	sem	gram	note	id
+仕切り直し	재시작	N110		Hd		sense-defaults:101
+悪目立ち	나쁘게 눈에 &AR@	M439				sense-defaults:102
+悪目立ち	나쁘게 눈에 띄기	N110		Hd		sense-defaults:103
+育ての親	길러 준 부모	I110	VHn			sense-defaults:105
+口ぶり	말투	N110	SFl			sense-defaults:106
+引き立て	돋보이게 &AV@	M437				sense-defaults:107
+仕切り直	다시 시작&AV@	M443				sense-defaults:108
+言うこと聞	말을 &J6@	M421		Pn		sense-defaults:109
+言うことき	말을 &J6@	M421		Pn		sense-defaults:110
+いうことを聞	말을 &J6@	M421		Pn		sense-defaults:111
+いうことをき	말을 &J6@	M421		Pn		sense-defaults:112
+いうこと聞	말을 &J6@	M421		Pn		sense-defaults:113
+いうことき	말을 &J6@	M421		Pn		sense-defaults:114
+飾りつけ	장식	N110				sense-defaults:115
+盛りつけ	담기	N110				sense-defaults:116
+声かけ	말 걸기	N110				sense-defaults:117
+申しつけ	분부	N110				sense-defaults:118
+踏みつけ	짓밟음	N110				sense-defaults:119
+とり入れ	도입	N110				sense-defaults:120
+付け合せ	곁들임	N110				sense-defaults:121
+借上げ	차용	N110				sense-defaults:122
+備えつけ	비치	N110				sense-defaults:123
+元気付け	격려	N110				sense-defaults:124
+入換え	교체	N110				sense-defaults:125
+刈上げ	올려 깎은 머리	N110				sense-defaults:126
+割つけ	할당	N110				sense-defaults:127
+勇気づけ	격려	N110				sense-defaults:128
+取合わせ	배합	N110				sense-defaults:129
+受売り	남의 말 옮기기	N110				sense-defaults:130
+叩上げ	밑바닥부터 올라온 사람	N110				sense-defaults:131
+埋め合せ	벌충	N110				sense-defaults:132
+埋合わせ	벌충	N110				sense-defaults:133
+埋立て	매립	N110				sense-defaults:134
+差替え	교체	N110				sense-defaults:135
+差し換え	교체	N110				sense-defaults:136
+悔い改め	회개	N110				sense-defaults:137
+振りわけ	배분	N110				sense-defaults:138
+植えつけ	옮겨심기	N110				sense-defaults:139
+植付け	옮겨심기	N110				sense-defaults:140
+積み換え	환적	N110				sense-defaults:141
+積み替え	환적	N110				sense-defaults:142
+積重ね	축적	N110				sense-defaults:143
+突上げ	압박	N110				sense-defaults:144
+立遅れ	낙후	N110				sense-defaults:145
+立食い	서서 먹기	N110				sense-defaults:146
+組みつけ	조립	N110				sense-defaults:147
+組み合せ	조합	N110				sense-defaults:148
+締付け	조임	N110				sense-defaults:149
+言過ぎ	과언	N110				sense-defaults:150
+読み聞かせ	책 읽어 주기	N110				sense-defaults:151
+貼りつけ	붙이기	N110				sense-defaults:152
+追上げ	추격	N110				sense-defaults:153
+隣合わせ	이웃	N110				sense-defaults:154
+雇入れ	고용	N110				sense-defaults:155
+かけ合わせ	조합	N110				sense-defaults:156
+つけ合わせ	곁들임	N110				sense-defaults:157
+見わけ	분별	N110				sense-defaults:158
+呼掛け	호소	N110				sense-defaults:159
+仕かけ	장치	N110				sense-defaults:160
+切りわけ	나누기	N110				sense-defaults:161
+押えつけ	강압	N110				sense-defaults:162
+行過ぎ	지나침	N110				sense-defaults:163
+擦り合せ	조율	N110				sense-defaults:164
+すり合わせ	조율	N110				sense-defaults:165
+吹き抜け	뚫린 공간	N110				sense-defaults:166
+焦げ	탄 부분	N110				sense-defaults:167
+綻び	허점	N110				sense-defaults:168
+滅び	멸망	N110				sense-defaults:169
+喩え	비유	N110				sense-defaults:170
+怖れ	두려움	N110				sense-defaults:171
+裏づけ	뒷받침	N110				sense-defaults:172
+泡立て	거품 내기	N110				sense-defaults:173
+見間違え	잘못 본 것	N110				sense-defaults:174
+間違え	실수	N110				sense-defaults:175
+冴え	예리함	N110				sense-defaults:176
+食べすぎ	과식	N110				sense-defaults:177
+漬け	절임	N110				sense-defaults:178
+並び替え	재배열	N110				sense-defaults:179
+縮れ	곱슬기	N110				sense-defaults:180
+通り抜け	통과	N110				sense-defaults:181
+身請け	몸값 치르기	N110				sense-defaults:182
+逃げ遅れ	대피하지 못한 사람	N110				sense-defaults:183
+がさ入れ	가택 수색	N110				sense-defaults:184
+イライラ	짜증	N110				sense-defaults:185
+踏み間違え	잘못 밟기	N110				sense-defaults:186
+言い間違え	잘못 말&AV@	M437				sense-defaults:187
+言い間違え	말실수	N110				sense-defaults:188
+並び替え	재배열&AV@	M437				sense-defaults:189
+CM明け	광고가 끝&A5@	M417				sense-defaults:190
+CM明け	광고 뒤	N110				sense-defaults:191
+ＣＭ明け	광고가 끝&A5@	M417				sense-defaults:192
+ＣＭ明け	광고 뒤	N110				sense-defaults:193
+GW明け	골든위크가 끝&A5@	M417				sense-defaults:194
+GW明け	골든위크 뒤	N110				sense-defaults:195
+ＧＷ明け	골든위크가 끝&A5@	M417				sense-defaults:196
+ＧＷ明け	골든위크 뒤	N110				sense-defaults:197
+ゴールデンウィーク明け	골든위크가 끝&A5@	M417				sense-defaults:198
+ゴールデンウィーク明け	골든위크 뒤	N110				sense-defaults:199
+三連休明け	사흘 연휴가 끝&A5@	M417				sense-defaults:200
+三連休明け	사흘 연휴 뒤	N110				sense-defaults:201
+テスト明け	시험이 끝&A5@	M417				sense-defaults:202
+テスト明け	시험 뒤	N110				sense-defaults:203
+和み	편안함	N110				sense-defaults:217
+焦げつき	눌어붙음	N110				sense-defaults:218
+漬け込み	재우기	N110				sense-defaults:219
+首都カイロ	수도 카이로	N130	QCTVPl	Qq		sense-defaults:220
+続投	유임	N110		Hd		sense-defaults:104
+飲みかけ	마시려고 &AV@	M437				sense-defaults:204
+飲みかけ	마시다 만 것	N110				sense-defaults:205
