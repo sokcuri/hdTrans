@@ -1427,6 +1427,7 @@ HD_TEST(pipeline_kansai_negative_kana) {
         {"やってられまへん", "やってられまへん"},
         {"へんだね", "へんだね"},
         {"またへんな奴が", "またへんな奴が"},
+        {"またへんだ", "またへんだ"},
     };
     for (const auto& c : cases) HD_CHECK_EQ(internal::RewriteKansaiNegativeKana(c.in, ctx, *loaded.snapshot), std::string(c.want));
     ctx.dialectForms = false;

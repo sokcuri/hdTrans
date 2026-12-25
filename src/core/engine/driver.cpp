@@ -571,6 +571,78 @@ bool DocumentNameIs(const void* context, std::string_view key) {
            (d.line->listed != nullptr && d.line->listed->contains(key));
 }
 
+// Whether a dictionary word in hiragana starts before line[at] and reaches end (pipeline::RunLookup::kanaWord). It starts
+// where a word can: where the kana starts, after a particle, or after another word of the dictionary (あとなんねん, もうなんねん),
+// not inside the okurigana of a verb (聞いてん is no 移転) or an adjective (おいしいん is no 子音). One of two characters
+// counts only where the kana starts (くん of いくん, たん).
+bool KanaWordHolds(const void* context, std::string_view line, size_t at, size_t end) {
+    const auto& d = *static_cast<const RespellLookup*>(context);
+    constexpr int kLongestKanaWord = 16;  // runes
+    static constexpr std::u32string_view kParticles = U"はがもをにのと";
+    const auto kana = [](char32_t c) { return pipeline::internal::IsHiraganaRune(c) || c == U'ー'; };
+    const auto before = [&](size_t p) { return p == 0 ? U'\0' : pipeline::internal::LastRune(line.substr(0, p)).cp; };
+    // Where the kana starts after neither a kanji nor katakana.
+    const auto opens = [&](size_t p) {
+        const char32_t c = before(p);
+        return !kana(c) && !text::IsKanji(c) && !pipeline::internal::IsKatakanaRune(c);
+    };
+    const auto afterParticle = [&](size_t p) { return kParticles.find(before(p)) != std::u32string_view::npos; };
+    const auto afterWord = [&](size_t p) {
+        size_t from = p;
+        for (int n = 1; n <= 4 && from > 0 && kana(before(from)); n++) {
+            from -= pipeline::internal::LastRune(line.substr(0, from)).size;
+            if (n >= 2 && !line.substr(from).starts_with("っ") && (opens(from) || afterParticle(from) || before(from) == U'て') && HasKey(d, line.substr(from, p - from))) return true;
+        }
+        return false;
+    };
+    // An adjective, or its past, that starts before p and ends before the last kana of the span.
+    const auto adjective = [&](size_t p) {
+        const std::string_view head = line.substr(0, at);
+        const size_t ending = head.ends_with("い") ? std::string_view("い").size() : head.ends_with("かった") ? std::string_view("かった").size() : 0;
+        if (ending == 0) return false;
+        const size_t stemEnd = head.size() - ending;
+        size_t from = std::min(p, stemEnd);
+        // the kana of the stem, and the kanji it is written with (騒がしいん is no 子音)
+        bool kanji = false;
+        for (int n = 0; n < 5 && from > 0 && ((kana(before(from)) && !kanji) || text::IsKanji(before(from))); n++) {
+            kanji = kanji || text::IsKanji(before(from));
+            from -= pipeline::internal::LastRune(line.substr(0, from)).size;
+            if (from < stemEnd && AdjectiveStemIs(context, line.substr(from, stemEnd - from))) return true;
+        }
+        return false;
+    };
+    size_t start = at;
+    for (int back = 0; back < kLongestKanaWord && start > 0 && kana(before(start)); back++) {
+        start -= pipeline::internal::LastRune(line.substr(0, start)).size;
+        const bool first = opens(start);
+        const std::string_view rest = line.substr(start);
+        bool held = false;
+        for (const dict::Candidate& c : Find(d, rest).list) held = held || (start + c.source.size() >= end && (first || text::RuneCount(c.source) > 2));
+        if (held && (first || ((afterParticle(start) || afterWord(start)) && !rest.starts_with("っ") && !adjective(start)))) return true;
+        // a name the lookups leave out in hiragana (かおるん)
+        if (const std::string_view name = line.substr(start, end - start); first && text::RuneCount(name) > 2 && !d.snap.NameRecords(name).empty()) return true;
+    }
+    return false;
+}
+
+// Whether key, whole, is a noun of the dictionary and no stem of a verb (pipeline::RunLookup::plainNoun).
+bool PlainNounIs(const void* context, std::string_view key) {
+    const auto& d = *static_cast<const RespellLookup*>(context);
+    // one kanji may be the stem of a godan verb as well (話 of 話す), which never stands without its okurigana
+    if (text::RuneCount(key) == 1) return KanjiNoun(context, key, 0, key.size());
+    bool noun = false;
+    for (const dict::Candidate& c : Find(d, key).list) {
+        if (c.source != key || c.codes == nullptr) continue;
+        // the verbal noun of する (問題, 運転) shows its し before what follows
+        if (c.codes->part.Tag() == 'M') {
+            if (c.codes->part.VerbKind() != 9) return false;
+            continue;
+        }
+        noun = noun || c.codes->part.TagIn("NIG");
+    }
+    return noun;
+}
+
 // The start of the word other than an ending or a particle that holds the っ at line[at] and goes on
 // past it, as written or with the っ dropped (あったりまえ as あたりまえ): the earliest that starts up
 // to kRunLookBackRunes Japanese runes before it, npos for none (pipeline::CollapseTsuRuns).
@@ -1303,7 +1375,8 @@ std::string TranslateBody(const dict::Snapshot& snap, pipeline::DocumentContext&
                                  options.reference ? nullptr : WordIs, options.reference ? nullptr : KeyReach,
                                  options.reference ? nullptr : DictionaryIchidanIs, options.reference ? nullptr : DictionaryVowelStemIs,
                                  options.reference ? nullptr : NaStemIs, options.reference ? nullptr : PersonNameIs,
-                                 options.reference ? nullptr : DocumentNameIs}),
+                                 options.reference ? nullptr : DocumentNameIs, options.reference ? nullptr : KanaWordHolds,
+                                 options.reference ? nullptr : PlainNounIs}),
             ReadBase, &snap);
         if (!options.reference) {
             normalized = pipeline::RespellVariants(normalized, WordKeepsVariant, &respell);

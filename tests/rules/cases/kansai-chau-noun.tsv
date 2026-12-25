@@ -1,0 +1,43 @@
+# 규칙: GRM-8234
+rule	input	expected	kind	layer
+normalize:kansai-chau-noun	親子やったんちゃうか？	부모와 자식이었던 것이 아닌가?	fix	normalize
+normalize:kansai-chau-noun	行くんちゃう？	가는 거 아니야?	fix	normalize
+normalize:kansai-chau-noun	携帯は替えないほうがいいんちゃう？	휴대폰은 바꾸지 않는 편이 좋은 거 아니야?	fix	normalize
+normalize:kansai-chau-noun	仕事ちゃうん？	일이 아닌 거야?	fix	normalize
+normalize:kansai-chau-noun	うまいんちゃう？	능숙한 거 아니야?	fix	normalize
+normalize:kansai-chau-noun	もう帰ったんちゃうか？	벌써 돌아갔지 않은가?	fix	normalize
+normalize:kansai-chau-noun	忘れてるんちゃうかな。	잊고 있는 것이 아닐까.	fix	normalize
+normalize:kansai-chau-noun	全然ちゃうやん。	전혀 다르잖아.	fix	normalize
+normalize:kansai-chau-noun	言うてんちゃうか？	말하는 것이 아닌가?	fix	normalize
+normalize:kansai-chau-noun	もう全部食べちゃう。	벌써 전부 먹어버린다.	keep	normalize
+normalize:kansai-chau-noun	私寝ちゃうから。	나 자버리니까.	keep	normalize
+normalize:kansai-chau-noun	バレちゃうかな。	들켜버릴까.	keep	normalize
+normalize:kansai-chau-noun	見ちゃう？	봐버려?	keep	normalize
+normalize:kansai-chau-noun	死んじゃうよ。	죽어버릴 거야.	keep	normalize
+normalize:kansai-chau-noun	やっちゃうぞ。	해 치우겠어.	keep	normalize
+normalize:kansai-chau-noun	めちゃくちゃうまい。	엄청 능숙하다.	keep	normalize
+normalize:kansai-chau-noun	嘘ちゃうで。	거짓말 아니야.	keep	normalize
+normalize:kansai-chau-noun	キレちゃうよ。	이성을 잃어버릴 거야.	keep	normalize
+normalize:kansai-chau-noun	明日来ちゃうから。	내일 와버리니까.	keep	normalize
+normalize:kansai-chau-noun	いいんちゃうと思う。	좋지 않을까 생각한다.	fix	normalize
+normalize:kansai-chau-noun	いいんちゃうって思う。	좋지 않을까 하고 생각한다.	fix	normalize
+normalize:kansai-chau-noun	全然ちゃうかったわ。	전혀 달랐어.	fix	normalize
+normalize:kansai-chau-noun	全然ちゃいますからね。	전혀 다르니까요.	fix	normalize
+normalize:kansai-chau-noun	全部ちゃう。	전부 아니야.	keep	normalize
+normalize:kansai-chau-noun	そういうことちゃうんちゃう？	그런 것이 아닌 거 아니야?	fix	normalize
+normalize:kansai-chau-noun	そうちゃうんちゃう？	그렇지 않은 거 아니야?	fix	normalize
+normalize:kansai-chau-noun	彼ちゃうと思う。	그가 아니라고 생각한다.	fix	normalize
+normalize:kansai-chau-noun	ブチギレちゃうから。	빡쳐버리니까.	keep	normalize
+normalize:kansai-chau-noun	ブチギレちゃうし。	빡쳐버리고.	keep	normalize
+normalize:kansai-chau-noun	ブチギレちゃうかも。	빡쳐버릴지도.	keep	normalize
+normalize:kansai-chau-noun	ブチギレちゃうんです。	빡쳐버립니다.	keep	normalize
+normalize:kansai-chau-noun	バックレちゃうの？	잠수타버리는 거야?	keep	normalize
+normalize:kansai-chau-noun	バレちゃうから。	들켜버리니까.	keep	normalize
+normalize:kansai-chau-noun	取決ちゃうから、	lacks:아니	keep	normalize
+normalize:kansai-chau-noun	男の子ちゃうんや。	남자아이가 아닌 거야.	fix	normalize
+normalize:kansai-chau-noun	生き物ちゃうんやろ？	생물이 아닌 거지?	fix	normalize
+normalize:kansai-chau-noun	変ちゃうし。	이상하지 않고.	fix	normalize
+normalize:kansai-chau-noun	ケーキちゃうから。	케이크가 아니니까.	fix	normalize
+normalize:kansai-chau-noun	出版社の問題ちゃうの	출판사의 문제가 아니야	fix	normalize
+normalize:kansai-chau-noun	受ちゃうから、	lacks:가 아니	keep	normalize
+normalize:kansai-chau-noun	ハゲちゃうから、	lacks:가 아니	keep	normalize

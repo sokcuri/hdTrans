@@ -335,6 +335,64 @@
 //= adjective.degree-stem	Stems of すごい and its spoken forms, which in the plain form before a predicate are the degree adverb 엄청 (すっごいおいしかった 엄청 맛있었다).
 //= adjective.ku-greeting	く forms of adjectives that are a greeting of their own, after which ね？ asks for agreement and is no cut negative くない (よろしくね？ 잘 부탁해?; ヤバくね？ 위험하지 않아?).
 //= adjective.ku-request	く forms of adjectives that make a request of their own with ね？ where no topic or subject comes before them in the sentence (そっと、優しくね？ 부드럽게 해?, みんなで楽しくね？); after one they are the cut negative くない (あいつ、優しくね？ 다정하지 않아?).
+//= dialect.burn-kind	What names a kind of burn before やけど, which is then the noun 火傷 where a particle, the copula or する follows (低温やけどの 저온 화상); else it may be だけど (科目は化学やけど、) (spec GRM-8230).
+//= dialect.adverb-before-chau	Adverbs in kanji after which the Kansai ちゃう is 違う, not the じゃない of a noun (全然ちゃう 전혀 달라) (spec GRM-8234).
+//= dialect.chau-noun	Nouns of one kanji that ちゃう denies although the dictionary reads them by sound or has an ichidan verb for them (質ちゃう, もうちょっと下ちゃう？) (spec GRM-8234).
+//= dialect.chau-verb-stem	Stems in katakana of verbs the dictionary has as nouns only, so that ちゃう after them is てしまう (ハゲちゃう 벗겨져 버려) (spec GRM-8234).
+//= dialect.kana-noun-first	Adjectival nouns in kana that are first a noun, so that no copula form makes them a quality (やくざやから 야쿠자니까) (spec GRM-8231).
+//= dialect.keeps-yattara	What after んやった keeps the condition as written: a quoted いい, which the word stage does not read after a verb and なら (spec GRM-8232).
+//= dialect.kana-predicate-end	Ends of a predicate in kana before んやったら; other kana may be a name with an ending of address (ゆきたん) (これだけできるんやったら) (spec GRM-8232).
+//= dialect.explained-word	What ん and の explain after although the dictionary has a noun written the same with the ん (そうなんや, not 遭難) (spec GRM-8232).
+//= dialect.ya-final	Forms of the Kansai や read only at the end of a sentence, the note the standard form (仕事やもん 仕事だもん, 最強やん 最強じゃん) (spec GRM-8231).
+//= dialect.keeps-yan	What before やん makes one word with it that the dictionary reads (アカンやん) (spec GRM-8231).
+//= dialect.ya-clause	Forms of the Kansai や that open a contrast, a reason or a quote and are read after a question word too (何の話やけど) (spec GRM-8231).
+//= dialect.before-hen-word	What before へん leaves it the word 変, not the negative (何かへんやから) (spec GRM-8231).
+//= dialect.before-yashi	Words before やし that no noun やし follows, so it is だし before any word (行くみたいやし今は) (spec GRM-8231).
+//= dialect.after-yatta	What after the Kansai やった tells the copula from the verb やる (学生やったんや, 親子やったんちゃうか) (spec LEX-5996).
+//= dialect.burn-adjective	Adjectives in kana of a burn before やけど (ひどいやけどの) (spec GRM-8230).
+//= dialect.after-burn	What follows やけど the burn and not だけど: the copula, する, を and particles with the kana after them (ひどいやけどだった, 低温やけどした) (spec GRM-8230).
+//= dialect.explained-end	Ends in kana of a predicate before the ん that explains (言うてまうんやけど, ええんやけど) (spec GRM-8232).
+//= dialect.explaining-ya	Forms of the Kansai や after the ん that explains, longest first; the note is the standard form and where it is read: any, past (before what follows a past), quote, hearsay, end (the end of a sentence) or inside (before a space or a word) (遠いんやけど 遠いんだけど) (spec GRM-8232).
+//= dialect.explaining-ya-no	Members of dialect.explaining-ya read after の too (働いてんのやったら) (spec GRM-8232).
+//= dialect.no-explaining-ya-ten	Members of dialect.explaining-ya not read after てん, where they may be a noun (店屋もん) (spec GRM-8232).
+//= dialect.after-explained-past	What follows んやった the copula (あるんやったら, どんな人なんやったっけ) (spec GRM-8232).
+//= dialect.after-explained-quote	Starts of what takes the quote of んやと (行くんやと思う) (spec GRM-8232).
+//= dialect.before-explained-yaro	What before んやろ the ending rows leave to the dialect stage (どうなんやろ, どんなんやったんやろう) (spec GRM-8232).
+//= dialect.before-explained-ya	What before a final んや the ending rows leave to the dialect stage (そうなんや, こんなんや) (spec GRM-8232).
+//= dialect.polite-end	Polite ends after which のやけど and のやから are けど and から (気張ってますのやけど) (spec GRM-8232).
+//= dialect.nen-clause	What goes on after the Kansai ねん or ねや inside a sentence (あんねんけど) (spec GRM-8233).
+//= dialect.nai-nen-clause	What goes on after ないねん inside a sentence (分からへんねんけど) (spec GRM-8233).
+//= dialect.after-run-nen	What may follow んねん besides the end of the sentence, where ん is the る of the verb (あんねんけど) (spec GRM-8233).
+//= dialect.before-ton-nen	What before んねん makes the とん or どん of とる, which the word stage reads (知っとんねん) (spec GRM-8233).
+//= dialect.ru-nen-stem	Stems in kana of godan verbs in る before んねん, the note the kana that may stand before one (お金があんねん) (spec GRM-8233).
+//= dialect.before-become	What before んねん makes the な the verb なる, not the なんねん 何年 of years (病気になんねん) (spec GRM-8233).
+//= dialect.ran-nen-stem	Stems in kana of negatives in らん before ねん (意味がわからんねん) (spec GRM-8233).
+//= dialect.past-ten-stem	Ends in kana of a past before てん (言わへんかってん, よかってん) (spec GRM-8233).
+//= dialect.ten-kana-stem	Stems in kana before てん of the past, the note the kana that may stand before one (家におってん) (spec GRM-8233).
+//= dialect.asks-past-ten	What before てん asks about the past (どないしてん) (spec GRM-8233).
+//= dialect.keeps-ten	What before てん would read as another word with た (そうしてん: そうした is such), or what the dictionary reads with it (違うてん) (spec GRM-8233).
+//= dialect.keeps-chau	What before ちゃう would read as another phrase with じゃない (ダメちゃう, 言いすぎたんちゃう) (spec GRM-8234).
+//= dialect.chau-dictionary-end	What after a noun and ちゃう the dictionary reads; the note end asks for the end of the sentence after it (嘘ちゃうで, ツンデレちゃうわ) (spec GRM-8234).
+//= dialect.after-chau-noun	What goes on after a noun and ちゃう besides the ends of a sentence (仕事ちゃうでしょ) (spec GRM-8234).
+//= dialect.before-ee	What before ええ makes it いい or the end of かっこいい, no drawn sound (めっちゃええ, かっこええ) (spec GRM-8235).
+//= dialect.ee-asks	Negative questions after ええ, one form with it, the note the standard form (ええやないか) (spec GRM-8235).
+//= dialect.after-ee	What after ええ makes it いい; the note end asks for the end of the sentence after it (ええの？, ええやつ) (spec GRM-8235).
+//= dialect.ee-condition	Conditions before the ええ that ends the clause (早く寝たらええ, 勝てばええ) (spec GRM-8235).
+//= dialect.after-seya	What after せや or そや makes one word with it, the note the standard form (せやかて だって) (spec GRM-8236).
+//= dialect.soya-agrees	Particles of agreement after せや and そや in two kana (せやよな) (spec GRM-8236).
+//= dialect.after-hen-word	What after へん tells the word 変 from the negative, longest first: the note word for 変 (またへんだ), negative for the negative (見せへんだけ) (spec GRM-8236).
+//= dialect.wakaru-hen	Negatives of わかる that look like those of 分かれる, the note わからへん (道がわかれへん) (spec GRM-8236).
+//= dialect.before-omote	Ends of a clause that 思て quotes without と (しよう思て, 会える思て) (spec GRM-8236).
+//= dialect.yoru-kana-stem	Stems in kana before the western よる that are too short to tell but one (やりよる) (spec GRM-8236).
+//= dialect.before-suru-stem	What in kana before the し of する the western よる follows (いらんことしよる; not ことしよる 今年 夜) (spec GRM-8236).
+//= dialect.neya-clause	What goes on after the Kansai ねや inside a sentence (あんねやけど); not って, which after ね is やって (いいねやってみよう) (spec GRM-8233).
+//= dialect.before-nan-yanen	What before なんやねん leaves なん the question 何: って, は, pronouns and the adverbs of a question (それなんやねん, これはなんやねん); after other words it is the copula with ん (そうなんやねん) (spec GRM-8236).
+//= dialect.after-burn-particle	Particles after やけど the burn that no kana may follow, for it may be だけど and a word (やけどの跡, 雨やけどのんびり) (spec GRM-8230).
+//= dialect.before-doubled-chau	Words in kana that the first ちゃう of ちゃうんちゃう denies (そういうことちゃうんちゃう？) (spec GRM-8234).
+//= dialect.after-guessed-chau	Quotes after んちゃう, which make it the guess んじゃないか (いいんちゃうと思う) (spec GRM-8234).
+//= dialect.before-wakaru-hen	Particles before わかれへん and 分かれへん that let it be わからへん (意味が分かれへん 의미를 모른다) (spec GRM-8236).
+//= dialect.what-splits	What splits in two, so that 分かれへん after it is the negative of 分かれる (道が分かれへん) (spec GRM-8236).
+//= dialect.asks-why	Question words with which てん？ asks about the past (なんで泣いてん？ 왜 운 거야?) (spec GRM-8233).
 //= dialect.predicate-word	Spoken and regional predicates read as their standard form where a word starts, before the end, a mark, a sentence particle, か, って, から, けど, の, ん, です or べ, longest first, the note the standard form (わぁった わかった, いがった よかった) (spec LEX-8101).
 //= dialect.pronoun-before-particle	Regional pronouns read as their standard form where a word starts before a particle or ら, the note the standard form (おどれは お前は, わいの わしの); before a comma or the end they stay (おどれ！ is the order to dance) (spec LEX-8101).
 //= dialect.adverb-before-verb	Regional adverbs read as their standard form where a word starts before a verb in kanji, the note the standard form (ようも抜かした よくも) (spec LEX-8101).
@@ -15697,6 +15755,358 @@ particle.focus-object	さえ
 particle.focus-object	すら
 particle.focus-object	こそ
 particle.focus-object	まで
+dialect.burn-kind	低温
+dialect.burn-kind	全身
+dialect.burn-kind	熱湯
+dialect.burn-kind	化学
+dialect.burn-kind	電気
+dialect.burn-kind	薬品
+dialect.burn-kind	広範囲
+dialect.burn-kind	重度
+dialect.burn-kind	軽度
+dialect.burn-kind	中度
+dialect.burn-kind	日焼け
+dialect.adverb-before-chau	全然
+dialect.adverb-before-chau	多分
+dialect.adverb-before-chau	完全
+dialect.adverb-before-chau	大分
+dialect.adverb-before-chau	結構
+dialect.adverb-before-chau	実際
+dialect.adverb-before-chau	明らか
+dialect.adverb-before-chau	若干
+dialect.adverb-before-chau	少々
+dialect.kana-noun-first	やくざ
+dialect.keeps-yattara	らいいと
+dialect.keeps-yattara	ら良いと
+dialect.keeps-yattara	らええと
+dialect.kana-predicate-end	ない
+dialect.kana-predicate-end	たい
+dialect.kana-predicate-end	てる
+dialect.kana-predicate-end	とる
+dialect.kana-predicate-end	でる
+dialect.kana-predicate-end	どる
+dialect.kana-predicate-end	ちゃう
+dialect.kana-predicate-end	まう
+dialect.kana-predicate-end	いう
+dialect.kana-predicate-end	する
+dialect.kana-predicate-end	できる
+dialect.kana-predicate-end	わかる
+dialect.kana-predicate-end	もらう
+dialect.kana-predicate-end	くれる
+dialect.kana-predicate-end	られる
+dialect.kana-predicate-end	かった
+dialect.kana-predicate-end	てた
+dialect.kana-predicate-end	した
+dialect.kana-predicate-end	やった
+dialect.kana-predicate-end	いった
+dialect.kana-predicate-end	なった
+dialect.kana-predicate-end	ちゃった
+dialect.chau-verb-stem	ハゲ
+dialect.chau-verb-stem	ムレ
+dialect.chau-noun	質
+dialect.chau-noun	彼
+dialect.chau-noun	変
+dialect.chau-noun	子
+dialect.chau-noun	物
+dialect.chau-noun	下
+dialect.explained-word	な
+dialect.explained-word	そうな
+dialect.explained-word	どうな
+dialect.explained-word	ああな
+dialect.explained-word	こうな
+dialect.explained-word	くる
+dialect.explained-word	ある
+dialect.explained-word	する
+dialect.explained-word	いる
+dialect.explained-word	なる
+dialect.explained-word	やる
+dialect.explained-word	わかる
+dialect.explained-word	みたいな
+dialect.explained-word	あんな
+dialect.explained-word	こんな
+dialect.explained-word	そんな
+dialect.explained-word	どんな
+dialect.ya-final	やもん	だもん
+dialect.ya-final	やん	じゃん
+dialect.keeps-yan	アカン
+dialect.ya-clause	やけど
+dialect.ya-clause	やもん
+dialect.ya-clause	やと
+dialect.ya-clause	やから
+dialect.ya-clause	やし
+dialect.before-hen-word	何か
+dialect.before-hen-word	なんか
+dialect.before-yashi	みたい
+dialect.before-yashi	そう
+dialect.before-yashi	はず
+dialect.after-yatta	んか
+dialect.after-yatta	んや
+dialect.after-yatta	やん
+dialect.after-yatta	んちゃう
+dialect.burn-adjective	ひどい
+dialect.after-burn	を
+dialect.after-burn	だった
+dialect.after-burn	だと
+dialect.after-burn	だから
+dialect.after-burn	だね
+dialect.after-burn	だよ
+dialect.after-burn	だな
+dialect.after-burn	だけ
+dialect.after-burn	だらけ
+dialect.after-burn	だろ
+dialect.after-burn	です
+dialect.after-burn	でした
+dialect.after-burn	でしょ
+dialect.after-burn	では
+dialect.after-burn	でも
+dialect.after-burn	には
+dialect.after-burn	にも
+dialect.after-burn	にな
+dialect.after-burn	について
+dialect.after-burn	のあと
+dialect.after-burn	のせい
+dialect.after-burn	のよう
+dialect.after-burn	のため
+dialect.after-burn	のところ
+dialect.after-burn	のほう
+dialect.after-burn	ができ
+dialect.after-burn	がある
+dialect.after-burn	があっ
+dialect.after-burn	がひど
+dialect.after-burn	がひり
+dialect.after-burn	がなお
+dialect.after-burn	がまだ
+dialect.after-burn	はひど
+dialect.after-burn	はなお
+dialect.after-burn	はどう
+dialect.after-burn	はもう
+dialect.after-burn	はまだ
+dialect.after-burn	した
+dialect.after-burn	して
+dialect.after-burn	しない
+dialect.after-burn	しま
+dialect.after-burn	する
+dialect.after-burn	すれ
+dialect.explained-end	ええ
+dialect.explained-end	いう
+dialect.explained-end	ちゃう
+dialect.explained-end	まう
+dialect.explained-end	もらう
+dialect.explained-end	ちがう
+dialect.explained-end	ます
+dialect.explained-end	です
+dialect.explained-end	いく
+dialect.explained-end	とく
+dialect.explained-end	んだ
+dialect.explained-end	ない
+dialect.explaining-ya	やけども	だけども any
+dialect.explaining-ya	やけど	だけど any
+dialect.explaining-ya	やから	だから any
+dialect.explaining-ya	やもん	だもん any
+dialect.explaining-ya	やし	だし any
+dialect.explaining-ya	やった	だった past
+dialect.explaining-ya	やって	だって hearsay
+dialect.explaining-ya	やとか	だとか any
+dialect.explaining-ya	やと	だと quote
+dialect.explaining-ya	やわ	だわ end
+dialect.explaining-ya	やよ	だよ end
+dialect.explaining-ya	やぞ	だぞ end
+dialect.explaining-ya	やねぇ	だねぇ end
+dialect.explaining-ya	やねえ	だねえ end
+dialect.explaining-ya	やね	だね end
+dialect.explaining-ya	やろう	だろう inside
+dialect.explaining-ya	やろ	だろ inside
+dialect.explaining-ya	やで	だよ inside
+dialect.explaining-ya	や	だ inside
+dialect.explaining-ya-no	やけど
+dialect.explaining-ya-no	やけども
+dialect.explaining-ya-no	やから
+dialect.explaining-ya-no	やった
+dialect.no-explaining-ya-ten	やもん
+dialect.after-explained-past	ら
+dialect.after-explained-past	ん
+dialect.after-explained-past	っけ
+dialect.after-explained-past	け
+dialect.after-explained-past	の
+dialect.after-explained-past	か
+dialect.after-explained-past	わ
+dialect.after-explained-past	で
+dialect.after-explained-past	けど
+dialect.after-explained-past	から
+dialect.after-explained-past	し
+dialect.after-explained-past	って
+dialect.after-explained-quote	思
+dialect.after-explained-quote	言
+dialect.after-explained-quote	いう
+dialect.after-explained-quote	いっ
+dialect.after-explained-quote	おも
+dialect.after-explained-quote	聞
+dialect.after-explained-quote	考
+dialect.after-explained-quote	か
+dialect.before-explained-yaro	どうな
+dialect.before-explained-yaro	んやった
+dialect.before-explained-ya	そうな
+dialect.before-explained-ya	んな
+dialect.polite-end	ます
+dialect.polite-end	です
+dialect.nen-clause	けど
+dialect.nen-clause	から
+dialect.nen-clause	って
+dialect.nen-clause	もん
+dialect.nai-nen-clause	けど
+dialect.nai-nen-clause	から
+dialect.nai-nen-clause	もん
+dialect.after-run-nen	けど
+dialect.after-run-nen	から
+dialect.after-run-nen	って
+dialect.after-run-nen	もん
+dialect.after-run-nen	で
+dialect.after-run-nen	や
+dialect.after-run-nen	な
+dialect.after-run-nen	か
+dialect.before-ton-nen	っと
+dialect.before-ton-nen	んど
+dialect.ru-nen-stem	わか	はがもとにで
+dialect.ru-nen-stem	あ	はがもとにやかいうのてで
+dialect.ru-nen-stem	や	はがもとにでう
+dialect.ru-nen-stem	な	にくう
+dialect.before-become	にな
+dialect.before-become	くな
+dialect.before-become	どうな
+dialect.before-become	そうな
+dialect.before-become	こうな
+dialect.ran-nen-stem	わから
+dialect.ran-nen-stem	いら
+dialect.ran-nen-stem	しら
+dialect.ran-nen-stem	つまら
+dialect.ran-nen-stem	たまら
+dialect.ran-nen-stem	くだら
+dialect.past-ten-stem	なかっ
+dialect.past-ten-stem	よかっ
+dialect.past-ten-stem	んかっ
+dialect.ten-kana-stem	おっ	がはもに
+dialect.ten-kana-stem	あっ	がはもとに
+dialect.ten-kana-stem	なっ	にくうと
+dialect.ten-kana-stem	し	にうを
+dialect.asks-past-ten	どないし
+dialect.keeps-ten	そうし
+dialect.keeps-ten	違
+dialect.keeps-ten	合
+dialect.keeps-ten	こうし
+dialect.keeps-chau	ダメ
+dialect.keeps-chau	すぎたん
+dialect.keeps-chau	ちゃうん
+dialect.chau-dictionary-end	やろ
+dialect.chau-dictionary-end	で
+dialect.chau-dictionary-end	わ	end
+dialect.chau-dictionary-end	ねん	end
+dialect.chau-dictionary-end	よ	end
+dialect.chau-dictionary-end	か	end
+dialect.after-chau-noun	でしょ
+dialect.after-chau-noun	やないか
+dialect.after-chau-noun	ぞ
+dialect.before-ee	ちゃ
+dialect.before-ee	かっこ
+dialect.before-ee	カッコ
+dialect.before-ee	かっちょ
+dialect.before-ee	カッチョ
+dialect.ee-asks	やないか	じゃないか
+dialect.ee-asks	やんか	じゃないか
+dialect.ee-asks	やんけ	じゃないか
+dialect.after-ee	の	end
+dialect.after-ee	んじゃない
+dialect.after-ee	じゃない
+dialect.after-ee	やつ
+dialect.after-ee	ヤツ
+dialect.after-ee	奴
+dialect.after-ee	なら
+dialect.ee-condition	たら
+dialect.ee-condition	だら
+dialect.ee-condition	ば
+dialect.after-seya	かて	だって
+dialect.soya-agrees	よな
+dialect.soya-agrees	よね
+dialect.after-hen-word	だけど	word
+dialect.after-hen-word	だけ	negative
+dialect.after-hen-word	だろ	negative
+dialect.after-hen-word	だ	word
+dialect.after-hen-word	です	word
+dialect.after-hen-word	でした	word
+dialect.wakaru-hen	分かれへん	分からへん
+dialect.wakaru-hen	わかれへん	わからへん
+dialect.before-omote	よう
+dialect.before-omote	る
+dialect.before-omote	たい
+dialect.before-omote	った
+dialect.yoru-kana-stem	やり
+dialect.before-suru-stem	なこと
+dialect.before-suru-stem	んこと
+dialect.before-suru-stem	いこと
+dialect.neya-clause	けど
+dialect.neya-clause	から
+dialect.before-nan-yanen	って
+dialect.before-nan-yanen	は
+dialect.before-nan-yanen	それ
+dialect.before-nan-yanen	これ
+dialect.before-nan-yanen	あれ
+dialect.before-nan-yanen	こいつ
+dialect.before-nan-yanen	そいつ
+dialect.before-nan-yanen	あいつ
+dialect.before-nan-yanen	お前
+dialect.before-nan-yanen	おまえ
+dialect.before-nan-yanen	あんた
+dialect.before-nan-yanen	一体
+dialect.before-nan-yanen	いったい
+dialect.before-nan-yanen	大体
+dialect.before-nan-yanen	だいたい
+dialect.after-burn-particle	の
+dialect.after-burn-particle	に
+dialect.after-burn-particle	が
+dialect.after-burn-particle	は
+dialect.after-burn-particle	で
+dialect.after-burn-particle	だ
+dialect.before-doubled-chau	こと
+dialect.before-doubled-chau	そう
+dialect.before-doubled-chau	これ
+dialect.before-doubled-chau	それ
+dialect.before-doubled-chau	あれ
+dialect.before-doubled-chau	もの
+dialect.before-doubled-chau	もん
+dialect.after-guessed-chau	と思
+dialect.after-guessed-chau	とおも
+dialect.after-guessed-chau	と言
+dialect.after-guessed-chau	という
+dialect.after-guessed-chau	といっ
+dialect.after-guessed-chau	と考
+dialect.after-guessed-chau	って
+dialect.before-wakaru-hen	が
+dialect.before-wakaru-hen	は
+dialect.before-wakaru-hen	も
+dialect.what-splits	道
+dialect.what-splits	道路
+dialect.what-splits	線
+dialect.what-splits	路線
+dialect.what-splits	川
+dialect.what-splits	枝
+dialect.what-splits	班
+dialect.what-splits	組
+dialect.what-splits	二つ
+dialect.what-splits	三つ
+dialect.what-splits	チーム
+dialect.what-splits	グループ
+dialect.what-splits	クラス
+dialect.what-splits	意見
+dialect.what-splits	票
+dialect.what-splits	夫婦
+dialect.what-splits	二人
+dialect.what-splits	ふたり
+dialect.what-splits	道筋
+dialect.what-splits	髪
+dialect.what-splits	先
+dialect.what-splits	端
+dialect.asks-why	なんで
+dialect.asks-why	何で
+dialect.asks-why	どうして
 dialect.predicate-word	わぁってる	わかってる
 dialect.predicate-word	わあってる	わかってる
 dialect.predicate-word	わーってる	わかってる

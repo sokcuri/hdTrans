@@ -790,6 +790,8 @@ bool KansaiNegative(std::string_view s, size_t pos, Match& m) {
             const bool listed = std::find(std::begin(kKansaiNegativeStems), std::end(kKansaiNegativeStems), m.group[1]) != std::end(kKansaiNegativeStems);
             if (!(In(last, U"いきぎしじちにひびみりえけげせぜてねべめれ") || (listed && IsKanjiClass(last))) || !Lit(s, p, "ひん")) return false;
         }
+        // だ or です follows the adjectival noun 変, never the negative (またへんだ); だけ, だろ and でしょ follow both.
+        if (dict::MemberAtStart(HDTRANS_CLASS("dialect.after-hen-word"), s.substr(p)).note == "word") return false;
         const size_t ending = p;
         m.group[5] = {};
         if (Lit(s, p, "かった")) {
@@ -1123,6 +1125,9 @@ bool KansaiQuestionYanen(std::string_view s, size_t pos, Match& m) {
         if (!Lit(s, p, w)) continue;
         if (!Lit(s, p, "やねん")) return false;
         m.group[1] = w;
+        // なん after what a phrase of its own follows is 何 (それなんやねん 그거 뭐야); after another word it is the な and ん of the
+        // copula (そうなんやねん 맞아, 好きなんやねん).
+        if (w == "なん" && dict::EndsWithMember(HDTRANS_CLASS("dialect.before-nan-yanen"), s.substr(0, pos)) != 0) m.group[1] = "何";
         m.group[2] = endings[k];
         m.end = p;
         return true;
@@ -1151,7 +1156,7 @@ bool OldCopulaJato(std::string_view s, size_t pos, Match& m) {
 // そやから 그러니까, そやねん 그렇다니까, そやろ 그렇지): そうだ, だから for そやから, そうなんだ for そやねん, そうだろ for そやろ;
 // with そら or そりゃ before it, そりゃ and the same (そらそやろ そりゃそうだろ).
 bool KansaiSoya(std::string_view s, size_t pos, Match& m) {
-    if (pos > 0 && !In(LastRune(s.substr(0, pos)).cp, U"「『（(　 、，,。！？!?…‥―─～") && !s.substr(0, pos).ends_with("ああ")) {
+    if (pos > 0 && !In(LastRune(s.substr(0, pos)).cp, U"「『（(　 、，,。！？!?…‥―─～）)》≫＞") && !s.substr(0, pos).ends_with("ああ")) {
         return false;
     }
     size_t p = pos;
@@ -1185,6 +1190,12 @@ bool KansaiSoya(std::string_view s, size_t pos, Match& m) {
         m.end = p + std::string_view("で").size();
         return true;
     }
+    // せやかて is だって (せやかて猫やから 그치만 고양이니까).
+    if (const dict::ClassHit hit = dict::MemberAtStart(HDTRANS_CLASS("dialect.after-seya"), after); hit.size > 0) {
+        m.group[1] = hit.note;
+        m.end = p + hit.size;
+        return true;
+    }
     // そやろか asks: そうだろうか (せやろか 그럴까).
     if (after.starts_with("ろか")) {
         m.group[1] = "そうだろうか";
@@ -1207,7 +1218,7 @@ bool KansaiSoya(std::string_view s, size_t pos, Match& m) {
         m.end = p + std::string_view("ろ").size();
         return true;
     }
-    bool ok = after.empty();
+    bool ok = after.empty() || dict::StartsWithMember(HDTRANS_CLASS("dialect.soya-agrees"), after) != 0;
     for (const std::string_view w : {"な", "ね", "し", "。", "、", "！", "？", "!", "?", "…", " ", "　"}) ok = ok || after.starts_with(w);
     if (!ok) return false;
     m.group[1] = "そうだ";
@@ -1255,7 +1266,9 @@ bool KansaiEe(std::string_view s, size_t pos, Match& m) {
         const std::string_view head = s.substr(0, pos);
         const char32_t b = LastRune(head).cp;
         const bool clauseStart = In(b, U"「『（(　 、，,。！？!?…‥―─～");
-        if (!clauseStart && !IsKanjiClass(b) && !IsKatakanaRune(b) && !In(b, U"でもがはらばとてのうあち")) return false;
+        // めっちゃええ, and かっこええ of かっこいい, no drawn こわい
+        const bool lead = dict::EndsWithMember(HDTRANS_CLASS("dialect.before-ee"), head) != 0;
+        if (!lead && !clauseStart && !IsKanjiClass(b) && !IsKatakanaRune(b) && !In(b, U"でもがはらばとてのうあち")) return false;
         // After the stem of an adjective it is the adjective drawn out (怖ええよ 무서워, 強ええな).
         if (In(b, kKansaiEeAdjectiveKanji)) return false;
         // は that starts a clause is the drawn 速い (はええな).
@@ -1272,6 +1285,20 @@ bool KansaiEe(std::string_view s, size_t pos, Match& m) {
         m.end = p + de;
         return true;
     }
+    // Before the negative question it is いいじゃないか, one form with it (ええやないか, かっこええやんか).
+    if (const dict::ClassHit hit = dict::MemberAtStart(HDTRANS_CLASS("dialect.ee-asks"), s.substr(p)); hit.size > 0) {
+        m.group[1] = hit.note;
+        m.end = p + hit.size;
+        return true;
+    }
+    // の that asks or explains at the end, and what KansaiChau wrote of んちゃう (何でもええの？, ええんちゃう？).
+    if (const dict::ClassHit hit = dict::MemberAtStart(HDTRANS_CLASS("dialect.after-ee"), s.substr(p)); hit.size > 0) {
+        // the note says that the sentence must end after it
+        if (size_t q = p + hit.size; hit.note != "end" || q == s.size() || OneOf(s, q, U"。！？!?…‥」』）) 　＞")) {
+            m.end = p;
+            return true;
+        }
+    }
     for (const std::string_view w : kKansaiEeBefore) {
         if (s.substr(p).starts_with(w)) {
             m.end = p;
@@ -1281,9 +1308,21 @@ bool KansaiEe(std::string_view s, size_t pos, Match& m) {
     // After a て form or the で, も of a permission, before a quote: いい (決めてええって 決めていいって, 行ってもええと思う).
     bool quoted = s.substr(p).starts_with("って");
     for (const std::string_view w : {"と思", "とおも", "と言", "とい", "と考"}) quoted = quoted || s.substr(p).starts_with(w);
-    if (pos > 0 && In(LastRune(s.substr(0, pos)).cp, U"てでも") && quoted) {
+    if (s.substr(p).starts_with("と思い出")) quoted = false;  // the filler ええと before 思い出す
+    if (pos > 0 && In(LastRune(s.substr(0, pos)).cp, U"てでもがらば") && quoted) {
         const std::string_view lead = s.substr(0, pos - LastRune(s.substr(0, pos)).size);
         if (!lead.empty() && !In(LastRune(lead).cp, U"「『（(　 、，,。！？!?…‥―─～")) {
+            m.end = p;
+            return true;
+        }
+    }
+    // After a condition in たら or ば, not before a comma, where it is the yes (考えてみればええ、そうですね), and after a て form in a statement or a question, it ends the clause (頼ったらええ, 勝てばええ。,
+    // 入ってええ？); a cry draws the て out (やめてええ！).
+    if (const std::string_view head = s.substr(0, pos); !quoted) {
+        const bool condition = head.size() > 2 * std::string_view("ば").size() && dict::EndsWithMember(HDTRANS_CLASS("dialect.ee-condition"), head) != 0;
+        const bool allowed = head.ends_with("て") && head.size() > std::string_view("て").size();
+        size_t q = p;
+        if ((condition && (p == s.size() || OneOf(s, q, U"。｡！!？?…‥」』 　"))) || (allowed && OneOf(s, q = p, U"？?"))) {
             m.end = p;
             return true;
         }
@@ -1305,6 +1344,20 @@ bool KansaiEe(std::string_view s, size_t pos, Match& m) {
         }
     }
     return false;
+}
+
+// The Kansai ねん after the negative ない, before a particle or a conjunction (分からへんねんな 分からないんだな, せえへんねんけど
+// しないんだけど): んだ. The ねん that ends the sentence is read by the ending rows.
+bool NegativeNen(std::string_view s, size_t pos, Match& m) {
+    size_t p = pos;
+    if (!s.substr(0, pos).ends_with("ない") || !Lit(s, p, "ねん")) return false;
+    const std::string_view after = s.substr(p);
+    if (SentenceFinalParticle(after, "な") == 0 && SentenceFinalParticle(after, "ね") == 0 &&
+        dict::StartsWithMember(HDTRANS_CLASS("dialect.nai-nen-clause"), after) == 0) {
+        return false;
+    }
+    m.end = p;
+    return true;
 }
 
 // The copula じゃ of western and old speech before the が of a contrast, だ (仕方ないのじゃが…, そうじゃが、,
@@ -2002,6 +2055,9 @@ std::string SpokenForms(std::string_view in, bool exclamationNa, bool dialectFor
         text = ReplaceAll(text, KansaiMahen, [](const Match& m) { return Cat({m.group[1], m.group[2]}); });
     }
     if (dialectForms && (Contains(text, "へん") || Contains(text, "ひん"))) text = ReplaceAll(text, KansaiNegative, ReplaceKansaiNegative);
+    if (dialectForms && Contains(text, "ないねん")) {
+        text = ReplaceAll(text, NegativeNen, [](const Match&) { return std::string("んだ"); });
+    }
     if (dialectForms && Contains(text, "とう")) {
         text = ReplaceAll(text, KobeTou, [](const Match& m) { return Group1Plus(m, "てる"); });
     }

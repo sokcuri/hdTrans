@@ -1,4 +1,4 @@
-# 규칙: MNG-5, LEX-29
+# 규칙: MNG-5, LEX-29, GRM-8230, GRM-8231, GRM-8232, GRM-8233, GRM-8236
 rule	input	expected	kind	layer
 normalize:caption-inline-reading	（安田美沙子(みさこ)）毎年 見てます	has:야스다 미사코	fix	normalize
 normalize:caption-inline-reading	（丸山和也(かずや)）これは… やらせは ないんですね？	has:마루야마 카즈야	fix	normalize
@@ -39,3 +39,10 @@ pre-select:unplaced-head	私はまりです。	has:마리입니다	fix	pre-selec
 pre-select:unplaced-head	(まりやん)	has:마리얀	keep	pre-select
 pre-select:unplaced-head	まりやん≫	has:마리얀	keep	pre-select
 pre-select:unplaced-head	学生やん	has:학생이잖아	keep	pre-select
+normalize:kansai-burn	はなのやけどが痛い。	has:화상	keep	normalize
+normalize:kansai-explaining-ya	らいねんやったらどう？	has:내년	keep	normalize
+normalize:kansai-explaining-ya	さらいねんやから、	has:내후년	keep	normalize
+normalize:kansai-ten-nen	あとなんねん？	has:몇 년	keep	normalize
+normalize:kansai-ten-nen	あとなんねんで卒業？	has:몇 년	keep	normalize
+normalize:kansai-hen-soya	ことしよるの仕事をやめた。	has:금년 밤	keep	normalize
+normalize:kansai-copula-clause	ちょっと先やけど、具体的に	lacks:앞만	keep	normalize

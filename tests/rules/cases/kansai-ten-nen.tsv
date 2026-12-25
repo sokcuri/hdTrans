@@ -1,0 +1,41 @@
+# 규칙: GRM-8233
+rule	input	expected	kind	layer
+normalize:kansai-ten-nen	質問があんねんけど。	질문이 있는데.	fix	normalize
+normalize:kansai-ten-nen	昨日食べてんけど、おいしかった。	어제 먹었는데, 맛있었다.	fix	normalize
+normalize:kansai-ten-nen	家に帰んねん。	집에 돌아가거든.	fix	normalize
+normalize:kansai-ten-nen	お金があんねん。	돈이 있거든.	fix	normalize
+normalize:kansai-ten-nen	もう寝ててん。	벌써 자고 있었어.	fix	normalize
+normalize:kansai-ten-nen	昨日聞いてんけど、違うらしい。	어제 들었는데, 다른 것 같다.	fix	normalize
+normalize:kansai-ten-nen	外で待ってんけど、来なかった。	밖에서 기다렸는데, 오지 않았다.	fix	normalize
+normalize:kansai-ten-nen	気付いてんけど、黙ってた。	깨달았는데, 입을 다물었다.	fix	normalize
+normalize:kansai-ten-nen	意味がわからんねん。	의미를 모르거든.	fix	normalize
+normalize:kansai-ten-nen	どないしてん？	어떻게 한 거야?	fix	normalize
+normalize:kansai-ten-nen	買うてんけど、使わへん。	샀는데, 쓰지 않는다.	fix	normalize
+normalize:kansai-ten-nen	何年も前の話だ。	몇 년이나 전 이야기다.	keep	normalize
+normalize:kansai-ten-nen	なんねんも前の話だ。	몇 년도 전 이야기다.	keep	normalize
+normalize:kansai-ten-nen	休まんねん。	쉬지 않거든.	keep	normalize
+normalize:kansai-ten-nen	てんで駄目だ。	아예 안 된다.	keep	normalize
+normalize:kansai-ten-nen	がってんだ！	알았어!	keep	normalize
+normalize:kansai-ten-nen	笑ってんじゃねえ。	웃지 마.	keep	normalize
+normalize:kansai-ten-nen	してんのか？	하고 있는 거야?	keep	normalize
+normalize:kansai-ten-nen	念のため確認する。	만약을 위해 확인한다.	keep	normalize
+normalize:kansai-ten-nen	すごく大変やねんから。	정말 힘드니까.	fix	normalize
+normalize:kansai-ten-nen	お金があんねんって。	돈이 있대.	fix	normalize
+normalize:kansai-ten-nen	来るねやから。	오니까.	fix	normalize
+normalize:kansai-ten-nen	いいねやってみよう。	좋다 해 보자.	keep	normalize
+normalize:kansai-ten-nen	もうねやってきた。	벌써 왔다.	keep	normalize
+normalize:kansai-ten-nen	そうねやってみなきゃわからない。	그렇구나 해 보지 않으면 모른다.	keep	normalize
+normalize:kansai-ten-nen	なんで泣いてん？	왜 운 거야?	fix	normalize
+normalize:kansai-ten-nen	今 何 言うてん？	lacks:말한	keep	normalize
+normalize:kansai-ten-nen	怒ってん？	lacks:화낸	keep	normalize
+normalize:kansai-ten-nen	あとなんねん？	앞으로 몇 년?	keep	normalize
+normalize:kansai-ten-nen	あとなんねんで卒業？	앞으로 몇 년에 졸업?	keep	normalize
+normalize:kansai-ten-nen	あとなんねんで定年？	앞으로 몇 년에 정년?	keep	normalize
+normalize:kansai-ten-nen	卒業まであとなんねんなの？	졸업까지 앞으로 몇 년이야?	keep	normalize
+normalize:kansai-ten-nen	あとなんねん、我慢すればいい？	앞으로 몇 년, 참으면 돼?	keep	normalize
+normalize:kansai-ten-nen	もうなんねんか前の話だ。	lacks:되는	keep	normalize
+normalize:kansai-ten-nen	ここになんねんかいた。	lacks:되는	keep	normalize
+normalize:kansai-ten-nen	がくねんから	학년부터	keep	normalize
+normalize:kansai-ten-nen	ろくねんから	lacks:니까	keep	normalize
+normalize:kansai-ten-nen	違うてん。	아니야.	keep	normalize
+normalize:kansai-ten-nen	がくねんから、	학년부터,	keep	normalize

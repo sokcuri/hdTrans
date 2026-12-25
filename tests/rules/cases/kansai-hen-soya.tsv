@@ -1,0 +1,38 @@
+# 규칙: GRM-8236
+rule	input	expected	kind	layer
+normalize:kansai-hen-soya	何もせぇへん。	아무것도 하지 않는다.	fix	normalize
+normalize:kansai-hen-soya	まだ来ぇへんな。	아직 오지 않네.	fix	normalize
+normalize:kansai-hen-soya	理由が分かれへん。	이유를 모른다.	fix	normalize
+normalize:kansai-hen-soya	せやかて、しゃあない。	그치만, 어쩔 수 없다.	fix	normalize
+normalize:kansai-hen-soya	しよう思てる。	하려고 한다.	fix	normalize
+normalize:kansai-hen-soya	会える思てたのに。	만날 수 있다고 생각했었는데.	fix	normalize
+normalize:kansai-hen-soya	何かへんだよ。	뭔가 이상해.	fix	normalize
+normalize:kansai-hen-soya	へんな人がいる。	이상한 사람이 있다.	keep	normalize
+normalize:kansai-hen-soya	へんだと思う。	이상하다고 생각한다.	keep	normalize
+normalize:kansai-hen-soya	それはへんじゃないか。	그것은 이상하잖아.	keep	normalize
+normalize:kansai-hen-soya	このへんで休もう。	이 쯤에서 쉬자.	keep	normalize
+normalize:kansai-hen-soya	へんじがない。	대답이 없다.	keep	normalize
+normalize:kansai-hen-soya	夫婦は別れへん。	부부는 헤어지지 않는다.	keep	normalize
+normalize:kansai-hen-soya	うせやがれ！	없어져라!	keep	normalize
+normalize:kansai-hen-soya	組み合わせや並べ方。	조합이나 늘어놓는 방법.	keep	normalize
+normalize:kansai-hen-soya	場合による。	경우에 따라 다르다.	keep	normalize
+normalize:kansai-hen-soya	そうせざるを得ない。	그렇게 하지 않을 수 없다.	keep	normalize
+normalize:kansai-hen-soya	痛いとか見せへんだけや。	아프다든가 보이지 않는 것뿐이야.	keep	normalize
+normalize:kansai-hen-soya	それは行かへんだろ。	그것은 가지 않지.	keep	normalize
+normalize:kansai-hen-soya	それなんやねん。	그거 뭐야.	fix	normalize
+normalize:kansai-hen-soya	一体なんやねん。	도대체 뭐야.	fix	normalize
+normalize:kansai-hen-soya	そうなんやねん。	맞아.	keep	normalize
+normalize:kansai-hen-soya	どうなんやねん。	어때.	keep	normalize
+normalize:kansai-hen-soya	好きなんやねん。	좋아해.	keep	normalize
+normalize:kansai-hen-soya	いい人なんやねん。	좋은 사람이야.	keep	normalize
+normalize:kansai-hen-soya	これはなんやねん。	이것은 뭐야.	keep	normalize
+normalize:kansai-hen-soya	意味が分かれへん。	의미를 모른다.	fix	normalize
+normalize:kansai-hen-soya	違いがわかれへん。	차이를 모른다.	fix	normalize
+normalize:kansai-hen-soya	二つに分かれへん。	두 개로 나누어지지 않는다.	keep	normalize
+normalize:kansai-hen-soya	道が分かれへん。	길이 나뉘지 않는다.	keep	normalize
+normalize:kansai-hen-soya	三班に分かれへんかった。	3반으로 나누어지지 않았다.	keep	normalize
+normalize:kansai-hen-soya	分かれへん。	나뉘지 않는다.	keep	normalize
+normalize:kansai-hen-soya	ことしよるの仕事をやめた。	금년 밤의 일을 그만두었다.	keep	normalize
+normalize:kansai-hen-soya	ことしよる。	금년 밤.	keep	normalize
+normalize:kansai-hen-soya	手紙が分かれへんじがない。	lacks:알 수	keep	normalize
+normalize:kansai-hen-soya	勝手なことしよる。	제멋대로인 일 하고 있다.	fix	normalize

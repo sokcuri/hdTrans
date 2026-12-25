@@ -41,6 +41,10 @@
 
 namespace hdTrans::pipeline::internal {
 
+static bool ExplainedBefore(std::string_view head);
+static bool ExplainedWord(std::string_view head, bool no);
+static bool TeOfTen(std::string_view head);
+
 namespace {
 
 // Hiragana words that the copula follows like a noun: formal nouns, demonstratives of manner,
@@ -67,6 +71,15 @@ bool WordCovers(std::string_view s, size_t at, size_t end) {
 bool IchidanIs(std::string_view form) { return gRuns != nullptr && gRuns->ichidanVerb != nullptr && gRuns->ichidanVerb(gRuns->context, form); }
 // Whether stem, whole, is the stem of an ichidan verb or of くる of the dictionary (見, 出来, 来, き).
 bool VowelStemIs(std::string_view stem) { return gRuns != nullptr && gRuns->vowelStem != nullptr && gRuns->vowelStem(gRuns->context, stem); }
+
+// Whether a word of the dictionary in hiragana that starts before s[at] holds s[at, end), so that no dialect form is cut
+// out of it (the ねん of らいねん 来年, the てん of かいてん 開店).
+bool KanaWordOver(std::string_view s, size_t at, size_t end) {
+    return gRuns != nullptr && gRuns->kanaWord != nullptr && gRuns->kanaWord(gRuns->context, s, at, end);
+}
+
+// Whether key, whole, is a noun of the dictionary and no stem of a verb (ヤクザ, not バックレ).
+bool PlainNounIs(std::string_view key) { return gRuns != nullptr && gRuns->plainNoun != nullptr && gRuns->plainNoun(gRuns->context, key); }
 
 bool IsWord(std::string_view text) { return gRuns != nullptr && gRuns->word != nullptr && gRuns->word(gRuns->context, text); }
 
@@ -162,7 +175,7 @@ constexpr Form kYaForms[] = {
     {"やないかい", "じゃないか", Where::Any}, {"やないか", "じゃないか", Where::Any}, {"やさかいに", "だから", Where::Any},
     {"やさかい", "だから", Where::Any},       {"やけえ", "だから", Where::Any},       {"やけぇ", "だから", Where::Any},
     {"やけん", "だから", Where::Any},         {"やきに", "だから", Where::Any},       {"やんけ", "じゃないか", Where::Final},
-    {"やから", "だから", Where::Any},       {"やけども", "だけども", Where::Inside},  {"やけど", "だけど", Where::Inside},    {"やの", "なの", Where::Final},
+    {"やから", "だから", Where::Any},       {"やけども", "だけども", Where::Any},     {"やけど", "だけど", Where::Any},       {"やの", "なの", Where::Final},
     {"やねぇ", "だねぇ", Where::Final},       {"やねえ", "だねえ", Where::Final},     {"やと", "だと", Where::Any},
     {"やね", "だね", Where::Final},           {"やわ", "だわ", Where::Final},         {"やぞ", "だぞ", Where::Final},
     {"やよ", "だよ", Where::Final},           {"やんね", "だよね", Where::Final},     {"やんな", "だよな", Where::Final},
@@ -178,6 +191,14 @@ constexpr Form kCauseForms[] = {
     {"けぇ", "から", Where::Inside},    {"けん", "から", Where::Inside},  {"だけん", "だから", Where::Any},
 };
 
+// Whether what follows やけど at p tells that it is the burn: a member of class dialect.after-burn, or a particle of class
+// dialect.after-burn-particle that no kana follows (やけどの跡, not 雨やけどのんびり).
+bool BurnAfter(std::string_view s, size_t p) {
+    if (dict::StartsWithMember(HDTRANS_CLASS("dialect.after-burn"), s.substr(p)) != 0) return true;
+    const size_t n = dict::StartsWithMember(HDTRANS_CLASS("dialect.after-burn-particle"), s.substr(p));
+    return n > 0 && (p + n == s.size() || !IsHiraganaClass(At(s, p + n).cp));
+}
+
 // Whether form f at pos, ending at p, stands where it is read: a form of the end before the end or a
 // sentence particle there, a conjunction before a comma, a particle or what is no kana of a longer
 // word (やからな, not やけどを, the noun 火傷).
@@ -185,7 +206,12 @@ bool FormFits(std::string_view s, size_t p, const Form& f) {
     const bool final = FinalParticleEnd(s, p) != std::string_view::npos;
     // やの before a space or a comma is the noun's の (坊やの お父さん).
     if (f.plain == "なの" && p < s.size() && In(At(s, p).cp, U" 　、，,")) return false;
+    // やん ends the sentence with what the ending rows do not reach (文句やん もう, チートやん……); before a comma it may be a nickname
+    // that is called (たけやん、).
+    if (f.written == "やん" && (p == s.size() || !In(At(s, p).cp, U" 　…‥") || dict::EndsWithMember(HDTRANS_CLASS("dialect.keeps-yan"), s.substr(0, p - f.written.size())) != 0)) return false;
     if (f.where == Where::Final) return final;
+    // やけどの is the の of a burn (低温やけどの跡), やけどで its で.
+    if (f.written == "やけど" && BurnAfter(s, p)) return false;
     // やと goes on with what the conditional or the quote takes (雨やといい, 雨やと思う), not 雇う (やとう, やとって).
     if (f.plain == "だと") return p == s.size() || !In(At(s, p).cp, U"うわいっ");
     if (f.where == Where::Inside && final) return false;
@@ -228,8 +254,36 @@ bool CopulaForm(std::string_view s, size_t pos, Match& m, std::span<const Form> 
             if (start < pos && IsWord(s.substr(from, pos + std::string_view("や").size() - from))) return false;
         }
         m.group[1] = f.plain;
+        // The shop of くだものや and the person of おわいや are read with their や where they open the line.
+        if (f.written == "やけど" && head.size() > std::string_view("そう").size() && RunStartBefore(head, head.size(), IsHiraganaClass) == 0 && IsWord(Cat({head, "や"}))) return false;
+        // 先だけ is a word of the dictionary, so 先だけど would be read from it (ちょっと先やけど 先なんだけど).
+        if (const size_t kanji = RunStartBefore(head, head.size(), IsKanjiClass); f.written == "やけど" && kanji < head.size() && IsWord(Cat({head.substr(kanji), "だけ"}))) {
+            m.group[1] = "なんだけど";
+        }
+        // After the negative へん of a verb the cause is から alone (行かへんやから 行かないから), not after へん the word, 変.
+        if (f.written == "やから" && head.ends_with("へん")) {
+            const std::string_view stem = head.substr(0, head.size() - std::string_view("へん").size());
+            if (!stem.empty() && IsHiraganaClass(LastRune(stem).cp) && !In(LastRune(stem).cp, U"はがもにのといな") &&
+                dict::EndsWithMember(HDTRANS_CLASS("dialect.before-hen-word"), stem) == 0 && !KanaWordOver(head, stem.size(), head.size())) {
+                m.group[1] = "から";
+            }
+        }
         m.end = p;
         return true;
+    }
+    return false;
+}
+
+// Whether head ends in an adjectival noun of the dictionary in kana of three characters or more that starts where a word
+// does (おしゃれ, これはしずか), not the tail of a longer run of kana, nor what makes a word with the や (あばらや).
+bool KanaNaBefore(std::string_view head) {
+    size_t at = head.size();
+    for (int n = 0; n < 6 && at > 0 && IsHiraganaClass(LastRune(head.substr(0, at)).cp); n++) {
+        at -= LastRune(head.substr(0, at)).size;
+        const char32_t b = at > 0 ? LastRune(head.substr(0, at)).cp : 0;
+        if (n >= 2 && (!IsHiraganaClass(b) || In(b, U"はがもの")) && NaStemIs(head.substr(at)) && !IsWord(Cat({head.substr(at), "や"}))) {
+            return !dict::InClass(HDTRANS_CLASS("dialect.kana-noun-first"), head.substr(at));
+        }
     }
     return false;
 }
@@ -237,12 +291,14 @@ bool CopulaForm(std::string_view s, size_t pos, Match& m, std::span<const Form> 
 bool YaFollows(std::string_view head) {
     // The Kansai nouns of a reason or a guess read by the spoken forms (なんや, そや) and や after
     // the particles of a list (AやB) are no copula: the head ends in a word.
-    if (head.ends_with("なん") || head.ends_with("何") || head.ends_with("そ") || head.ends_with("せ")) return false;
+    if (head.ends_with("なん") || head.ends_with("何") || head.ends_with("そ") || (head.ends_with("せ") && StemBefore(head, head.size()).empty())) {
+        return false;
+    }
     // Not the や of a noun (坊や, 婆や, 爺や, 姉や).
     for (const std::string_view w : {"坊", "婆", "爺", "姉", "兄", "ばあ", "じい", "ねえ"}) {
         if (head.ends_with(w)) return false;
     }
-    if (CopulaFollows(head)) return true;
+    if (CopulaFollows(head) || KanaNaBefore(head)) return true;
     // A noun of kanji and one or two kana ending in the i or e row the dictionary has (お好み焼きやね, 祭りやな, 楽しみやと), not
     // a て form or an adjective in い.
     const char32_t last = LastRune(head).cp;
@@ -466,7 +522,11 @@ bool YaPast(std::string_view s, size_t pos, Match& m) {
     if (Lit(s, p, "やし")) {
         size_t q = p;
         // やしな, やしね end the sentence (静かやしな); やしない is はしない (抜けやしない).
-        if (FinalParticleEnd(s, p) == std::string_view::npos && !OneOf(s, q, U"、，,")) return false;
+        // After みたい and the like no noun やし stands (行くみたいやし今は).
+        if (FinalParticleEnd(s, p) == std::string_view::npos && !OneOf(s, q, U"、，,") &&
+            !(dict::EndsWithMember(HDTRANS_CLASS("dialect.before-yashi"), head) != 0 && p < s.size() && !IsHiraganaClass(At(s, p).cp))) {
+            return false;
+        }
         m.group[1] = "だし";
         m.end = p;
         return true;
@@ -478,7 +538,7 @@ bool YaPast(std::string_view s, size_t pos, Match& m) {
     const bool kana = n > 0 && dict::InClass(HDTRANS_CLASS("copula.kansai-past-noun"), head.substr(head.size() - n));
     p = pos;
     if (!Lit(s, p, "やった")) return false;
-    const bool kansai = s.substr(p).starts_with("んか") || s.substr(p).starts_with("んや") || s.substr(p).starts_with("やん");
+    const bool kansai = dict::StartsWithMember(HDTRANS_CLASS("dialect.after-yatta"), s.substr(p)) != 0;
     if (!kana && !adjectival && !kansai) return false;
     // What follows is a conditional, an explanation, a conjunction or a sentence particle (not やったげる, やってあげる).
     {
@@ -504,9 +564,32 @@ bool YaPast(std::string_view s, size_t pos, Match& m) {
     return true;
 }
 
+// The Kansai past of the copula before んちゃう (親子やったんちゃうか 부모와 자식이었던 거 아닐까), read before ちゃう becomes じゃない: the
+// standard んじゃない follows the やった of doing as well (宿題やったんじゃない？).
+bool YaPastBeforeChau(std::string_view s, size_t pos, Match& m) {
+    return s.substr(pos).starts_with("やったんちゃう") && YaPast(s, pos, m);
+}
+
+// Whether head says what kind of burn やけど is (class dialect.burn-kind: 低温, 全身, 熱湯).
+bool BurnBefore(std::string_view head) {
+    return dict::EndsWithMember(HDTRANS_CLASS("dialect.burn-kind"), head) != 0;
+}
+
+// The forms of や that only the end of a sentence tells (class dialect.ya-final).
+std::span<const Form> YaFinalForms() {
+    static const std::vector<Form> forms = [] {
+        const auto members = dict::ClassMembers(HDTRANS_CLASS("dialect.ya-final"));
+        const auto notes = dict::ClassNotes(HDTRANS_CLASS("dialect.ya-final"));
+        std::vector<Form> v;
+        for (size_t k = 0; k < members.size(); k++) v.push_back({members[k], notes[k], Where::Final});
+        return v;
+    }();
+    return forms;
+}
+
 bool YaCopula(std::string_view s, size_t pos, Match& m) {
     // Every match starts with one of its forms, やと, the やし and やった of YaPast, or やろう after an adjectival noun.
-    if (const std::string_view rest = s.substr(pos); !StartsWithForm(s, pos, kYaAfterPredicate) && !StartsWithForm(s, pos, kYaForms) &&
+    if (const std::string_view rest = s.substr(pos); !StartsWithForm(s, pos, kYaAfterPredicate) && !StartsWithForm(s, pos, kYaForms) && !StartsWithForm(s, pos, YaFinalForms()) &&
                                                      !rest.starts_with("やと") && !rest.starts_with("やし") && !rest.starts_with("やった") &&
                                                      !rest.starts_with("やろう")) {
         return false;
@@ -532,9 +615,17 @@ bool YaCopula(std::string_view s, size_t pos, Match& m) {
         m.end = p;
         return true;
     }
-    if (QuestionBefore(s, pos)) return false;
+    // A contrast or a reason is no question (何でも好きやけど, 誰か知らんけど俺やもん).
+    const bool clause = dict::StartsWithMember(HDTRANS_CLASS("dialect.ya-clause"), s.substr(pos)) != 0;
+    if (!clause && QuestionBefore(s, pos)) return false;
     // Not the や of や否や (聞くや否や 듣자마자).
     if (s.substr(0, pos).ends_with("否") || s.substr(pos).starts_with("や否")) return false;
+    // Nor, with a question word before or inside it, the や of a word in kana (ふどうさんやから 부동산 소개소에서) or the やから
+    // after どう.
+    if (s.substr(pos).starts_with("やから") && QuestionBefore(s, pos) &&
+        (head.ends_with("どう") || KanaWordOver(s, pos, pos + std::string_view("や").size()))) {
+        return false;
+    }
     // Not the や that calls someone at the start of a sentence before a comma (民や、 백성이여).
     if (s.substr(pos).starts_with("や、") || s.substr(pos).starts_with("や，")) {
         size_t start = pos;
@@ -547,7 +638,7 @@ bool YaCopula(std::string_view s, size_t pos, Match& m) {
         }
         if (alone) return false;
     }
-    if (s.substr(pos).starts_with("やけど") && (s.substr(0, pos).ends_with("大") || s.substr(0, pos).ends_with("火"))) return false;
+    if (s.substr(pos).starts_with("やけど") && (head.ends_with("大") || head.ends_with("火") || (BurnBefore(head) && BurnAfter(s, pos + std::string_view("やけど").size())))) return false;
     if (YaPast(s, pos, m)) return true;
     // After an adjectival noun in kanji やろう is the guess だろう (大丈夫やろう 괜찮겠지), not the volitional of やる.
     if (const std::string_view stem = StemBefore(s, pos); !stem.empty() && NaStemIs(stem) && s.substr(pos).starts_with("やろう")) {
@@ -559,7 +650,7 @@ bool YaCopula(std::string_view s, size_t pos, Match& m) {
     for (const std::string_view w : {"やろ", "やし", "やねん", "やや"}) {
         if (s.substr(pos).starts_with(w)) return false;
     }
-    return CopulaForm(s, pos, m, kYaForms, YaFollows);
+    return CopulaForm(s, pos, m, kYaForms, YaFollows) || CopulaForm(s, pos, m, YaFinalForms(), YaFollows);
 }
 
 // The じゃ of western and old speech before the から of its speech (無理じゃけん 무리니까). A bare
@@ -1089,8 +1180,22 @@ bool KansaiNen(std::string_view s, size_t pos, Match& m) {
         size_t q = p;
         if (!Lit(s, q, t.written)) continue;
         const size_t final = FinalParticleEnd(s, q);
-        const bool but = s.substr(q).starts_with("けど");
+        // ねや goes on with けど and から alone: って and もん after it are the ね and やって of standard speech (いいねやってみよう)
+        const bool but = t.written == "ねん" ? dict::StartsWithMember(HDTRANS_CLASS("dialect.nen-clause"), s.substr(q)) != 0
+                                             : dict::StartsWithMember(HDTRANS_CLASS("dialect.neya-clause"), s.substr(q)) != 0;
+        // the で of the end after ねん is よ (あるねんで あるんだよ)
+        if (size_t e = q; t.written == "ねん" && lead.empty() && Lit(s, e, "で") && SentenceEndAfterDrawn(s, e, U"ー～〜") != std::string_view::npos) {
+            m.group[1] = {};
+            m.group[2] = "んだよ";
+            m.end = e;
+            return true;
+        }
         if (final == std::string_view::npos && !but) continue;
+        // らいねんから, and てんねん 天然 that nothing comes before
+        if (but && (KanaWordOver(s, pos, q) || (pos == 0 && !lead.empty()))) return false;
+        // Before から, って and もん, and in ねやけど, a kana that may end a noun is a verb only where a word of a predicate ends in
+        // it (いくねんから; not ろくねんから, ちゅうねんから, つねやけど).
+        if (but && lead.empty() && !(t.written == "ねん" && s.substr(q).starts_with("けど")) && !ExplainedBefore(s.substr(0, pos))) return false;
         if (t.written == "ねん" && !but && final == q && !QuestionBefore(s, pos)) continue;
         // After とん, どん and はん the word stage reads ねん (何しとんねん 뭐하고 있어).
         if (t.written == "ねん" && !lead.empty() && lead != "な" && lead != "てる" && lead != "でる") continue;
@@ -2030,21 +2135,115 @@ bool HonouredStemRequest(std::string_view s, size_t pos, Match& m) {
 // before the end, a sentence particle, と of a thought or what Kansai speech says after it (ちゃうやん, ちゃうか, ちゃうん
 // や), and the で of the end said for よ (それはちゃうで 違うよ). At a mark the dictionary reads ちゃうちゃう, ちゃうで and
 // ちゃうねん (아니야). After a verb stem ちゃう is てしまう (食べちゃう) and is read elsewhere.
+static bool StartsWithAny(std::string_view s, size_t p, std::initializer_list<std::string_view> words);
+
+// Whether word in katakana, whole, is the stem (連用形) of a verb of the dictionary, written so or in hiragana (サボリ of サボる,
+// バレ of ばれる).
+static bool VerbStemKana(std::string_view word) {
+    static constexpr std::u32string_view kStem = U"いきぎしちにびみり";
+    static constexpr std::string_view kPlain[] = {"う", "く", "ぐ", "す", "つ", "ぬ", "ぶ", "む", "る"};
+    const std::string kana = KatakanaToHiragana(word);
+    if (!PlainNounIs(kana) && IsWord(kana)) return true;  // a stem the dictionary keeps as a row
+    const size_t row = kStem.find(LastRune(kana).cp);
+    for (const std::string_view w : {word, std::string_view(kana)}) {
+        if (IchidanIs(Cat({w, "る"})) || VowelStemIs(w)) return true;
+        if (row != std::u32string_view::npos && VerbIs(Cat({w.substr(0, w.size() - LastRune(w).size), kPlain[row]}))) return true;
+    }
+    return false;
+}
+
+// Whether the noun that ends head is one ちゃう denies (仕事ちゃう, ヤクザちゃう). After what may be the stem of a verb it is
+// てしまう (見ちゃう, ブチギレちゃう): one kanji or a katakana run in the i or e row must be a noun of the dictionary and no
+// verb; a run in another row is no stem.
+static bool ChauNoun(std::string_view head) {
+    const char32_t c = LastRune(head).cp;
+    // after an adverb it is 違う (全然ちゃう 전혀 달라)
+    if (dict::EndsWithMember(HDTRANS_CLASS("dialect.adverb-before-chau"), head) != 0) return false;
+    if (IsKanjiClass(c)) {
+        const std::string_view last = head.substr(head.size() - LastRune(head).size);
+        const bool listed = dict::InClass(HDTRANS_CLASS("dialect.chau-noun"), last);
+        if (!listed && VowelStemIs(last)) return false;
+        // the longest noun or verb stem of the dictionary that ends head (生き物ちゃう; 取決ちゃう and うす目ちゃう are verbs)
+        const size_t run = RunStartBefore(head, head.size(), IsKanjiClass);
+        size_t at = run;
+        bool noun = head.size() - run > last.size(), found = noun;
+        for (int n = 0; n < 4; n++) {
+            const std::string_view word = head.substr(at);
+            if (word != last && !In(text::DecodeRune(word).cp, U"はがもをにのとで") && IsWord(word)) {
+                found = true;
+                noun = PlainNounIs(word) && !IchidanIs(Cat({word, "る"})) && !VowelStemIs(word);
+            }
+            if (at == 0) break;
+            const text::Rune r = LastRune(head.substr(0, at));
+            if (!IsHiraganaClass(r.cp) && !IsKanjiClass(r.cp)) break;
+            at -= r.size;
+        }
+        if (found) return noun;
+        // one kanji: a noun that no ichidan verb is written with (嘘ちゃう; not 受ちゃう of 受ける)
+        if (listed) return true;
+        if (!PlainNounIs(last)) return false;
+        for (const std::string_view k : {"い", "き", "ぎ", "し", "じ", "ち", "に", "び", "み", "り", "え", "け", "げ", "せ", "て", "で", "ね", "べ", "め", "れ"}) {
+            if (IchidanIs(Cat({last, k, "る"}))) return false;
+        }
+        return true;
+    }
+    if (!IsKatakanaRune(c) && c != U'ー') return false;
+    const std::string_view run = head.substr(RunStartBefore(head, head.size(), [](char32_t r) { return IsKatakanaRune(r) || r == U'ー'; }));
+    if (run.size() == LastRune(run).size) return false;
+    if (!In(c, U"イキシチニヒミリギジヂビピエケセテネヘメレゲゼデベペッ")) return true;
+    // after a kanji it is the okurigana (恐ガリちゃう)
+    const std::string_view before = head.substr(0, head.size() - run.size());
+    if (!before.empty() && IsKanjiClass(LastRune(before).cp)) return false;
+    if (!PlainNounIs(run)) return false;
+    // the run or a tail of it that is a verb, its first kana voiced in a compound too (マジギレ of キレる, ハゲ)
+    static constexpr std::u32string_view kVoiced = U"ガギグゲゴザジズゼゾダヂヅデドバビブベボ", kPlain = U"カキクケコサシスセソタチツテトハヒフヘホ";
+    for (size_t at = 0; run.size() - at >= 2 * LastRune(run).size; at += At(run, at).size) {
+        const std::string_view tail = run.substr(at);
+        if (dict::InClass(HDTRANS_CLASS("dialect.chau-verb-stem"), tail) || VerbStemKana(tail)) return false;
+        if (const size_t v = kVoiced.find(At(tail, 0).cp); at > 0 && v != std::u32string_view::npos) {
+            std::string plain;
+            text::AppendRune(plain, kPlain[v]);
+            plain += tail.substr(At(tail, 0).size);
+            if (VerbStemKana(plain)) return false;
+        }
+    }
+    return true;
+}
+
+// Whether the ちゃう after head denies it where んちゃう follows (そういうことちゃうんちゃう？ 그런 것이 아닌 거 아니야?): a noun, こと or a
+// pronoun, not the stem of a verb (なくなっちゃうんちゃう？).
+static bool DeniedBeforeChau(std::string_view head) {
+    return !head.empty() && (dict::EndsWithMember(HDTRANS_CLASS("dialect.before-doubled-chau"), head) != 0 || ChauNoun(head));
+}
+
 bool KansaiChau(std::string_view s, size_t pos, Match& m) {
     const std::string_view head = s.substr(0, pos);
+    static constexpr std::string_view kChau = "ちゃう", kChauN = "ちゃうん";
+    if (s.substr(pos).starts_with(kChauN) && s.substr(pos + kChauN.size()).starts_with(kChau) && DeniedBeforeChau(head)) {
+        m.group[1] = "じゃない";
+        m.end = pos + kChau.size();
+        return true;
+    }
+    const bool doubled = head.ends_with(kChauN) && DeniedBeforeChau(head.substr(0, head.size() - kChauN.size()));
     bool mark = head.empty();
-    bool copula = false;
+    bool copula = false, adverb = false;
     if (!head.empty()) {
         const char32_t b = LastRune(head).cp;
         mark = In(b, U"。｡！!？?「『（(、，, 　…‥―ー");
         // は, が or も after more kana: not the を-less stem of a verb (おもちゃう is no word, but take no chance with kana
         // before a particle that ends in a kana a stem ends in: only は, が, も).
         const bool particle = In(b, U"はがも") && head.size() > LastRune(head).size;
-        // the の of a noun after a word (俺の)
-        copula = b == U'の' && head.size() > LastRune(head).size;
-        if (!mark && !particle && !copula) return false;
+        // the の of a noun after a word (俺の), the ん that explains (うまいんちゃう), a noun in kanji or katakana (仕事ちゃうん)
+        copula = (b == U'の' && head.size() > LastRune(head).size) || (b == U'ん' && ExplainedBefore(head.substr(0, pos - LastRune(head).size))) ||
+                 (head.ends_with("てん") && (!StemBefore(head, head.size()).empty() || (head != "ってん" && TeOfTen(head.substr(0, head.size() - std::string_view("ん").size()))))) || ChauNoun(head);
+        // the ん of a word is none that explains (きょうてんちゃう, けっていてんちゃう)
+        if (copula && b == U'ん' && !ExplainedWord(head.substr(0, pos - LastRune(head).size), false) && KanaWordOver(head, pos - LastRune(head).size, pos)) return false;
+        adverb = dict::EndsWithMember(HDTRANS_CLASS("dialect.adverb-before-chau"), head) != 0;
+        if (!mark && !particle && !copula && !adverb) return false;
     }
     if (s.substr(pos).starts_with("ちゃうちゃう")) return false;
+    // Where the standard じゃない would read as something else (まだいけるんちゃう？ no 안 돼, 言いすぎたんちゃう？).
+    if (!doubled && dict::EndsWithMember(HDTRANS_CLASS("dialect.keeps-chau"), head) != 0) return false;
     size_t p = pos;
     std::string_view plain;
     if (Lit(s, p, "ちゃいます")) {
@@ -2060,9 +2259,28 @@ bool KansaiChau(std::string_view s, size_t pos, Match& m) {
     } else {
         return false;
     }
+    // ちゃうん asks or explains with the の of its end (仕事ちゃうん？ 仕事じゃないの)
+    if (size_t q = p; copula && plain == "じゃない" && Lit(s, q, "ん") && EndAt(s, q)) {
+        m.group[1] = "じゃないの";
+        m.end = q;
+        return true;
+    }
+    // Before a quote the guess is じゃないか (いいんちゃうと思う 좋지 않을까), which じゃない alone would deny.
+    if (copula && plain == "じゃない" && LastRune(head).cp == U'ん' && dict::StartsWithMember(HDTRANS_CLASS("dialect.after-guessed-chau"), s.substr(p)) != 0) {
+        m.group[1] = "じゃないか";
+        m.end = p;
+        return true;
+    }
+    // After the ん that explains, the end asks or guesses with the same の (行くんちゃう？ 가는 거 아니야?), where 行くんじゃない？ alone
+    // may invite.
+    if (copula && plain == "じゃない" && LastRune(head).cp == U'ん' && EndAt(s, p)) {
+        m.group[1] = "じゃないの";
+        m.end = p;
+        return true;
+    }
     if (mark && plain == "違う" && (s.substr(p).starts_with("で") || s.substr(p).starts_with("ねん"))) return false;
     // the で of the end after it: よ (ちゃうで 아니야, ちゃうでな)
-    if (size_t q = p; Lit(s, q, "で") && FinalParticleEnd(s, q) != std::string_view::npos) {
+    if (size_t q = p; !(copula && plain == "じゃない" && LastRune(head).cp != U'の' && LastRune(head).cp != U'ん') && Lit(s, q, "で") && FinalParticleEnd(s, q) != std::string_view::npos) {
         for (const auto& [form, withYo] : {std::pair<std::string_view, std::string_view>{"違う", "違うよ"},
                                            {"じゃない", "じゃないよ"},
                                            {"違った", "違ったよ"},
@@ -2077,7 +2295,19 @@ bool KansaiChau(std::string_view s, size_t pos, Match& m) {
     for (const std::string_view w : {"やん", "やろ", "ねん", "か", "ん", "の", "って", "と", "よ", "ちゃう", "し", "けど", "から"}) {
         goes = goes || s.substr(p).starts_with(w);
     }
+    // After a noun or an adverb the dictionary reads the forms that end the sentence (ツンデレちゃうわ, 実弾ちゃうで, アホちゃうか).
+    if ((adverb && !mark && plain != "違った") || (copula && plain == "じゃない" && LastRune(head).cp != U'の' && LastRune(head).cp != U'ん')) {
+        if (EndAt(s, p)) return false;
+        // the note says whether the sentence must end after the form
+        if (const dict::ClassHit hit = dict::MemberAtStart(HDTRANS_CLASS("dialect.chau-dictionary-end"), s.substr(p)); hit.size > 0) {
+            const size_t q = p + hit.size;
+            if (hit.note != "end" || EndAt(s, q) || (q < s.size() && In(At(s, q).cp, U"ーっ"))) return false;
+        }
+    }
+    if (!goes) goes = copula && dict::StartsWithMember(HDTRANS_CLASS("dialect.after-chau-noun"), s.substr(p)) != 0;
     if (!goes) return false;
+    // 行くんちゃうかった guesses about the past; じゃなかった would deny it.
+    if (copula && plain == "じゃなかった" && LastRune(head).cp == U'ん') return false;
     m.group[1] = plain;
     m.end = p;
     return true;
@@ -2686,7 +2916,7 @@ static bool StemVerb(std::string_view head, StemVerbForm& v) {
     if (kana == "し") {
         const size_t at = head.size() - lastSize;
         const char32_t before = at == 0 ? U'\0' : LastRune(head.substr(0, at)).cp;
-        if (at == 0 || In(before, U"をはがもにへ") || !(IsKanjiClass(before) || IsHiraganaClass(before) || IsKatakanaRune(before))) {
+        if (at == 0 || In(before, U"をはがもにへ") || dict::EndsWithMember(HDTRANS_CLASS("dialect.before-suru-stem"), head.substr(0, at)) != 0 || !(IsKanjiClass(before) || IsHiraganaClass(before) || IsKatakanaRune(before))) {
             v.te = "して";
             v.teEnd = "て";
             v.keepLast = true;
@@ -2769,6 +2999,24 @@ static bool RoughPoliteYasu(std::string_view s, size_t pos, Match& m) {
     return false;
 }
 
+// Whether head ends in the し of する after a noun of the dictionary with kana (尻込みし) or a katakana word (パーカッションし).
+static bool SuruStem(std::string_view head, StemVerbForm& v) {
+    if (!head.ends_with("し")) return false;
+    const std::string_view noun = head.substr(0, head.size() - std::string_view("し").size());
+    if (noun.empty()) return false;
+    const char32_t last = LastRune(noun).cp;
+    if (const std::string_view word = StemBefore(noun, noun.size()); !IsKatakanaRune(last) && last != U'ー' && (word.empty() || !IsWord(word))) {
+        return false;
+    }
+    v.te = "して";
+    v.teEnd = "て";
+    v.keepLast = true;
+    v.vowel = true;
+    v.plain = "する";
+    v.start = noun.size();
+    return true;
+}
+
 // The western よる of an action going on after the stem of a verb (渋りよった 渋っていた, 雨が降りよる 降っている, 助かりよんよ
 // 助かっているのよ, 何しよるん 何しているの): ている, ていた for よった, and ているの for よん before よ, with the verb in
 // its て form; a stem in kana takes three characters. よる goes before the end, a mark, a sentence particle, ん, の or a conjunction. Not a verb of 寄る the
@@ -2798,18 +3046,20 @@ static bool WesternYoru(std::string_view s, size_t pos, Match& m) {
     } else if (q = p; Lit(s, q, "ん")) {
         // before よ only: よんだ, よんで are the past and the て form of 呼ぶ, 読む (わたしよんだ？), and よん before a mark
         // may be より or よ said short (それよん、)
-        if (size_t r = q; !OneOf(s, r, U"よ")) return false;
-        tail = "いるの";
+        // or the Kansai ねん (取りよんねん 取っているねん)
+        const bool nenAfter = s.substr(q).starts_with("ねん");
+        if (size_t r = q; !nenAfter && !OneOf(s, r, U"よ")) return false;
+        tail = nenAfter ? "いる" : "いるの";
         yon = true;
     } else {
         return false;
     }
     const std::string_view head = s.substr(0, at);
     StemVerbForm v;
-    if (!StemVerb(head, v)) return false;
+    if (!StemVerb(head, v) && !SuruStem(head, v)) return false;
     const std::string_view stem = head.substr(v.start);
     // a stem in kana of two characters may be a word of its own (それ, あれ: 逸れる, 荒れる), so a kana stem takes three
-    if (!v.vowel && !IsKanjiClass(text::DecodeRune(stem).cp) && stem.size() < 3 * std::string_view("あ").size()) return false;
+    if (!v.vowel && !dict::InClass(HDTRANS_CLASS("dialect.yoru-kana-stem"), stem) && !IsKanjiClass(text::DecodeRune(stem).cp) && stem.size() < 3 * std::string_view("あ").size()) return false;
     // 寄る after the stem or after its last two characters (駆け寄る, 足元にすりよった: すり寄る), or a key of the dictionary
     // over them and よる as written (言いよる); not before よん
     for (size_t b = v.start; !yon && b < head.size();) {
@@ -3210,13 +3460,437 @@ static bool WhJaComma(std::string_view s, size_t pos, Match& m) {
     return true;
 }
 
+// やけど the burn where its own shape tells it from the Kansai やけど (だけど): before を, and after what
+// names a kind of burn, an adjective or the past of a verb where a case particle, the copula or する follows (低温やけどの, 昨日負ったやけどが):
+// 火傷. An adjective alone does not tell, for loose speech puts だけど on it (高いやけど買う).
+static bool BurnYakedo(std::string_view s, size_t pos, Match& m) {
+    size_t p = pos;
+    if (pos == 0 || !Lit(s, p, "やけど") || KanaWordOver(s, pos, p)) return false;  // おおやけど is a word of its own
+    const std::string_view head = s.substr(0, pos);
+    bool burn = (BurnBefore(head) && BurnAfter(s, p)) || s.substr(p).starts_with("を");
+    if (!burn && !BurnAfter(s, p)) return false;
+    if (const std::string_view stem = StemBefore(s, pos); !burn && stem.ends_with("い")) {
+        burn = AdjectiveIs(stem.substr(0, stem.size() - std::string_view("い").size()));
+    }
+    burn = burn || dict::EndsWithMember(HDTRANS_CLASS("dialect.burn-adjective"), head) != 0 || (In(LastRune(head).cp, U"ただ") && PastOrStateEnds(s, pos));
+    if (!burn) return false;
+    m.group[1] = "火傷";
+    m.end = p;
+    return true;
+}
+
+// Whether a predicate that the explaining ん or の follows ends head: る, た, ない, たい, an adjective, ええ or a verb of the
+// dictionary in the u row (言う, 行く, です), and the な of the copula (学生な, そうな).
+static bool ExplainedBefore(std::string_view head) {
+    if (head.empty()) return false;
+    const char32_t last = LastRune(head).cp;
+    // one kana alone is no predicate (いんやから)
+    if (last != U'な' && head.size() == LastRune(head).size) return false;
+    if (In(last, U"るたいな") || dict::EndsWithMember(HDTRANS_CLASS("dialect.explained-end"), head) != 0) return true;
+    if (!In(last, U"うくすつぬむぐぶだ")) return false;
+    const std::string_view stem = StemBefore(head, head.size());
+    return !stem.empty() && (VerbIs(stem) || (last == U'だ' && PastOrStateEnds(head, head.size())));
+}
+
+// Whether head ends in a word after which ん or の explains although the dictionary has a word written the same (そうなん 遭難,
+// くるん): a member of class dialect.explained-word that starts where a word can; before の not な alone (はなの 花の).
+static bool ExplainedWord(std::string_view head, bool no) {
+    for (const std::string_view w : dict::ClassMembers(HDTRANS_CLASS("dialect.explained-word"))) {
+        if (!head.ends_with(w) || (no && w == "な")) continue;
+        const std::string_view lead = head.substr(0, head.size() - w.size());
+        if (lead.empty() || !IsHiraganaClass(LastRune(lead).cp) || In(LastRune(lead).cp, U"はがもをにのとでて")) return true;
+        // a longer word also after a cry or an answer (うんそうなんや, ああそうなんや)
+        if (w != "な" && In(LastRune(lead).cp, U"あぁうねへっえぇん")) return true;
+    }
+    return false;
+}
+
+// Whether head before んやったら, where it is kana alone from where a word starts, is a predicate the dictionary knows: an
+// adjective, a verb, its past or what class dialect.explained-word lists. Other kana may be a name with an ending of
+// address (ゆきたん, まことくん). Any other head is one.
+static bool KanaPredicate(std::string_view head, bool ten, bool no) {
+    const size_t start = RunStartBefore(head, head.size(), [](char32_t r) { return IsHiraganaClass(r) || r == U'ー'; });
+    if (ten || start == head.size()) return true;
+    if (const char32_t b = start == 0 ? 0 : LastRune(head.substr(0, start)).cp; IsKanjiClass(b) || IsKatakanaRune(b)) return true;
+    const std::string_view word = head.substr(start);
+    if (VerbIs(word) || (word.ends_with("い") && AdjectiveIs(word.substr(0, word.size() - std::string_view("い").size())))) return true;
+    if (no) return false;
+    if (ExplainedWord(head, no)) return true;
+    if (const size_t n = dict::EndsWithMember(HDTRANS_CLASS("dialect.kana-predicate-end"), word); n > 0 && n < word.size()) return true;
+    if (!word.ends_with("た")) return false;
+    const std::string_view stem = word.substr(0, word.size() - std::string_view("た").size());
+    if (stem.empty()) return false;
+    const std::string_view base = stem.substr(0, stem.size() - LastRune(stem).size);
+    const auto verb = [&](std::initializer_list<std::string_view> endings) {
+        return std::ranges::any_of(endings, [&](std::string_view e) { return VerbIs(Cat({base, e})); });
+    };
+    switch (LastRune(stem).cp) {
+        case U'っ': return verb({"う", "つ", "る", "く"});
+        case U'い': return verb({"く"});
+        case U'し': return base.empty() || verb({"す"});
+        default: return IchidanIs(Cat({stem, "る"})) || VowelStemIs(stem);
+    }
+}
+
+// The part of a stem in kanji and kana from its last kanji on (昨日聞い 聞い): the verb after a noun written without a particle.
+static std::string_view FromLastKanji(std::string_view stem) {
+    size_t at = stem.size();
+    while (at > 0 && IsHiraganaClass(LastRune(stem.substr(0, at)).cp)) at -= LastRune(stem.substr(0, at)).size;
+    if (at > 0) at -= LastRune(stem.substr(0, at)).size;
+    return stem.substr(at);
+}
+
+// Whether head ends in a て form before a contracted ん (働いて, 入れて, 言って): TeFormEnds, or the い or i-row て form of a verb
+// in kanji inside a longer line.
+static bool TeOfTen(std::string_view head) {
+    if (TeFormEnds(head)) return true;
+    if (!head.ends_with("て")) return false;
+    const std::string_view whole = StemBefore(head, head.size() - std::string_view("て").size());
+    for (const std::string_view stem : {whole, FromLastKanji(whole)}) {
+        if (stem.empty() || !IsHiraganaClass(LastRune(stem).cp)) continue;
+        const std::string_view base = stem.substr(0, stem.size() - LastRune(stem).size);
+        if (IchidanIs(Cat({stem, "る"})) || (LastRune(stem).cp == U'い' && (VerbIs(Cat({base, "く"})) || VerbIs(Cat({base, "ぐ"}))))) return true;
+    }
+    return false;
+}
+
+// The Kansai や after the ん or の that explains: the standard copula (遠いんやけど 遠いんだけど, 言うてるんやし, 決まってるんやったら,
+// できひんのやったら, 行くんやって). A てん before it is ている (出てんやったら 出てるんだったら) and the ん of ねん is that ん
+// (いてんねんやったら). The ending rows read what ends the sentence itself (書くんや, 書くんやで, 書くんやろ). Not the やった
+// of doing something after a noun in の (こういうのやったら, 私のやったこと).
+static bool ExplainingYa(std::string_view s, size_t pos, Match& m) {
+    size_t p = pos;
+    // The condition on a noun or an adjectival noun is なら (嫌なんやったら 嫌なら 싫으면), not after 何.
+    if (Lit(s, p, "なんやったら")) {
+        const std::string_view noun = s.substr(0, pos);
+        if (noun.empty() || noun.ends_with("何") || !(CopulaFollows(noun) || KanaNaBefore(noun) || NaStemIs(StemBefore(s, pos)))) return false;
+        // not the なん of a word (じゅうなん 柔軟, きゅうなん 救難)
+        if (!ExplainedWord(Cat({noun, "な"}), false) && KanaWordOver(s, pos + std::string_view("な").size(), pos + std::string_view("なん").size())) return false;
+        m.group[1] = "なら";
+        m.group[2] = m.group[3] = {};
+        m.end = p;
+        return true;
+    }
+    p = pos;
+    bool no = false, ten = false, nen = false;
+    if (Lit(s, p, "てんねん")) {
+        ten = nen = true;
+    } else if (p = pos; Lit(s, p, "てんの") && s.substr(p).starts_with("やったら")) {
+        ten = no = true;
+    } else if (p = pos; Lit(s, p, "てん")) {
+        ten = true;
+    } else if (p = pos; Lit(s, p, "ねん")) {
+        nen = true;
+    } else if (p = pos; Lit(s, p, "の")) {
+        no = true;
+    } else if (p = pos; !Lit(s, p, "ん")) {
+        return false;
+    }
+    if (!s.substr(p).starts_with("や")) return false;
+    const std::string_view head = s.substr(0, pos);
+    // Not the ん, てん or ねん of a word (しょうねんいんやったら, らいねんやから), nor the の after a noun in kana (はなのやけど).
+    if (!ExplainedWord(head, no) && KanaWordOver(s, pos, p)) return false;
+    if (no && !head.empty() && !ExplainedWord(head, no) && KanaWordOver(s, pos - LastRune(head).size, pos)) return false;
+    const bool negative = no && ((head.ends_with("てん") && TeOfTen(s.substr(0, pos - std::string_view("ん").size()))) || head.ends_with("へん") || head.ends_with("ひん"));
+    if (ten ? !TeOfTen(s.substr(0, pos + std::string_view("て").size())) : !(negative || ExplainedBefore(head))) return false;
+    // A って or へん that nothing comes before is no て form or negative (へんのやったら), and the な before ねん no copula.
+    if ((ten && head == "っ") || (negative && (head == "へん" || head == "ひん" || head == "ってん")) || (nen && !ten && head.ends_with("な"))) return false;
+    const bool na = !ten && head.ends_with("な");
+    if (no && na && head.size() == std::string_view("な").size()) return false;
+    // The forms, their standard forms and where each is read are class dialect.explaining-ya: "だけど any".
+    enum class Tail { Any, Past, Quote, Hearsay, End, Inside };
+    static constexpr std::string_view kTailNames[] = {"any", "past", "quote", "hearsay", "end", "inside"};
+    struct Form {
+        std::string_view written, plain;
+        Tail tail = Tail::Any;
+    };
+    static const std::vector<Form> forms = [] {
+        const auto members = dict::ClassMembers(HDTRANS_CLASS("dialect.explaining-ya"));
+        const auto notes = dict::ClassNotes(HDTRANS_CLASS("dialect.explaining-ya"));
+        std::vector<Form> v;
+        for (size_t k = 0; k < members.size(); k++) {
+            const size_t space = notes[k].find(' ');
+            const auto tail = std::ranges::find(kTailNames, notes[k].substr(space + 1));
+            v.push_back({members[k], notes[k].substr(0, space), static_cast<Tail>(tail - std::begin(kTailNames))});
+        }
+        return v;
+    }();
+    for (const Form& f : forms) {
+        size_t q = p;
+        if (!Lit(s, q, f.written)) continue;
+        const std::string_view rest = s.substr(q);
+        const bool end = FinalParticleEnd(s, q) != std::string_view::npos;
+        if (no && f.written == "やけど" && BurnAfter(s, q)) return false;  // はなのやけどが痛い: the burn
+        // after の only a clause goes on (のやろ, のや are read as they are)
+        if (no && !dict::InClass(HDTRANS_CLASS("dialect.explaining-ya-no"), f.written)) continue;
+        if (ten && dict::InClass(HDTRANS_CLASS("dialect.no-explaining-ya-ten"), f.written)) return false;
+        switch (f.tail) {
+            case Tail::Any:
+                if (f.written == "やし" && rest.starts_with("な") && !end) return false;
+                break;
+            case Tail::Past: {
+                if (na && (rest.starts_with("かな") || (rest.starts_with("ら") && head.ends_with("何な")))) return false;  // なんやったかな, 何なんやったら
+                // The word stage does not read 行くならいいと, so what asks the condition of a quoted いい stays.
+                if (rest.starts_with("ら") && dict::StartsWithMember(HDTRANS_CLASS("dialect.keeps-yattara"), rest) != 0) return false;
+                if (rest.starts_with("ら") && !negative && !KanaPredicate(head, ten, no)) return false;
+                const bool goes = end || dict::StartsWithMember(HDTRANS_CLASS("dialect.after-explained-past"), rest) != 0;
+                if (!goes || (no && (!rest.starts_with("ら") || na || head.ends_with("いう") || (!ten && head.ends_with("い") && !head.ends_with("ない"))))) return false;
+                break;
+            }
+            case Tail::Quote:
+                if (!end && dict::StartsWithMember(HDTRANS_CLASS("dialect.after-explained-quote"), s.substr(q)) == 0) return false;
+                break;
+            case Tail::Hearsay:
+                if (!end && !(q < s.size() && IsKanjiClass(At(s, q).cp))) return false;
+                break;
+            case Tail::End:
+                if (!end) continue;
+                break;
+            case Tail::Inside: {
+                // before a space or an ellipsis that the sentence goes on after, or before a word; やろ and やろう only after the
+                // どう and the past the ending rows leave (どうなんやろ, どんなんやったんやろう)
+                if (f.written.starts_with("やろ")) {
+                    if (!end || dict::EndsWithMember(HDTRANS_CLASS("dialect.before-explained-yaro"), head) == 0) return false;
+                    break;
+                }
+                const char32_t c = q < s.size() ? At(s, q).cp : 0;
+                const bool space = (c == U' ' || c == U'　') && q + At(s, q).size < s.size();
+                const bool word = f.written == "やで" && (IsKanjiClass(c) || IsKatakanaRune(c));
+                const bool so = f.written == "や" && EndAt(s, q) && (dict::EndsWithMember(HDTRANS_CLASS("dialect.before-explained-ya"), head) != 0);
+                if (!space && !word && !so) return false;
+                if (na && (head.size() == std::string_view("な").size() || !IsHiraganaClass(LastRune(head).cp))) return false;
+                break;
+            }
+        }
+        m.group[1] = ten ? "てる" : std::string_view();
+        m.group[2] = no ? "の" : "ん";
+        m.group[3] = f.plain;
+        m.end = q;
+        // After the polite ます and です the clause goes on with けど and から alone (気張ってますのやけど 気張ってますけど).
+        if ((dict::EndsWithMember(HDTRANS_CLASS("dialect.polite-end"), head) != 0) && (f.written.starts_with("やけど") || f.written == "やから")) {
+            m.group[2] = {};
+            m.group[3].remove_prefix(std::string_view("だ").size());
+        }
+        // A condition on what is so now is なら (おるんやったら おるなら 있다면), on the past and the copula だったら.
+        // What one asks to be told again is んだっけ (言われたんやったっけ 뭐라고 들은 거지).
+        if (f.tail == Tail::Past && !na && (rest.starts_with("っけ") || rest.starts_with("け"))) m.group[3] = "だ";
+        if (f.tail == Tail::Past && rest.starts_with("ら") && !na && !In(LastRune(head).cp, U"ただ")) {
+            m.group[2] = {};
+            m.group[3] = "なら";
+            m.end = q + std::string_view("ら").size();
+        }
+        return true;
+    }
+    return false;
+}
+
+// Whether the note of a class row, a run of characters, holds c.
+static bool NoteHolds(std::string_view note, char32_t c) {
+    for (size_t p = 0; p < note.size();) {
+        const text::Rune r = At(note, p);
+        if (r.cp == c) return true;
+        p += r.size;
+    }
+    return false;
+}
+
+// The る of a godan verb said ん before the Kansai ねん (あんねん あるねん, 当たんねん 当たるねん, 帰んねん), with the kana verbs ある,
+// なる, やる and わかる where a word starts. Its negative says らん there (当たらんねん), so the ん after the stem itself is る. Not a
+// verb in る that shares its stem with another whose negative says the same (休まんねん 休まない or 休まる), nor an ichidan verb, whose
+// る and ない fall together (食べんねん, できんねん), nor なんねん the question of years.
+static bool ContractedRuNen(std::string_view s, size_t pos, Match& m) {
+    size_t p = pos;
+    if (pos == 0 || !Lit(s, p, "ん") || !(s.substr(p).starts_with("ねん") || (s.substr(p).starts_with("ねや") && !s.substr(p).starts_with("ねやろ")))) return false;
+    if (size_t q = p; Lit(s, q, "ねん") && FinalParticleEnd(s, q) == std::string_view::npos &&
+                      dict::StartsWithMember(HDTRANS_CLASS("dialect.after-run-nen"), s.substr(q)) == 0) {
+        return false;
+    }
+    const std::string_view head = s.substr(0, pos);
+    if (dict::EndsWithMember(HDTRANS_CLASS("dialect.before-ton-nen"), head) != 0) return false;  // 知っとんねん, which the word stage reads
+    // なんねん and さんねん are the years of a dictionary word (もうなんねん？ 何年), but for なる after what a thing becomes
+    // (病気になんねん, どうなんねん), which no 何年 か goes on from (ここになんねんかいた).
+    if (const size_t nen = p + std::string_view("ねん").size(); s.substr(p).starts_with("ねん") && KanaWordOver(s, pos, nen) &&
+                                                               (dict::EndsWithMember(HDTRANS_CLASS("dialect.before-become"), head) == 0 || s.substr(nen).starts_with("か"))) {
+        return false;
+    }
+    bool verb = false;
+    if (const std::string_view stem = IsKanjiClass(LastRune(head).cp) ? head.substr(head.size() - LastRune(head).size) : StemBefore(s, pos);
+        !stem.empty()) {
+        static constexpr std::u32string_view kA = U"あかがさたなばまらわ";
+        static constexpr std::string_view kU[] = {"う", "く", "ぐ", "す", "つ", "ぬ", "ぶ", "む", "る", "う"};
+        const std::string plain = Cat({stem, "る"});
+        verb = VerbIs(plain) && !IchidanIs(plain) && !VowelStemIs(stem);
+        if (const size_t a = kA.find(LastRune(stem).cp); verb && a != std::u32string_view::npos) {
+            verb = !VerbIs(Cat({stem.substr(0, stem.size() - LastRune(stem).size), kU[a]}));
+        }
+    }
+    // the note is what may stand before the stem
+    if (const dict::ClassHit hit = dict::MemberAtEnd(HDTRANS_CLASS("dialect.ru-nen-stem"), head); !verb && hit.size > 0) {
+        const std::string_view w = head.substr(head.size() - hit.size);
+        const std::string_view lead = head.substr(0, head.size() - w.size());
+        const char32_t b = lead.empty() ? 0 : LastRune(lead).cp;
+        // なんねん where nothing it could become stands before it is the question (なんねん前)
+        verb = IsHiraganaClass(b) ? NoteHolds(hit.note, b) : w != "な" && (w != "や" || !IsKanjiClass(b));
+    }
+    if (!verb) {
+        // the negative らん of a verb in kana (わからんねん, いらんねん)
+        if (const size_t n = dict::EndsWithMember(HDTRANS_CLASS("dialect.ran-nen-stem"), head); n > 0) {
+            const std::string_view lead = head.substr(0, head.size() - n);
+            if (!lead.empty() && IsHiraganaClass(LastRune(lead).cp) && !In(LastRune(lead).cp, U"はがもでとに")) return false;
+            m.group[1] = "ない";
+            m.end = p;
+            return true;
+        }
+        return false;
+    }
+    m.group[1] = "る";
+    m.end = p;
+    return true;
+}
+
+// Whether stem with い is an adjective of the dictionary (速, 冷た).
+static bool KanjiAdjective(std::string_view stem) { return AdjectiveIs(stem) || IsWord(Cat({stem, "い"})); }
+
+// The sentence that ends head, from after the last mark that ends one.
+static std::string_view SentenceBefore(std::string_view head) {
+    size_t start = head.size();
+    while (start > 0 && !In(LastRune(head.substr(0, start)).cp, U"。！？!?」「")) start -= LastRune(head.substr(0, start)).size;
+    return head.substr(start);
+}
+
+// text without its spaces.
+static std::string WithoutSpaces(std::string_view text) {
+    std::string joined;
+    for (size_t p = 0; p < text.size();) {
+        const text::Rune r = At(text, p);
+        if (r.cp != U' ' && r.cp != U'　') joined.append(text.substr(p, r.size));
+        p += r.size;
+    }
+    return joined;
+}
+
+// The Kansai てん of a past that explains at the end of a sentence or before けど (入れててん 入れてたんだ, 気付いてんけど
+// 気付いたんだけど, 冷たかってん 冷たかったんだ): たんだ, and ました after a polite stem (ぶつけてしまいましてん). After a stem in kanji, a
+// て form, the かっ of an adjective or a negative, and おっ, あっ, なっ after what they follow; other kana may spell a noun (がってん, かいてん). After a question word it is the ている of
+// a question (何してん？), but for どない (どないしてん？ どうしたんだ).
+static bool PastTen(std::string_view s, size_t pos, Match& m) {
+    size_t p = pos;
+    if (pos == 0 || !Lit(s, p, "てん") || KanaWordOver(s, pos, p)) return false;
+    const bool but = s.substr(p).starts_with("けど");
+    if (!but && !(EndAt(s, p) && !(p < s.size() && In(At(s, p).cp, U"、，,ー～〜")))) return false;
+    const std::string_view head = s.substr(0, pos);
+    if (head.ends_with("まし")) {
+        m.group[1] = "た";
+        m.group[2] = {};
+        m.end = p;
+        return true;
+    }
+    if (dict::EndsWithMember(HDTRANS_CLASS("dialect.keeps-ten"), head) != 0) return false;  // そうした reads as such a
+    const bool donai = dict::EndsWithMember(HDTRANS_CLASS("dialect.asks-past-ten"), head) != 0;
+    bool asked = false;
+    for (size_t q = p; q < s.size() && In(At(s, q).cp, U"！!？?"); q += At(s, q).size) asked = asked || In(At(s, q).cp, U"？?");
+    const std::string_view sentence = SentenceBefore(head);
+    const bool asksWhy = asked && std::ranges::any_of(dict::ClassMembers(HDTRANS_CLASS("dialect.asks-why")),
+                                                      [&](std::string_view w) { return sentence.find(w) != std::string_view::npos; });
+    if (!donai) {
+        // A question is as likely about now (怒ってん？), but for one that asks why, and a question word counts across a space.
+        const std::string joined = WithoutSpaces(head);
+        if (QuestionBefore(joined, joined.size(), true) && !asksWhy) return false;
+        if (asked && !asksWhy) return false;
+    }
+    bool past = donai || dict::EndsWithMember(HDTRANS_CLASS("dialect.past-ten-stem"), head) != 0;
+    if (head.ends_with("て")) past = TeOfTen(head);
+    if (const std::string_view whole = StemBefore(s, pos); !whole.empty()) {
+        for (const std::string_view stem : {whole, FromLastKanji(whole)}) {
+            const char32_t last = LastRune(stem).cp;
+            const std::string_view base = stem.substr(0, stem.size() - LastRune(stem).size);
+            const auto verb = [&](std::initializer_list<std::string_view> endings) {
+                for (const std::string_view e : endings) {
+                    if (VerbIs(Cat({base, e}))) return true;
+                }
+                return false;
+            };
+            past = past || (last == U'っ' ? verb({"う", "つ", "る", "く"}) || (stem.ends_with("かっ") && KanjiAdjective(stem.substr(0, stem.size() - 2 * LastRune(stem).size)))
+                            : last == U'い' ? verb({"く"})
+                            : last == U'し' ? verb({"す"}) || IsKanjiClass(LastRune(base).cp)
+                                            : IchidanIs(Cat({stem, "る"})) || VowelStemIs(stem));
+        }
+    } else if (IsKanjiClass(LastRune(head).cp)) {
+        past = VowelStemIs(head.substr(head.size() - LastRune(head).size));
+    }
+    if (const dict::ClassHit hit = dict::MemberAtEnd(HDTRANS_CLASS("dialect.ten-kana-stem"), head); !past && hit.size > 0) {
+        const std::string_view w = head.substr(head.size() - hit.size);
+        const std::string_view lead = head.substr(0, head.size() - w.size());
+        past = !lead.empty() && (NoteHolds(hit.note, LastRune(lead).cp) || (w != "し" && w != "なっ" && IsKanjiClass(LastRune(lead).cp)));
+    }
+    if (!past) return false;
+    m.group[1] = "た";
+    m.group[2] = "んだ";
+    m.end = p;
+    return true;
+}
+
+// The う of a godan verb in わ before the Kansai てん, ててん (買うてん, 思うててん): っ, which the sound stage writes in
+// other forms.
+static bool OnbinBeforeTen(std::string_view s, size_t pos, Match& m) {
+    size_t p = pos;
+    if (!Lit(s, p, "う") || !(s.substr(p).starts_with("てん") || s.substr(p).starts_with("ててん"))) return false;
+    const std::string_view stem = StemBefore(s, pos);
+    if (stem.empty() || !VerbIs(Cat({stem, "う"})) || dict::EndsWithMember(HDTRANS_CLASS("dialect.keeps-ten"), stem) != 0) return false;
+    m.group[1] = "っ";
+    m.end = p;
+    return true;
+}
+
+// The て form of 思う written without its っ (何思てる, と思て): 思って, and と思って after the predicate of
+// a quote without its と (しよう思てる, 会える思て).
+static bool OmoteForm(std::string_view s, size_t pos, Match& m) {
+    size_t p = pos;
+    if (!Lit(s, p, "思て")) return false;
+    const std::string_view head = s.substr(0, pos);
+    const bool clause = dict::EndsWithMember(HDTRANS_CLASS("dialect.before-omote"), head) != 0;
+    m.group[1] = clause ? "と思って" : "思って";
+    m.end = p;
+    return true;
+}
+
+// The Kansai へん after a small ぇ that draws out the stem (せぇへん, 来ぇへん, 出ぇへん, けぇへん): the full え the negative reads,
+// or nothing after a stem of its own (出へん). And the れへん of わかる, which has no potential: わからへん.
+static bool DrawnHen(std::string_view s, size_t pos, Match& m) {
+    size_t p = pos;
+    if (Lit(s, p, "ぇへん")) {
+        const std::string_view head = s.substr(0, pos);
+        if (head.empty()) return false;
+        const char32_t b = LastRune(head).cp;
+        if (!In(b, U"せけねでえ") && !(IsKanjiClass(b) && VowelStemIs(head.substr(head.size() - LastRune(head).size)))) return false;
+        m.group[1] = "えへん";
+        m.end = p;
+        return true;
+    }
+    if (const dict::ClassHit hit = dict::MemberAtStart(HDTRANS_CLASS("dialect.wakaru-hen"), s.substr(pos)); hit.size > 0) {
+        // 分かれる has the same negative, so only after a topic or a subject that does not split (意味が分かれへん, not 二つに分かれへん,
+        // 道が分かれへん).
+        const std::string_view topic = s.substr(0, pos);
+        if (s.substr(pos + hit.size).starts_with("じ")) return false;  // the へんじ 返事 after 分かれ
+        const size_t particle = dict::EndsWithMember(HDTRANS_CLASS("dialect.before-wakaru-hen"), topic);
+        if (particle == 0 || dict::EndsWithMember(HDTRANS_CLASS("dialect.what-splits"), topic.substr(0, topic.size() - particle)) != 0) return false;
+        if (pos > 0 && s.substr(pos).starts_with("わ") && IsHiraganaClass(LastRune(s.substr(0, pos)).cp) && !In(LastRune(s.substr(0, pos)).cp, U"はがもてとに")) return false;
+        m.group[1] = hit.note;
+        m.end = pos + hit.size;
+        return true;
+    }
+    return false;
+}
+
 std::string DialectForms(std::string_view in, const RunLookup& runs) {
     gRuns = &runs;
     std::string text(in);
     const auto group1 = [](const Match& m) { return std::string(m.group[1]); };
+    if (text::Contains(text, "へん")) text = ReplaceAll(text, DrawnHen, group1);
     if (text::Contains(text, "ちゃろ") || text::Contains(text, "ちゃる") || text::Contains(text, "ちゃらん")) {
         text = ReplaceAll(text, WesternCharu, group1);
     }
+    if (text::Contains(text, "やったんちゃう")) text = ReplaceAll(text, YaPastBeforeChau, group1);
     if (text::Contains(text, "ちゃ")) text = ReplaceAll(text, KansaiChau, group1);
     if (text::Contains(text, "ません")) text = ReplaceAll(text, MasenShita, group1);
     if (text::Contains(text, "させ")) text = ReplaceAll(text, SaInsertion, group1);
@@ -3253,6 +3927,16 @@ std::string DialectForms(std::string_view in, const RunLookup& runs) {
         text = ReplaceAll(text, NegativeBeforeYa, [](const Match& m) { return Cat({m.group[2], m.group[1]}); });
     }
     if (text::Contains(text, "ん")) text = ReplaceAll(text, NegativeBeforeNoun, group1);
+    if (text::Contains(text, "てん")) {
+        text = ReplaceAll(text, OnbinBeforeTen, group1);
+        text = ReplaceAll(text, PastTen, [](const Match& m) { return Cat({m.group[1], m.group[2]}); });
+    }
+    if (text::Contains(text, "思て")) text = ReplaceAll(text, OmoteForm, group1);
+    if (text::Contains(text, "んね")) text = ReplaceAll(text, ContractedRuNen, group1);
+    if (text::Contains(text, "んや") || text::Contains(text, "のや")) {
+        text = ReplaceAll(text, ExplainingYa, [](const Match& m) { return Cat({m.group[1], m.group[2], m.group[3]}); });
+    }
+    if (text::Contains(text, "やけど")) text = ReplaceAll(text, BurnYakedo, group1);
     if (text::Contains(text, "や")) text = ReplaceAll(text, YaCopula, group1);
     if (text::Contains(text, "じゃ")) text = ReplaceAll(text, JaCopula, group1);
     if (text::Contains(text, "け") || text::Contains(text, "さかい")) {

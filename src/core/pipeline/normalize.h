@@ -53,6 +53,12 @@ struct RunLookup {
     // Whether key, whole, is a name the document proves (a name of its list, or written where a name stands: before
     // an honorific, as a speaker label) (RewriteCasual: the かえ of かえときました is the name only then); null for none.
     bool (*documentName)(const void* context, std::string_view key) = nullptr;
+    // Whether a word of the dictionary in hiragana starts before line[at], where a word can start, and reaches end or
+    // goes past it (DialectForms: the らいねん 来年 over the ねん of らいねんやったら); null for none.
+    WordHoldsRun kanaWord = nullptr;
+    // Whether key, whole, is a noun of the dictionary and no stem of a verb (DialectForms: ヤクザ, 嘘; not バックレ of
+    // バックレる, 降 of 降りる); null for none.
+    bool (*plainNoun)(const void* context, std::string_view key) = nullptr;
 };
 
 // The line (without "\n" or a final "\r") after the normalising rewrites; the order is
