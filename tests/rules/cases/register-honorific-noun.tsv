@@ -1,0 +1,22 @@
+# 규칙: REG-43
+rule	input	expected	kind	layer
+register:REG-43	「お仕事です」	「일이에요」	fix	register
+register:REG-43	「お仕事でした」	「일이었어요」	fix	register
+register:REG-43	「お仕事でしょう？」	「일이죠?」	keep	register
+register:REG-43	「お祭りでした」	「축제였어요」	keep	register
+register:REG-43	「お話です」	「이야기예요」	fix	register
+register:REG-43	「お弁当でした」	「도시락이었어요」	fix	register
+register:REG-43	「お菓子です」	「과자예요」	fix	register
+register:REG-43	「お店でした」	「가게였어요」	fix	register
+register:REG-43	「お金です」	「돈이에요」	fix	register
+register:REG-43	「お待ちします」	「기다리겠습니다」	keep	register
+register:REG-43	「お届けします」	「전달해 드리겠습니다」	keep	register
+register:REG-43	「お届けしました」	「전달했습니다」	keep	register
+register:REG-43	「お待たせしました」	「오래 기다리셨습니다」	keep	register
+register:REG-43	「お知らせします」	「알려 드리겠습니다」	keep	register
+register:REG-43	「お持ちします」	「가져다 드리겠습니다」	keep	register
+register:REG-43	「お勉強しました」	「공부했어요」	keep	register
+register:REG-43	「ご案内します」	「안내해 드리겠습니다」	keep	register
+register:REG-43	「明日お目に掛かります」	「내일 만나뵙습니다」	fix	register
+register:REG-43	「前にお目にかかりました」	「전에 뵈었습니다」	keep	register
+register:REG-43	「お目にかかれて嬉しいです」	「만나뵙게 돼 기쁩니다」	fix	register

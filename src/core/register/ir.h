@@ -32,6 +32,7 @@ struct Node {
     Neg neg = Neg::none;
     bool aux = false, dep = false;
     bool glue = false;  // written without a space after the previous word
+    bool noun = false;  // N, Raw: read from a noun or a pronoun of the source
     std::string kase;   // P: subj top obj gen dat goal src loc instr com quot voc | lex
     Punct punct = Punct::none;
     std::string jaMark;  // Punct: the mark as written
