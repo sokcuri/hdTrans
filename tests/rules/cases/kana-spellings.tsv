@@ -1,0 +1,51 @@
+# 규칙: LEX-8700, LEX-8701, LEX-8703
+rule	input	expected	kind	layer
+segmentation:kana-spellings	手がかじかむ寒さです	has:곱는	fix	lookup
+segmentation:kana-spellings	大根のきんぴらを作る	has:긴피라	fix	lookup
+segmentation:kana-spellings	すりおろしたにんにくを入れる	has:간 마늘	fix	lookup
+segmentation:kana-spellings	しんなりするまで炒める	has:숨이 죽을 때까지	fix	lookup
+segmentation:kana-spellings	どんぐらい入れましたか？	has:어느 정도	fix	lookup
+segmentation:kana-spellings	こんぐらいの大きさ	has:이 정도	fix	lookup
+segmentation:kana-spellings	そんくらい許せよ	has:그 정도	fix	lookup
+segmentation:kana-spellings-sensed	こんだけあれば足りる	has:이만큼	fix	lookup
+segmentation:kana-spellings-sensed	そんだけの理由だ	has:그만큼	fix	lookup
+segmentation:kana-spellings-sensed	対策ですとか費用ですとか	has:라든지	fix	lookup
+segmentation:kana-spellings-sensed	そんなんじゃないよ	has:그런 것이	fix	lookup
+segmentation:kana-spellings-sensed	わけわかんないこと言うな	has:영문을 모르는	fix	lookup
+segmentation:kana-spellings	腹ごしらえをしよう	has:배 채우기	fix	lookup
+segmentation:kana-spellings	追いだきボタンを押す	has:목욕물 재가열	fix	lookup
+segmentation:kana-spellings-sensed	波にのみ込まれた	has:삼켜졌	fix	lookup
+segmentation:kana-spellings-sensed	電車から降りそびれた	has:내릴 기회를 놓쳤	fix	lookup
+segmentation:kana-spellings	ひと口大に切る	has:한입 크기	fix	lookup
+segmentation:kana-spellings	ひと役買っている	has:한몫하고	fix	lookup
+segmentation:kana-spellings	ぼう然と立っていた	has:멍하니	fix	lookup
+segmentation:kana-spellings	素顔がかいま見える	has:엿보	fix	lookup
+segmentation:kana-spellings	いいこと おもいついた！	has:생각해 냈	fix	lookup
+segmentation:kana-spellings	はたから見れば仲がいい	has:남이 보면	fix	lookup
+segmentation:kana-spellings	育ての親に教えられた	has:길러 준 부모에게	fix	lookup
+segmentation:kana-spellings-sensed	くだらんことを言うな	has:시시한	fix	lookup
+segmentation:kana-spellings-sensed	しんちょうに運ぶ	has:신중하게	fix	lookup
+segmentation:kana-spellings	かっこつけてるだけだ	has:폼 잡고	fix	lookup
+segmentation:kana-spellings	わかめと豆腐	has:미역	fix	lookup
+segmentation:kana-spellings	鳥のしわざだ	has:소행	fix	lookup
+segmentation:kana-spellings	もつ煮込みを頼む	has:곱창 조림	fix	lookup
+segmentation:kana-spellings-sensed	かわされた	has:피해졌	keep	lookup
+segmentation:kana-spellings-sensed	約束がかわされた	has:주고받아졌	keep	lookup
+segmentation:kana-spellings	おいしいでしょうが	lacks:생강	keep	lookup
+segmentation:kana-spellings	雨がよそうだ	lacks:그만두자	keep	lookup
+segmentation:kana-spellings	もうこんなくだらない話	has:시시한	keep	lookup
+segmentation:kana-spellings-sensed	これですとかなり安い	has:꽤	keep	lookup
+segmentation:kana-spellings	今日だけ来る	has:오늘만	keep	lookup
+segmentation:kana-spellings	それだけだ	has:뿐	keep	lookup
+segmentation:kana-spellings	ご飯をよそう	lacks:그만두자	keep	lookup
+segmentation:kana-spellings	きたちょうせんは	has:북한	keep	lookup
+segmentation:kana-spellings	ようちゅうが	has:유충	keep	lookup
+segmentation:kana-spellings	はちまきを巻く	has:머리띠	keep	lookup
+segmentation:kana-spellings-sensed	しんちょうが高い	has:신장	keep	lookup
+segmentation:kana-spellings	かわいそうだ	has:불쌍	keep	lookup
+segmentation:kana-spellings	きいろすぎる	has:너무 노랗	keep	lookup
+segmentation:tsukuru	祖父が造った家	has:만든	fix	lookup
+segmentation:tsukuru	この橋は誰が造ったのか	has:만든	fix	lookup
+segmentation:tsukuru	兵士を造る	has:양성	keep	lookup
+segmentation:tsukuru	人材を造る	has:양성	keep	lookup
+segmentation:tsukuru	酒を造る	has:빚	keep	lookup
