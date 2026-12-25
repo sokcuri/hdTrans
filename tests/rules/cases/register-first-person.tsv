@@ -10,7 +10,7 @@ register:REG-64	「ボクは知りません」	「저는 몰라요」	fix	regist
 register:REG-64	「変ですね、私」	「이상하네요, 저」	fix	register
 register:REG-64	「私がついててもできることなんて、ほとんどないんですよね」	「제가 붙어도 할 수 있는 건, 거의 없죠」	keep	register
 register:REG-64	「楽しかったです、わたしも」	「즐거웠어요, 저도」	fix	register
-register:REG-64	「そう言ってもらえると、わたしもうれしいです……あ、そうだ」	「그렇게 말해 주면, 저도 기쁩니다……아, 맞다」	fix	register
+register:REG-64	「そう言ってもらえると、わたしもうれしいです……あ、そうだ」	「그렇게 말해 주면, 저도 기뻐요……아, 맞다」	fix	register
 register:REG-64	「私も受け取る気はありませんでしたし」	「저도 받을 생각은 없었거든요」	fix	register
 register:REG-64	「わたしを信じてください」	「저를 믿어 주세요」	keep	register
 register:REG-64	「わたしは大丈夫です」	「저는 괜찮아요」	keep	register
@@ -31,7 +31,7 @@ register:REG-64	私が行く。	내가 간다.	keep	register
 register:REG-64	私自身が決めたことだ。	나 자신이 결정한 것이다.	keep	register
 register:REG-64	わたしがお持ちしましょう。	제가 가져다 드릴게요.	fix	register
 register:REG-64	「私が行くよ。大丈夫です」	has:내가 갈게.	keep	register
-register:REG-64	「違います、私は学生だ」	「아닙니다, 나는 학생이다」	keep	register
+register:REG-64	「違います、私は学生だ」	「아니에요, 나는 학생이다」	keep	register
 register:REG-64	「分かりました、私の負けだ」	「알겠습니다, 내 패배다」	keep	register
 register:REG-64	「そうですね、私は賛成だ」	「그렇네요, 나는 찬성이다」	keep	register
 register:REG-64	「悔しいですね、わたしたちの責任じゃないのに」	「분하네요, 우리의 책임도 아니면서」	keep	register
@@ -46,8 +46,8 @@ register:REG-64	「聞こえるか、俺の声が」	lacks:제	keep	register
 register:REG-64	「違います、私のほうが上だ」	lacks:제	keep	register
 register:REG-64	「分かりました、僕の負けか」	「알겠습니다, 내 패배인가」	keep	register
 register:REG-64	「分かりました、私の負けかも」	「알겠습니다, 내 패배일지도」	keep	register
-register:REG-64	「困りました、私のせいよ」	「곤란했습니다, 내 탓이야」	keep	register
-register:REG-64	「困りました、私のせいじゃん」	「곤란했습니다, 내 탓이잖아」	keep	register
+register:REG-64	「困りました、私のせいよ」	「곤란했어요, 내 탓이야」	keep	register
+register:REG-64	「困りました、私のせいじゃん」	「곤란했어요, 내 탓이잖아」	keep	register
 register:REG-64	「変ですね、私ね」	lacks:저	keep	register
 register:REG-64	「違います、僕の番だぜ」	lacks:제	keep	register
 register:REG-64	「分かりました、私の負けだったか」	lacks:제	keep	register

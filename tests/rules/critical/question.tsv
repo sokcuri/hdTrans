@@ -7,3 +7,5 @@ register:REG-16	「見ててくれてますか？」	lacks:주세요	fix	registe
 register:REG-16	「貸してくれますか？」	lacks:주세요	fix	register
 register:REG-16	「見てくれるんですか？」	lacks:주실래요	fix	register
 register:REG-16	「貸してくれるんですか？」	lacks:주세요	fix	register
+register:REG-16	「見てくれてますか？　昔の話だし」	lacks:주세요	fix	register
+register:REG-16	「覚えてくれてますか？　昔の話だし」	「기억해 줘요? 옛 이야기거든」	fix	register

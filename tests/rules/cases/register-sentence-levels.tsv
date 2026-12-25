@@ -1,0 +1,56 @@
+# 규칙: REG-60
+rule	input	expected	kind	layer
+register:REG-60	「冗談です。よかったらこれを」	「농담이에요. 괜찮다면 이걸」	fix	register
+register:REG-60	「ダメです。その鍵を見つける。それしか方法はないんです」	「안 돼요. 그 열쇠를 찾아낸다. 그것밖에 방법은 없어요」	fix	register
+register:REG-60	「無理です。もう止まらない！」	「무리예요. 이제 멈추지 않아요!」	keep	register
+register:REG-60	「受付は二階です。得点は３４８票！」	「접수는 2층입니다. 득점은 348표!」	keep	register
+register:REG-60	「敵です。車が４台」	「적입니다. 차가 4대」	keep	register
+register:REG-60	「大丈夫です。心配するな」	「괜찮아요. 걱정하지 마」	fix	register
+register:REG-60	「行きます。待ってろ」	「갑니다. 기다려라」	keep	register
+register:REG-60	「三人です。大人二人」	「세 명이에요. 어른 두 사람」	keep	register
+register:REG-60	「どうして中止なんですか？　ほかは続けているのに……」	「왜 중지예요? 외는 계속하고 있는데……」	fix	register
+register:REG-60	「まだだめですか？　おかしいな……」	「아직 안 돼요? 이상한데……」	keep	register
+register:REG-60	「わかってます。何度も聞いたって言うんだから」	「알고 있어요. 몇 번이나 들었다고 하니까」	fix	register
+register:REG-60	「敵です。逃げろ！」	「적이에요. 도망쳐라!」	fix	register
+register:REG-60	「さっき見ました。駅の前で……」	「조금 전 봤어요. 역 앞에서……」	keep	register
+register:REG-60	「静かだ。もう誰もいません」	「조용하다. 이제 아무도 없습니다」	keep	register
+register:REG-60	「きれいだ。大好きです」	「예쁘다. 정말 좋아합니다」	keep	register
+register:REG-60	「そうです。だから言っただろ」	「그래요. 그러니까 말했지」	fix	register
+register:REG-60	「怖いです。だって夜だし」	「무서워요. 그치만 밤이잖아」	fix	register
+register:REG-60	「きれいだ。買います」	「예쁘다. 삽니다」	keep	register
+register:REG-60	「頑張ります。だから見てろ」	「노력하겠습니다. 그러니까 봐라」	keep	register
+register:REG-60	「ありがとうございます。助かったよ」	「감사합니다. 도움이 됐어」	keep	register
+register:REG-60	「皆さん、集合です。急げ！」	「여러분, 집합입니다. 서둘러라!」	keep	register
+register:REG-60	『終了です。急げ！』	『종료입니다. 서둘러라!』	keep	register
+register:REG-60	彼は笑った。「終わりだ」	그는 웃었다. 「끝이다」	keep	register
+register:REG-60	「了解です。急げ！」	「알겠습니다. 서둘러라!」	keep	register
+register:REG-60	「楽しいですね。また来よう」	「즐겁네요. 또 오자」	keep	register
+register:REG-60	「楽しいです。行きましょう」	「즐겁습니다. 갑시다」	keep	register
+register:REG-60	「わ、私もです！　やらせてください、部長！」	「저, 저도입니다! 시켜 주세요, 부장!」	keep	register
+register:REG-60	「楽しいです。だから……」	「즐거워요. 그러니까……」	fix	register
+register:REG-60	「寒いです。もう冬」	「추워요. 벌써 겨울」	keep	register
+register:REG-60	「できました。先生！」	「할 수 있었어요. 선생님!」	keep	register
+register:REG-60	「マスターが撃てと言えば撃ちます。そうですよね。急げ」	has:쏘라고 하면 쏴요.	fix	register
+register:REG-60	「隊長が来いと言えば来ます。心配するな」	has:오라고 하면 와요.	fix	register
+register:REG-60	「先生がやれと言うならやります。黙れ」	has:하라고 한다면 해요.	fix	register
+register:REG-60	「みんなが行こうと言うなら行きます。心配するな」	has:가자고 한다면 가요.	fix	register
+register:REG-60	「彼が撃てと言いました。心配するな」	has:쏘라고 했어요.	fix	register
+register:REG-60	「撃てと言えば撃ちます。心配するな」	has:쏘라고 하면 쏩니다.	keep	register
+register:REG-60	「撃てと言われれば撃ちます。心配するな」	has:쏘라고 하면 쏩니다.	keep	register
+register:REG-60	「撃つなと言われれば撃ちません。心配するな」	has:쏘지 말라고 하면 쏘지 않습니다.	keep	register
+register:REG-60	「彼女は行かせません。諦めろ」	has:않습니다.	keep	register
+register:REG-60	「出させません。諦めろ」	has:않습니다.	keep	register
+register:REG-60	「内緒です。いいから屈んで下さい」	has:비밀입니다.	keep	register
+register:REG-60	「大丈夫です。寒いですけれど」	has:괜찮습니다.	keep	register
+register:REG-60	「大丈夫です。寒いでしょうけど」	has:괜찮습니다.	keep	register
+register:REG-60	「大丈夫です。時間がありませんので」	has:괜찮습니다.	keep	register
+register:REG-60	「大丈夫です。でも……」	has:괜찮습니다.	keep	register
+register:REG-60	「出ました、よくある台詞」	has:나왔습니다,	keep	register
+register:REG-60	「大丈夫です。雨だろう」	「괜찮아요. 비일 것이다」	fix	register
+register:REG-60	「大丈夫ですか。怪我はないか」	has:괜찮아요?	fix	register
+register:REG-60	「大丈夫です、心配するな」	「괜찮아요, 걱정하지 마」	fix	register
+register:REG-60	「わたしもです……たった２日会えなかっただけなのに……」	has:저도예요……	fix	register
+register:REG-60	「先生がいらっしゃいます。心配するな」	has:계십니다.	keep	register
+register:REG-60	「お気に召しましたか。心配するな」	has:드셨어요?	fix	register
+register:REG-60	「大丈夫です。心配するな	「괜찮습니다. 걱정하지 마	keep	register
+register:REG-60	「大丈夫です」「心配するな」	「괜찮습니다」「걱정하지 마」	keep	register

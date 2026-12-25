@@ -188,7 +188,7 @@ struct Cues {
     bool exclaimNe = false;   // REG-18: a predicate exclaimed with な, なぁ, なあ
     std::vector<std::pair<std::size_t, std::size_t>> authParts;  // parts of speaker auth rows found (row, part)
     bool narr = false, empty = false, set = false, keigo = false, pend = false, pany = false, pfem = false, arch = false, stiff = false,
-         cend = false;
+         cend = false, concede = false;
     std::string first;
 };
 
@@ -402,7 +402,10 @@ Cues Scan(const RegisterTables& t, const std::string& ja) {
     if (EndsWith(stages.front(), U"ますってば") || EndsWith(stages.front(), U"ですってば")) c.pend = true;
     // でしょう before けど concedes (あるんでしょうけど) at any level: no polite end of its own
     for (const std::u32string_view concede : {U"でしょうけど", U"でしょうけれど", U"でしょうけども"})
-        if (EndsWith(stages.front(), concede)) c.pend = false;
+        if (EndsWith(stages.front(), concede)) {
+            c.pend = false;
+            c.concede = true;
+        }
     c.cend = casualEnd && !c.pend;
     if (tailStripped || c.strongTail) c.casualMark = true;
     {
@@ -621,7 +624,7 @@ std::string CueKey(const RegisterTables& t, const std::string& ja) { return Key(
 
 SentenceCues CuesOfSentence(const RegisterTables& t, const std::string& ja) {
     const Cues c = Scan(t, ja);
-    return {c.pend, c.set || c.report, c.keigo || c.keigoOthers, c.arch, c.stiff, !c.first.empty()};
+    return {c.pend, c.pend || c.pany || c.concede, c.set || c.report, c.keigo || c.keigoOthers, c.arch, c.stiff, !c.first.empty()};
 }
 
 std::vector<RegDecision> DecideLevels(const RegisterTables& t, const std::vector<RegLine>& lines) {

@@ -45,4 +45,4 @@ register:REG-61	「美味しいです、これ」	「맛있어요, 이거」	fix
 register:REG-61	「食べますか、これ」	「먹어요? 이거」	fix	register
 register:REG-61	「違います、それ」	「아니에요, 그거」	fix	register
 register:REG-61	「誰ですか、あなた」	lacks:예요	keep	register
-register:REG-61	「冗談です。あ、よかったらこれを」	lacks:농담이에요	keep	register
+register:REG-61	「冗談です。あ、よかったらこれを」	has:농담이에요	fix	register

@@ -872,6 +872,13 @@ bool HoldsHapsyo(const std::u32string& s, const std::string& list) {
     return false;
 }
 
+// REG-60: whether a source sentence end is せません of a causative: the kana before it is of the あ row (出させません,
+// 行かせません, not the potential 許せません, 話せません).
+bool CausativeRefusal(std::u32string_view e) {
+    if (!e.ends_with(U"せません") || e.size() < 5) return false;
+    return std::u32string_view(U"さかたなまらわがば").find(e[e.size() - 5]) != std::u32string_view::npos;
+}
+
 // REG-23, REG-27: whether a source sentence end is the explanatory んです after the plain form of a predicate
 // (来たんです, いるんです, 好きなんです, 行くんです, 遊ぶんです), not a noun in ん (おばあちゃんです, ハヤテさんです,
 // イチくんです, じゅうぶんです): く not after katakana, ぶ only after a kanji.
@@ -899,6 +906,17 @@ bool FiniteEnd(std::u32string_view s, const Tables& t, bool comma) {
     for (const std::u32string_view e : {U"です", U"ます", U"でした", U"ました", U"ません", U"でしょう", U"ましょう", U"ください", U"下さい", U"っす"})
         if (s.size() > e.size() && s.ends_with(e)) return true;
     return false;
+}
+
+// REG-60: whether the last of several source sentences reports a figure and stops there: an Arabic digit, or one with a
+// counter of up to two letters after it (得点は３４８票！, 車が４台).
+bool FigureStop(const std::vector<std::u32string>& sents) {
+    if (sents.size() < 2) return false;
+    std::u32string_view e = sents.back();
+    while (!e.empty() && (e.back() == U' ' || e.back() == U'　')) e.remove_suffix(1);
+    const auto counter = [](char32_t c) { return (c >= U'一' && c <= U'鿿') || (c >= U'ァ' && c <= U'ヺ'); };
+    for (int n = 0; n < 2 && !e.empty() && counter(e.back()); ++n) e.remove_suffix(1);
+    return !e.empty() && ((e.back() >= U'０' && e.back() <= U'９') || (e.back() >= U'0' && e.back() <= U'9'));
 }
 
 // REG-25: the source sentences split again at a run of …/‥ right after a polite sentence end (楽しかったです……本当に),
@@ -1060,10 +1078,11 @@ std::vector<std::pair<std::size_t, std::size_t>> NodeTexts(std::size_t count, co
 
 // The translation with only its sentence-final predicates written again: every other word stays as the
 // word stage wrote it. A predicate is written again only when the same reading at its old level gives back
-// the old text (the reading is sure); otherwise, or when nothing can be placed, ok turns false.
+// the old text (the reading is sure); otherwise, or when nothing can be placed, ok turns false. A node of kept is never
+// written again.
 std::string Splice(const Tables& t, const std::string& before, const std::vector<Node>& nodes, const std::vector<Reg>& reg,
                    const UttLevel& u, const std::string& g, const std::vector<OutSpan>& spans,
-                   const std::vector<bool>& nested, const std::vector<bool>& asked, bool& ok) {
+                   const std::vector<bool>& nested, const std::vector<bool>& asked, const std::vector<bool>& kept, bool& ok) {
     const std::u32string o = ToU32(before);
     const auto texts = NodeTexts(nodes.size(), spans);
     const auto newText = [&](uint32_t id) {
@@ -1084,7 +1103,7 @@ std::string Splice(const Tables& t, const std::string& before, const std::vector
     std::vector<Group> groups;
     for (std::size_t q = 0; q < nodes.size(); ++q) {
         const Node& n = nodes[q];
-        if (n.kind != Kind::V || n.ctype != CType::final_ || nested[q] || n.to <= n.from) continue;
+        if (n.kind != Kind::V || n.ctype != CType::final_ || nested[q] || kept[q] || n.to <= n.from) continue;
         if (newText(n.id) == oldText(n)) continue;
         const Level target = levelOf(n.id);
         // a final family (-ㄴ걸, -지, -네) read at a level that is not polite keeps its form in 해체 and 해라체: a
@@ -1243,13 +1262,14 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
         }
         // REG-12: a command read where none can be leaves the line as it is: an adjective has no imperative
         // (진지하게 is the adverb), and a command right before another predicate (선택하지 말았으면 좋겠다) is none
+        bool noCommand = false;  // only the sentence ends of REG-60 are then written
         for (std::size_t q = 0; q < nodes.size(); ++q) {
             const Node& n = nodes[q];
             if (n.kind != Kind::V || n.ctype != CType::final_ || n.mood != Mood::imp) continue;
             const std::string pos = !n.vpos.empty() ? n.vpos : LookupPredicate(t, n.lemma).pos;
             // a negated command is a prohibition (-지 마), never -지 않게: 하시지 않게 is the connective
             const bool negated = n.neg == Neg::jiAnh;
-            if (pos == "A" || negated || (q + 1 < nodes.size() && nodes[q + 1].kind == Kind::V)) lineOk = false;
+            if (pos == "A" || negated || (q + 1 < nodes.size() && nodes[q + 1].kind == Kind::V)) noCommand = true;
         }
         const RegDecision& dec = decisions[li];
         // REG-1: narration after a quote, or a quote left open, keeps the line as the word stage wrote it
@@ -1295,6 +1315,7 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
         // the last sentence end of each quote (a final V node, not nested, not -ㄹ까 하다, not before a comma)
         std::vector<std::size_t> lastEnd(nodes.empty() ? 1 : quoteOf.back() + 1, nodes.size());
         std::vector<bool> lowered(nodes.size(), false);  // REG-25: the sentence ends lowered to 해요체
+        bool besidePlain = false;  // REG-60: a plain sentence stands beside them
         std::vector<bool> asked(nodes.size(), false);    // REG-25: of them, a question asked by its ending alone (정말입니까.)
         std::vector<bool> tailEnd(nodes.size(), false);  // REG-25: of them, a last predicate before an afterthought (즐거웠어요, 정말)
         for (std::size_t q = 0; q < nodes.size(); ++q) {
@@ -1426,6 +1447,7 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
                     if (!counted && split != Breaks::trailing) continue;
                     if (counted) {
                         const std::u32string out32 = ToU32(line.out);
+                        bool refusal = false;
                         for (std::size_t q = 0; q < nodes.size(); ++q) {
                             const Node& n = nodes[q];
                             if (n.kind != Kind::V || n.ctype != CType::final_ || nested[q] || thinkOf(q) || n.to <= n.from) continue;
@@ -1452,6 +1474,8 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
                                     other = true;
                             if (!other && !keepEomi(n.wasEomi) && !willed(q)) {
                                 lower[q] = true;
+                                // a refusal in the causative (手を出させません) is a will as its ます is (行かせます)
+                                if (n.mood == Mood::decl && n.tense == Tense::nonpast && CausativeRefusal(BareEnd(jaSents[sentenceOf[q]]))) refusal = true;
                                 // REG-37: a question asked by its ending may take ? if the source asks with ですか, ますか,
                                 // ませんか, ましたか (not でしょうか) and no pause or ! follows (そうだったんですか…… muses, ですか！ exclaims).
                                 // Not a musing ね after it (ですかね), a negative copula that asserts (ではありませんか: asked.not), nor the
@@ -1474,6 +1498,28 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
                                     tailEnd[q] = true;
                                     if (lastEnd[quoteOf[q]] >= nodes.size() || lastEnd[quoteOf[q]] < q) lastEnd[quoteOf[q]] = q;
                                 }
+                            }
+                        }
+                        // REG-60: a plain sentence has a predicate, or a clause it breaks off at, and no です or ます in
+                        // its last clause. An interjection, a call or a noun alone is none, nor is a clause after a 、
+                        // that only follows up on the polite sentence (出ました、よくある台詞)
+                        if (!refusal && std::find(lower.begin(), lower.end(), true) != lower.end()) {
+                            bool afterComma = false;
+                            for (std::size_t q = 0; q < nodes.size() && !besidePlain; ++q) {
+                                const Node& n = nodes[q];
+                                if (boundary(q)) {
+                                    const bool same = q > 0 && boundary(q - 1);
+                                    afterComma = n.punct == Punct::comma || (same && afterComma);
+                                }
+                                const std::size_t s = sentenceOf[q];
+                                if (nested[q] || s >= jaSents.size() || pend[s] || pendBeforeTail[s]) continue;
+                                const bool word = (n.kind == Kind::Raw || n.kind == Kind::N) && !afterComma && EndsWithAny(n.lemma, t.G("plain.word"));
+                                if (!word && (n.kind != Kind::V || (n.ctype != CType::final_ && (n.ctype != CType::conn || afterComma)))) continue;
+                                if (n.was == Level::haeyo || n.was == Level::hapsyo) continue;
+                                const std::size_t comma = jaSents[s].find_last_of(U"、，");
+                                const std::u32string clause = comma == std::u32string::npos ? jaSents[s] : jaSents[s].substr(comma + 1);
+                                besidePlain = !CuesOfSentence(d.levels, "「" + ToU8(clause) + "」").polite;
+                                if (!besidePlain) pend[s] = true;  // read once
                             }
                         }
                     }
@@ -1499,7 +1545,8 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
             bool mixed = false, mixedHaeyo = false;
             for (const auto& n : nodes) {
                 if (n.kind != Kind::Raw && n.kind != Kind::N) continue;
-                if (EndsWithAny(n.lemma, t.G("mixed.hapsyo"))) mixed = true;
+                // beside a plain sentence not the -니까 of a reason (정도니까)
+                if (EndsWithAny(n.lemma, t.G("mixed.hapsyo")) && (!besidePlain || HoldsHapsyo(ToU32(n.lemma), t.G("mixed.hapsyo")))) mixed = true;
                 if (EndsWithAny(n.lemma, t.G(n.kind == Kind::Raw ? "mixed.haeyo" : "mixed.word"))) mixedHaeyo = true;
             }
             // REG-12: where a quote's last sentence end is already at the quote's level, an inner sentence end takes that
@@ -1748,9 +1795,60 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
             }
             levelChanged = levelChanged || lastChanged;
         }
+        // REG-60: in a quote that also has a plain sentence, the sentences REG-25 lowers do not wait for the rest. Where
+        // another sentence end or a last word would hold the line, the lowered ends alone are written,
+        // as long as no other word of the quote is left in 합쇼체, a proposal and -십시오 included, and no plain -다 stands
+        // before them with no 해요체 before it (REG-27). A quote that ends by reporting a figure (敵です。車が４台) stays
+        std::vector<bool> kept(nodes.size(), false);
+        if (options.levels && besidePlain && (mixedLevels || !levelChanged || noCommand)) {
+            const std::u32string text = ToU32(line.out);
+            bool any = false, left = false;
+            const auto now = [&](std::size_t q) {
+                for (const auto& g : reg)
+                    if (g.node == nodes[q].id) return g.level;
+                return Level::none;
+            };
+            std::vector<bool> down(nodes.size(), false);
+            for (std::size_t q = 0; q < nodes.size(); ++q) {
+                const Node& n = nodes[q];
+                down[q] = lowered[q] && n.was == Level::hapsyo && now(q) == Level::haeyo;
+                if (down[q]) any = true;
+            }
+            for (std::size_t q = 0; q < nodes.size(); ++q) {
+                const Node& n = nodes[q];
+                if (down[q] || nested[q] || n.kind == Kind::Punct || n.to <= n.from) continue;
+                bool sameWord = false;  // a verb read from the same written word as a lowered end (말해 of 말해버렸습니다)
+                for (std::size_t k = q; k-- > 0 && nodes[k].from == n.from && nodes[k].to == n.to;) sameWord = sameWord || down[k];
+                for (std::size_t k = q + 1; k < nodes.size() && nodes[k].from == n.from && nodes[k].to == n.to; ++k)
+                    sameWord = sameWord || down[k];
+                if (!sameWord && HoldsHapsyo(text.substr(n.from, n.to - n.from), t.G("left.hapsyo"))) left = true;
+            }
+            for (std::size_t q = 0; q < nodes.size() && !down[q]; ++q) {
+                const Node& n = nodes[q];
+                if (n.kind != Kind::V || n.ctype != CType::final_ || nested[q]) continue;
+                if (n.was == Level::haeyo) break;
+                if (n.was == Level::haera && n.mood == Mood::decl) left = true;
+            }
+            if (any && !left && !FigureStop(SourceSentences(line.ja))) {
+                for (std::size_t q = 0; q < nodes.size(); ++q) {
+                    if (down[q] || nodes[q].kind != Kind::V || nodes[q].was == Level::none) continue;
+                    kept[q] = true;
+                    nodes[q].eomi = nodes[q].wasEomi;
+                    for (auto& g : reg)
+                        if (g.node == nodes[q].id) {
+                            g.level = nodes[q].was;
+                            g.hon = false;
+                        }
+                }
+                levelChanged = true;
+                mixedLevels = false;
+                noCommand = false;
+            }
+        }
+        if (noCommand) lineOk = false;
         std::vector<OutSpan> spans;
         std::string g = Generate(t, nodes, reg, u, &spans);
-        const std::string spliced = lineOk ? Splice(t, line.out, nodes, reg, u, g, spans, nested, asked, lineOk) : line.out;
+        const std::string spliced = lineOk ? Splice(t, line.out, nodes, reg, u, g, spans, nested, asked, kept, lineOk) : line.out;
         // a stutter (ど、どういう) repeats the first syllable of the next word: \x01, 어떤 → 어, 어떤
         for (std::size_t pos = g.find('\x01'); pos != std::string::npos; pos = g.find('\x01')) {
             std::size_t q = pos + 1;

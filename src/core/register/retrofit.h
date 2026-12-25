@@ -2,8 +2,9 @@
 // The speech-level stage: after the word stage has translated a document, the dialogue lines whose
 // speech level the rules of spec/register.md change are written again at that level. A line is a
 // dialogue line when a quote opens it (after an optional speaker tag); a document that reads as
-// captions is left as it is. Only lines whose last sentence end changes level and whose sentence ends
-// stay at one level are replaced; 합쇼체 is never lowered and 해요체 not raised to 합쇼체.
+// captions is left as it is. A line is replaced where its last sentence end changes level and its sentence
+// ends stay at one level; a 합쇼체 end that REG-25 lowers to 해요체 is written sentence by sentence
+// (REG-60). 해요체 is never raised to 합쇼체.
 #include <span>
 #include <string>
 #include <vector>
