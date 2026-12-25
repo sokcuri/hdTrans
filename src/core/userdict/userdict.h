@@ -99,7 +99,8 @@ enum class Register : uint8_t { Any = 0, Plain, Casual, Polite, Formal, Archaic 
 // comments), where KEY is a word of base written in kanji, KANA its reading and
 // CLASS the class digit of the senses read, empty for every class but 4 and 7. Each
 // line gives KANA the first sense of KEY in base of each class read, marked kana,
-// with file -2. Lines whose KEY base lacks give nothing.
-std::vector<dict::UserEntry> KanaSpellings(std::string_view text, const dict::Dict& base, dict::CodeTable& codes);
+// with file -2. Lines whose KEY base lacks give nothing. With senses a fourth field names the Korean of the sense
+// taken in place of the first.
+std::vector<dict::UserEntry> KanaSpellings(std::string_view text, const dict::Dict& base, dict::CodeTable& codes, bool senses = false);
 
 }  // namespace hdTrans::userdict

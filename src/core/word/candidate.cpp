@@ -2999,6 +2999,10 @@ bool Worker::TranslateCandidateAt(std::string_view full, int cursor, int token, 
         found.records = DropStraySuffixes(found.records, full, cursor, token, parent);
         if (found.records == nullptr) found.count = 0;
     }
+    if (found.count == 0 && settings.kanaText && snapshot.SegCostTable().loaded) {
+        found.records = LatticeKanaText(nullptr, full, cursor, token, parent);
+        if (found.records != nullptr) found.count = 1;
+    }
     if (found.count != 0) return ProcessCandidateRecord(full, cursor, token, found.records, parent);
     std::string_view surface = FirstChar(text);
     const bool emptyTarget = FindHonorificPrefix(surface) != -1;
@@ -4207,7 +4211,15 @@ bool Worker::ProcessCandidateRecord(std::string_view full, int cursor, int token
         records = KanjiCoverFirst(*this, records, full, static_cast<std::size_t>(cursor), token);
         if (records == incoming && snapshot.SegCostTable().loaded) records = LatticeKanji(records, full, cursor, token);
     }
-    if (settings.text && snapshot.SegCostTable().loaded) records = LatticeKana(records, full, cursor, token, parent);
+    bool led = false;  // the lattice of a line written in kana chose the word
+    if (settings.text && snapshot.SegCostTable().loaded) {
+        Record* const incoming = records;
+        records = LatticeKana(records, full, cursor, token, parent);
+        if (settings.kanaText && records == incoming) {
+            records = LatticeKanaText(records, full, cursor, token, parent);
+            led = records != incoming;
+        }
+    }
     const std::string_view text = From(full, cursor);
     const LatticePick& pick = latticePick_;
     const bool picked = pick.records != nullptr && pick.records == records && pick.text == full.data() && pick.size == full.size() &&
@@ -4224,7 +4236,7 @@ bool Worker::ProcessCandidateRecord(std::string_view full, int cursor, int token
         RewindProbeItems(atCandidate);
         candidate = InsertLateCandidate(full, cursor, token, remaining);
     }
-    if (settings.text && candidate != nullptr) {
+    if (settings.text && candidate != nullptr && !led) {
         if (Record* shorter = Probing([&] { return OverStrayKana(full, cursor, token, *candidate); })) {
             candidate->group->records = nullptr;
             RewindProbeItems(atCandidate);

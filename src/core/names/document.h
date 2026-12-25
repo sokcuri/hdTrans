@@ -79,7 +79,7 @@ struct DocumentContext {
     std::unique_ptr<dict::CodeTable> codes;  // the codes of the entries compiled here
     userdict::Families families;
     // The plain entries of the registry, the listed names and the historical names, before the
-    // skip filter. The entries of listed names have file kListedFile.
+    // skip filter. The entries of listed names have file dict::kListedFile.
     std::vector<dict::UserEntry> extra;
     // The compiled name list, null without one; it outlives the document.
     const DocumentNames* names = nullptr;
@@ -119,10 +119,6 @@ struct LineLookup {
     dict::KeySet cued;               // the keys the line or a strong cue of the document names
     std::vector<std::string> prose;  // LineFacts::prose
 };
-
-// The source index of the plain entries of listed names: later than every dictionary file, so
-// that a listed name replaces a plain row of its key.
-inline constexpr int kListedFile = 1 << 30;
 
 // Builds the context of the lines of a document (each may end in "\r"), with the names of
 // names (null for none; compiled for snap).

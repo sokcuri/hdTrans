@@ -13,6 +13,10 @@
 
 namespace hdTrans::dict {
 
+// The source index of the plain entries of listed names (Session::SetNames): later than every
+// dictionary file, so that a listed name replaces a plain row of its key.
+inline constexpr int kListedFile = 1 << 30;
+
 // One record compiled from a plain-text dictionary line; a line may compile to
 // several records, numbered by order. Name-layer senses take part in lookups as
 // entries of this kind too (nameLayer).

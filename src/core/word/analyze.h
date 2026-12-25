@@ -122,6 +122,9 @@ struct Settings {
     // Text path: the line speaks of food or drink (word.taste-cue: 料理, 食べ, 飲), read by the construction
     // feature taste-line.
     bool tasteLine = false;
+    // Text path: the line is written in kana with its phrases spaced apart (KanaTextLine; spec LEX-8370): the word
+    // search reads each phrase by the segmentation lattice, with the kana spellings of the layer kana-text.
+    bool kanaText = false;
     // Text path: the document writes its speech in 「」, so its text outside them is narration.
     bool narrated = false;
     // Text path: the name rows of the document's name list, applied with the snapshot's packs; null
@@ -207,5 +210,8 @@ bool PoiTicLine(std::string_view line);
 
 // Whether line holds a member of cues outside the members of skip (the 様 of 貴様 is no address in 様).
 bool LineHolds(std::string_view line, std::span<const std::string_view> cues, std::span<const std::string_view> skip);
+// Whether line is written in kana with its phrases spaced apart (きょうは いい てんきですね): it has no kanji and one
+// space, half or full width, stands between two hiragana or katakana.
+bool KanaTextLine(std::string_view line);
 
 }  // namespace hdTrans::word

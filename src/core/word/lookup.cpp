@@ -308,7 +308,21 @@ dict::Candidates Worker::WordInfo(std::string_view query, int mode) const {
             ctx.before = own.substr(0, static_cast<std::size_t>(query.data() - own.data()));
         }
     }
-    return snapshot.GetWordInfo(query, static_cast<dict::LookupMode>(mode), ctx);
+    dict::Candidates found = snapshot.GetWordInfo(query, static_cast<dict::LookupMode>(mode), ctx);
+    // From the last to the first, so that the rows of one key keep their order at its place.
+    for (std::size_t i = mode == kModeGeneral ? kanaLicenses.size() : 0; i-- > 0;) {
+        const KanaLicense& l = kanaLicenses[i];
+        if (l.token != current || l.rest != query || Skip(*l.row, query)) continue;
+        dict::Candidate c;
+        c.source = query.substr(0, l.row->key.size());
+        c.target = l.row->target;
+        c.codes = l.row->codes;
+        c.user = l.row;
+        const auto at = std::find_if(found.list.begin(), found.list.end(), [&](const dict::Candidate& o) { return o.source.size() <= c.source.size(); });
+        found.list.insert(at, c);
+        found.count++;
+    }
+    return found;
 }
 
 Lookup Worker::DoLookup(std::string_view query, int mode) {

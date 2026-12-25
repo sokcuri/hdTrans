@@ -2,6 +2,8 @@
 
 #include <algorithm>
 
+#include "core/dict/classes.h"
+#include "core/text/unicode.h"
 #include "core/text/utf8.h"
 #include "core/word/util.h"
 #include "core/word/worker.h"
@@ -11,14 +13,87 @@ namespace hdTrans::word {
 Analysis::Analysis() = default;
 Analysis::~Analysis() = default;
 
-void Analyze(const tokenizer::Tokens& tokens, const dict::Snapshot& snapshot, const dict::LookupContext& lookup,
-             const Settings& settings, Arena& arena, Analysis& out, LookupObserver observer) {
+namespace {
+
+bool Hira(char32_t r) { return r >= U'ぁ' && r <= U'ゖ'; }
+
+// Whether it is a piece of text that no word reads: no row, or its sound alone, or a word of one hiragana that is no
+// particle (し is する, a verb before に is its stem). A particle of one hiragana that starts a phrase is one too, and
+// so is the auxiliary たい with no word it can follow (たい|ほ); open says that no word stands before it.
+template <class Open>
+bool Defective(const Item& it, Open open) {
+    const Entry* const e = it.group == nullptr || it.group->entries.empty() ? nullptr : it.group->entries.front();
+    if (e == nullptr || (e->field.empty() && Has(e->gattr, "Nm"))) return true;
+    const std::string_view text = it.text.substr(static_cast<std::size_t>(it.start));
+    const text::Rune first = text::DecodeRune(text);
+    const auto particle = [](const Item* p) { return p != nullptr && !p->group->entries.empty() && p->group->entries.front()->cls == 'P'; };
+    if (e->cls == 'H' && dict::StartsWithMember(HDTRANS_CLASS("aux.stem-only"), text) > 0) {
+        return open() || (it.start > 0 && it.prev != nullptr && it.prev->tokenIndex == it.tokenIndex && particle(it.prev));
+    }
+    if (static_cast<int>(first.size) != it.length || !Hira(first.cp)) return false;
+    if (e->cls == 'P') return open();
+    if (e->cls == 'M') return first.cp != U'し' && !text.substr(static_cast<std::size_t>(first.size)).starts_with("に");
+    return std::string_view("NGEKCIQ").find(e->cls) != std::string_view::npos;
+}
+
+// The keys of the layer kana-fallback that hold a piece the reading out left with a defect.
+std::vector<Worker::KanaLicense> FallbackKeys(const tokenizer::Tokens& tokens, const Analysis& out, const dict::UserText& rows) {
+    // A token of more bytes (80 kana with no mark or space) is a word said again and again, not worth a second reading.
+    constexpr std::size_t kMaxText = 240;
+    std::vector<Worker::KanaLicense> keys;
+    for (const Sentence& s : out.sentences) {
+        const Item* from = s.chain.head;
+        while (from != nullptr) {
+            // The items of one token, and the spans of its text they leave with a defect.
+            const std::string_view text = from->text;
+            std::vector<std::pair<int, int>> bad;
+            int at = 0;
+            const Item* it = from;
+            for (; it != nullptr && it->tokenIndex == from->tokenIndex && it->text.data() == text.data() && it->text.size() == text.size(); it = it->next) {
+                if (it->start > at) bad.emplace_back(at, it->start);
+                if (Defective(*it, [&] { return it->start == 0 && !out.worker->JoinsBefore(it->tokenIndex); })) bad.emplace_back(it->start, it->start + it->length);
+                at = std::max(at, it->start + it->length);
+            }
+            const Item* const past = it;
+            if (at < static_cast<int>(text.size())) bad.emplace_back(at, static_cast<int>(text.size()));
+            if (tokens.Canonical(static_cast<std::size_t>(from->tokenIndex)).size() > kMaxText) bad.clear();
+            for (std::size_t p = 0; p < text.size() && !bad.empty();) {
+                const text::Rune r = text::DecodeRune(text.substr(p));
+                if (r.size == 0) break;
+                const int here = static_cast<int>(p), reach = here + static_cast<int>(rows.LongestKey());
+                if (Hira(r.cp) && std::any_of(bad.begin(), bad.end(), [&](const auto& b) { return here < b.second && b.first < reach; })) {
+                    for (const dict::UserEntry* e : rows.Search(text.substr(p), dict::LookupMode::General)) {
+                        const int start = static_cast<int>(p), end = start + static_cast<int>(e->key.size());
+                        // A word that runs over an edge of the key and is as long without its ending stands (お|つかれはて
+                        // is no おつかれ, but よ|ういして is ようい).
+                        bool cut = false;
+                        for (const Item* w = from; w != past && !cut; w = w->next) {
+                            const int last = w->start + w->length;
+                            cut = ((w->start < start && start < last) || (w->start < end && end < last)) && w->group->length >= end - start &&
+                                  std::none_of(bad.begin(), bad.end(), [&](const auto& b) { return b.first == w->start; });
+                        }
+                        if (std::any_of(bad.begin(), bad.end(), [&](const auto& b) { return b.first < end && start < b.second; }) && !cut) {
+                            keys.push_back({from->tokenIndex, std::string(text.substr(p)), e});
+                        }
+                    }
+                }
+                p += static_cast<std::size_t>(r.size);
+            }
+            from = it;
+        }
+    }
+    return keys;
+}
+
+void Read(const tokenizer::Tokens& tokens, const dict::Snapshot& snapshot, const dict::LookupContext& lookup, const Settings& settings,
+          Arena& arena, Analysis& out, LookupObserver observer, std::vector<Worker::KanaLicense> licenses) {
     arena.Reset();
     out.sentences.clear();
     out.fault = false;
     out.splits.clear();
     out.worker = std::make_unique<Worker>(tokens, snapshot, lookup, settings, arena, observer);
     Worker& w = *out.worker;
+    w.kanaLicenses = std::move(licenses);
     const auto& markers = tokens.markers;
     int first = 0;
     for (int i = 0; i < w.TokenCount(); i++) {
@@ -45,6 +120,17 @@ void Analyze(const tokenizer::Tokens& tokens, const dict::Snapshot& snapshot, co
     }
     out.spaced = w.spaced;
     out.splits = std::move(w.splitNotes);
+}
+
+}  // namespace
+
+void Analyze(const tokenizer::Tokens& tokens, const dict::Snapshot& snapshot, const dict::LookupContext& lookup,
+             const Settings& settings, Arena& arena, Analysis& out, LookupObserver observer) {
+    Read(tokens, snapshot, lookup, settings, arena, out, observer, {});
+    if (!settings.text || out.fault || snapshot.KanaFallback() == nullptr) return;
+    // LEX-8371: a key of the layer kana-fallback is a word only where the reading without it has a defect inside the key.
+    std::vector<Worker::KanaLicense> keys = FallbackKeys(tokens, out, *snapshot.KanaFallback());
+    if (!keys.empty()) Read(tokens, snapshot, lookup, settings, arena, out, observer, std::move(keys));
 }
 
 bool LineHolds(std::string_view line, std::span<const std::string_view> cues, std::span<const std::string_view> skip) {
@@ -74,6 +160,52 @@ bool PoiTicLine(std::string_view line) {
         finals++;
     }
     return finals >= 2;
+}
+
+bool KanaTextLine(std::string_view line) {
+    const auto kana = [](char32_t r) { return (r >= U'ぁ' && r <= U'ゖ') || (r >= U'ァ' && r <= U'ヶ') || r == U'ー'; };
+    const auto kanji = [](std::string_view t) {
+        while (!t.empty()) {
+            const text::Rune r = text::DecodeRune(t);
+            if (r.size == 0) return false;
+            if (text::IsKanji(r.cp) || r.cp == U'々') return true;
+            t.remove_prefix(r.size);
+        }
+        return false;
+    };
+    // One space between two kana.
+    const auto spaced = [&](std::string_view t) {
+        for (const std::string_view space : {" ", "　"}) {
+            for (std::size_t at = t.find(space); at != std::string_view::npos; at = t.find(space, at + space.size())) {
+                if (at > 0 && kana(DecodeLastRune(t.substr(0, at)).cp) && kana(text::DecodeRune(t.substr(at + space.size())).cp)) return true;
+            }
+        }
+        return false;
+    };
+    if (!spaced(line)) return false;
+    // A speaker label in kanji ((店員), 母≫) and a note in brackets ((笑)) are no part of the text.
+    std::string bare;
+    if (kanji(line)) {
+        for (const std::string_view close : {"≫", "》"}) {
+            const std::size_t at = line.find(close);
+            if (at != std::string_view::npos && line.substr(0, at).find_first_of(" ") == std::string_view::npos && !text::Contains(line.substr(0, at), "　")) line.remove_prefix(at + close.size());
+        }
+        bare = line;
+        for (const auto& [open, close] : {std::pair<std::string_view, std::string_view>{"(", ")"}, {"（", "）"}, {"【", "】"}}) {
+            for (std::size_t at = bare.find(open); at != std::string::npos; at = bare.find(open, at)) {
+                const std::size_t end = bare.find(close, at);
+                if (end == std::string::npos) break;
+                if (kanji(std::string_view(bare).substr(at, end - at))) {
+                    bare.replace(at, end + close.size() - at, "|");
+                } else {
+                    at = end;
+                }
+            }
+        }
+        line = bare;
+    }
+    if (kanji(line)) return false;
+    return spaced(line);
 }
 
 }  // namespace hdTrans::word
