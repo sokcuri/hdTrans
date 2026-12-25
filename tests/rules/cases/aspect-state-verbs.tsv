@@ -1,0 +1,42 @@
+# 규칙: LEX-8315, GRM-21
+rule	input	expected	kind	layer
+rewrite:simple-aspect	答えは合ってる？	대답은 맞아?	fix	rewrites
+rewrite:simple-aspect	あれは、合ってます。	그것은, 맞습니다.	fix	rewrites
+rewrite:simple-aspect	お子さんの体に合っているか	has:맞을까	fix	rewrites
+rewrite:simple-aspect	場所は ここで合ってるのに	has:맞는데	fix	rewrites
+rewrite:simple-aspect	とても似合っているよ。	has:어울려	fix	rewrites
+rewrite:simple-aspect	よく似合ってます。	잘 어울립니다.	fix	rewrites
+rewrite:simple-aspect	似合っている服	어울리는 옷	fix	rewrites
+rewrite:simple-aspect	答えは合っていません。	대답은 맞지 않습니다.	fix	rewrites
+rewrite:simple-aspect	「合ってる」	「맞아」	fix	rewrites
+rewrite:simple-aspect	違ってる。	lacks:고 있다	fix	rewrites
+compose:marker-forms	答えが合いますか？	has:맞습니까	fix	compose
+cx:riga-adnominal:10	合ってるわけない	맞을 리가 없다	fix	rewrites
+cx:riga-adnominal:10	答えは合っている。	대답은 맞는다.	keep	rewrites
+dict:w:44100	昨日あっていた男	lacks:맞	keep	local
+dict:w:44100	毎日あってる	lacks:맞	keep	local
+dict:w:44100	二人であってる	lacks:맞	keep	local
+dict:w:44100	こっそりあってる	lacks:맞	keep	local
+dict:w:44100	一応あってます。	일단 맞습니다.	fix	local
+dict:w:44100	これはあってる？	이것은 맞아?	fix	local
+dict:w:44100	「いや、いいんだ。それであってる」	has:맞아	fix	local
+dict:w:44100	資料と、だいたいあってる	has:맞는다	fix	local
+dict:jisjk:373352	人として間違ってます？	has:잘못되어	fix	local
+rewrite:simple-aspect	手紙を送り合っていた。	편지를 서로 보내고 있었다.	keep	rewrites
+rewrite:simple-aspect	手を握り合っている。	손을 서로 잡고 있다.	keep	rewrites
+rewrite:simple-aspect	愛しあっている。	서로 사랑하고 있다.	keep	rewrites
+rewrite:simple-aspect	協力し合っているだけだ	has:서로 협력하고 있을	keep	rewrites
+rewrite:simple-aspect	持ってる。	가지고 있다.	keep	rewrites
+rewrite:simple-aspect	みんな 知ってます？	has:알고 있습니까	keep	rewrites
+rewrite:simple-aspect	体に合った薬	has:몸에 맞	keep	rewrites
+dict:w:44100	まだあったんだ	has:있	keep	local
+dict:w:44100	何かあった	무슨 일 있었다	keep	local
+dict:w:44100	こんなうまいのがまだあったんだっていう。	has:있었다고	keep	local
+dict:w:44100	先週からその兆候はあったという。	has:있었다고 한다	keep	local
+dict:w:44100	何かあったというか……	has:있었다고	keep	local
+dict:w:44100	答えはあっている。	대답은 맞는다.	fix	local
+dict:w:44100	お金があっていい	has:있어	keep	local
+dict:w:44100	彼にあっている。	has:만나고 있다	keep	local
+dict:w:44100	友達とあってる。	lacks:맞	keep	local
+dict:w:44100	考えることがあってな	has:있어서	keep	local
+dict:jisjk:373352	相手、間違ってませんか	has:않습니까	keep	local

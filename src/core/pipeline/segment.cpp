@@ -4,6 +4,7 @@
 
 #include "core/dict/classes.h"
 #include "core/names/labels.h"
+#include "core/names/name_cues.h"
 #include "core/pipeline/runes.h"
 #include "core/text/unicode.h"
 #include "core/text/utf8.h"
@@ -261,13 +262,22 @@ bool BetweenWords(std::string_view s, size_t i) {
 
 }  // namespace internal
 
-std::vector<Chunk> Segment(const output::Pieces& pieces, std::vector<std::string>* gaps) {
+std::vector<Chunk> Segment(const output::Pieces& pieces, std::vector<std::string>* gaps, const dict::Snapshot* snap) {
     using namespace internal;
     std::vector<Chunk> parts;
     std::vector<std::string> gapsBefore;
     Chunk part;
     std::string gap;  // the column separator before part
     size_t captionEnd = 0, offset = 0;
+    names::internal::MarkedLabel marked;  // a label that ≫ or 》 closes (高橋≫でも)
+    if (!pieces.empty() && (pieces[0].span == output::SpanText || pieces[0].span == output::SpanWord)) {
+        std::string head;
+        for (const output::Piece& p : pieces) {
+            if (p.span != output::SpanText && p.span != output::SpanWord) break;
+            head += p.text;
+        }
+        marked = snap != nullptr ? names::MarkedSpeakerOf(*snap, head) : names::internal::MarkedLabelOf(head);
+    }
     if (!pieces.empty() && pieces[0].span == output::SpanText) {
         const std::string& first = pieces[0].text;
         std::string head;
@@ -315,6 +325,17 @@ std::vector<Chunk> Segment(const output::Pieces& pieces, std::vector<std::string
                 gap.clear();
                 start = i;
                 count = 0;
+            }
+            // The mark of such a label stands between two chunks as typed.
+            if (marked.end > 0 && pieceStart + i == marked.mark) {
+                output::Add(part, t.substr(start, i - start));
+                parts.push_back(std::move(part));
+                gapsBefore.push_back(std::move(gap));
+                part.clear();
+                gap = std::string(t.substr(i, marked.end - marked.mark));
+                start = i = i + (marked.end - marked.mark);
+                count = 0;
+                continue;
             }
             size_t gapEnd = ColumnGap(t, i, k > 0, k + 1 < pieces.size());
             if (gapEnd == i) gapEnd = EscapeGap(t, i, k > 0, k + 1 < pieces.size());

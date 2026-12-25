@@ -286,14 +286,16 @@ bool RoleAfterLabel(const dict::Snapshot& snap, std::string_view before, std::st
     return false;
 }
 
-// Whether the word is a speaker label that a colon or ≫ closes, after caption marks only
-// (アヤメ：, ⚟アヤメ：, ≫アヤメ：, アヤメ≫).
+// Whether the word is a speaker label that a colon, ≫ or 》 closes, after caption marks only
+// (アヤメ：, ⚟アヤメ：, ≫アヤメ：, アヤメ≫). 》 must open speech: with nothing after it, it closes a
+// narration that 《 opened on an earlier line (今年は稲作》; spec LAY-45).
 // The colon must open words of a speech, not a value: a field of a status window (力：35, 敏捷：Ｂ+,
 // 力：Ｂ　敏捷：Ａ) is no speaker (StatusFieldAt; spec LEX-5175).
 
 bool ClosedLabelAt(std::string_view before, std::string_view after) {
     if (!internal::CaptionLead(before)) return false;
     if (after.starts_with("≫")) return true;
+    if (after.starts_with("》")) return internal::SpeechAfterMark(after.substr(std::string_view("》").size()));
     return (after.starts_with(":") || after.starts_with("：")) && !StatusFieldAt(after);
 }
 
@@ -1401,6 +1403,67 @@ std::vector<std::string> PersonVerbProblems() {
     return out;
 }
 
+namespace {
+
+// Whether key is a surname of the base dictionary or no word but a name (青木, 杉下; not 未来, 大空, whose voice is
+// the word's as often: (未来の声); spec LAY-46).
+bool SurnameOrNameOnly(const dict::Snapshot& snap, std::string_view key) {
+    if (OnlyNames(snap, key)) return true;
+    for (const dict::Candidate& c : snap.RetrieveRecords(key, dict::LookupMode::General)) {
+        if (c.codes != nullptr && c.source == key && c.codes->sem.HasPrefix("QPN") && c.codes->gram.HasCode("Wa")) return true;
+    }
+    return false;
+}
+
+// Whether label names a speaker: a role or a noun of a person, a word whose first reading as a proper noun is no
+// place and that is a surname or only a person's name, a surname and a given name, or three kana or more that
+// no dictionary has.
+bool SpeakerWord(const dict::Snapshot& snap, std::string_view label) {
+    if (dict::InClass(HDTRANS_CLASS("noun.role"), label) || dict::InClass(HDTRANS_CLASS("noun.label-role"), label) ||
+        dict::EndsWithMember(HDTRANS_CLASS("suffix.label-role"), label) > 0 ||
+        dict::EndsWithMember(HDTRANS_CLASS("suffix.label-voice"), label) > 0) {
+        return true;
+    }
+    bool any = false, common = false, surname = false, person = false, named = false, place = false, city = false;
+    for (const dict::Candidate& c : snap.RetrieveRecords(label, dict::LookupMode::General)) {
+        if (c.codes == nullptr || c.source != label) continue;
+        any = true;
+        const bool who = c.codes->sem.HasPrefix("QPN"), where = c.codes->sem.HasCode("QCT") || c.codes->sem.HasCode("QNN");
+        if (who || where) {
+            if (!named) place = !who;
+            named = true;
+            city = city || c.codes->gram.HasCode("Qq");
+            person = person || who;
+            surname = surname || (who && c.codes->gram.HasCode("Wa"));
+        } else {
+            if (c.codes->sem.HasCode("VHn")) return true;
+            common = true;
+        }
+    }
+    const auto rows = [&](std::string_view w, std::string_view code) {
+        for (const dict::Record& r : snap.NameRecords(w)) {
+            if (r.codes != nullptr && r.codes->sem.HasPrefix("QPN") && (code.empty() || r.codes->gram.HasCode(code))) return true;
+        }
+        return false;
+    };
+    if (place && !common) return surname || (!city && rows(label, "Wa"));
+    if (surname || rows(label, "Wa")) return true;
+    if (!common && (person || rows(label, ""))) return true;
+    if (any || common) return false;
+    if (internal::AllRunes(label, IsHiragana) || internal::AllRunes(label, IsKatakana)) return text::RuneCount(label) >= 3;
+    for (std::size_t i = text::DecodeRune(label).size; i < label.size(); i += text::DecodeRune(label.substr(i)).size) {
+        if (rows(label.substr(0, i), "Wa") && rows(label.substr(i), "Wb")) return true;
+    }
+    return false;
+}
+
+}  // namespace
+
+internal::MarkedLabel MarkedSpeakerOf(const dict::Snapshot& snap, std::string_view line) {
+    const internal::MarkedLabel m = internal::MarkedLabelOf(line);
+    return m.end > 0 && SpeakerWord(snap, line.substr(m.begin, m.mark - m.begin)) ? m : internal::MarkedLabel{};
+}
+
 std::vector<NameCue> NameCues(const dict::Snapshot& snap, std::string_view text) {
     std::vector<NameCue> out;
     // person: an honorific after the word; acted: a predicate of a person (NameCue).
@@ -1468,7 +1531,9 @@ std::vector<NameCue> NameCues(const dict::Snapshot& snap, std::string_view text)
         // A label in round brackets, or one that a colon or ≫ closes, is a whole word: it neither
         // inflects (さくら：, (わかば)) nor stands for a verb or a prefix of one character ((恋)); a
         // character of noun.bracket-note in brackets annotates the line ((続)).
-        const bool bracketLabel = internal::BracketLabelAt(before, after) || internal::NameBoxAt(before, after);
+        // A label of a voice names its speaker too, but one kanji there is a word (心の声; spec LAY-46).
+        const bool voice = SurnameOrNameOnly(snap, key) && text::RuneCount(key) >= 2 && internal::VoiceLabelAt(before, after);
+        const bool bracketLabel = voice || internal::BracketLabelAt(before, after) || internal::NameBoxAt(before, after);
         if (HeadingBoxAt(snap, key, before, after)) {
             i += step;
             continue;
@@ -1508,7 +1573,7 @@ std::vector<NameCue> NameCues(const dict::Snapshot& snap, std::string_view text)
         const bool alone = UtteranceEnd(after) || after.starts_with("「") || after.starts_with("」") || after.starts_with("』");
         if ((TitleBefore(before, katakana) && NameEnd(after) && CallableKey(snap, key, false) && (!single || alone)) ||
             (runStart && SuffixAfter(snap, after, key) && CallableKey(snap, key, false)) || ClassAfter(after, key, kanji) ||
-            (LabelAt(snap, before, after) &&
+            ((voice || LabelAt(snap, before, after)) &&
              (!single || (bracketLabel && !dict::InClass(HDTRANS_CLASS("noun.bracket-note"), key)) || LabelNoun(snap, key) || (SingleNameKey(snap, key) && !dict::InClass(HDTRANS_CLASS("noun.bracket-note"), key)))) || (!single && ActionAt(snap, key, before, after))) {
             add(key, true);
         } else if (runStart && !hiragana && HonorificAfter(snap, after, key)) {

@@ -29,9 +29,23 @@ bool CaptionLead(std::string_view s);
 // (SpeechAfterLabel): a speaker label or an aside, not a number ((1)では); 0 for none.
 std::size_t CaptionLabelEnd(std::string_view line);
 
+// Where a label that ≫ or 》 closes at the start of a caption ends: begin is the offset of the label, mark that of the closing
+// mark and end the offset after it and the spaces after it, where speech follows (高橋≫でも, 》高橋》じゃ、); both 0 for none.
+struct MarkedLabel {
+    std::size_t begin = 0;
+    std::size_t mark = 0;
+    std::size_t end = 0;
+};
+MarkedLabel MarkedLabelOf(std::string_view line);
+// Whether rest, the text after a label mark, starts speech: SpeechAfterLabel, or a conjunction of one
+// kana before a comma (で、).
+bool SpeechAfterMark(std::string_view rest);
+
 // Whether the word between before and after is a part of a closed round-bracket speaker
 // label at the start of a caption, followed by speech.
 bool BracketLabelAt(std::string_view before, std::string_view after);
+// Whether the word is the speaker of a voice in such a label ((アヤメの声)待って, (アヤメの心の声); spec LAY-46).
+bool VoiceLabelAt(std::string_view before, std::string_view after);
 // The same in square brackets ([のぼる]はい, ［たまお］うん; spec LEX-5800).
 bool SquareLabelAt(std::string_view before, std::string_view after);
 // The same in lenticular brackets, a name box before speech (【千里】「おはよう」; spec LEX-5941).

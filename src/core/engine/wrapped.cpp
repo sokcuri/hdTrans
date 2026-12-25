@@ -3,6 +3,7 @@
 #include <algorithm>
 
 #include "core/dict/classes.h"
+#include "core/names/labels.h"
 #include "core/output/pieces.h"
 #include "core/text/unicode.h"
 #include "core/text/utf8.h"
@@ -55,13 +56,15 @@ constexpr std::u32string_view kItemMarks = U"・●○◎■□◆◇▼▽▲�
 constexpr std::u32string_view kNumberEnds = U".．)）、:：";
 constexpr std::u32string_view kTrailingMarks = U",.!?、。，．！？)）」』】〉》］｡､｣";
 
-// A speaker label: a short run without spaces or marks before ：, : or ≫ (太郎：, Ａ:, 記者≫), or a
+// A speaker label: a short run without spaces or marks before ：, : or ≫ (太郎：, Ａ:, 記者≫) or before 》 and speech
+// (太郎》はい, not the end of a narration, 始まる》; spec LAY-45), or a
 // name with a name in brackets after it that is not a reading in hiragana (吉澤(俳優)).
 bool Labelled(std::string_view s) {
     std::size_t runes = 0;
     for (std::size_t at = 0; at < s.size() && runes <= 12; runes++) {
         const text::Rune r = text::DecodeRune(s.substr(at));
         if (r.cp == U'：' || r.cp == U':' || r.cp == U'≫') return runes > 0;
+        if (r.cp == U'》') return runes > 0 && names::internal::SpeechAfterMark(s.substr(at + r.size));
         if ((r.cp == U'(' || r.cp == U'（') && runes > 0) {
             const std::size_t close = s.find(r.cp == U'(' ? ")" : "）", at);
             if (close == std::string_view::npos) return false;

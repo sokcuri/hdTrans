@@ -1,0 +1,24 @@
+# 규칙: LEX-8312
+rule	input	expected	kind	layer
+names:kana-given	なつ美さんが来た	나츠미 씨가 왔다	fix	names
+names:kana-given	なつ美ちゃん	나츠미짱	fix	names
+names:kana-given	きよ子さん	키요코 씨	fix	names
+names:kana-given	せつ子さま	세츠코님	fix	names
+names:kana-given	ふみ江さん	후미에 씨	fix	names
+names:kana-given	かず代さん	카즈요 씨	fix	names
+dict:w:44143	ちづ子さん	치즈코 씨	fix	lookup
+names:kana-given	きよ子さんとふみ江さん	키요코 씨와 후미에 씨	fix	names
+names:kana-given	その子ちゃんと寝たの？	그 아이 제대로 잤어?	keep	names
+names:kana-given	その子さんざん泣いてた	그 아이 실컷 울었다	keep	names
+names:kana-given	その子様子が変だよ。	그 아이 모습이 이상해.	keep	names
+names:kana-given	その子くんれんしてる	그 아이 훈련하고 있다	keep	names
+names:kana-given	その子さんは誰ですか。	lacks:소노코	keep	names
+names:kana-given	いい子ちゃん	모범생	keep	names
+names:kana-given	お子さん	자녀분	keep	names
+names:kana-given	この子ちゃん	이 아이	keep	names
+names:kana-given	うちの子ちゃん	우리 아이	keep	names
+names:kana-given	みね子さん	미네코 씨	keep	names
+names:kana-given	まだ子さんが来ない	has:아직	keep	names
+names:kana-given	でも子様は	has:하지만	keep	names
+names:kana-given	男の子ちゃん	has:남자	keep	names
+names:kana-given	おいっ子さん	lacks:코	keep	names

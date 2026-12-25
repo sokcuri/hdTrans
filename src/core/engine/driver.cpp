@@ -1354,7 +1354,7 @@ std::string TranslateBody(const dict::Snapshot& snap, pipeline::DocumentContext&
     if (observer.pieces) observer.pieces(observer.context, "P", -1, marked);
 
     std::vector<std::string> gaps;
-    const std::vector<pipeline::Chunk> chunks = pipeline::Segment(marked, &gaps);
+    const std::vector<pipeline::Chunk> chunks = pipeline::Segment(marked, &gaps, options.reference ? nullptr : &snap);
     LineSpeech speech;
     std::vector<bool> casual;
     if (!options.reference) {

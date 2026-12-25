@@ -1,0 +1,22 @@
+# 규칙: LEX-8311, LEX-6725
+rule	input	expected	kind	layer
+segment:surname-title	関大臣は進退について	has:세키 대신은	fix	segment
+segment:surname-title	≫また関大臣は	has:세키 대신	fix	segment
+segment:surname-title	関大臣がおっしゃった	has:세키 대신이	fix	segment
+segment:surname-title	関大使が来た	has:세키 대사	fix	segment
+segment:surname-title	関大生	관서대학생	keep	segment
+segment:surname-title	関大に受かった	has:관서대학에	keep	segment
+segment:surname-title	東大教授	도쿄대 교수	keep	segment
+segment:surname-title	京大教授	has:교수	keep	segment
+segment:surname-title	東大生	동대생	keep	segment
+segment:surname-title	東大寺	도다이지	keep	segment
+segment:surname-title	関会長	has:회장	keep	segment
+segment:surname-title	林官房長官	하야시 관방장관	keep	segment
+segment:surname-title	関係者	관계자	keep	segment
+segment:surname-title	関西人	관서인	keep	segment
+segment:surname-title	左大臣	lacks:왼	keep	segment
+segment:surname-title	関根大臣	세키네 대신	keep	segment
+segment:surname-title	金大中	김대중	keep	segment
+segment:surname-title	東大将	도쿄대장	keep	segment
+segment:surname-title	南部長	남부장	keep	segment
+segment:surname-title	津地検	lacks:츠 지	keep	segment

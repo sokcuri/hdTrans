@@ -12,7 +12,7 @@ normalize:nsu	あっ それとも 俺 普段３人で活動してて 一緒に�
 normalize:nsu	(松陰寺) ずっと聞いてんすよ｡	has:계속 듣고 있는 거예요.	fix	normalize
 normalize:nsu	ベロ～ンってなってんすよ｡	날름~ 되어 있는 거예요.	fix	normalize
 normalize:nsu	だから　俺も　後ないんすよ。	그러니까 나도 후 없어요.	fix	normalize
-normalize:nsu	きっと 性に合ってんすよこの仕事	분명 성미에 맞고 있는 거예요 이 일	fix	normalize
+normalize:nsu	きっと 性に合ってんすよこの仕事	분명 성미에 맞는 거예요 이 일	fix	normalize
 normalize:nsu	なんか弱い者苛めみたいになってんすけど	has:되어 있는데요	fix	normalize
 normalize:nsu	桃太郎機関と違って俺らは何の権限もないんすから	모모타로 기관과 달리 우리는 아무 권한도 없으니까	fix	normalize
 normalize:nsu	じゃあ 来ないんすかね	그럼 오지 않습니까	fix	normalize

@@ -2596,8 +2596,9 @@ bool AdjectiveTarget(std::string_view target, bool* verbFamily = nullptr) {
     return adjective;
 }
 
-Aspect SimpleAspectOf(std::string_view stem, std::string_view target) {
-    if (dict::InClass(HDTRANS_CLASS("verb.state-teiru"), stem) || stem.ends_with("思") || AdjectiveTarget(target)) return Aspect::State;
+// state: the row has the code Sv, a verb that says how things are (合う 맞다, 似合う 어울리다; spec LEX-8315).
+Aspect SimpleAspectOf(std::string_view stem, std::string_view target, bool state) {
+    if (state || target.ends_with("&Ml@") || dict::InClass(HDTRANS_CLASS("verb.state-teiru"), stem) || stem.ends_with("思") || AdjectiveTarget(target)) return Aspect::State;
     if (dict::InClass(HDTRANS_CLASS("verb.say-teiru"), stem) ||
         std::any_of(std::begin(kSayEnds), std::end(kSayEnds), [&](std::string_view e) { return stem.ends_with(e); })) {
         return Aspect::Say;
@@ -2630,12 +2631,24 @@ std::string ExistentialToVerb(Flusher& f, std::string_view rest) {
 
 }  // namespace
 
+namespace {
+
+// Whether it is the second verb of a compound: it runs on from a verb with no て (送り合っている 서로 보내고 있다).
+bool SecondOfCompound(const Item* it) {
+    const Item* p = it->prev;
+    if (p == nullptr || p->detail == nullptr || !p->detail->Yougo() || p->start + p->length != it->start) return false;
+    const std::string_view te = p->DirectIndex() >= 0 ? p->DirectSurface() : std::string_view();
+    return !te.ends_with("て") && !te.ends_with("で");
+}
+
+}  // namespace
+
 void SimpleAspect(Flusher& f) {
     for (Item* it = f.w.chain.head; it != nullptr; it = it->next) {
         if (!it->detail->Yougo() || it->DirectIndex() < 0 || it->detail->cls != kDetailVerb || it->detail->record != 0) {
             continue;
         }
-        const Aspect aspect = SimpleAspectOf(it->group->surface, it->EntryText(it->selected));
+        const Aspect aspect = SimpleAspectOf(it->group->surface, it->EntryText(it->selected), GrammarCode(it->GAttr(it->selected), "Sv") && !SecondOfCompound(it));
         Entry* e = it->DirectEntry(it->DirectIndex());
         if (aspect == Aspect::None || e == nullptr) continue;
         const std::string_view te = it->DirectSurface();

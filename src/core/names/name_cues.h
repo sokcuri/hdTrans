@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "core/dict/snapshot.h"
+#include "core/names/labels.h"
 
 namespace hdTrans::names {
 
@@ -51,6 +52,10 @@ bool BoxNameAt(const dict::Snapshot& snap, std::string_view key, std::string_vie
 // round or square brackets followed by speech ((のぼる)うん, ［たまお］はい), or the word alone before a colon,
 // ≫, a quote that ends the line or a role in round brackets, after caption marks only (spec LEX-5800).
 bool SpeakerLabelAt(const dict::Snapshot& snap, std::string_view before, std::string_view after);
+
+// The label that ≫ or 》 closes at the start of line where it names a person or a role (高橋≫でも, 記者》では), after
+// which the speech starts anew; none for a place or another word (東京≫では, 映画》では; spec LAY-45).
+internal::MarkedLabel MarkedSpeakerOf(const dict::Snapshot& snap, std::string_view line);
 
 // Whether after opens the value of a field of a status window: a colon and a value with no kana or kanji
 // (力：35, 敏捷：Ｂ+; spec LEX-5175).
