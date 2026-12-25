@@ -1,0 +1,55 @@
+# 규칙: LEX-8341
+rule	input	expected	kind	layer
+cx:verb-pair:45	……なんか、変わった娘ね	has:딸	keep	rewrites
+cx:verb-pair:45	相変わらず、気立てのいい娘ねぇ	has:딸	keep	rewrites
+cx:verb-pair:45	可愛い娘が生まれた	귀여운 딸이 태어났다	keep	rewrites
+cx:verb-pair:45	父が好きな娘	아버지가 좋아하는 딸	keep	rewrites
+cx:verb-pair:45	いい娘を持った	좋은 딸을 가졌다	keep	rewrites
+cx:verb-pair:45	いい娘に育った	좋은 딸로 자랐다	keep	rewrites
+cx:verb-pair:45	魔王のおかしな娘	마왕의 이상한 딸	keep	rewrites
+cx:verb-pair:45	娘が好きなケーキ	딸이 좋아하는 케이크	keep	rewrites
+cx:verb-pair:45	天気がいい、娘と出かける	has:딸	keep	rewrites
+cx:verb-pair:45	一人娘だ	외동딸이다	keep	rewrites
+cx:verb-pair:45	きれいな娘さんですね	예쁜 따님이군요	keep	rewrites
+cx:verb-pair:45	王様には綺麗な娘がいた	임금님에게는 예쁜 딸이 있었다	keep	rewrites
+cx:verb-pair:45	変わった娘を育てる	특이한 딸을 기른다	keep	rewrites
+cx:verb-pair:45	気になる娘に声をかけた	신경 쓰이는 아이에게 말을 걸었다	fix	rewrites
+cx:verb-pair:45	気になる娘がいるんだって	has:신경 쓰이는 아이	fix	rewrites
+cx:verb-pair:45	王の可愛い娘だ	has:딸	keep	rewrites
+cx:verb-pair:45	悪い娘でごめんなさい、お父さん	has:딸	keep	rewrites
+cx:verb-pair:45	悪い娘でごめんね	has:딸	keep	rewrites
+cx:verb-pair:45	父にとっていい娘でいたかった	has:딸	keep	rewrites
+cx:verb-pair:45	いい娘でいようと努力してきた	has:딸	keep	rewrites
+cx:verb-pair:45	お母さん、私、いい娘じゃなかったね	has:딸	keep	rewrites
+cx:verb-pair:45	気になる娘の将来について妻と話した	has:딸	keep	rewrites
+cx:verb-pair:45	気になる娘の成績	has:딸	keep	rewrites
+cx:verb-pair:45	絵を描くのが好きな娘に画材を買ってやった	has:딸	keep	rewrites
+cx:verb-pair:45	すっかり変わった娘に驚いた	has:딸	keep	rewrites
+cx:verb-pair:45	おしゃべりな娘と無口な息子	has:딸	keep	rewrites
+cx:verb-pair:45	変わった娘だが、私の自慢だ	has:딸	keep	rewrites
+cx:verb-pair:45	不思議な娘だ、誰に似たのか	has:딸	keep	rewrites
+cx:verb-pair:45	好きな娘ができた	has:좋아하는 아이	fix	rewrites
+cx:verb-pair:45	一人暮らしを始めて変わった娘が心配だ	has:딸	keep	rewrites
+cx:verb-pair:45	最近変わった娘が心配だ	has:딸	keep	rewrites
+cx:verb-pair:45	結婚してから変わった娘	has:딸	keep	rewrites
+cx:verb-pair:45	うちのおしゃべりな娘	has:딸	keep	rewrites
+cx:verb-pair:45	私のいい娘が結婚する	has:딸	keep	rewrites
+cx:verb-pair:45	いい娘が嫁に行く	has:딸	keep	rewrites
+cx:verb-pair:45	気まぐれな娘が心配だ	has:딸	keep	rewrites
+cx:verb-pair:45	自分の生意気な娘を育てる	has:딸	keep	rewrites
+cx:verb-pair:45	わが家の元気のいい娘だ	has:딸	keep	rewrites
+cx:verb-pair:45	田中家の元気のいい娘だ	has:딸	keep	rewrites
+cx:verb-pair:45	社長の元気のいい娘	has:딸	keep	rewrites
+cx:verb-pair:45	元気のいい娘ねー	has:딸	keep	rewrites
+cx:verb-pair:45	いい娘に恵まれた	has:딸	keep	rewrites
+cx:verb-pair:45	いい娘を授かった	has:딸	keep	rewrites
+cx:verb-pair:45	いい娘が二人いて幸せな家庭だ	has:딸	keep	rewrites
+cx:verb-pair:45	俺にも生意気な娘がいる	has:딸	keep	rewrites
+cx:verb-pair:45	生意気な娘が反抗期で困る	has:딸	keep	rewrites
+cx:verb-pair:45	生意気な娘の学費を払う	has:딸	keep	rewrites
+cx:verb-pair:45	生意気な娘が家出した	has:딸	keep	rewrites
+cx:verb-pair:45	わが家の気になる娘だ	has:딸	keep	rewrites
+cx:verb-pair:45	うちの好きな娘だ	has:딸	keep	rewrites
+cx:verb-pair:45	成績が気になる娘に聞いた	has:딸	keep	rewrites
+cx:verb-pair:45	最近様子が気になる娘がいる	has:딸	keep	rewrites
+cx:verb-pair:45	好きな娘に告白する	has:좋아하는 아이	fix	rewrites

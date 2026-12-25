@@ -1,0 +1,19 @@
+# 규칙: LEX-4610
+rule	input	expected	kind	layer
+sense:よく	よく買ったね	has:잘	keep	senses
+sense:よく	よく買ったじゃないか	has:잘	keep	senses
+sense:よく	よく泣いたね、もう大丈夫だよ	has:잘 울	keep	senses
+sense:よく	最近忙しいのによく来たね	has:잘 왔	keep	senses
+sense:よく	よく入賞したね、おめでとう	has:잘 입상	keep	senses
+sense:よく	よく喧嘩したな	has:잘	keep	senses
+sense:よく	最近買った説明書をよく読め	has:잘 읽	keep	senses
+sense:よく	最近撮った写真をよく見て	has:잘 봐	keep	senses
+sense:よく	最近インクがよく出るペン	has:잘 나오는	keep	senses
+sense:よく	以前から彼のことをよく思っていない	has:잘	keep	senses
+sense:よく	よく真似る気になったな	has:잘	keep	senses
+sense:よく	よく間違えなかったね	has:잘	keep	senses
+sense:よく	よく買ってくれたわね	has:잘 사	keep	senses
+sense:よく	よくもそんな真似を	has:잘도	keep	senses
+sense:よく	最近よく切れる包丁を買った	has:잘	keep	senses
+sense:よく	昔よくしてくれた人	has:잘 해	keep	senses
+sense:よく	よく来てくれた	has:잘 와	keep	senses

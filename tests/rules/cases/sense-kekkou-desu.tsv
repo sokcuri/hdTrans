@@ -1,0 +1,20 @@
+# 규칙: LEX-8343
+rule	input	expected	kind	layer
+cx:verb-pair:53	「いえ、結構です」	「아뇨, 괜찮아요」	fix	packs
+cx:verb-pair:53	「お気持ちだけで結構です」	has:괜찮아요	fix	packs
+cx:verb-pair:53	コーヒーで結構です	커피로 괜찮습니다	fix	packs
+cx:verb-pair:53	それは結構ですね	그것은 좋네요	keep	packs
+cx:verb-pair:53	大変結構です	몹시 좋습니다	keep	packs
+cx:verb-pair:53	結構なことです	좋은 일입니다	keep	packs
+cx:verb-pair:53	はい、手伝いはもう結構です	has:괜찮습니다	fix	packs
+cx:verb-pair:53	急ぐのは結構ですが、気をつけて	has:좋습니다만	keep	packs
+cx:verb-pair:53	「結構です。では始めましょう」	「좋습니다. 그럼 시작합시다」	keep	packs
+cx:verb-pair:53	では、結構です。始めてください	has:좋습니다	keep	rewrites
+cx:verb-pair:53	なるほど、結構ですな	has:좋습니다	keep	rewrites
+cx:verb-pair:53	はい、結構です	has:좋습니다	keep	rewrites
+cx:verb-pair:53	お若くて、結構ですね	has:좋네요	keep	rewrites
+cx:verb-pair:53	よく描けています、結構です	has:좋습니다	keep	rewrites
+cx:verb-pair:53	働き者で結構です	has:좋습니다	keep	rewrites
+cx:verb-pair:53	いいえ、結構です	has:괜찮습니다	fix	rewrites
+cx:verb-pair:53	サインで結構です	has:괜찮습니다	fix	rewrites
+cx:verb-pair:53	できる範囲で結構です	has:괜찮습니다	fix	rewrites

@@ -1,0 +1,27 @@
+# 규칙: LEX-8350
+rule	input	expected	kind	layer
+cx:verb-pair:41	俺のこと好きかって聞いたんだけど	has:물었는데	fix	rewrites
+cx:verb-pair:41	普通に送ろうかって聞いただけだし	has:물었을	fix	rewrites
+cx:verb-pair:41	聞くか聞くまいか迷う。	들을까 듣지 않든지인가 망설인다.	keep	rewrites
+cx:verb-pair:41	どこかで聞いた	어디선가 들었다	keep	rewrites
+cx:verb-pair:41	いつか聞いた歌	언젠가 들은 노래	keep	rewrites
+cx:verb-pair:41	誰が言ったか聞いてない	누가 말했는지 듣지 않다	keep	rewrites
+cx:verb-pair:41	音楽でも聞くか	음악이라도 들을까	keep	rewrites
+cx:verb-pair:41	店員に在庫がないか聞いて	has:물어	fix	rewrites
+cx:verb-pair:41	誰も店長になにを買うか聞いてない	has:묻지 않	fix	rewrites
+cx:verb-pair:41	読んだというか聞いたというか	has:들었다	keep	rewrites
+cx:verb-pair:41	来たとか聞いた	has:들었다	keep	rewrites
+cx:verb-pair:41	熊が出たとか聞きました	has:들었습니다	keep	rewrites
+cx:verb-pair:41	行ったとか行かないとか聞いた	has:들었다	keep	rewrites
+cx:verb-pair:41	誰が来たとか聞いた？	has:들었어	keep	rewrites
+cx:verb-pair:41	母からどう作るか聞いた	has:들었다	keep	rewrites
+cx:verb-pair:41	医者から治るか聞いた	has:들었다	keep	rewrites
+cx:verb-pair:41	彼女から何が必要か聞いている	has:듣고 있다	keep	rewrites
+cx:verb-pair:41	いつ来るか聞いてない	has:듣지	keep	rewrites
+cx:verb-pair:41	いつ来るか聞いてる？	has:듣고	keep	rewrites
+cx:verb-pair:41	何時に着くか聞いていない	has:듣지	keep	rewrites
+cx:verb-pair:41	何をするか聞いてなかった	has:듣지	keep	rewrites
+cx:verb-pair:41	どれだけ大変か聞いて泣いた	has:듣고	keep	rewrites
+cx:verb-pair:41	俺がどれだけ好きか聞いてくれ	has:들어	keep	rewrites
+cx:verb-pair:41	友達に来るか聞いた	has:물었다	fix	rewrites
+cx:verb-pair:41	彼に来るか聞いていた	has:묻고	fix	rewrites

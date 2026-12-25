@@ -1,0 +1,20 @@
+# 규칙: LEX-8349
+rule	input	expected	kind	layer
+cx:verb-pair:57	珍しく、本気で照れている。	드물게, 진심으로 수줍어하고 있다.	fix	defaults
+cx:verb-pair:57	めずらしく、早起きした	드물게, 일찍 일어났다	fix	defaults
+cx:verb-pair:57	珍しく雪が降った	드물게 눈이 내렸다	keep	defaults
+cx:verb-pair:57	珍しくない。	드물지 않다.	keep	defaults
+cx:verb-pair:57	珍しくて、買った	드물어서, 샀다	keep	defaults
+cx:verb-pair:57	祖父には珍しく、早く帰ってきた。	has:드물게	fix	defaults
+cx:verb-pair:57	この花は珍しく、高価だ	has:드물고	keep	rewrites
+cx:verb-pair:57	非常に珍しく、発見例は少ない	has:드물고	keep	rewrites
+cx:verb-pair:57	例が珍しく、判断が難しい	has:드물고	keep	rewrites
+cx:verb-pair:57	女性の社長も珍しく、注目された	has:드물고	keep	rewrites
+cx:verb-pair:57	全国でも珍しく、観光客が多い	has:드물고	keep	rewrites
+cx:verb-pair:57	日本では珍しく、ここでしか見られない	has:드물고	keep	rewrites
+cx:verb-pair:57	珍しく、美しい花だ	has:드물고	keep	rewrites
+cx:verb-pair:57	珍しく、そして美しい	has:드물고	keep	rewrites
+cx:verb-pair:57	彼にしては珍しく、怒った	has:드물게	fix	rewrites
+cx:verb-pair:57	彼は珍しく、早起きした	has:드물게	fix	rewrites
+cx:verb-pair:57	今日は珍しく、早起きした	has:드물게	fix	rewrites
+cx:verb-pair:57	雪が降るのは珍しく、皆喜んだ	has:드물고	keep	rewrites
