@@ -713,9 +713,7 @@ bool CaptionCall(std::string_view after) {
 bool PersonFrame(std::string_view run, std::string_view before, std::string_view after) {
     std::string_view b = before;
     while (b.ends_with(" ") || b.ends_with("　")) b.remove_suffix(b.ends_with(" ") ? 1 : std::string_view("　").size());
-    for (const std::string_view a : {"と申します", "と申す", "っていいます", "って言います", "といいます", "と言います", "っていうの", "って言うの"}) {
-        if (after.starts_with(a)) return true;
-    }
+    if (internal::GivenAsName(after)) return true;
     bool self = false;
     for (const std::string_view p : {"私は", "俺は", "僕は", "わたしは", "あたしは", "ぼくは", "おれは", "わたくしは", "私の名前は", "名前は"}) {
         self = self || b.ends_with(p);
@@ -792,6 +790,78 @@ bool Registry::RubyGloss(std::string_view base, std::string_view reading, std::s
     return noun || (r.pronoun && !LayerPerson(base) && !r.layerSurname && !r.layerGiven);
 }
 
+namespace {
+
+// Hiragana without its voicing marks (ば は), as a kanji inside a name may be voiced.
+std::string Unvoiced(std::string_view hiragana) {
+    std::string out;
+    for (std::size_t i = 0; i < hiragana.size();) {
+        const text::Rune r = RuneAt(hiragana, i);
+        i += std::max<std::size_t>(1, r.size);
+        char32_t c = r.cp;
+        if ((c >= U'が' && c <= U'ぢ' && (c - U'が') % 2 == 0) || (c >= U'づ' && c <= U'ど' && (c - U'づ') % 2 == 0)) {
+            c -= 1;
+        } else if (c >= U'ば' && c <= U'ぽ') {
+            c -= (c - U'は') % 3;
+        }
+        text::AppendRune(out, c);
+    }
+    return out;
+}
+
+}  // namespace
+
+namespace {
+
+// Whether after, the text after ruby over a word no dictionary has, goes on with the word's kana (影縫《かげぬ》い).
+bool Okurigana(std::string_view after) { return !after.empty() && InRunes(RuneAt(after, 0).cp, "いきりえせめれうすつむるぐぶ"); }
+
+}  // namespace
+
+bool Registry::KanjiReads(std::string_view k, std::string_view piece) {
+    const char32_t c = RuneAt(k, 0).cp;
+    const std::string sound = Unvoiced(piece);
+    for (const std::string_view r : {internal::OnReading(c), internal::HeadReading(c), internal::NameKana(c, false), internal::NameKana(c, true)}) {
+        if (!r.empty() && Unvoiced(r) == sound) return true;
+    }
+    return NamedWithSound(k, piece);
+}
+
+bool Registry::NameSpelling(std::string_view base, std::string_view reading) {
+    const DictFlags f = Flags(base);
+    if (RuneCount(base) != 2 || !AllRunes(base, IsKanji) || f.records > 0 || !f.layerName.empty()) return false;
+    const std::string kana = ToHiragana(reading);
+    const DictFlags h = Flags(kana), k = Flags(ToKatakana(kana));
+    if (!(h.layerGiven || h.layerSurname || h.person || k.layerGiven || k.layerSurname || k.person)) return false;
+    const text::Rune first = RuneAt(base, 0);
+    const std::string_view head = internal::NameKana(first.cp, false), tail = internal::NameKana(RuneAt(base, first.size).cp, true);
+    return !head.empty() && !tail.empty() && std::string(head) + std::string(tail) == kana;
+}
+
+bool Registry::PlausibleReading(std::string_view base, std::string_view reading) {
+    const std::string kana = ToHiragana(reading);
+    if (AllRunes(base, [](char32_t c) { return IsHiragana(c) || IsKatakana(c); })) return ToHiragana(base) == kana;
+    if (!AllRunes(base, IsKanji)) return true;
+    if (NamedWithSound(base, kana)) return true;
+    const DictFlags f = Flags(base);
+    if (f.records == 0 && f.layerName.empty()) return true;
+    // A reading that names a person, or that no dictionary has as a word, is one a writer gives a name whatever its
+    // kanji sound (聖夜《のえる》, 未来《とわ》). Not a pronoun or another word (三浜《ウチ》), nor any over a rank (隊長《カピターノ》).
+    const DictFlags r = Flags(kana), k = Flags(ToKatakana(kana));
+    const bool named = r.person || r.layerGiven || r.layerSurname || k.person || k.layerGiven || k.layerSurname;
+    if (!f.role && !f.human && !r.pronoun && !k.pronoun && (named || (!r.common && !k.common))) return true;
+    const std::vector<std::size_t> kanji = RuneStarts(base);
+    const std::vector<std::size_t> cuts = RuneStarts(kana);
+    if (kanji.size() == 1) return KanjiReads(base, kana);
+    const std::string_view last = base.substr(kanji.back()), first = base.substr(0, kanji[1]);
+    for (std::size_t i = 1; i < cuts.size(); i++) {
+        const std::string_view head = std::string_view(kana).substr(0, cuts[i]), tail = std::string_view(kana).substr(cuts[i]);
+        if (cuts.size() - i + 1 >= kanji.size() && KanjiReads(first, head)) return true;
+        if (i + 1 >= kanji.size() && KanjiReads(last, tail)) return true;
+    }
+    return false;
+}
+
 void Registry::Add(std::string_view rawLine) {
     const std::string_view line0 = TrimCR(rawLine);
     if (TrimSpace(line0).starts_with("//")) return;
@@ -802,8 +872,13 @@ void Registry::Add(std::string_view rawLine) {
         RubyMatch m;
         if (!FindRuby(line, from, m)) break;
         const std::string base(m.base), kana(m.reading);
-        if (!RubyGloss(base, kana, std::string_view(line).substr(m.end)) && IsKanaText(kana) && !Gikun(base, kana) &&
-            !OrdinaryReading(base, kana)) {
+        const std::string_view after = std::string_view(line).substr(m.end);
+        if (FullNameReading(base, kana)) {
+            count(gloss_, base);
+            SetReading(base, kana);
+        } else if (IsKanaText(kana) &&
+            (NameSpelling(base, kana) || (!RubyGloss(base, kana, after) && !Gikun(base, kana) && !OrdinaryReading(base, kana))) &&
+            (HonorificStart(after) || (PlausibleReading(base, kana) && !(Flags(base).records == 0 && Okurigana(after))))) {
             count(gloss_, base);
             SetReading(base, kana);
         }
@@ -824,10 +899,20 @@ void Registry::Add(std::string_view rawLine) {
         const char32_t next = after.empty() ? 0 : RuneAt(after, 0).cp;
         const bool called = HonorificStart(after);
         const bool goesOn = IsHiragana(next) && !InRunes(next, "のはがをにともへやっ") && !called;
-        // These tags also read hard words (訥々, 病葉): only a base the name layer has as a person, or one before an
-        // honorific, is a name.
-        if (!goesOn && (called || LayerPerson(base)) && AllRunes(base, IsKanji) && IsKanaText(kana) && !RubyGloss(base, kana, after) &&
-            !Gikun(base, kana) && !OrdinaryReading(base, kana)) {
+        // These tags also read hard words (訥々, 病葉): only a base the name layer has as a person, one before an
+        // honorific, or one no dictionary has that is read as a person of the name layer (羽織子 はおり) is a name.
+        if (goesOn || !AllRunes(base, IsKanji) || !IsKanaText(kana)) continue;
+        const auto person = [&](const std::string& t) {
+            const DictFlags f = Flags(t);
+            return f.layerGiven || f.layerSurname || f.person;
+        };
+        const bool unknown = Flags(base).records == 0 && Flags(base).layerName.empty() && RuneCount(base) >= 2 && !base.ends_with("々") &&
+                             !IsKanji(next) && (person(ToHiragana(kana)) || person(ToKatakana(kana)));
+        if (!IsKanji(next) && FullNameReading(base, kana)) {
+            count(gloss_, base);
+            SetReading(base, kana);
+        } else if ((called || ((LayerPerson(base) || unknown) && PlausibleReading(base, kana))) &&
+            (NameSpelling(base, kana) || (!RubyGloss(base, kana, after) && !Gikun(base, kana) && !OrdinaryReading(base, kana)))) {
             count(gloss_, base);
             SetReading(base, kana);
         }
@@ -950,6 +1035,7 @@ void Registry::Add(std::string_view rawLine) {
             if (const std::size_t n = RuneCount(run.text); !honorificEnd && n >= 2 && n <= 3 && PersonFrame(run.text, std::string_view(line).substr(0, run.start), std::string_view(line).substr(run.end))) {
                 count(framed_, std::string(run.text));
                 honGuess_.insert(std::string(run.text));
+                if (std::string_view(line).substr(run.end).starts_with("「") || internal::NameBoxAt(std::string_view(line).substr(0, run.start), std::string_view(line).substr(run.end))) speakers_.insert(std::string(run.text));
                 if (internal::NameBoxAt(std::string_view(line).substr(0, run.start), std::string_view(line).substr(run.end))) {
                     boxGuess_.insert(std::string(run.text));
                 }
@@ -962,7 +1048,17 @@ void Registry::Add(std::string_view rawLine) {
                     break;
                 }
             }
-            if (NameEnd(std::string_view(line).substr(run.end))) count(ended_, std::string(run.text));
+            const std::string_view rest = std::string_view(line).substr(run.end);
+            // The reading of a full name in brackets after it, in katakana too (糸村稜雅（イトムラリョウマ）, 糸村稜雅[いとむらりょうま]).
+            for (const std::string_view brackets : {std::string_view("（）"), std::string_view("()"), std::string_view("[]"), std::string_view("［］")}) {
+                const std::string_view open = brackets.substr(0, brackets.size() / 2), shut = brackets.substr(brackets.size() / 2);
+                const std::size_t end = rest.starts_with(open) ? rest.find(shut) : std::string_view::npos;
+                if (end == std::string_view::npos) continue;
+                const std::string kana = ToHiragana(rest.substr(open.size(), end - open.size()));
+                if (FullNameReading(run.text, kana)) SetReading(std::string(run.text), kana);
+            }
+            if (NameEnd(rest)) count(ended_, std::string(run.text));
+            if (internal::GivenAsName(rest)) count(givenAs_, std::string(run.text));
         } else {
             count(kana_, std::string(run.text));
         }
@@ -1231,6 +1327,7 @@ const std::map<std::string, Name>& Registry::Accepted() {
     std::map<std::string, Name> all;
     rowParts_.clear();
     commonSurnames_.clear();
+    guessedGivens_.clear();
     std::set<std::string> labelled;
     auto addLabel = [&](const std::string& raw, bool plain) {
         for (const std::string& p : LabelParts(raw)) {
@@ -1314,6 +1411,13 @@ const std::map<std::string, Name>& Registry::Accepted() {
         n.score = std::max(n.score, kThreshold);
         n.person = true;
     }
+    for (const std::string& t : speakers_) {
+        // A shop (鰻屋「) is no name (GuessedNameBlocked), nor is a part of one full name, which may be a word (鬼人「).
+        if (!PartOnly(t) || Flags(t).partOne || t.ends_with("屋")) continue;
+        Name& n = all[t];
+        n.label = true;
+        n.person = true;
+    }
     for (const auto& [t, c] : kanaHon_) {
         Name& n = all[t];
         n.score += static_cast<double>(std::min(c, kHonorificCap));
@@ -1342,10 +1446,10 @@ const std::map<std::string, Name>& Registry::Accepted() {
     std::set<std::string> free;
     for (const auto& [t, c] : kanaFree_) {
         const auto b = kanaBare_.find(t);
-        if (c >= 3 && inflectedOk(t, b == kanaBare_.end() ? 0 : b->second)) free.insert(t);
+        if (c >= 3 && inflectedOk(t, b == kanaBare_.end() ? 0 : b->second) && !PhraseRun(t)) free.insert(t);
     }
     for (const auto& [t, l] : kanaLoose_) {
-        if (l.closed >= 3 && l.closed + l.open >= 5 && l.particles.size() >= 2 && inflectedOk(t, l.bare)) free.insert(t);
+        if (l.closed >= 3 && l.closed + l.open >= 5 && l.particles.size() >= 2 && inflectedOk(t, l.bare) && !PhraseRun(t)) free.insert(t);
     }
     // A katakana run no dictionary or name layer has that the document writes three times or more before
     // a particle (オレーリアは, オレーリアの, オレーリアが) is a name, read whole by its sound, when a Japanese
@@ -1534,9 +1638,49 @@ const std::map<std::string, Name>& Registry::Accepted() {
         if (!kr.empty()) commonSurnames_[k.first] = kr;
         full(k.first, k.second, k.first + k.second, c);
     }
+    // Whether the part p of a full name, written so many times, is no name to propose: a part of one full name of the
+    // dictionaries, or a surname of them as the given name, where the document writes the full name once and gives no
+    // reading.
+    const auto weakPart = [&](const std::string& p, int times, bool surname) {
+        const DictFlags f = Flags(p);
+        if (!(f.partSurname || f.partGiven) || !(f.partOne || !(surname ? f.partSurname : f.partGiven)) || times >= 2) return false;
+        const auto read = reading_.find(p);
+        return read == reading_.end() || read->second.empty();
+    };
+    // The names only a full name with a name part shows (GivenSplit, GuessedFullName): they are proposed, but the lines
+    // read them as names only where a cue stands (Name::cued; spec LEX-8401).
+    std::map<std::string, Name> partNames;
+    const auto show = [&](const std::string& t, bool surname) {
+        Name& n = partNames[t];
+        n.score = kSingleThreshold;
+        n.person = n.cued = true;
+        (surname ? n.surname : n.given) = true;
+    };
+    const auto fullByPart = [&](const std::string& x, const std::string& y, const std::string& joined) {
+        const DictFlags fj = Flags(joined);
+        if (fj.common || (fj.records > 0 && !fj.person && fj.layerName.empty())) return;
+        Name& j = all[joined];
+        j.score += kThreshold;
+        j.person = true;
+        if (OneName(fj, joined)) return;
+        j.hasParts = true;
+        j.parts = {x, y};
+    };
+    const auto namedOnly = [&](const std::string& t, int c) {
+        const auto it = givenAs_.find(t);
+        return it != givenAs_.end() && it->second >= c;
+    };
     for (const auto& [t, c] : ended_) {
-        const auto [x, y] = GivenSplit(t);
-        if (y.empty()) continue;
+        bool byPart = false;
+        const auto [x, y] = GivenSplit(t, &byPart);
+        if (y.empty() || (byPart && namedOnly(t, c))) continue;
+        SetDivided(t, x, y);
+        if (byPart) {
+            fullByPart(x, y, t);
+            if (!Flags(x).word && !weakPart(x, c, true)) show(x, true);
+            if (!Flags(y).word && !weakPart(y, c, false)) show(y, false);
+            continue;
+        }
         if (Flags(x).common) commonSurnames_[x] = CommonSurnameReading(x);
         full(x, y, t, c);
         // The given name stands for the person alone too, but a common word (大森海: 海)
@@ -1552,6 +1696,23 @@ const std::map<std::string, Name>& Registry::Accepted() {
         g.score = std::max(g.score, kSingleThreshold);
         g.person = true;
         g.given = true;
+    }
+    // A surname and a given name no dictionary has (水野美瑠香), where the document also writes the given name
+    // alone twice, is a full name (spec LEX-8401).
+    for (const auto& [t, c] : runs_) {
+        const auto [x, y] = GuessedFullName(t);
+        if (y.empty()) continue;
+        const auto alone = ended_.find(y);
+        // Three uses alone where the dictionaries have the surname as a place only (三浜).
+        const int uses = alone == ended_.end() ? 0 : alone->second;
+        const bool surname = Flags(x).surname || Flags(x).layerSurname || Flags(x).person;
+        if (uses < (surname ? 2 : 3) || namedOnly(t, c)) continue;
+        SetDivided(t, x, y);
+        if (weakPart(y, c, false)) continue;
+        guessedGivens_[y] = internal::GuessedGiven(y);
+        fullByPart(x, y, t);
+        if (!Flags(x).word) show(x, true);
+        show(y, false);
     }
     // An unknown katakana run that starts with a katakana name is a longer name, unless it is a
     // compound of the name.
@@ -1645,6 +1806,11 @@ const std::map<std::string, Name>& Registry::Accepted() {
     scores_.clear();
     FindSiblingNames();
     for (const auto& [t, n] : all) {
+        // A name only the parts of full names read (GuessedName gives none) is one where a cue stands; not a shop (鰻屋さん).
+        if (!n.hasParts && PartOnly(t)) {
+            if (n.score >= kThreshold || n.label || (honGuess_.count(t) > 0 && !t.ends_with("屋"))) (scores_[t] = n).cued = true;
+            continue;
+        }
         double need = kThreshold;
         if (RuneCount(t) == 1 && AllRunes(t, IsKanji) && !n.label) need = kSingleThreshold;
         if (AllRunes(t, IsHiragana) && !n.label) {
@@ -1678,6 +1844,13 @@ const std::map<std::string, Name>& Registry::Accepted() {
             }
         }
         if (n.score >= need) scores_[t] = n;
+    }
+    for (const auto& [t, n] : partNames) scores_.emplace(t, n);
+    framedOnly_.clear();
+    for (const auto& [t, c] : framed_) {
+        (void)c;
+        const auto it = all.find(t);
+        if (hon_.count(t) == 0 && partNames.count(t) == 0 && (it == all.end() || !it->second.label)) framedOnly_.insert(t);
     }
     for (const auto& [t, l] : listed_) {
         if (!PersonKind(l.kind)) {
@@ -1718,30 +1891,164 @@ const std::map<std::string, Name>& Registry::Accepted() {
 // base word, split at a boundary where the left part is a surname of two or three
 // kanji and the right part a given name of one to three, with no base word crossing
 // the boundary, and the right part not a person suffix or honorific.
-std::pair<std::string, std::string> Registry::GivenSplit(std::string_view t) {
+std::pair<std::string, std::string> Registry::GivenSplit(std::string_view t, bool* byPart) {
     if (!AllRunes(t, IsKanji) || Flags(t).records > 0) return {"", ""};
     // Three kanji at most on each side.
     if (RuneCount(t) > 6) return {"", ""};
-    for (const std::size_t i : RuneStarts(t)) {
-        const std::string_view x = t.substr(0, i), y = t.substr(i);
-        const std::size_t nx = RuneCount(x);
-        if (nx < 2 || nx > 3 || RuneCount(y) > 3) continue;
-        const DictFlags fx = Flags(x), fy = Flags(y);
-        if (!(fy.given || fy.layerGiven) || fy.role) continue;
-        // A common word of two kanji that the name layer writes as a person the way names read its kanji is the
-        // surname before a given name of the name layer of two kanji or more that is no common word (氷室将嗣
-        // 히무로 마사츠구, 氷 ひ and 室 むろ; 氷室に氷を運ぶ keeps 빙실). Not a row that reads its kanji otherwise
-        // (日向 휴가, 流石 사스가, 風間 카자마 beside ふう and ま).
-        // A full name the name layer writes whole (大石蔵人 오이시 쿠라우도) reads by that row.
-        const bool namedCommon = fx.common && !fx.human && !fx.pronoun && fy.layerGiven && !fy.common && RuneCount(y) >= 2 &&
-                                 !CommonSurnameReading(x).empty() && !LayerPerson(t);
-        if (!(fx.surname || fx.layerSurname || namedCommon) || (fx.common && !namedCommon) || fx.role) continue;
-        if (dict::InClass(HDTRANS_CLASS("suffix.person-after-surname"), y) || dict::InClass(HDTRANS_CLASS("honorific.name"), y) || Crossed(t, i)) {
-            continue;
+    // First by two names of the dictionaries, then with one they have only inside full names (涼村稜平), last inside one.
+    // A full name the name layer writes whole keeps that row (加納直盛 가노 나오모리).
+    for (const int tier : {0, 1, 2}) {
+        if (tier == 1 && snap_ != nullptr && !snap_->NameRecords(t).empty()) break;
+        const auto part = [&](bool kind, const DictFlags& f) { return kind && (tier == 2 || (tier == 1 && !f.partOne)); };
+        for (const std::size_t i : RuneStarts(t)) {
+            const std::string_view x = t.substr(0, i), y = t.substr(i);
+            const std::size_t nx = RuneCount(x);
+            if (nx < 2 || nx > 3 || RuneCount(y) > 3) continue;
+            const DictFlags fx = Flags(x), fy = Flags(y);
+            if (!(fy.given || fy.layerGiven || part(fy.partGiven || fy.partSurname, fy)) || fy.role) continue;
+            // Beside such a part, one kanji or a common word is no given name (黒中|心, 御月|見).
+            if (tier > 0 && (RuneCount(y) < 2 || fy.common)) continue;
+            // A common word of two kanji that the name layer writes as a person the way names read its kanji is the
+            // surname before a given name of the name layer of two kanji or more that is no common word (氷室将嗣
+            // 히무로 마사츠구, 氷 ひ and 室 むろ; 氷室に氷を運ぶ keeps 빙실). Not a row that reads its kanji otherwise
+            // (日向 휴가, 流石 사스가, 風間 카자마 beside ふう and ま).
+            // A full name the name layer writes whole (大石蔵人 오이시 쿠라우도) reads by that row.
+            const bool namedCommon = fx.common && !fx.human && !fx.pronoun && fy.layerGiven && !fy.common && RuneCount(y) >= 2 &&
+                                     !CommonSurnameReading(x).empty() && !LayerPerson(t);
+            if (!(fx.surname || fx.layerSurname || namedCommon || part(fx.partSurname, fx)) || (fx.common && !namedCommon) || fx.role) continue;
+            if (dict::InClass(HDTRANS_CLASS("suffix.person-after-surname"), y) || dict::InClass(HDTRANS_CLASS("honorific.name"), y) || Crossed(t, i)) {
+                continue;
+            }
+            // Nor after a longer word or name of the dictionaries (上野木|王, not 上野|木王).
+            if (tier > 0 && LongerHead(t, i)) continue;
+            // The reading the text writes over the whole name must divide over the two.
+            if (tier > 0 && !Divided(t, x, y)) continue;
+            if (byPart != nullptr) *byPart = tier > 0;
+            return {std::string(x), std::string(y)};
         }
-        return {std::string(x), std::string(y)};
     }
     return {"", ""};
+}
+
+std::vector<std::string> Registry::PersonSpellings(std::string_view t) {
+    std::vector<std::string> out;
+    if (const auto r = reading_.find(std::string(t)); r != reading_.end() && !r->second.empty()) return {Written(r->second)};
+    if (snap_ != nullptr) {
+        for (const dict::Record& r : snap_->NameRecords(t)) {
+            if (IsHangulText(r.target)) out.emplace_back(r.target);
+        }
+        for (const dict::Candidate& c : snap_->RetrieveRecords(t, dict::LookupMode::General)) {
+            if (c.source == t && IsHangulText(c.target)) out.emplace_back(c.target);
+        }
+    }
+    if (const internal::Part* p = internal::NamePart(t)) out.push_back(p->ko);
+    return out;
+}
+
+std::optional<std::pair<std::string, std::string>> Registry::Divided(std::string_view t, std::string_view x, std::string_view y) {
+    const auto r = reading_.find(std::string(t));
+    if (r == reading_.end() || r->second.empty()) return std::pair<std::string, std::string>();
+    return DividedKana(r->second, x, y);
+}
+
+std::optional<std::pair<std::string, std::string>> Registry::DividedKana(std::string_view kana, std::string_view x, std::string_view y) {
+    std::vector<std::size_t> cuts = RuneStarts(kana);
+    const auto sounds = [](std::string_view part, const std::vector<std::string>& spellings) {
+        const std::string sound = text::FromKana(part, text::Preset::Fan);
+        return std::any_of(spellings.begin(), spellings.end(), [&](const std::string& s) { return text::SameSound(s, sound); });
+    };
+    const std::vector<std::string> xs = PersonSpellings(x), ys = PersonSpellings(y);
+    // The longest head that reads the surname, else the longest tail that reads the given name.
+    for (std::size_t i = cuts.size(); i-- > 1;) {
+        // The rest reads each of its kanji.
+        if (cuts.size() - i < RuneCount(y)) continue;
+        if (sounds(kana.substr(0, cuts[i]), xs)) return std::pair(std::string(kana.substr(0, cuts[i])), std::string(kana.substr(cuts[i])));
+    }
+    for (std::size_t i = 1; i < cuts.size(); i++) {
+        if (sounds(kana.substr(cuts[i]), ys)) return std::pair(std::string(kana.substr(0, cuts[i])), std::string(kana.substr(cuts[i])));
+    }
+    // One no longer than a given name is the given name's (田中稜雅《りょうま》), but another word over a name the dictionaries
+    // read is a remark (佐藤花子（ばか）).
+    const DictFlags fy = Flags(y);
+    if (sounds(kana, ys) || (cuts.size() <= 2 * RuneCount(y) + 1 && !fy.given && !fy.layerGiven && !fy.person)) return std::pair(std::string(), std::string(kana));
+    return std::nullopt;
+}
+
+bool Registry::FullNameReading(std::string_view t, std::string_view kana) {
+    if (RuneCount(t) < 4 || !AllRunes(t, IsKanji) || kana.empty() || !AllRunes(kana, IsHiragana)) return false;
+    const auto [x, y] = GivenSplit(t);
+    return !y.empty() && DividedKana(kana, x, y).has_value();
+}
+
+void Registry::SetDivided(std::string_view t, std::string_view x, std::string_view y) {
+    const auto parts = Divided(t, x, y);
+    if (!parts) return;
+    // A person of the dictionaries whose spellings all sound so keeps them.
+    const auto set = [&](std::string_view part, const std::string& kana) {
+        if (kana.empty()) return;
+        const std::string sound = text::FromKana(kana, text::Preset::Fan);
+        const std::vector<std::string> own = PersonSpellings(part);
+        const DictFlags f = Flags(part);
+        if (f.partSurname || f.partGiven || own.empty() || !std::all_of(own.begin(), own.end(), [&](const std::string& s) { return text::SameSound(s, sound); })) {
+            SetReading(std::string(part), kana);
+        }
+    };
+    set(x, parts->first);
+    set(y, parts->second);
+}
+
+bool Registry::PartOnly(std::string_view t) {
+    const DictFlags f = Flags(t);
+    if (!f.partSurname && !f.partGiven) return false;
+    const std::string key(t);
+    if (const auto r = reading_.find(key); r != reading_.end() && !r->second.empty()) return false;
+    if (listed_.count(key) > 0 || tables_->fixed.count(key) > 0 || tables_->readings.count(key) > 0) return false;
+    return GuessedNameBlocked(t) || OldFormWord(t) || internal::GuessedName(t, GuessFallback(t), boxGuess_.count(key) != 0).empty();
+}
+
+std::string Registry::UnlistedName(std::string_view t) {
+    const DictFlags f = Flags(t);
+    const bool part = (f.partSurname || f.partGiven) && framedOnly_.count(std::string(t)) == 0;
+    if (part && !f.partOne) return internal::NamePart(t)->ko;
+    std::string guessed = internal::GuessedName(t, GuessFallback(t), boxGuess_.count(std::string(t)) != 0);
+    return guessed.empty() && part ? internal::NamePart(t)->ko : guessed;
+}
+
+std::pair<std::string, std::string> Registry::GuessedFullName(std::string_view t) {
+    const std::size_t n = RuneCount(t);
+    if (n < 4 || n > 6 || !AllRunes(t, IsKanji) || Flags(t).records > 0 || !Flags(t).layerName.empty()) return {};
+    for (const std::size_t i : RuneStarts(t)) {
+        const std::string_view x = t.substr(0, i), y = t.substr(i);
+        if (RuneCount(x) != 2 && RuneCount(x) != 3) continue;
+        if (RuneCount(y) != 2 && RuneCount(y) != 3) continue;
+        const DictFlags fx = Flags(x), fy = Flags(y);
+        if (!(fx.surname || fx.layerSurname || fx.city) || fx.common || fx.role) continue;
+        if (fy.records > 0 || !fy.layerName.empty() || Crossed(t, i) || internal::GuessedGiven(y).empty()) continue;
+        // No word of two kanji or more in the rest (中山|新工場: 工場), and no suffix after a surname.
+        bool word = dict::InClass(HDTRANS_CLASS("suffix.person-after-surname"), y);
+        for (const std::size_t a : RuneStarts(y)) {
+            std::size_t runes = 0;
+            for (std::size_t b = a; b < y.size() && !word;) {
+                b += RuneAt(y, b).size;
+                word = ++runes >= 2 && Flags(y.substr(a, b - a)).common;
+            }
+        }
+        if (word || !Divided(t, x, y)) continue;
+        return {std::string(x), std::string(y)};
+    }
+    return {};
+}
+
+bool Registry::LongerHead(std::string_view t, std::size_t i) {
+    for (std::size_t end = i + RuneAt(t, i).size; end < t.size(); end += RuneAt(t, end).size) {
+        const std::string_view head = t.substr(0, end);
+        const DictFlags f = Flags(head);
+        if ((f.common && !LayerPerson(head)) || f.city || f.surname || f.layerSurname) return true;
+        if (snap_ == nullptr) continue;
+        const auto rows = snap_->NameRecords(head);
+        if (std::any_of(rows.begin(), rows.end(), [](const dict::Record& r) { return r.codes != nullptr && r.codes->sem.HasPrefix("QCT"); })) return true;
+    }
+    return false;
 }
 
 // Whether a base word of t starts before byte i and ends after it.
@@ -1771,7 +2078,11 @@ bool Registry::Split(std::string_view t, std::vector<std::string>& parts) {
     for (const std::size_t i : RuneStarts(t)) {
         if (i == 0) continue;
         const std::string_view x = t.substr(0, i), y = t.substr(i);
-        const bool xName = scores_.count(std::string(x)) > 0, yName = scores_.count(std::string(y)) > 0;
+        const auto name = [&](std::string_view p) {
+            const auto it = scores_.find(std::string(p));
+            return it != scores_.end() && !it->second.cued;
+        };
+        const bool xName = name(x), yName = name(y);
         if ((yName && (xName || RuneCount(x) >= 2)) || (xName && RuneCount(y) >= 2)) {
             parts = {std::string(x), std::string(y)};
             return true;
@@ -2114,6 +2425,12 @@ bool Registry::BareNameSlot(std::string_view line, std::size_t a, std::size_t b,
     };
     if (a > 0 && !mark(internal::RuneBefore(line, a).cp)) return false;
     std::string_view rest = line.substr(b);
+    // The reading in brace ruby of a base that goes on in kana ({rb}潰{/rb}{rt}つぶ{/rt}さない) is the stem of a verb.
+    if (constexpr std::string_view kShut = "{/rt}"; line.substr(0, a).ends_with("{rt}") && rest.starts_with(kShut)) {
+        const std::string_view after = rest.substr(kShut.size());
+        const char32_t next = after.empty() ? 0 : FirstRune(after).cp;
+        if (IsHiragana(next) && !InRunes(next, "のはがをにともへやでかだ") && !HonorificStart(after)) return false;
+    }
     // A call drawn out (ひかるー！) is a call.
     while (!rest.empty() && InRunes(FirstRune(rest).cp, "ー〜～")) rest.remove_prefix(FirstRune(rest).size);
     if (rest.empty() || mark(FirstRune(rest).cp)) return true;
@@ -2123,6 +2440,29 @@ bool Registry::BareNameSlot(std::string_view line, std::size_t a, std::size_t b,
         if (rest.starts_with(p)) return true;
     }
     return false;
+}
+
+std::vector<std::string> Registry::CuedNames(std::string_view line) {
+    const std::map<std::string, Name>& acc = Accepted();
+    if (cuedBuilt_ != scoresBuilt_) {
+        cued_.clear();
+        for (const auto& [t, n] : acc) {
+            if (n.cued) cued_[RuneAt(t, 0).cp].push_back(t);
+        }
+        cuedBuilt_ = scoresBuilt_;
+    }
+    std::vector<std::string> out;
+    if (cued_.empty()) return out;
+    for (std::size_t i = 0; i < line.size();) {
+        const text::Rune c = RuneAt(line, i);
+        if (const auto list = cued_.find(c.cp); list != cued_.end()) {
+            for (const std::string& t : list->second) {
+                if (line.substr(i).starts_with(t)) out.push_back(t);
+            }
+        }
+        i += c.size;
+    }
+    return out;
 }
 
 std::vector<Occurrence> Registry::Occurrences(std::string_view line) {
@@ -2212,10 +2552,14 @@ std::vector<Occurrence> Registry::Occurrences(std::string_view line) {
         };
         // A name seen where a bare name stands (LayerKanaNames) is proven by that use: its other uses in the line and the
         // document hold as those of other proven names do (つぐみは、つぐみであれば 츠구미는, 츠구미이면; spec LEX-7780).
+        const std::string_view after = line.substr(b);
+        const bool speaker = acc.at(found).label && TrimSpace(line.substr(0, a)).empty() && !after.empty() && InRunes(FirstRune(after).cp, "「『（(：:");
+        const bool uncued = acc.at(found).cued && !speaker && !HonorificStart(after) && !internal::NameBoxAt(line.substr(0, a), after) &&
+                            dict::StartsWithMember(HDTRANS_CLASS("name.title-after"), after) == 0;
         const bool bare = acc.at(found).honorificOnly && !acc.at(found).layerSlot && !honorific && !joined &&
                           (listed_.count(found) > 0 || !bareSlot());
         if (ok) {
-            const bool noun = bare || (!joined && Guarded(line, a, b));
+            const bool noun = bare || uncued || (!joined && Guarded(line, a, b));
             out.push_back(Occurrence{a, b, found, noun});
         } else if (AllRunes(found, IsHiragana) && Flags(found).common && !acc.at(found).label) {
             // A common word that only honorifics name stays the word inside a hiragana run

@@ -484,7 +484,7 @@ aux.stem-only	たい
 //= noun.knock-back	Ends of weapons, blows and guards in the clause of a 弾かれる that make it a thing knocked back, 튕기다 (木剣でガードされ弾かれる 가드되고 튕겨진다), not music played.
 //= noun.hold-on	Ends of things one holds on to (手すり, ロープ, 枝, 柱), after which に before 掴まる or 捕まる is what one grips, not who grabs: the potential stays (手すりに掴まれて助かった 난간에 매달릴 수 있어서 살았다; spec GRM-10).
 //= noun.kin-address	Ends of kinship and family words (ママ, お母さん, 娘, 息子), before which よ and a comma is a sentence-final よ of a statement, not a vocative call (お母さんよ、開けて 엄마야, 열어).
-//= noun.alarm	Ends of words one cries out to raise an alarm (くせ者, 泥棒, 敵), before which よ and a comma tells what is there, 이야, not a call to it (くせ者よ、であえ 수상한 놈이야).
+//= noun.alarm	Ends of words one cries out to raise an alarm or to say what a person is (くせ者, 泥棒, 敵, ツンデレ), before which よ and a comma tells what is there, 이야, not a call to it (くせ者よ、であえ 수상한 놈이야).
 //= noun.issue-over	Ends of nouns of an issue, a plan, a right or a holding that parties dispute, before which を巡る is 둘러싸다 (和平案を巡って 평화안을 둘러싸고), not a tour of a place.
 //= verb.topic-about	Verb stems, matched whole, of speaking, asking, thinking, knowing, looking into and writing, after which a について of a place is what one talks or thinks about, 에 대해 (駅について尋ねた), not arrival.
 //= noun.topic-about	Verbal nouns of speaking, asking, thinking, looking into and writing, matched whole, that make a について before them a topic as verb.topic-about does (運行区間について表示します).
@@ -5766,6 +5766,7 @@ noun.alarm	敵
 noun.alarm	人さらい
 noun.alarm	誘拐犯
 noun.alarm	犯人
+noun.alarm	ツンデレ
 
 noun.do-angle	角度
 noun.do-angle	傾斜
@@ -10844,6 +10845,9 @@ sound.quoted-by	泣
 sound.quoted-by	頷
 sound.quoted-by	うなず
 sound.quoted-by	首を
+sound.quoted-by	頭をか
+sound.quoted-by	頭を掻
+sound.quoted-by	舌を出
 sound.quoted-by	答え
 sound.quoted-by	応え
 sound.quoted-by	返
@@ -15754,6 +15758,78 @@ name.kana-given-tail-reading	美=み
 name.kana-given-tail-reading	江=え
 name.kana-given-tail-reading	代=よ
 name.kana-given-tail-reading	枝=え
+//= name.place-tail	Kana and kanji after a kanji run that make it the name of a place (桜台が丘, 緑ヶ丘), no person (spec LEX-8403).
+name.place-tail	が丘
+name.place-tail	ヶ丘
+name.place-tail	ケ丘
+name.place-tail	が原
+name.place-tail	ヶ原
+name.place-tail	ケ原
+name.place-tail	が浜
+name.place-tail	ヶ浜
+name.place-tail	ケ浜
+name.place-tail	が峰
+name.place-tail	ヶ峰
+name.place-tail	ケ峰
+name.place-tail	が谷
+name.place-tail	ヶ谷
+name.place-tail	ケ谷
+name.place-tail	が崎
+name.place-tail	ヶ崎
+name.place-tail	ケ崎
+name.place-tail	が島
+name.place-tail	ヶ島
+name.place-tail	ケ島
+name.place-tail	が池
+name.place-tail	ヶ池
+name.place-tail	ケ池
+name.place-tail	が森
+name.place-tail	ヶ森
+name.place-tail	ケ森
+name.place-tail	が岡
+name.place-tail	ヶ岡
+name.place-tail	ケ岡
+//= name.phrase-head	Words that open a phrase and no name: demonstratives, conjunctions, answers and the plain verbs and adjectives said most, before another word in a hiragana run no dictionary has (そうなる, だがそれ, いうこと, いいのいい; spec LEX-8402).
+name.phrase-head	そう
+name.phrase-head	こう
+name.phrase-head	ああ
+name.phrase-head	どう
+name.phrase-head	その
+name.phrase-head	この
+name.phrase-head	あの
+name.phrase-head	どの
+name.phrase-head	そんな
+name.phrase-head	こんな
+name.phrase-head	あんな
+name.phrase-head	どんな
+name.phrase-head	それ
+name.phrase-head	これ
+name.phrase-head	あれ
+name.phrase-head	どれ
+name.phrase-head	だが
+name.phrase-head	だから
+name.phrase-head	でも
+name.phrase-head	けど
+name.phrase-head	なら
+name.phrase-head	いい
+name.phrase-head	よい
+name.phrase-head	ない
+name.phrase-head	ある
+name.phrase-head	いる
+name.phrase-head	いう
+name.phrase-head	なる
+name.phrase-head	する
+name.phrase-head	なあ
+name.phrase-head	ねえ
+name.phrase-head	ほら
+name.phrase-head	まあ
+name.phrase-head	はい
+name.phrase-head	うん
+name.phrase-head	ただ
+name.phrase-head	もう
+name.phrase-head	まだ
+name.phrase-head	また
+name.phrase-head	やっぱ
 //= name.kana-given-particle	Particles that go on after a noun inside their clause (山本さえ選手には 마저, 田中とも選手と, 上田からは監督が): a hiragana run between a surname and a title that is one of them, alone or with one particle of particle.after-name after it, stays the particle even when it is also a given name; before an honorific of honorific.kana-call it is the name (spec LEX-6900).
 name.kana-given-particle	さえ
 name.kana-given-particle	とも

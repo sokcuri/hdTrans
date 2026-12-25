@@ -7,6 +7,7 @@
 #include <set>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 #include <vector>
 
 #include "core/names/chars.h"
@@ -543,6 +544,12 @@ bool BaseNoun(const dict::Snapshot& snap, std::string_view w) {
     return false;
 }
 
+// Whether the name layer has w as the name of a place.
+bool PlaceName(const dict::Snapshot& snap, std::string_view w) {
+    const auto rows = snap.NameRecords(w);
+    return std::any_of(rows.begin(), rows.end(), [](const dict::Record& r) { return r.codes != nullptr && r.codes->sem.HasPrefix("QCT"); });
+}
+
 // Whether the katakana run t splits into two or more such nouns of two kana or more (ランチタイム, ニンジャソード):
 // a compound word, not a name.
 bool NounCompound(const dict::Snapshot& snap, std::string_view t) {
@@ -578,6 +585,84 @@ bool SinoReading(std::string_view t, std::string_view ko) {
     return sino == ko;
 }
 
+// How the lines use a proposed name: how often, before an honorific, and where else a person stands
+// (names::PersonSlotAt) or speaks.
+struct NameUse {
+    int uses = 0, honorific = 0, slot = 0;
+    int places = 0;  // before name.place-tail (緑|ヶ丘)
+    int given = 0;  // before the words that give a name (names::internal::GivenAsName)
+    int calls = 0;  // the slots before 、, which adverbs take too (正直、)
+    bool opens = false;  // before an honorific with no hiragana before it
+};
+
+// Where the lines hold each of the names, from left to right without overlap: found in one pass over the lines, by
+// the first character of the names.
+struct Place {
+    std::size_t line = 0, at = 0;
+};
+using Places = std::map<std::string, std::vector<Place>, std::less<>>;
+
+Places PlacesOf(const std::vector<std::string>& lines, const std::map<std::string, names::Listed>& proposed) {
+    Places places;
+    std::unordered_map<char32_t, std::vector<std::pair<std::string_view, std::vector<Place>*>>> byFirst;
+    for (const auto& [t, l] : proposed) {
+        if (!t.empty()) byFirst[text::DecodeRune(t).cp].emplace_back(t, &places[t]);
+    }
+    for (std::size_t n = 0; n < lines.size(); n++) {
+        const std::string_view line = lines[n];
+        for (std::size_t at = 0; at < line.size();) {
+            const text::Rune r = text::DecodeRune(line.substr(at));
+            if (const auto names = byFirst.find(r.cp); names != byFirst.end()) {
+                for (const auto& [t, found] : names->second) {
+                    if (!line.substr(at).starts_with(t)) continue;
+                    if (!found->empty() && found->back().line == n && found->back().at + t.size() > at) continue;
+                    found->push_back({n, at});
+                }
+            }
+            at += std::max<std::size_t>(1, r.size);
+        }
+    }
+    return places;
+}
+
+// The slots are counted only up to need of them, calls left out where bare is set: PersonSlotAt is the costly part.
+NameUse UseOf(const dict::Snapshot& snap, const std::vector<std::string>& lines, const std::vector<Place>& places, const std::string& t,
+              bool bare) {
+    NameUse use;
+    std::vector<Place> slots;
+    // と after hiragana also quotes a sound (てへと笑う).
+    const bool sound = names::internal::AllRunes(t, names::internal::IsHiragana);
+    for (const Place& p : places) {
+        use.uses++;
+        const std::string_view line = lines[p.line], before = line.substr(0, p.at), after = line.substr(p.at + t.size());
+        use.places += dict::StartsWithMember(HDTRANS_CLASS("name.place-tail"), after) > 0 ? 1 : 0;
+        use.given += names::internal::GivenAsName(after) ? 1 : 0;
+        if (std::any_of(dict::internal::kNameHonorifics.begin(), dict::internal::kNameHonorifics.end(),
+                        [&](std::string_view h) { return after.starts_with(h); })) {
+            // The く of a verb before んだ is no くん (行くんだ).
+            const bool verb = after.starts_with("くんだ") || after.starts_with("くんで") || after.starts_with("くんじゃ");
+            (verb ? use.uses : use.honorific)++;
+            const char32_t prior = before.empty() ? 0 : names::internal::RuneBefore(before, before.size()).cp;
+            use.opens = use.opens || !(names::internal::IsHiragana(prior) || prior == U'ー');
+        } else if (!(before.empty() && after.empty()) && !(sound && after.starts_with("と"))) {
+            slots.push_back(p);
+        }
+    }
+    // Hiragana that every honorific finds after more hiragana ends a longer name (おおくぼくん: くぼ).
+    if (sound && use.honorific >= 3 && !use.opens) use.honorific = 0;
+    if (use.honorific > 1) return use;
+    // Enough for every question asked of the use: three slots and one use in twenty, or two that are no calls.
+    const auto enough = [&] { return bare ? use.slot - use.calls >= 2 : use.slot >= 3 && use.slot * 20 >= use.uses; };
+    for (const Place& p : slots) {
+        if (enough()) break;
+        const std::string_view line = lines[p.line], after = line.substr(p.at + t.size());
+        if (!names::PersonSlotAt(snap, t, line.substr(0, p.at), after)) continue;
+        use.slot++;
+        if (after.starts_with("、")) use.calls++;
+    }
+    return use;
+}
+
 // The proposed names that are no names of persons (spec LEX-8154): one with Latin letters (ＬＬ), a katakana
 // name drawn out (マチルダー beside マチルダ), a compound of common katakana nouns or a chain with one
 // (ランチタイム・ニュース), a kanji name read on its characters (学園長 학원장), a kanji run that is part of a
@@ -592,16 +677,23 @@ void DropJunkNames(const dict::Snapshot& snap, std::span<const std::string> line
     using names::internal::IsKatakana;
     std::vector<std::string> stripped;
     stripped.reserve(lines.size());
-    for (const std::string& raw : lines) stripped.push_back(names::StripRuby(raw));
-    const auto insideRun = [&](const std::string& t) {
-        bool any = false;
-        for (const std::string& line : stripped) {
-            for (std::size_t at = line.find(t); at != std::string::npos; at = line.find(t, at + t.size())) {
-                any = true;
-                if (at == 0 || !IsHiragana(names::internal::RuneBefore(line, at).cp)) return false;
-            }
+    for (const std::string& raw : lines) {
+        std::string line = names::StripRuby(raw);
+        // Brace ruby ({rb}愛{/rb}{rt}めぐみ{/rt}の) leaves its base.
+        for (std::size_t at = line.find("{rb}"); at != std::string::npos; at = line.find("{rb}", at)) {
+            const std::size_t mid = line.find("{/rb}{rt}", at), end = mid == std::string::npos ? mid : line.find("{/rt}", mid);
+            if (end == std::string::npos) break;
+            line.erase(mid, end + 5 - mid);
+            line.erase(at, 4);
         }
-        return any;
+        stripped.push_back(std::move(line));
+    }
+    const Places places = PlacesOf(stripped, proposed);
+    const auto insideRun = [&](const std::string& t) {
+        const std::vector<Place>& at = places.at(t);
+        return !at.empty() && std::all_of(at.begin(), at.end(), [&](const Place& p) {
+            return p.at > 0 && IsHiragana(names::internal::RuneBefore(stripped[p.line], p.at).cp);
+        });
     };
     // A kanji run whose every use goes on into a longer word of the dictionaries (瑞々しい, 項垂れる), and one
     // that every ruby over it reads in katakana (指令車《コマンドカー》), a term glossed.
@@ -611,60 +703,53 @@ void DropJunkNames(const dict::Snapshot& snap, std::span<const std::string> line
             stem = stem || (c.codes != nullptr && c.source == t && !c.codes->part.Empty() && c.codes->part.TagIn("MH"));
         }
         bool any = false;
-        for (const std::string& line : stripped) {
-            for (std::size_t at = line.find(t); at != std::string::npos; at = line.find(t, at + t.size())) {
-                // Inside a longer kanji run or counting after a digit it is no use of its own (一行, １行).
-                if (!KanjiBounded(line, at, t.size()) || NumberBefore(std::string_view(line).substr(0, at))) continue;
-                any = true;
-                // A word that goes on into an honorific's kana is a verb (行くんだ), no call.
-                const std::string_view rest = std::string_view(line).substr(at);
-                const char32_t next = at + t.size() < line.size() ? text::DecodeRune(rest.substr(t.size())).cp : 0;
-                const bool inflected = stem && names::internal::IsHiragana(next) && !names::internal::InRunes(next, "のはがをにともへやで");
-                if (snap.WordAt(rest) <= t.size() && !inflected) return false;
-            }
+        for (const auto& [n, at] : places.at(t)) {
+            const std::string& line = stripped[n];
+            // Inside a longer kanji run or counting after a digit it is no use of its own (一行, １行).
+            if (!KanjiBounded(line, at, t.size()) || NumberBefore(std::string_view(line).substr(0, at))) continue;
+            any = true;
+            // A word that goes on into an honorific's kana is a verb (行くんだ), no call.
+            const std::string_view rest = std::string_view(line).substr(at);
+            const char32_t next = at + t.size() < line.size() ? text::DecodeRune(rest.substr(t.size())).cp : 0;
+            const bool inflected = stem && names::internal::IsHiragana(next) && !names::internal::InRunes(next, "のはがをにともへやで");
+            if (snap.WordAt(rest) <= t.size() && !inflected) return false;
         }
         return any;
     };
-    const auto glossed = [&](const std::string& t) {
-        bool any = false;
-        for (const std::string& raw : lines) {
-            names::internal::RubyMatch m;
-            for (std::size_t from = 0; names::internal::FindRuby(raw, from, m); from = m.end) {
-                if (m.base != t) continue;
-                if (!AllRunes(m.reading, IsKatakana)) return false;
-                any = true;
-            }
+    std::map<std::string, bool, std::less<>> katakanaRuby;  // whether every ruby over the base is katakana
+    for (const std::string& raw : lines) {
+        names::internal::RubyMatch m;
+        for (std::size_t from = 0; names::internal::FindRuby(raw, from, m); from = m.end) {
+            const bool katakana = AllRunes(m.reading, IsKatakana);
+            const auto [it, added] = katakanaRuby.emplace(std::string(m.base), katakana);
+            if (!added) it->second = it->second && katakana;
         }
-        return any;
+    }
+    const auto glossed = [&](const std::string& t) {
+        const auto it = katakanaRuby.find(t);
+        return it != katakanaRuby.end() && it->second;
     };
     // A kanji run that stands only before a common kanji word names a school, a company or a work there (文秀大学,
     // 久慈ヶ嶺学園), no person.
     const auto placeName = [&](const std::string& t) {
-        bool any = false;
-        for (const std::string& line : stripped) {
-            for (std::size_t at = line.find(t); at != std::string::npos; at = line.find(t, at + t.size())) {
-                std::size_t end = at + t.size();
-                // Past the reading of brace ruby ({rb}文秀{/rb}{rt}ぶんしゅう{/rt}大学).
-                if (std::string_view(line).substr(end).starts_with("{/rb}{rt}")) {
-                    if (const std::size_t close = line.find("{/rt}", end); close != std::string::npos) end = close + 5;
-                }
-                std::size_t run = end;
-                while (run < line.size() && (names::internal::IsKanji(text::DecodeRune(std::string_view(line).substr(run)).cp))) {
-                    run += std::max<std::size_t>(1, text::DecodeRune(std::string_view(line).substr(run)).size);
-                }
-                const std::string_view next = std::string_view(line).substr(end);
-                // A title or honorific after it is a person's (白崎先生, 滝本警部).
-                const bool titled = std::any_of(dict::internal::kNameHonorifics.begin(), dict::internal::kNameHonorifics.end(),
-                                                [&](std::string_view h) { return next.starts_with(h); }) ||
-                                    dict::StartsWithMember(HDTRANS_CLASS("honorific.person-title"), next) > 0 ||
-                                    dict::StartsWithMember(HDTRANS_CLASS("name.rank-after"), next) > 0;
-                // A given name after it makes a full name (多岐川葵).
-                const std::string word = line.substr(end, run - end);
-                if (run == end || titled || !BaseNoun(snap, word) || snap.NamePerson(word) || proposed.contains(t + word)) return false;
-                any = true;
+        for (const auto& [n, at] : places.at(t)) {
+            const std::string& line = stripped[n];
+            const std::size_t end = at + t.size();
+            std::size_t run = end;
+            while (run < line.size() && (names::internal::IsKanji(text::DecodeRune(std::string_view(line).substr(run)).cp))) {
+                run += std::max<std::size_t>(1, text::DecodeRune(std::string_view(line).substr(run)).size);
             }
+            const std::string_view next = std::string_view(line).substr(end);
+            // A title or honorific after it is a person's (大泉先生, 大泉警部).
+            const bool titled = std::any_of(dict::internal::kNameHonorifics.begin(), dict::internal::kNameHonorifics.end(),
+                                            [&](std::string_view h) { return next.starts_with(h); }) ||
+                                dict::StartsWithMember(HDTRANS_CLASS("honorific.person-title"), next) > 0 ||
+                                dict::StartsWithMember(HDTRANS_CLASS("name.rank-after"), next) > 0;
+            // A given name after it makes a full name (大泉葵).
+            const std::string word = line.substr(end, run - end);
+            if (run == end || titled || !BaseNoun(snap, word) || snap.NamePerson(word) || proposed.contains(t + word)) return false;
         }
-        return any;
+        return !places.at(t).empty();
     };
     const auto latin = [](std::string_view t) {
         return !AllRunes(t, [](char32_t c) {
@@ -727,21 +812,20 @@ void DropJunkNames(const dict::Snapshot& snap, std::span<const std::string> line
     }
     // A part stands alone where it is written outside every dropped full name.
     const auto alone = [&](const std::string& p) {
-        for (const std::string& line : stripped) {
-            for (std::size_t at = line.find(p); at != std::string::npos; at = line.find(p, at + p.size())) {
-                bool inside = false;
-                for (const std::string& f : drop) {
-                    if (f.size() <= p.size() || !proposed.contains(f) || proposed.at(f).kind != names::ListKind::Full) continue;
-                    for (std::size_t from = at >= f.size() ? at - f.size() + p.size() : 0; !inside;) {
-                        const std::size_t fa = line.find(f, from);
-                        if (fa == std::string::npos || fa > at) break;
-                        inside = fa + f.size() >= at + p.size();
-                        from = fa + 1;
-                    }
-                    if (inside) break;
+        for (const auto& [n, at] : places.at(p)) {
+            const std::string& line = stripped[n];
+            bool inside = false;
+            for (const std::string& f : drop) {
+                if (f.size() <= p.size() || !proposed.contains(f) || proposed.at(f).kind != names::ListKind::Full) continue;
+                for (std::size_t from = at >= f.size() ? at - f.size() + p.size() : 0; !inside;) {
+                    const std::size_t fa = line.find(f, from);
+                    if (fa == std::string::npos || fa > at) break;
+                    inside = fa + f.size() >= at + p.size();
+                    from = fa + 1;
                 }
-                if (!inside) return true;
+                if (inside) break;
             }
+            if (!inside) return true;
         }
         return false;
     };
@@ -750,6 +834,88 @@ void DropJunkNames(const dict::Snapshot& snap, std::span<const std::string> line
             drop.insert(p);
         }
     }
+    // What the lines never treat as a person (spec LEX-8403): a hon name no honorific follows; and a name no person
+    // row gives, hiragana or a common word, that has no honorific and stands where a person stands in fewer than three
+    // places or one use in twenty (そもそ, てへ, ピアノ). A name of kanji needs one such place, or a ruby that reads it
+    // as a person of the name layer or a second time, as it could be no word.
+    const auto person = [&](const std::string& t) { return snap.NamePerson(t) || !doc.registry->PersonReading(t).empty(); };
+    std::set<std::string> unseen;
+    for (const auto& [t, l] : proposed) {
+        if (drop.contains(t) || l.kind == names::ListKind::Full) continue;
+        const bool kana = AllRunes(t, IsHiragana), kanji = AllRunes(t, names::internal::IsKanji);
+        // イク spells the verb いく.
+        const bool verb = AllRunes(t, IsKatakana) && doc.registry->InflectedRun(names::internal::ToHiragana(t));
+        const bool single = text::RuneCount(t) == 1;
+        // Katakana no dictionary has is written by its sound, a name or not.
+        const bool katakana = AllRunes(t, IsKatakana);
+        const bool word = katakana ? verb || BaseNoun(snap, t) : single ? names::CommonWord(snap, t) : !person(t);
+        if (!l.honorificOnly && !kana && !word && !(single && katakana)) continue;
+        const NameUse use = UseOf(snap, stripped, places.at(t), t, l.honorificOnly);
+        const std::string ruby = kanji ? doc.registry->RubyReading(t) : std::string();
+        const bool read = !ruby.empty() && (use.uses > 1 || snap.NamePerson(names::internal::ToHiragana(ruby)) ||
+                                            snap.NamePerson(names::internal::ToKatakana(ruby)));
+        const bool often = use.slot * 20 >= std::max(use.uses, 1);
+        // A run of four kanji or more with a common word inside names an office (千代航空技研).
+        const bool office = kanji && text::RuneCount(t) >= 4 && [&] {
+            for (std::size_t a = 3; a + 6 <= t.size(); a += 3) {
+                if (BaseNoun(snap, std::string_view(t).substr(a, 6)) && !snap.NamePerson(std::string_view(t).substr(a, 6))) return true;
+            }
+            return false;
+        }();
+        // One kana before an honorific once is the end of a word there (ラさん).
+        // A run of two or three kanji given as a name (花椿といいます) is one the registry took as a name.
+        const bool shown = (kanji && !single && use.given > 0) || use.honorific > (single && !kanji ? 1 : 0) || read || (l.honorificOnly ? use.slot - use.calls >= 2 : often && (use.slot >= 3 || (kanji && (!single || use.slot >= 2))));
+        if (use.honorific <= (single && !kanji ? 1 : 0) && (verb || (single && !kanji) || office || 2 * use.places > use.uses)) {
+            (verb ? unseen : drop).insert(t);
+            continue;
+        }
+        if (!shown) unseen.insert(t);
+    }
+    // A full name of a common kanji before a name (前|ゆう), a chain of common words for half or more and no person
+    // (ランチ・ニャンフル), and a kanji name that ends in an unseen common word (鎌倉武士).
+    for (const auto& [t, l] : proposed) {
+        if (drop.contains(t) || l.kind != names::ListKind::Full || snap.NamePerson(t)) continue;
+        const std::size_t first = std::max<std::size_t>(1, text::DecodeRune(t).size);
+        const std::string head = t.substr(0, first), rest = t.substr(first);
+        bool junk = (proposed.contains(rest) || BaseNoun(snap, rest)) && names::CommonWord(snap, head);
+        // And one of a word that opens a phrase (その|かな, なあ|みい).
+        for (std::size_t i = 6; i < t.size() && AllRunes(t, IsHiragana); i += 3) {
+            junk = junk || (dict::InClass(HDTRANS_CLASS("name.phrase-head"), std::string_view(t).substr(0, i)) && proposed.contains(t.substr(i)));
+        }
+        const std::vector<std::string> parts = names::internal::LabelParts(t);
+        if (parts.size() > 1) {
+            const auto nouns = std::count_if(parts.begin(), parts.end(), [&](const std::string& p) { return BaseNoun(snap, p) && !PlaceName(snap, p); });
+            junk = junk || (2 * static_cast<std::size_t>(nouns) >= parts.size() && std::none_of(parts.begin(), parts.end(), [&](const std::string& p) {
+                return snap.NamePerson(p) && text::RuneCount(p) >= 2;
+            }));
+        } else {
+            junk = junk || std::any_of(unseen.begin(), unseen.end(), [&](const std::string& p) {
+                return t.size() > p.size() && t.ends_with(p) && names::CommonWord(snap, p);
+            });
+        }
+        if (!junk) continue;
+        unseen.insert(t);
+        // The parts of such a chain that no line treats as a person go with it.
+        for (const std::string& p : parts) {
+            if (parts.size() < 2 || !proposed.contains(p) || snap.NamePerson(p)) continue;
+            const NameUse use = UseOf(snap, stripped, places.at(p), p, false);
+            if (use.honorific == 0 && use.slot * 20 < use.uses) unseen.insert(p);
+        }
+    }
+    // A part of a name that stays, joined by ・, read by a ruby, one kanji that is no word or a part of the dictionaries' full names, stays with it
+    // (アガット・ミラベル, 三浜《みはま》柚葉, 水野凪).
+    for (const auto& [t, l] : proposed) {
+        if (l.kind != names::ListKind::Full || unseen.contains(t) || drop.contains(t)) continue;
+        for (const std::string& p : names::internal::LabelParts(t)) {
+            // A place (リヨン of ハオリ・リヨン) is the person's name there.
+            if (!BaseNoun(snap, p) || PlaceName(snap, p)) unseen.erase(p);
+        }
+        std::erase_if(unseen, [&](const std::string& p) {
+            return (t.starts_with(p) && !doc.registry->RubyReading(p).empty()) ||
+                   (t.ends_with(p) && ((text::RuneCount(p) == 1 && names::NameOnlyKey(snap, p)) || names::internal::NamePart(p) != nullptr));
+        });
+    }
+    drop.insert(unseen.begin(), unseen.end());
     for (const std::string& t : drop) proposed.erase(t);
 }
 
@@ -798,8 +964,10 @@ std::string ProposeNames(const dict::Snapshot& snap, std::span<const std::string
         }
     }
     DropJunkNames(snap, lines, *doc, proposed);
-    std::string out;
-    for (const auto& [ja, l] : proposed) out += names::ListLine(l) + "\n";
+    // The names whose Korean is only guessed from their kanji come last, under a comment (spec LEX-8404).
+    std::string out, guessed;
+    for (const auto& [ja, l] : proposed) (doc->registry->Guessed(ja) ? guessed : out) += names::ListLine(l) + "\n";
+    if (!guessed.empty()) out += "# 한자로 짐작한 읽기: 확인하고 고치세요\n" + guessed;
     return out;
 }
 
@@ -1023,9 +1191,11 @@ LineFacts ReadLine(DocumentContext& doc, std::string_view line) {
     }
     // A kana name is the name at the occurrences that hold, not elsewhere in the line: the verb or word it
     // also spells keeps its reading there (ひかるちゃん、星がひかるよ 별이 빛나; spec LEX-6300).
+    // So is one a name part reads (冬海さん、冬海が荒れるよ; spec LEX-8401).
     std::vector<std::string> mixed;
+    const std::vector<std::string> cuedNames = r.CuedNames(facts.text);
     for (const std::string& t : plain) {
-        if (!names::internal::AllRunes(t, names::internal::IsHiragana)) continue;
+        if (!names::internal::AllRunes(t, names::internal::IsHiragana) && std::find(cuedNames.begin(), cuedNames.end(), t) == cuedNames.end()) continue;
         for (std::size_t at = facts.text.find(t); at != std::string::npos; at = facts.text.find(t, at + t.size())) {
             const bool inside = std::any_of(held.begin(), held.end(), [&](const auto& h) { return h.first <= at && at + t.size() <= h.second; });
             if (!inside) {
@@ -1038,6 +1208,9 @@ LineFacts ReadLine(DocumentContext& doc, std::string_view line) {
     // Not one proven where a bare name stands (LayerKanaNames): it holds as other proven names do.
     for (const std::string& t : r.HonorificOnlyNames()) {
         if (plain.count(t) == 0 && !r.LayerSlotName(t)) guarded.insert(t);
+    }
+    for (const std::string& t : cuedNames) {
+        if (plain.count(t) == 0) guarded.insert(t);
     }
     for (const std::string& t : guarded) {
         if (plain.count(t) == 0) facts.skip.push_back(t);

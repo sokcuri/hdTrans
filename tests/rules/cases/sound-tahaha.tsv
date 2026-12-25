@@ -1,0 +1,22 @@
+# 규칙: LEX-8405
+rule	input	expected	kind	layer
+sound:tahaha	友達が、たははと笑う。	has:타하하 하고 웃는다	fix	fixed
+sound:tahaha	「たはは、参ったな」	has:「타하하, 	fix	fixed
+sound:tahaha	「たはは……」	has:타하하	fix	fixed
+sound:tahaha	てへりと笑う。	has:데헤 하고 웃는다	fix	fixed
+sound:tahaha	「とかなんとか、てへり」	has:, 데헤」	fix	fixed
+sound:tahaha	「忘れてた、てへりてへり」	has:데헤 데헤	fix	fixed
+sound:tahaha	決めてへりくだる。	has:겸손	keep	fixed
+sound:tahaha	私たははいと言う	has:네라고	keep	fixed
+sound:tahaha	捨てへりに座る。	lacks:데헤	keep	fixed
+sound:tahaha	「タハハッ… あっ」	has:타하핫	keep	fixed
+sound:tahaha	友達が、たははと頭をかく。	has:타하하 하고 머리를	fix	fixed
+sound:tahaha	てへりと舌を出す。	has:데헤 하고 혀를	fix	fixed
+sound:tahaha	犬がすっと頭を下げる。	lacks:하고	keep	fixed
+sound:tahaha	てへりんと笑った。	has:데헤링 하고 웃었다	fix	fixed
+sound:tahaha	「てへりんこ」と笑う。	has:「데헤링」	fix	fixed
+sound:tahaha	「てへぺろ」	has:데헷	fix	fixed
+sound:tahaha	てへと笑った。	has:데헤 하고	keep	fixed
+sound:tahaha	てへっと笑った。	has:데헷 하고	keep	fixed
+sound:tahaha	てへへと笑った。	has:데헤헤 하고	keep	fixed
+sound:tahaha	決めてへりんごを買う。	lacks:데헤	keep	fixed
