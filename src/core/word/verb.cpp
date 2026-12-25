@@ -1145,7 +1145,7 @@ bool Item::AcceptVerbContinuation(Record* following) {
                 if ((Has(e.gattr, "Sh") && Classify(afterGroup) != 0) ||
                     (Byte(At(e.code, 1)) != base.kind + '0' && !potentialForm) ||
                     !w->EndingApplies(e, afterGroup, tokenIndex) ||
-                    w->CutsWord(tail.substr(0, tail.size() - endingText.size()), endingText.substr(0, std::min<std::size_t>(static_cast<std::size_t>(g->length), endingText.size())), afterGroup)) {
+                    w->CutsWord(tail.substr(0, tail.size() - endingText.size()), endingText.substr(0, std::min<std::size_t>(static_cast<std::size_t>(g->length), endingText.size())), afterGroup, start)) {
                     base.enabled[index] = false;
                     continue;
                 }

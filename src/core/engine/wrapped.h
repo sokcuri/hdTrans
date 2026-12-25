@@ -3,11 +3,14 @@
 // next one, and the split of the translation of joined lines back into its lines.
 #include <cstddef>
 #include <optional>
+#include <span>
 #include <string>
 #include <string_view>
 #include <vector>
 
+#include "core/dict/snapshot.h"
 #include "core/output/item.h"
+#include "core/tokenizer/token.h"
 
 namespace hdTrans::internal {
 
@@ -34,6 +37,12 @@ struct WrapEdges {
     // げる of げるしかない); empty when the line starts with a word read.
     std::string unreadStart;
     bool wordRead = false;  // a word of the line was read, which ends unreadStart
+    // The words read in the first and in the last run of letters of the line, for LineBreak: in bytes
+    // from the start of the run, and backwards from its end.
+    std::vector<tokenizer::BreakWord> head;
+    std::vector<tokenizer::BreakWord> tail;
+    bool headDone = false;  // the first run of letters has ended
+    bool looseEnd = false;  // the line read alone left its last kana unread (わかりま)
 };
 
 // The arrows a caption ends with when its sentence goes on in the next caption: ➡, ￫, → and ⇒.
@@ -92,6 +101,20 @@ struct WrapCut {
 // across the break (CutStem, CutEnding, ReadWord).
 WrapCut CutRun(std::string_view line, const WrapEdges& edges, std::string_view next, const WrapEdges& nextEdges);
 
+// The cut between line and next, both kana at the break, where line ends in a form that ends no clause: the
+// start of an ending or auxiliary whose rest starts next (分かりま / せん, でし / た, くだ / さい, 難し / い). The run is
+// the first word of next, which the word read across the break must cover (CutForm); empty where no row of the
+// endings or auxiliaries spans the break.
+WrapCut CutFormRun(const dict::Snapshot& snap, std::string_view line, const WrapEdges& edges, std::string_view next,
+                   const WrapEdges& nextEdges);
+
+// Whether item, a word read across a break after its first head bytes, before next, is cut in a form that ends no
+// clause: its ending up to the break is no ending of its own (分かり + ま, not 思い + ます), it ends in っ before the
+// break, or an auxiliary that starts no line stands after it (逮捕さ / れた). unread is the bytes of kana before the break
+// that neither line read; previous is the word before item, null for none.
+bool CutForm(const dict::Snapshot& snap, const output::ResolvedItem* previous, const output::ResolvedItem& item, std::string_view text, std::size_t head,
+             std::string_view next, std::string_view run, std::size_t unread);
+
 // Whether head, the part of a word read across a break that stands before it, and run, the unread
 // kana after the break, cut one word: head holds a kanji (始め / る, 逃 / げる), run starts with a
 // small kana or ン that starts no word (こ / りゃ), or both are katakana and a kana or kanji, after
@@ -102,6 +125,10 @@ bool CutStem(std::string_view head, std::string_view run, char32_t after);
 // kana or ン (変わるでし / ょう), or line, of edges, read alone does not end in a conjugated word with an
 // ending (見られていま / す, not 思います / よう).
 bool CutEnding(std::string_view run, const WrapEdges& edges);
+
+// The words beside the break between line and next, for a break that falls between two words: no word of the
+// joined lines may end or start inside one of them. edges are those of line, nextEdges those of next.
+tokenizer::LineBreak WordsAt(std::string_view line, const WrapEdges& edges, std::string_view next, const WrapEdges& nextEdges);
 
 // Whether item, read from the joined lines, is a word that the dictionary or a conjugation read.
 bool ReadWord(const output::ResolvedItem& item);
@@ -114,7 +141,9 @@ inline constexpr std::string_view kCutBreakSpan = "\xEE\x80\x91";
 inline constexpr std::string_view kBreakMark = "&#CS";
 
 // The translation of count joined lines split at its break marks, the spaces around each mark
-// dropped; empty unless there are count - 1 marks and no piece is empty.
-std::vector<std::string> SplitAtBreaks(std::string_view translated, std::size_t count);
+// dropped; empty unless there are count - 1 marks and no piece is empty. A piece that a break inside a word
+// (cuts, one for each break) left empty takes the word from the piece that holds it (지금 가요 / : 지금 / 가요), or the
+// last half of it where that piece is the word alone (모릅 / 니다); so does a piece of marks between two breaks.
+std::vector<std::string> SplitAtBreaks(std::string_view translated, std::size_t count, std::span<const char> cuts = {});
 
 }  // namespace hdTrans::internal

@@ -968,6 +968,7 @@ struct Scratch {
     // (UseDecision), and the levels of its quotes.
     const reg::RegDecision* decision = nullptr;
     std::vector<word::Settings::LineLevel> quoteLevels;
+    std::size_t breaksRead = 0;  // the breaks of the joined lines in the chunks tokenized so far
 };
 
 word::Settings::LineLevel LineLevelOf(reg::Level level) {
@@ -1319,7 +1320,9 @@ word::Settings AnalysisSettings(bool text, bool verse, const TranslationOptions&
 // Adds a "&#CS" control marker to tokens for each byte offset of breaks in the text they were
 // scanned from: inside the token that holds the offset, else after the last word before it, else
 // before the first word after it.
-void AddBreakMarkers(tokenizer::Tokens& tokens, std::span<const std::size_t> breaks, std::span<const char> inWord) {
+// first is the break of the joined lines that breaks starts with.
+void AddBreakMarkers(tokenizer::Tokens& tokens, std::span<const std::size_t> breaks, std::span<const char> inWord,
+                     std::size_t first) {
     const auto word = [&](std::size_t t) {
         const int type = tokens.TypeAfter(t);
         return type != tokenizer::kTypeEnd && type != tokenizer::kTypeMarkup && type != tokenizer::kTypeAsciiSpace &&
@@ -1358,7 +1361,9 @@ void AddBreakMarkers(tokenizer::Tokens& tokens, std::span<const std::size_t> bre
         for (std::size_t t = 0; t < tokens.size() && index < 0; t++) {
             if (word(t)) index = static_cast<int>(t);
         }
-        if (index >= 0) tokens.markers.push_back({index, length, 1, b < inWord.size() && inWord[b] != 0});
+        if (index >= 0) {
+            tokens.markers.push_back({index, length, 1, b < inWord.size() && inWord[b] != 0, static_cast<int>(first + b)});
+        }
     }
     std::stable_sort(tokens.markers.begin(), tokens.markers.end(),
                      [](const tokenizer::ControlMarker& a, const tokenizer::ControlMarker& b) {
@@ -1552,13 +1557,15 @@ void TranslateChunk(const dict::Snapshot& snap, const dict::LookupContext& looku
     };
     tokenizer::TokenizeSpans(pieces, text, s.tokens, text && !options.reference ? &joins : nullptr);
     if (!breaks.empty()) {
-        AddBreakMarkers(s.tokens, breaks, inWord);
+        AddBreakMarkers(s.tokens, breaks, inWord, s.breaksRead);
+        s.breaksRead += breaks.size();
     }
     if (observer.tokens) observer.tokens(observer.context, index, s.tokens);
 
     word::Analysis analysis;
     word::Settings settings = AnalysisSettings(text, verse, options, s.sessionSenses);
     settings.before = before;
+    if (options.joinedLines) settings.lineBreaks = options.lineBreaks;
     settings.lineBefore = speech.lineBefore;
     settings.quoteDepth = speech.quotes.depth;
     settings.quoteCount = speech.quotes.count;
@@ -1793,6 +1800,7 @@ std::string TranslateBody(const dict::Snapshot& snap, pipeline::DocumentContext&
     const auto compose = [&](LineSpeech pass, const StageObserver& watch, const TranslationOptions& opts) {
         std::vector<output::Sentence> sentences;
         std::string before;
+        s.breaksRead = 0;
         if (watch.pass) watch.pass(watch.context);
         for (std::size_t i = 0; i < chunks.size(); i++) {
             if (watch.pieces) watch.pieces(watch.context, "CH", static_cast<int>(i), chunks[i]);
@@ -1904,6 +1912,12 @@ struct CutWatch {
     bool inStem = true;     // a break inside a stem may cut the word (WrapCut::stem)
     bool common = false;    // a proper noun needs a kanji, katakana or の after the run (WrapCut::common)
     bool inEnding = false;  // a break inside an ending cuts the word (CutEnding)
+    const dict::Snapshot* snap = nullptr;
+    std::string formRun;       // the start of the line after the break that a form cut short covers (CutForm)
+    std::size_t lastNoun = 0;  // the bytes of the noun the line ends with, 0 for none
+    std::string next;                      // the line after the break
+    std::size_t unread = 0;                // the bytes before the break in kana that neither line read
+    bool form = false;                     // the word across the break is cut in a form (CutForm)
     // The break markers of each chunk, with the text of the token each stands in.
     std::vector<std::vector<std::pair<tokenizer::ControlMarker, std::string>>> markers;
     std::vector<output::ResolvedItem> items;
@@ -1926,28 +1940,34 @@ void WatchCutWords(void* context, int chunk, int, const word::Chain& chain) {
     auto* watch = static_cast<CutWatch*>(context);
     if (chunk < 0 || static_cast<std::size_t>(chunk) >= watch->markers.size()) return;
     ResolvedItems(chain, watch->items);
-    for (const output::ResolvedItem& it : watch->items) {
+    for (std::size_t i = 0; i < watch->items.size() && !watch->across; i++) {
+        const output::ResolvedItem& it = watch->items[i];
         for (const auto& [m, token] : watch->markers[static_cast<std::size_t>(chunk)]) {
-            if (it.tokenIndex != m.tokenIndex || it.offset >= m.textLength ||
-                static_cast<std::size_t>(it.offset + it.length) < m.textLength + watch->run.size() || !ReadWord(it)) {
-                continue;
+            if (it.tokenIndex != m.tokenIndex || it.offset >= m.textLength || !ReadWord(it)) continue;
+            const std::size_t covered = static_cast<std::size_t>(std::max(0, it.offset + it.length - m.textLength));
+            const std::string_view word =
+                std::string_view(token).substr(std::min<std::size_t>(it.offset, token.size()), static_cast<std::size_t>(it.length));
+            const std::size_t head = static_cast<std::size_t>(m.textLength - it.offset);
+            const std::string_view before = word.substr(0, head);
+            if (!watch->formRun.empty() && covered >= watch->formRun.size() && before.size() >= watch->lastNoun &&
+                CutForm(*watch->snap, i > 0 ? &watch->items[i - 1] : nullptr, it, word, head, watch->next, watch->formRun, watch->unread)) {
+                watch->across = watch->form = true;
             }
+            if (watch->run.empty() || covered < watch->run.size()) continue;
             // A proper noun read across a break between two kanji is a name or place before its title or suffix (大阪 /
             // 府の, 横 / 浜市の), not a word before a case particle (山 / 川が is no 山川 야마카와).
             if (watch->common && std::string_view(!it.entry.code.empty() ? it.entry.code : it.first.code).starts_with("13") &&
                 !text::IsKanji(watch->after) && !(watch->after >= U'ァ' && watch->after <= U'ヺ') && watch->after != U'の') {
                 continue;
             }
-            const int head = m.textLength - it.offset;
-            const bool inStem = head <= it.length - static_cast<int>(it.endingSurface.size());
-            const std::string_view before =
-                std::string_view(token).substr(std::min<std::size_t>(it.offset, token.size()), static_cast<std::size_t>(head));
+            const bool inStem = head + it.endingSurface.size() <= static_cast<std::size_t>(it.length);
             if (inStem ? watch->inStem && CutStem(before, watch->run, watch->after) : watch->inEnding) watch->across = true;
         }
     }
 }
 
-// The most lines one sentence is joined from.
+// The most lines one sentence is joined from; past it only a line whose last word goes on in the next is
+// joined, up to twice as many.
 constexpr std::size_t kMaxJoined = 12;
 
 // The text of a line without its "\r" and the blanks around it, and those blanks.
@@ -2029,9 +2049,15 @@ std::vector<std::string> TranslateWrapped(const dict::Snapshot& snap, pipeline::
     }
     // Whether line k and the next one are read with a word across their break (始め / るとか), read as the
     // joined lines are: with the white space before line k when it starts them.
-    const auto readAcross = [&](std::size_t k, bool starts) {
-        WrapCut cut = CutRun(lines[k], edges[k], lines[k + 1], edges[k + 1]);
-        if (cut.run.empty()) return false;
+    // joined: the two lines are joined in any case, and only a form cut short is read again.
+    // Where a group with a form cut short did not split, its lines, those before formsFrom, are joined again
+    // without such forms and without the words beside their breaks.
+    std::size_t formsFrom = 0;
+    bool formRead = false;
+    const auto readAcross = [&](std::size_t k, bool starts, bool joined = false) {
+        WrapCut cut = CutRun(bare[k], edges[k], lines[k + 1], edges[k + 1]);
+        const WrapCut form = k < formsFrom ? WrapCut{} : CutFormRun(snap, bare[k], edges[k], lines[k + 1], edges[k + 1]);
+        if (form.run.empty() && (cut.run.empty() || joined)) return false;
         const LineParts head = PartsOf(bare[k]);
         const std::vector<std::string> texts{std::string(starts ? head.lead : std::string_view()) + std::string(head.body),
                                              std::string(PartsOf(bare[k + 1]).body)};
@@ -2042,6 +2068,17 @@ std::vector<std::string> TranslateWrapped(const dict::Snapshot& snap, pipeline::
         watch.run = std::move(cut.run);
         const std::string_view rest = std::string_view(texts[1]).substr(std::min(watch.run.size(), texts[1].size()));
         watch.after = rest.empty() ? 0 : text::DecodeRune(rest).cp;
+        watch.snap = &snap;
+        watch.formRun = form.run;
+        watch.next = texts[1];
+        if (edges[k].looseEnd && !edges[k + 1].unreadStart.empty()) {
+            watch.unread = edges[k].tail.empty() ? bare[k].size() : static_cast<std::size_t>(edges[k].tail.front().keyEnd);
+        }
+        // The noun in kana that the line ends with, which a word across the break may not start inside (ひまわり / ました).
+        const std::optional<WrapWord>& last = edges[k].last;
+        if (last && !edges[k].looseEnd && last->detail == output::DetailClass::None && last->code.starts_with('1')) {
+            watch.lastNoun = static_cast<std::size_t>(edges[k].lastLength);
+        }
         StageObserver cutObserver;
         cutObserver.context = &watch;
         cutObserver.tokens = WatchCutTokens;
@@ -2057,15 +2094,23 @@ std::vector<std::string> TranslateWrapped(const dict::Snapshot& snap, pipeline::
         TranslateRubyBody(snap, doc, texts[0] + texts[1], used[k], s, generated, cutObserver, joinedOptions,
                           narratedOf(lines[k]) || narratedOf(lines[k + 1]), texts);
         s.sessionSenses = senses;
+        formRead = formRead || watch.form;
         return watch.across;
     };
     std::vector<std::string> out(lines.size());
     for (std::size_t i = 0; i < lines.size();) {
         std::size_t j = i;
+        formRead = false;
         std::vector<char> cuts;
-        while (j + 1 < lines.size() && j + 1 - i < kMaxJoined) {
-            if (GoesOn(lines[j], edges[j], lines[j + 1], edges[j + 1])) {
-                cuts.push_back(0);
+        while (j + 1 < lines.size() && j + 1 - i < 2 * kMaxJoined) {
+            if (j + 1 - i >= kMaxJoined) {
+                if (!readAcross(j, j == i)) break;
+                cuts.push_back(1);
+            } else if (GoesOn(lines[j], edges[j], lines[j + 1], edges[j + 1])) {
+                // A line that ends in a particle read as one is not cut there.
+                const bool whole = ArrowOf(lines[j]).empty() && !edges[j].looseEnd && edges[j].last &&
+                                   edges[j].last->code.starts_with('2');
+                cuts.push_back(!whole && readAcross(j, j == i, true) ? 1 : 0);
             } else if (readAcross(j, j == i)) {
                 cuts.push_back(1);
             } else {
@@ -2086,14 +2131,24 @@ std::vector<std::string> TranslateWrapped(const dict::Snapshot& snap, pipeline::
                 joined += texts.back();
                 narrated = narrated || narratedOf(lines[k]);
             }
+            std::vector<tokenizer::LineBreak> breaks(j - i);
+            for (std::size_t k = i; k < j; k++) {
+                if (cuts[k - i] == 0 && k >= formsFrom) breaks[k - i] = WordsAt(bare[k], edges[k], bare[k + 1], edges[k + 1]);
+            }
             TranslationOptions joinedOptions = options;
             joinedOptions.joinedLines = true;
             joinedOptions.cutBreaks = cuts;
+            joinedOptions.lineBreaks = breaks;
             if (observer.line) observer.line(observer.context, static_cast<int>(std::max(i, context) - context));
             use(i, j);
             pieces = SplitAtBreaks(
                 TranslateRubyBody(snap, doc, joined, used[i], s, generated, observer, joinedOptions, narrated, texts),
-                j - i + 1);
+                j - i + 1, cuts);
+            if (pieces.empty() && formRead) {
+                formsFrom = j;
+                if (s.sessionSenses != nullptr) s.sessionSenses->pending.clear();
+                continue;
+            }
             if (s.sessionSenses != nullptr) s.sessionSenses->FinishLine();
         }
         for (std::size_t k = i; k <= j; k++) {

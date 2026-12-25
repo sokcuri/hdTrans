@@ -170,7 +170,7 @@ bool Item::RunKeiyoTrieQuery() {
                      (!NounEndAt(after) || VerbOrNounKey(w->snapshot, surface, g->surface))) ||
                     (DoubleNegativeRow(e) && !NegativeStem(*group)) ||
                     !w->EndingApplies(e, after, tokenIndex) ||
-                    w->CutsWord(remaining.substr(0, remaining.size() - second.size()), second.substr(0, std::min<std::size_t>(static_cast<std::size_t>(g->length), second.size())), after)) {
+                    w->CutsWord(remaining.substr(0, remaining.size() - second.size()), second.substr(0, std::min<std::size_t>(static_cast<std::size_t>(g->length), second.size())), after, start)) {
                     base.enabled[index] = false;
                     continue;
                 }
@@ -338,7 +338,7 @@ bool Item::RunDakeiyoCase8Query() {
             if ((Has(e.gattr, "Sh") && Classify(tail) != 0) || At(e.code, 0) != '5' || Byte(At(e.code, 1)) != base.kind ||
                 (Has(e.gattr, "Lo") && loBlocked(g->surface, after)) || !w->EndingApplies(e, after, tokenIndex) ||
                 (scanOffset == 0 && w->StemTakesSu(groupText, scanned.substr(0, std::min<std::size_t>(static_cast<std::size_t>(g->length), scanned.size())))) ||
-                w->CutsWord(tail.substr(0, tail.size() - scanned.size()), scanned.substr(0, std::min<std::size_t>(static_cast<std::size_t>(g->length), scanned.size())), after)) {
+                w->CutsWord(tail.substr(0, tail.size() - scanned.size()), scanned.substr(0, std::min<std::size_t>(static_cast<std::size_t>(g->length), scanned.size())), after, start)) {
                 base.enabled[entry] = false;
                 continue;
             }

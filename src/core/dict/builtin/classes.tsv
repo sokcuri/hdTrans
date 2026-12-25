@@ -852,9 +852,18 @@ aux.stem-only	たい
 //= wrap.te-word	Words without conjugation that follow a て form as an auxiliary, which a line broken after the て form starts with (見て / ください).
 //= wrap.open-ending	Endings of a verb or adjective that join it to what follows, which a line broken in the middle of a sentence ends with: connective particles (多いんですが / 差してない人も, 分かるので / 聞いてください) and a predicate made a noun before a case or binding particle (横断するのが / 最後の夢なんだ, 守るために / 今できることは).
 //= wrap.quote-start	Quotative particles and the particles と starts, which a line broken before them starts with, closing or marking what the line before said (なってくる / と思います, 遅い / って言いたい, いなかった / ということです, リーダー / として, 部下 / との).
+//= wrap.quote-verb	Forms of verbs that take と (言う, 思う, 聞く, みる, なる) after the と that starts a line, read with the clause before it (来る / といいます, 雪は続く / とみられます). A stem that goes on in another word is no member unless its joined reading is right (言いながら; not いいながら, read as いい).
+//= wrap.quote-wish	The いい after the と that starts a line, a wish after a predicate (晴れる / といいな).
+//= wrap.quote-verb-apart	Longer forms that start with a member of wrap.quote-verb and keep their line.
 //= wrap.kanji-word-start	Words of one kanji that start a clause of their own, which a line after a kanji starts with without being the end of a word cut by the break (先生 / 方がいい, 至る中 / 今、, 7年 / 前の).
 //= wrap.kanji-relational	Relational and body nouns of one kanji that stay a word of their own after の at the end of a line, whatever kanji the next line starts with (机の上 / 手を置いて, 彼の手 / 紙のように).
 //= wrap.case-start	Case particles that a line broken before them starts with, marking what the line before named (男子高校生 / がクマに, インタビュー / で語った).
+//= wrap.aux-start	Starts of the auxiliaries and endings that follow a verb form and start no line of their own: a line that starts with one goes on in the word that the line before ends with (逮捕さ / れた, 試み / たが, 開かれ / るのを, いい / んですって).
+//= wrap.cut-hidden	Words cut by a line break whose rest the next line reads as another word (段階からも / うそんな as 嘘, しまいが / ちなのか as 血): a break inside one keeps no word of the next line.
+//= wrap.cut-apart	Words a line break may cut that keep their lines, as the joined text loses their meaning (許さずとす / る方針: 용서할 방침) or as they quote the whole line (意味かっ / つってんだよ).
+//= wrap.cut-word	Auxiliaries, honorifics and polite words in kana that a line break may cut (くだ / さい, 山里さ / ん).
+//= wrap.ending-start	Starts of a line that an ending or a て form before the break may take in, though the line alone reads them as a word (なっちゃったの / かもしれない, うえ / でも, 考えていって / いただければ).
+//= wrap.quote-seen	Verbs of appearing after the と that starts a line, which keep their line after the past of an adjectival noun (残念だった / とみられます).
 //= wrap.negative-start	Starts of the negative of the copula, which a line broken after じゃ or では starts with (いいんじゃ / ないかな, 嫌では / ないですけど).
 //= wrap.sentence-start	Interjections the dictionary has as nouns, which start a sentence of their own: a bare verb or adjective at the end of the line before one ends its sentence (分かった / はい).
 
@@ -12250,6 +12259,60 @@ wrap.quote-start	という
 wrap.quote-start	っていう
 wrap.quote-start	として
 wrap.quote-start	との
+wrap.quote-verb	いいます
+wrap.quote-verb	いいました
+wrap.quote-verb	いいませ
+wrap.quote-verb	いいましょ
+wrap.quote-verb	いう
+wrap.quote-verb	いって
+wrap.quote-verb	いえば
+wrap.quote-verb	いえる
+wrap.quote-verb	いえます
+wrap.quote-verb	いわな
+wrap.quote-verb	いわず
+wrap.quote-verb	いわせ
+wrap.quote-verb	いわん
+wrap.quote-verb	いお
+wrap.quote-verb	言いま
+wrap.quote-verb	言いながら
+wrap.quote-verb	言いつつ
+wrap.quote-verb	言いそう
+wrap.quote-verb	言いた
+wrap.quote-verb	言いかけ
+wrap.quote-verb	言い続け
+wrap.quote-verb	言い切
+wrap.quote-verb	言い張
+wrap.quote-verb	言う
+wrap.quote-verb	言っ
+wrap.quote-verb	言えば
+wrap.quote-verb	言える
+wrap.quote-verb	言えます
+wrap.quote-verb	言えな
+wrap.quote-verb	言わ
+wrap.quote-verb	言お
+wrap.quote-verb	思
+wrap.quote-verb	おも
+wrap.quote-verb	聞
+wrap.quote-verb	みられ
+wrap.quote-verb	みて
+wrap.quote-verb	みる
+wrap.quote-verb	なっ
+wrap.quote-verb	なり
+wrap.quote-verb	なる
+wrap.quote-verb	比較
+wrap.quote-verb	予想
+wrap.quote-verb	呼
+wrap.quote-verb	伝えられ
+wrap.quote-verb	見られ
+wrap.quote-verb	報告
+wrap.quote-verb-apart	言うわけで
+wrap.quote-verb-apart	言われてい
+wrap.quote-verb-apart	言われると
+wrap.quote-verb-apart	いいなが
+wrap.quote-wish	いいな
+wrap.quote-wish	いいね
+wrap.quote-wish	いいけど
+wrap.quote-wish	いいのに
 wrap.kanji-word-start	方
 wrap.kanji-word-start	今
 wrap.kanji-word-start	次
@@ -12319,6 +12382,70 @@ wrap.negative-start	ござい
 wrap.negative-start	ねえ
 wrap.negative-start	ねぇ
 wrap.negative-start	ねー
+wrap.aux-start	ます
+wrap.aux-start	まし
+wrap.aux-start	ませ
+wrap.aux-start	ましょ
+wrap.aux-start	た
+wrap.aux-start	て
+wrap.aux-start	たら
+wrap.aux-start	たり
+wrap.aux-start	たい
+wrap.aux-start	たく
+wrap.aux-start	たかっ
+wrap.aux-start	ちゃ
+wrap.aux-start	れる
+wrap.aux-start	れた
+wrap.aux-start	れて
+wrap.aux-start	れば
+wrap.aux-start	れま
+wrap.aux-start	られ
+wrap.aux-start	せる
+wrap.aux-start	せた
+wrap.aux-start	せて
+wrap.aux-start	せま
+wrap.aux-start	させ
+wrap.aux-start	る
+wrap.aux-start	んで
+wrap.aux-start	んだ
+wrap.aux-start	んじゃな
+wrap.aux-start	んです
+wrap.aux-start	んでしょ
+wrap.aux-start	ない
+wrap.aux-start	なかっ
+wrap.aux-start	なければ
+wrap.ending-start	かもしれ
+wrap.ending-start	かも知れ
+wrap.ending-start	でも
+wrap.ending-start	の間
+wrap.ending-start	くに
+wrap.ending-start	とすると
+wrap.ending-start	とすれば
+wrap.ending-start	としたら
+wrap.ending-start	いただ
+wrap.ending-start	頂
+wrap.quote-seen	みられ
+wrap.quote-seen	見られ
+wrap.cut-hidden	もうそんな
+wrap.cut-hidden	がちな
+wrap.cut-apart	ずとする
+wrap.cut-apart	っつっ
+wrap.cut-word	ください
+wrap.cut-word	くださ
+wrap.cut-word	ございま
+wrap.cut-word	さん
+wrap.cut-word	くん
+wrap.cut-word	ちゃん
+wrap.cut-word	いただ
+wrap.cut-word	いたしま
+wrap.cut-word	しまい
+wrap.cut-word	しまう
+wrap.cut-word	しまっ
+wrap.cut-word	でしょう
+wrap.cut-word	そう
+wrap.cut-word	どう
+wrap.cut-word	けれども
+wrap.cut-word	けれど
 wrap.sentence-start	はい
 wrap.sentence-start	え
 wrap.sentence-start	えっ

@@ -138,6 +138,8 @@ struct TranslationOptions {
     bool joinedLines = false;
     // For each break of the joined lines, whether it falls inside a word (kCutBreakSpan).
     std::span<const char> cutBreaks;
+    // For each break, the words of the two lines beside it (WordsAt).
+    std::span<const tokenizer::LineBreak> lineBreaks;
     // The characters the pre-filter writes before kana (filter::Filters::Written) that none of the
     // call's lines held before it; TranslateDocument sets them.
     std::span<const char32_t> filterWritten;

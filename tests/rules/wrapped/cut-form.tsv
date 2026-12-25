@@ -1,0 +1,52 @@
+# 규칙: LAY-54, LAY-55
+rule	input	expected	kind	layer
+wrapped:cut-form	昨日は雨でし\nた。	has:비였습니다	fix	driver
+wrapped:cut-form	明日は晴れるでしょ\nう。	has:개겠	fix	driver
+wrapped:cut-form	ここに置いてくだ\nさい。	has:주세요	fix	driver
+wrapped:cut-form	それは、わかりま\nせん	has:모릅니다	fix	driver
+wrapped:cut-form	今行きま\nすよ	지금\n가요	fix	driver
+wrapped:cut-form	もう帰りま\nしょう	이제\n돌아갑시다	fix	driver
+wrapped:cut-form	話を聞きまし\nたが	has:들었습니다만	fix	driver
+wrapped:cut-form	ないと言っていま\nした	has:말했습니다	fix	driver
+wrapped:cut-form	男が逮捕さ\nれた事件で	has:된 사건	fix	driver
+wrapped:cut-form	強く反論し\nています。	has:하고 있습니다	fix	driver
+wrapped:cut-form	温泉がいい\nんですって	has:좋다고	fix	driver
+wrapped:cut-form	なかなか難し\nい問題です	has:어려운	fix	driver
+wrapped:cut-form	佐藤さ\nん、どう思いますか	has:사토 씨	fix	driver
+wrapped:cut-form	量が多くなりそ\nうです。	has:것 같습니다	fix	driver
+wrapped:cut-form	もう終わってしま\nった	has:끝나버렸다	fix	driver
+wrapped:cut-form	書類を出せなけれ\nばならない	has:없으면	fix	driver
+wrapped:cut-form	そんなことはな\nい。	has:않다	fix	driver
+wrapped:cut-form	バターがたっぷ\nり。	has:듬뿍	fix	driver
+wrapped:cut-form	お金の使い方が変わっ\nていくので	has:변해가	fix	driver
+wrapped:cut-form	条件を確認し\nたということです	has:했다는	fix	driver
+wrapped:cut-form	お母さ\nんの声	has:엄마의	fix	driver
+wrapped:cut-form	これで間違いないと思います\nよう　さっきは電話でどうも	has:생각합니다	keep	driver
+wrapped:cut-form	うん\nで 上がってきます	has:응	keep	driver
+wrapped:cut-form	はい\nだから言ったのに	has:네	keep	driver
+wrapped:cut-form	いえ\nん？	has:아뇨	keep	driver
+wrapped:cut-form	もう帰ります\nよろしくお願いします	has:돌아갑니다	keep	driver
+wrapped:cut-form	これは本です\nよく読んでください	has:책입니다	keep	driver
+wrapped:cut-form	早く起きて\nたくさん食べた	has:많이	keep	driver
+wrapped:cut-form	すぐ分かる\nはっ？	has:안다	keep	driver
+wrapped:cut-form	全然ないよ\nうん	has:없어	keep	driver
+wrapped:cut-form	話を聞いた\nらくだが歩いた	has:들었다	keep	driver
+wrapped:cut-form	今日は晴れ\nますます暑い	has:맑음	keep	driver
+wrapped:cut-form	行ったのに\nせっかくだから	has:모처럼	keep	driver
+wrapped:cut-form	そうでしょ\nうちの子だもの	has:우리 아이	keep	driver
+wrapped:cut-form	そうだろ\nうるさいな	has:시끄럽	keep	driver
+wrapped:cut-form	ここに置いて\nさあ行こう	has:가자	keep	driver
+wrapped:cut-form	あるけど\nうどんがいい	has:우동	keep	driver
+wrapped:cut-form	いいですね\n行きます	has:좋네요	keep	driver
+wrapped:cut-form	それは困った\nが、	has:하지만	keep	driver
+wrapped:cut-form	そうか\nで、その後	has:그래서	keep	driver
+wrapped:cut-form	決戦となった\nことし２月の選挙。	has:금년	fix	driver
+wrapped:cut-form	考えていって\nいただければと思います。	lacks:합닙니다	keep	driver
+wrapped:cut-form	それでさ\nん？	lacks:씨	keep	driver
+wrapped:cut-form	火元の家が全焼しまし\nた。	has:\n전소되었습니다.	keep	driver
+wrapped:cut-form	さくらちゃ\nんが	has:사쿠라짱	fix	driver
+wrapped:cut-form	左上がきょ\nうなんですが、	lacks:그림	keep	driver
+wrapped:cut-form	どういう意味かっ\nつってんだよ	has:뜻인가	keep	driver
+wrapped:cut-form	許さずとす\nる方針だ	lacks:용서할	keep	driver
+wrapped:cut-form	責任はないとす\nる主張だ	has:없다고	fix	driver
+wrapped:cut-form	相手になって操作した\nり、\n電話を切ってく\nださいというふうに呼び掛けてい\nるんだそうですね。	has:있다고 하네요	keep	driver
