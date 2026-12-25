@@ -1732,6 +1732,11 @@ bool Worker::CutsWord(std::string_view before, std::string_view ending, std::str
         }
     }
     if (ending.ends_with("か") && after.starts_with("ら")) return true;
+    if (after.starts_with('\xE3')) {  // a function word goes on in kana
+        for (std::size_t k = 0; k < ending.size(); k += FirstChar(ending.substr(k)).size()) {
+            if (CutsFunctionWord(ending, k, after)) return true;
+        }
+    }
     if (CopulaAfterNominal(ending, after)) return true;
     // An ending in けども or とも gives its も, and one in と its と, to an adverb that starts with it and
     // reaches further than the words after the ending do (分からないけどもう一度: けど + もう一度, けどもしかしたら,

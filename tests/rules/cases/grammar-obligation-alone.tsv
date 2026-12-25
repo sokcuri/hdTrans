@@ -28,7 +28,7 @@ cx:obligation-alone:70	格納庫も大掃除しなきゃ…って、コラ！	�
 cx:obligation-alone:70	行かなきゃ損だ	!rule:cx:obligation-alone:70	keep	rewrites
 cx:obligation-alone:70	行かなきゃ、間に合わない	!rule:cx:obligation-alone:70	keep	rewrites
 cx:fused-obligation:5	そうでなきゃ、この先私が生きていけない。	!rule:cx:fused-obligation:5	keep	rewrites
-cx:obligation-alone:20	やばい、送らなきゃよかったかも……。	!rule:cx:obligation-alone:20	keep	rewrites
+cx:obligation-alone:20	やばい、送らなきゃよかったかも……。	큰일이다, 보내지 않았더라면 좋았던 걸지도…….	keep	rewrites
 cx:fused-obligation:5	「あ、ケンがいることを知ってなきゃ、そんな風に言えるはずがない」	!rule:cx:fused-obligation:5	keep	rewrites
 cx:obligation-alone:70	「泣き言言ってんじゃネェ！　ここで身体張らなきゃ、いつ張るってんだ！」	!rule:cx:obligation-alone:70	keep	rewrites
 cx:obligation-alone:40	勉強しなきゃと思った。	!rule:cx:obligation-alone:40	keep	builtin-pattern

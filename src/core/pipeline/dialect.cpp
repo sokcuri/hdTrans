@@ -1167,7 +1167,9 @@ bool KansaiNen(std::string_view s, size_t pos, Match& m) {
         lead = "な";
         p = pos + std::string_view("や").size();
     }
-    if (lead.empty() && !PredicateEnds(s.substr(0, pos))) return false;
+    // ええねんな is いいんだな; the word stage reads the other forms of ええねん.
+    const bool good = s.substr(0, pos).ends_with("ええ") && s.substr(pos).starts_with("ねんな");
+    if (lead.empty() && !good && !PredicateEnds(s.substr(0, pos))) return false;
     if (lead.empty() && s.substr(0, pos).ends_with("ん")) return false;
     struct Tail {
         std::string_view written, plain;

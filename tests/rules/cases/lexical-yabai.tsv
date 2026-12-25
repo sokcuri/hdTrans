@@ -1,7 +1,7 @@
 # 규칙: LEX-36, LEX-37
 rule	input	expected	kind	layer
 cx:yabai-exclaim:10	やばい、恥ずかしいことを言ってしまった。	큰일이다, 부끄러운 말을 해버렸다.	fix	rewrites
-cx:yabai-exclaim:10	やばい、送らなきゃよかったかも……。	큰일이다, 보내지 않으면 좋았던 걸지도…….	fix	rewrites
+cx:yabai-exclaim:10	やばい、送らなきゃよかったかも……。	큰일이다, 보내지 않았더라면 좋았던 걸지도…….	fix	rewrites
 cx:yabai-exclaim:10	やばい。少し手が震えた。	큰일이다. 조금 손이 떨렸다.	fix	rewrites
 cx:yabai-exclaim:10	「……やばい」	「……큰일이야」	fix	rewrites
 cx:yabai-exclaim:10	「やばい、遅刻するぞっ」	「큰일이다, 지각한다」	fix	rewrites

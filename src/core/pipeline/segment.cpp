@@ -121,6 +121,90 @@ bool ClauseRunsOn(std::string_view s) {
     return s.ends_with("いう") || s.ends_with("よう") || s.ends_with("なく") || s.ends_with("んだ");
 }
 
+// Whether a question word stands in the last characters of s before its なんだ, with more than it between them (not 誰なんだ).
+bool AsksBefore(std::string_view s) {
+    constexpr std::size_t kReach = 72;
+    s.remove_suffix(std::string_view("なんだ").size());
+    if (s.size() > kReach) s.remove_prefix(s.size() - kReach);
+    for (const std::string_view word : dict::ClassMembers(HDTRANS_CLASS("question.wonder"))) {
+        if (const std::size_t at = s.find(word); at != std::string_view::npos && at + word.size() < s.size()) return true;
+    }
+    return false;
+}
+
+// Whether s in ます has a word of its own with が, に or を and rest opens with a noun that が, は or を marks, so that ます may
+// describe it (こちらにあります 白い粉は, 私が出演します 舞台が; not キャッチボールします 殻で). The noun is of kanji, katakana,
+// marks and the い of an adjective.
+bool DescribedSubject(std::string_view s, std::string_view rest) {
+    constexpr std::size_t kReach = 72, kNoun = 60;
+    if (s.size() > kReach) s.remove_prefix(s.size() - kReach);
+    if (const std::size_t space = s.rfind(' '); space != std::string_view::npos) s.remove_prefix(space + 1);
+    if (s.find("が") == std::string_view::npos && s.find("に") == std::string_view::npos && s.find("を") == std::string_view::npos) return false;
+    bool quoted = false;
+    for (std::size_t at = 0; at < rest.size() && at < kNoun;) {
+        const text::Rune r = text::DecodeRune(rest.substr(at));
+        quoted = r.cp == U'「' || r.cp == U'『' || (quoted && r.cp != U'」' && r.cp != U'』');
+        if (quoted) {
+            at += r.size;
+            continue;
+        }
+        if (at > 0 && RuneIn(r.cp, U"がはを")) return true;
+        if (!IsKanjiRune(r.cp) && !IsKatakanaRune(r.cp) && !RuneIn(r.cp, U"「」『』い")) return false;
+        at += r.size;
+    }
+    return false;
+}
+
+// Whether the predicate s ends in cannot describe the word after the space, rest, and so ends its phrase there (spec
+// GRM-8474): a polite form (分かります イヤホンで), the copula だ or an explanatory んだ (何だ あれ, 助かったんだ もっと),
+// a reply or relief alone in its phrase (わかった ご苦労), and any predicate before a word
+// that opens a clause (行きたい でも). A particle or a formal noun after the space goes on
+// from the predicate (行きます から).
+bool FinalPredicate(std::string_view s, std::string_view rest) {
+    const auto stops = [](std::string_view t) { return t.empty() || !IsJapaneseRune(text::DecodeRune(t).cp); };
+    if (dict::StartsWithMember(HDTRANS_CLASS("segment.bound-follower"), rest) > 0) return false;
+    const text::Rune first = text::DecodeRune(rest);
+    if (RuneIn(first.cp, U"がかしとよねわのなぜぞもはをにでさ") && stops(rest.substr(first.size))) return false;
+    if (first.cp == U'と' && dict::StartsWithMember(HDTRANS_CLASS("verb.speech"), rest.substr(first.size)) > 0) return false;
+    if (dict::EndsWithMember(HDTRANS_CLASS("segment.no-predicate"), s) > 0) return false;
+    if (dict::EndsWithMember(HDTRANS_CLASS("segment.polite-final"), s) > 0) {
+        // A single kanji alone would be read by its sound (青 赤, 秋 刀…), and the noun may be what the verb describes.
+        if (IsKanjiRune(first.cp) && stops(rest.substr(first.size))) return false;
+        if (s.ends_with("ます") && !s.ends_with("てます") && !s.ends_with("でます") && !s.ends_with("てあります") && DescribedSubject(s, rest)) return false;
+        return !(rest.starts_with("だって") && stops(rest.substr(std::string_view("だって").size())));  // そうです だって。 is hearsay
+    }
+    const char32_t last = LastRune(s).cp;
+    // A quality asked about keeps the ending of a question (どこがすてきなんだ 今の話).
+    if (s.ends_with("なんだ") && AsksBefore(s)) return false;
+    if (IsKanjiRune(first.cp) && stops(rest.substr(first.size))) return false;
+    // Not a だ that lists with a だって (勉強会だ ミーティングだって 스터디 그룹이니 회의니), nor what a pronoun is the subject of
+    // (好きなんだ お前).
+    constexpr std::size_t kListed = 240;
+    if (last == U'だ' && rest.substr(0, kListed).find("だって") == std::string_view::npos && !(s.ends_with("んだ") && PersonOpens(rest))) {
+        if (dict::EndsWithMember(HDTRANS_CLASS("segment.copula-final"), s) > 0) return true;
+        const char32_t before = LastRune(s.substr(0, s.size() - LastRune(s).size)).cp;
+        if (IsKanjiRune(before) || IsKatakanaRune(before)) return true;
+    }
+    // The phrase from the last space or mark.
+    std::size_t start = s.size();
+    while (start > 0) {
+        const text::Rune r = LastRune(s.substr(0, start));
+        if (!IsJapaneseRune(r.cp)) break;
+        start -= r.size;
+    }
+    const std::string_view phrase = s.substr(start);
+    // The adjective may describe a noun in kanji (良かった 点); said again it is the cry (良かった 良かった).
+    if (dict::InClass(HDTRANS_CLASS("segment.reply-phrase"), phrase)) {
+        return !(phrase == "よかった" || phrase == "良かった") || !IsKanjiRune(first.cp) || rest.starts_with(phrase);
+    }
+    // A verb in another kana of the う row after a kanji (出す でも); not く but in 行く, for 早く and 全く are adverbs.
+    const bool verb = RuneIn(last, U"うすつぬむぶ") && IsKanjiRune(LastRune(s.substr(0, s.size() - LastRune(s).size)).cp);
+    if (!RuneIn(last, U"いただる") && !verb && !s.ends_with("行く")) return false;
+    if (dict::StartsWithMember(HDTRANS_CLASS("segment.clause-opener"), rest) > 0) return true;
+    const std::size_t word = dict::StartsWithMember(HDTRANS_CLASS("segment.reply-opener"), rest);
+    return word > 0 && stops(rest.substr(word));
+}
+
 }  // namespace
 
 bool KanaSpace(std::string_view s, size_t i) {
@@ -187,6 +271,7 @@ bool KanaSpace(std::string_view s, size_t i) {
             return true;
         }
     }
+    if (FinalPredicate(s.substr(0, i), rest)) return true;
     return RuneIn(last, U"ねよさわぞぜ") ||
            (IsKanjiRune(first) && !RuneIn(last, U"いただるうくすつぬむぶぐなのはがをにでともへやか")) ||
            (RuneIn(last, U"いただるうくすつぬむぶぐ") && PersonOpens(rest) && !ClauseRunsOn(s.substr(0, i)));

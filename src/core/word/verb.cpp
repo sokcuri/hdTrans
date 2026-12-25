@@ -8,6 +8,7 @@
 #include "core/text/utf8.h"
 #include "core/tokenizer/token.h"
 #include "core/word/conjugation.h"
+#include "core/word/constraint_rules.h"
 #include "core/word/strings.h"
 #include "core/word/worker.h"
 
@@ -1150,7 +1151,8 @@ bool Item::AcceptVerbContinuation(Record* following) {
                     continue;
                 }
                 base.group = g;
-                if (g->length <= 0 || w->MatchDictionary(afterGroup, g->surface, '5', '4') || takesLonger(g->surface, afterGroup)) {
+                if (g->length <= 0 || w->MatchDictionary(afterGroup, g->surface, '5', '4') || takesLonger(g->surface, afterGroup) ||
+                    (w->settings.text && BeforeFunctionWord(afterGroup))) {
                     accepted = true;
                 }
                 else keepScanning = false;

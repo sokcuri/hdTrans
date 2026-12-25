@@ -4164,6 +4164,9 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 ケア付き住宅	돌봄 서비스가 있는 주택	A9D0			GN				llm			i:4157
 根性が曲が	심보가 비뚤어&AL@	M428			GN				llm			i:4158
 持たざる	가지지 못한	A9D0			GN				llm			i:4159
+持たざるを得ない	가지지 않을 수 없다	A9D0			GN				llm			lex:8472:持たざるを得ない
+持たざるを得なかった	가지지 않을 수 없었다	A9D0			GN				llm			lex:8472:持たざるを得なかった
+持たざるを得ません	가지지 않을 수 없습니다	A9D0			GN				llm			lex:8472:持たざるを得ません
 持てる者と持たざる者	가진 자와 못 가진 자	A9D0			GN				llm			i:4160
 持てるものと持たざるもの	가진 자와 못 가진 자	C0D1			GN				llm			i:4161
 あまりと言えば	지나치게	A9D0			GN				llm			i:4162
@@ -7695,7 +7698,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 お幸せに	행복하세요	A9D0			GN				llm			i:7694
 受け入れ態勢	수용 태세	N110			GN				llm			i:7695
 口をつ	입에서 튀어나&AH@	M421		Pn	GN				llm			i:7696
-ざるを得ません	할 수밖에 없습니다	A9D0			GN				llm			i:7697
 栄光あれ	영광이 있으라	E320			GN				llm			i:7698
 猫っかわいがり	무작정 귀여워함	N110			GN				llm			i:7699
 猫っ可愛がり	무작정 귀여워함	N110			GN				llm			i:7700

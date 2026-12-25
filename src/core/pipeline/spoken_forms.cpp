@@ -191,6 +191,203 @@ bool ParticleNee(std::string_view s, size_t pos, Match& m) {
     });
 }
 
+// ね[ぇえー]+, the casual ねえ of ない.
+bool NeeRun(std::string_view s, size_t pos, Match& m) {
+    size_t p = pos;
+    if (!Lit(s, p, "ね")) return false;
+    const size_t run = p;
+    while (p < s.size() && In(At(s, p).cp, U"ぇえー")) p += At(s, p).size;
+    m.end = p;
+    return p > run;
+}
+
+// Whether the ねえ between head and rest is the negative ない that the patterns by word leave:
+// - after は and maybe a space, before a word of follower.negative-nee (権限はねえんだ, 俺のは ねえんだ, 用はねえから);
+// - after じゃ that opens a clause or follows a closing quote, before the ん of んだ (「しんどい」じゃねえんだよ);
+// - after the い of いる before と (あいつがいねえと), or after a space before んだ (もう いねえんだ), and the し of する after two kanji, katakana, に or く, or after another
+//   particle before と, さ or 。 (気にしねえ, 早くしねえと, 損はしねえさ; not しねえ！, 死ねえ);
+// - before と after the stem of an ichidan verb of the dictionary (やめねえと, 寝ねえと), and anywhere after the
+//   passive of a godan verb (殺されねえぞ, 食われねえように) or its negative stem with a kanji (終わらねえんだ).
+bool NeeDenies(std::string_view head, std::string_view rest, const RunLookup& runs) {
+    const auto last = [](std::string_view t) { return t.empty() ? char32_t{0} : LastRune(t).cp; };
+    const auto without = [](std::string_view t) { return t.substr(0, t.size() - (t.empty() ? 0 : LastRune(t).size)); };
+    const std::string_view lead = In(last(head), U" 　") ? without(head) : head;
+    if (last(lead) == U'は') return dict::StartsWithMember(HDTRANS_CLASS("follower.negative-nee"), rest) > 0;
+    if (head.ends_with("じゃ")) {
+        const char32_t b = last(without(without(head)));
+        return (b == 0 || In(b, U" 　」』”")) && (rest.starts_with("んだ") || rest.starts_with("んで") || rest.starts_with("んじゃ"));
+    }
+    const bool to = rest.starts_with("と");
+    const std::string_view before = without(head);
+    const char32_t b = last(before);
+    if (last(head) == U'い' && to) return b == 0 || In(b, U"はがもにう、。 　「『");
+    if (last(head) == U'い' && In(b, U" 　")) return rest.starts_with("んだ");
+    if (last(head) == U'し') {
+        const char32_t c = last(without(before));
+        if (In(b, U"にく") || IsKatakanaRune(b) || (IsKanjiClass(b) && IsKanjiClass(c))) return true;
+        return (to || rest.starts_with("さ") || rest.starts_with("。")) && (In(b, U"はもをがとて") || (to && (b == 0 || In(b, U"、。 　「『"))));
+    }
+    if (runs.verbForm == nullptr) return false;
+    if (to && (IsKanjiClass(last(head)) || In(last(head), U"えけげせぜてでねへべめれいきぎじちにびみり"))) {
+        std::string stem;
+        std::string_view h = head;
+        for (int k = 0; k < 3 && !h.empty() && (IsKanjiClass(last(h)) || IsHiraganaClass(last(h))); k++) {
+            stem.insert(0, h.substr(h.size() - LastRune(h).size));
+            h = without(h);
+            if ((k > 0 || IsKanjiClass(last(stem))) && runs.verbForm(runs.context, stem + "る")) return true;
+        }
+    }
+    static constexpr std::u32string_view kA = U"かがさたなばまらわ";
+    static constexpr std::string_view kU[] = {"く", "ぐ", "す", "つ", "ぬ", "ぶ", "む", "る", "う"};
+    if (const std::size_t at = kA.find(last(head)); last(head) != 0 && at != std::u32string_view::npos) {
+        if (!to && !rest.starts_with("んだ")) return false;
+        std::string stem;
+        std::string_view h = before;
+        for (int k = 0; k < 3 && !h.empty() && (IsKanjiClass(last(h)) || IsHiraganaClass(last(h))); k++) {
+            const bool kanji = IsKanjiClass(last(h));
+            stem.insert(0, h.substr(h.size() - LastRune(h).size));
+            h = without(h);
+            if (kanji && runs.verbForm(runs.context, Cat({stem, kU[at]}))) return true;
+        }
+        return false;
+    }
+    if (last(head) == U'れ') {
+        const std::size_t at = kA.find(b);
+        const std::string_view stem = without(before);
+        if (b != 0 && at != std::u32string_view::npos && IsKanjiClass(last(stem))) {
+            const std::string kanji(stem.substr(stem.size() - LastRune(stem).size));
+            return runs.verbForm(runs.context, Cat({kanji, kU[at]}));
+        }
+    }
+    return false;
+}
+
+// Whether clause ends in the てる, でる, ている or でいる of a て form, not in the dictionary form of a verb in てる or でる
+// (捨てる, 慌てる, 茹でる).
+bool ProgressiveEnd(std::string_view clause, const RunLookup& runs) {
+    if (clause.ends_with("ている") || clause.ends_with("でいる")) return true;
+    if (!clause.ends_with("てる") && !clause.ends_with("でる")) return false;
+    std::string_view h = clause.substr(0, clause.size() - std::string_view("てる").size());
+    if (h.empty()) return false;
+    const char32_t before = LastRune(h).cp;
+    if (clause.ends_with("でる")) return In(before, U"んい");
+    if (In(before, U"っし")) return true;
+    if (runs.verbForm == nullptr) return false;
+    std::string stem = "てる";
+    for (int k = 0; k < 3 && !h.empty() && (IsKanjiClass(LastRune(h).cp) || IsHiraganaClass(LastRune(h).cp)); k++) {
+        stem.insert(0, h.substr(h.size() - LastRune(h).size));
+        h.remove_suffix(LastRune(h).size);
+        if (runs.verbForm(runs.context, stem)) return false;
+    }
+    return true;
+}
+
+// Whether the end of clause in kana and particle, with って, are the て form of a verb in る or う (こだわって, ただよって,
+// 詰めよって): a kanji, two kana or more before the particle, or the whole clause (たよって, すわって); not いいよ, nor かな (かなう) and たかな (高鳴る).
+bool TeOfKanaVerb(std::string_view clause, std::string_view particle, const RunLookup& runs) {
+    if (runs.verbForm == nullptr) return false;
+    std::string stem;
+    std::string_view h = clause;
+    for (int k = 1; k <= 5 && !h.empty() && (IsHiraganaClass(LastRune(h).cp) || IsKanjiClass(LastRune(h).cp)); k++) {
+        const bool kanji = IsKanjiClass(LastRune(h).cp);
+        stem.insert(0, h.substr(h.size() - LastRune(h).size));
+        h.remove_suffix(LastRune(h).size);
+        if ((k == 1 && !kanji && (!h.empty() || particle == "な")) || stem == "いい" || (particle == "な" && stem.ends_with("たか"))) continue;
+        for (const std::string_view end : {"る", "う"}) {
+            if (runs.verbForm(runs.context, Cat({stem, particle, end}))) return true;
+        }
+    }
+    return false;
+}
+
+// Whether the な after clause is what one notices, not the prohibition, before って and rest: after ている of a て form
+// (笑ってるなって思う), and after いる before thinking or feeling (誰かいるなって思う; not 捨てるなって言う, ここにいるなって言う).
+bool NoticedNa(std::string_view clause, std::string_view rest, const RunLookup& runs) {
+    if (!clause.ends_with("てる") && !clause.ends_with("でる") && !clause.ends_with("いる")) return true;
+    if (ProgressiveEnd(clause, runs)) return true;
+    return clause.ends_with("いる") && (rest.starts_with("思") || rest.starts_with("感じ") || rest.starts_with("気"));
+}
+
+// A final particle な, よ, は, さ or わ and the って that quotes the clause it ends, before a word that takes a quotation.
+// The kana also spell te forms (なって, よって, はって), which the quoting と does not, so って is written と, or という
+// before a noun it describes (こいよって感じだ こいよという感じだ, 今はっていう 今はという). A な after a predicate that quotes
+// without it is left out (いいなって思う いいって思う, 残ってるんだなって思う, かなっていう かっていう). What stands before the
+// particle ends a clause or, before は, is a noun in kanji or katakana or one of the kana here (まず|は); so not
+// 大きくなって思う, 理にかなって思う, によって, どうなっていった, シールをはって.
+bool QuotedParticleTte(std::string_view s, size_t pos, Match& m) {
+    if (pos == 0 || pos >= s.size()) return false;
+    const auto particle = At(s, pos);
+    size_t p = pos + particle.size;
+    if (!In(particle.cp, U"なよはさわ") || !Lit(s, p, "って")) return false;
+    const std::string_view rest = s.substr(p);
+    const bool verb = dict::StartsWithMember(HDTRANS_CLASS("follower.quoting-verb"), rest) > 0;
+    const size_t noun = verb ? 0 : dict::StartsWithMember(HDTRANS_CLASS("follower.quoting-noun"), rest);
+    if (!verb && noun == 0) return false;
+    // 話して and 感じて are verbs, not the nouns.
+    if (noun > 0 && noun < rest.size() && In(At(rest, noun).cp, U"しすさせ")) return false;
+    const std::string_view clause = s.substr(0, pos);
+    const char32_t end = LastRune(clause).cp;
+    const auto ends = [&](std::initializer_list<std::string_view> tails) {
+        return std::any_of(tails.begin(), tails.end(), [&](std::string_view t) { return clause.ends_with(t); });
+    };
+    bool fits = false, leaveOut = false;
+    if (particle.cp == U'な') {
+        // いいかなって and るかなって are read as they stand (좋을까 하고).
+        if (end == U'か' && !ends({"がか", "にか", "とか", "をか", "いか", "るか"})) {
+            if (noun > 0 && clause.ends_with("のか")) {  // a clause of のか alone describes nothing (〓のかなって感じ)
+                const char32_t before = LastRune(clause.substr(0, clause.size() - std::string_view("のか").size())).cp;
+                if (!IsHiraganaClass(before) && !IsKanjiClass(before) && !IsKatakanaRune(before)) return false;
+            }
+            fits = true;
+            leaveOut = rest.starts_with("いう") && clause.ends_with("のか");  // たかって would be the て form of たかる
+        } else if (ends({"たらいい", "だらいい", "ばいい", "といい"})) {
+            return false;  // 結んだらいいなって is read 좋겠다 as it stands
+        } else if (ends({"てる", "でる", "いる"})) {
+            fits = leaveOut = true;  // where NoticedNa does not say otherwise
+        } else if (clause.ends_with("んだ")) {
+            fits = true;  // 力があるんだなっていうのは 힘이 있는구나라는 것은
+        } else if (clause.ends_with("った") || (end == U'い' && verb && !rest.starts_with("いう"))) {
+            fits = leaveOut = !((noun > 0 || rest.starts_with("いう")) && clause.ends_with("かった"));
+        } else {
+            fits = (end == U'だ' && verb) || ends({"だろう", "でしょう"});  // 困ってるだろうなって思って 곤란하겠지라고
+        }
+    } else if (particle.cp == U'よ') {
+        fits = In(end, U"だいたるうすむくぶぐつろえけげせてねめれ");
+    } else if (particle.cp == U'は') {
+        fits = (IsKanjiClass(end) && end != U'胸') || IsKatakanaRune(end) || In(end, U"ずにでい");
+    } else if (particle.cp == U'さ') {
+        fits = In(end, U"のだ") && !clause.ends_with("くだ");  // くださって
+    } else {
+        fits = In(end, U"だる") || ends({"です", "ます"}) || (end == U'う' && clause.size() > std::string_view("う").size());  // not すわって
+    }
+    if (!fits) return false;
+    m.end = p;
+    m.group[1] = s.substr(pos, leaveOut ? 0 : particle.size);
+    m.group[2] = leaveOut ? "って" : noun > 0 ? "という" : "と";
+    return true;
+}
+
+// (て|で|っ|た…)んなら: the の of のなら said ん after a contracted ている or a past, where なら alone reads the same
+// (疑ってるんなら 疑ってるなら, 見たんなら 見たなら); a dictionary form keeps its ん (逃げるんなら).
+bool NNara(std::string_view s, size_t pos, Match& m) {
+    size_t p = pos;
+    if (!Lit(s, p, "んなら")) return false;
+    const std::string_view head = s.substr(0, pos);
+    // ことし 今年 would take the し, and ちゃったんなら has its row.
+    if (head.ends_with("ことした") || head.ends_with("ちゃった") || head.ends_with("じゃった")) return false;
+    const auto after = [&](std::string_view kana, std::u32string_view set) {
+        if (!head.ends_with(kana) || head.size() == kana.size()) return false;
+        const char32_t b = LastRune(head.substr(0, head.size() - kana.size())).cp;
+        return In(b, set) || IsKanjiClass(b);
+    };
+    if (!after("てる", U"っいしえけせてねめれげべぎじちにびみりきで") && !after("でる", U"んい") && !after("た", U"っいしえけせてねめれげべぎじちにびみりき") &&
+        !after("だ", U"んい")) {
+        return false;
+    }
+    m.end = p;
+    return true;
+}
+
 // A rune of first, then lit, then one of the words: groups 1 and 2.
 bool CharLitWord(std::string_view s, size_t pos, Match& m, std::u32string_view first, std::string_view lit,
                  std::span<const std::string_view> words) {
@@ -211,7 +408,10 @@ bool CharLitWord(std::string_view s, size_t pos, Match& m, std::u32string_view f
 // ([てで])ん(じゃ|だろ|です|でしょ); the で of a て form follows ん or い (読んでんです), so a で after anything else is
 // another word (おでんです), and the って after a dictionary form in る, う or つ or after だ quotes (あるってんですか, だってんだろ).
 bool ContractedTeru(std::string_view s, size_t pos, Match& m) {
+    if (const std::string_view at = s.substr(pos); !at.starts_with("てん") && !at.starts_with("でん")) return false;
     const std::string_view head = s.substr(0, pos);
+    // No て form ends so before its て (まんてんだぞ 満点, ひゃくてんなら 百点, しょうてんだね 商店).
+    if (pos > 0 && s.substr(pos).starts_with("て") && In(LastRune(head).cp, U"んうくぐすつぬふぶむゆるあかがさざただなはばぱまやゃらわをおこごそぞとどのほぼぽもよょろ")) return false;
     if (s.substr(pos).starts_with("で") && (pos == 0 || !In(LastRune(head).cp, U"んい"))) return false;
     if (head.ends_with("っ")) {
         const std::string_view lead = head.substr(0, head.size() - std::string_view("っ").size());
@@ -220,8 +420,7 @@ bool ContractedTeru(std::string_view s, size_t pos, Match& m) {
         if (!lead.empty() && In(LastRune(lead).cp, U"うつるだ") && !lead.ends_with("っつ")) return false;
     }
     if (!CharLitWord(s, pos, m, U"てで", "ん", dict::ClassMembers(HDTRANS_CLASS("follower.contracted-teru")))) return false;
-    // でしょうが of insistence reads better from the てん the end rows know (言ってんでしょうが).
-    return !(m.group[2] == "でしょ" && s.substr(m.end).starts_with("うが"));
+    return true;
 }
 
 // (だ)?って(ん)(だろ|でしょ|です|だ): the quoting って and the ん of んだ, っていうんだ said short (土瓶ってんですか,
@@ -254,7 +453,7 @@ bool QuoteTten(std::string_view s, size_t pos, Match& m) {
         m.group[2] = Span(s, pos, p);
     }
     if (!Lit(s, p, "ってん")) return false;
-    for (std::string_view w : {"だろ", "でしょ", "です", "だ"}) {
+    for (std::string_view w : {"だろ", "でしょ", "です", "だ", "なら"}) {
         size_t q = p;
         if (!Lit(s, q, w)) continue;
         // The question だい of a man (どこにあるってんだい) has no row of its own to go to.
@@ -288,6 +487,98 @@ bool GodanTeStem(std::string_view head, const RunLookup& runs) {
         }
     }
     return false;
+}
+
+// Whether the hiragana run at the end of head, with てん or でん, is a noun of the dictionary that starts the run (りてん 利点, げんてん
+// 原点, かいてん 開店), not a て form in って (いってん 言ってる), して or one of a two-kana verb (きてん 来てる).
+bool NounInTen(std::string_view head, std::string_view te, const RunLookup& runs) {
+    if (runs.word == nullptr || runs.verbForm == nullptr) return false;
+    std::size_t start = head.size();
+    int kana = 0;
+    while (start > 0 && kana < 5) {
+        const text::Rune r = LastRune(head.substr(0, start));
+        if (!IsHiraganaClass(r.cp)) break;
+        start -= r.size;
+        kana++;
+    }
+    // A noun of four kana or more that ends a longer run (そのげんてん), where い before て is of no verb in く (謎めいてん).
+    std::string tail;
+    std::size_t at = head.size();
+    for (int k = 1; at > 0 && k <= 6; k++) {
+        const text::Rune r = LastRune(head.substr(0, at));
+        if (!IsHiraganaClass(r.cp)) break;
+        at -= r.size;
+        tail.assign(head.substr(at));
+        if (te == "で" && k == 2 && tail.ends_with("ん")) {  // きんでん, where it is the whole run and no verb (not 惜しんでん, しんでん)
+            const std::string stem = tail.substr(0, tail.size() - std::string_view("ん").size());
+            const char32_t lead = at > 0 ? LastRune(head.substr(0, at)).cp : U' ';
+            const bool verb = runs.verbForm(runs.context, stem + "む") || runs.verbForm(runs.context, stem + "ぶ") || runs.verbForm(runs.context, stem + "ぬ");
+            if (!IsHiraganaClass(lead) && !IsKanjiClass(lead) && !verb && runs.word(runs.context, tail + "でん")) return true;
+        }
+        if (k < 2 || tail.ends_with("っ")) continue;
+        if (tail.ends_with("い") && runs.verbForm(runs.context, tail.substr(0, tail.size() - std::string_view("い").size()) + "く")) break;
+        if (k >= 3 && runs.word(runs.context, Cat({tail, te, "ん"}))) return true;
+    }
+    if (kana == 0 || kana == 5) return false;
+    if (start > 0 && IsKanjiClass(LastRune(head.substr(0, start)).cp)) return false;  // 過ぎてん
+    const std::string stem(head.substr(start));
+    if (stem == "し" || stem == "き" || stem.ends_with("っ")) return false;
+    if (kana == 1 && runs.verbForm(runs.context, stem + "る")) return false;
+    return te == "て" && runs.word(runs.context, stem + "てん");
+}
+
+// Whether the hiragana run at the end of head, with ん, ends in a noun of the dictionary of four kana or more (さいだん 祭壇,
+// けいけんだん 経験談), not a past in った of a verb (掘ったんなら).
+bool NounInDan(std::string_view head, const RunLookup& runs) {
+    if (runs.word == nullptr || runs.verbForm == nullptr) return false;
+    if (head.ends_with("った")) {
+        std::string_view h = head.substr(0, head.size() - std::string_view("った").size());
+        std::string stem;
+        for (int k = 0; k < 5 && !h.empty(); k++) {
+            const text::Rune r = LastRune(h);
+            if (IsKanjiClass(r.cp) || IsKatakanaRune(r.cp)) return false;
+            if (!IsHiraganaClass(r.cp)) break;
+            stem.insert(0, h.substr(h.size() - r.size));
+            h.remove_suffix(r.size);
+            for (const std::string_view end : {"う", "つ", "る"}) {
+                if (runs.verbForm(runs.context, stem + std::string(end))) return false;
+            }
+        }
+    }
+    std::size_t start = head.size();
+    for (int kana = 1; start > 0 && kana <= 7; kana++) {
+        const text::Rune r = LastRune(head.substr(0, start));
+        if (!IsHiraganaClass(r.cp)) break;
+        start -= r.size;
+        if (kana >= 3 && runs.word(runs.context, std::string(head.substr(start)) + "ん")) return true;
+    }
+    return false;
+}
+
+// Whether the って after head and before んなら quotes the predicate that head ends in (行くってんなら 行くというなら, 高いってんなら,
+// できないってんなら), where its last kana also spells the stem of a verb with う, つ or る (いう, くう); not a て form
+// (言ってんなら, つくってんなら, そういってんなら).
+bool QuotesPredicate(std::string_view head, const RunLookup& runs) {
+    if (head.empty()) return false;
+    const char32_t last = LastRune(head).cp;
+    const std::string_view lead = head.substr(0, head.size() - LastRune(head).size);
+    const bool adjective = last == U'い' && !lead.empty() && LastRune(lead).cp != U'何' && !In(LastRune(lead).cp, U"うとてをにはも、。 　「『");
+    if ((!adjective && !In(last, U"うくぐすつぬぶむる")) || runs.verbForm == nullptr) return false;
+    std::string stem;
+    std::string_view h = head;
+    bool quotes = adjective;
+    for (int k = 0; k < 4 && !h.empty(); k++) {
+        const text::Rune r = LastRune(h);
+        if (!IsKanjiClass(r.cp) && !IsHiraganaClass(r.cp) && !IsKatakanaRune(r.cp)) break;
+        stem.insert(0, h.substr(h.size() - r.size));
+        h.remove_suffix(r.size);
+        if (k == 0) continue;
+        for (const std::string_view end : {"る", "う", "つ"}) {  // まいって, 振るって, すくって
+            if (runs.verbForm(runs.context, stem + std::string(end))) return false;
+        }
+        quotes = quotes || runs.verbForm(runs.context, stem);
+    }
+    return quotes;
 }
 
 // ([にでもがは])いん(の|だ|じゃ)
@@ -2053,6 +2344,11 @@ std::string SpokenForms(std::string_view in, bool exclamationNa, bool dialectFor
         text = ReplaceAll(text, ParticleNee, [](const Match& m) { return Group1Plus(m, "ない"); });
         text = ReplaceAll(text, NoneNee, [](const Match& m) { return Group1Plus(m, "ない"); });
         if (dialectForms) text = ReplaceAll(text, NegativeNee, ReplaceNegativeNee);
+        const std::string source = text;
+        text = ReplaceAll(text, NeeRun, [&](const Match& m) {
+            const std::string_view head = std::string_view(source).substr(0, m.begin);
+            return NeeDenies(head, std::string_view(source).substr(m.end), runs) ? std::string("ない") : std::string(m.group[0]);
+        });
     }
     if (dialectForms && Contains(text, "まへん")) {
         text = ReplaceAll(text, KansaiMahen, [](const Match& m) { return Cat({m.group[1], m.group[2]}); });
@@ -2187,18 +2483,42 @@ std::string SpokenForms(std::string_view in, bool exclamationNa, bool dialectFor
                     }
                 }
                 // N(이)라는 거야 says what the copula said (魔女だってんだろ 마녀라는 거지).
-                if (m.group[2].empty() && GodanTeStem(source.substr(0, m.begin), runs)) return std::string(m.group[0]);
+                const std::string_view head = source.substr(0, m.begin);
+                if (m.group[1] == "なら" && (head.ends_with("ちゃ") || head.ends_with("じゃ"))) return std::string(m.group[0]);  // 渡しちゃってんなら
+                if (m.group[2].empty() && GodanTeStem(source.substr(0, m.begin), runs) &&
+                    !(m.group[1] == "なら" && QuotesPredicate(source.substr(0, m.begin), runs))) {
+                    return std::string(m.group[0]);
+                }
                 if (m.group[1] == "だ") return std::string("っていうんだ");
+                if (m.group[1] == "なら") return Cat({m.group[2], "っていうなら"});  // 怒りの色ってんなら 색이라고 한다면
                 return Cat({"ってこと", m.group[1]});
             });
         }
-        text = ReplaceAll(text, ContractedTeru, [](const Match& m) { return Group1Plus(m, "るん"); });
+        const std::string before = text;
+        text = ReplaceAll(text, ContractedTeru, [&](const Match& m) {
+            const std::string_view head = std::string_view(before).substr(0, m.begin);
+            // The word stage reads しまって before なら (食べちゃってんなら 먹어버렸어라면).
+            const bool done = m.group[2].starts_with("なら") && (head.ends_with("ちゃっ") || head.ends_with("じゃっ"));
+            return done || NounInTen(head, m.group[1], runs) ? std::string(m.group[0]) : Group1Plus(m, "るん");
+        });
+        if (Contains(text, "んなら")) {
+            text = ReplaceAll(text, NNara, [source = text, &runs](const Match& m) {
+                return std::string(NounInDan(std::string_view(source).substr(0, m.begin), runs) ? m.group[0] : std::string_view("なら"));
+            });
+        }
         text = ReplaceAll(text, ContractedIru, [](const Match& m) {
             const Match g = Rematch(m, ContractedIru);
             if (g.group[2] == "の") return Cat({g.group[1], "いるの"});
             return Cat({g.group[1], "いるん", g.group[2]});
         });
     }
+    if (Contains(text, "って")) text = ReplaceAll(text, QuotedParticleTte, [source = text, &runs](const Match& m) {
+        const std::string_view line = source;
+        const std::string_view clause = line.substr(0, m.begin);
+        if (TeOfKanaVerb(clause, line.substr(m.begin, At(line, m.begin).size), runs)) return std::string(m.group[0]);
+        if (m.group[1].empty() && !NoticedNa(clause, line.substr(m.end), runs)) return std::string(m.group[0]);
+        return Cat({m.group[1], m.group[2]});
+    });
     if (Contains(text, "じゃない") || Contains(text, "じゃね")) {
         // The rebuke needs a verb of the dictionary before んじゃない, not kana that only end like one (the
         // name and honorific of おーしまくんじゃない); a する read from す and a て form of てる are verbs.

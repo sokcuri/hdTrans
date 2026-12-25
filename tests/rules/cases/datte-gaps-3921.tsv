@@ -88,7 +88,7 @@ cx:stem-noun-object:10	でも 何万って靴の面倒見てきた人 そうは 
 cx:stem-noun-object:10	物心ついた頃から ずっと 肇の面倒見てきて 仕送りもして	철이 들었을 무렵부터 계속 조를 돌봐 와 송금도 해	fix	rewrites
 cx:stem-noun-object:10	あいつの面倒見てあげられるのも 俺ぐらいしか いないからさ。	저 녀석을 돌봐 줄 수 있는 것도 나 정도밖에 없으니까.	fix	rewrites
 cx:stem-noun-object:10	相葉君は　あれでなかなか人望が厚いのですよ。スタッフにも愛されていますし後輩への面倒見もいいです	아이바 군은 그것으로 꽤 덕망이 두터운 것이에요. 스태프에게도 사랑받고 있고 후배에 대한 돌보기도 좋습니다	keep	rewrites
-cx:datte-listing:10	俺のこと バカだバカだって言うけど 俺だって考えてんだぞ ちゃんと	나바보다 바보라고 말하는데 나도 생각이라고 다 제대로	keep	rewrites
+cx:datte-listing:10	俺のこと バカだバカだって言うけど 俺だって考えてんだぞ ちゃんと	has:나도 생각하고 있는 거야	keep	rewrites
 cx:datte-listing:10	ワルだ ワルだって聞いてたけど・	악당이다 악당이라고 들었지만·	keep	rewrites
 cx:datte-listing:10	父親だ父親だっていう前に やることあるだろう。	아버지다 아버지라고 말하기 전에 할 것 있을 것이다.	keep	rewrites
 cx:datte-listing:10	ちょいと 壺だ壺だって言ってっけど この壺のことじゃないのか？	조금 항아리다 항아리라고 말하고 있지만 이 항아리가 아닌 건가?	keep	rewrites
