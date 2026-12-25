@@ -1,0 +1,88 @@
+# 규칙: LEX-8470
+rule	input	expected	kind	layer
+sound:contracted-iku	「あ、商店街に寄ってくんだ？」	lacks:군	fix	sound
+sound:contracted-iku	「あ、俺は本を探してくんで、もう少しいるわ」	has:찾아 가기 때문에	fix	sound
+sound:contracted-iku	「……一緒にやってこう」	has:해 나가자	fix	sound
+sound:contracted-iku	「じゃあ、帰りに買ってこうよ」	has:사 가자	fix	sound
+sound:contracted-iku	≫巻いてこう！	has:감아 가자	fix	sound
+sound:contracted-iku	⚟すごい！難しくなってくんだな。	has:되어 가는	fix	sound
+sound:contracted-iku	これから勉強してくしかない。	has:공부해 갈 수밖에	fix	sound
+sound:contracted-iku	このまま黙ってくつもりだ。	lacks:구두	fix	sound
+sound:contracted-iku	すぐ買ってきます。	has:사 옵니다	keep	sound
+sound:contracted-iku	こうしてこう。	lacks:나가자	keep	sound
+sound:contracted-oru	「バター、出しとかないとね」	has:내 둬야지	fix	sound
+sound:contracted-oru	「あるわけないと思うけど、一応見とくか」	has:봐 둘까	fix	sound
+sound:contracted-oru	もう崩しといたほうがいいな。	has:무너뜨려 두는 편이	fix	sound
+sound:contracted-oru	ちょいと くぎを刺しとくか。	has:박아 둘까	fix	sound
+sound:contracted-oru	ほかに聞いといたほうがいいことあるかな？	has:들어 두는 편이	fix	sound
+sound:contracted-oru	荷物を受けとる。	has:받는다	keep	sound
+sound:contracted-oru	賞をかけとる。	lacks:둔다	keep	sound
+sound:contracted-n	「んじゃ、競争すっか」	has:경쟁할까	fix	sound
+sound:contracted-n	「俺も今日は近接格闘のトレーニングにすっかな」	has:할까	fix	sound
+sound:contracted-n	参ったな…オラ ちょっと負けてっぞ。	has:지고 있어	fix	sound
+sound:contracted-n	あっ ご存じですか？ああ 知ってっぞ。	has:알고 있어	fix	sound
+sound:contracted-n	「おっし、そんじゃお疲れさんっ」	has:좋아	keep	sound
+sound:contracted-n	腹が… すっからかんだ！》	lacks:하니까	keep	sound
+sound:contracted-n	なっかなか22cmは持っていないと思うので	has:좀처럼	keep	sound
+sound:contracted-n	押しかけんだよ。	lacks:않	fix	sound
+sound:contracted-n	なんでそんなに負けんだよ こら！	lacks:않	fix	sound
+sound:contracted-n	おれね よ〜くほめられんだよ。	has:칭찬받아	fix	sound
+sound:contracted-n	殺されんだぞ。	lacks:않	fix	sound
+sound:contracted-n	何で くっつけんのよ。	has:붙이는	fix	sound
+sound:contracted-n	何で条件に入ってないって決めつけんの？	has:단정하는	fix	sound
+sound:contracted-n	「そうだけど……あんた飲めんの？」	has:마실 수 있는 거야	fix	sound
+sound:contracted-n	この人にオーディションされんの？ 俺。	lacks:되지 않	fix	sound
+sound:contracted-n	そうは見えんのか。	has:않	keep	sound
+sound:contracted-n	なぜ来れんのか。	has:없	keep	sound
+sound:contracted-n	それは許せんのだ。	has:없	fix	sound
+sound:contracted-n	本を読んだよ。	has:읽었	keep	sound
+sound:contracted-n	猫が死んだから。	has:죽었	keep	sound
+normalize:contracted-teru	そんなに疑ってるんなら	has:의심하고 있다면	fix	normalize
+normalize:contracted-teru	「いたんなら、声かけてよっ！」	has:있었다면	fix	normalize
+normalize:contracted-teru	「……血が止まったんなら、仕事に戻りなさいよ……」	has:멈추었다면	fix	normalize
+normalize:contracted-teru	怒りの色ってんなら、まだちょっとは理解できるけど……	has:색이라고 한다면	fix	normalize
+normalize:contracted-teru	みんな一生懸命やってんのに	has:하고 있는데	fix	normalize
+normalize:contracted-teru	「知ってんだぞ、今日は応援に行ったことくらい」	has:알고 있	fix	normalize
+normalize:contracted-teru	手 止まってんだけど 新人君？	has:멈추어 있	fix	normalize
+normalize:casual-negative-nee	おい 早くしねえと…。	lacks:죽	fix	normalize
+normalize:casual-negative-nee	下りる気は ねえぞ！》	has:없어	fix	normalize
+normalize:casual-negative-nee	空島は もう いねえんだ。	has:없다	fix	normalize
+normalize:casual-negative-nee	決着つけねえと… ダメだな こりゃ。	has:않으면	fix	normalize
+normalize:casual-negative-nee	くそっ！ びくともしねぇ。	has:하지 않는다	fix	normalize
+normalize:casual-negative-nee	私はねえ、思うんだ。	lacks:없	keep	normalize
+normalize:casual-negative-nee	「死ねえ！」	lacks:않	keep	normalize
+normalize:slurred-spelling	「こんだけ広いんだから、もう何でもできるよな」	has:이만큼	fix	normalize
+normalize:slurred-spelling	「座ってるよ。そんだけだ」	has:그것뿐	fix	normalize
+normalize:slurred-spelling	「んだよ、その顔」	has:뭐야	fix	normalize
+normalize:slurred-spelling	「んじゃーね」	has:그럼	fix	normalize
+normalize:slurred-spelling	「うはっ、余計なこと言わなきゃよかった」	has:하지 않았더라면	fix	normalize
+normalize:slurred-spelling	でっか！ うわっ！	has:커!	fix	normalize
+normalize:slurred-spelling	そこ段差でっかい。	lacks:커!	keep	normalize
+normalize:kana-name-before-honorific	物価がどんどん上がっていくんだ。	has:점점 올라	fix	normalize
+normalize:kana-name-before-honorific	噂が広がっていくんです。	lacks:군	fix	normalize
+normalize:contracted-te-iku	階段を駆け上がってくんだなあ。	has:뛰어 올라가	fix	normalize
+normalize:quote-tten	できねえってんなら帰れ。	has:할 수 없다고	fix	normalize
+normalize:quote-tten	高いってんなら買うな。	has:비싸다고	fix	normalize
+normalize:quote-tten	行くってんなら俺も行く。	has:간다고	fix	normalize
+normalize:quote-tten	頑張ってんなら応援する。	has:노력하고 있다면	fix	normalize
+normalize:contracted-teru	まんてんだぞ。	has:만점	keep	normalize
+normalize:contracted-teru	げんてんなら。	has:감점	keep	normalize
+normalize:contracted-teru	りてんだな。	has:이점	keep	normalize
+normalize:contracted-n-nara	さいだんなら。	has:재단	keep	normalize
+normalize:contracted-te-oru	あと言っとくけど。	has:말해두는데	keep	normalize
+normalize:slurred-spelling	初めてなんでも怖い。	has:뭐든	keep	normalize
+normalize:slurred-spelling	ざるをえらぶ。	has:바구니	keep	normalize
+normalize:slurred-spelling	声がすんだあとは静かだ。	lacks:들린다	keep	normalize
+normalize:kansai-nen	これでええねんな。	has:되는구나	fix	normalize
+normalize:kansai-nen	入れといたらええねんな。	has:넣어 두면 좋	fix	normalize
+normalize:contracted-n-na	もう寝んな。	has:자지 마	keep	normalize
+dict:w:45474	骨折れてるんだぞ。	has:뼈가 부러져	fix	words
+dict:w:45474	骨折しました。	has:골절	keep	words
+normalize:quote-tten	できねえってんなら考えがあるぞ。	has:말한다면 생각이	fix	normalize
+normalize:contracted-n-nara	行ったんなら教えて。	has:갔다면	fix	normalize
+normalize:contracted-n-nara	読んでんなら。	has:읽고 있다면	fix	normalize
+normalize:contracted-teru	きょてんです。	has:거점	fix	normalize
+normalize:kansai-nen	そうやねんな。	has:그렇구나	keep	normalize
+normalize:contracted-teru	惜しんでんだろ？	has:아끼는	keep	normalize
+normalize:contracted-teru	食べちゃってんなら仕方ない。	has:먹어버렸	keep	normalize
+normalize:quote-tten	入ってんなら出ろ。	has:들어가 있다면	fix	normalize

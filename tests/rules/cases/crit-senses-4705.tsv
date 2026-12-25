@@ -21,7 +21,7 @@ cx:notice-words-1:108	第六十一駆逐隊を編成、艦隊の殿として戦�
 cx:notice-words-1:108	殿を務めるのじゃ！	전을 맡는 게야!	keep	rewrites
 dict:w:33200	完全にネタメニューだ。	완전히 웃기려고 만든 메뉴다.	fix	lookup
 dict:w:33201	「おわっ、近すぎだ！　加減しろって！」	「와, 너무 가깝다! 적당히 하라고!」	fix	lookup
-dict:w:33202	“恋むすび”を買いに来てんだぞ	“사랑의 매듭”을 구매래라고 다	fix	lookup
+dict:w:33202	“恋むすび”を買いに来てんだぞ	“사랑의 매듭”을 사러 오고 있는 거야	fix	lookup
 dict:w:33204	…将来、役に立たないのは承知で。	…장래, 쓸모없는 것은 알면서.	fix	lookup
 lex:shouchi	承知です。	알겠습니다.	fix	words
 lex:shouchi	承知の上で頼んでいる	알면서도 부탁하고 있다	fix	defaults

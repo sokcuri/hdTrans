@@ -1,0 +1,53 @@
+# 규칙: LEX-8471
+rule	input	expected	kind	layer
+constraint:function-word-cut	曇りもしくは雨でしょう。	has:혹은	fix	lookup
+constraint:function-word-cut	実際に何をやったのかもしくは政権の立場をどう考えるのか	has:했는지 혹은	fix	lookup
+constraint:function-word-cut	雨もしくは曇りでしょう。	has:비 혹은 흐림	keep	lookup
+constraint:function-word-cut	皇居前、ご覧いただくとこんな感じです。	has:보시면 이런	fix	lookup
+constraint:function-word-cut	これだけ降るとこんなイメージ。	has:내리면 이런	fix	lookup
+constraint:function-word-cut	１５度っていうとこれ、１１月並みなんですよ。	has:하면 이것	fix	lookup
+constraint:function-word-cut	たびたび登場しこれを体験するのも	has:등장해 이것을	fix	lookup
+constraint:function-word-cut	なんかもしかしたら この下とかに。	has:왠지 혹시	fix	lookup
+constraint:function-word-cut	「あれ？　そっちの人ってもしかして……」	has:혹시	fix	lookup
+constraint:function-word-cut	「待機じゃないわよ！　切り札としてもしもの時に備えてたのよ！」	has:카드로서 만약의	fix	lookup
+constraint:function-word-cut	「いやしかし……酷い状況のようですな」	has:아니 하지만	fix	lookup
+constraint:function-word-cut	< ぷにぷにもなかなか楽しかった>	has:꽤 즐거웠다	fix	lookup
+constraint:function-word-cut	ゼロとはいえないというなかなか難しい状況になる	has:꽤 어려운	fix	lookup
+constraint:function-word-cut	どうしようとりあえず歩きだしちゃったけど	has:우선 걷기	fix	lookup
+constraint:function-word-cut	＜ この膨大な組み合わせをいったい どう攻略するのか？＞	has:도대체	fix	lookup
+constraint:function-word-cut	しめっちゃ寒いし。	has:엄청	fix	lookup
+constraint:function-word-cut	どいつもこいつも困ったものだな。	lacks:언제나	keep	lookup
+constraint:function-word-cut	そしてひとたび事が起これば、大樹は倒れるでしょう	has:일어나면	keep	lookup
+constraint:function-word-cut	今日しかしないからね。	lacks:하지만	keep	lookup
+constraint:function-word-cut	ここがいいとこだ。	has:좋은 데	keep	lookup
+constraint:yara-before-negative	今日やらなければいけない理由がある。	has:오늘 해야 하는	fix	lookup
+constraint:yara-before-negative	ＳＮＳやらないしね。	has:하지 않	fix	lookup
+constraint:yara-before-negative	あと ２〜３回やらないと。	has:해야	fix	lookup
+constraint:yara-before-negative	「本当なら、わたしがやらないといけない気がするんだけど」	has:내가 해야	fix	lookup
+constraint:yara-before-negative	学校やら会社やらで忙しい。	has:학교든지 회사든지	keep	lookup
+normalize:slurred-spelling	ちょっと入ってみましょうか。せっかくなんで。	has:모처럼이므로	fix	normalize
+normalize:slurred-spelling	熱々グルメってことなんで。	lacks:왜	fix	normalize
+normalize:slurred-spelling	リーグ戦が行われるのは初めてなんです。	has:처음입니다	keep	normalize
+dict:jisjk:268354	続いて訪れたのは 道の駅のいちばん奥にある	has:이어서 방문한	fix	local
+dict:jisjk:268354	<続いて濃厚でスパイシーな若鶏から揚げは>	has:이어서	fix	local
+dict:jisjk:268354	続いて２人目は左から右へ	has:이어서	keep	local
+dict:jisjk:268354	雨が続いて困る。	has:계속	keep	local
+constraint:function-word-cut	わたしかしら。	has:나일까	keep	lookup
+constraint:function-word-cut	だいこんなら好き。	has:무라면	keep	lookup
+constraint:function-word-cut	おとこのままでいい。	has:남자	keep	lookup
+constraint:function-word-cut	どういったいみですか。	has:어떤 의미	keep	lookup
+constraint:function-word-cut	何か つてない？	has:뭔가	keep	lookup
+constraint:noun-before-nanda	そんな感じなんだ。	has:그런 느낌이야	fix	lookup
+constraint:noun-before-nanda	今日は煮付けなんだ。	has:조림이야	fix	lookup
+constraint:noun-before-nanda	待ち合わせなんだ。	has:약속이야	fix	lookup
+constraint:noun-before-nanda	みんなの憧れなんだ。	lacks:않	fix	lookup
+constraint:noun-before-nanda	何も食べなんだ。	has:먹지 않았다	keep	lookup
+constraint:noun-before-nanda	どうしてそんなに馬鹿なんだ。	has:바보같	keep	lookup
+dict:jisjk:268354	続いていきますよ。	has:계속	keep	local
+constraint:noun-before-nanda	好きに使いすぎなんだよ！	has:마음대로 너무 써	keep	lookup
+constraint:de-before-nanda	学校でなんだ。	lacks:않	fix	lookup
+constraint:de-before-nanda	水がでなんだ。	has:나오지 않았다	keep	lookup
+constraint:de-before-nanda	誰もでなんだ。	has:나오지 않았다	keep	lookup
+dict:jisjk:264174	できないと言うなら考えがある。	has:말한다면 생각이	fix	local
+dict:jisjk:264174	彼が言う考えはいい。	has:말하는 생각	keep	local
+constraint:function-word-cut	どんなとこのまま	has:어떤 곳	keep	lookup

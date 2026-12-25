@@ -1,0 +1,35 @@
+# 규칙: GRM-8474
+rule	input	expected	kind	layer
+segmentation:final-predicate	飛び出るかと思いました ホントに何が	has:알았습니다 정말로	fix	segment
+segmentation:final-predicate	わかりました ご案内します。	has:알겠습니다 안내	fix	segment
+segmentation:final-predicate	１回 寄せます 具材。	has:댑니다 재료	fix	segment
+segmentation:final-predicate	＜ およそ280本が通りを埋め尽くします 絶景！	has:메웁니다 절경	fix	segment
+segmentation:final-predicate	あの回は ホンマだいぶ反省しました われわれは。	has:반성했습니다 우리	fix	segment
+segmentation:final-predicate	ハトシは…。違います はい。	has:아닙니다 네	fix	segment
+segmentation:final-predicate	地面を見てる はい	has:보고 있다 네	fix	segment
+segmentation:final-predicate	わかった ご苦労。	has:알았다 수고	fix	segment
+segmentation:final-predicate	グイっといきたい でもダメです。	has:싶다 하지만	fix	segment
+segmentation:final-predicate	すごい でも 決断ですよね	has:하지만	fix	segment
+segmentation:final-predicate	わかった こと。	lacks:알았다	keep	segment
+segmentation:final-predicate	行きます から。	lacks:부터	keep	segment
+segmentation:final-predicate	野菜炒めなんだ あれ。	has:저것	keep	segment
+segmentation:final-predicate	勉強会だ ミーティングだって 毎日どっか行ってる	has:스터디 그룹이니	keep	segment
+segmentation:final-predicate	夜の東京に集まった サンタさん。	has:모인	keep	segment
+segmentation:final-predicate	降水量が少ない 乾燥した土地。	has:적은	keep	segment
+segmentation:final-predicate	並んだ 店。	lacks:거야	keep	segment
+segmentation:final-predicate	私は まだ 行かない。	has:아직 가지	keep	segment
+segmentation:final-predicate	出す でも後で。	has:하지만	fix	segment
+segmentation:final-predicate	早く でも静かに。	lacks:빠르다	keep	segment
+cx:caption-fixes-1:121	見てる もう。	has:보고 있다 이제	fix	rewrites
+cx:caption-fixes-1:121	見てる 人が多い。	has:보고 있는 사람	keep	rewrites
+cx:caption-fixes-1:121	たくさんの人が 興味を持ってきてる 感じがします。	has:가져오고 있는 느낌	keep	rewrites
+segmentation:final-predicate	無論だ じゃねえよ！	has:물론이다가 아니	keep	segment
+segmentation:final-predicate	良かった 点。	has:좋았던 점	keep	segment
+segmentation:final-predicate	ものすごい やっぱり ショックで。	lacks:대단하다	keep	segment
+segmentation:final-predicate	太ったそうです だって。	lacks:그치만	keep	segment
+segmentation:final-predicate	行きます だって寒い。	has:그치만	fix	segment
+segmentation:final-predicate	どこが すてきなんだ 今の話。	lacks:멋지다	keep	segment
+segmentation:final-predicate	こちらにあります 白い粉は全部入れます。	has:있는 흰 가루	keep	segment
+segmentation:final-predicate	大根は切ってあります 皮は残します。	has:두었습니다	fix	segment
+segmentation:final-predicate	電話が来ました 店長が。	has:왔습니다	fix	segment
+segmentation:final-predicate	すごかったです 青 赤。	has:파랑 빨강	keep	segment

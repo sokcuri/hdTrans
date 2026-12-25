@@ -1,0 +1,40 @@
+# 규칙: GRM-8472, GRM-8473
+rule	input	expected	kind	layer
+cx:way-denied:5	否定のしようもない。	has:부정할 수도 없다	fix	rewrites
+cx:way-denied:5	しようもない話だ。	lacks:할 수도	keep	rewrites
+cx:way-denied:6	否定のしようがない。	has:부정할 수가 없다	fix	rewrites
+cx:way-denied:6	しようがないな。	lacks:할 수가	keep	rewrites
+cx:way-denied:7	これは否定のしようのない人間の事実である。	has:부정할 수가 없는	fix	rewrites
+cx:way-denied:7	否定をしようとしない。	has:하려고	keep	rewrites
+cx:way-denied:8	説明のしようがありません。	has:설명할 방법이 없습니다	fix	rewrites
+cx:way-denied:8	直しようがありません。	has:고칠 수가 없습니다	keep	rewrites
+cx:way-denied:10	不思議な話だが、今となっては確かめようもない。	has:확인할 수도 없다	fix	rewrites
+cx:way-denied:10	確かめようのない将来を盾に	has:확인할 수가 없는	fix	rewrites
+cx:way-denied:10	「やれるだけのことはやった。世の中には避けようのないことはあるんだ」	has:피할 수가 없는	fix	rewrites
+cx:way-denied:10	疑いようのない証拠だ。	has:의심할 수가 없는	fix	rewrites
+cx:way-denied:10	見ようものなら大変だ。	has:보았다가는	keep	rewrites
+cx:way-denied:10	見ようともしなかった。	has:보려고도	keep	rewrites
+cx:way-denied:20	見ようによっては美人だ。	has:보는 방식에 따라서는	fix	rewrites
+cx:way-denied:20	見ようによく似た人。	lacks:방식	keep	rewrites
+cx:way-denied:30	言いようのない不安を感じた。	has:말할 수가 없는	fix	rewrites
+cx:way-denied:30	その言いようはひどい。	has:표현	keep	rewrites
+cx:way-denied:40	いいようのない怒り	has:말할 수가 없는	fix	rewrites
+cx:way-denied:40	いいようにしてくれ。	lacks:말할 수	keep	rewrites
+cx:way-denied:50	どうしようもなく好きだ。	has:어쩔 수 없이	fix	rewrites
+cx:way-denied:50	どうしようもなくなった。	has:어쩔 수 없게	keep	rewrites
+cx:double-negative:10	できないことはないですが。	has:아닙니다만	fix	rewrites
+cx:double-negative:10	「行けないことはないだろう」	has:아닐	fix	rewrites
+cx:double-negative:10	まぁ ないことは ないよ。	has:아니야	fix	rewrites
+cx:double-negative:10	負けることはないだろう。	has:없을	keep	rewrites
+cx:double-negative:20	寒くなくはない。	has:춥지 않지는 않다	fix	rewrites
+cx:double-negative:20	興味がなくはない。	has:없지는 않다	keep	rewrites
+normalize:contracted-negative	「彼らを失うわけにいかない」	has:잃을 수는 없	fix	normalize
+normalize:contracted-negative	いかないわけにいかないですね。	has:가지 않을 수는 없	fix	normalize
+normalize:contracted-negative	そういうわけにもいかない。	lacks:수는	keep	normalize
+normalize:contracted-negative	「非科学的と言わざるを得ません」	has:않을 수 없	fix	normalize
+normalize:contracted-negative	認めざるをえません。	has:인정하지 않을 수 없습니다	fix	normalize
+normalize:contracted-negative	「信じられんと思うけど、こいつはマジだ」	has:믿을 수 없다고	fix	normalize
+normalize:contracted-negative	信じられると思う。	has:믿을 수 있다고	keep	normalize
+cx:double-negative:10	この私にできないことはありません！	has:없습니다	keep	rewrites
+cx:double-negative:10	私にできないことはないです。	has:없습니다	keep	rewrites
+cx:way-denied:10	避けようもありません。	has:피할 수도 없습니다	fix	rewrites

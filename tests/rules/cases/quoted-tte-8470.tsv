@@ -1,0 +1,45 @@
+# 규칙: GRM-8470, GRM-8471
+rule	input	expected	kind	layer
+normalize:quoted-particle-tte	≫そういうことするんだ巨人はって思いました。	lacks:붙이	fix	normalize
+normalize:quoted-particle-tte	…追い付いてこいよって感じだ。	has:와라는 느낌	fix	normalize
+normalize:quoted-particle-tte	「まずは友達から始めようかなって思ってるけど……」	has:시작할까라고 생각	fix	normalize
+normalize:quoted-particle-tte	「部室に行ってみようかなって思ってるけど」	has:볼까라고 생각	fix	normalize
+normalize:quoted-particle-tte	おいしいんだろうなって思う。	has:맛있겠지라고 생각	fix	normalize
+normalize:quoted-particle-tte	今にもつながる問題に残ってるんだなって思いました。	lacks:되고	fix	normalize
+normalize:quoted-particle-tte	「みんな、ちゃんとしてるなって思って……」	has:하고 있다고 생각	fix	normalize
+normalize:quoted-particle-tte	多分ないと思ったんで。 だけど そこでちょっと何かが足りないなって思って。	has:부족하다고 생각	fix	normalize
+normalize:quoted-particle-tte	ものまねを こう 必要として頂けるのかなっていう。	lacks:되어	fix	normalize
+normalize:quoted-particle-tte	次もやってよって言ってくれてそれがすごくモチベーションに	lacks:따라	fix	normalize
+normalize:quoted-particle-tte	「半分はって言ってるじゃん！」	has:반은이라고	fix	normalize
+normalize:quoted-particle-tte	どうなっていったのか見ていきますけれども	has:어떻게 되어	keep	normalize
+normalize:quoted-particle-tte	大きくなって思ったことがある。	has:커지고	keep	normalize
+normalize:quoted-particle-tte	場所によって感じ方が違う。	lacks:라는 느낌	keep	normalize
+normalize:quoted-particle-tte	ちょっと入りたくないなっていう気持ちがありますけど	has:않다라는 기분	keep	normalize
+cx:act-judged:10	「膨らみを確認するって本当ですか？　そ、その目的は一体……」	has:확인한다는 건 정말	fix	rewrites
+cx:act-judged:10	「口で言うのは簡単だけど、新しいイベントを作るって大変なことだよね」	has:만든다는 건 큰일	fix	rewrites
+cx:act-judged:10	せりふを言うって本当に難しいんですよ。	has:말한다는 건 정말	fix	rewrites
+cx:act-judged:10	ちぎるっていいますけど	lacks:는 건	keep	rewrites
+cx:act-judged:10	行くってうるさいんだ。	lacks:는 건	keep	rewrites
+cx:lc-quote-adnominal:20	「安心しきってるって顔だな」	has:있다는 얼굴	fix	rewrites
+cx:lc-quote-adnominal:20	リラックスしようって時に来客か。	has:릴렉스하자는 때	fix	rewrites
+cx:lc-quote-adnominal:20	「そうやって、モテモテになって浮気しようって魂胆ね？」	has:바람피자는 속셈	fix	rewrites
+cx:lc-quote-adnominal:50	≪そうねぇ……その場合、本人の意志でいなくなったって可能性が高いかなぁ≫	has:없어졌다는 가능성	fix	rewrites
+cx:lc-quote-adnominal:20	走るって顔に書いてある。	lacks:된다	keep	rewrites
+cx:tte-quote:25	「皇太子の満足度って意味で、案も考慮に入れた方がいいと思います」	has:만족도라는 의미로	fix	rewrites
+cx:tte-quote:25	「余り物って意味」	has:여분이라는 의미	fix	rewrites
+cx:tte-quote:25	人生って意味があるの？	has:인생은	keep	rewrites
+cx:act-judged:10	帰るって簡単に言うけど。	has:돌아간다고	keep	rewrites
+cx:act-judged:10	来るって本当に言ってた。	has:온다고	keep	rewrites
+cx:act-judged:10	彼が来るって嬉しそうだった。	has:온다고	keep	rewrites
+normalize:quoted-particle-tte	むだづかいしちゃ だめだよっていわれましたが➡	has:말을 들었	keep	normalize
+normalize:quoted-particle-tte	絶対捨てるなって言うの。	has:버리지 말라고	keep	normalize
+normalize:quoted-particle-tte	慌てるなって言われた。	has:당황하지 말라	keep	normalize
+normalize:quoted-particle-tte	泣いてるなって思った。	has:울고 있다고	fix	normalize
+normalize:quoted-particle-tte	誰かいるなって感じた。	has:있다고	fix	normalize
+normalize:quoted-particle-tte	力があるんだなっていうのは分かる。	has:있는구나라는	keep	normalize
+normalize:quoted-particle-tte	いけたかなっていう感じだ。	lacks:되어	fix	normalize
+normalize:quoted-particle-tte	願いがかなって思う。	has:이루어	keep	normalize
+normalize:quoted-particle-tte	こだわって思う。	lacks:라고	keep	normalize
+normalize:quoted-particle-tte	お越しくださって感じた。	has:주시	keep	normalize
+cx:act-judged:10	潰れるって大変な噂だ。	has:무너진다고	keep	rewrites
+normalize:quoted-particle-tte	…のかなって感じ。	has:하고 느낌	keep	normalize

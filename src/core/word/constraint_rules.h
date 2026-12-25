@@ -149,6 +149,8 @@ enum class ConstraintContext : uint8_t {
                         // with a one-kana particle of particle.split-lead, and the kana after that particle
                         // start a dictionary word of two characters or more that goes on past the word's
                         // end (刺身|にわ|さび: に + わさび, not 庭 + さび)
+    CutsFunctionWord,   // a member of segment.function-word starts inside the word, after a shorter word of the
+                        // list, and reaches past its end (しめ|っちゃ: し + めっちゃ)
 };
 
 // The senses a rule rejects.
@@ -186,6 +188,8 @@ enum class ConstraintReject : uint8_t {
     // The verb senses (M) of the word and of the shorter words it starts with, when a sense
     // of the word that is no verb remains.
     Verbs,
+    // The same for the senses of a verb alone, not of an adjective or an adjectival noun (感じなんだ; not 馬鹿なんだ).
+    ActionVerbs,
     // Every verb sense (M) of the word, even when no other sense remains: the text falls back to the
     // shorter words or the reading of its characters.
     AllVerbs,
@@ -210,6 +214,13 @@ struct ConstraintRule {
     std::string_view target;  // ConstraintReject::OtherTargets and Target only
     std::string_view follows = {};  // the contexts that end in BeforeListed, and BeforeListedOrAfterObject, only
 };
+
+// Whether after starts with a member of segment.function-word, which any ending may stand before.
+bool BeforeFunctionWord(std::string_view after);
+
+// Whether a member of segment.function-word starts at from in text and reaches past its end into after, the text that
+// follows: an ending or a word that ends there cuts it (曇り|も|しくは for もしくは; spec LEX-8471).
+bool CutsFunctionWord(std::string_view text, std::size_t from, std::string_view after);
 
 // In table order; each rule runs on the candidates the earlier ones left.
 std::span<const ConstraintRule> ConstraintRules();

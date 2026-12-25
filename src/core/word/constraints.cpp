@@ -1,5 +1,7 @@
 // The constraint rules and the pass that applies them to the candidates of a lookup.
 #include <algorithm>
+#include <array>
+#include <bit>
 #include <cstddef>
 #include <optional>
 #include <span>
@@ -9,6 +11,7 @@
 
 #include "core/dict/char_readings.h"
 #include "core/dict/classes.h"
+#include "core/dict/pair_filter.h"
 #include "core/text/hangul.h"
 #include "core/text/kana.h"
 #include "core/text/unicode.h"
@@ -125,6 +128,9 @@ constexpr ConstraintRule kRules[] = {
     {"de-before-final-na", ConstraintWord::Source, "で", ConstraintContext::AfterNounBeforeListed, ConstraintReject::Target,
      "명사 뒤, 끝에 남은 な, なぁ, なあ, なー 앞의 で는 出る의 어간이 아니라 조사나 だ의 で와 종조사 な (学校でな、 학교 나오는 거야 → 학교에서, 管轄外でな。 관할 밖이라서). に, を 따위나 부사 뒤는 出な (そとにでな！ 밖에 나와)", "나&AH@",
      "な$|なぁ$|なあ$|なー$|な、|な，|な。|な！|な？|な!|な?|な…|な‥|な」|な』|な）|なぁ、|なぁ。|なぁ！|なぁ？|なぁ…|なぁ」|なあ、|なあ！|なあ？|なー、|なー！|なー？|なー…"},
+    {"de-before-nanda", ConstraintWord::Source, "で", ConstraintContext::AfterNounBeforeListed, ConstraintReject::Verbs,
+     "명사 뒤, なんだ 앞의 で는 出る의 옛 부정이 아니라 조사다 (学校でなんだ。 학교 나오지 않았다 → 학교에서 뭐야). 水が, 誰も 뒤는 그대로", {},
+     "なんだ"},
     {"nihama-before-marude", ConstraintWord::Source, "にはま", ConstraintContext::BeforeMarude, ConstraintReject::Word,
      "るで, るっきり 앞의 にはま는 はまる가 아니라 には와 まるで, まるっきり (その顔にはまるで 그 얼굴에 빠지는 것으로 → 그 얼굴에는 전혀). はまるでしょう는 그대로", {}},
     {"de-before-desu", ConstraintWord::EndsInDe, "", ConstraintContext::BeforeDesu, ConstraintReject::Word,
@@ -343,6 +349,16 @@ constexpr ConstraintRule kRules[] = {
     {"shiteo-before-kunnasai", ConstraintWord::EndsInSource, "てお", ConstraintContext::BeforeListed, ConstraintReject::Word,
      "くんなさ, くれなさ 앞에서 てお로 끝나는 말은 ておく가 아니라 て형과 おくんなさい, おくれなさい (勘弁しておくんなさい 용서해 두는 해 → 용서해 주세요)", {},
      "くんなさ|くれなさ"},
+    {"noun-before-nanda", ConstraintWord::WithKanji, "", ConstraintContext::BeforeListed, ConstraintReject::ActionVerbs,
+     "명사이기도 한 1단 동사 어간 뒤의 なんだ는 옛 부정 과거가 아니라 설명의 なんだ다 (そんな感じなんだ 그런 느낌이야; 食べなんだ, 知らなんだ는 그대로)", {},
+     "なんだ"},
+    {"function-word-cut", ConstraintWord::Any, "", ConstraintContext::CutsFunctionWord, ConstraintReject::Word,
+     "낱말 안에서 segment.function-word의 말이 시작해 낱말 끝을 넘으면, 그 앞까지의 더 짧은 낱말이 있을 때 쓰지 않음 (しめっちゃ寒い 습기차면 춥다 → 엄청 춥다)", {}},
+    {"yara-before-negative", ConstraintWord::Source, "やら", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "부정 앞의 やら는 조사가 아니라 やる다 (今日やらなければ 오늘이든지 없으면 → 오늘 하지 않으면)", {}, "なけ|ない|なかっ|なきゃ|なくちゃ|なくて|なアカン|なあかん|ねば|ずに"},
+    {"ya-before-ra-negative", ConstraintWord::Source, "や", ConstraintContext::BeforeListed, ConstraintReject::NonVerbs,
+     "ら와 부정 앞의 や는 조사가 아니라 やる의 어간이다 (今日やらなければ 오늘 하지 않으면)", {},
+     "らなけ|らない|らなかっ|らなきゃ|らなくちゃ|らなくて|らなアカン|らなあかん|らねば|らずに"},
 };
 
 // The numerals that start a quantity (つい三時間前, つい3日前, つい数分前).
@@ -795,6 +811,11 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
     case ConstraintContext::BeforeListed:
     case ConstraintContext::BeforeListedOrAfterObject:
     case ConstraintContext::AfterNounBeforeListed:  // and Worker::NotAfterNoun, in ApplyConstraints
+        // も marks what comes out (誰もでなんだ), but for a noun in kana that ends in it (こども).
+        if (rule.context == ConstraintContext::AfterNounBeforeListed && lead.Text().ends_with("も") && lead.Text().size() > std::string_view("も").size() &&
+            text::IsKanji(text::DecodeRune(LastChar(lead.Text().substr(0, lead.Text().size() - std::string_view("も").size()))).cp)) {
+            return false;
+        }
         for (std::string_view rest = rule.follows; !rest.empty();) {
             const std::size_t bar = rest.find('|');
             const std::string_view follow = rest.substr(0, bar);
@@ -833,6 +854,23 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
         return dict::StartsWithMember(HDTRANS_CLASS("name.common-after"), after) == 0 && !HonorificAt(after, false) &&
                (dict::EndsWithMember(HDTRANS_CLASS("name.word-before"), lead.Text()) == 0 ||
                 dict::EndsWithMember(HDTRANS_CLASS("name.word-before-not"), lead.Text()) > 0);
+    case ConstraintContext::CutsFunctionWord: {
+        for (std::size_t k = FirstChar(source).size(); k < source.size(); k += FirstChar(source.substr(k)).size()) {
+            if (!CutsFunctionWord(source, k, after)) continue;
+            if (dict::StartsWithMember(HDTRANS_CLASS("segment.function-word"), source) > 0) return false;
+            const std::string_view head = source.substr(0, k);
+            if (dict::InClass(HDTRANS_CLASS("adverb.manner-of-saying"), head)) continue;
+            // A noun is cut only after a particle that a word stands before (降る|とこ|んな; not わたし|かしら, だいこん|など),
+            // and not after an attributive な, which takes the noun (どんなとこ|のまま).
+            const bool noun = std::any_of(list.begin(), list.end(), [&](const dict::Candidate& c) {
+                return c.codes != nullptr && c.source == source && c.codes->part.TagIn("NI");
+            });
+            const bool afterWord = !lead.Text().empty() && !lead.Text().ends_with("な") && text::IsLetter(text::DecodeRune(LastChar(lead.Text())).cp);
+            if (noun && !(afterWord && dict::InClass(HDTRANS_CLASS("particle.before-function-word"), head))) continue;
+            if (std::any_of(list.begin(), list.end(), [&](const dict::Candidate& c) { return c.codes != nullptr && c.source == head; })) return true;
+        }
+        return false;
+    }
     case ConstraintContext::NotAfterNoun:  // Worker::NotAfterNoun, which looks the word before up
     case ConstraintContext::ParticleSplit:  // Worker::ParticleSplit, which looks the longer word up
         return false;
@@ -1124,6 +1162,36 @@ CuedReading CuedName(const dict::Snapshot& snapshot, const std::vector<dict::Can
 
 std::span<const ConstraintRule> ConstraintRules() { return kRules; }
 
+// The places where a member of segment.function-word may start.
+static const dict::PairFilter& FunctionWords() {
+    static const dict::PairFilter filter = [] {
+        dict::PairFilter f;
+        for (const std::string_view m : dict::ClassMembers(HDTRANS_CLASS("segment.function-word"))) f.Add(m);
+        return f;
+    }();
+    return filter;
+}
+
+bool BeforeFunctionWord(std::string_view after) {
+    return FunctionWords().May(after) && dict::StartsWithMember(HDTRANS_CLASS("segment.function-word"), after) > 0 &&
+           dict::StartsWithMember(HDTRANS_CLASS("segment.function-word-not"), after) == 0;
+}
+
+bool CutsFunctionWord(std::string_view text, std::size_t from, std::string_view after) {
+    // No member is longer than kLongest, so a tail that long is not cut, nor is one of a character that is no kana.
+    constexpr std::size_t kLongest = 24, kKana = 3;
+    const std::string_view tail = text.substr(from);
+    if (after.size() < kKana || tail.size() < kKana || tail.size() >= kLongest || tail[0] != '\xE3') return false;
+    if (tail.size() > kKana && !FunctionWords().May(tail)) return false;
+    char buffer[2 * kLongest];
+    const std::size_t more = std::min(after.size(), kLongest);
+    std::copy(tail.begin(), tail.end(), buffer);
+    std::copy(after.begin(), after.begin() + static_cast<std::ptrdiff_t>(more), buffer + tail.size());
+    const std::string_view query(buffer, tail.size() + more);
+    if (!FunctionWords().May(query)) return false;
+    return dict::StartsWithMember(HDTRANS_CLASS("segment.function-word"), query) > tail.size() && BeforeFunctionWord(query);
+}
+
 bool SuruFormAfterShi(std::string_view after) {
     // した, but not たくさん: the past ends there or a particle or mark follows it.
     if (after.starts_with("たくさん")) return false;
@@ -1259,6 +1327,36 @@ bool Worker::CounterCutsWord(std::string_view source, std::string_view query, co
     return false;
 }
 
+// Whether a member of segment.function-word may start inside one of the sources of list, which start query.
+static bool HoldsFunctionWord(std::string_view query, const std::vector<dict::Candidate>& list) {
+    std::size_t longest = 0;
+    for (const dict::Candidate& c : list) longest = std::max(longest, c.source.size());
+    longest = std::min(longest, query.size());
+    for (std::size_t k = FirstChar(query).size(); k < longest; k += FirstChar(query.substr(k)).size()) {
+        if (query[k] == '\xE3' && FunctionWords().May(query.substr(k))) return true;
+    }
+    return false;
+}
+
+// The rules that may fit a query, by the last byte of its first character: every rule but those whose source starts with
+// a character of another last byte. A query shorter than a kana takes all of them.
+using RuleSet = std::array<uint64_t, (std::size(kRules) + 63) / 64>;
+static const RuleSet& RulesFor(std::string_view query) {
+    constexpr std::size_t kLast = 64, kKana = 3;
+    static const std::array<RuleSet, kLast + 1> table = [] {
+        std::array<RuleSet, kLast + 1> t{};
+        for (std::size_t r = 0; r < std::size(kRules); r++) {
+            const ConstraintRule& rule = kRules[r];
+            const bool one = rule.word == ConstraintWord::Source && rule.source.size() >= kKana;
+            for (std::size_t last = 0; last <= kLast; last++) {
+                if (!one || last == kLast || last == (static_cast<unsigned char>(rule.source[kKana - 1]) & (kLast - 1))) t[last][r / 64] |= uint64_t{1} << (r % 64);
+            }
+        }
+        return t;
+    }();
+    return table[query.size() < kKana ? kLast : static_cast<unsigned char>(query[kKana - 1]) & (kLast - 1)];
+}
+
 // Text path, mode 0. For each rule and each source of the candidates that the rule's word
 // and context fit, the rejected candidates leave the list; a name made from a person
 // reading takes the place of the first of them.
@@ -1304,12 +1402,15 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
         const std::string_view rest = From(query, static_cast<long>(c.source.size()));
         if (rest.starts_with("て") || rest.starts_with("って")) unfit &= ~kTeStem;
     }
-    for (const ConstraintRule& rule : kRules) {
+    const RuleSet& rules = RulesFor(query);
+    for (std::size_t w = 0; w < rules.size(); w++) for (uint64_t bits = rules[w]; bits != 0; bits &= bits - 1) {
+        const ConstraintRule& rule = kRules[w * 64 + static_cast<std::size_t>(std::countr_zero(bits))];
         // Every candidate source is a prefix of the query, so a rule's source can only match one then.
         if (rule.word == ConstraintWord::Source && !StartsLike(query, rule.source)) continue;
         const uint32_t kind = KindAlone(rule.word) ? uint32_t{1} << static_cast<unsigned>(rule.word) : 0;
         if ((unfit & kind) != 0) continue;
         if (!kun && rule.context == ConstraintContext::BeforeKunOfName) continue;
+        if (rule.context == ConstraintContext::CutsFunctionWord && !HoldsFunctionWord(query, list)) continue;
         bool fits = false;
         std::size_t i = 0;
         while (i < list.size()) {
@@ -1320,6 +1421,12 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
                 continue;
             }
             fits = true;
+            // Most words with a kanji have no なんだ after them.
+            if (rule.reject == ConstraintReject::ActionVerbs &&
+                !(query.size() > source.size() ? query.substr(source.size()) : std::string_view(following)).starts_with(rule.follows)) {
+                i++;
+                continue;
+            }
             const bool first = std::none_of(list.begin(), list.begin() + static_cast<std::ptrdiff_t>(i),
                                             [&](const dict::Candidate& c) { return c.source == source; });
             const std::string_view after = query.size() > source.size() ? From(query, static_cast<long>(source.size()))
@@ -1338,8 +1445,8 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
                      ? !ContextFits(rule, list, source, after, before, previous, adjacent, preceding, lead) ||
                            TeAspectAt(after.substr(std::string_view("って").size()))
                  : rule.context == ConstraintContext::AfterNounBeforeListed
-                     ? !AfterNoun(lead.Text()) ||
-                           !ContextFits(rule, list, source, after, before, previous, adjacent, preceding, lead)
+                     ? !ContextFits(rule, list, source, after, before, previous, adjacent, preceding, lead) ||
+                           !AfterNoun(lead.Text())
                  : !ContextFits(rule, list, source, after, before, previous, adjacent, preceding, lead))) {
                 i++;
                 continue;
@@ -1475,8 +1582,13 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
                 if (shorter) rejected = same;
                 break;
             }
-            case ConstraintReject::Verbs: {
-                auto verb = [&](std::size_t k) { return list[k].codes->part.Tag() == 'M'; };
+            case ConstraintReject::Verbs:
+            case ConstraintReject::ActionVerbs: {
+                if (rule.reject == ConstraintReject::ActionVerbs && (source.ends_with("すぎ") || source.ends_with("過ぎ"))) break;  // 使いすぎなんだ
+                auto verb = [&](std::size_t k) {
+                    const dict::Codes& codes = *list[k].codes;
+                    return codes.part.Tag() == 'M' && (rule.reject == ConstraintReject::Verbs || codes.part.ClassDigit() == '4');
+                };
                 if (std::all_of(same.begin(), same.end(), verb)) break;
                 for (std::size_t k = 0; k < list.size(); k++) {
                     if (list[k].codes != nullptr && verb(k) && source.starts_with(list[k].source)) rejected.push_back(k);
