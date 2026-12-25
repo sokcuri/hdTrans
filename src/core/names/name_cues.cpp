@@ -293,8 +293,14 @@ bool RoleAfterLabel(const dict::Snapshot& snap, std::string_view before, std::st
 // 力：Ｂ　敏捷：Ａ) is no speaker (StatusFieldAt; spec LEX-5175).
 
 bool ClosedLabelAt(std::string_view before, std::string_view after) {
-    if (!internal::CaptionLead(before)) return false;
-    if (after.starts_with("≫")) return true;
+    // ≫ and 》 are marks of a speaker alone, so words that trail off before the name need no space (そう…林》).
+    const bool trailing = (after.starts_with("≫") || after.starts_with("》")) && (before.ends_with("…") || before.ends_with("‥"));
+    if (!trailing && !internal::TurnLead(before, false)) return false;
+    // ≫ closes the brackets that ≪ opened (≪そっか。ならよかった≫).
+    if (after.starts_with("≫")) {
+        const std::size_t open = before.rfind("≪"), close = before.rfind("≫");
+        return open == std::string_view::npos || (close != std::string_view::npos && close > open);
+    }
     if (after.starts_with("》")) return internal::SpeechAfterMark(after.substr(std::string_view("》").size()));
     return (after.starts_with(":") || after.starts_with("：")) && !StatusFieldAt(after);
 }
@@ -307,7 +313,7 @@ bool LabelAt(const dict::Snapshot& snap, std::string_view before, std::string_vi
         RoleAfterLabel(snap, before, after)) {
         return true;
     }
-    if (!internal::CaptionLead(before)) return false;
+    if (!internal::TurnLead(before, false)) return false;
     // A quote ends the line; text after its closing bracket makes the bracket a reading or a
     // title (光「ひかり」散「ち」らす, 新「三川艦隊」を編成せよ).
     for (const auto& [open, close] : {std::pair<std::string_view, std::string_view>{"「", "」"}, {"『", "』"}}) {
@@ -1575,7 +1581,8 @@ std::vector<NameCue> NameCues(const dict::Snapshot& snap, std::string_view text)
             (runStart && SuffixAfter(snap, after, key) && CallableKey(snap, key, false)) || ClassAfter(after, key, kanji) ||
             ((voice || LabelAt(snap, before, after)) &&
              (!single || (bracketLabel && !dict::InClass(HDTRANS_CLASS("noun.bracket-note"), key)) || LabelNoun(snap, key) || (SingleNameKey(snap, key) && !dict::InClass(HDTRANS_CLASS("noun.bracket-note"), key)))) || (!single && ActionAt(snap, key, before, after))) {
-            add(key, true);
+            // An honorific or title in the label too ((菅谷さん)はい, (菅谷先生)はい) holds for the document as anywhere else.
+            add(key, true, runStart && !hiragana && (HonorificAfter(snap, after, key) || TitleAfter(snap, after, key)));
         } else if (runStart && !hiragana && HonorificAfter(snap, after, key)) {
             add(key, false, true);
         } else if (kanji && runStart && AloneCallAt(before, after, !OnlyNames(snap, key) || !single) &&

@@ -22,4 +22,8 @@ propose() {
 [ "$(propose 'マチルダ「おはよう」' 'マチルダ「うん」' 'マチルダさんが来た。' 'マチルダーっ！')" = "マチルダ${tab}마틸다${tab}given" ]
 [ "$(propose '学園長「おはよう」' '学園長「うん」' '学園長様が来た。')" = "" ]
 [ "$(propose '朝、目を覚ますと雨が降っていた。' '春の宵、桜の下で人々が集まった。' '彼は栞を挟んで本を閉じた。' 'どこまで行くんだ？')" = "" ]
+# A label in the middle of a line is evidence as one at its start is (spec LEX-8480), さん and a title inside it too.
+[ "$(propose 'そうか。(菅谷さん)はい。' 'そうですね。')" = "菅谷${tab}스가야${tab}family" ]
+[ "$(propose '(菅谷さん)はい。' 'そうですね。')" = "菅谷${tab}스가야${tab}family" ]
+[ "$(propose 'そうか。(スタッフさん)はい。' '(お客さん)はい。')" = "" ]
 echo 'propose names: PASS'

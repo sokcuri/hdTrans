@@ -1,5 +1,15 @@
-# 규칙: LEX-8482 LEX-8483 LEX-8484
+# 규칙: LEX-8480 LEX-8482 LEX-8483 LEX-8484
 rule	input	expected	kind	layer
+names:in-lines	雨だ。【葉月】「帰ろう」	has:【하즈키】	fix	fixed
+names:in-lines	行くぞ！【千里】「うん」	has:【치사토】	fix	fixed
+names:in-lines	そうか。(菅谷)はい。	has:(스가야) 네	keep	fixed
+names:in-lines	そうか。 (松田)はい。	has:(마츠다) 네	fix	fixed
+names:in-lines	≪わかりました≫	has:알겠습니다	fix	fixed
+names:in-lines	≪しないわよ≫	lacks:시나이	fix	fixed
+names:in-lines	ここからは「はい」	has:여기에서는	fix	fixed
+names:in-lines	と言った。(笑)そうですね。	has:(웃음)	keep	fixed
+names:in-lines	今日は(水)です。	has:(수)	keep	fixed
+names:in-lines	今日の【速報】大雨のため運休	has:【속보】	keep	fixed
 names:in-lines	吉田さんが来た。	has:요시다 씨	fix	fixed
 names:in-lines	松田さんが来た。	has:마츠다 씨	fix	fixed
 names:in-lines	安田先生だ。	has:야스다 선생님	fix	fixed
@@ -25,3 +35,7 @@ names:in-lines	粂工場が来た。	lacks:구메	keep	fixed
 names:in-lines	粂市が来た。	lacks:구메	keep	fixed
 names:in-lines	山内さんが来た。	has:야마우치 씨	fix	fixed
 names:in-lines	宮川さんが来た。	has:미야가와 씨	fix	fixed
+names:in-lines	行くぞ！ (草薙)うん。	has:(쿠사나기)	fix	fixed
+names:in-lines	誰だ？ (弥生)私よ。	has:(야요이)	fix	fixed
+names:in-lines	そう…林》得意な分野だ。	has:하야시》	fix	fixed
+names:in-lines	《そっか…未来》と言った。	has:미래》	keep	fixed

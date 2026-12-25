@@ -24,6 +24,11 @@ constexpr int kMaxCaptionGroup = 24;
 // aside or a tag before a label: (会場内 笑い)(せいや), [無線](武)).
 bool CaptionLead(std::string_view s);
 
+// Whether a turn of speech starts at the end of s: a line start (CaptionLead), or the end of a sentence (。 or a mark of
+// one, ♪, ≫, or … and a space) with only caption marks after it, where captions join their lines (失格です。 (春日)えっ？).
+// With spaced a space after any word is enough, which round brackets need (失格です (春日)えっ？).
+bool TurnLead(std::string_view s, bool spaced);
+
 // The end of the group in round brackets that a caption line opens with after caption marks
 // (（島田）では, ⚟（明）さい～！, (会場内 笑い)(せいや)世界), when an utterance follows it
 // (SpeechAfterLabel): a speaker label or an aside, not a number ((1)では); 0 for none.

@@ -158,7 +158,10 @@ std::vector<std::string> PersonPlaces(const dict::Snapshot& snap, std::string_vi
     std::vector<std::string> out;
     for (const std::string& k : snap.PersonPlaceKeys(text)) {
         const bool named = registry != nullptr && (registry->Named(k) || (persons != nullptr && persons->count(k) > 0));
-        const bool cued = std::find(cues.begin(), cues.end(), k) != cues.end();
+        bool cued = std::find(cues.begin(), cues.end(), k) != cues.end();
+        for (std::size_t at = text.find(k); !cued && at != std::string_view::npos; at = text.find(k, at + 1)) {
+            cued = names::SpeakerLabelAt(snap, text.substr(0, at), text.substr(at + k.size()));
+        }
         if (named || Titled(text, k) || cued) out.push_back(k);
     }
     return out;
