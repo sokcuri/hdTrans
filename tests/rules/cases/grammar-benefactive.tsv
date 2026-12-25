@@ -31,7 +31,7 @@ dict:benefactive:3	イニシアティブを取らせて頂きます。	이니셔
 dict:benefactive:7	是非とも教えて頂きたいです	부디 가르쳐 주셨으면 합니다	fix	local
 dict:morae-request:1	撮影したデータを消してもらおうか。	촬영한 데이터를 지워 달라고 할까.	fix	local
 dict:morae-request:1	契約を履行してもらおうかな	계약을 이행해 달라고 할까	fix	local
-dict:morae-request:1	直ったら、なにか吹いてもらおうと思ってたのに……	회복되면, 뭔가 불어 달라고 하려고 했었는데……	fix	local
+dict:morae-request:1	直ったら、なにか吹いてもらおうと思ってたのに……	고쳐지면, 뭔가 불어 달라고 하려고 했었는데……	fix	local
 dict:morae-request:1	それじゃあ吐いてもらいましょうか	그럼 토해 달라고 할까요	fix	local
 dict:morae-request:1	作ってもらえ。	만들어 달라고 해라.	keep	local
 dict:morae-request:1	データを消してもらった。	데이터를 지워 주었다.	keep	local

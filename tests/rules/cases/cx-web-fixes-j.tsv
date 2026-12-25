@@ -99,7 +99,7 @@ cx:web-fixes-j:135	え、突然何言ってんだって？	!rule:cx:web-fixes-j:
 cx:web-fixes-j:140	「そうよね、でなければ三人も亡くなられるわけないわ」	has:「그렇지, 그렇지 않으면 세 명도	fix	rewrites
 cx:web-fixes-j:140	「何をしたのか話せ、でなければ助けられない」って言い続けていて、	has:이야기해라, 그렇지 않으면 도울 수 없다	fix	rewrites
 cx:web-fixes-j:140	本物でなければ意味がない。	!rule:cx:web-fixes-j:140	keep	rewrites
-cx:web-fixes-j:145	小蘭からついでに聞いた話をすると、快くかわってくれた。	has:기분 좋게 대신해 주었다	fix	rewrites
+cx:web-fixes-j:145	小蘭からついでに聞いた話をすると、快くかわってくれた。	has:흔쾌히 대신해	fix	rewrites
 cx:web-fixes-j:145	彼はすっかりかわってしまった。	!rule:cx:web-fixes-j:145	keep	rewrites
 cx:web-fixes-j:150	「殿下。国民はあなたが護り、慈しむべき存在です。そのようなお言葉はなりません」	has:그러한 말씀은 안 됩니다	fix	rewrites
 cx:web-fixes-j:150	雛見沢への帰り道は長いはずなのに、あまり気にはならない。	!rule:cx:web-fixes-j:150	keep	rewrites

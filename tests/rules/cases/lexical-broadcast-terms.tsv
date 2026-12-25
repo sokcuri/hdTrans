@@ -3,8 +3,8 @@ rule	input	expected	kind	layer
 sense:続投	ネタニヤフ首相が続投。	네타냐후 총리가 유임.	fix	senses
 sense:続投	続投に意欲を見せていました。	유임에 의욕을 보이고 있었습니다.	fix	senses
 sense:続投	五十嵐さんは去年からの続投だ。	이가라시 씨는 작년부터의 유임이다.	fix	senses
-sense:続投	あと１点で茂野は続投できるんだ。	그리고 1점으로써 시게노는 연속 투구할 수 있는 거야.	keep	senses
-sense:続投	続投だ！　茂野。	연속 투구야! 시게노.	keep	senses
+sense:続投	あと１点で茂野は続投できるんだ。	그리고 1점으로써 시게노는 계속 투구할 수 있는 거야.	keep	senses
+sense:続投	続投だ！　茂野。	계속 투구야! 시게노.	keep	senses
 sense:抑え	マウンドには抑えの杉山投手。	마운드에는 마무리의 스기야마 투수.	fix	senses
 sense:抑え	抑えが効かない。	억제가 효과가 없다.	keep	senses
 sense:死者	今回の地震による死者は３８人で	이번 지진에 의한 사망자는 38명으로	fix	senses

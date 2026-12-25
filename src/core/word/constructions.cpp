@@ -497,7 +497,7 @@ constexpr NamedFeature kFeatures[] = {
     {"set-line", [](Flusher& f, const Item*) { return f.w.settings.setLine; }},
     {"formal-line", [](Flusher& f, const Item*) { return f.w.settings.formalLine; }},
     // The line speaks of food or drink (word.taste-cue): what お試し asks for is a taste.
-    {"taste-line", [](Flusher& f, const Item*) { return f.w.settings.tasteLine; }},
+    {"taste-line", [](Flusher& f, const Item*) { return f.w.settings.tasteLine != nullptr && f.w.settings.tasteLine->Held(); }},
     // The line holds a mark of old speech that makes a 妾 the speaker (speech.old-self-cue).
     {"old-self-line", [](Flusher& f, const Item*) { return f.w.settings.oldSelfLine; }},
     // The line opens with a word of wonder and a pause (へえ、): what follows is admired, not forbidden.

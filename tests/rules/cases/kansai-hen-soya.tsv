@@ -10,7 +10,7 @@ normalize:kansai-hen-soya	何かへんだよ。	뭔가 이상해.	fix	normalize
 normalize:kansai-hen-soya	へんな人がいる。	이상한 사람이 있다.	keep	normalize
 normalize:kansai-hen-soya	へんだと思う。	이상하다고 생각한다.	keep	normalize
 normalize:kansai-hen-soya	それはへんじゃないか。	그것은 이상하잖아.	keep	normalize
-normalize:kansai-hen-soya	このへんで休もう。	이 쯤에서 쉬자.	keep	normalize
+normalize:kansai-hen-soya	このへんで休もう。	이쯤에서 쉬자.	keep	normalize
 normalize:kansai-hen-soya	へんじがない。	대답이 없다.	keep	normalize
 normalize:kansai-hen-soya	夫婦は別れへん。	부부는 헤어지지 않는다.	keep	normalize
 normalize:kansai-hen-soya	うせやがれ！	없어져라!	keep	normalize

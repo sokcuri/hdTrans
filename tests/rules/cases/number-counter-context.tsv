@@ -14,7 +14,7 @@ dict:jisjk:275022	春休みも残りあと２日。	봄방학도 남은 앞으�
 constraint:karada-counter	３体の中で老人の『副館長』	3체 중에서 노인의 『부관장』	fix	lookup
 constraint:karada-counter	１０体の中から	10체 중에서	fix	lookup
 constraint:karada-counter	7体の中鬼	7마리의 중귀	fix	lookup
-constraint:karada-counter	カッと体の中が熱を発した。	딱 몸속이 열을 발했다.	keep	lookup
+constraint:karada-counter	カッと体の中が熱を発した。	딱 몸속이 열을 냈다.	keep	lookup
 dict:lex:ittai-counter	「待って、今度は一体だけだ」	「기다려, 이번에는 한 체 뿐이다」	fix	local
 dict:lex:ittai-counter	「一体だけですよぅ！	「한 체 뿐이에요!	fix	local
 dict:lex:ittai-counter	一体ずつとどめを刺す。	한 마리씩 결정타를 날린다.	fix	local

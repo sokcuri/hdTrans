@@ -1458,7 +1458,7 @@ struct LineSpeech {
     bool threat = false;
     bool setPhrase = false;
     bool oldSelf = false;
-    bool taste = false;
+    const word::LineCue* taste = nullptr;
     bool kanaText = false;
     output::QuoteState quotes;
     std::vector<std::uint8_t> styles;
@@ -1927,6 +1927,7 @@ std::string TranslateBody(const dict::Snapshot& snap, pipeline::DocumentContext&
     std::vector<std::string> gaps;
     const std::vector<pipeline::Chunk> chunks = pipeline::Segment(marked, &gaps, options.reference ? nullptr : &snap);
     LineSpeech speech;
+    const word::LineCue taste(facts.text, dict::ClassMembers(HDTRANS_CLASS("word.taste-cue")));
     std::vector<bool> casual;
     if (!options.reference) {
         speech.asked = true;
@@ -1938,7 +1939,7 @@ std::string TranslateBody(const dict::Snapshot& snap, pipeline::DocumentContext&
         speech.threat = word::LineHolds(facts.text, dict::ClassMembers(HDTRANS_CLASS("speech.threat-cue")), {});
         speech.setPhrase = word::LineHolds(facts.text, dict::ClassMembers(HDTRANS_CLASS("speech.set-cue")), {});
         speech.politeAnswer = word::LineHolds(facts.text, dict::ClassMembers(HDTRANS_CLASS("speech.polite-answer")), {});
-        speech.taste = word::LineHolds(facts.text, dict::ClassMembers(HDTRANS_CLASS("word.taste-cue")), {});
+        speech.taste = &taste;
         speech.kanaText = word::KanaTextLine(facts.text);
         speech.oldSelf = word::LineHolds(body, dict::ClassMembers(HDTRANS_CLASS("speech.old-self-cue")),
                                          dict::ClassMembers(HDTRANS_CLASS("speech.old-self-lookalike")));

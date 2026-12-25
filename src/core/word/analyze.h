@@ -3,6 +3,7 @@
 // the item chain of each sentence, up to the end-of-sentence passes.
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <span>
 #include <string_view>
 #include <vector>
@@ -56,6 +57,20 @@ struct Improvements {
 #undef HDTRANS_REFERENCE_IMPROVEMENT
         return improvements;
     }
+};
+
+// Whether a line holds one of cues (LineHolds), read when a rule first asks: the scan for a long list costs
+// nothing in the lines that no rule asks about, and a line that asks many times is read once.
+class LineCue {
+public:
+    // line and cues outlive the object.
+    LineCue(std::string_view line, std::span<const std::string_view> cues) : line_(line), cues_(cues) {}
+    bool Held() const;
+
+private:
+    std::string_view line_;
+    std::span<const std::string_view> cues_;
+    mutable std::optional<bool> held_;
 };
 
 // The switches the word stage reads.
@@ -123,9 +138,9 @@ struct Settings {
     // Text path: the line holds a mark of old speech that makes a 妾 the speaker (speech.old-self-cue: わらわ,
     // じゃ, ておる, おぬし, そなた), read by the construction feature old-self-line.
     bool oldSelfLine = false;
-    // Text path: the line speaks of food or drink (word.taste-cue: 料理, 食べ, 飲), read by the construction
-    // feature taste-line.
-    bool tasteLine = false;
+    // Text path: whether the line speaks of food or drink (word.taste-cue: 料理, 食べ, 飲), read by the
+    // construction feature taste-line; null for no.
+    const LineCue* tasteLine = nullptr;
     // Text path: the line is written in kana with its phrases spaced apart (KanaTextLine; spec LEX-8370): the word
     // search reads each phrase by the segmentation lattice, with the kana spellings of the layer kana-text.
     bool kanaText = false;

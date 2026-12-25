@@ -12,7 +12,7 @@ cx:ni-ataru:20	右の木に当たりました！	오른쪽의 나무에 부딪�
 cx:ni-ataru:20	破片が建物に当たったということです。	has:건물에 부딪쳤다는	fix	rewrites
 cx:ni-ataru:20	電車に当たれば死んでしまう	has:전철에 부딪치면	fix	rewrites
 cx:ni-ataru:20	自転車は車に当たる	자전거는 차에 해당된다	keep	rewrites
-cx:ni-ataru:20	石が頭に当たった	has:머리에 닿	keep	rewrites
+cx:ni-ataru:20	石が頭に当たった	has:머리에 맞	keep	rewrites
 cx:ni-ataru:30	日光に当たると溶けちまうんだ！	has:일광을 쬐면	fix	rewrites
 cx:ni-ataru:30	太陽に当たっていない	태양을 쬐지 않았다	fix	rewrites
 cx:ni-ataru:30	雨に当たる	비를 맞는다	keep	rewrites

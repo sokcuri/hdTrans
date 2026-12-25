@@ -29,7 +29,7 @@ lexical:verb-nouns	頭には麦わら帽子を被っている。	has:밀짚모�
 lexical:verb-nouns	自分も、その影響を被ったから	has:영향을 감쌌으니까	keep	lookup
 lexical:verb-nouns	ベンチに座っている僕の頭におっぱいを上からのせる。	has:위에서 올린다	fix	senses
 lexical:verb-nouns	ゆっくりジャックは近づくと、肩に手をのせる。	has:어깨에 손을 올린다	fix	senses
-lexical:verb-nouns	この歌詞にのせて歌う	has:가사에 태워 노래한다	keep	lookup
+lexical:verb-nouns	この歌詞にのせて歌う	has:가사에 실어 노래한다	keep	lookup
 lexical:verb-nouns	気分が晴れない	has:기분이 풀리지 않는다	fix	senses
 lexical:verb-nouns	嫌疑が晴れたというのは、嘘だろう。	has:혐의가 풀렸다	fix	senses
 lexical:verb-nouns	しかし、煙が晴れた時には二人は目を疑った。	has:연기가 걷혔을 때	keep	senses

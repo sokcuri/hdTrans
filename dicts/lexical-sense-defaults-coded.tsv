@@ -1,0 +1,80 @@
+#! layer=base
+# 기본 뜻이 틀렸던 낱말 가운데 문법 코드가 필요한 행
+key	ko	pos	sem	gram	note	id
+仕切り直し	재시작	N110		Hd		sense-defaults:101
+悪目立ち	나쁘게 눈에 &AR@	M439				sense-defaults:102
+悪目立ち	나쁘게 눈에 띄기	N110		Hd		sense-defaults:103
+育ての親	길러 준 부모	I110	VHn			sense-defaults:105
+引き立て	돋보이게 &AV@	M437				sense-defaults:107
+仕切り直	다시 시작&AV@	M443				sense-defaults:108
+言うこと聞	말을 &J6@	M421		Pn		sense-defaults:109
+言うことき	말을 &J6@	M421		Pn		sense-defaults:110
+いうことを聞	말을 &J6@	M421		Pn		sense-defaults:111
+いうことをき	말을 &J6@	M421		Pn		sense-defaults:112
+いうこと聞	말을 &J6@	M421		Pn		sense-defaults:113
+いうことき	말을 &J6@	M421		Pn		sense-defaults:114
+飾りつけ	장식	N110				sense-defaults:115
+盛りつけ	담기	N110				sense-defaults:116
+声かけ	말 걸기	N110				sense-defaults:117
+備えつけ	비치	N110				sense-defaults:123
+植えつけ	옮겨심기	N110				sense-defaults:139
+読み聞かせ	읽어 주기	N110				sense-defaults:151
+つけ合わせ	곁들임	N110				sense-defaults:157
+すり合わせ	조율	N110				sense-defaults:165
+吹き抜け	뚫린 공간	N110				sense-defaults:166
+焦げ	탄 부분	N110				sense-defaults:167
+綻び	허점	N110				sense-defaults:168
+滅び	멸망	N110				sense-defaults:169
+喩え	비유	N110				sense-defaults:170
+怖れ	두려움	N110				sense-defaults:171
+裏づけ	뒷받침	N110				sense-defaults:172
+泡立て	거품 내기	N110				sense-defaults:173
+見間違え	잘못 본 것	N110				sense-defaults:174
+間違え	실수	N110				sense-defaults:175
+冴え	예리함	N110				sense-defaults:176
+食べすぎ	과식	N110				sense-defaults:177
+漬け	절임	N110				sense-defaults:178
+並び替え	재배열	N110				sense-defaults:179
+縮れ	곱슬기	N110				sense-defaults:180
+通り抜け	통과	N110				sense-defaults:181
+身請け	몸값 치르기	N110				sense-defaults:182
+逃げ遅れ	대피하지 못한 사람	N110				sense-defaults:183
+がさ入れ	가택 수색	N110				sense-defaults:184
+イライラ	짜증	N110				sense-defaults:185
+踏み間違え	잘못 밟기	N110				sense-defaults:186
+言い間違え	잘못 말&AV@	M437				sense-defaults:187
+言い間違え	말실수	N110				sense-defaults:188
+並び替え	재배열&AV@	M437				sense-defaults:189
+CM明け	광고가 끝&A5@	M417				sense-defaults:190
+CM明け	광고 뒤	N110				sense-defaults:191
+ＣＭ明け	광고가 끝&A5@	M417				sense-defaults:192
+ＣＭ明け	광고 뒤	N110				sense-defaults:193
+GW明け	골든위크가 끝&A5@	M417				sense-defaults:194
+GW明け	골든위크 뒤	N110				sense-defaults:195
+ＧＷ明け	골든위크가 끝&A5@	M417				sense-defaults:196
+ＧＷ明け	골든위크 뒤	N110				sense-defaults:197
+ゴールデンウィーク明け	골든위크가 끝&A5@	M417				sense-defaults:198
+ゴールデンウィーク明け	골든위크 뒤	N110				sense-defaults:199
+三連休明け	사흘 연휴가 끝&A5@	M417				sense-defaults:200
+三連休明け	사흘 연휴 뒤	N110				sense-defaults:201
+テスト明け	시험이 끝&A5@	M417				sense-defaults:202
+テスト明け	시험 뒤	N110				sense-defaults:203
+和み	편안함	N110				sense-defaults:217
+焦げつき	눌어붙음	N110				sense-defaults:218
+漬け込み	재우기	N110				sense-defaults:219
+続投	유임	N110		Hd		sense-defaults:104
+飲みかけ	마시려고 &AV@	M437				sense-defaults:204
+飲みかけ	마시다 만 것	N110				sense-defaults:205
+お二方	두 분	N110	VHn			sense-defaults:220
+おふた方	두 분	N110	VHn			sense-defaults:221
+おふたかた	두 분	N110	VHn			sense-defaults:222
+そばつゆ	메밀국수 장국	N110	VFd			sense-defaults:223
+そば湯	메밀 삶은 물	N110	VFd			sense-defaults:224
+鍋つゆ	전골 육수	N110	VFd			sense-defaults:225
+身請け金	몸값	N110	VMo			sense-defaults:226
+雪ほたか	유키호타카	N110	VFd			sense-defaults:227
+雪若丸	유키와카마루	N110	VFd			sense-defaults:228
+焦げ目	탄 자국	N110				sense-defaults:229
+フクロウ	올빼미	N110	VAm	GN		sense-defaults:230
+公に	공개&AV@	M429				sense-defaults:231
+この辺でい	이쯤이면 $AF@	H7U0		Av		sense-defaults:232
