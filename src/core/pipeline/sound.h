@@ -309,6 +309,11 @@ std::string SpellDrawnUtterances(std::string_view text, const LineContext& ctx, 
 // LEX-8071).
 std::string JoinPauseCommas(std::string_view text, const dict::Snapshot& snap);
 
+// Words cut by a stretch or a pause written whole: the last syllable drawn out (りょうかーい りょうかい～, いるじゃーん
+// いるじゃん～), a clause drawn out before a quoting と (いいですかーと いいですかと), an adjective with an emphatic っ
+// (さっむ！ さむっ！, いったーい いたい～) and a kana word with a pause inside (ごめ……ん ごめん……) (spec SND-40 to SND-43).
+std::string RewriteStretchedWords(std::string_view text, const LineContext& ctx, const dict::Snapshot& snap);
+
 // The fused and clipped adjective endings written in full (spec SPC-19): an adjective stem of the
 // dictionary said with its last syllable and い fused (うるせぇ うるさい, すげーな すごいな, 若え！ 若い！,
 // 汚ねえ 汚い, さみい さむい, 分からねえ 分からない) before the end of a clause, a sentence particle or the

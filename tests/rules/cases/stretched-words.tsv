@@ -1,0 +1,103 @@
+# 규칙: SND-40, SND-41, SND-42, SND-43
+rule	input	expected	kind	layer
+sound:last-syllable	りょうかーい！	알았어~!	fix	sound
+sound:last-syllable	りょーかいです	알겠습니다	fix	sound
+sound:last-syllable	夢かーい！	꿈이야~!	fix	sound
+sound:last-syllable	いるじゃーん	있잖아~	fix	sound
+sound:last-syllable	ありがとうございま～す	감사합니다~	fix	sound
+sound:last-syllable	じゃーん！	짜잔!	keep	sound
+sound:last-syllable	鐘がじゃーんと鳴った	종이 짜잔 울렸다	keep	sound
+sound:last-syllable	温かーい	따뜻해~	keep	sound
+sound:before-quote	これでいいですかーと声がした	이거면 됩니까 하고 목소리가 들렸다	fix	sound
+sound:before-quote	本当に好きだな～と思って	정말 좋아한다고 생각해	fix	sound
+sound:before-quote	行くなーと思った	가는구나 하고 생각했다	fix	sound
+sound:before-quote	ぎゅーと抱きしめた	꼬옥 꼭 껴안았다	keep	sound
+sound:before-quote	えーと、これです	음, 이것입니다	keep	sound
+sound:emphatic-tsu	はっや！	빨라!	fix	sound
+sound:emphatic-tsu	うっま～い！	맛있어~!	fix	sound
+sound:emphatic-tsu	あっぶねえ！	위험해!	fix	sound
+sound:emphatic-tsu	くっだらねえ話	시시한 이야기	fix	sound
+sound:emphatic-tsu	いったーい！	아파~!	fix	sound
+sound:emphatic-tsu	いったい何	도대체 무엇	keep	sound
+sound:emphatic-tsu	あっけねえ	허무하다	keep	sound
+sound:paused-word	ご、ごめ……ん	미, 미안……	fix	sound
+sound:paused-word	なん……で	왜……	fix	sound
+sound:paused-word	どう……して？	왜……?	fix	sound
+sound:paused-word	ありがとう、ございます	감사합니다	fix	sound
+sound:paused-word	あり、がと	고마워	fix	sound
+sound:paused-word	もう……いい	이제……좋다	keep	sound
+sound:paused-word	うん、と	응, 이라고	keep	sound
+sound:last-syllable	「読めるんじゃーん」	「읽을 수 있지~」	fix	sound
+sound:last-syllable	「敵さんかーい？」	has:씨야~?	fix	sound
+sound:last-syllable	おはようございま～す！	안녕하세요~!	fix	sound
+sound:last-syllable	塩を入れま～す	소금을 넣습니다~	fix	sound
+sound:last-syllable	いただきま～す！	잘 먹겠습니다~!	keep	sound
+sound:last-syllable	嫌いで～す	싫어요	keep	sound
+sound:last-syllable	ほら、じゃーんと登場	has:짜잔	keep	sound
+sound:before-quote	分かったーと思う	알았다고 생각한다	fix	sound
+sound:before-quote	面白そうだな～とか言うから	lacks:~	fix	sound
+sound:before-quote	行くなーと叫んだ	lacks:가는구나	keep	sound
+sound:before-quote	うわーと叫んだ	has:우와	keep	sound
+sound:emphatic-tsu	さっむ……	추워……	fix	sound
+sound:emphatic-tsu	きったねえ字だ	더러운 글자다	fix	sound
+sound:emphatic-tsu	いった！	말했어!	keep	sound
+sound:emphatic-tsu	うっと～りした	넋을 잃었다	keep	sound
+sound:emphatic-tsu	むっか！	욱!	fix	sound
+sound:paused-word	ありが……とう	고마워……	fix	sound
+sound:paused-word	おかあ……さん	어머니……	fix	sound
+sound:paused-word	こわ……い	무서워……	fix	sound
+sound:paused-word	どう、して欲しいの	lacks:왜	keep	sound
+sound:paused-word	いち、にい、さん	lacks:형	keep	sound
+sound:paused-word	でも、ある	하지만, 있다	keep	sound
+sound:emphatic-tsu	さっびしー！	외로워~!	keep	sound
+sound:emphatic-tsu	たっのしー！	즐거워~!	keep	sound
+sound:emphatic-tsu	おっいしー！	맛있어~!	keep	sound
+sound:emphatic-tsu	かっなしー！	슬퍼~!	keep	sound
+sound:emphatic-tsu	かっわいー	귀여워~	keep	sound
+sound:emphatic-tsu	あっぶなー	위험해~	keep	sound
+sound:emphatic-tsu	あっやしー	이상해~	keep	sound
+sound:emphatic-tsu	こっわー	무서워~	keep	sound
+sound:emphatic-tsu	はっやー	빨라~	fix	sound
+sound:emphatic-tsu	さっむ～	추워~	fix	sound
+sound:emphatic-tsu	うっまー	맛있어~	fix	sound
+sound:emphatic-tsu	いったーい！何するの	has:아파~!	fix	sound
+sound:emphatic-tsu	さっむ 外	추운 밖	fix	sound
+sound:emphatic-tsu	むっか……	욱……	fix	sound
+sound:emphatic-tsu	むっかー！	우욱!	fix	sound
+sound:emphatic-tsu	あっらー	어머~	keep	sound
+sound:emphatic-tsu	おっおー	오오오	keep	sound
+sound:emphatic-tsu	むっかつく	화난다	keep	sound
+sound:emphatic-tsu	むっかむか	울컥울컥	keep	sound
+sound:emphatic-tsu	むっかしむかし	옛날 옛날	keep	sound
+sound:emphatic-tsu	おっおっ…おおおぉ	lacks:많	keep	sound
+sound:emphatic-tsu	おっお…	오오…	keep	sound
+sound:emphatic-tsu	あっおっ	lacks:파랑	keep	sound
+sound:emphatic-tsu	いったーい、何者だ？	도대체~, 누구야?	keep	sound
+sound:emphatic-tsu	いったーい、どうなってるんだ	has:도대체	keep	sound
+sound:emphatic-tsu	いったーい、これは何だ	has:도대체	keep	sound
+sound:emphatic-tsu	かった	샀다	keep	sound
+sound:emphatic-tsu	わっふー	왓후~	keep	sound
+sound:emphatic-tsu	何色がいっかな～	lacks:않	keep	sound
+sound:last-syllable	するんかーい！	하는 거야~!	fix	sound
+sound:last-syllable	ないんかーい！	없는 거야~!	fix	sound
+sound:last-syllable	行くんかーい	가는 거야~	fix	sound
+sound:last-syllable	呼ばないんかーい！	부르지 않는 거야~!	fix	sound
+sound:last-syllable	じゅうたんかーい	융단이야~	fix	sound
+sound:last-syllable	ほらじゃーん	자 짜잔	fix	sound
+sound:last-syllable	見てくださいじゃーん	봐 주세요 짜잔	fix	sound
+sound:last-syllable	こちらですじゃーん！	이쪽입니다 짜잔!	fix	sound
+sound:last-syllable	箱の中からじゃーん！	has:짜잔!	fix	sound
+sound:last-syllable	そうじゃーん	그렇잖아~	fix	sound
+sound:last-syllable	いやじゃーん	싫잖아~	fix	sound
+sound:last-syllable	どうも 失礼しま～す	정말 실례합니다~	fix	sound
+sound:last-syllable	見てじゃーん	봐 짜잔	keep	sound
+sound:last-syllable	箱を開けてじゃーん	상자를 열어 짜잔	keep	sound
+sound:last-syllable	すごいじゃーん	대단하잖아아	keep	sound
+sound:last-syllable	拭いて頂きま～す	닦아 주십니다	keep	sound
+sound:last-syllable	作っていただけま～す	만들어 주십니다	keep	sound
+sound:last-syllable	いきま～す！…速い！	갑니다~! …빨라!	fix	sound
+sound:last-syllable	ただいま～す	다녀 왔습니다~	keep	sound
+sound:last-syllable	行きま～～す！	갑니다~~!	keep	sound
+sound:before-quote	～あの日みた～という歌	~그 날 본~이라는 노래	keep	sound
+sound:before-quote	あの日みた～という歌	그 날 보았다는 노래	fix	sound
+sound:before-quote	新春スペシャル～みんなで歌おうよ～と題して	has:노래하자~	keep	sound

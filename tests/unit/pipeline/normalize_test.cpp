@@ -1509,6 +1509,20 @@ HD_TEST(pipeline_normalize_tsu_runs) {
     HD_CHECK_EQ(CollapseTsuRuns("あいっっうえっっお", {.start = back}), "\uE00Dあ\uE00Dいっうえっお");
 }
 
+// A small katakana vowel that draws out the hiragana before it is hiragana (spec SND-44).
+HD_TEST(pipeline_small_vowels_in_hiragana) {
+    HD_CHECK_EQ(SmallVowelsInHiragana("なんでもねェよ"), "なんでもねぇよ");
+    HD_CHECK_EQ(SmallVowelsInHiragana("だァァー！"), "だぁぁー！");
+    HD_CHECK_EQ(SmallVowelsInHiragana("このファイル"), "このファイル");
+    HD_CHECK_EQ(SmallVowelsInHiragana("スゲェな"), "スゲェな");
+    HD_CHECK_EQ(SmallVowelsInHiragana("ぜェ～"), "ぜェ～");
+    HD_CHECK_EQ(SmallVowelsInHiragana("さァ行く"), "さァ行く");
+    HD_CHECK_EQ(SmallVowelsInHiragana("のェ"), "のェ");
+    HD_CHECK_EQ(SmallVowelsInHiragana("お前が泣くなァ！"), "お前が泣くなァ！");
+    HD_CHECK_EQ(SmallVowelsInHiragana("逃げるなァァ"), "逃げるなァァ");
+    HD_CHECK_EQ(SmallVowelsInHiragana("いいなァ"), "いいなぁ");
+}
+
 // Every hiragana stem the katakana stems are rewritten to is a stem of an adjective or a
 // verb of the shipped dictionaries, so the rewrite never makes a word they lack (ムズイ
 // むずい). The dictionaries are needed, so the test skips without HDTRANS_DICTS.

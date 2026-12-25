@@ -1121,7 +1121,7 @@ bool OiTsu(std::string_view s, size_t pos, Match& m) {
     return true;
 }
 
-// ([いるたうくすつぬぶむぐ])んか(?=[？?」』。…‥！!]|ね|い|よ|$): the question のか with
+// ([いるたうくすつぬぶむぐ])んか(?=[？?」』。…‥！!]|ね|い|よ|[ー～]+い|$): the question のか with
 // の contracted after a predicate (いいんか, あるんか, 信じるんかい). A く that follows
 // katakana, two kanji, う, ん, ー or a small kana, or starts the text, is the honorific くん
 // (田中くんか, ユウくんかい, ゆうくんか), not the end of a verb (書くんか, いくんか). A た after a
@@ -1141,7 +1141,17 @@ bool NnKa(std::string_view s, size_t pos, Match& m) {
     m.group[1] = Span(s, pos, p);
     if (!Lit(s, p, "んか")) return false;
     size_t q = p;
-    if (q < s.size() && !OneOf(s, q, U"？?」』。…‥！!ねいよ")) return false;
+    while (q < s.size() && OneOf(s, q, U"ー～")) {
+    }
+    if (q > p) {
+        // Drawn out before the い that ends the phrase (ないんかーい！, よかったんかーい！); not a noun in たん or of one
+        // kana and ん (じゅうたんかーい, ぶんかーい).
+        const char32_t before = pos > 0 ? Before(s, pos) : 0;
+        if (s.substr(pos).starts_with("た") ? !In(before, U"っし") : !IsHiraganaClass(before) && !IsKanjiClass(before)) return false;
+        if (!Lit(s, q, "い") || (q < s.size() && !OneOf(s, q, U"？?」』。…‥！!、　 "))) return false;
+    } else if (q < s.size() && !OneOf(s, q, U"？?」』。…‥！!ねいよ")) {
+        return false;
+    }
     m.end = p;
     return true;
 }
