@@ -70,7 +70,7 @@ dict:w:34221	おい！ ヤベえぞ！ 殺られてる！	어이! 위험해! 죽
 dict:w:34221	さもなければ、和泉屋はたぶん明けがたまでに殺られてしまう。	마치 없으면, 이즈미야는 아마 동틀녘까지 죽임을 당해버린다.	fix	lookup
 dict:w:34221	血の後を逆に辿って行ったら、どこで殺られたか、一と目で判りゃしませんか」	피 뒤를 반대로 더듬어 가면, 어디서 죽임을 당했는지, 1과 눈으로 밝혀지지는 않을래요」	fix	lookup
 normalize:kata-hazu	「……ハズした」	「……떼었다」	keep	normalize
-normalize:kata-hazu	キチッとやったハズの宿題が 朝起きたら機の上から消えていた	깔끔히 했을 터인 숙제가 아침에 일어나자 기 위에서 사라져 있었다	fix	normalize
+normalize:kata-hazu	キチッとやったハズの宿題が 朝起きたら機の上から消えていた	제대로 했을 터인 숙제가 아침에 일어나자 기 위에서 사라져 있었다	fix	normalize
 normalize:kata-hazu	ハズブロ 元ＣＥＯ アラン･ ハッセンフェルド 気が進まなかった	해즈브로 전 CEO 알란·핫센페르드 마음이 내키지 않았다	keep	normalize
 normalize:kata-hazu	けれども、さっきは隣にあったハズの紀子がいる部屋が見つからな後ろからは、あのヤギ男	그러나, 조금 전은 옆에 있었을 터인 토시코가 있는 방이 발견되고뒤에서는, 그 염소남	fix	normalize
 normalize:rough-kudasai	盛り上げ役は任せてくだせぇ！	북돋우고 역은 맡겨 주세요!	fix	normalize

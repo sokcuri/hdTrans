@@ -1,0 +1,11 @@
+# 규칙: GRM-8331
+rule	input	expected	kind	layer
+cx:potential-na-quote:10	これなら行けるなと思った。	이것이라면 갈 수 있다고 생각했다.	fix	rewrites
+cx:potential-na-quote:10	騙されるなと言われた。	속지 말라는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:12	行けるなという自信がある	갈 수 있다는 자신이 있다	fix	rewrites
+cx:potential-na-quote:12	騙されるなという忠告	속지 말라는 충고	keep	rewrites
+cx:potential-na-quote:12	騙されるなってことよ	속지 말라는 것이야	keep	rewrites
+cx:potential-na-quote:20	よく売れるなと思った。	잘 팔린다고 생각했다.	fix	rewrites
+cx:potential-na-quote:20	勝手に売るなと言った。	마음대로 팔지 말라고 했다.	keep	rewrites
+cx:potential-na-quote:22	よく売れるなという感じだ	잘 팔린다는 느낌이다	fix	rewrites
+cx:potential-na-quote:22	勝手に売るなという話だ	마음대로 팔지 말라는 이야기다	keep	rewrites

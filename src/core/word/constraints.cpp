@@ -237,6 +237,29 @@ constexpr ConstraintRule kRules[] = {
     {"daijini-itaru", ConstraintWord::Source, "大事に", ConstraintContext::BeforeListed, ConstraintReject::Word,
      "至る 앞의 大事に도 관용구 大事に至る의 처음 (大事に至った 큰일에 이르렀다). 大事にいたわる는 그대로 (LEX-8375)", {},
      "至|は至|も至|到|は到|も到|いたる|いたら|いたり|いたっ|はいたら|はいたり|はいたっ|もいたら|もいたり"},
+    {"dai-before-te", ConstraintWord::Source, "だい", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "て 앞의 だい는 大가 아니라 いただいて, 抱いて의 앞이다 (相談していただいてもちろん)", {}, "て"},
+    {"sugi-passed-count", ConstraintWord::Source, "過ぎ", ConstraintContext::PassedCountBeforeListed, ConstraintReject::OtherTargets,
+     "시각, 나이, 날짜 바로 뒤에서 조사나 계사가 이어지는 過ぎ는 지나치다가 아니라 지난 때 (２時過ぎだ 2너무 다 → 2시 지나서다, GRM-8280)", "지나서",
+     "だ|で|に|の|まで|から|は|も|って|か。|か？|か?|か」|か$|かな|かも|なん|なの|なら|よ。|よ！|よ」|よ$|よね|ね|くらい|ぐらい|頃|ころ|ごろ|あたり|辺り|じゃ|を|が|へ|より|という|。|！|？|!|?|」|』|…|$"},
+    {"sugi-no-count", ConstraintWord::Source, "過ぎ", ConstraintContext::NotAfterPassedCount, ConstraintReject::Target,
+     "그 밖의 過ぎ는 지난 때가 아님 (食べ過ぎ)", "지나서"},
+    {"sugi-kana-passed-count", ConstraintWord::Source, "すぎ", ConstraintContext::PassedCountBeforeListed, ConstraintReject::OtherTargets,
+     "시각, 나이, 날짜 바로 뒤에서 조사나 계사가 이어지는 すぎ는 지나치다가 아니라 지난 때 (２時すぎだ 2너무 다 → 2시 지나서다, GRM-8280)", "지나서",
+     "だ|で|に|の|まで|から|は|も|って|か。|か？|か?|か」|か$|かな|かも|なん|なの|なら|よ。|よ！|よ」|よ$|よね|ね|くらい|ぐらい|頃|ころ|ごろ|あたり|辺り|じゃ|を|が|へ|より|という|。|！|？|!|?|」|』|…|$"},
+    {"sugi-kana-no-count", ConstraintWord::Source, "すぎ", ConstraintContext::NotAfterPassedCount, ConstraintReject::Target,
+     "그 밖의 すぎ는 지난 때가 아님 (食べすぎ)", "지나서"},
+    {"suru-causative-before-favour", ConstraintWord::SuruCausative, "", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "ていただく 앞의 失望させ는 시키는 낱말이 아니라 失望과 させていただく (徹底させていただいてます, GRM-8292)", {}, "ていただ|て頂"},
+    {"te-word-before-favour", ConstraintWord::TeVerbWord, "", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "いただいて가 받는 改めて, 向けて는 부사나 조사가 아니라 동사 (向けていただいて 향해 주시고, GRM-8336)", {},
+     "いただいて|いただきまして|頂いて|頂きまして"},
+    {"te-stem-before-favour", ConstraintWord::TeVerbStem, "", ConstraintContext::BeforeListed, ConstraintReject::NonVerbs,
+     "ていただく가 받는 に比べ, とりわけ는 조사나 부사가 아니라 동사 (に比べていただいて 에 비해 주시고, GRM-8336)", {}, "ていただ|て頂|っていただ|って頂"},
+    {"hamukai-before-favour", ConstraintWord::Source, "刃向い", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "ていただく 앞의 刃向い는 명사가 아니라 刃向く의 활용 (GRM-8336)", {}, "ていただ|て頂"},
+    {"liar-retort-verb", ConstraintWord::LiarRetort, "", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "활용이 이어지는 嘘つけ는 되받는 말이 아니라 동사 (嘘つけば, 嘘つけない)", {}, "ば|ない|なか|なく|なけ|なさ|る|た|て|ま|れ|ず|よう|そう"},
     {"dasou-before-volitional", ConstraintWord::EndsInSource, "出そう", ConstraintContext::BeforeListedOrAfterObject, ConstraintReject::Word,
      "と, か, よ, ぜ, ぞ, ね, や, って, が, ものなら 앞이나 を 목적어 뒤의 出そう는 出る의 そう(나올 것 같다)가 아니라 出す의 의지형 (出そうとする 내려고 한다, 元気出そうぜ 기운 내자, 出そうものなら 냈다가는). 涙が出そうだ, 出そうな顔는 그대로 나올 것 같다 (LEX-8123)", {},
      "と|か|よ|ぜ|ぞ|ね|や|って|が|ものな"},
@@ -484,6 +507,21 @@ bool WordFits(const ConstraintRule& rule, std::string_view source, std::string_v
         return text::RuneCount(source) >= 2 && source.ends_with("く");
     case ConstraintWord::IruForm:
         return dict::InClass(HDTRANS_CLASS("word.iru-form"), source);
+    case ConstraintWord::SuruCausative: {
+        if (!source.ends_with("させ")) return false;
+        const std::string_view stem = source.substr(0, source.size() - std::string_view("させ").size());
+        if (stem.ends_with("を")) return true;
+        if (stem.empty()) return false;
+        const text::Rune last = DecodeLastRune(stem);
+        const std::string_view lead = stem.substr(0, stem.size() - last.size);
+        return !Has(stem, "を") && text::IsKanji(last.cp) && !lead.empty() && text::IsKanji(DecodeLastRune(lead).cp);
+    }
+    case ConstraintWord::TeVerbWord:
+        return source.ends_with("て") && dict::InClass(HDTRANS_CLASS("word.te-verb-word"), source);
+    case ConstraintWord::TeVerbStem:
+        return dict::InClass(HDTRANS_CLASS("word.te-verb-stem"), source);
+    case ConstraintWord::LiarRetort:
+        return source.ends_with("け") && dict::InClass(HDTRANS_CLASS("word.liar-retort"), source);
     case ConstraintWord::KansaiNegative:
         return dict::InClass(HDTRANS_CLASS("copula.kansai-negative"), source);
     }
@@ -521,6 +559,28 @@ bool EndsInQuantity(std::string_view s) {
         s.remove_suffix(r.size);
     }
     return false;
+}
+
+// Whether s ends in a count of time or age, a numeral with or without a unit after it (２時, 四十歳, 40), or in a point of time
+// (正午). 十分 alone is the adverb.
+bool EndsInPassedCount(std::string_view s) {
+    if (dict::EndsWithMember(HDTRANS_CLASS("noun.passed-time"), s) > 0) return true;
+    const std::string_view number = s.substr(0, s.size() - dict::EndsWithMember(HDTRANS_CLASS("noun.passed-unit"), s));
+    if (number.empty()) return false;
+    const text::Rune last = DecodeLastRune(number);
+    if (kNumerals.find(last.cp) == std::u32string_view::npos) return false;
+    if (last.cp != U'十' || !s.ends_with("十分")) return true;
+    const std::string_view lead = number.substr(0, number.size() - last.size);
+    return lead.ends_with("時") || EndsInQuantity(LastChar(lead));
+}
+
+// Whether the word before the last させ or をさせ of source is a noun of the list (失望させ, 味見をさせ; not 動転させ).
+bool CausativeOfNoun(const std::vector<dict::Candidate>& list, std::string_view source) {
+    std::string_view stem = source.substr(0, source.size() - std::string_view("させ").size());
+    if (stem.ends_with("を")) stem.remove_suffix(std::string_view("を").size());
+    return std::any_of(list.begin(), list.end(), [&](const dict::Candidate& c) {
+        return c.source == stem && c.codes != nullptr && c.codes->part.Tag() == 'N';
+    });
 }
 
 bool StartsWithAny(std::string_view s, std::span<const std::string_view> list) {
@@ -727,6 +787,11 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
         return after.starts_with("って") && adjacent != "を";
     case ConstraintContext::BeforeKunOfName:
         return KunOfName(after);
+    case ConstraintContext::NotAfterPassedCount:
+        return !EndsInPassedCount(lead.Text());
+    case ConstraintContext::PassedCountBeforeListed:
+        if (!EndsInPassedCount(lead.Text())) return false;
+        [[fallthrough]];
     case ConstraintContext::BeforeListed:
     case ConstraintContext::BeforeListedOrAfterObject:
     case ConstraintContext::AfterNounBeforeListed:  // and Worker::NotAfterNoun, in ApplyConstraints
@@ -1219,12 +1284,26 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
     const int beforeClass = NameClassOf(before);
     // The kinds of word no source of the list is. The rules only take sources from the list: a name they put in it
     // has the source of the candidates it replaces.
-    uint32_t unfit = 0;
     // Whether a くん may stand after a source of the list, read no farther than that.
     std::size_t reach = 0;
     for (const dict::Candidate& c : list) reach = std::max(reach, c.source.size());
     const bool kun = query.substr(0, reach + std::string_view("くん").size()).find("くん") != std::string_view::npos ||
                      following.starts_with("くん");
+    // The four kinds told by the last kana of the source (け, て, せ), or by the て after it, are settled in one pass.
+    constexpr uint32_t kLiar = uint32_t{1} << static_cast<unsigned>(ConstraintWord::LiarRetort);
+    constexpr uint32_t kTe = uint32_t{1} << static_cast<unsigned>(ConstraintWord::TeVerbWord);
+    constexpr uint32_t kSuru = uint32_t{1} << static_cast<unsigned>(ConstraintWord::SuruCausative);
+    constexpr uint32_t kTeStem = uint32_t{1} << static_cast<unsigned>(ConstraintWord::TeVerbStem);
+    uint32_t unfit = kLiar | kTe | kSuru | kTeStem;
+    for (const dict::Candidate& c : list) {
+        if (c.source.empty()) continue;
+        const char last = c.source.back();
+        if (last == std::string_view("け").back()) unfit &= ~kLiar;
+        else if (last == std::string_view("て").back()) unfit &= ~kTe;
+        else if (last == std::string_view("せ").back()) unfit &= ~kSuru;
+        const std::string_view rest = From(query, static_cast<long>(c.source.size()));
+        if (rest.starts_with("て") || rest.starts_with("って")) unfit &= ~kTeStem;
+    }
     for (const ConstraintRule& rule : kRules) {
         // Every candidate source is a prefix of the query, so a rule's source can only match one then.
         if (rule.word == ConstraintWord::Source && !StartsLike(query, rule.source)) continue;
@@ -1246,6 +1325,7 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
             const std::string_view after = query.size() > source.size() ? From(query, static_cast<long>(source.size()))
                                                                          : std::string_view(following);
             if (!first ||
+                (rule.word == ConstraintWord::SuruCausative && !CausativeOfNoun(list, source)) ||
                 (rule.context == ConstraintContext::NotAfterNoun       ? !NotAfterNoun(head)
                  : rule.context == ConstraintContext::ParticleSplit    ? !ParticleSplit(head, source, query, list)
                  : rule.context == ConstraintContext::TeruAfterStem

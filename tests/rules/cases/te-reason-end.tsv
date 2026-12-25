@@ -1,8 +1,8 @@
 # 규칙: GRM-8200
 rule	input	expected	kind	layer
 cx:te-request:1	「ありがとうございます、教えていただいて」	has:가르쳐 주셔서	fix	rewrites
-cx:te-request:40	「教えていただいてもいいですか？」	has:가르쳐 주셔도	fix	rewrites
-cx:te-request:40	料理を作っていただいている。	lacks:주셔도	keep	rewrites
+cx:te-request:1	「教えていただいてもいいですか？」	has:가르쳐 주셔도	fix	rewrites
+cx:te-request:1	料理を作っていただいている。	lacks:주셔도	keep	rewrites
 cx:te-request:1	「教えてもらって」	lacks:주셔서	keep	rewrites
 cx:te-request:20	「面白いかと思って」	lacks:생각해서	keep	rewrites
 cx:te-request:20	「隣の人にあげようと思って」	has:주려고 해」	keep	rewrites

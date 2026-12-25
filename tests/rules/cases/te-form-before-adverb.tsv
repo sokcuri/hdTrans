@@ -1,0 +1,9 @@
+# 규칙: LEX-3488
+rule	input	expected	kind	layer
+segmentation:te-adverb	使っていただいてもちろん結構です	써 주셔도 물론 좋습니다	fix	lookup
+segmentation:te-adverb	食べてもちろん寝る	먹어 물론 잔다	fix	lookup
+segmentation:te-adverb	座ってたくさん飲んだ	앉아 많이 마셨다	fix	lookup
+segmentation:te-adverb	歩いてたまに休む	걸어 이따금 쉰다	fix	lookup
+segmentation:te-adverb	食べても太らない	먹어도 살찌지 않는다	keep	lookup
+segmentation:te-adverb	見てたぶんだけ	보던 만큼만	keep	lookup
+segmentation:te-adverb	食べてたのに	먹었는데	keep	lookup

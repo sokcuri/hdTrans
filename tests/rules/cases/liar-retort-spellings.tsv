@@ -1,0 +1,7 @@
+# 규칙: LEX-8331
+rule	input	expected	kind	layer
+constraint:liar-retort-verb	うそつけ、顔に出てるぞ	거짓말하지 마, 얼굴에 드러나 있어	fix	lookup
+constraint:liar-retort-verb	ウソをこけ！	거짓말하지 마!	fix	lookup
+constraint:liar-retort-verb	嘘つけば叱られる	거짓말 하면 꾸중듣는다	fix	lookup
+constraint:liar-retort-verb	嘘つけない性格だ	거짓말 할 수 없는 성격이다	fix	lookup
+constraint:liar-retort-verb	「嘘つけよ」	「거짓말하지 마」	keep	lookup

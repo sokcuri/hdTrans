@@ -1,4 +1,4 @@
-# 규칙: MNG-3, GRM-8, MNG-15, MNG-17, GRM-52, GRM-53, GRM-35, GRM-61, MNG-6, GRM-8100, LAY-74
+# 규칙: MNG-3, GRM-8, MNG-15, MNG-17, GRM-52, GRM-53, GRM-35, GRM-61, MNG-6, GRM-8100, LAY-74, GRM-8331
 rule	input	expected	kind	layer
 cx:omou-na:10	お前ごときが私に勝てると思うな	has:생각하지 마	fix	rewrites
 cx:omou-na:10	貴様ごときが私に勝てると思うな！	has:생각하지 마	fix	rewrites
@@ -130,3 +130,6 @@ lookup:lone-iru	入っている	has:들어가 있다	keep	lookup
 normalize:ruby-reading	笑《わら》うな！	웃지 마!	keep	normalize
 normalize:ruby-reading	<R わら>笑</R>うな！	웃지 마!	fix	normalize
 normalize:ruby-reading	もう{rb}止{/rb}{rt}や{/rt}めてくれ。	has:그만	fix	normalize
+cx:potential-na-quote:10	これなら行けるなと思った	lacks:말라	fix	rewrites
+cx:potential-na-quote:12	生活しているなということ	lacks:말라	fix	rewrites
+cx:potential-na-quote:12	騙されるなってことよ	has:속지 말라	keep	rewrites

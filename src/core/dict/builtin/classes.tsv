@@ -84,6 +84,8 @@
 //= word.invite-not	Stems of predicates of a feeling or a happening that no one invites to (気にしない？ 신경 쓰이지 않아?, 生まれない？): a negative question after one asks, it invites to nothing (spec MNG-7).
 //= adverb.observation	Adverbs of frequency, degree and judgement before which a present verb with ね is what the speaker sees, not a promise (よく食べるね 잘 먹네, なかなかやるね), and a present verb with な an exclamation, not a prohibition (やけにあっさり引き下がるな 유난히 간단히 물러나는구나).
 //= adverb.foresee	Words that tell what will come or reassure (きっと, すぐ, そのうち, なんとか, 大丈夫): a plain present verb with さ after them in its sentence foresees, -ㄹ 거야 (なんとかなるさ 어떻게든 될 거야), not the assertion 지.
+//= adverb.already	Adverbs of something already so: a clock time in 過ぎ after one is its predicate (もう３時過ぎ 벌써 3시 넘어; spec GRM-8280).
+//= adverb.guess-ahead	Adverbs of a guess: a sentence-final ないが or adjective in いが after one is the guess, 겠지만 (多分来ないが 오지 않겠지만), not the fact 지만 (spec GRM-8209).
 //= noun.mood-state	Nouns of a mood one comes into with になる (気分, 気持ち): the な after it observes that mood (寂しい気分になるな 외로운 기분이 드네), no prohibition.
 //= verb.moved-state	Stems of verbs of moving into a place whose ている is being there, -아 있다, when the speaker tells what they will be doing or asks leave to keep at it (先に上がってるね 먼저 올라가 있을게, 入っててもいい 들어가 있어도 돼).
 //= adjective.come-upon	Adjectives of a state that comes upon the speaker (weather, the hour, being busy, lonely, sleepy, having fun), and their く+なる written as one word: the な after their く form with なる observes it, 네 (寂しくなるな 외로워지네, 寒くなるな 추워지네). Attitudes the subject controls (熱く, 固く, 暗く, 偉く) are not listed and keep the prohibition (熱くなるな 흥분하지 마).
@@ -775,6 +777,8 @@ aux.stem-only	たい
 //= verb.state-teiru	Stems of the verbs of thinking and perceiving whose ている reads as the simple form (見えている 보인다); a stem ending in 思 counts too.
 //= verb.tenai-done	Stems of the verbs of an act or a change done once and no habit, whose てない before any ending is what has not been done, the past negative (言ってないから 말하지 않았으니까, 決まってないけど 정해지지 않았는데; spec GRM-8201); a verb that may be a habit (食べる, 使う) needs a word such as まだ.
 //= verb.tenai-state	Stems of the verbs of a state, a feeling or a bearing whose てない at the end of a sentence is how things are now, 지 않는다 (気にしてない 신경 쓰지 않는다, 付き合ってない 사귀지 않는다), besides verb.state-tenai; that of other verbs is what has not been done, the past negative (spec GRM-8202).
+//= verb.causative-own	Starts of the causatives that are no act one has leave for: what one cannot will (勝たせる, 笑わせる) and the transitive of a change (煮立たせる, なじませる, 沸騰させる); もらう after one keeps the favour, 이기게 해 주다 (spec GRM-8292).
+//= verb.tenai-result	Stems of the verbs whose act leaves a result (残る, 戻る, 来る, 届く): てない is that it has not come about, -지 않았다 (残ってない 남지 않았다), also with もう (もう戻ってない; spec GRM-8201).
 //= lead.te-plea	Words of a plea that call for the て after them (神様, どうか; spec GRM-8200).
 //= word.reason-kind	Starts of the words that say what kind of reason a わけ is (くだらない, つまらない, 些細な, 深い): わけで after one is 이유로, not 는 셈이라 (spec GRM-8205).
 //= verb.takes-ni	Starts of verbs that take their partner in に (それに驚く, それに見合う, それに従う): a それに right before one is the pronoun with its particle, not the conjunction 게다가 (spec GRM-8216).
@@ -795,11 +799,21 @@ aux.stem-only	たい
 //= verb.permission-word	Dictionary words that hold a causative and the stem of もらう (使わせてもら, 聞かせてもら): their sentence-final ます is the speaker's act with leave, 겠습니다 (spec GRM-44).
 //= verb.unit-operation	Starts of the verbs and verbal nouns of a military operation or a joint task that a group in で carries out (出撃, 突撃, 攻略, 達成): the first predicate after the で decides.
 //= verb.writing	Stems of the verbs of writing, whose てある is what stands written (書いてある 써 있다).
+//= verb.can-do	Potential verbs by the end of their spelling (いける, できる): んじゃない after one is no prohibition but a guess (いけるんじゃない 갈 수 있는 거 아니야).
+//= verb.no-command	Verbs of a state nobody orders or forbids though they are no potential in form (見える, 分かる, 売れる): なと after one is a remark (売れるなと思った 팔린다고), not 말라고 (spec GRM-8331).
+//= verb.finding-out	Verbs of finding something out: after a て form, そうだと before one is what was found so (見てそうだと分かった), not the look of ていそうだ (spec GRM-8264).
+//= noun.appear-as	Roles and places one appears in with で: 端役で出させてもらう is 출연하다 (spec GRM-8292).
+//= noun.appear-in	Programmes, films, matches and shows one appears in with に: 番組に出させてもらう is 나가다 (spec GRM-8292).
+//= noun.passed-time	Points of time whose 過ぎ is a little after them (正午過ぎ, 夜半過ぎ; spec GRM-8280).
+//= noun.passed-unit	Units after a numeral whose 過ぎ is what comes after that time, date or age (２時過ぎ, 四十歳過ぎ), not too much (spec GRM-8280). The longer unit first.
 //= word.belittling	Words after a noun that belittle it (ごとき, なんか, 風情): a subject in が after one, in a quotation before a sentence-final 思うな, makes it forbid (お前ごときが勝てると思うな).
 //= word.dismissal	Starts of the predicates that brush something aside without a negative ending (嫌い, どうでもいい): a など, なんか or なんて after a noun before one belittles it (spec LEX-90, LEX-91).
 //= word.agree-answer	Words of firm agreement that start an answer (そうそう, 確かに), after which 一緒 standing alone after a comma is 똑같아 (そうそう、一緒。 맞아 맞아, 똑같아).
 //= word.ability-scope	Words that make the (ら)れ of their clause the potential: anyone, any time or anywhere, or by oneself (誰でも着られる, 自分で決められる).
 //= word.iru-form	Words of the dictionary that a form of いる or いらっしゃる starts (いろ 色, いよう 異様, いたって 至って, いたみ 痛み, いらっしゃい 어서 오세요): right after a て form the text is that いる or いらっしゃる (待っていろよ, 何していようかな, 悔しがっていたみたい, 洗っていらっしゃい).
+//= word.liar-retort	The retort "liar!", spelled as the imperative of telling lies (嘘つけ 거짓말하지 마); before an ending of that verb it is the verb (嘘つけば, 嘘つけない; spec LEX-8331).
+//= word.te-verb-stem	Adverbs and particle phrases spelled as the stem of a verb; before て and いただいて they are that verb (に比べていただいて 에 비해 주시고, とりわけていただいて; spec GRM-8336).
+//= word.te-verb-word	Adverbs and particle phrases spelled as the て form of a verb; before いただいて they are that verb (改めていただいて 고쳐 주시고; spec GRM-8336).
 //= word.arena-predicate	Words of standing out or doing one's part (活躍, 頑張る, 有名, 最強): a でも right before one after a noun that is no person is 에서도, where it holds (フランス海軍でも活躍した 프랑스 해군에서도 활약했다).
 //= word.demo-concessive	Words that open a concession before the noun in でも, which then stays (이)라도 even in a setting (どんな苦境でも 어떤 곤경이라도, どんな世界でも).
 //= word.demo-permission	Starts of the words of permission and of being all right, before which a でも is (이)라도 even after a noun of noun.arena (ここでもいい 여기라도 좋아).
@@ -984,6 +998,27 @@ adverb.foresee	明後日
 adverb.foresee	来週
 adverb.foresee	来年
 adverb.foresee	心配いらな
+
+adverb.already	もう
+adverb.already	すでに
+adverb.already	既に
+adverb.already	とっくに
+adverb.already	今
+adverb.already	現在
+adverb.already	そろそろ
+
+adverb.guess-ahead	多分
+adverb.guess-ahead	たぶん
+adverb.guess-ahead	きっと
+adverb.guess-ahead	おそらく
+adverb.guess-ahead	恐らく
+adverb.guess-ahead	恐らくは
+adverb.guess-ahead	どうせ
+adverb.guess-ahead	もしかしたら
+adverb.guess-ahead	もしかすると
+adverb.guess-ahead	ひょっとしたら
+adverb.guess-ahead	ひょっとすると
+adverb.guess-ahead	おそらくは
 
 copula.plain-clause	だ
 copula.plain-clause	だよ
@@ -7419,6 +7454,7 @@ question.wonder-not	何方道
 question.wonder-not	何度となく
 question.wonder-not	何度と無く
 question.wonder-not	どれでも
+question.wonder-not	どんどん
 question.wonder-not	いくらか
 question.wonder-not	いくらでも
 question.wonder-not	いくら丼	LEX-7401: salmon roe, no question
@@ -10101,6 +10137,119 @@ verb.writing	描
 verb.writing	記
 verb.writing	記し
 verb.writing	しるし
+
+verb.can-do	いける
+verb.can-do	行ける
+verb.can-do	できる
+verb.can-do	出来る
+verb.can-do	言える
+verb.can-do	使える
+verb.can-do	食える
+verb.can-do	勝てる
+verb.no-command	見える
+verb.no-command	聞こえる
+verb.no-command	分かる
+verb.no-command	わかる
+verb.no-command	解る
+verb.no-command	判る
+verb.no-command	売れる
+verb.no-command	似合う
+verb.no-command	合う
+verb.no-command	足りる
+verb.no-command	要る
+verb.no-command	違う
+verb.no-command	似る
+verb.no-command	映える
+verb.no-command	モテる
+verb.no-command	もてる
+
+verb.finding-out	分かる
+verb.finding-out	わかる
+verb.finding-out	気づく
+verb.finding-out	気付く
+verb.finding-out	知る
+verb.finding-out	悟る
+verb.finding-out	納得する
+verb.finding-out	確信する
+
+noun.appear-as	役
+noun.appear-as	舞台
+noun.appear-as	番組
+noun.appear-as	ドラマ
+noun.appear-as	映画
+noun.appear-as	テレビ
+noun.appear-as	ラジオ
+noun.appear-as	公演
+
+noun.appear-in	番組
+noun.appear-in	映画
+noun.appear-in	ドラマ
+noun.appear-in	テレビ
+noun.appear-in	ラジオ
+noun.appear-in	舞台
+noun.appear-in	公演
+noun.appear-in	大会
+noun.appear-in	試合
+noun.appear-in	ライブ
+noun.appear-in	コンサート
+noun.appear-in	イベント
+noun.appear-in	フェス
+noun.appear-in	ショー
+noun.appear-in	レース
+noun.appear-in	本番
+noun.appear-in	紅白
+
+noun.passed-time	正午
+noun.passed-time	お昼
+noun.passed-time	真夜中
+noun.passed-time	夜中
+noun.passed-time	深夜
+noun.passed-time	夜半
+noun.passed-time	夕方
+noun.passed-time	半ば
+noun.passed-time	中旬
+noun.passed-time	月末
+noun.passed-time	年末
+noun.passed-time	日没
+noun.passed-time	時ちょい
+noun.passed-time	時ちょっと
+noun.passed-time	時少し
+noun.passed-time	分ちょい
+noun.passed-time	分ちょっと
+noun.passed-time	分少し
+noun.passed-time	歳ちょい
+noun.passed-time	歳ちょっと
+noun.passed-time	歳少し
+
+noun.passed-unit	時半
+noun.passed-unit	分半
+noun.passed-unit	年半
+noun.passed-unit	時間
+noun.passed-unit	分間
+noun.passed-unit	日間
+noun.passed-unit	週間
+noun.passed-unit	ヶ月
+noun.passed-unit	か月
+noun.passed-unit	カ月
+noun.passed-unit	ヵ月
+noun.passed-unit	ケ月
+noun.passed-unit	年間
+noun.passed-unit	世紀
+noun.passed-unit	時台
+noun.passed-unit	時頃
+noun.passed-unit	回忌
+noun.passed-unit	時
+noun.passed-unit	分
+noun.passed-unit	秒
+noun.passed-unit	日
+noun.passed-unit	月
+noun.passed-unit	年
+noun.passed-unit	歳
+noun.passed-unit	才
+noun.passed-unit	代
+noun.passed-unit	つ
+noun.passed-unit	週
+noun.passed-unit	番
 verb.unit-operation	出撃
 verb.unit-operation	出る
 verb.unit-operation	出発
@@ -10203,6 +10352,54 @@ word.iru-form	いらっしゃいますか
 word.iru-form	いらっしゃいますでしょうか
 word.iru-form	いらっしゃいません
 word.iru-form	いらっしゃいませ
+
+word.liar-retort	嘘つけ
+word.liar-retort	嘘付け
+word.liar-retort	嘘吐け
+word.liar-retort	嘘こけ
+word.liar-retort	うそつけ
+word.liar-retort	うそ付け
+word.liar-retort	うそ吐け
+word.liar-retort	うそこけ
+word.liar-retort	ウソつけ
+word.liar-retort	ウソ付け
+word.liar-retort	ウソ吐け
+word.liar-retort	ウソこけ
+word.liar-retort	嘘をこけ
+word.liar-retort	うそをこけ
+word.liar-retort	ウソをこけ
+word.te-verb-stem	に比べ
+word.te-verb-stem	とりわけ
+word.te-verb-stem	なお
+word.te-verb-stem	すぐ
+word.te-verb-stem	すげ
+word.te-verb-stem	たとえ
+
+word.te-verb-word	改めて
+word.te-verb-word	極めて
+word.te-verb-word	強いて
+word.te-verb-word	併せて
+word.te-verb-word	あわせて
+word.te-verb-word	果たして
+word.te-verb-word	果して
+word.te-verb-word	断じて
+word.te-verb-word	略して
+word.te-verb-word	伏して
+word.te-verb-word	通じて
+word.te-verb-word	向けて
+word.te-verb-word	に向けて
+word.te-verb-word	へ向けて
+word.te-verb-word	掛けて
+word.te-verb-word	かけて
+word.te-verb-word	にかけて
+word.te-verb-word	に掛けて
+word.te-verb-word	比べて
+word.te-verb-word	に比べて
+word.te-verb-word	先立って
+word.te-verb-word	に先立って
+word.te-verb-word	刃向いて
+word.te-verb-word	打ち絶えて
+word.te-verb-word	年かけて
 
 word.closing-utterance	ゴメンな
 word.closing-utterance	ゴメンね
@@ -16610,11 +16807,7 @@ verb.tenai-state	付き合
 verb.tenai-state	つきあ
 verb.tenai-state	合
 verb.tenai-state	慣れ
-verb.tenai-state	残
-verb.tenai-state	つい
 verb.tenai-state	付い
-verb.tenai-state	繋が
-verb.tenai-state	つなが
 verb.tenai-state	空
 verb.tenai-state	効
 verb.tenai-state	向
@@ -16647,6 +16840,93 @@ verb.tenai-state	寂しが
 verb.tenai-state	欲しが
 verb.tenai-state	羨ましが
 verb.tenai-state	頼
+
+verb.causative-own	勝た
+verb.causative-own	かたせ
+verb.causative-own	負けさ
+verb.causative-own	なじま
+verb.causative-own	馴染ま
+verb.causative-own	煮立た
+verb.causative-own	冷ま
+verb.causative-own	沸か
+verb.causative-own	沸騰
+verb.causative-own	乾燥
+verb.causative-own	発酵
+verb.causative-own	解凍
+verb.causative-own	冷却
+verb.causative-own	凝固
+verb.causative-own	膨らま
+verb.causative-own	ふくらま
+verb.causative-own	乾か
+verb.causative-own	凍ら
+verb.causative-own	凝ら
+verb.causative-own	溶か
+verb.causative-own	焦が
+verb.causative-own	終わら
+verb.causative-own	済ま
+verb.causative-own	間に合わ
+verb.causative-own	笑わ
+verb.causative-own	泣か
+verb.causative-own	喜ば
+verb.causative-own	楽しま
+verb.causative-own	驚か
+verb.causative-own	眠ら
+verb.causative-own	太ら
+verb.causative-own	痩せさ
+verb.causative-own	生き返ら
+verb.causative-own	死な
+verb.causative-own	咲か
+verb.causative-own	光ら
+verb.causative-own	実ら
+verb.causative-own	儲けさ
+verb.causative-own	成長
+verb.causative-own	合格
+verb.causative-own	優勝
+verb.causative-own	当選
+verb.causative-own	元気づけ
+verb.causative-own	満足
+verb.causative-own	感動
+
+verb.tenai-result	残
+verb.tenai-result	戻
+verb.tenai-result	来
+verb.tenai-result	来る
+verb.tenai-result	届
+verb.tenai-result	着い
+verb.tenai-result	帰
+verb.tenai-result	治
+verb.tenai-result	直
+verb.tenai-result	済
+verb.tenai-result	繋が
+verb.tenai-result	つなが
+verb.tenai-result	閉ま
+verb.tenai-result	終わ
+verb.tenai-result	始ま
+verb.tenai-result	決ま
+verb.tenai-result	座
+verb.tenai-result	かか
+verb.tenai-result	掛か
+verb.tenai-result	懸か
+verb.tenai-result	つい
+verb.tenai-result	点い
+verb.tenai-result	消え
+verb.tenai-result	落ち
+verb.tenai-result	見つか
+verb.tenai-result	増え
+verb.tenai-result	開い
+verb.tenai-result	固ま
+verb.tenai-result	乾
+verb.tenai-result	溜ま
+verb.tenai-result	たま
+verb.tenai-result	揃
+verb.tenai-result	そろ
+verb.tenai-result	上が
+verb.tenai-result	揚が
+verb.tenai-result	入
+verb.tenai-result	はい
+verb.tenai-result	到着し
+verb.tenai-result	完成し
+verb.tenai-result	回復し
 lead.te-plea	神様
 lead.te-plea	神さま
 lead.te-plea	かみさま

@@ -1,0 +1,30 @@
+# 규칙: LEX-8327, LEX-8334, LEX-8335, LEX-8371
+rule	input	expected	kind	layer
+dict:w:45462	気が付かなかったなどと話した	깨닫지 못했다는 등이라고 이야기했다	fix	lookup
+dict:w:45463	蒸しタオルで拭く	찜질 수건으로 닦는다	fix	lookup
+dict:w:45469	むしケーキを買う	찐 케이크를 산다	fix	lookup
+dict:w:45467	蒸し野菜を盛る	찐 야채를 담는다	keep	lookup
+dict:w:45471	むししないで	무시하지 마	fix	lookup
+dict:w:45471	みんなに むしされた。	모두에게 무시되었다.	fix	lookup
+dict:w:45471	むしが いる。	벌레가 있다.	keep	lookup
+normalize:lone-voice	むし暑い日だ	무더운 날이다	keep	normalize
+dict:w:45472	はつたいけんの日	첫 체험의 날	fix	lookup
+sound:open	おーっと、危ない	어이쿠, 위험하다	fix	sound
+sound:open	お～っと！	어이쿠!	fix	sound
+dict:lexical-kana-verb-gaps	後ろからど突かれた	뒤에서 얻어맞았다	fix	lookup
+dict:lexical-kana-verb-gaps	後ろからドツかれた	뒤에서 얻어맞았다	keep	lookup
+dict:lexical-kana-verb-gaps	キチンと並べる	제대로 늘어놓는다	fix	lookup
+dict:lexical-kana-verb-gaps	キチッとした服	단정한 옷	keep	lookup
+normalize:kansai-soya	せやねん	맞아	fix	normalize
+normalize:kansai-soya	せやねん、それが問題や	맞아, 그것이 문제야	fix	normalize
+normalize:kansai-soya	そやねんけどな	그렇긴 한데	keep	normalize
+normalize:prohibition-janai	これは十分いけるんじゃない。	이것은 충분히 갈 수 있는 거 아니야.	fix	normalize
+normalize:prohibition-janai	そこ行くんじゃない。	거기 가지 마.	keep	normalize
+sense:方	たくさんの方が見ています	많은 분이 보고 있습니다	fix	senses
+sense:方	あの方向を見る方	그 방향을 보는 편	keep	senses
+dict:w:45473	どっちもどっちだな	피차일반이네	fix	rewrites
+sound:open	≫おーっと、惜しい	≫어이쿠, 아깝다	fix	sound
+sound:open	(父)お〜っとっと！	(아버지) 어이쿠!	fix	sound
+sound:open	子供がおーっと叫んだ	lacks:어이쿠	keep	sound
+sound:open	彼氏（仮）っていうか友達だよ	남자친구(임시)라고 할까 친구야	keep	sound
+sound:open	(母)っていうか無理	(어머니) 그보다 무리	fix	sound

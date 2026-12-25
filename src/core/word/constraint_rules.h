@@ -21,6 +21,10 @@ enum class ConstraintWord : uint8_t {
     EndsInKu,  // a word of two or more characters whose source ends in く (したく, きたく)
     IruForm,   // a word of word.iru-form: spelled like a form of いる and more (いろ 色, いよう 異様)
     KansaiNegative,  // a word of copula.kansai-negative: the Kansai ちゃう of a negative copula (ちゃうわ)
+    TeVerbWord,  // a word of word.te-verb-word: an adverb or a particle phrase spelled as the て form of a verb (改めて, に向けて)
+    SuruCausative,  // a word whose source is a noun of two kanji or more, or を, and させ (失望させ, 味見をさせ)
+    TeVerbStem,  // a word of word.te-verb-stem: an adverb or a particle phrase spelled as the stem of a verb (に比べ, とりわけ)
+    LiarRetort,  // a word of word.liar-retort: the retort "liar!" (嘘つけ, ウソつけ, 嘘こけ)
     Cued,      // a word whose source a cue of the line or its document names (LookupContext::cued)
     WithKanji, // a word of two or more characters with a kanji
     Any,       // any word
@@ -44,6 +48,10 @@ enum class ConstraintContext : uint8_t {
     AfterPredicate,     // right after た, だ, る, う, い, す, ん or a drawn-out え, ー in the token or the
                         // token before (だったわ, ですわ, 知らねーわ)
     NotAfterQuantity,   // no numeral among the three characters before the word (化け物め, not 三回め or 5人め)
+    PassedCountBeforeListed,  // right after a count of time or age (a numeral, or a numeral and a member of
+                        // noun.passed-unit) or a point of time (noun.passed-time), BeforeListed (２時過ぎ|だ, 40歳過ぎ|に;
+                        // not ２時過ぎ|た, 十分過ぎ|だ, 食べ過ぎ|だ)
+    NotAfterPassedCount,  // no such count right before the word (食べ過ぎ, 言い過ぎ)
     NotBeforeNoun,      // no kanji or katakana right after the word (そう言った。, そう言ったが)
     BeforeStem,         // a kanji or a hiragana that starts no particle, copula or auxiliary of the
                         // continuative right after the word, and no kanji or katakana word right before
@@ -200,7 +208,7 @@ struct ConstraintRule {
     ConstraintReject reject;
     std::string_view note;    // the rule in Korean
     std::string_view target;  // ConstraintReject::OtherTargets and Target only
-    std::string_view follows = {};  // ConstraintContext::BeforeListed and AfterNounBeforeListed only
+    std::string_view follows = {};  // the contexts that end in BeforeListed, and BeforeListedOrAfterObject, only
 };
 
 // In table order; each rule runs on the candidates the earlier ones left.

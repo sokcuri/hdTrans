@@ -1,4 +1,4 @@
-# 규칙: REG-16
+# 규칙: REG-16, GRM-8268
 rule	input	expected	kind	layer
 register:REG-16	「見てくれてますか？」	lacks:주세요	fix	register
 register:REG-16	「見てくれてますか、昔の話」	lacks:주세요	keep	register
@@ -7,3 +7,7 @@ register:REG-16	「見ててくれてますか？」	lacks:주세요	fix	registe
 register:REG-16	「貸してくれますか？」	lacks:주세요	fix	register
 register:REG-16	「見てくれるんですか？」	lacks:주실래요	fix	register
 register:REG-16	「貸してくれるんですか？」	lacks:주세요	fix	register
+cx:nandeshou-copula:12	それが正しいということなんでしょう。	lacks:까	fix	rewrites
+cx:nandeshou-copula:14	それが正しいということなんでしょうか。	has:까요	keep	rewrites
+cx:ndarou-na:10	いつまでも続くんだろうな	has:겠지	keep	rewrites
+cx:ndarou-na:10	どこに行くんだろうな	has:걸까	keep	rewrites

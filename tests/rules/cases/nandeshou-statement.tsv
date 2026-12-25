@@ -1,0 +1,6 @@
+# 규칙: GRM-8268
+rule	input	expected	kind	layer
+cx:nandeshou-copula:12	それが理由なんでしょうか	그것이 이유입니까	keep	rewrites
+cx:nandeshou-copula:12	これは何なんでしょう。	이것은 뭘까요.	keep	rewrites
+cx:nandeshou-copula:12	間違いないということなんでしょう。	틀림없다는 것이겠죠.	fix	rewrites
+cx:nandeshou-copula:12	難しいということなんでしょう	어렵다는 것이겠지요	fix	rewrites

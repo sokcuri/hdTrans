@@ -1,0 +1,47 @@
+# 규칙: GRM-8200, GRM-8336
+rule	input	expected	kind	layer
+cx:received-lexical:10	荷物を任せていただいて。	짐을 맡겨 주시고.	fix	rewrites
+cx:received-lexical:10	少し寄せていただいてもいいですか	조금 대어 주셔도 괜찮습니까	fix	rewrites
+cx:received-lexical:10	任せていただきまして、	맡겨 주셔서,	fix	rewrites
+cx:received-lexical:10	参加させていただいて。	참가해서.	keep	rewrites
+constraint:te-word-before-favour	会場に向けていただいて	회장으로 향해 주시고	fix	lookup
+constraint:te-word-before-favour	改めていただいて。	고쳐 주시고.	fix	lookup
+constraint:te-word-before-favour	改めていただきます	다시 받습니다	keep	lookup
+constraint:suru-causative-before-favour	対策を徹底させていただいてます	대책을 철저하고 있습니다	keep	lookup
+constraint:suru-causative-before-favour	味見をさせていただいて。	맛보기를 해서.	fix	lookup
+constraint:suru-causative-before-favour	彼を失望させてしまった	그를 실망시켜버렸다	keep	lookup
+constraint:te-word-before-favour	撮ってよってたまに話す	찍어 달라고 이따금 이야기한다	keep	lookup
+cx:te-request:2	座っていただいて大丈夫です	앉아 주셔도 괜찮습니다	fix	rewrites
+cx:te-request:2	持ち帰っていただいてもちろん結構です。	가지고 돌아가 주셔도 물론 좋습니다.	fix	rewrites
+cx:te-request:2	撮っていただいてかまいません	찍어 주셔도 괜찮습니다	fix	rewrites
+cx:te-request:2	撮ってもらって大丈夫だった	찍어 주어 괜찮았다	keep	rewrites
+cx:te-request:6	少し待っていただいてよろしいでしょうか？	조금 기다려 주셔도 될까요?	fix	rewrites
+cx:te-request:6	来ていただいてもよろしいですか	와 주셔도 됩니까	keep	rewrites
+cx:te-request:41	こんなに集まっていただいて恐縮です	이렇게 모여 주셔서 황송합니다	fix	rewrites
+cx:te-request:41	わざわざ電話かけていただいて、すみません	일부러 전화 걸어 주셔서, 죄송합니다	fix	rewrites
+cx:te-request:41	並んでいただいて、中へ入ります	늘어서 주시고, 안으로 들어갑니다	keep	rewrites
+cx:te-request:42	袋を開けていただいて、中を見てください	봉투를 열어 주시고, 안을 봐 주세요	fix	rewrites
+cx:te-request:42	少しずつ取っていただいて一緒に食べていただくと	조금씩 취해 주시고 함께 먹어 주시면	fix	rewrites
+cx:te-request:42	箱を持っていただいてたくさん運びます	상자를 들어 주시고 많이 옮깁니다	fix	rewrites
+cx:te-request:42	食べてもらって帰した	먹어 주어 돌려보냈다	keep	rewrites
+cx:te-hoshii:5	早めに来ていただいてほしい	빨리 와 주셨으면 한다	fix	rewrites
+cx:received-now:10	前の席に座っていただいてます。	앞 자리에 앉아 주시고 있습니다.	fix	rewrites
+cx:received-now:10	荷物を持っていただいております。	짐을 들어 주시고 있습니다.	fix	rewrites
+cx:received-now:10	荷物を持ってもらってます。	짐을 들어 주고 있습니다.	keep	rewrites
+cx:favour-recipient:10	私に任せていただいて、ありがとうございます。	저에게 맡겨 주셔서, 감사합니다.	fix	rewrites
+cx:favour-recipient:10	僕に貸していただいた本です	저에게 빌려 주신 책입니다	fix	rewrites
+cx:favour-recipient:10	先生に教えていただいた話です	선생님이 가르쳐 주신 이야기입니다	keep	rewrites
+cx:favour-recipient:20	部下に渡していただいて、	부하에게 건네주어 주시고,	fix	rewrites
+cx:favour-recipient:20	先生に読んでいただいて、	선생님이 읽어 주시고,	keep	rewrites
+cx:favour-recipient:30	子猫に触っていただいて、	새끼 고양이를 만져 주시고,	fix	rewrites
+cx:favour-recipient:30	友達に選んでいただいて、	친구가 선택해 주시고,	keep	rewrites
+cx:te-request:2	そろそろ帰らせていただいて構いません	슬슬 돌아가도 상관없습니다	fix	rewrites
+cx:te-request:2	資料を見ていただいて構想を練ります	자료를 봐 주시고 구상을 가다듬습니다	keep	rewrites
+cx:te-request:42	座っていただいて食べるのが一番です	앉아 주시고 먹는 것이 제일입니다	fix	rewrites
+constraint:te-stem-before-favour	それに比べていただいて、	거기에 비교해 주시고,	fix	lookup
+constraint:te-stem-before-favour	病気がなおっていただいて。	병이 나아 주시고.	fix	lookup
+constraint:te-stem-before-favour	料理をとりわけていただいて。	요리를 나누어 담아 주시고.	fix	lookup
+constraint:te-stem-before-favour	昨日に比べて寒い	어제에 비해 춥다	keep	lookup
+constraint:hamukai-before-favour	刃向いていただいて。	거슬려 주시고.	fix	lookup
+constraint:hamukai-before-favour	刃向いはしない	저항은 하지 않는다	keep	lookup
+constraint:suru-causative-before-favour	観客を動転させていただいて。	관객을 놀라게 해 주시고.	keep	lookup

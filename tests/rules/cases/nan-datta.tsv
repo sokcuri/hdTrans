@@ -1,0 +1,6 @@
+# 규칙: GRM-8335
+rule	input	expected	kind	layer
+cx:nan-datta:10	あの店の名前なんだった？	그 가게의 이름 뭐였어?	fix	rewrites
+cx:nan-datta:10	あの店の名前なんだ。	그 가게의 이름이야.	keep	rewrites
+cx:nan-datta:20	それなんや？	그거 뭐야?	fix	rewrites
+cx:nan-datta:20	それなんだよ。	그거야.	keep	rewrites

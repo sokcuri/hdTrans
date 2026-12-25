@@ -517,6 +517,11 @@ constexpr NamedFeature kFeatures[] = {
          const int type = f.w.Tok(it->tokenIndex - 1).type;
          return type == tokenizer::kTypeAsciiSpace || type == tokenizer::kTypeWideSpace;
      }, 0},
+    // Only a space parts the word from more of its line (それだけ　欲しい).
+    {"before-blank", [](Flusher& f, const Item* it) {
+         return f.w.settings.blankAhead && it->After() == nullptr && From(it->text, it->start + it->length).empty() &&
+                (it->tokenIndex + 1 >= f.w.TokenCount() || f.w.Tok(it->tokenIndex + 1).type == tokenizer::kTypeEnd);
+     }, 0},
     {"filler", [](Flusher&, const Item* it) {
          return (it->Code(it->selected).starts_with("32") ||
                  (it->detail->cls == kDetailInfo &&

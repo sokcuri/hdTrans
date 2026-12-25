@@ -1,0 +1,10 @@
+# 규칙: GRM-8333
+rule	input	expected	kind	layer
+cx:tame-copula:10	雨が降ったためだ	비가 왔기 때문이다	fix	rewrites
+cx:tame-copula:10	一緒にいるためだ	함께 있기 때문이다	fix	rewrites
+cx:tame-copula:10	雨のためだ	비 때문이다	keep	rewrites
+cx:tame-copula:12	ずっと一緒にいるためだもんね	계속 함께 있기 때문이잖아	fix	rewrites
+cx:tame-copula:12	君のためだもんね	너를 위해서잖아	keep	rewrites
+cx:tame-copula:14	勝つためだもんね	이기기 위해서잖아	fix	rewrites
+cx:tame-copula:14	勝つために走る	이기기 위해 달린다	keep	rewrites
+cx:tame-copula:10	疲れてるのでなんか眠い	지쳐 있기 때문에 왠지 졸리다	keep	rewrites

@@ -1449,6 +1449,7 @@ struct LineSpeech {
     pipeline::Spoken spoken = pipeline::Spoken::No;
     bool markedOnly = false;
     bool asked = false;
+    bool blankAhead = false;  // a space and more of the line follow the chunk
     bool poiTic = false;
     bool humble = false;
     bool formal = false;
@@ -1747,6 +1748,7 @@ void TranslateChunk(const dict::Snapshot& snap, const dict::LookupContext& looku
         settings.casualCue = s.decision->key == "casual" && !speech.politeAnswer;
         settings.quoteLevels = s.quoteLevels;
     }
+    settings.blankAhead = speech.blankAhead;
     settings.poiTic = speech.poiTic;
     settings.humbleLine = speech.humble;
     settings.formalLine = speech.formal;
@@ -1981,6 +1983,8 @@ std::string TranslateBody(const dict::Snapshot& snap, pipeline::DocumentContext&
                 before.clear();  // a column starts as a line does
                 pass.lineBefore.clear();
             }
+            pass.blankAhead = i + 1 < chunks.size() && (gaps[i + 1].empty() || gaps[i + 1] == output::kPhraseGap) &&
+                              !output::String(chunks[i + 1]).empty();
             TranslateChunk(snap, ctx.lookup, chunks[i], static_cast<int>(i), true, facts.verse, before, pass, s,
                            generated, watch, opts, sentences);
             std::string chunkText = output::String(chunks[i]);

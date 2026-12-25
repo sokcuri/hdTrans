@@ -1,4 +1,4 @@
-# 규칙: MNG-2
+# 규칙: MNG-2, GRM-8201
 rule	input	expected	kind	layer
 dict:jisjk:121099	高圧的だった。	고압적이었다.	fix	lookup
 dict:jisjk:121099	高圧的でした。	고압적이었습니다.	fix	lookup
@@ -68,3 +68,5 @@ cx:neg-done:82	自分はそんな展開を望んでいない。	has:바라지 �
 cx:neg-done:81	「もう使ってない」	lacks:않았	keep	rewrites
 cx:neg-done:30	「肉は食べてないから」	lacks:않았	keep	rewrites
 cx:neg-done:81	「恨んでない」	lacks:않았	keep	rewrites
+cx:neg-done:28	もう何も残ってない。	has:남지 않았다	fix	rewrites
+cx:neg-done:28	煙は上がってないわ	has:않았	fix	rewrites
