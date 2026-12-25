@@ -382,6 +382,16 @@ bool Snapshot::KeyPast(std::string_view text, std::size_t past, const LookupCont
     return found || (ctx.plain != nullptr && ctx.plain->KeyPast(text, past));
 }
 
+std::size_t Snapshot::LongestKey(const LookupContext& ctx) const {
+    std::size_t longest = std::max({base_.LongestKey(), user_.LongestKey(), names_.LongestKey()});
+    if (!Healthy()) {
+        const auto fallback = Fallback();
+        return fallback ? fallback->LongestKey(ctx) : 0;
+    }
+    if (ctx.user != nullptr) longest = std::max(longest, ctx.user->LongestKey());
+    return ctx.plain != nullptr ? std::max(longest, ctx.plain->LongestKey()) : longest;
+}
+
 bool Snapshot::PersonCueKey(std::string_view key) const {
     if (!CuedKey(key)) return false;
     for (const Record& r : NameRecords(key)) {

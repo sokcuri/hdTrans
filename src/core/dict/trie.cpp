@@ -270,6 +270,21 @@ bool Trie::Children(int node, std::size_t& start, std::size_t& end, std::size_t&
     return true;
 }
 
+std::size_t Trie::Depth() const {
+    if (!Ready() || label_.empty()) return 0;
+    // The nodes of a level are one range, and the children of the range are the next level.
+    std::size_t depth = 0, from = 0, to = 1;
+    for (;; depth++) {
+        std::size_t start, end, first, last;
+        if (!Children(static_cast<int>(from), start, end, first)) return depth;
+        if (!Children(static_cast<int>(to - 1), start, end, last)) return depth;
+        last += end - start;
+        if (last <= first) return depth;
+        from = first;
+        to = last;
+    }
+}
+
 int Trie::Child(int node, uint16_t label) const {
     std::size_t start, end, first;
     if (!Children(node, start, end, first)) return -1;

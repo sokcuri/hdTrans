@@ -82,6 +82,8 @@ public:
     void Prefixes(std::string_view s, F&& f) const {
         keys_.Prefixes(s, f);
     }
+    // No key has more characters than this.
+    std::size_t LongestKey() const { return keys_.Depth(); }
     // Calls f(const Record&) for each record of key number k in order; stops when f
     // returns false.
     template <class F>

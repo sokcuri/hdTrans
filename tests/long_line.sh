@@ -1,7 +1,7 @@
 #!/bin/sh
 # Long lines translate in time linear in their length: drawn honorifics and drawn sounds, a long run
 # of one kana before a nickname ending or before the forms of western speech, random hiragana, one
-# kanji or one drawn sound said again and again, one clause of short questions or sentences with no
+# kanji or one drawn sound said again and again, runs of ゔ and of ヵ, one clause of short questions or sentences with no
 # mark (ctest sound.long-line has a time limit; work per honorific, per position or per word over the
 # whole line takes minutes).
 set -eu
@@ -158,6 +158,26 @@ i=0
 line=
 while [ $i -lt 8000 ]; do
     line=${line}よか
+    i=$((i + 1))
+done
+printf '%s\n' "$line" >> "$tmp/input"
+# ゔ that no word holds, all along one kana run: alone, as a name before a word and among random hiragana. The name,
+# the words before it and those after it are looked for within the longest key, not over the whole run.
+awk 'BEGIN {
+    n = split("あ い う え お か き く け こ さ し す せ そ た ち つ て と な に ぬ ね の は ひ ふ へ ほ ま み む め も や ゆ よ ら り る れ ろ わ ん ぁ ぃ ぇ ぉ っ ゃ ゔ ゔ ゔ", k, " ")
+    srand(7)
+    for (i = 0; i < 8000; i++) printf "ゔ"
+    printf "\n"
+    for (i = 0; i < 600; i++) printf "あのゔぃーなちゃん"
+    printf "\n"
+    for (i = 0; i < 4000; i++) printf "%s", k[int(rand() * n) + 1]
+    printf "\n"
+}' >> "$tmp/input"
+# Kana that no word reads, written one by one: whether each stays is read from the kana behind it.
+i=0
+line=
+while [ $i -lt 6000 ]; do
+    line=${line}ヵ
     i=$((i + 1))
 done
 printf '%s\n' "$line" >> "$tmp/input"
