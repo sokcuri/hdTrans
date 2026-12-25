@@ -1,0 +1,38 @@
+# 규칙: LEX-8415
+rule	input	expected	kind	layer
+cx:gozonji-comma:20	ご存じかな？	알고 계신가?	fix	rewrites
+cx:gozonji-comma:20	ご存知かな。	알고 계신가.	fix	rewrites
+cx:gozonji-comma:20	御存じかな	has:알고 계신가	fix	rewrites
+cx:gozonji-comma:20	だったらご存じかなと思うんですけど	has:알고 계신가	fix	rewrites
+cx:gozonji-comma:20	ご存じかな？	!rule:cx:gozonji-comma:20	fix	rewrites
+cx:gozonji-comma:20	何かご存じかなあ。	has:알고 계신가	keep	rewrites
+cx:gozonji-comma:20	ご存じ、ないの？	모르시는 거야?	keep	rewrites
+cx:gozonji-comma:20	ご存知、ないですか？	모르십니까?	keep	rewrites
+cx:gozonji-comma:20	ご存じないかな。	모르실까.	keep	rewrites
+cx:gozonji-comma:20	ご存じなら教えてください。	has:알고 계시면	keep	rewrites
+cx:gozonji-comma:20	ご存じなのですか。	알고 계십니까.	keep	rewrites
+cx:yatta-achieve:10	やっとや！	드디어야!	fix	rewrites
+cx:yatta-achieve:10	やっとや。	드디어야.	fix	rewrites
+cx:yatta-achieve:10	ついにや！	마침내야!	fix	rewrites
+cx:yatta-achieve:10	ようやくや！	lacks:해내다	fix	rewrites
+cx:yatta-achieve:10	とうとうや！	lacks:해내다	fix	rewrites
+cx:yatta-achieve:10	やっとやな。	드디어네.	keep	rewrites
+cx:yatta-achieve:10	ついにやった！	마침내 해냈다!	keep	rewrites
+cx:yatta-achieve:10	とうとうやったね！	드디어 해냈네!	keep	rewrites
+cx:yatta-achieve:10	やっとやったよ！	드디어 해냈어!	keep	rewrites
+cx:yatta-achieve:10	やったぞ！	해냈어!	keep	rewrites
+cx:web-fixes-i:60	止めろお、頼む！	멈추어라, 부탁해!	fix	rewrites
+cx:web-fixes-i:60	もう止めろお！	이제 멈추어라!	fix	rewrites
+cx:web-fixes-i:60	止めろお！	lacks:그만두다	fix	rewrites
+cx:web-fixes-i:60	止めろおおお！	has:멈추어라	keep	rewrites
+cx:web-fixes-i:60	止めろ！	멈추어라!	keep	rewrites
+cx:web-fixes-i:60	止めておこう。	그만두자.	keep	rewrites
+cx:web-fixes-i:60	止めておくよ。	그만둬.	keep	rewrites
+cx:web-fixes-i:60	止めとこう。	그만두자.	keep	rewrites
+cx:web-fixes-i:60	車を止めておく。	차를 세워 둔다.	keep	rewrites
+cx:novel-fixes-2:20	休み休みに言え。	작작 해라.	keep	rewrites
+cx:novel-fixes-2:20	休み休み言え！	작작 해라!	keep	rewrites
+cx:novel-fixes-2:1121	同じ格好している人がいた。	has:차림을 하고 있는	keep	rewrites
+cx:novel-fixes-2:1570	機会を逸した。	기회를 놓쳤다.	keep	rewrites
+cx:novel-fixes-2:1180	中身が薄かった。	알맹이가 없었다.	keep	rewrites
+cx:notice-words-1:68	誰にも必要とされなかった。	lacks:필요하게	keep	rewrites

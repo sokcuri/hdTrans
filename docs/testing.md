@@ -10,6 +10,7 @@
 | `unit.shards` | 모든 단위 테스트가 한 묶음에 들고, 묶음의 항목마다 테스트가 있는지 확인 |
 | `tools.selfbase` | `tools/snapshot.sh`와 `compare.sh`를 작은 사전으로 두 번 실행해 결과가 같은지 확인 (Unix) |
 | `dicts.ids` | `dicts/`와 내장 표에서 id 하나가 행 하나만 가리키고 같은 행이 두 번 없는지 확인 (`tools/row-ids.py --check`, [아래](#행-id와-겹친-행-row-idspy), Unix, Python 3) |
+| `dicts.markers` | 활용 표지가 든 번역을 활용하는 단어에만 쓰는지 확인 (`tools/marker-rows.py --check`, [아래](#활용-표지를-쓰는-행-marker-rowspy), Unix, Python 3) |
 | `dicts.nn-rows` | `base`, `words` 층의 명사 행 가운데 맨 명사로 읽지 않는 꼴(조사로 끝나는 구, 부사로 옮기는 행)에 문법 코드 `Nn`이 있거나 `tools/nn-allowance.tsv`에 올라 있는지, 허용 목록에 필요 없거나 두 번 적힌 줄이 없는지 확인 (`tools/nn-rows.py --check`, Unix, Python 3) |
 | `dicts.classes` | `src/core`가 부르는 낱말 부류마다 `classes.tsv`에 설명 줄과 행이 있고, 표의 부류마다 부르는 코드가 있는지 확인 |
 | `tools.<이름>` | `tools/`의 Python 작업 도구의 `--self-test`, `tools/pick.sh`와 `tools/check-fix.sh`를 작은 저장소에서 돌리는 `tests/pick.sh`, `tests/check-fix.sh` (Unix, Python 3) |
@@ -100,6 +101,15 @@ tools/rule-cases.sh build/mac/hdtrans dicts tests/rules/cases/<주제>.tsv --acc
 - 가나 표기 하나가 `kana` 계층의 두 파일에 있음.
 
 한 id가 두 행을 가리키는 것이 맞으면 `tools/row-ids-allowance.tsv`에 `id<TAB>행 수<TAB>이유`로 올립니다.
+
+## 활용 표지를 쓰는 행 (marker-rows.py)
+
+활용 표지(`그만&C7@`)는 그 단어의 어미가 펼칩니다. 조사, 명사, 소리에는 어미가 없어 엔진이 사전형(그만두다)으로 대신 쓰고
+`internal error: … marker families reached the output unexpanded`를 남깁니다. 사전 행 자신의 표지는 `--verify-dicts`가 보고,
+`tools/marker-rows.py --check`(ctest `dicts.markers`)는 다른 단어에 표지를 쓰는 행, 곧 구문 표의 `set-target`, `take-target`,
+`map-target`, `set-verb`, `take-prev-target`과 규칙의 `D±n=`을 봅니다. 그 행의 조건이 단어가 활용함을 보이지 않으면
+실패합니다. 표기 조건은 사전에 활용하는 행만 있는 두 글자 이상의 말일 때만 충분합니다. 실패한 행에는 그 단어의
+`F+n== "conjugating"`을 더합니다. 표지를 펼치지 않는 표(`phrases.tsv`, `sound.tsv` 등)에 든 표지도 실패합니다.
 
 ## 구문 변형 (tests/variants/)
 

@@ -263,7 +263,7 @@ if(NOT EMSCRIPTEN)
         if(HDTRANS_PYTHON)
             foreach(tool union-tsv accept-cases chrf rule-ids verdicts count-class hygiene pass-mutation
                     construction-cases audit blind new-pairs perf-budget perf-base fuzz variants nn-rows
-                    kana-spelling affected sets judge-packet spec-ids row-ids case-expect)
+                    kana-spelling affected sets judge-packet spec-ids row-ids case-expect marker-rows)
                 add_test(NAME tools.${tool} COMMAND "${HDTRANS_PYTHON}" -I
                     "${CMAKE_CURRENT_SOURCE_DIR}/tools/${tool}.py" --self-test)
             endforeach()
@@ -278,6 +278,9 @@ if(NOT EMSCRIPTEN)
             # for the allowance (tools/row-ids-allowance.tsv).
             add_test(NAME dicts.ids COMMAND "${HDTRANS_PYTHON}" -I
                 "${CMAKE_CURRENT_SOURCE_DIR}/tools/row-ids.py" --check "${CMAKE_CURRENT_SOURCE_DIR}")
+            # A row writes Korean with a marker family only on a word that conjugates.
+            add_test(NAME dicts.markers COMMAND "${HDTRANS_PYTHON}" -I
+                "${CMAKE_CURRENT_SOURCE_DIR}/tools/marker-rows.py" --check "${CMAKE_CURRENT_SOURCE_DIR}")
             # Every noun row that does not read as a bare noun has gram Nn or an allowance (tools/nn-allowance.tsv).
             add_test(NAME dicts.nn-rows COMMAND "${HDTRANS_PYTHON}" -I
                 "${CMAKE_CURRENT_SOURCE_DIR}/tools/nn-rows.py" --check)

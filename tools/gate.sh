@@ -32,7 +32,7 @@ HOME=$home HDTRANS_DICTS=$here/dicts "$here/tools/with-timeout.sh" "${HDTRANS_TI
     { grep -E '\*\*\*|tests passed' "$out/ctest.log"; echo "GATE FAIL: ctest ($out/ctest.log)"; exit 1; }
 shards=$(awk '!/^#/ && NF { printf "unit.%s ", $1 }' "$here/tests/unit/shards.txt")
 for t in unit.shards $shards examples rules.critical rules.cases.themes rules.cases.speech-soft rules.cases.speech-strict \
-    dicts.ids spec.ids rules.expectations; do
+    dicts.ids dicts.markers spec.ids rules.expectations; do
     grep -Eq "Test +#[0-9]+: $t \.+ +Passed" "$out/ctest.log" ||
         { echo "GATE FAIL: $t did not pass ($out/ctest.log)"; exit 1; }
 done
