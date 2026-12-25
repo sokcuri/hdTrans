@@ -39,7 +39,7 @@ std::string_view WithoutLengthening(std::string_view k) {
 
 bool IsKana(char32_t r) { return IsHiraganaRune(r) || IsKatakanaRune(r) || r == U'～'; }
 
-bool In(char32_t r, std::u32string_view set) { return set.find(r) != std::u32string_view::npos; }
+bool In(char32_t r, std::u32string_view set) { return text::OneOf(r, set); }
 
 // Whether character p starts an utterance: the start of the text, or after an opening or closing
 // bracket, a sentence end, a comma, a dash or a heart, spaces before p skipped.
@@ -837,7 +837,7 @@ bool SoundText::MatchAt(size_t p, SoundMatch& best, bool inChain, bool afterPart
     // A small vowel that starts a word looks up the rows of its plain vowel (ぅあっ).
     const char32_t first = p == 0 || !text::IsLetter(f_[p - 1]) ? PlainVowel(f_[p]) : 0;
     for (const SoundRow& s : SoundRows(first != 0 ? first : f_[p], ctx_.extraBuiltin)) {
-        const bool abab = AbabKey(s);
+        const bool abab = s.abab;
         if (chosen != nullptr && s.key.size() < chosen->key.size() && !abab) {
             if (!ababText) break;
             skipped = true;  // a run of AB units may still outrun the key (はあはあはあはあ)
@@ -3244,6 +3244,12 @@ size_t Repeats(std::u32string_view unit, std::u32string_view f, size_t i, std::s
 
 }  // namespace
 
+void NoteRepeats(SoundRow& row) {
+    row.abab = AbabKey(row);
+    row.twice = UnitKey(row.key);
+    row.repeated = RepeatedUnit(row).size();
+}
+
 // Whether key, an interjection with a ー before its last kana, is a word of sound.drawn-word whose ー
 // draws out the word (すごーい 대단해~), not its usual spelling (はーい, おーい).
 static bool DrawnWordRow(std::u32string_view key) {
@@ -3256,7 +3262,7 @@ static bool DrawnWordRow(std::u32string_view key) {
 
 bool MatchSound(const SoundRow& row, std::u32string_view f, size_t p, size_t& end, std::string& units) {
     units.clear();
-    const std::u32string_view unit = RepeatedUnit(row);
+    const std::u32string_view unit = std::u32string_view(row.key).substr(row.key.size() - row.repeated);
     std::u32string_view stem = row.key;
     char32_t tail = 0;
     // A final ン after another ン is part of the stem, which more ン lengthen (んん, んんん).
@@ -3273,7 +3279,7 @@ bool MatchSound(const SoundRow& row, std::u32string_view f, size_t p, size_t& en
     // A state row of one unit said twice is said with stress by one ッ inside or after its first
     // unit (ビッショビショ, ガリッガリ, くったくた as びしょびしょ, がりがり, くたくた; LEX-5905).
     bool stressed = false;
-    const bool stressable = row.state && UnitKey(row.key);
+    const bool stressable = row.state && row.twice;
     for (size_t k = 0; k < stem.size(); k++, q++) {
         if (q >= f.size()) return false;
         const char32_t r = stem[k];

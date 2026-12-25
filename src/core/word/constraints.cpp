@@ -404,8 +404,21 @@ bool PersonNoun(const dict::Codes& c) {
     return false;
 }
 
+// s.ends_with(tail) and s.starts_with(head), the last byte first: most Japanese characters share their first ones.
+bool EndsLike(std::string_view s, std::string_view tail) {
+    return !tail.empty() && s.size() >= tail.size() && s.back() == tail.back() && s.ends_with(tail);
+}
+bool StartsLike(std::string_view s, std::string_view head) {
+    return !head.empty() && s.size() >= head.size() && s[head.size() - 1] == head.back() && s.starts_with(head);
+}
+
+// Whether what WordFits reads of a rule is its kind of word alone.
+constexpr bool KindAlone(ConstraintWord word) { return word != ConstraintWord::Source && word != ConstraintWord::EndsInSource; }
+
 // Whether the word source, after the character before, is the kind of word rule is for.
-bool WordFits(const ConstraintRule& rule, std::string_view source, std::string_view before, const dict::KeySet* cued) {
+// beforeClass: NameClassOf(before).
+bool WordFits(const ConstraintRule& rule, std::string_view source, std::string_view before, int beforeClass,
+              const dict::KeySet* cued) {
     switch (rule.word) {
     case ConstraintWord::Cued:
         return cued != nullptr && cued->find(source) != cued->end();
@@ -415,16 +428,16 @@ bool WordFits(const ConstraintRule& rule, std::string_view source, std::string_v
         return true;
     case ConstraintWord::Katakana:
         return text::RuneCount(source) >= 2 && AllOfClass(source, kClassKatakana) &&
-               NameClassOf(before) != kClassKatakana;
+               beforeClass != kClassKatakana;
     case ConstraintWord::Hiragana:
         return text::RuneCount(source) >= 2 && AllOfClass(source, kClassHiragana) &&
-               NameClassOf(before) != kClassHiragana && NameClassOf(before) != kClassKanji;
+               beforeClass != kClassHiragana && beforeClass != kClassKanji;
     case ConstraintWord::Kanji:
-        return AllOfClass(source, kClassKanji) && NameClassOf(before) != kClassKanji && FindHonorificPrefix(before) == -1;
+        return AllOfClass(source, kClassKanji) && beforeClass != kClassKanji && FindHonorificPrefix(before) == -1;
     case ConstraintWord::Source:
         return source == rule.source;
     case ConstraintWord::EndsInSource:
-        return source.ends_with(rule.source);
+        return EndsLike(source, rule.source);
     case ConstraintWord::EndsInDe:
         return text::RuneCount(source) >= 2 && source.ends_with("で");
     case ConstraintWord::OStem: {
@@ -1155,17 +1168,25 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
     const std::string_view adjacent = !head.empty() ? before : LastChar(current > 0 ? preceding : settings.before);
     Lead lead(current > 0 ? Tok(current - 1).text : std::string_view(), head);
     std::vector<dict::Candidate>& list = found.list;
+    const int beforeClass = NameClassOf(before);
+    // The kinds of word no source of the list is. The rules only take sources from the list: a name they put in it
+    // has the source of the candidates it replaces.
+    uint32_t unfit = 0;
     for (const ConstraintRule& rule : kRules) {
         // Every candidate source is a prefix of the query, so a rule's source can only match one then.
-        if (rule.word == ConstraintWord::Source && !query.starts_with(rule.source)) continue;
+        if (rule.word == ConstraintWord::Source && !StartsLike(query, rule.source)) continue;
+        const uint32_t kind = KindAlone(rule.word) ? uint32_t{1} << static_cast<unsigned>(rule.word) : 0;
+        if ((unfit & kind) != 0) continue;
+        bool fits = false;
         std::size_t i = 0;
         while (i < list.size()) {
             const std::string_view source = list[i].source;
             // The cheap word test first: most rules name a word that most candidates are not.
-            if (source.empty() || list[i].codes == nullptr || !WordFits(rule, source, before, lookupContext.cued)) {
+            if (source.empty() || list[i].codes == nullptr || !WordFits(rule, source, before, beforeClass, lookupContext.cued)) {
                 i++;
                 continue;
             }
+            fits = true;
             const bool first = std::none_of(list.begin(), list.begin() + static_cast<std::ptrdiff_t>(i),
                                             [&](const dict::Candidate& c) { return c.source == source; });
             const std::string_view after = query.size() > source.size() ? From(query, static_cast<long>(source.size()))
@@ -1377,6 +1398,7 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
             found.count++;
             i++;
         }
+        if (!fits) unfit |= kind;
     }
 }
 

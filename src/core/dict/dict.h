@@ -107,12 +107,31 @@ private:
     static constexpr int kKeysPerStart = 8;
 
     // On success, advances i and sets more when another record of the key follows.
-    // Decode and ReadUvarint read [i, end) of blob_, which the caller has checked
-    // with guard_.
+    // Decode, Skip and the varint readers read [i, end) of blob_, which the caller has checked with
+    // guard_ and against the size of blob_.
     bool Decode(std::size_t& i, std::size_t end, Record& r, bool& more) const;
     // Decode without the record: the lengths and varints are read and bounds-checked, the code and id not looked at.
     bool Skip(std::size_t& i, std::size_t end, bool& more) const;
-    bool ReadUvarint(std::size_t& i, std::size_t end, uint64_t& value) const;
+    bool ReadUvarint(std::size_t& i, std::size_t end, uint64_t& value) const {
+        if (i < end) {
+            const auto b0 = static_cast<unsigned char>(blob_[i]);
+            if (b0 < 0x80) {
+                value = b0;
+                i++;
+                return true;
+            }
+            if (end - i >= 2) {
+                const auto b1 = static_cast<unsigned char>(blob_[i + 1]);
+                if (b1 < 0x80) {
+                    value = uint64_t{b1} << 7 | (b0 & 0x7Fu);
+                    i += 2;
+                    return true;
+                }
+            }
+        }
+        return ReadLongUvarint(i, end, value);
+    }
+    bool ReadLongUvarint(std::size_t& i, std::size_t end, uint64_t& value) const;
     bool ReadStart(std::size_t group, std::size_t& offset) const;
     bool RecordsStart(int k, std::size_t& i, std::size_t& end) const;
 

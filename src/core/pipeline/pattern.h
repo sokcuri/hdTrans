@@ -58,6 +58,14 @@ std::string ReplaceAll(std::string_view s, Pattern p, Replace replace) {
     return out;
 }
 
+// Whether s holds one of texts: a pattern that needs one of them has no match in an s without.
+inline bool HoldsAny(std::string_view s, std::initializer_list<std::string_view> texts) {
+    for (const std::string_view t : texts) {
+        if (text::Contains(s, t)) return true;
+    }
+    return false;
+}
+
 // The start of the run of runes for which in holds that ends at pos in s. While a Find runs over a text
 // that s starts (s is the text or a start of it), the run found last for in is remembered, so asking
 // at places that only grow walks the text once instead of once per place.
@@ -74,7 +82,7 @@ std::string Cat(std::initializer_list<std::string_view> parts);
 
 inline text::Rune At(std::string_view s, size_t pos) { return text::DecodeRune(s.substr(pos)); }
 
-inline bool In(char32_t c, std::u32string_view set) { return set.find(c) != std::u32string_view::npos; }
+inline bool In(char32_t c, std::u32string_view set) { return text::OneOf(c, set); }
 
 // Advances pos past lit when s continues with it at pos.
 inline bool Lit(std::string_view s, size_t& pos, std::string_view lit) {

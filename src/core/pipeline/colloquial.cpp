@@ -21,7 +21,7 @@ namespace {
 // The small tsu in hiragana and katakana.
 constexpr std::u32string_view kTsu = U"っッ";
 
-bool In(char32_t r, std::u32string_view set) { return set.find(r) != std::u32string_view::npos; }
+bool In(char32_t r, std::u32string_view set) { return text::OneOf(r, set); }
 
 bool IsSmallVowel(char32_t r) { return In(r, U"ぁぃぅぇぉ"); }
 

@@ -83,19 +83,22 @@ UserText::UserText(const UserText& base, std::vector<UserEntry> entries) : UserT
 void UserText::NoteKey(std::string_view key) {
     const char32_t first = text::DecodeRune(key).cp;
     if (first >= kBmp) {
-        otherMax_ = std::max(otherMax_, key.size());
+        otherLengths_ |= LengthBit(key.size());
         return;
     }
-    if (bmpLongest_.empty()) bmpLongest_.assign(kBmp, 0);
-    uint16_t& longest = bmpLongest_[first];
-    longest = static_cast<uint16_t>(std::min<std::size_t>(std::max<std::size_t>(longest, key.size()), UINT16_MAX));
+    if (pages_.empty()) pages_.assign(kBmp / kPage, 0);
+    uint16_t& page = pages_[first / kPage];
+    if (page == 0) {
+        lengths_.resize(lengths_.size() + kPage, 0);
+        page = static_cast<uint16_t>(lengths_.size() / kPage);
+    }
+    lengths_[(page - 1u) * std::size_t{kPage} + first % kPage] |= LengthBit(key.size());
 }
 
-std::size_t UserText::LongestFrom(char32_t first) const {
-    if (first >= kBmp) return otherMax_;
-    if (bmpLongest_.empty()) return 0;
-    const uint16_t longest = bmpLongest_[first];
-    return longest == UINT16_MAX ? maxKey_ : longest;
+uint32_t UserText::LengthsFrom(char32_t first) const {
+    if (first >= kBmp) return otherLengths_;
+    const uint16_t page = pages_.empty() ? uint16_t{0} : pages_[first / kPage];
+    return page == 0 ? 0 : lengths_[(page - 1u) * std::size_t{kPage} + first % kPage];
 }
 
 std::size_t UserText::Len() const {
@@ -122,16 +125,19 @@ std::vector<const UserEntry*> UserText::Search(std::string_view text, LookupMode
     std::vector<const UserEntry*> out;
     if (byKey_.empty()) return base_ ? base_->Search(text, mode) : out;
     std::vector<std::size_t> ends;
-    std::size_t longest = 0;  // of the keys that start with the first character of text
     if (text.empty()) {
         ends.push_back(0);
     } else {
         const char32_t first = text::DecodeRune(text).cp;
-        for (const UserText* index = this; index != nullptr; index = index->base_) longest = std::max(longest, index->LongestFrom(first));
-    }
-    for (std::size_t i = 0; i < text.size() && i < longest;) {
-        i += text::DecodeRune(text.substr(i)).size;
-        ends.push_back(i);
+        uint32_t lengths = 0;
+        for (const UserText* index = this; index != nullptr; index = index->base_) lengths |= index->LengthsFrom(first);
+        // maxKey_ covers the keys of base_.
+        for (std::size_t i = 0; i < text.size() && i < maxKey_;) {
+            i += text::DecodeRune(text.substr(i)).size;
+            const uint32_t bit = LengthBit(i);
+            if (bit > lengths) break;  // every key is shorter
+            if ((lengths & bit) != 0) ends.push_back(i);
+        }
     }
     for (std::size_t k = ends.size(); k-- > 0;) {
         const std::string_view key = text.substr(0, ends[k]);

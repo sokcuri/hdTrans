@@ -71,8 +71,13 @@ struct MisreadDecision {
     std::vector<MisreadCandidate> candidates;
 };
 
-// The decisions of every item of the chain that is not fixed, with features and scores
-// under model, before any change.
+// The decisions of every item of the chain that is not fixed, before any change, without features and scores.
+std::vector<MisreadDecision> MisreadChoices(const Chain& chain);
+// Fills in the features of the candidates of decisions, which MisreadChoices found in one chain.
+void DescribeDecisions(std::span<MisreadDecision> decisions);
+// The entry of a candidate of decision; null for the sound reading.
+const Entry* MisreadEntry(const MisreadDecision& decision, const MisreadCandidate& candidate);
+// MisreadChoices with their features, and scores under model.
 std::vector<MisreadDecision> MisreadDecisions(const Chain& chain, const MisreadModel& model);
 
 // The sum of the weights of features and the bias.

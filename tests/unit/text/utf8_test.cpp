@@ -51,6 +51,23 @@ HD_TEST(utf8_decode_invalid_consumes_one_byte) {
     HD_CHECK_EQ(DecodeRune("").size, size_t{0});
 }
 
+// The inline decoder gives what the general one does for every lead byte with every pair of kinds of bytes after it.
+HD_TEST(utf8_decode_inline_and_general_agree) {
+    const unsigned char after[] = {0x00, 0x41, 0x7F, 0x80, 0x81, 0x9F, 0xA0, 0xBF, 0xC0, 0xE3, 0xFF};
+    for (unsigned lead = 0; lead < 256; lead++) {
+        for (const unsigned char b : after) {
+            for (const unsigned char c : after) {
+                const char bytes[] = {static_cast<char>(lead), static_cast<char>(b), static_cast<char>(c), '\x80'};
+                for (size_t n = 0; n <= sizeof bytes; n++) {
+                    const std::string_view s(bytes, n);
+                    const auto got = DecodeRune(s), want = hdTrans::text::DecodeRuneSlow(s);
+                    HD_REQUIRE(got.cp == want.cp && got.size == want.size);
+                }
+            }
+        }
+    }
+}
+
 HD_TEST(utf8_rune_count) {
     HD_CHECK_EQ(RuneCount(""), size_t{0});
     HD_CHECK_EQ(RuneCount("abc"), size_t{3});

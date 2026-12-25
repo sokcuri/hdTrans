@@ -560,6 +560,65 @@ HD_TEST(UserTextSparseOverlay) {
     HD_CHECK_EQ(base.Honorific("さんへ")->target, "씨");
 }
 
+// Keys on both sides of the length the index tells apart, of characters in and past the BMP, by themselves and in an
+// overlay.
+HD_TEST(UserTextKeyLengths) {
+    CodeTable table;
+    const auto repeat = [](std::string_view s, int n) {
+        std::string out;
+        for (int i = 0; i < n; i++) out += s;
+        return out;
+    };
+    std::vector<std::string> keys{"犬", "犬a", "𠮷", "𠮷野"};
+    for (const int n : {2, 9, 10, 11, 12, 40}) keys.push_back(repeat("犬", n));
+    std::vector<UserEntry> entries;
+    for (const std::string& key : keys) entries.push_back(Entry(table, key, "가", "N110", static_cast<int>(entries.size()) + 1));
+    const UserText base(entries);
+    const UserText overlay(base, {Entry(table, "犬犬犬", "나", "N110", 1), Entry(table, repeat("猫", 15), "나", "N110", 2)});
+    const auto lengths = [](const std::vector<const UserEntry*>& found) {
+        std::string s;
+        for (const UserEntry* e : found) s += std::to_string(e->key.size()) + " ";
+        return s;
+    };
+    HD_CHECK_EQ(lengths(base.Search(repeat("犬", 50), LookupMode::General)), "120 36 33 30 27 6 3 ");
+    HD_CHECK_EQ(lengths(base.Search(repeat("犬", 11), LookupMode::General)), "33 30 27 6 3 ");
+    HD_CHECK_EQ(lengths(base.Search("犬a", LookupMode::General)), "4 3 ");
+    HD_CHECK_EQ(lengths(base.Search("𠮷野家", LookupMode::General)), "7 4 ");
+    HD_CHECK_EQ(lengths(base.Search("猫", LookupMode::General)), "");
+    HD_CHECK_EQ(lengths(overlay.Search(repeat("犬", 10), LookupMode::General)), "30 27 9 6 3 ");
+    HD_CHECK_EQ(lengths(overlay.Search(repeat("猫", 16), LookupMode::General)), "45 ");
+}
+
+// A lookup through a memo gives what one without gives, of the text just remembered as well, with views into the
+// text it was asked for.
+HD_TEST(SnapshotLookupMemo) {
+    const LoadResult r = LoadFoldersTsv({Folder()});
+    HD_REQUIRE(r.snapshot != nullptr);
+    CodeTable table;
+    std::vector<UserEntry> entries;
+    entries.push_back(Entry(table, "学", "배움", "E300", 1));
+    const UserText plain(std::move(entries));
+    LookupContext without, with;
+    without.plain = with.plain = &plain;
+    LookupMemo memo;
+    with.memo = &memo;
+    std::vector<std::string> texts{"", "学生です", "行くの", "東京と", "霧島さん", "アリスさん", "Dragon", "D", "V"};
+    texts.push_back("学生" + std::string(LookupMemo::kLongest, 'a'));
+    for (int round = 0; round < 2; round++) {
+        for (const std::string& text : texts) {
+            for (const LookupMode mode : {LookupMode::General, LookupMode::AdjectivalNounEnding, LookupMode::AdjectiveEnding,
+                                          LookupMode::VerbEnding, LookupMode::PrefixVerb}) {
+                const std::string copy = text;  // another buffer each time
+                const Candidates want = r.snapshot->GetWordInfo(copy, mode, without), got = r.snapshot->GetWordInfo(copy, mode, with);
+                HD_CHECK_EQ(Show(got), Show(want));
+                for (std::size_t k = 0; k < got.list.size() && k < want.list.size(); k++) {
+                    if (got.list[k].user == nullptr) HD_CHECK(got.list[k].source.data() == want.list[k].source.data());
+                }
+            }
+        }
+    }
+}
+
 HD_TEST(SnapshotStrategies) {
     std::vector<File> files;
     files.push_back(MakeFile("base.tsv", kHeader + "犬\t견\tN110\t\t\tGN\t1\n犬小屋\t개집\tN110\t\t\tGN\t2\n"));

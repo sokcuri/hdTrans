@@ -15,7 +15,7 @@ namespace {
 // The longest dictionary keys the variant pass looks for, in characters.
 constexpr size_t kMaxVariantKey = 12;
 
-bool In(char32_t r, std::u32string_view set) { return set.find(r) != std::u32string_view::npos; }
+bool In(char32_t r, std::u32string_view set) { return text::OneOf(r, set); }
 
 // Whether a key of the dictionaries (plain and kana spellings included) is s.
 bool IsKey(std::u32string_view s, const LineContext& ctx, const dict::Snapshot& snap) {

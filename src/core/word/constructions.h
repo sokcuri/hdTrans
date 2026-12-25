@@ -167,6 +167,18 @@ struct CxTrie {
     std::vector<Node> nodes;  // the root first
     std::vector<std::pair<uint8_t, uint32_t>> edges;  // byte, node
     std::vector<uint32_t> families;
+    // Which first three bytes (the last three of a reversed key) some key has, kHeadBits bits by HeadBit: a walk over
+    // three bytes or more that no key has passes no family. Every bit where a key is shorter.
+    static constexpr std::size_t kHeadBits = 256;
+    std::vector<uint64_t> heads;
+    // The number of the bytes a, b, c as they stand in the text: a kana of three bytes has its own.
+    static std::size_t HeadBit(uint8_t a, uint8_t b, uint8_t c) {
+        return (((c & 0x3Fu) | (b & 3u) << 6) ^ (a * 0x35u + (b >> 2))) % kHeadBits;
+    }
+    bool Head(uint8_t a, uint8_t b, uint8_t c) const {
+        const std::size_t bit = HeadBit(a, b, c);
+        return (heads[bit / 64] >> (bit % 64) & 1) != 0;
+    }
 };
 
 // The anchors of the families after a pass on one field of the word delta words away.
