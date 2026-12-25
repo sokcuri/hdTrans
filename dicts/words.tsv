@@ -10801,7 +10801,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 一二月	십이월	N110			GN						じゅうにがつ	w:10793
 一五日	십오일	N110	UMe	Tm	GN				xxx llm		じゅうごにち	w:10794
 一五日	십오 일	N110	UMe	Tm	GN				llm		じゅうごにち	w:10795
-一人	한 사람	N110			GN				xxx llm	1		w:10796
+一人	한 사람	N110			GN				xxx llm	1	ひとり	w:10796
 一人あたり	매인당	E300			GN						ひとりあたり	w:10797
 一人ぼっち	외톨이	I110	VHn		GN				xxx llm	1		w:10798
 一人切り	혼자	N110			GN				llm		ひとりきり	w:10799
@@ -10923,7 +10923,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 一発デカイのを当て	한 방 크게 터뜨&AA@	M427			GN				llm			w:10872
 一発ネタ	단발성 소재	N110			GN				llm			w:10873
 一睡り	한잠	N110		Hd	GN						ひとねむり	w:10874
-一瞥	일별	N110			GN				xxx llm	1		w:10875
+一瞥	일별	N110			GN				xxx llm	1	いちべつ	w:10875
 一礼	목례	N110			GN				xxx llm	1		w:10876
 一筋	한줄기	N110			GN				xxx llm	1		w:10877
 一筋縄	밧줄	N110	VPe		GN				xxx llm		ひとすじなわ	w:10878
@@ -11103,7 +11103,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 下半	하반부	N110			GN						かはん	w:11053
 下宿屋	하숙집	N110			GN						げしゅくや	w:11054
 下宿生	하숙생	N110			GN						げしゅくせい	w:11055
-下手を	자칫&AV@	M429			GN				xxx llm	1		w:11056
+下手を	자칫&AV@	M429			GN				xxx llm	1	へたを	w:11056
 下拵え	밑준비	N110		Hd	GN				llm		したごしらえ	w:11057
 下摺り	시쇄	N110			GN				llm		したずり	w:11058
 下熱	해열	N110			GN				xxx llm	1		w:11059
@@ -11481,7 +11481,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 二乗根	제곱근	N110			GN						にじょうこん	w:11432
 二二日	이십이일	N110	UMe	Tm	GN				xxx llm		にじゅうににち	w:11433
 二二日	이십이 일	N110	UMe	Tm	GN				llm		にじゅうににち	w:11434
-二人	두 사람	E110			GN				xxx llm	1		w:11435
+二人	두 사람	E110			GN				xxx llm	1	ふたり	w:11435
 二人きり	단둘이	E300			GN				xxx llm	1		w:11436
 二人切り	단둘	N110			GN				llm		ふたりきり	w:11437
 二人前	이인분	N110			GN				llm		ににんまえ	w:11438
@@ -11754,7 +11754,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 仕草	몸짓	N110			GN				xxx llm	1		w:11706
 仕込み	준비	N110			GN				xxx llm	1		w:11707
 仕返	앙갚음&AV@	M423			GN						しかえす	w:11708
-他	외	N110			GN				xxx llm	1		w:11709
+他	외	N110			GN				xxx llm	1	ほか	w:11709
 他でもな	다름 아$A3@	H7U0			GN				xxx llm	1		w:11710
 他人ごと	남의 일	N110			GN				llm		ひとごと	w:11711
 他力本願	남에게 의존함	I110			GN				xxx llm	1		w:11712
@@ -11946,7 +11946,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 体調を崩	몸이 안 좋아&AL@	M423			GN				llm			w:11897
 体調不良	컨디션 난조	N110	UTi		GN				llm		たいちょうふりょう	w:11898
 体長	몸길이	N110			GN				xxx llm	1		w:11899
-何	뭐&AV@	M429			GN				xxx llm	1		w:11900
+何	뭐&AV@	M429			GN				xxx llm	1	なに/なん	w:11900
 何から	무엇부터	E300			GN				xxx llm	1		w:11901
 何が何でも	무슨 일이 있어도	A9D0			GN				xxx llm	1		w:11902
 何げな	아무렇지 $D7@	H7U0			GN				llm			w:11903
@@ -12089,8 +12089,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 供給網	공급망	N110			GN						きょうきゅうもう	w:12040
 供託法	공탁법	N110	ULw		GN						きょうたくほう	w:12041
 依存症	의존증	N110	UTi		GN				llm		いぞんしょう	w:12042
-依怙贔屓	연고주의	N110		Hd	GN						えこひいき	w:12043
-依怙贔屓	연고주의&AV@	M429			GN						えこひいき	w:12044
+依怙贔屓	편애	N110		Hd	GN						えこひいき	w:12043
+依怙贔屓	편애&AV@	M429			GN						えこひいき	w:12044
 価数	원자가	N110			GN				xxx llm	1		w:12045
 価格差補修金	가격차 보전금	I110			GN				xxx llm	1		w:12046
 侮辱罪	모욕죄	N110			GN						ぶじょくざい	w:12047
@@ -14335,7 +14335,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 堕ち	떨어&AL@	M427			GN				xxx llm	1		w:14260
 堕天使	타락 천사	N110			GN						だてんし	w:14261
 堪	견&Ae@	M428			GN				llm		たまる	w:14262
-堪え	&FM@	M427			GN				xxx llm	1		w:14263
+堪え	&FM@	M427			GN				xxx llm	1	こらえる	w:14263
 堪らな	견딜 수 $FA@	H7U0			GN				llm			w:14264
 堪航能力	감항능력	N110			GN						たんこうのうりょく	w:14265
 堰を切	봇물이 터&AL@	M428			GN				llm			w:14266
@@ -14850,7 +14850,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 女宿	여수	N110			GN						うるきぼし	w:14776
 女寡	홀어미	N110			GN						おんなやもめ	w:14777
 女寡婦	홀어미	N110			GN						おんなやもめ	w:14778
-女将	여주인	N110	VHn		GN				xxx llm	1		w:14779
+女将	여주인	N110	VHn		GN				xxx llm	1	おかみ	w:14779
 女性化	여성화	N110		Hd	GN						じょせいか	w:14780
 女性化	여성화&AV@	M429			GN						じょせいか	w:14781
 女性史	여성사	N110	VHn		GN						じょせいし	w:14782
@@ -16255,7 +16255,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 後え	뒤	N110	VPl		GN				llm		しりえ	w:16172
 後じさり	뒷걸음	N110		Hd	GN						あとじさり	w:16173
 後じん	후진	N110			GN						こうじん	w:16174
-後で	나중에	E300			GN				xxx llm	1		w:16175
+後で	나중에	E300			GN				xxx llm	1	あとで	w:16175
 後れ	&LQ@	M427			GN				xxx	1	おくれる	w:16176
 後ろ側	뒤쪽	N110			GN						うしろがわ	w:16177
 後ろ楯	배경	N110			GN						うしろだて	w:16178
@@ -16384,7 +16384,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 復調期	복조기	I110			GN				xxx llm	1		w:16301
 復讐心	복수심	N110			GN						ふくしゅうしん	w:16302
 微分方程式	미분방정식	N110			GN						びぶんほうていしき	w:16303
-微塵	티끌	N110			GN				xxx llm	1		w:16304
+微塵	티끌	N110			GN				xxx llm	1	みじん	w:16304
 微増	소폭 증가	N110			GN				xxx llm	1		w:16305
 微小地震	미소지진	N110			GN						びしょうじしん	w:16306
 微恙	가벼운 병	N110			GN						びよう	w:16307
@@ -16776,7 +16776,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 截	재단&AV@	M424			GN				llm		たつ	w:16693
 截拳道	절권도	N110			GN						ジークンドー	w:16694
 截断機	절단기	N110			GN						せつだんき	w:16695
-戯言	헛소리	N110			GN				xxx llm	1		w:16696
+戯言	헛소리	N110			GN				xxx llm	1	ざれごと/たわごと	w:16696
 戰隊	전대	N110			GN						せんたい	w:16697
 戴き	꼭대기	N110			GN				xxx		いただき	w:16698
 戴き	따놓은 당상	N110			GN				llm		いただき	w:16699
@@ -17237,7 +17237,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 掛り	담당	N110	UAqVHn		GN				llm		かかり	w:17154
 掛捨て	소멸성	N110			GN				xxx llm		かけすて	w:17155
 掛捨て	납입 중단	N110			GN				llm		かけすて	w:17156
-掠め	스&AO@	M427			GN				xxx llm	1		w:17157
+掠め	스&AO@	M427			GN				xxx llm	1	かすめ	w:17157
 掠め取	집어삼&AQ@	M428			GN						かすめとる	w:17158
 掠り	스침	N110			GN				xxx llm		かすり	w:17159
 掠り	뒷돈	N110	VMo		GN				llm		かすり	w:17160
@@ -17927,7 +17927,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 智嚢	지낭	N110			GN						ちのう	w:17845
 智恵	지혜	N110			GN						ちえ	w:17846
 智歯	사랑니	N110			GN						ちし	w:17847
-暇	시간	N110			GN				xxx llm	1		w:17848
+暇	시간	N110			GN				xxx llm	1	ひま	w:17848
 暈け	흐릿함	N110	USe		GN				llm		ぼけ	w:17849
 暑中	한여름	N110			GN				xxx llm	1		w:17850
 暑気あたり	서증	N110			GN						しょきあたり	w:17851
@@ -18020,7 +18020,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 最たるもの	가장 대표적인 것	N110			GN				llm		さいたるもの	w:17937
 最たる物	가장 대표적인 것	N110			GN				llm		さいたるもの	w:17938
 最下位	꼴찌	N110			GN						さいかい	w:17939
-最中	도중	N110			GN				xxx llm	1		w:17940
+最中	도중	N110			GN				xxx llm	1	さいちゅう/さなか	w:17940
 最優秀賞	그랑프리	N110			GN						さいゆうしゅうしょう	w:17941
 最初	처음	N110			GN				xxx llm	1		w:17942
 最初に	처음에	E300			GN				xxx llm	1		w:17943
@@ -18334,7 +18334,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 格率	격률	N110			GN						かくりつ	w:18251
 格間	격간	N110			GN						ごうま	w:18252
 栽培品種	재배품종	N110			GN						さいばいひんしゅ	w:18253
-桁	자릿수	N110			GN				xxx llm	1		w:18254
+桁	자릿수	N110			GN				xxx llm	1	けた	w:18254
 桁違い	차원이 %Du@	G8U0			GN				llm			w:18255
 桂科	계수나무속	N110			GN						かつらか	w:18256
 桂魚	중국쏘가리	N110			GN						けつぎょ	w:18257
@@ -19121,8 +19121,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 流会	유회&C6@	M429			GN				llm		りゅうかい	w:19036
 流星群	유성우	N110			GN				xxx	1	りゅうせいぐん	w:19037
 流沙	유사	N110			GN						りゅうさ	w:19038
-流石	역시	N110			GN				xxx llm	1		w:19039
-流石に	역시	E300			GN				xxx llm			w:19040
+流石	역시	N110			GN				xxx llm	1	さすが	w:19039
+流石に	역시	E300			GN				xxx llm		さすがに	w:19040
 流石に	과연	E300			GN						さすがに	w:19041
 流行り	유행	N110			GN						はやり	w:19042
 流行り病	돌림병	N110			GN				xxx llm			w:19043
@@ -19232,7 +19232,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 涌き出	피어&A5@	M427			GN						わきでる	w:19147
 涌出	솟아남	N110		Hd	GN				llm		ゆうしゅつ	w:19148
 涌出	솟아&A5@	M429			GN				llm		ゆうしゅつ	w:19149
-涎	침	N110			GN				xxx llm	1		w:19150
+涎	침	N110			GN				xxx llm	1	よだれ	w:19150
 涎掛け	턱받이	N110			GN						よだれかけ	w:19151
 涙目	눈물 어린 눈	N110			GN				llm			w:19152
 液果	액과	N110	VPt		GN						えきか	w:19153
@@ -19545,7 +19545,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 火蟻	열마디개미속	N110			GN						ひあり	w:19459
 火車	화차	N110			GN						かしゃ	w:19460
 灯し火	불빛	N110			GN						ともしび	w:19462
-灯り	등불	N110	VEl		GN				xxx llm			w:19463
+灯り	등불	N110	VEl		GN				xxx llm		あかり	w:19463
 灯り	전등불	N110			GN						あかり	w:19464
 灯台	등대	N110			GN				xxx		とうだい	w:19465
 灯台	등잔대	N110	VPe		GN				llm		とうだい	w:19466
@@ -19643,7 +19643,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 無効票	무효표	N110			GN						むこうひょう	w:19558
 無呼吸	무호흡	N110	UTi		GN						むこきゅう	w:19559
 無回答	무응답	N110			GN						むかいとう	w:19560
-無垢	순수%A1@	G8U0			GN				llm			w:19561
+無垢	순수%A1@	G8U0			GN				llm		むく	w:19561
 無実	결백	N110			GN				xxx llm	1		w:19562
 無実の罪	누명	N110	ULw		GN				llm		むじつのつみ	w:19563
 無弓類	무궁류	N110			GN						むきゅうるい	w:19564
@@ -20091,7 +20091,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 王水	왕수	N110			GN						おうすい	w:20007
 王笏	왕홀	N110			GN						おうしゃく	w:20008
 玩	감상&AV@	M426			GN				llm		もてあそぶ	w:20009
-玩具	장난감	N110			GN				xxx llm	1		w:20010
+玩具	장난감	N110			GN				xxx llm	1	おもちゃ/がんぐ	w:20010
 玩具店	완구점	N110			GN						がんぐてん	w:20011
 玻璃	유리	N110			GN						はり	w:20012
 珈琲店	카페	N110			GN						コーヒーてん	w:20013
@@ -20623,8 +20623,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 盗聴機	도청기	N110	VPe		GN				llm		とうちょうき	w:20540
 盗見	훔쳐보기	N110	USe	Hd	GN				llm		ぬすみみ	w:20541
 盗見	훔쳐&AY@	M429			GN				llm		ぬすみみ	w:20542
-盛	&LR@	M428			GN				xxx llm	1		w:20543
-盛り	한창때	N110			GN				xxx llm	1		w:20544
+盛	&LR@	M428			GN				xxx llm	1	もる	w:20543
+盛り	한창때	N110			GN				xxx llm	1	さかり	w:20544
 盛りあがり	고조	N110			GN				xxx llm		もりあがり	w:20545
 盛りあがり	솟아오름	N110			GN				llm		もりあがり	w:20546
 盛り上が	고조&C6@	M428			GN				xxx llm	1		w:20547
@@ -20732,7 +20732,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 相変らず	여전히	E300			GN				xxx	1	あいかわらず	w:20649
 相婿	동서	N110	VHn		GN						あいむこ	w:20650
 相律	상률	N110			GN				xxx llm	1		w:20651
-相応し	걸$KS@	H7U0			GN				xxx llm	1		w:20652
+相応し	걸$KS@	H7U0			GN				xxx llm	1	ふさわし	w:20652
 相思相愛	서로 사랑함	N110			GN				xxx llm	1		w:20653
 相方	파트너	N110	VHn		GN				xxx llm	1		w:20654
 相次	잇&E3@	M422			GN				xxx	1	あいつぐ	w:20655
@@ -21033,7 +21033,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 祈祷書	기도서	N110			GN						きとうしょ	w:20949
 祓	정화&AV@	M420			GN				llm		はらう	w:20950
 祖師	조사	N110			GN						そし	w:20951
-祖母	할머니	N110	VHn		GN				xxx llm	1		w:20952
+祖母	할머니	N110	VHn		GN				xxx llm	1	ばあ/そぼ	w:20952
 祗管打坐	지관타좌	N110	UCl		GN				llm		しかんたざ	w:20953
 祝いごと	경사	N110			GN				llm		いわいごと	w:20954
 祝事	경사	N110			GN				llm		いわいごと	w:20955
@@ -21192,7 +21192,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 穴熊	오소리	N110	VAm		GN				llm		あなぐま	w:21108
 空えずき	헛구역질	N110	UTi		GN						からえずき	w:21109
 空き	빈자리	N110			GN			LEX-161	xxx llm	1		w:21110
-空しく	한갓되이	E300			GN						むなしく	w:21111
+空しく	허무하게	E300			GN						むなしく	w:21111
 空にな	&Ad@	M428			GN				xxx llm	1		w:21112
 空中分解	공중분해	N110		Hd	GN				llm		くうちゅうぶんかい	w:21113
 空中分解	공중분해&C6@	M429			GN				llm		くうちゅうぶんかい	w:21114
@@ -21616,7 +21616,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 素っ気無	뚝뚝$AB@	H7U0			GN						そっけない	w:21532
 素っ頓狂	엉뚱%A1@	G8U0			GN				llm			w:21533
 素に戻	본래 모습으로 돌아&AH@	M428			GN				llm			w:21534
-素振り	기색	I110			GN				xxx llm	1		w:21535
+素振り	기색	I110			GN				xxx llm	1	そぶり	w:21535
 素早	재$C1@	H7U0			GN				xxx	1	すばやい	w:21536
 素朴派	소박파	N110			GN						そぼくは	w:21537
 素気な	뚝뚝$AB@	H7U0			GN						そっけない	w:21538
@@ -21676,7 +21676,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 紹継	승계&AV@	M429			GN						しょうけい	w:21592
 紺絣	감색 가스리	N110	VCp		GN				llm		こんがすり	w:21593
 終わり	끝	N110			GN				xxx llm	1		w:21594
-終焉	종언	N110			GN				xxx llm	1		w:21595
+終焉	종언	N110			GN				xxx llm	1	しゅうえん	w:21595
 終着点	종착점	N110			GN						しゅうちゃくてん	w:21596
 絃楽	현악	N110			GN						げんがく	w:21597
 組し易	만만$AB@	H7U0			GN						くみしやすい	w:21598
@@ -23045,7 +23045,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 虚け	멍함	N110	UYi		GN				xxx llm		うつけ	w:22959
 虚け	바보	N110	VHn		GN				llm		うつけ	w:22960
 虚け	공허	N110			GN				llm		うつけ	w:22961
-虚しく	한갓되이	E300			GN						むなしく	w:22962
+虚しく	허무하게	E300			GN						むなしく	w:22962
 虚宿	허수	N110			GN						とみてぼし	w:22963
 虚無感	허무감	N110			GN						きょむかん	w:22964
 虚脱感	허탈감	N110			GN						きょだつかん	w:22965
@@ -23220,7 +23220,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 行違い	엇갈림	N110			GN				xxx llm		いきちがい	w:23135
 行違い	어긋남	N110	UTh		GN				llm		いきちがい	w:23136
 行革	행정 개혁	N110			GN				xxx llm	1		w:23137
-術	술법	N110			GN				xxx llm	1		w:23138
+術	술법	N110			GN				xxx llm	1	じゅつ	w:23138
 術者	시전자	N110			GN				llm			w:23139
 術語	전문 용어	N110			GN				xxx llm	1		w:23140
 街々	거리거리	N110			GN						まちまち	w:23141
@@ -23538,7 +23538,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 解氷期	해빙기	N110			GN						かいひょうき	w:23453
 解決方法	해결 방법	N110	UMn		GN				llm		かいけつほうほう	w:23454
 解熱薬	해열제	N110			GN						げねつやく	w:23455
-触	만&AL@	M428			GN				xxx llm	1		w:23456
+触	만&AL@	M428			GN				xxx llm	1	さわる	w:23456
 触れ合	서로 &F9@	M420		Dx	GN				xxx llm	1		w:23457
 触れ合い	교감	N110			GN				llm		ふれあい	w:23458
 触れ込み	선전	N110	UTs		GN				llm		ふれこみ	w:23459
@@ -23625,7 +23625,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 許し	용서	N110			GN				xxx	1	ゆるし	w:23541
 許し色	허용된 색	N110			GN				xxx llm	1		w:23542
 許可証	허가증	N110			GN						きょかしょう	w:23543
-訳	것	N110		Oq	GN				xxx llm	1		w:23544
+訳	것	N110		Oq	GN				xxx llm	1	わけ	w:23544
 訳が無	$GF@	H7U0			GN				llm		わけがない	w:23546
 訳では無い	는 것은 아니다	A9D0			GN				llm		わけではない	w:23548
 訳なく	쉬이	E300			GN						わけなく	w:23549
@@ -23956,7 +23956,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 責立て	다그&AO@	M427			GN						せめたてる	w:23877
 貯め込	모아 &C7@	M425			GN				llm		ためこむ	w:23878
 貴ガス	희가스	N110			GN						きガス	w:23879
-貴女	당신	N110	VHn		GN				xxx llm	1		w:23880
+貴女	당신	N110	VHn		GN				xxx llm	1	あなた	w:23880
 貴様	네놈	N110	VHn		GN				xxx llm	1		w:23881
 貴男	당신	N120			GN						あなた	w:23882
 貴翰	귀하의 편지	N110			GN				xxx llm	1		w:23883
@@ -24034,7 +24034,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 贔屓	단골	N110			GN				llm		ひいき	w:23955
 贔屓	후원자	N110	VHn		GN				llm		ひいき	w:23956
 贔屓	총애&AV@	M429			GN						ひいき	w:23957
-赤	빨강	N110			GN				xxx llm	1		w:23958
+赤	빨강	N110			GN				xxx llm	1	あか	w:23958
 赤んぼ	아기	N110	VHn		GN						あかんぼ	w:23959
 赤エイ	노랑가오리	N110			GN						アカエイ	w:23960
 赤カンガルー	붉은캥거루	N110			GN						アカカンガルー	w:23961
@@ -24213,7 +24213,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 踏切り	건널목	N110			GN				xxx		ふみきり	w:24134
 踏切り	발구름	N110			GN				llm		ふみきり	w:24135
 踏切り	결단	N110	UTh		GN				llm		ふみきり	w:24136
-踵	뒤꿈치	N110			GN				xxx llm	1		w:24137
+踵	뒤꿈치	N110			GN				xxx llm	1	かかと/きびす	w:24137
 踵骨	종골	N110	VBp		GN						しょうこつ	w:24138
 蹄葉炎	제엽염	N110	UTi		GN						ていようえん	w:24139
 蹄鉄	편자	N110			GN				xxx	1	ていてつ	w:24140
@@ -24816,7 +24816,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 醸	&Hc@	M423			GN						かもす	w:24737
 醸しだ	자아&A6@	M423			GN				llm		かもしだす	w:24738
 里芋科	천남성과	N110			GN						さといもか	w:24739
-重	중	N110			GN				xxx llm	1		w:24740
+重	중	N110			GN				xxx llm	1	じゅう	w:24740
 重々し	무$GH@	H7U0			GN				xxx llm			w:24741
 重々し	위엄스$G7@	H7U0			GN						おもおもしい	w:24742
 重なり	겹	N110			GN						かさなり	w:24743
@@ -25400,7 +25400,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 雪解け	해빙	N110			GN						ゆきどけ	w:25321
 雪路	눈길	N110	VPl		GN				llm		ゆきみち	w:25322
 雪雑じり	눈이 섞인	A9D0	VFr		GN				llm		ゆきまじり	w:25323
-雫	방울	N110			GN				xxx llm	1		w:25324
+雫	방울	N110			GN				xxx llm	1	しずく	w:25324
 雲の上	구름 위	N110	VPl		GN				xxx llm		くものうえ	w:25325
 雲の上	궁중	N110	VPl		GN				llm		くものうえ	w:25326
 雲の上	손이 닿지 않는 곳	N110			GN				llm		くものうえ	w:25327
@@ -25579,7 +25579,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 響き	울림	N110			GN				xxx llm	1		w:25500
 響き渡	울려 퍼&AL@	M428			GN				llm		ひびきわたる	w:25501
 響動めき	술렁임	N110			GN				llm		どよめき	w:25502
-頂	정상	N110	VPl		GN				xxx llm	1		w:25503
+頂	정상	N110	VPl		GN				xxx llm	1	いただき	w:25503
 頂きます	잘 먹겠습니다	A9D0	UTs		GN				llm		いただきます	w:25504
 頂け	주&AE@	M427			GN				xxx llm	1		w:25505
 順々に	차례차례	E300			GN				llm		じゅんじゅんに	w:25506
@@ -25640,7 +25640,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 頽れ	무너&AL@	M427			GN						くずおれる	w:25561
 顆粒球	과립구	N110			GN						かりゅうきゅう	w:25562
 題字	제자	N110	VSw		GN				llm		だいじ	w:25563
-額	이마	N110			GN				xxx llm	1		w:25564
+額	이마	N110			GN				xxx llm	1	ひたい	w:25564
 額を預け	이마를 기&C5@	M427			GN				llm			w:25565
 額角	액각	N110			GN						がっかく	w:25566
 顎髭	턱수염	N110			GN						あごひげ	w:25567
@@ -25907,7 +25907,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 騒めき	웅성거림	N110			GN						ざわめき	w:26637
 騒然	술렁임	N110			GN				xxx llm	1		w:25829
 験の証拠	이질풀	N110			GN						げんのしょうこ	w:25830
-騙	사칭&AV@	M428			GN				xxx llm	1		w:25831
+騙	사칭&AV@	M428			GN				xxx llm	1	かたる	w:25831
 騾馬	노새	N110			GN						ラバ	w:25832
 驕傲	교오	N110			GN						きょうごう	w:25833
 驚かせ	놀라게 &AV@	M427			GN				xxx llm	1		w:25834
@@ -28627,8 +28627,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 だれだって	누구라고	E300			GN	14621	||1 &&2 D+1== "?" G+0== "Hz"	문장 첫머리에서 물음표 앞의 だれだって는 되묻는 누구라고다(だれだって？ 누구라고?).				w:35901
 わけな	리가 $FA@	H7N0			GN	14640	||6 &&18 P-1== "4**7**" S-1!= "わけな" S-1!= "訳な" U-1!= "Rより" U-1!= "Rくらい" U-1!= "Rぐらい" U-1!= "Rほど" U-1!= "Rなんて" U-1!= "Rのは" U-1!= "Rのも" U-1!= "Rば" U-1!= "Rら" U-1!= "Rて" U-1!= "Rで" U-1!= "Rは" U-1!= "Rちゃ" U-1!= "Rなら" U-1!= "Rも" S-1== "な" S-1== "んな" S-1== "そんな" S-1== "Rなわけ" &&11 ||4 S-1== "R、" S-1== "R，" S-1== "R…" S-1== "R‥" P-2== "4**7**" S-2!= "わけな" U-2!= "Rば" U-2!= "Rら" U-2!= "Rて" U-2!= "Rで" U-2!= "Rは" U-2!= "Rちゃ" U-2!= "Rなら" U-2!= "Rも"	서술어(동사, 형용사, 명사의 な) 뒤나 그 뒤 쉼표, 말줄임 다음, 홀로 선 な, んな, そんな 뒤의 わけない는 -ㄹ 리가 없다다(邪魔なわけない 방해일 리가 없다, 寝てるわけないです 자고 있을 리가 없습니다).		1		w:35911
 わけな	수월$AB@	H7M0			GN			그 밖의 わけない는 손쉽다는 수월하다다(こんな仕事、わけない 이런 일, 수월해; 忍び込むくらいわけないよ 잠입할 정도로 수월해).		2		w:35910
-訳な	리가 $FA@	H7N0			GN	14640	||6 &&18 P-1== "4**7**" S-1!= "わけな" S-1!= "訳な" U-1!= "Rより" U-1!= "Rくらい" U-1!= "Rぐらい" U-1!= "Rほど" U-1!= "Rなんて" U-1!= "Rのは" U-1!= "Rのも" U-1!= "Rば" U-1!= "Rら" U-1!= "Rて" U-1!= "Rで" U-1!= "Rは" U-1!= "Rちゃ" U-1!= "Rなら" U-1!= "Rも" S-1== "な" S-1== "んな" S-1== "そんな" S-1== "Rなわけ" &&11 ||4 S-1== "R、" S-1== "R，" S-1== "R…" S-1== "R‥" P-2== "4**7**" S-2!= "わけな" U-2!= "Rば" U-2!= "Rら" U-2!= "Rて" U-2!= "Rで" U-2!= "Rは" U-2!= "Rちゃ" U-2!= "Rなら" U-2!= "Rも"	서술어(동사, 형용사, 명사의 な) 뒤나 그 뒤 쉼표, 말줄임 다음, 홀로 선 な, んな, そんな 뒤의 わけない는 -ㄹ 리가 없다다(邪魔なわけない 방해일 리가 없다, 寝てるわけないです 자고 있을 리가 없습니다).		1		w:35914
-訳な	수월$AB@	H7M0			GN			그 밖의 わけない는 손쉽다는 수월하다다(こんな仕事、わけない 이런 일, 수월해; 忍び込むくらいわけないよ 잠입할 정도로 수월해).		2		w:35915
+訳な	리가 $FA@	H7N0			GN	14640	||6 &&18 P-1== "4**7**" S-1!= "わけな" S-1!= "訳な" U-1!= "Rより" U-1!= "Rくらい" U-1!= "Rぐらい" U-1!= "Rほど" U-1!= "Rなんて" U-1!= "Rのは" U-1!= "Rのも" U-1!= "Rば" U-1!= "Rら" U-1!= "Rて" U-1!= "Rで" U-1!= "Rは" U-1!= "Rちゃ" U-1!= "Rなら" U-1!= "Rも" S-1== "な" S-1== "んな" S-1== "そんな" S-1== "Rなわけ" &&11 ||4 S-1== "R、" S-1== "R，" S-1== "R…" S-1== "R‥" P-2== "4**7**" S-2!= "わけな" U-2!= "Rば" U-2!= "Rら" U-2!= "Rて" U-2!= "Rで" U-2!= "Rは" U-2!= "Rちゃ" U-2!= "Rなら" U-2!= "Rも"	서술어(동사, 형용사, 명사의 な) 뒤나 그 뒤 쉼표, 말줄임 다음, 홀로 선 な, んな, そんな 뒤의 わけない는 -ㄹ 리가 없다다(邪魔なわけない 방해일 리가 없다, 寝てるわけないです 자고 있을 리가 없습니다).		1	わけな	w:35914
+訳な	수월$AB@	H7M0			GN			그 밖의 わけない는 손쉽다는 수월하다다(こんな仕事、わけない 이런 일, 수월해; 忍び込むくらいわけないよ 잠입할 정도로 수월해).		2	わけな	w:35915
 わけ	5을 리가	S560			GN	14641	||3 &&3 ||2 S+1== "な" S+1== "無" P+1== "7**" D+1= "$FA@" &&4 S+1== "が" ||2 S+2== "な" S+2== "無" P+2== "7**" Y+0= "5을 리" &&4 ||2 S+1== "も" S+1== "は" ||2 S+2== "な" S+2== "無" P+2== "7**" Y+0= "5을 리"	과거 뒤의 わけ에 ない, がない, もない, はない가 이어지면 -었을 리가 없다다(死んだわけないよ 죽었을 리가 없어).				w:35912
 わけ	3 리	S500			GN	14642	||1 &&3 ||2 S+1== "も" S+1== "は" ||2 S+2== "な" S+2== "無" P+2== "7**"	용언 뒤의 わけ에 もない, はない가 이어지면 -ㄹ 리도, -ㄹ 리는 없다다(行くわけもないし 갈 리도 없고).				w:35913
 宝箱	보물상자	N110			GN			// LEX-5925				w:35700
@@ -28779,7 +28779,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 つかれ	피로	N110			GN							w:39107
 ささえ	버팀목	N110			GN							w:39108
 おびえ	두려움	N110			GN							w:39109
-怯え	두려움	N110			GN							w:39220
+怯え	두려움	N110			GN						おびえ	w:39220
 
 開け放	활짝 &LB@	M434			GN							w:39100
 叩き直	뜯어고&AO@	M443			GN							w:39101

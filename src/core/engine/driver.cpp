@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include <map>
 #include <memory>
 #include <optional>
 #include <string>
@@ -11,17 +12,21 @@
 
 #include "core/dict/char_readings.h"
 #include "core/dict/classes.h"
+#include "core/dict/row_readings.h"
 #include "core/engine/glue.h"
 #include "core/engine/resolve.h"
 #include "core/engine/rules.h"
 #include "core/engine/wrapped.h"
 #include "core/filter/filter.h"
 #include "core/names/document.h"
+#include "core/names/registry.h"
+#include "core/names/ruby.h"
 #include "core/output/cleanup.h"
 #include "core/output/compose.h"
 #include "core/pipeline/normalize.h"
 #include "core/pipeline/protect.h"
 #include "core/pipeline/restore.h"
+#include "core/pipeline/ruby_reading.h"
 #include "core/pipeline/runes.h"
 #include "core/pipeline/segment.h"
 #include "core/pipeline/sound.h"
@@ -31,7 +36,9 @@
 #include "core/text/hangul.h"
 #include "core/text/lines.h"
 #include "core/text/unicode.h"
+#include "core/text/kana.h"
 #include "core/text/utf8.h"
+#include "core/userdict/userdict.h"
 #include "core/word/conjugation.h"
 #include "core/word/flush.h"
 #include "core/word/util.h"
@@ -163,12 +170,284 @@ pipeline::BaseReading ReadBase(const void* context, std::string_view base, std::
     return r;
 }
 
+// The dictionary for pipeline::DropRubyReadings, and the readings it left the lookup to follow.
+struct RubyLookup {
+    const dict::Snapshot& snap;
+    std::string_view line;  // as written
+    dict::RubyReadings read{};
+    dict::RubyReadings names{};  // names read by their ruby
+    std::map<char32_t, std::vector<std::size_t>> places{};  // where each character of the line stands
+    std::map<std::string, bool, std::less<>> single{};     // what StandsOnce said of each base
+};
+
+const dict::Snapshot& SnapOf(const void* context) { return static_cast<const RubyLookup*>(context)->snap; }
+
+// ReadBase(...).inflected for pipeline::DropRubyReadings.
+bool InflectsRubyBase(const void* context, std::string_view base, std::string_view kana) {
+    return ReadBase(&SnapOf(context), base, kana).inflected;
+}
+
+// Whether base is a word of the base dictionary, not a person or a place of any, for pipeline::DropRubyReadings.
+bool CommonRubyBase(const void* context, std::string_view base) {
+    const auto& snap = SnapOf(context);
+    if (snap.NamePerson(base)) return false;
+    bool word = false;
+    for (const dict::Candidate& c : snap.RetrieveRecords(base, dict::LookupMode::General)) {
+        if (c.source != base || c.codes == nullptr) continue;
+        if (c.codes->sem.HasCode("QPN") || c.codes->sem.HasCode("QCT")) return false;
+        word = true;
+    }
+    return word;
+}
+
+// The start of after that a key over a base with ruby may take.
+std::string_view Near(std::string_view after) {
+    constexpr std::size_t kNear = 48;
+    std::size_t end = std::min(after.size(), kNear);
+    while (end < after.size() && (static_cast<unsigned char>(after[end]) & 0xC0) == 0x80) end--;
+    return after.substr(0, end);
+}
+
+// Whether the kana after base, read as reading, are its okurigana and not a particle (笑《わら》う, not 実《み》の).
+bool RubyInflects(const dict::Snapshot& snap, std::string_view base, std::string_view reading, std::string_view after) {
+    const char32_t next = after.empty() ? U'\0' : text::DecodeRune(after).cp;
+    if (next < U'ぁ' || next > U'ゖ') return false;
+    const bool noun = snap.NounReadAs(base, reading);
+    const bool okurigana = pipeline::internal::OkuriganaOf(base, reading, after);
+    if (noun != okurigana) return okurigana;
+    return ReadBase(&snap, base, pipeline::internal::HiraganaStart(Near(after))).inflected;
+}
+
+// The size of the honorific after starts with; 0 for none.
+std::size_t HonorificSize(std::string_view after) {
+    std::size_t size = 0;
+    for (const std::string_view h : dict::ClassMembers(HDTRANS_CLASS("honorific.constraint"))) {
+        if (after.starts_with(h)) size = std::max(size, h.size());
+    }
+    return size;
+}
+
+// Where base stands in the line, by its first character.
+const std::vector<std::size_t>& PlacesOf(RubyLookup& lookup, std::string_view base) {
+    if (lookup.places.empty()) {
+        for (std::size_t p = 0; p < lookup.line.size();) {
+            const text::Rune r = text::DecodeRune(lookup.line.substr(p));
+            lookup.places[r.cp].push_back(p);
+            p += r.size;
+        }
+    }
+    return lookup.places[text::DecodeRune(base).cp];
+}
+
+// Whether base is the end of a word whose start is written in katakana (サボ子), first where it stands in line.
+bool EndsKatakana(RubyLookup& lookup, std::string_view base) {
+    const std::vector<std::size_t>& places = PlacesOf(lookup, base);
+    const auto at = std::find_if(places.begin(), places.end(), [&](std::size_t p) { return lookup.line.substr(p).starts_with(base); });
+    if (at == places.end() || *at == 0) return false;
+    const char32_t last = pipeline::internal::LastRune(lookup.line.substr(0, *at)).cp;
+    return last >= U'ァ' && last <= U'ー';
+}
+
+// Whether base stands once in line outside longer words of the dictionary (子 beside 女子, 陰 beside 陰陽師).
+bool StandsOnce(RubyLookup& lookup, std::string_view base) {
+    if (const auto known = lookup.single.find(base); known != lookup.single.end()) return known->second;
+    const dict::Snapshot& snap = lookup.snap;
+    const std::string_view line = lookup.line;
+    constexpr int kBack = 4;  // kanji before base that a word around it may start with
+    const auto inWord = [&](size_t at) {
+        const text::Rune next = at + base.size() < line.size() ? text::DecodeRune(line.substr(at + base.size())) : text::Rune{};
+        if (text::IsKanji(next.cp) && snap.WordAt(Near(line.substr(at))) > base.size()) return true;
+        size_t start = at;
+        for (int k = 0; k < kBack && start > 0; k++) {
+            const text::Rune last = pipeline::internal::LastRune(line.substr(0, start));
+            if (!text::IsKanji(last.cp)) break;
+            start -= last.size;
+            if (snap.WordAt(Near(line.substr(start))) >= at + base.size() - start) return true;
+        }
+        return false;
+    };
+    int count = 0;
+    for (const std::size_t at : PlacesOf(lookup, base)) {
+        if (count > 1) break;
+        count += line.substr(at).starts_with(base) && !inWord(at);
+    }
+    return lookup.single.emplace(base, count <= 1).first->second;
+}
+
+// Whether a plain entry, which the lookup takes before the rows, holds base.
+bool HasPlainEntry(const dict::Snapshot& snap, std::string_view base) {
+    const std::vector<const dict::UserEntry*> entries = snap.TextPlain().Search(base, dict::LookupMode::General);
+    return std::any_of(entries.begin(), entries.end(), [&](const dict::UserEntry* e) { return e->key == base; });
+}
+
+// The character before base, over the markup of its ruby (三{rb}日); 0 for none.
+char32_t CharacterBefore(RubyLookup& lookup, std::string_view base) {
+    constexpr std::size_t kMarkup = 48;
+    for (const std::size_t at : PlacesOf(lookup, base)) {
+        if (!lookup.line.substr(at).starts_with(base)) continue;
+        std::string_view before = lookup.line.substr(0, at);
+        const auto open = [&](std::string_view tag) {
+            const std::size_t from = before.rfind(tag);
+            if (from != std::string_view::npos && before.size() - from <= kMarkup) before = before.substr(0, from);
+        };
+        if (before.ends_with("{rb}")) before.remove_suffix(std::string_view("{rb}").size());
+        else if (before.ends_with(">")) open("<");
+        else if (before.ends_with("]")) open("[");
+        if (before.ends_with("{/rt}")) open("{rt}");
+        if (before.ends_with("{/rb}")) before.remove_suffix(std::string_view("{/rb}").size());
+        return before.empty() ? U'\0' : pipeline::internal::LastRune(before).cp;
+    }
+    return U'\0';
+}
+
+bool IsNumber(char32_t c) {
+    constexpr std::u32string_view kNumbers = U"0123456789０１２３４５６７８９〇一二三四五六七八九十百千万億数何";
+    return c != U'\0' && kNumbers.find(c) != std::u32string_view::npos;
+}
+
+bool SettlesRuby(void* context, std::string_view base, std::string_view reading, std::string_view rest) {
+    const std::string_view after = Near(rest);
+    RubyLookup& lookup = *static_cast<RubyLookup*>(context);
+    const dict::Snapshot& snap = lookup.snap;
+    dict::RubyReading read{std::string(base), std::string(reading), after.empty() ? U'\0' : text::DecodeRune(after).cp};
+    // Before an honorific the lookup may take a name with another reading (桜樹《おうじゅ》さん), and one kanji may go
+    // on into the honorific (重《え》さん is not 重さ).
+    const std::size_t honorific = HonorificSize(after);
+    const std::size_t word = honorific == 0 ? 0 : snap.WordAt(std::string(base) + std::string(after));
+    const bool addressed = honorific > 0 && word < base.size() + honorific;  // not a word with it (神様)
+    if (addressed && (word > base.size() || text::RuneCount(base) == 1 || snap.NamePerson(base) ||
+                      ReadBase(&snap, base, pipeline::internal::HiraganaStart(after)).inflected)) return false;
+    // Ruby over a base with okurigana picks no row: the word is read as without ruby.
+    if (RubyInflects(snap, base, reading, after)) return true;
+    switch (snap.ReadRows(read, after, read.rare)) {
+        case dict::Snapshot::RubyRows::Picked:
+            if (addressed || HasPlainEntry(snap, base)) return false;
+            // The lookup reads a base by its text, so one that stands again in the line is read as without ruby.
+            if (!StandsOnce(lookup, base) || EndsKatakana(lookup, base)) return false;
+            lookup.read.emplace(base, std::move(read));
+            return true;
+        case dict::Snapshot::RubyRows::Same: return true;
+        // Beside the ruby of another kanji it is a part of their compound ({rb}学{/rb}{rt}がっ{/rt}{rb}校{/rb}{rt}こう{/rt}).
+        case dict::Snapshot::RubyRows::Piece:
+            // In a phrase it is the reading there (根《こん》を詰める), but 妹さん is not まいさん.
+            if (honorific > 0) return false;
+            if (IsNumber(CharacterBefore(lookup, base))) return true;
+            return after.starts_with("{rb}") || after.starts_with("<R ") ||
+                   snap.WordAt(std::string(base) + std::string(after)) > base.size() + text::DecodeRune(after).size;
+        case dict::Snapshot::RubyRows::Other: {
+            // The second part of a compound is voiced (喩え話《ばなし》).
+            const std::string plain = dict::Voiceless(reading);
+            const char32_t before = CharacterBefore(lookup, base);
+            return plain != reading && honorific == 0 && (text::IsKanji(before) || (before >= U'ぁ' && before <= U'ゖ')) &&
+                   snap.NounReadAs(base, plain);
+        }
+        // The senses of a compound read by its on readings, the plain way to read one, are those of the word.
+        case dict::Snapshot::RubyRows::Several:
+            return pipeline::internal::OnReadingOf(base, reading);
+        case dict::Snapshot::RubyRows::None: break;
+    }
+    // A base no dictionary holds under a reading that is a word says that word.
+    return text::RuneCount(base) < 2 || snap.DictionaryWord(base) || !snap.NameRecords(base).empty() || !snap.DictionaryWord(reading) ||
+           snap.WordAt(std::string(base) + std::string(after)) > base.size();
+}
+
+bool KanjiPerson(const void* context, std::string_view kanji) { return SnapOf(context).NamePerson(kanji); }
+
+bool RubyPerson(const void* context, std::string_view base, std::string_view kana) {
+    const dict::Snapshot& snap = SnapOf(context);
+    const std::string sound = text::FromKana(kana, text::Preset::Fan);
+    bool spelled = false;  // a name of base sounds so
+    for (const dict::Candidate& c : snap.RetrieveRecords(base, dict::LookupMode::General)) {
+        if (c.source != base || c.codes == nullptr) continue;
+        const bool name = c.codes->sem.HasCode("QPN");
+        // A word for a person is no name (村人).
+        if (!name && c.codes->sem.HasCode("VHn")) return false;
+        spelled = spelled || (name && c.target == sound);
+    }
+    if (spelled || snap.NamePerson(kana)) return true;
+    const std::vector<dict::Record> rows = snap.NameRecords(base);
+    return std::any_of(rows.begin(), rows.end(), [&](const dict::Record& r) {
+        return r.codes != nullptr && r.codes->sem.HasCode("QPN") && r.target == sound;
+    });
+}
+
+bool RubyAddressed(const void* context, std::string_view base, std::string_view after) {
+    const std::size_t honorific = HonorificSize(after);
+    return honorific > 0 && SnapOf(context).WordAt(std::string(base) + std::string(Near(after))) < base.size() + honorific;
+}
+
+bool AloneOnLine(std::string_view before, std::string_view after) {
+    return pipeline::internal::OnlySpaces(before) && pipeline::internal::OnlySpaces(after);
+}
+
+// Whether before ends in kanji that are a person's name.
+bool EndsInSurname(const RubyLookup& lookup, std::string_view before) {
+    constexpr int kSurname = 4;
+    std::size_t start = before.size();
+    for (int n = 0; n < kSurname && start > 0; n++) {
+        const text::Rune last = pipeline::internal::LastRune(before.substr(0, start));
+        if (!text::IsKanji(last.cp)) break;
+        start -= last.size;
+    }
+    return start < before.size() && KanjiPerson(&lookup, before.substr(start));
+}
+
+// Whether m, between before and after, reads a person's name: before an honorific, after a surname or alone.
+bool NamedByRuby(const RubyLookup& lookup, std::string_view before, const names::internal::RubyMatch& m, std::string_view after) {
+    // A number before the base makes one word with it (５日《いつか》).
+    if (!before.empty() && IsNumber(pipeline::internal::LastRune(before).cp)) return false;
+    return (AloneOnLine(before, after) || RubyAddressed(&lookup, m.base, after) || EndsInSurname(lookup, before)) &&
+           RubyPerson(&lookup, m.base, m.reading);
+}
+
+void NameRuby(void* context, std::string_view base, std::string_view reading) {
+    static_cast<RubyLookup*>(context)->names.emplace(base, dict::RubyReading{std::string(base), std::string(reading)});
+}
+
+bool RubyRepeats(void* context, std::string_view base) {
+    RubyLookup& lookup = *static_cast<RubyLookup*>(context);
+    int count = 0;
+    for (const std::size_t at : PlacesOf(lookup, base)) {
+        count += lookup.line.substr(at).starts_with(base);
+        if (count > 1) return true;
+    }
+    return false;
+}
+
+// The plain entries of a line with the names its ruby reads.
+struct RubyNames {
+    RubyNames(const dict::Snapshot& snap, const pipeline::DocumentContext& doc, const dict::LookupContext& lookup,
+              const dict::RubyReadings& names) {
+        std::string rows;
+        for (const auto& [base, n] : names) rows += base + "\t" + doc.registry->Written(n.reading) + "\tname\n";
+        userdict::Context context{&codes, &families, &snap.Base()};
+        std::vector<dict::UserEntry> entries = userdict::Parse(rows, -1, context).entries;
+        for (std::size_t i = 0, n = codes.Size(); i < n; i++) {
+            codes.SetWithXXX(static_cast<int32_t>(i));
+            codes.SetAsPlain(static_cast<int32_t>(i));
+        }
+        for (dict::UserEntry& e : entries) {
+            e.file = dict::kListedFile;
+            e.force = true;
+        }
+        plain.emplace(lookup.plain != nullptr ? *lookup.plain : snap.TextPlain(doc.extraBuiltin), std::move(entries));
+        if (lookup.named != nullptr) named = *lookup.named;
+        for (const auto& [base, n] : names) named.insert(base);
+    }
+
+    dict::CodeTable codes;
+    userdict::Families families;
+    std::optional<dict::UserText> plain;
+    dict::KeySet named;
+};
+
 // The dictionary as the line's lookup sees it, for pipeline::RespellVariants.
 struct RespellLookup {
     const dict::Snapshot& snap;
     const dict::LookupContext& lookup;
-    const pipeline::LineContext* line = nullptr;  // for EndsInVerb
-    bool predicateVariants = true;                // word::Improvements::predicateVariants
+    const pipeline::LineContext* line = nullptr;    // for EndsInVerb
+    bool predicateVariants = true;                  // word::Improvements::predicateVariants
+    const dict::RubyReadings* rubyNames = nullptr;  // for RubyNameIs
 };
 
 dict::Candidates Find(const RespellLookup& d, std::string_view text) {
@@ -569,6 +848,12 @@ bool DocumentNameIs(const void* context, std::string_view key) {
     if (key.empty() || d.line == nullptr) return false;
     return (d.line->named != nullptr && d.line->named->contains(std::string(key))) ||
            (d.line->listed != nullptr && d.line->listed->contains(key));
+}
+
+// Whether key, whole, is a name the ruby of the line reads (pipeline::RunLookup::rubyName).
+bool RubyNameIs(const void* context, std::string_view key) {
+    const auto& d = *static_cast<const RespellLookup*>(context);
+    return d.rubyNames != nullptr && d.rubyNames->contains(key);
 }
 
 // Whether a dictionary word in hiragana starts before line[at] and reaches end (pipeline::RunLookup::kanaWord). It starts
@@ -1352,22 +1637,49 @@ bool Observes(const StageObserver& o) {
 // narrated, when set, replaces the document's narration (wrapped lines read it from their own text).
 // parts, when given, are the lines that body joins: each is normalized, sounded and protected on its
 // own, with a kBreakSpan between them that the chunks turn into break markers.
-std::string TranslateBody(const dict::Snapshot& snap, pipeline::DocumentContext& doc, std::string_view body,
+std::string TranslateBody(const dict::Snapshot& snap, pipeline::DocumentContext& doc, std::string_view asWritten,
                           QuoteCarry carry, Scratch& s, Generated& generated, const StageObserver& observer,
                           const TranslationOptions& options, std::optional<bool> narrated,
                           std::span<const std::string> parts) {
-    const pipeline::LineFacts facts = pipeline::ReadLine(doc, body);
+    RubyLookup ruby{snap, asWritten};
+    const auto withoutReadings = [&](std::string_view text) {
+        if (options.reference || !pipeline::HasRubyMarkup(text)) return std::string(text);
+        std::string out = pipeline::DropRubyReadings(text, {InflectsRubyBase, CommonRubyBase, SettlesRuby, RubyPerson, KanjiPerson, RubyAddressed, RubyRepeats, NameRuby, &ruby});
+        // The forms whose reading StripRuby drops pick a row by it too.
+        names::internal::RubyMatch m;
+        for (std::size_t at = 0; names::internal::FindRuby(out, at, m); at = m.end) {
+            const std::string_view after = std::string_view(out).substr(m.end);
+            // The ruby of a person is the name as it is written.
+            const std::string_view before = std::string_view(out).substr(0, m.begin);
+            if (!NamedByRuby(ruby, before, m, after)) {
+                if (pipeline::internal::ReadingOf(m.base, m.reading, after)) SettlesRuby(&ruby, m.base, m.reading, after);
+            } else if (!AloneOnLine(before, after) && !RubyRepeats(&ruby, m.base)) {
+                NameRuby(&ruby, m.base, m.reading);
+            }
+        }
+        return out;
+    };
+    const std::string body = withoutReadings(asWritten);
+    pipeline::LineFacts facts = pipeline::ReadLine(doc, body);
+    if (body != asWritten) facts.verse = doc.verseLines.count(std::string(asWritten)) > 0;
     if (facts.wholeLine && parts.empty()) return *facts.wholeLine;
     const pipeline::LineLookup lookup = pipeline::LookupOf(doc, facts);
     pipeline::LineContext ctx = pipeline::ContextOf(doc, lookup);
     if (narrated) ctx.narrated = *narrated;
     if (options.filters) ctx.lookup.user = options.filters->User();
+    if (!ruby.read.empty()) ctx.lookup.read = &ruby.read;
+    std::optional<RubyNames> names;
+    if (!ruby.names.empty()) {
+        names.emplace(snap, doc, ctx.lookup, ruby.names);
+        ctx.lookup.plain = &*names->plain;
+        ctx.named = ctx.lookup.named = &names->named;
+    }
     const auto memo = std::make_unique<dict::LookupMemo>();
     ctx.lookup.memo = memo.get();
     ctx.exclamationNa = !options.reference && options.wordImprovements.exclamationNa;
     ctx.dialectForms = !options.reference && options.wordImprovements.dialectForms;
 
-    const RespellLookup respell{snap, ctx.lookup, &ctx, options.wordImprovements.predicateVariants};
+    const RespellLookup respell{snap, ctx.lookup, &ctx, options.wordImprovements.predicateVariants, &ruby.names};
     const auto normalize = [&](std::string_view text) {
         std::string normalized = pipeline::JoinBraceRuby(
             pipeline::Normalize(text, ctx,
@@ -1378,7 +1690,7 @@ std::string TranslateBody(const dict::Snapshot& snap, pipeline::DocumentContext&
                                  options.reference ? nullptr : DictionaryIchidanIs, options.reference ? nullptr : DictionaryVowelStemIs,
                                  options.reference ? nullptr : NaStemIs, options.reference ? nullptr : PersonNameIs,
                                  options.reference ? nullptr : DocumentNameIs, options.reference ? nullptr : KanaWordHolds,
-                                 options.reference ? nullptr : PlainNounIs}),
+                                 options.reference ? nullptr : PlainNounIs, options.reference ? nullptr : RubyNameIs}),
             ReadBase, &snap);
         if (!options.reference) {
             normalized = pipeline::RespellVariants(normalized, WordKeepsVariant, &respell);
@@ -1408,7 +1720,7 @@ std::string TranslateBody(const dict::Snapshot& snap, pipeline::DocumentContext&
         for (std::size_t k = 0; k < parts.size(); k++) {
             output::Pieces partTyped, partMarkedPieces;
             std::string partNormalized, partSounded;
-            front(pipeline::ReadLine(doc, parts[k]).text, partTyped, partMarkedPieces, partNormalized, partSounded);
+            front(pipeline::ReadLine(doc, withoutReadings(parts[k])).text, partTyped, partMarkedPieces, partNormalized, partSounded);
             partMarked.push_back(output::String(partMarkedPieces));
             if (k > 0) partsMarked.push_back({std::string(BreakSpan(options.cutBreaks, k - 1)), output::SpanOpen});
             output::Append(partsMarked, std::move(partMarkedPieces));

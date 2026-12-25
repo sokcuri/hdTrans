@@ -13,6 +13,7 @@
 #include "core/dict/layer.h"
 #include "core/dict/mapped_file.h"
 #include "core/dict/names.h"
+#include "core/dict/row_readings.h"
 #include "core/dict/snapshot.h"
 #include "core/dict/snapshot_file.h"
 #include "core/names/given.h"
@@ -447,6 +448,11 @@ bool ReadColumnFile(const File& f, CodeTable& codes, RuleBodyTable& bodies, inte
                 break;
             }
         }
+        // The reading of a row with kanji, which ruby over the key picks it by (row_readings.h).
+        if ((f.layer == FileLayer::Base || f.layer == FileLayer::Words) && !s.read.empty() && HasKanji(s.key)) {
+            layer.Add(ReadingsKey(s.key, s.ruby), s.ruby ? RubyRow(s.read, ko) : std::string(s.read), code, s.prio, s.rule, s.id);
+        }
+        if (s.ruby) continue;
         for (const std::string_view key : {s.key, s.reading}) {
             if (key.empty()) continue;
             if (s.replace && replacing) replacing->push_back(static_cast<uint32_t>(layer.Rows().size()));

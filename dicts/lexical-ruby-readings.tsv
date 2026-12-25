@@ -1,0 +1,42 @@
+#! layer=words
+# 루비의 읽기로만 고르는 뜻(flags의 ruby, LAY-74)과 읽기가 뜻을 가르는 낱말
+key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
+最中	모나카	N110			GN			LAY-74	ruby		もなか	w:45402
+人気	인기척	N110			GN			LAY-74	ruby		ひとけ	w:45403
+大事	큰일	N110			GN			LAY-74	ruby		おおごと	w:45404
+刻	때	N110	UMe		GN			LAY-74	ruby		とき	w:45405
+縁	연고	N110			GN			LAY-74	ruby		ゆかり	w:45406
+額	액자	N110			GN			LAY-74	ruby		がく	w:45407
+銀杏	은행나무	N110	QAL		GN			LAY-74	ruby		いちょう	w:45408
+敵	원수	N110	VHn		GN			LAY-74	ruby		かたき	w:45410
+性	성미	N110			GN			LAY-74	ruby		しょう	w:45411
+性	본성	N110			GN			LAY-74	ruby		さが	w:45412
+間	틈	N110			GN			LAY-74	ruby		はざま	w:45413
+角	구석	N110	VPl		GN			LAY-74	ruby		すみ	w:45414
+柄	자루	N110			GN			LAY-74	ruby		え/つか	w:45415
+気の性	기분 탓	I110			GN			LAY-74			きのせい	w:45416
+人気のない	인적 없는	A9D0			GN			LAY-74			ひとけのない	w:45417
+人気の無い	인적 없는	A9D0			GN			LAY-74			ひとけの無い	w:45418
+人気の少ない	인적이 드문	A9D0			GN			LAY-74			ひとけの少ない	w:45419
+空	허공	N110			GN			LAY-74	ruby		くう	w:45420
+盛り	양	N110			GN			LAY-74	ruby		もり	w:45421
+一日	1일	N110	XXXUMe		GN			LAY-74	ruby		ついたち	w:45423
+表	표	N110	XXX		GN			LAY-74	ruby		ひょう	w:45424
+訳	번역	N110	XXX		GN			LAY-74	ruby		やく	w:45425
+生	삶	N110	XXX		GN			LAY-74	ruby		せい	w:45426
+陰	음	N110			GN			LAY-74	ruby		いん	w:45427
+方	분	N110	VHn		GN	20460	||1 G+0== "Hz"	문장 첫머리의 方(かた)는 사람을 높인 말이므로 분으로 번역한다. LAY-74	ruby		かた	w:45428
+性	성	N110			GN			LAY-74	ruby		せい	w:45429
+殿	주군	N110	XXXVHn		GN			LAY-74	ruby		との	w:45431
+夜	밤	N110	XXXUMe		GN			LAY-74	ruby		よる/よ	w:45432
+後	뒤	N110	XXXVPl		GN			LAY-74	ruby		うしろ	w:45433
+心中	동반자살	N110	XXX	Hd	GN			LAY-74	ruby		しんじゅう	w:45434
+角	뿔	N110	XXXVBp		GN			LAY-74	ruby		つの	w:45435
+縁	가장자리	N110	XXXVPl		GN			LAY-74	ruby		ふち/へり	w:45436
+目下	지금	N110	XXXUMe		GN			LAY-74	ruby		もっか	w:45437
+理	이치	N110	XXX		GN			LAY-74	ruby		ことわり	w:45438
+時	때	N110	XXXUMe	Tm	GN			LAY-74	ruby		とき	w:45439
+背	키	N110	XXX		GN			LAY-74	ruby		せい	w:45440
+金	금	N110	XXX	Mo	GN			LAY-74	ruby		きん	w:45441
+数	수	N110	XXX		GN			LAY-74	ruby		かず	w:45442
+十分	10분	N110	XXXUMe		GN			LAY-74	ruby		じゅっぷん/じっぷん	w:45443

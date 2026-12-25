@@ -294,6 +294,9 @@ if(NOT EMSCRIPTEN)
             # The name kana table (builtin/extra/name_kana.tsv) is the one the name dictionaries give.
             add_test(NAME dicts.name-kana COMMAND "${HDTRANS_PYTHON}" -I
                 "${CMAKE_CURRENT_SOURCE_DIR}/tools/name-kana.py" --check "${CMAKE_CURRENT_SOURCE_DIR}/dicts")
+            # The kanji readings table (builtin/extra/kanji_readings.tsv) is the one tools/unihan-kjapanese.txt gives.
+            add_test(NAME dicts.kanji-readings COMMAND "${HDTRANS_PYTHON}" -I
+                "${CMAKE_CURRENT_SOURCE_DIR}/tools/kanji-readings.py" --check)
             # tools/shadow-rows.py --alias tells readings from aliases on a small fixture.
             add_test(NAME tools.shadow-rows COMMAND "${HDTRANS_PYTHON}" -I
                 "${CMAKE_CURRENT_SOURCE_DIR}/tools/shadow-rows.py" --self-test)

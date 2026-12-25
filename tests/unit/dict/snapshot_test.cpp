@@ -190,7 +190,7 @@ HD_TEST(SnapshotFolderLayers) {
     HD_CHECK(s.PlainFiles()[0].text.starts_with("// A plain dictionary"));
     HD_REQUIRE(s.Warnings().size() == 1);
     HD_CHECK(s.Warnings()[0].ends_with("names.tsv: name senses dropped: 1 keys with 、 or 。, 1 inflected keys, 1 long Korean"));
-    HD_CHECK_EQ(s.Base().Len(), size_t{17});
+    HD_CHECK_EQ(s.Base().Len(), size_t{18});  // one row a second time for its reading
     HD_REQUIRE(s.User() != nullptr);
     HD_CHECK_EQ(s.User()->Len(), size_t{2});
 
@@ -487,6 +487,14 @@ HD_TEST(UserTextSparseOverlay) {
         for (const UserEntry* e : entries) s += (s.empty() ? "" : " | ") + e->target;
         return s;
     };
+    // An index over an overlay finds the keys of both below it.
+    std::vector<UserEntry> lineEntries;
+    add(lineEntries, "三弦", "미츠루", "N130", 2, 1);
+    const UserText line(overlay, lineEntries);
+    HD_CHECK_EQ(line.Len(), overlay.Len() + 1);
+    HD_CHECK_EQ(targets(line.Search("三弦", LookupMode::General)), std::string("미츠루"));
+    HD_CHECK_EQ(targets(line.Search("学ぶ", LookupMode::General)), std::string("학"));
+    HD_CHECK_EQ(targets(line.Search("学生です", LookupMode::General)), targets(overlay.Search("学生です", LookupMode::General)));
     struct SearchCase {
         std::string_view text;
         LookupMode mode;
@@ -711,8 +719,8 @@ HD_TEST(SnapshotCompiledPlainDictionaries) {
     // The text path adds the kana spellings, the phrases but the 355 interjections in
     // kana, and the patterns.
     HD_CHECK_EQ(EntriesOf(s.TextPlain(), -2), "あい 사랑 N110 @3.0");
-    HD_CHECK_EQ(CountFile(s.TextPlain(), -1), size_t{3261});
-    HD_CHECK_EQ(s.TextPlain().Entries().size(), size_t{3265});
+    HD_CHECK_EQ(CountFile(s.TextPlain(), -1), size_t{3258});
+    HD_CHECK_EQ(s.TextPlain().Entries().size(), size_t{3262});
     HD_CHECK(s.Senses().contains("腕"));
     const auto better = s.Senses().find("マシ");
     HD_REQUIRE(better != s.Senses().end());

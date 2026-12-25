@@ -59,6 +59,9 @@ struct RunLookup {
     // Whether key, whole, is a noun of the dictionary and no stem of a verb (DialectForms: ヤクザ, 嘘; not バックレ of
     // バックレる, 降 of 降りる); null for none.
     bool (*plainNoun)(const void* context, std::string_view key) = nullptr;
+    // Whether key, whole, is a name that ruby in this line reads (DialectForms: the くん of 空《そら》くんが is no く of 空く
+    // with ん for の); null for none.
+    bool (*rubyName)(const void* context, std::string_view key) = nullptr;
 };
 
 // The line (without "\n" or a final "\r") after the normalising rewrites; the order is

@@ -66,9 +66,9 @@ UserText::UserText(const UserText& base, std::vector<UserEntry> entries) : UserT
     base_ = &base;
     maxKey_ = std::max(maxKey_, base.maxKey_);
     for (auto& [key, list] : byKey_) {
-        const auto it = base.byKey_.find(key);
-        if (it == base.byKey_.end()) continue;
-        list.insert(list.begin(), it->second.begin(), it->second.end());
+        const auto* below = base.ListOf(key);
+        if (below == nullptr) continue;
+        list.insert(list.begin(), below->begin(), below->end());
         const auto all = list;
         std::erase_if(list, [&all](const UserEntry* e) {
             return std::any_of(all.begin(), all.end(), [e](const UserEntry* f) {
@@ -78,6 +78,13 @@ UserText::UserText(const UserText& base, std::vector<UserEntry> entries) : UserT
         });
         std::stable_sort(list.begin(), list.end(), EntryBefore);
     }
+}
+
+const std::vector<const UserEntry*>* UserText::ListOf(std::string_view key) const {
+    for (const UserText* index = this; index != nullptr; index = index->base_) {
+        if (const auto it = index->byKey_.find(key); it != index->byKey_.end()) return &it->second;
+    }
+    return nullptr;
 }
 
 void UserText::NoteKey(std::string_view key) {
@@ -106,8 +113,7 @@ std::size_t UserText::Len() const {
     for (const auto& [key, list] : byKey_) {
         n += list.size();
         if (base_) {
-            const auto it = base_->byKey_.find(key);
-            if (it != base_->byKey_.end()) n -= it->second.size();
+            if (const auto* below = base_->ListOf(key)) n -= below->size();
         }
     }
     return n;
@@ -141,12 +147,7 @@ std::vector<const UserEntry*> UserText::Search(std::string_view text, LookupMode
     }
     for (std::size_t k = ends.size(); k-- > 0;) {
         const std::string_view key = text.substr(0, ends[k]);
-        const auto it = byKey_.find(key);
-        const std::vector<const UserEntry*>* list = it == byKey_.end() ? nullptr : &it->second;
-        if (list == nullptr && base_) {
-            const auto inherited = base_->byKey_.find(key);
-            if (inherited != base_->byKey_.end()) list = &inherited->second;
-        }
+        const auto* list = ListOf(key);
         if (list == nullptr) continue;
         for (const UserEntry* e : *list) {
             if (AcceptsTag(mode, e->Part().Tag())) out.push_back(e);
@@ -161,7 +162,7 @@ bool UserText::KeyPast(std::string_view text, std::size_t past) const {
         i += text::DecodeRune(text.substr(i)).size;
         if (i <= past) continue;
         const std::string_view key = text.substr(0, i);
-        if (byKey_.find(key) != byKey_.end() || (base_ != nullptr && base_->byKey_.find(key) != base_->byKey_.end())) return true;
+        if (ListOf(key) != nullptr) return true;
     }
     return false;
 }

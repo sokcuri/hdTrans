@@ -1,0 +1,161 @@
+# 규칙: LAY-70 LAY-71 LAY-72 LAY-73 LAY-74
+rule	input	expected	kind	layer
+normalize:ruby-reading	石に{rb}躓{/rb}{rt}つまづ{/rt}いた。	돌에 걸려 넘어졌다.	fix	normalize
+normalize:ruby-reading	石に<R つまづ>躓</R>いた。	돌에 걸려 넘어졌다.	fix	normalize
+normalize:bracket-reading	石に[つまづ]躓いた。	돌에 걸려 넘어졌다.	fix	normalize
+normalize:ruby-reading	石に[つまづ,0]躓いた。	돌에 걸려 넘어졌다.	keep	normalize
+normalize:ruby-reading	石に躓《つまづ》いた。	돌에 걸려 넘어졌다.	keep	normalize
+normalize:ruby-reading	石に｜躓《つまづ》いた。	돌에 걸려 넘어졌다.	keep	normalize
+normalize:paren-reading	石に躓（つまづ）いた。	돌에 걸려 넘어졌다.	keep	normalize
+normalize:html-ruby	石に<ruby>躓<rt>つまづ</rt></ruby>いた。	돌에 걸려 넘어졌다.	keep	normalize
+normalize:ruby-reading	静かに{rb}凪{/rb}{rt}な{/rt}いでいる海	조용하게 잔잔해져 있는 바다	fix	normalize
+normalize:ruby-reading	二つの意味が{rb}対{/rb}{rt}つい{/rt}になる。	두 개의 의미가 짝이 된다.	fix	normalize
+normalize:ruby-reading	一緒に{rb}学{/rb}{rt}がっ{/rt}{rb}校{/rb}{rt}こう{/rt}へ行く。	함께 학교에 간다.	fix	normalize
+normalize:ruby-reading	{rb}鼻血{/rb}{rt}はなぢ{/rt}が出た。	코피가 났다.	fix	normalize
+normalize:ruby-reading	{rb}大人{/rb}{rt}おとな{/rt}は来なかった。	어른은 오지 않았다.	fix	normalize
+normalize:ruby-reading	{rb}春風{/rb}{rt}はるかぜ{/rt}が吹いた。	봄바람이 불었다.	fix	normalize
+normalize:ruby-reading	{rb}上着{/rb}{rt}うわぎ{/rt}を着て寝た。	윗도리를 입고 잤다.	fix	normalize
+normalize:ruby-reading	{rb}癖{/rb}{rt}クセ{/rt}になる。	{rb}버릇{/rb}{rt}버릇{/rt}이 된다.	keep	normalize
+normalize:ruby-reading	夢に{rb}囚{/rb}{rt}とら{/rt}われた。	꿈에 붙잡혔다.	fix	normalize
+normalize:ruby-reading	{rb}絶対{/rb}{rt}・・{/rt}に行く。	절대로 간다.	fix	normalize
+normalize:ruby-reading	{b}{rb}影{/rb}{rt}かげ{/rt}{/b}が動く。	{b}그림자{/b}가 움직인다.	fix	normalize
+normalize:ruby-reading	{rb}運命{/rb}{rt}さだめ{/rt}は重い。	has:{rb}운명{/rb}{rt}	keep	normalize
+normalize:ruby-reading	{rb}本気{/rb}{rt}マジ{/rt}で怒った。	{rb}정말{/rb}{rt}진짜{/rt}로 화냈다.	keep	normalize
+normalize:ruby-reading	{rb}剣{/rb}{rt}ソード{/rt}を抜いた。	{rb}검{/rb}{rt}소드{/rt}를 뽑았다.	keep	normalize
+normalize:ruby-reading	{rb}過去{/rb}{rt}きのう{/rt}を忘れろ。	{rb}과거{/rb}{rt}어제{/rt}를 잊어라.	keep	normalize
+normalize:ruby-reading	{rb}仲間{/rb}{rt}みんな{/rt}と帰る。	{rb}동료{/rb}{rt}모두{/rt}와 돌아간다.	keep	normalize
+normalize:ruby-reading	<R マスター>主</R>に従う。	<R 마스터>주인</R>에 따른다.	keep	normalize
+normalize:ruby-reading	魔法《マジック》を使う。	마법을 쓴다.	keep	normalize
+normalize:ruby-reading	[マジック,1]魔法を使う。	마법을 쓴다.	keep	normalize
+normalize:ruby-reading	{rb}漢字{/rb}だけ。	{rb}한자{/rb}만.	keep	normalize
+normalize:bracket-reading	彼が[あか]赤い服を着た。	그가 붉은 옷을 입었다.	fix	normalize
+normalize:bracket-reading	誰も[さか]逆らえない。	아무도 거역할 수 없다.	fix	normalize
+normalize:bracket-reading	橋を[また]跨いだよ。	다리를 넘었어.	fix	normalize
+normalize:bracket-reading	[また]跨いだ。	넘었다.	fix	normalize
+normalize:bracket-reading	その[あるじ]主は来なかった。	그 주인은 오지 않았다.	fix	normalize
+normalize:bracket-reading	子供を[や]殺るのは後味が悪い。	아이를 죽이는 것은 뒷맛이 개운치 않다.	fix	normalize
+normalize:bracket-reading	[さくら]桜が咲いた。	[벚꽃]벚꽃이 피었다.	keep	normalize
+normalize:bracket-reading	[はやし]林に行こう。	[하야시]숲에 가자.	keep	normalize
+normalize:bracket-reading	[あゆむ]うん、行く。	[아유무]응, 간다.	keep	normalize
+normalize:bracket-reading	[せんせい]静かにしなさい。	[선생님]조용하게 해.	keep	normalize
+normalize:bracket-reading	彼は[コレ]銃を出した。	그는[이것]총을 꺼냈다.	keep	normalize
+normalize:bracket-reading	設定[あり]無しを選ぶ。	설정[있어]없음을 선택한다.	keep	normalize
+normalize:bracket-reading	配列[0]番目を返す。	배열[0]번째를 돌려준다.	keep	normalize
+normalize:html-ruby	<ruby>漢<rt>かん</rt>字<rt>じ</rt></ruby>を読む。	한자를 읽는다.	fix	normalize
+normalize:html-ruby	<ruby class="a">運命<rt>さだめ</rt></ruby>だ。	운명이다.	fix	normalize
+normalize:html-ruby	<RUBY>食<RT>た</RT></RUBY>べなかった。	먹지 않았다.	fix	normalize
+normalize:html-ruby	<ruby>漢字<rt>かんじ</ruby>を読む。	한자를 읽는다.	fix	normalize
+normalize:html-ruby	<ruby>魔<rt>マ</rt>法<rt>ジック</rt></ruby>を使う。	마법을 쓴다.	fix	normalize
+normalize:html-ruby	<ruby><rb>影</rb><rp>(</rp><rt>かげ</rt><rp>)</rp></ruby>が動く。	그림자가 움직인다.	keep	normalize
+normalize:html-ruby	<ruby>漢字</ruby>を読む。	<ruby>한자</ruby>를 읽는다.	keep	normalize
+normalize:html-ruby	<b>漢字</b>を読む。	<b>한자</b>를 읽는다.	keep	normalize
+normalize:paren-reading	漢字（かんじ）が書けない。	한자를 쓸 수 없다.	fix	normalize
+normalize:paren-reading	漢字(かんじ)を読む。	한자를 읽는다.	fix	normalize
+normalize:paren-reading	意志（いし）が弱い。	의지가 약하다.	fix	normalize
+normalize:paren-reading	結果（まあまあ）を見た。	결과(자자)를 보았다.	keep	normalize
+normalize:paren-reading	理由（なし）を書く。	이유(없음)를 쓴다.	keep	normalize
+normalize:paren-reading	漢字(カンジ)を読む。	has:한자(	keep	normalize
+normalize:paren-reading	魔法（マジック）を使う。	마법(매직)을 쓴다.	keep	normalize
+normalize:emphasis-marks	絶対《﹅﹅》に行く。	절대로 간다.	fix	normalize
+normalize:emphasis-marks	《﹅﹅》だけ。	《﹅﹅》만.	keep	normalize
+normalize:ruby-reading	スキル《星読み》を得た。	스킬 《별읽기》를 얻었다.	keep	normalize
+normalize:ruby-reading	矢が壁を{rb}穿{/rb}{rt}つらぬ{/rt}いた。	has:{/rb}{rt}	keep	normalize
+normalize:ruby-reading	{rb}悶々{/rb}{rt}もんもん{/rt}としていた。	괴로워하고 있었다.	fix	normalize
+normalize:ruby-reading	花を{rb}挿{/rb}{rt}い{/rt}れた。	꽃을 넣었다.	fix	normalize
+normalize:ruby-reading	この{rb}生物{/rb}{rt}なまもの{/rt}は早く食べて。	이 날것은 빨리 먹어.	fix	normalize
+normalize:ruby-reading	生物《なまもの》だから早く食べて。	날것이니까 빨리 먹어.	fix	normalize
+normalize:paren-reading	生物（なまもの）は苦手だ。	날것은 질색이다.	fix	normalize
+normalize:ruby-reading	{rb}生物{/rb}{rt}せいぶつ{/rt}の種類が多い。	생물의 종류가 많다.	fix	normalize
+normalize:ruby-reading	最中《もなか》を食べた。	모나카를 먹었다.	fix	normalize
+normalize:ruby-reading	下手《しもて》から役者が出た。	아래쪽에서 배우가 나왔다.	fix	normalize
+normalize:ruby-reading	後《うしろ》を見ろ。	뒤를 봐라.	fix	normalize
+normalize:ruby-reading	男の性《さが》だ。	남자의 본성이다.	fix	normalize
+normalize:ruby-reading	この家の主《あるじ》だ。	이 집의 주인이다.	fix	normalize
+normalize:ruby-reading	この池の主《ぬし》だ。	이 연못의 주인이다.	fix	normalize
+normalize:ruby-reading	人気《ひとけ》のない道だ。	인적 없는 길이다.	keep	normalize
+normalize:ruby-reading	人気《にんき》のない歌手だ。	인기가 없는 가수다.	fix	normalize
+normalize:ruby-reading	{rb}人気{/rb}{rt}ひとけ{/rt}がある。	인기척이 있다.	fix	normalize
+normalize:ruby-reading	{rb}心中{/rb}{rt}しんじゅう{/rt}を図る。	동반자살을 꾀한다.	fix	normalize
+normalize:ruby-reading	{rb}大事{/rb}{rt}おおごと{/rt}になった。	큰일이 되었다.	fix	normalize
+normalize:ruby-reading	{rb}大事{/rb}{rt}だいじ{/rt}な人だ。	소중한 사람이다.	fix	normalize
+normalize:ruby-reading	{rb}刻{/rb}{rt}とき{/rt}が来た。	때가 왔다.	fix	normalize
+normalize:ruby-reading	{rb}縁{/rb}{rt}ゆかり{/rt}の地だ。	연고의 땅이다.	fix	normalize
+normalize:ruby-reading	{rb}一時{/rb}{rt}いちじ{/rt}に会う。	1시에 만난다.	fix	normalize
+normalize:ruby-reading	仕事を止《や》めた。	일을 멈추었다.	keep	normalize
+normalize:ruby-reading	車を{rb}止{/rb}{rt}と{/rt}めた。	차를 세웠다.	fix	normalize
+normalize:ruby-reading	額《がく》に入れて飾る。	액자에 넣어 장식한다.	fix	normalize
+normalize:ruby-reading	{rb}銀杏{/rb}{rt}いちょう{/rt}の並木を歩く。	은행나무의 가로수를 걷는다.	fix	normalize
+normalize:ruby-reading	学校へ{rb}行{/rb}{rt}い{/rt}った。	학교에 갔다.	fix	normalize
+normalize:ruby-reading	式を{rb}行{/rb}{rt}おこな{/rt}った。	식을 실시했다.	fix	normalize
+normalize:ruby-reading	夢の{rb}架子{/rb}{rt}かこ{/rt}だ。	꿈의 {rb}가자{/rb}{rt}과거{/rt}다.	keep	normalize
+normalize:ruby-reading	{rb}空{/rb}{rt}そら{/rt}くんが来た。	소라 군이 왔다.	fix	normalize
+normalize:ruby-reading	空《そら》くんが来た。	소라 군이 왔다.	fix	normalize
+normalize:ruby-reading	<R さくら>桜</R>さんが来た。	사쿠라 씨가 왔다.	fix	normalize
+normalize:paren-reading	(波(なみ))行こう。	(나미) 가자.	fix	normalize
+normalize:paren-reading	(村人(むらびと))助けて。	(마을사람) 도와줘.	keep	normalize
+normalize:bracket-reading	番号[に]二階です。	has:번호[	keep	normalize
+normalize:bracket-reading	答え[あ]青い鳥です。	대답[아]푸른 새입니다.	keep	normalize
+normalize:bracket-reading	属性[みず]水です。	has:]물입니다	keep	normalize
+normalize:ruby-reading	気の性《せい》だ。	기분 탓이다.	fix	normalize
+normalize:ruby-reading	{rb}空{/rb}{rt}くう{/rt}を切る。	허공을 자른다.	fix	normalize
+normalize:bracket-reading	私は[たなか,2]田中[まこと]誠だ。	나는 타나카 마코토다.	fix	normalize
+normalize:bracket-reading	私は田中[まこと]誠だ。	나는 타나카 마코토다.	fix	normalize
+normalize:ruby-reading	学校へ行《い》った。	학교에 갔다.	keep	normalize
+normalize:paren-reading	音(おと)がした。	소리가 났다.	fix	normalize
+normalize:ruby-reading	光と陰《いん》。	빛과 음.	fix	normalize
+normalize:paren-reading	目（もく）が痛い。	눈이 아프다.	keep	normalize
+normalize:ruby-reading	彼女は笑《わら》った。	그녀는 웃었다.	keep	normalize
+normalize:ruby-reading	笑《わら》うな！	웃지 마!	keep	normalize
+normalize:ruby-reading	彼女は{rb}笑{/rb}{rt}わら{/rt}っている。	그녀는 웃고 있다.	fix	normalize
+normalize:ruby-reading	<R わら>笑</R>うな！	웃지 마!	fix	normalize
+normalize:bracket-reading	彼女は[わら]笑った。	그녀는 웃었다.	fix	normalize
+normalize:html-ruby	<ruby>笑<rt>わら</rt></ruby>った。	웃었다.	keep	normalize
+normalize:ruby-reading	日が陰《かげ》る。	날이 흐려진다.	keep	normalize
+normalize:ruby-reading	敵を降《くだ》した。	적을 끌어 내렸다.	keep	normalize
+normalize:ruby-reading	目が翳《かげ》る。	눈이 어두워진다.	keep	normalize
+normalize:ruby-reading	朝ご飯を食《た》べる。	아침 밥을 먹는다.	keep	normalize
+normalize:ruby-reading	{rb}美{/rb}{rt}うつく{/rt}しい花だ。	아름다운 꽃이다.	fix	normalize
+normalize:ruby-reading	人気《ひとけ》のない道で人気《にんき》の歌手に会った。	인적 없는 길에서 인기의 가수를 만났다.	keep	normalize
+normalize:ruby-reading	生物《なまもの》がある。生物の授業だ。	has:생물의 수업이다.	keep	normalize
+normalize:ruby-reading	上手《かみて》から上手《じょうず》な人が出た。	has:능숙한 사람이 나왔다.	keep	normalize
+normalize:ruby-reading	縁《ふち》に座り、縁《えん》を感じた。	has:인연을 느꼈다.	keep	normalize
+normalize:paren-reading	方(かた)が来た。	분이 왔다.	fix	normalize
+normalize:paren-reading	一日(ついたち)に会いましょう。	1일에 만납시다.	fix	normalize
+normalize:ruby-reading	一日《いちにち》に会いましょう。	하루에 만납시다.	keep	normalize
+normalize:ruby-reading	十分《じゅっぷん》に会う。	10분에 만난다.	fix	normalize
+normalize:ruby-reading	{rb}表{/rb}{rt}ひょう{/rt}にまとめる。	표에 정리한다.	fix	normalize
+normalize:ruby-reading	三{rb}日{/rb}{rt}にち{/rt}後に会おう。	3일 후에 만나자.	fix	normalize
+normalize:ruby-reading	世の{rb}理{/rb}{rt}ことわり{/rt}に背く。	세상의 이치를 거역한다.	fix	normalize
+normalize:ruby-reading	角《すみ》に置く。	구석에 둔다.	fix	normalize
+normalize:ruby-reading	仏《ぶつ》の教え。	부처의 가르침.	keep	normalize
+normalize:ruby-reading	下手《したて》に出る。	저자세로 나온다.	keep	normalize
+normalize:paren-reading	(三弦(みつる))食べましたっす。	(미츠루) 먹었어요.	keep	normalize
+normalize:paren-reading	(サボ子(こ))あら。	(사보자) 어머나.	keep	normalize
+normalize:ruby-reading	今日《こんにち》は平和な時代だ。	오늘은 평화로운 시대다.	keep	normalize
+normalize:ruby-reading	今日《こんにち》は！	오늘은!	keep	normalize
+normalize:ruby-reading	{rb}今日{/rb}{rt}こんにち{/rt}は平和な時代だ。	오늘은 평화로운 시대다.	fix	normalize
+normalize:ruby-reading	殿《との》、お待ちください。	주군, 기다려 주세요.	keep	normalize
+normalize:ruby-reading	{rb}殿{/rb}{rt}との{/rt}が来た。	주군이 왔다.	fix	normalize
+normalize:ruby-reading	力《ちから》さんが来た。	치카라 씨가 왔다.	keep	normalize
+normalize:ruby-reading	力《ちから》は笑った。	치카라는 웃었다.	keep	normalize
+normalize:ruby-reading	実《みのる》くんが来た。	미노루 군이 왔다.	keep	normalize
+normalize:ruby-reading	実《まこと》くんが来た。	마코토 군이 왔다.	fix	normalize
+normalize:ruby-reading	明《あきら》くんが来た。	아키라 군이 왔다.	fix	normalize
+normalize:ruby-reading	５日《いつか》さんが来た。	5일 씨가 왔다.	keep	normalize
+normalize:ruby-reading	髪が{rb}絡{/rb}{rt}から{/rt}んだ。	머리카락이 얽혔다.	fix	normalize
+normalize:ruby-reading	髪が絡《から》んだ。	머리카락이 얽혔다.	keep	normalize
+normalize:ruby-reading	外《がい》がある。	밖이 있다.	keep	normalize
+normalize:ruby-reading	角《つの》がある。	뿔이 있다.	fix	normalize
+normalize:ruby-reading	十分《じゅっぷん》に着く。	10분에 도착한다.	fix	normalize
+normalize:ruby-reading	昔{rb}話{/rb}{rt}ばなし{/rt}だ。	옛날이야기다.	fix	normalize
+normalize:ruby-reading	空間に捻《ねじ》れが生じた。	공간에 뒤틀림이 생겼다.	keep	normalize
+normalize:ruby-reading	空間に{rb}捻{/rb}{rt}ねじ{/rt}れが生じた。	공간에 뒤틀림이 생겼다.	fix	normalize
+normalize:ruby-reading	首に<R ねじ>捻</R>れがある。	목에 뒤틀림이 있다.	fix	normalize
+normalize:ruby-reading	{rb}恐{/rb}{rt}おそ{/rt}れた。	무서워했다.	fix	normalize
+normalize:ruby-reading	金を{rb}払{/rb}{rt}はら{/rt}った。	돈을 지불했다.	fix	normalize
+normalize:ruby-reading	道に{rb}迷{/rb}{rt}まよ{/rt}った。	길을 잃었다.	fix	normalize
+normalize:ruby-reading	その[はら]払った金だ。	그 지불한 돈이다.	fix	normalize
+normalize:ruby-reading	{rb}目指{/rb}{rt}めざ{/rt}した場所だ。	목표로 한 장소다.	fix	normalize
+normalize:ruby-reading	{rb}縁{/rb}{rt}ふち{/rt}が欠けた。	가장자리가 빠졌다.	fix	normalize
+normalize:ruby-reading	行くんが一番早い。	가는 것이 제일 빠르다.	keep	normalize
+normalize:ruby-reading	聞くんがいいと思う。	묻는 것이 좋다고 생각한다.	keep	normalize

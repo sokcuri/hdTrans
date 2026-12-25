@@ -137,6 +137,8 @@ private:
     std::vector<uint32_t> lengths_;
     uint32_t otherLengths_ = 0;
     void NoteKey(std::string_view key);
+    // The entries of key here or in the nearest index below that has it, null for none.
+    const std::vector<const UserEntry*>* ListOf(std::string_view key) const;
     uint32_t LengthsFrom(char32_t first) const;
     std::vector<const UserEntry*> honorifics_;
 };

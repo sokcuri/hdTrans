@@ -41,7 +41,7 @@
 `cmake/builtin_tables.cmake`가 이 파일들을 C++ 소스로 바꿔 라이브러리에 넣으므로, 표를 고칠 때는
 TSV만 고칩니다. `extra/kanji_on.tsv`(한자의 첫 음독, Unihan에서 `tools/kanji-on.py`)와
 `extra/name_heads.tsv`(이름 사전의 이름들이 첫 한자에 주는 읽기, `tools/name-heads.py`)는 한자 하나와 郎으로 된
-이름(LEX-29)을 읽는 표로, 엔진이 파일 이름으로 찾아 읽습니다. 이름 사전을 바꾸면 `tools/name-heads.py`를 다시 돌립니다. `extra/verb_nominals.tsv`는 명사 행의 번역 끝에 오는, 동사를 명사로 만든 말과 그 동사의 표(버림 버리다, LEX-40)로, 사전의 동사 행에서 `tools/verb-nominals.py`가 만듭니다. 사전을 바꾸면 이것도 다시 돌립니다. 내장 표의 행은 모두 같은 파일 번호로 컴파일되므로, 키가 같은 행끼리는 `prio`가 같으면
+이름(LEX-29)을 읽는 표로, 엔진이 파일 이름으로 찾아 읽습니다. `extra/kanji_readings.tsv`(한자의 음과 훈, Unihan의 kJapanese 줄을 뽑은 `tools/unihan-kjapanese.txt`에서 `tools/kanji-readings.py`. `ctest`의 `dicts.kanji-readings`가 둘이 같은지 봅니다)와 `extra/word_readings.tsv`(통째로 읽는 낱말과 한자 표에 없는 읽기, 손으로 적음)는 루비가 바탕의 독음인지 가리는 표(LAY-70)입니다. 이름 사전을 바꾸면 `tools/name-heads.py`를 다시 돌립니다. `extra/verb_nominals.tsv`는 명사 행의 번역 끝에 오는, 동사를 명사로 만든 말과 그 동사의 표(버림 버리다, LEX-40)로, 사전의 동사 행에서 `tools/verb-nominals.py`가 만듭니다. 사전을 바꾸면 이것도 다시 돌립니다. 내장 표의 행은 모두 같은 파일 번호로 컴파일되므로, 키가 같은 행끼리는 `prio`가 같으면
 파일과 상관없이 줄 번호가 작은 행이 이깁니다. 컴파일되지 않는 행이 하나라도 있으면 사전을 불러오지
 못하므로 단위 테스트가 모든 내장 표를 컴파일해 봅니다.
 
@@ -172,7 +172,7 @@ TSV만 고칩니다. `extra/kanji_on.tsv`(한자의 첫 음독, Unihan에서 `to
 
 탭으로 구분하며 따옴표나 이스케이프는 없습니다. 첫 줄(머리줄, 주석 제외)은 열 이름이고, 열은 이름으로 찾으므로
 순서는 자유입니다. `dicts/`의 열 파일은 다음 순서이고, `base.tsv`와 `lexical-benefactive.tsv`는
-`key ko pos sem gram dict rule ctx note id raw prio` 순서입니다.
+`key ko pos sem gram dict rule ctx note id raw prio reading` 순서입니다.
 
 ```
 key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
@@ -195,8 +195,10 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
   해당하지 않습니다. 구(직장 구하기)는 그대로 둡니다. する 앞에서는 `하기`를 떼고 する의 하다와 붙여 씁니다(직장 구한다).
 - 모든 계층에서 `ko`에 가나(장음 부호 ー 포함)나 한자가 있는 행(오보로改, 스ィ르)은 불러오되 `--verify-dicts`가 실패로
   보고, 한국어로 고칩니다. `・`와 다른 문장 부호는 해당하지 않습니다.
+- `reading`: 키의 읽기(히라가나). 키에 한자가 있으면 루비가 이 읽기로 행을 고릅니다(LAY-74). 읽기가 여럿이면 `/`로 잇고(`つかう/やる`),
+  동사와 형용사는 사전형(`あおぐ`)으로 적습니다. `flags`에 `kana`가 있으면 이 읽기도 키가 되므로 그 행에는 `/`를 쓰지 않습니다.
 - `raw`: 원본 사전 레코드(16진수). 읽지 않습니다.
-- `flags`: 공백으로 구분한 `xxx`, `kana`, `hidden`, `replace`, `llm`(효과 없음)
+- `flags`: 공백으로 구분한 `xxx`, `kana`, `hidden`, `replace`, `ruby`(루비가 `reading`대로 읽을 때만 쓰는 행, LAY-74), `llm`(효과 없음)
 
 ## 사용자 사전
 

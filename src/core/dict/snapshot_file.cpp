@@ -35,7 +35,7 @@ using internal::FileStamp;
 using Digest = std::array<std::byte, 32>;
 using Bytes = std::span<const std::byte>;
 constexpr uint32_t kFormatVersion = 1;
-constexpr uint32_t kDataVersion = 4;
+constexpr uint32_t kDataVersion = 5;
 constexpr std::size_t kHeaderSize = 256;
 constexpr std::size_t kDescriptorSize = 64;
 constexpr std::size_t kSegmentSize = 256 * 1024;

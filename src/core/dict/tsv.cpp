@@ -227,6 +227,7 @@ bool SenseReader::Next(Sense& out) {
         s.sem = col[kSem];
         s.gram = col[kGram];
         s.dict = col[kDict];
+        s.read = col[kReading];
         // Of several errors in a row the last one is recorded.
         bool failed = false;
         TsvErrorKind kind = TsvErrorKind::BadNumber;
@@ -240,6 +241,8 @@ bool SenseReader::Next(Sense& out) {
                 s.xxx = true;
             } else if (flag == "kana") {
                 if (col[kReading] != s.key) s.reading = col[kReading];
+            } else if (flag == "ruby") {
+                s.ruby = true;
             } else if (flag == "hidden") {
                 hidden = true;
             } else if (flag == "replace") {

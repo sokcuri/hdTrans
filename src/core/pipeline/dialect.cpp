@@ -3248,6 +3248,9 @@ static bool NominalNga(std::string_view s, size_t pos, Match& m) {
     if (after < s.size() && In(At(s, after).cp, U"えぇ")) return false;
     const std::string_view stem = StemBefore(s, pos);
     if (stem.empty() || !VerbIs(stem)) return false;
+    // the くん of address after a name read by its ruby (空くんが)
+    if (gRuns->rubyName != nullptr && stem.ends_with("く") &&
+        gRuns->rubyName(gRuns->context, stem.substr(0, stem.size() - std::string_view("く").size()))) return false;
     if (WordCovers(s, pos - stem.size(), after)) return false;
     m.group[1] = "の";
     m.end = p;
