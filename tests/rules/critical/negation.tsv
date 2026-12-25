@@ -1,4 +1,4 @@
-# 규칙: MNG-1, MNG-15, MNG-16, GRM-50, GRM-51, GRM-55, GRM-62, LEX-18, MNG-7, MNG-8, MNG-9, GRM-45, GRM-46, GRM-3400, GRM-8100, GRM-8101, GRM-8102, GRM-17
+# 규칙: MNG-1, MNG-15, MNG-16, GRM-50, GRM-51, GRM-55, GRM-62, LEX-18, MNG-7, MNG-8, MNG-9, GRM-45, GRM-46, GRM-3400, GRM-8100, GRM-8101, GRM-8102, GRM-17, GRM-8234, GRM-8236
 rule	input	expected	kind	layer
 verb:synthetic-causative-potential	これ以上 続けさせられないってさ｡	has:계속하게 할 수 없	fix	analysis
 verb:synthetic-causative-potential	命令には従わせられないらしいぜ？	has:따르게 할 수 없	fix	analysis
@@ -164,3 +164,24 @@ cx:predicate-tag:40	なかなか終わりそうじゃない	has:것 같지 않	k
 cx:predicate-tag:40	彼も元気そうじゃない	has:보이지 않	keep	rewrites
 cx:predicate-tag:40	「楽しそうじゃない」と彼は言った	has:듯하지 않	keep	rewrites
 cx:predicate-tag:42	どうしようじゃない	lacks:하자고	keep	rewrites
+normalize:kansai-chau-noun	行くんちゃう？	has:아니야	fix	normalize
+normalize:kansai-chau-noun	仕事ちゃうん？	has:아닌	fix	normalize
+normalize:kansai-chau-noun	私寝ちゃうから。	lacks:아니	keep	normalize
+normalize:kansai-hen-soya	何もせぇへん。	has:않	fix	normalize
+normalize:kansai-hen-soya	何かへんだよ。	lacks:없	fix	normalize
+normalize:kansai-hen-soya	夫婦は別れへん。	has:않	keep	normalize
+normalize:kansai-chau-noun	いいんちゃうと思う。	lacks:않다고	fix	normalize
+normalize:kansai-hen-soya	二つに分かれへん。	lacks:모	keep	normalize
+normalize:kansai-chau-noun	ブチギレちゃうから。	lacks:아니	keep	normalize
+normalize:kansai-chau-noun	バックレちゃうの？	lacks:아닌	keep	normalize
+normalize:kansai-chau-noun	取決ちゃうの？	lacks:아닌	keep	normalize
+normalize:kansai-chau-noun	いけたんちゃう？	lacks:안 된	fix	rewrites
+normalize:kansai-chau-noun	まだいけるんちゃうか。	lacks:안 되	fix	rewrites
+normalize:kansai-chau-noun	行けたんちゃう？	has:갈 수 있던 거 아니야	fix	normalize
+normalize:kansai-chau-noun	勝てたんちゃうか。	has:이길 수 있던 거 아닌가	fix	normalize
+normalize:kansai-chau-noun	できなかったんちゃう？	has:없었던 거 아니야	keep	normalize
+cx:positive-ike:10	いけたんじゃないの？	lacks:안 된	fix	rewrites
+cx:positive-ike:10	ここから駅までいけるんだ。	lacks:안 되	fix	rewrites
+cx:positive-ike:10	いけるんですか？	lacks:안 	fix	rewrites
+cx:positive-ike:10	いけないんじゃない？	has:안 되	keep	rewrites
+cx:positive-ike:10	それはいけんよ。	has:안 돼	keep	rewrites

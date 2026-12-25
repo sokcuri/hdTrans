@@ -1,0 +1,29 @@
+# 규칙: GRM-8230
+rule	input	expected	kind	layer
+normalize:kansai-burn	ひどいやけどだった。	심한 화상이었다.	fix	normalize
+normalize:kansai-burn	軽いやけどで済んだ。	가벼운 화상으로 끝났다.	fix	normalize
+normalize:kansai-burn	低温やけどに注意してください。	저온 화상에 주의해 주세요.	fix	normalize
+normalize:kansai-burn	熱いやけどの治療をした。	뜨거운 화상 치료를 했다.	fix	normalize
+normalize:kansai-burn	赤いやけどの跡がある。	붉은 화상의 자취가 있다.	fix	normalize
+normalize:kansai-burn	深いやけどですね。	깊은 화상이군요.	fix	normalize
+normalize:kansai-burn	小さいやけどができた。	작은 화상이 생겼다.	fix	normalize
+normalize:kansai-burn	やけどした手が痛い。	화상 한 손이 아프다.	keep	normalize
+normalize:kansai-burn	手にやけどを負った。	손에 화상을 입었다.	keep	normalize
+normalize:kansai-burn	やけどしないように気をつけて。	화상 하지 않도록 조심해.	keep	normalize
+normalize:kansai-burn	熱湯でやけどした。	열탕에서 화상 했다.	keep	normalize
+normalize:kansai-burn	やけどは治った。	화상은 나았다.	keep	normalize
+normalize:kansai-burn	雨やけど行く。	비이지만 간다.	keep	normalize
+normalize:kansai-burn	火遊びするとやけどするぞ。	불장난하면 화상 하겠어.	keep	normalize
+normalize:kansai-burn	やけに静かだ。	유난히 조용하다.	keep	normalize
+normalize:kansai-burn	高いやけど買う。	비싸지만 산다.	keep	normalize
+normalize:kansai-burn	得意な科目は化学やけど、苦手や。	자신 있는 과목은 화학이지만, 서툴러.	fix	normalize
+normalize:kansai-burn	お風呂は低温やけど、気持ちいい。	목욕은 저온이지만, 기분 좋다.	fix	normalize
+normalize:kansai-burn	低温やけどになった。	저온 화상이 되었다.	fix	normalize
+normalize:kansai-burn	雨やけどのんびり行く。	비이지만 한가로이 간다.	keep	normalize
+normalize:kansai-burn	寒いやけどがまんする。	추워지만 참는다.	keep	normalize
+normalize:kansai-burn	仕事やけどのぞいてみる。	일이지만 들여다 본다.	keep	normalize
+normalize:kansai-burn	安いやけどでかい。	싸지만 크다.	keep	normalize
+normalize:kansai-burn	はなのやけどが痛い。	has:화상	keep	normalize
+normalize:kansai-burn	はなのやけど。	has:화상	keep	normalize
+normalize:kansai-burn	顔のやけどが痛い。	얼굴의 화상이 아프다.	keep	normalize
+normalize:kansai-burn	おおやけどを負った。	has:화상	keep	normalize

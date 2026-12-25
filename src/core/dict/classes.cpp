@@ -210,4 +210,20 @@ std::size_t EndsWithMember(ClassId set, std::string_view s) {
     return set.data != nullptr ? internal::MemberAtEnd(*set.data, s) : 0;
 }
 
+ClassHit MemberAtStart(ClassId set, std::string_view s) {
+    const auto members = ClassMembers(set);
+    for (std::size_t k = 0; k < members.size(); k++) {
+        if (s.starts_with(members[k])) return {members[k].size(), ClassNotes(set)[k]};
+    }
+    return {};
+}
+
+ClassHit MemberAtEnd(ClassId set, std::string_view s) {
+    const auto members = ClassMembers(set);
+    for (std::size_t k = 0; k < members.size(); k++) {
+        if (s.ends_with(members[k])) return {members[k].size(), ClassNotes(set)[k]};
+    }
+    return {};
+}
+
 }  // namespace hdTrans::dict

@@ -30,3 +30,4 @@ cx:go-not-say:20	上手くいった。	잘 되었다.	fix	rewrites
 cx:go-not-say:20	上手くいって良かった。	잘 되어서 다행이다.	fix	rewrites
 cx:go-not-say:20	上手くいけばいいけど。	!rule:cx:go-not-say:20	keep	rewrites
 cx:go-not-say:20	上手く言えない。	잘 말할 수 없다.	keep	rewrites
+cx:positive-ike:10	いけるんなら行く。	갈 수 있다면 간다.	fix	rewrites

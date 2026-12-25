@@ -4328,6 +4328,8 @@ std::string RewriteKansaiNegativeKana(std::string_view text, const LineContext& 
         if (rs[h - 1] == U'ま' || head.ends_with("ここら") || head.ends_with("そこら") || head.ends_with("どこら")) continue;
         // The へんな of 変な before a noun in kanji or katakana (またへんな奴).
         if (h + 3 < rs.size() && rs[h + 2] == U'な' && (IsKanjiRune(rs[h + 3]) || IsKatakanaRune(rs[h + 3]))) continue;
+        // The へんだ of 変だ (またへんだ): だ or です never follows the negative, but だけ, だろ and でしょ do (見せへんだけ).
+        if (dict::MemberAtStart(HDTRANS_CLASS("dialect.after-hen-word"), std::string_view(s).substr(byte[h + 2])).note == "word") continue;
         size_t hs = h;
         while (hs > 0 && h - hs < 12 && IsHiraganaRune(rs[hs - 1])) hs--;
         if (hs == h) continue;

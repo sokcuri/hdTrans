@@ -1,0 +1,42 @@
+# 규칙: GRM-8232
+rule	input	expected	kind	layer
+normalize:kansai-explaining-ya	さっき話し合ったんやけど…。	조금 전 서로 이야기했는데….	fix	normalize
+normalize:kansai-explaining-ya	みんなやってたんやから。	모두 하고 있었으니까.	fix	normalize
+normalize:kansai-explaining-ya	遠いんやけど、大丈夫？	먼데, 괜찮아?	fix	normalize
+normalize:kansai-explaining-ya	働いてんのやったら言うてくれ。	일하고 있다면 말해 줘.	fix	normalize
+normalize:kansai-explaining-ya	知ってんのやったら教えて。	알고 있다면 가르쳐 줘.	fix	normalize
+normalize:kansai-explaining-ya	時間があるんやったら手伝って。	시간이 있다면 도와줘.	fix	normalize
+normalize:kansai-explaining-ya	もう決まってるんやったら、しゃあない。	이제 정해져 있다면, 어쩔 수 없다.	fix	normalize
+normalize:kansai-explaining-ya	できひんのやったら帰れ。	할 수 없으면 돌아가라.	fix	normalize
+normalize:kansai-explaining-ya	困ってるんやけど。	곤란한데.	fix	normalize
+normalize:kansai-explaining-ya	どんな人なんやったっけ？	어떤 사람이었지?	fix	normalize
+normalize:kansai-explaining-ya	私のやったことです。	제가 한 것입니다.	keep	normalize
+normalize:kansai-explaining-ya	こういうのやったことない。	이런 것 한 적 없다.	keep	normalize
+normalize:kansai-explaining-ya	古いのやったらあげる。	낡은 것 하면 준다.	keep	normalize
+normalize:kansai-explaining-ya	みんなやってる。	모두 하고 있다.	keep	normalize
+normalize:kansai-explaining-ya	うどんやそばを食べる。	우동이나 메밀국수를 먹는다.	keep	normalize
+normalize:kansai-explaining-ya	だんだんやせてきた。	점점 말라 왔다.	keep	normalize
+normalize:kansai-explaining-ya	書くんや。	쓰는 거야.	keep	normalize
+normalize:kansai-explaining-ya	昨日行ったんやろ？	어제 간 거지?	keep	normalize
+normalize:kansai-explaining-ya	嫌なんやったら貸すな。	싫으면 빌려 주지 마.	fix	normalize
+normalize:kansai-explaining-ya	どこに置いたんやったっけ？	어디에 둔 거지?	fix	normalize
+normalize:kansai-explaining-ya	学生なんやったら安い。	학생이라면 싸다.	fix	normalize
+normalize:kansai-explaining-ya	らいねんやったらどう？	내년 하면 어때?	keep	normalize
+normalize:kansai-explaining-ya	らいねんやから。	내년이니까.	keep	normalize
+normalize:kansai-explaining-ya	らいねんやって。	has:내년	keep	normalize
+normalize:kansai-explaining-ya	さらいねんやったらどう？	내후년 하면 어때?	keep	normalize
+normalize:kansai-explaining-ya	まいねんやったから覚えた。	lacks:매였	keep	normalize
+normalize:kansai-explaining-ya	ゆきたんやったらどう？	유키짱 하면 어때?	keep	normalize
+normalize:kansai-explaining-ya	じゅうなんやったらどう？	lacks:라면	keep	normalize
+normalize:kansai-explaining-ya	ふどうさんやから	부동산 소개소에서	keep	normalize
+normalize:kansai-explaining-ya	行くんやったらいいと思う。	lacks:좋은다	keep	normalize
+normalize:kansai-explaining-ya	そうなんやったら行く。	그러면 간다.	fix	normalize
+normalize:kansai-explaining-ya	こくいんやったらどう？	lacks:라면	keep	normalize
+normalize:kansai-explaining-ya	部屋が騒がしいんやけど。	방이 소란스러운데.	fix	normalize
+normalize:kansai-explaining-ya	食べちゃったんやったら仕方ない。	먹어버렸다면 어쩔 수 없다.	fix	normalize
+dict:colloquial-endings:26	食べちゃったんだったら、いいよ。	먹어버렸다면, 좋아.	fix	lookup
+dict:colloquial-endings:27	笑っちゃったんなら負け。	웃어버렸다면 패배.	fix	lookup
+dict:colloquial-endings:28	来ちゃったんだったら入って。	와버렸다면 들어가.	fix	lookup
+dict:colloquial-endings:29	来ちゃったんなら仕方ない。	와버렸다면 어쩔 수 없다.	fix	lookup
+dict:jisjk:373790	ウソついちゃったんだったら謝って。	거짓말 해버렸다면 사과해.	fix	local
+dict:jisjk:346453	ついて議論を深めていくべきだ。	has:대해 논의	keep	local

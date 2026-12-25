@@ -1245,8 +1245,8 @@ cx:adjective-neighbours:20		&&8 F+0== "selected" F+1== "selected" ||2 P+0== "7" 
 cx:adjectival-ni:10		&&7 F+0== "selected" F+1== "selected" P+0== "1" F+0== "adjectival" S+1== "に" D+1== "에" F+1!= "fixed"	take-target@+1 "하게"	
 //= geot-before-mitai	after HanBeforeNa 30	An ending in 던 before a みたい read as an adjective (%) takes the noun 것: 来てたみたい 오고 있었던 것 같다.
 cx:geot-before-mitai:10		&&4 D+0== "L%" F+0== "mitai-like" ||2 P-1== "4" P-1== "7" Y-1== "R던"	replace-ending-tail@-1 "던" "던 것"	来てたみたいだ 오고 있었던 것 같다
-//= positive-ike	after HanBeforeNa 40	The いけ read 안 되다 is 갈 수 있다 (いける, いけそう), unless a negative follows it: an ending, or the next word after no ending, that starts with one of ending.negative-start (いけない, いけません).
-cx:positive-ike:10		&&4 S+0== "いけ" D+0== "L안" !1 U+0== @Lending.negative-start ||2 U+0!= "" !1 S+1== @Lending.negative-start	select-target "L갈 수"	まだいける 아직 갈 수 있다
+//= positive-ike	after HanBeforeNa 40	The いけ read 안 되다 is 갈 수 있다 (いける, いけそう), unless a negative follows it: an ending, or the next word after no ending, that starts with one of ending.negative-start (いけない, いけません), which the ん after いける and いけた is not (いけるんだ, いけたんじゃない？).
+cx:positive-ike:10		&&4 S+0== "いけ" D+0== "L안" ||3 !1 U+0== @Lending.negative-start I+0== "Lいける" I+0== "Lいけた" ||2 U+0!= "" !1 S+1== @Lending.negative-start	select-target "L갈 수"	まだいける 아직 갈 수 있다
 //= copula-de-aru	after HanBeforeNa 50	The であ that a place before it read 에서 만나다 is 에서 있다, what happened there, when its attributive modifies a noun of an event (a verbal noun or one of noun.event), and the copula 이다 after a word that is no partner of meeting (word.meet-partner).
 cx:copula-de-aru:10		&&5 S+0== "であ" F-1== "exists" L+0== "L에서 만나" Y+0== "8" >0 &&4 F+0!= "conjugating" F+0== "selected" P+0== "1" ||2 G+0== "Hd" S+0== @Rnoun.event F+0!= "conjugating"	select-lemma "에서 있다"	海外であった事件 해외에서 있던 사건
 cx:copula-de-aru:20		&&4 S+0== "であ" F-1== "exists" L+0== "L에서 만나" S-1!= @word.meet-partner	select-lemma "이다"	その子であった 그 아이였다
