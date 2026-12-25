@@ -14,6 +14,7 @@ a title made of a coined word or a set phrase, and wrong for everything else (sp
 ```sh
 tools/shadow-rows.py build/mac/hdtrans dicts $HDTRANS_WORK/shadow/rows.tsv
 tools/shadow-rows.py build/mac/hdtrans dicts $HDTRANS_WORK/shadow/proper.tsv --proper --text "$HDTRANS_CORPUS"
+tools/shadow-rows.py build/mac/hdtrans dicts $HDTRANS_WORK/shadow/alias.tsv --alias --text "$HDTRANS_CORPUS"
 ```
 
 - The default checks `names.*.tsv` in the frame `{}だった。`. `--files` picks other files
@@ -29,6 +30,12 @@ tools/shadow-rows.py build/mac/hdtrans dicts $HDTRANS_WORK/shadow/proper.tsv --p
   joined (学園前). A frame says little there, since a place name reads differently without its row
   too; add `--text FILE` with running text (the corpus, a work) to rank the rows by the lines
   they change, and judge them by those lines.
+- `--alias` checks the name rows whose target is no reading of the key (spec LEX-8300, LEX-8301):
+  a nickname, title or epithet given the name of the one it stands for (非常食, 海賊女帝), or more name than the key holds
+  (最優秀選手賞 메이저 리그 베이스볼 최우수 선수상). Without `--text` the last column is the kind. `added`
+  rows are cut to the part that reads the key. `words` and `shared` rows are judged one by one.
+  Most `other` rows are right (rare and foreign readings, localized names), so judge those only
+  with `--text`, by the lines they change.
 
 ## Judge
 
@@ -43,6 +50,10 @@ person-like:
   Korean (LEX-4).
 
 ## Apply
+
+An alias row whose key is a word the dictionary lacks needs a row in `dicts/words.tsv`; when that row
+would cut longer words (東北部|隊), keep the name row and correct its target.
+Run `tools/name-kana.py` and `tools/name-heads.py` after changing name rows.
 
 Delete or rewrite the rows by `id` and key, add a few fix and keep cases
 (`tests/rules/cases/names-shadow-phrases.tsv`), run `tools/gate.sh`, and compare the corpus,

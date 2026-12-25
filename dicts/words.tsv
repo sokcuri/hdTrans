@@ -28972,3 +28972,20 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 わりかし	꽤	N311			GN			LEX-8160				w:43008
 鉢置	하치오키	N130	QCTVPl		GN			LEX-8161				w:43009
 ほとばしり	분출	N110			GN			LEX-8160				w:43011
+非常食	비상식량	N110			GN			LEX-8300				w:44000
+国防総省	국방부	N110	VPlVGt		GN			LEX-8300				w:44001
+三文字	세 글자	N110			GN			LEX-8300				w:44002
+滝壺	용소	N110	VPl		GN			LEX-8300				w:44003
+熊出没	곰 출몰	N110			GN			LEX-8300				w:44004
+桟敷席	관람석	N110	VPl		GN			LEX-8300				w:44005
+軍事境界線	군사 분계선	N110	VPl		GN			LEX-8300				w:44006
+国母	국모	N110	VHn		GN			LEX-8300				w:44007
+グミ	구미	N110	VFd		GN			LEX-8300				w:44008
+バンジー	번지	N110			GN			LEX-8300				w:44009
+リフ	리프	N110			GN			LEX-8300				w:44010
+プラトー	플래토	N110			GN			LEX-8300				w:44011
+非常食品	비상 식품	N110	VFd		GN			LEX-8300				w:44012
+非常食料	비상 식량	N110	VFd		GN			LEX-8300				w:44013
+非常食料品	비상 식료품	N110	VFd		GN			LEX-8300				w:44014
+非常食器	비상 식기	N110	VCk		GN			LEX-8300				w:44015
+国母	고쿠보	N130	QPNVHn	Wa	GN	20100	||2 A+1== "UQf" &&2 G+0== "Hz" S+1== "、"	LEX-8300				w:44016
