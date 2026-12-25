@@ -1,6 +1,6 @@
 # 규칙: LEX-4825, GRM-3870
 rule	input	expected	kind	layer
-sound:phrase-clause-end	「そ、そんなこと……ない、よ？」	「그, 그런 일……없어?」	fix	sound
+sound:phrase-clause-end	「そ、そんなこと……ない、よ？」	「그, 그런 일……없는데?」	fix	sound
 sound:phrase-clause-end	こなつ…いい、の？	코나츠…괜찮아?	fix	sound
 sound:phrase-clause-end	ん、ぁ…はい、ご主人、さまぁ。	응, 아…네, 주인님~.	fix	sound
 sound:phrase-clause-end	先に…行く、ね	먼저…갈게	fix	sound

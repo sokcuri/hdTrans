@@ -20,7 +20,7 @@ cx:colloc-noun-verb:110	今日は気にする必要はない。	has:신경 쓸 �
 cx:colloc-noun-verb:110	彼は気を失った。	has:정신을 잃었다	keep	rewrites
 cx:colloc-noun-verb:110	彼は気にしないで先に行った。	has:신경 쓰지 말고	keep	rewrites
 cx:colloc-noun-verb:110	彼は気が変わった。	has:마음이 바뀌었다	keep	rewrites
-cx:colloc-noun-verb:110	そりゃまあ、悪い気はしないよ？	has:기분은 나쁘지 않아	keep	rewrites
+cx:colloc-noun-verb:110	そりゃまあ、悪い気はしないよ？	has:기분은 나쁘지 않는데?	keep	rewrites
 cx:colloc-noun-verb:120	止めるどころか触れる気すらしなかった。	has:생각조차 들지 않았다	fix	rewrites
 cx:colloc-noun-verb:120	さっきから特に何か起こる予感もしない。	has:예감도 들지 않는다	fix	rewrites
 cx:colloc-noun-verb:120	単体では勝てる気さえしない。	has:생각마저 들지 않는다	fix	rewrites

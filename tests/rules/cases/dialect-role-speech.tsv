@@ -92,13 +92,13 @@ normalize:western-no-end	私は前に一緒に訓練したことがあるんよ	
 normalize:western-no-end	私にはそれがないんよ	has:없어	fix	normalize
 normalize:western-no-end	誰が守るんよ	has:지키는 거야	fix	normalize
 normalize:western-no-end	見たんよ。	has:봤어	fix	normalize
-normalize:western-no-end	「うち、改陽炎型になったんよ？」	has:됐어	fix	normalize
+normalize:western-no-end	「うち、改陽炎型になったんよ？」	has:됐는데?	fix	normalize
 normalize:western-no-end	あたしらしか勝たんよ。	has:이기지 않아	keep	normalize
 normalize:western-no-end	待たんね。	has:기다리지 않아	keep	normalize
 normalize:kansai-mau	ボール半分になってまうやんか！	has:되어버리잖아	fix	normalize
 normalize:kansai-mau	すぐ気付かれてまうんよ	has:들켜버려	fix	normalize
-normalize:kansai-mau	どっちつかずになってまうよ？	has:애매해져버려	fix	normalize
-normalize:kansai-mau	被害が出てまうよ？	has:나와버려	fix	normalize
+normalize:kansai-mau	どっちつかずになってまうよ？	has:애매해져버리는데?	fix	normalize
+normalize:kansai-mau	被害が出てまうよ？	has:나와버리는데?	fix	normalize
 normalize:kansai-mau	あの膜張ってまうやんけ。	has:펴버리잖아	fix	normalize
 normalize:kansai-mau	来てまったな。	has:와버렸	fix	normalize
 normalize:character-tic	みんなのよさを知る。	lacks:모두의 거	keep	normalize

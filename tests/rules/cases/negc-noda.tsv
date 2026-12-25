@@ -11,7 +11,7 @@ cx:neg-clause-noda:10	お金がなかったので、帰った。	has:없었기 �
 cx:neg-clause-noda:10	こんなに暑いのでは仕事にならない	!rule:cx:neg-clause-noda:10	keep	rewrites
 cx:neg-clause-noda:20	「わたし、何かしてほしくて看病したんじゃないよ」	has:간병한 게 아니야	fix	rewrites
 cx:neg-clause-noda:20	コンテストで勝つために依頼を受けたんじゃないよ	has:받은 게 아니야	fix	rewrites
-cx:neg-clause-noda:20	あ、悪い意味で言ったんじゃないよ？	has:말한 게 아니야	fix	rewrites
+cx:neg-clause-noda:20	あ、悪い意味で言ったんじゃないよ？	has:말한 게 아닌데?	fix	rewrites
 cx:neg-clause-noda:20	惡い意味で言ったんじゃないよ。そんなに怒るなよ。	has:말한 게 아니야	fix	rewrites
 cx:neg-clause-noda:20	そんなマジな意味で言ったんじゃないですよ。	has:말한 게 아니에요	fix	rewrites
 cx:neg-clause-noda:20	今はそういう話をしにきたんじゃないから、	has:온 게 아니니까	fix	rewrites

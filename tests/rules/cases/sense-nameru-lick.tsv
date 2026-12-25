@@ -16,7 +16,7 @@ cx:cue-sense:105	あいつになめられた。	저 녀석에게 얕봐졌다.	k
 cx:cue-sense:105	俺をなめるなよ。	나를 얕보지 마.	keep	rewrites
 cx:cue-sense:105	なめんな！	얕보지 마!	keep	rewrites
 cx:cue-sense:105	くっそ、あいつ……なめやがって	젠장, 저 녀석……얕보다니	keep	rewrites
-rewrite:passive	あの子達のことを舐めていると痛い目に遭うわよ？	그 아이들을 얕보고 있으면 아픈 변을 당할 거야?	keep	rewrites
+rewrite:passive	あの子達のことを舐めていると痛い目に遭うわよ？	그 아이들을 얕보고 있으면 아픈 변을 당할 건데?	keep	rewrites
 rewrite:passive	犬に顔を舐められた。	개가 얼굴을 핥았다.	keep	rewrites
 rewrite:passive	舐められてたまるか。	얕보일 수는 없다.	keep	rewrites
 rewrite:passive	舐められたもんだな。	얕보인 것이네.	keep	rewrites

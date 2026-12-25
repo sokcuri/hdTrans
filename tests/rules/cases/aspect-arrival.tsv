@@ -7,7 +7,7 @@ rewrite:result-state	放課後の演説を終えて、俺たちは部室に戻�
 rewrite:result-state	3日くらい前にもうこっちの世界に戻って来てたってこと？！	3일 정도 전에 벌써 이쪽의 세계로 돌아와 있었다는 것?!	fix	rewrites
 rewrite:result-state	特に被害があったという報告は入ってきていません。	특히 피해가 있었다는 보고는 들어와 있지 않습니다.	fix	rewrites
 rewrite:result-state	新しい目撃情報が入ってきているのだ。	새로운 목격 정보가 들어와 있다.	fix	rewrites
-rewrite:result-state	手紙…きてるよ？	편지…와 있어?	fix	rewrites
+rewrite:result-state	手紙…きてるよ？	편지…와 있는데?	fix	rewrites
 rewrite:result-state	ああああニュースきてる!!	아아아아 뉴스 와 있어!!	fix	rewrites
 rewrite:result-state	なんか電文みたいのがきてるっぽい？	뭔가 전문같은 것이 와 있는 것 같아?	fix	rewrites
 rewrite:result-state	「応援要請がきている」	「응원 요청이 와 있어」	fix	rewrites

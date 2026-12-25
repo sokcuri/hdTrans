@@ -16,3 +16,26 @@ rewrite:degree-after-number	九十度に曲げる。	90도에 굽힌다.	keep	re
 rewrite:degree-after-number	45度	45도	keep	rewrites
 rewrite:degree-after-number	角度は四十五度だ。	각도는 45도다.	keep	rewrites
 rewrite:degree-after-number	熱が出て、二十度も吐いた。	열이 나, 20번이나 토했다.	keep	rewrites
+rewrite:degree-after-number	最高気温は８度までしか上がらない	has:8도까지	fix	rewrites
+rewrite:degree-after-number	平年より５度ほど高い	has:5도 정도	fix	rewrites
+rewrite:degree-after-number	朝の最低気温７度だったんですけど	has:7도였	fix	rewrites
+rewrite:degree-after-number	札幌は最高気温も０度。	has:0도.	fix	rewrites
+rewrite:degree-after-number	２度から６度。日中の最高気温	has:2도에서 6도	fix	rewrites
+rewrite:degree-after-number	７度前後の所が多いでしょう。	has:7도 전후	fix	rewrites
+rewrite:degree-after-number	東京は８度下がって１４度予想。	has:8도	fix	rewrites
+rewrite:degree-after-number	昨日よりプラス5度	has:5도	fix	rewrites
+rewrite:degree-after-number	角度は5度だ	각도는 5도다	fix	rewrites
+rewrite:degree-after-number	９度の優勝に導き、	has:9번의 우승	keep	rewrites
+rewrite:degree-after-number	プロ入りから５度の手術を乗り越え、	has:5번의 수술	keep	rewrites
+rewrite:degree-after-number	２年ぶり８度目の勝利です。	has:8번째	keep	rewrites
+rewrite:degree-after-number	4年に1度の台湾の統一地方選挙は、	has:한 번의 대만	keep	rewrites
+rewrite:degree-after-number	もう1度高く飛んで	lacks:1도	keep	rewrites
+rewrite:degree-after-number	気温が1度も上がらない	has:한 번도	keep	rewrites
+rewrite:degree-after-number	気温の高い日に3度の食事	has:3번의 식사	keep	rewrites
+rewrite:degree-after-number	２度対戦し２敗。	has:2번	keep	rewrites
+rewrite:degree-after-number	週に2度から3度	lacks:도	keep	rewrites
+rewrite:degree-after-number	月に2度〜3度	lacks:도	keep	rewrites
+rewrite:degree-after-number	2度から3度は会った	lacks:도	keep	rewrites
+rewrite:degree-after-number	1日3度前後	lacks:도	keep	rewrites
+rewrite:degree-after-number	7度前後失敗した	lacks:도	keep	rewrites
+rewrite:degree-after-number	去年と比べると３度から４度ぐらい違うんですね。	has:3도에서 4도	fix	rewrites

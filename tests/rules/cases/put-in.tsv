@@ -1,0 +1,19 @@
+# 규칙: LEX-167
+rule	input	expected	kind	layer
+cx:put-in:10	ちょっと入れてください	잠깐 넣어 주세요	fix	rewrites
+cx:put-in:10	もう入れていいですか？	has:넣어도	fix	rewrites
+cx:put-in:10	一緒に入れるな	함께 넣지 마	fix	rewrites
+cx:put-in:10	ちょっと入れた方が風味がいい	조금 넣은 편이 풍미가 좋다	fix	rewrites
+cx:put-in:10	いつも入れてくれてる	언제나 넣어 주고 있다	fix	rewrites
+cx:put-in:10	寮に入れてもらった	has:기숙사에 넣어	fix	rewrites
+cx:put-in:10	誰でも入れる	누구나 들어갈 수 있다	keep	rewrites
+cx:put-in:10	誰も入れない	아무도 들어갈 수 없다	keep	rewrites
+cx:put-in:10	私もやっと入れてうれしい	has:들어갈 수 있어서	keep	rewrites
+cx:put-in:10	村には入れて、町には入れない	has:들어갈 수 있어,	keep	rewrites
+put-in:2	チームを勢いづけます。	팀을 북돋웁니다.	fix	rewrites
+put-in:3	チームを勢い付けた	팀을 북돋웠다	fix	rewrites
+put-in:2	チームが勢いづいた	lacks:북돋	keep	rewrites
+cx:put-in:10	官邸に入れるようになった	has:들어갈 수 있게	keep	rewrites
+cx:put-in:10	今から入れるところはどこ	has:들어갈 수 있는	keep	rewrites
+cx:put-in:10	ちょっと入れない	has:들어갈 수 없	keep	rewrites
+cx:put-in:10	少し入れなかった	has:들어갈 수 없었	keep	rewrites
