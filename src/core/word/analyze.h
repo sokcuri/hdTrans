@@ -78,6 +78,8 @@ struct Settings {
     bool verse = false;
     // Lines may break in the middle of a sentence: the end of the text ends no sentence.
     bool wrapped = false;
+    // The words beside each break of joined wrapped lines (tokenizer::ControlMarker::lineBreak).
+    std::span<const tokenizer::LineBreak> lineBreaks;
     // Text path: the last character of the line's text before the chunk, white space
     // aside; empty for the first chunk.
     std::string_view before;

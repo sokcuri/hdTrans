@@ -1,0 +1,56 @@
+# 규칙: LAY-14, LAY-57
+rule	input	expected	kind	layer
+wrapped:line-start-join	火事や\n水を持ってこい	lacks:화재나	keep	driver
+wrapped:line-start-join	春や\n桜が咲いた	lacks:봄이나	keep	driver
+wrapped:line-start-join	敵や\n武器を取れ	lacks:적이나	keep	driver
+wrapped:line-start-join	泥棒や\n財布を盗られた	lacks:도둑이나	keep	driver
+wrapped:line-start-join	嘘や\n兄貴が負けるわけない	lacks:거짓말이나	keep	driver
+wrapped:line-start-join	明日や\n明日にしよう	lacks:내일이나	keep	driver
+wrapped:line-start-join	勝負や\n刀を抜け	lacks:승부나	keep	driver
+wrapped:line-start-join	反動も大きい\nといったところでしょうか	lacks:참입니까	keep	driver
+wrapped:line-start-join	どのくらい深いか\nといった質問が出た	lacks:말한	keep	driver
+wrapped:line-start-join	雨か雪か\nといった話だ	lacks:말한	keep	driver
+wrapped:line-start-join	今日は休みや\n明日は学校や	has:휴일이야	keep	driver
+wrapped:line-start-join	アホや\n兄ちゃん、早く	has:바보야	keep	driver
+wrapped:line-start-join	そうや\n俺も行く	has:나도	keep	driver
+wrapped:line-start-join	嫌や\n帰ろう	has:싫어	keep	driver
+wrapped:line-start-join	もうええや\n違う話をしよう	has:돼	keep	driver
+wrapped:line-start-join	それは嘘や\n誰も信じない	has:거짓말이야	keep	driver
+wrapped:line-start-join	なんでや\n先生	has:어째서	keep	driver
+wrapped:line-start-join	各地から多くの声が寄せられている\nということです。	lacks:그렇다고	fix	driver
+wrapped:line-start-join	めまいに伴って起きる\nということが特徴です	lacks:그렇다고	fix	driver
+wrapped:line-start-join	事故に大きく関係している\nということなんです	lacks:그렇다고	fix	driver
+wrapped:line-start-join	しちゃう\nということ	has:그렇다고	keep	driver
+wrapped:line-start-join	明日から始める\nということで	has:그래서	keep	driver
+wrapped:line-start-join	事故が起きている\nということは	has:그 말은	keep	driver
+wrapped:line-start-join	行きますよ\nという話	has:가요	keep	driver
+wrapped:line-start-join	はい\nということで次へ	has:그래서	keep	driver
+wrapped:line-start-join	飲み比べた結果はどちらも冷静\nというわけではない	lacks:그렇다고	fix	driver
+wrapped:line-start-join	およそ９割を占める\nということです。	lacks:그렇다고	fix	driver
+wrapped:line-start-join	偶然の光景が脳裏から離れない\nといいます	has:않는다고	fix	driver
+wrapped:line-start-join	防衛費についても協議する\nとみられます。	has:것으로	fix	driver
+wrapped:line-start-join	抱っこはできない\nということになります	has:없다	keep	driver
+wrapped:line-start-join	とても厳しい\nといわれたら困る	has:어렵다	keep	driver
+wrapped:line-start-join	もう終わりや\n全部終わった	has:끝이야	keep	driver
+wrapped:line-start-join	お前が隊長や\n作戦を立てろ	lacks:대장이나	keep	driver
+wrapped:line-start-join	彼は来る\nといいました	has:온다고	fix	driver
+wrapped:line-start-join	私は田中\nといいますが	has:라고 합니다만	fix	driver
+wrapped:line-start-join	この山は高い\nといえる	has:높다고	fix	driver
+wrapped:line-start-join	彼は来る\nと言いながら	has:온다고	fix	driver
+wrapped:line-start-join	早く治る\nといいな	has:나으면	fix	driver
+wrapped:line-start-join	私は田中\nといいまして、大工です	lacks:하물며	keep	driver
+wrapped:line-start-join	彼は来る\nといいまして	lacks:하물며	keep	driver
+wrapped:line-start-join	もう来ない\nといいながら	lacks:않으면	keep	driver
+wrapped:line-start-join	彼は来る\nといいつつ	lacks:오면	keep	driver
+wrapped:line-start-join	彼は来る\nといいたい	lacks:오면	keep	driver
+wrapped:line-start-join	彼は来る\nといいそうだ	lacks:오면	keep	driver
+wrapped:line-start-join	彼は来る\nといい続けた	lacks:오면	keep	driver
+wrapped:line-start-join	彼は来る\nといい張った	lacks:오면	keep	driver
+wrapped:line-start-join	彼は来る\nといえども	lacks:집	keep	driver
+wrapped:line-start-join	彼は来る\nといえない	lacks:집	keep	driver
+wrapped:line-start-join	彼は来る\nというわけで	has:온다\n	keep	driver
+wrapped:line-start-join	私は田中\nといいな	lacks:도 그렇고	keep	driver
+wrapped:line-start-join	損失は一億円\nとなっています	has:이 되어	fix	driver
+wrapped:line-start-join	彼が来る\nと供述しています	lacks:오면	keep	driver
+wrapped:line-start-join	グループを組んでる\nっていうことですよね	lacks:말하는	keep	driver
+wrapped:line-start-join	とても残念だった\nとみられます	lacks:유감임	keep	driver

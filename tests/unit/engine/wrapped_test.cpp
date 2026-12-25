@@ -146,6 +146,35 @@ HD_TEST(engine_wrapped_split) {
     HD_CHECK(SplitAtBreaks("가야 &#CS한다&#CS.", 2).empty());
     HD_CHECK(SplitAtBreaks("먹었다&#CS", 2).empty());
     HD_CHECK(SplitAtBreaks("&#CS 먹었다", 2).empty());
+    // A break inside a word that leaves a line empty shares the word: its last word, or half of a lone word.
+    const char cut[] = {1};
+    const auto last = SplitAtBreaks("지금 가요&#CS", 2, cut);
+    HD_REQUIRE(last.size() == 2);
+    HD_CHECK_EQ(last[0], "지금");
+    HD_CHECK_EQ(last[1], "가요");
+    const auto half = SplitAtBreaks("모릅니다&#CS", 2, cut);
+    HD_REQUIRE(half.size() == 2);
+    HD_CHECK_EQ(half[0], "모릅");
+    HD_CHECK_EQ(half[1], "니다");
+    const auto first = SplitAtBreaks("&#CS사토 씨가 왔다", 2, cut);
+    HD_REQUIRE(first.size() == 2);
+    HD_CHECK_EQ(first[0], "사토");
+    HD_CHECK_EQ(first[1], "씨가 왔다");
+    HD_CHECK(SplitAtBreaks("&#CS가", 2, cut).empty());
+    // A line of marks alone between two breaks takes the word back.
+    const char both[] = {1, 0};
+    const auto marks = SplitAtBreaks("계속되고 있었는데요&#CS,&#CS왜", 3, both);
+    HD_REQUIRE(marks.size() == 3);
+    HD_CHECK_EQ(marks[0], "계속되고");
+    HD_CHECK_EQ(marks[1], "있었는데요,");
+    // So does a last line of marks, but not one after a break between words.
+    const auto end = SplitAtBreaks("집이 전소되었습니다&#CS.", 2, cut);
+    HD_REQUIRE(end.size() == 2);
+    HD_CHECK_EQ(end[0], "집이");
+    HD_CHECK_EQ(end[1], "전소되었습니다.");
+    const auto whole = SplitAtBreaks("집이 전소되었습니다&#CS.", 2);
+    HD_REQUIRE(whole.size() == 2);
+    HD_CHECK_EQ(whole[1], ".");
 }
 
 // Context lines give their cues and are not returned; nothing is kept from one call to the next.
@@ -236,6 +265,39 @@ output::ResolvedItem Item(std::string surface, std::string code, std::string gat
 }
 
 }  // namespace
+
+// The words of the two lines beside a break, in bytes from it (WordsAt).
+HD_TEST(engine_wrapped_line_words) {
+    using internal::AddWrapEdges;
+    using internal::GoesOn;
+    using internal::WordsAt;
+    using internal::WrapEdges;
+    const auto at = [](output::ResolvedItem it, int offset) {
+        it.offset = offset;
+        it.length = it.keyLength = static_cast<int>(it.surface.size());
+        return it;
+    };
+    WrapEdges when, just;
+    AddWrapEdges({at(Item("時", "110"), 0), at(Item("は", "200"), 3)}, when);
+    AddWrapEdges({at(Item("まるで", "300"), 0), at(Item("夢", "110"), 9)}, just);
+    const tokenizer::LineBreak words = WordsAt("時は", when, "まるで夢", just);
+    HD_REQUIRE(words.before.size() == 2);
+    HD_CHECK_EQ(words.before[0].start, 3);
+    HD_CHECK_EQ(words.before[0].keyEnd, 0);
+    HD_CHECK_EQ(words.before[1].start, 6);
+    HD_REQUIRE(words.after.size() == 2);
+    HD_CHECK_EQ(words.after[0].start, 0);
+    HD_CHECK_EQ(words.after[0].keyEnd, 9);
+    HD_CHECK(words.after[1].content);
+    // None where a mark stands at the break.
+    HD_CHECK(WordsAt("時は。", when, "まるで夢", just).before.empty());
+
+    // A noun and や end a line of the copula as well as one of a list.
+    WrapEdges rain, snow;
+    AddWrapEdges({at(Item("雨", "110"), 0), at(Item("や", "221"), 3)}, rain);
+    AddWrapEdges({at(Item("雪", "110"), 0), at(Item("が", "211"), 3)}, snow);
+    HD_CHECK(!GoesOn("雨や", rain, "雪が降る", snow));
+}
 
 HD_TEST(engine_wrapped_cut_word) {
     using internal::AddWrapEdges;

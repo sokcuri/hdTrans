@@ -218,6 +218,9 @@ public:
     Item* InsertLateCandidate(std::string_view text, int offset, int token, Record* records);
     Item* QueryPrefixTable(std::string_view text, int offset, int token);
     bool MatchDictionary(std::string_view following, std::string_view source, char first, char second);
+    // MatchDictionary; with kLines, rows no longer than lineWord bytes reject nothing (LineWordAt).
+    template <bool kLines>
+    bool MatchRules(std::string_view following, std::string_view source, char first, char second, std::size_t lineWord);
     bool GodanImperative(std::string_view form) const;
     bool VerbFormSpelling(std::string_view form) const;
     // Whether ending starts with the す of a clipped っす that stem, in kana, takes as a verb of the dictionary
@@ -230,7 +233,19 @@ public:
     bool CausativeOfShorter(std::string_view stem) const;
     bool SentenceFinal(std::string_view rest, int token, bool comma) const;
     bool EndingApplies(const Entry& e, std::string_view rest, int token) const;
-    bool CutsWord(std::string_view before, std::string_view ending, std::string_view after) const;
+    // Whether the text of the current token from byte start to byte end, read as one word, crosses a break of
+    // joined lines and starts or ends inside a word that a line beside the break has on its own
+    // (settings.lineBreaks): 時は / まるで holds no はまる. A row of a particle and a verb (gram Pj) may end inside
+    // a word (問題に / ならない, 身支度に / 合わせて) and start inside a compound particle (などに / より), and the
+    // start of an ending is not read; its stem ends at stemEnd.
+    enum class LineCut : uint8_t { Word, Verb, ParticleVerb, Ending };
+    bool CutsLineWord(std::size_t start, std::size_t end, LineCut cut, std::size_t stemEnd = 0) const;
+    // The bytes of the word that the line after a break of joined lines starts with, read alone, where text starts
+    // at that break; 0 elsewhere, and with content for a word that is no BreakWord::content. A validity rule rejects
+    // no ending before the break for a text no longer than that word (燃えていると / この: と before こ; 面白くて /
+    // はまりました).
+    std::size_t LineWordAt(std::string_view text, bool content = false) const;
+    bool CutsWord(std::string_view before, std::string_view ending, std::string_view after, int start) const;
     bool WordAfterAdnominal(std::string_view after) const;
     uint8_t Register(const dict::UserEntry& u) const;
     Record* CreateSyntheticRecord(int token, std::string_view source, bool emptyTarget);

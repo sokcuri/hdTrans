@@ -55,6 +55,24 @@ struct ControlMarker {
     int textLength;
     int markerKind;
     bool inWord = false;  // a break of joined lines that falls inside a word
+    int lineBreak = -1;   // the break of joined lines it marks, an index into word::Settings::lineBreaks
+};
+
+// A word beside a break of joined lines, as its line read alone has it, in bytes from the break: where it
+// starts and where its dictionary key ends. On the line before the break they count backwards.
+struct BreakWord {
+    int start = 0;
+    int keyEnd = 0;
+    bool conjugates = false;  // a verb, an adjective or an adjectival noun
+    bool content = false;     // a noun, or a verb or adjective spelled with a kanji
+    bool sound = false;       // a sound an earlier stage wrote in Korean, up to the first mark
+    bool suru = false;        // a form of する, also a row of one with its auxiliaries (していきます)
+};
+
+// The words on both sides of a break of joined lines, nearest first; empty where a word is read across it.
+struct LineBreak {
+    std::vector<BreakWord> before;
+    std::vector<BreakWord> after;
 };
 
 // A source space left out between two copies of a piece said again (やめて やめて): the token
