@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.9.10](https://github.com/sokcuri/hdTrans/compare/v0.9.9...v0.9.10) (2026-12-25)
+
+
+### Bug Fixes
+
+* **names:** keep a two-kanji surname whole before the word after it ([#983](https://github.com/sokcuri/hdTrans/issues/983)) ([a1b5f8a](https://github.com/sokcuri/hdTrans/commit/a1b5f8aeb66581c2ccadfae83f612a11aff6e757))
+* **names:** read caption speaker labels as names and start the speech after them ([#979](https://github.com/sokcuri/hdTrans/issues/979)) ([47169b1](https://github.com/sokcuri/hdTrans/commit/47169b1691b46a86c3d6c6d111a6bc6ff34926ac))
+* **names:** read nicknames and titles in the name layer by what the key says ([#977](https://github.com/sokcuri/hdTrans/issues/977)) ([f77f5fd](https://github.com/sokcuri/hdTrans/commit/f77f5fdce499773f25c122f6c78f3ad2bbc77188))
+* **pipeline:** keep long runs of rare kana from taking minutes ([#981](https://github.com/sokcuri/hdTrans/issues/981)) ([5476b16](https://github.com/sokcuri/hdTrans/commit/5476b16e75b0f4df2140a6e273de4ab54d383f37))
+* **register:** keep one polite level through a quoted sentence ([#984](https://github.com/sokcuri/hdTrans/issues/984)) ([3e19117](https://github.com/sokcuri/hdTrans/commit/3e19117b91349940ffafdba30b23484abc6e0c21))
+* **release:** faster translation, reported word fixes, stretched words and steadier speech level ([5f6a886](https://github.com/sokcuri/hdTrans/commit/5f6a8860efd315879f0af7dece4aa0b03859b6c8))
+* **rules:** write the Korean of a verb only on a word that conjugates ([#980](https://github.com/sokcuri/hdTrans/issues/980)) ([8accee1](https://github.com/sokcuri/hdTrans/commit/8accee1e3ea220c18b379e7ee258a0bafd3a82ff))
+* **sound:** read stretched, clipped and paused kana words as the word ([#985](https://github.com/sokcuri/hdTrans/issues/985)) ([f3b14ea](https://github.com/sokcuri/hdTrans/commit/f3b14ea787c459326acc291fba3aa9d4530e6ddd))
+* **words:** read ten words by the sense their context gives ([#982](https://github.com/sokcuri/hdTrans/issues/982)) ([fcc735b](https://github.com/sokcuri/hdTrans/commit/fcc735bb69063d2aad77ad6fe4d9596900cc84ec))
+
+
+### Performance Improvements
+
+* **core:** cut the cost of translating a line by about 30% ([#978](https://github.com/sokcuri/hdTrans/issues/978)) ([ffc9017](https://github.com/sokcuri/hdTrans/commit/ffc9017541c3f5a28aff87f6bc180aa6433ade10))
+
 ## [0.9.9](https://github.com/sokcuri/hdTrans/compare/v0.9.8...v0.9.9) (2026-11-26)
 
 
