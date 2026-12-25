@@ -68,6 +68,7 @@
 #include "core/dict/tsv.h"
 #include "core/dict/load_info.h"
 #include "core/dict/pack.h"
+#include "core/dict/row_readings.h"
 #include "core/dict/user_text.h"
 #include "core/output/families.h"
 #include "core/text/lifetime.h"
@@ -182,9 +183,12 @@ struct LookupContext {
     std::string_view after;
     // The text of the looked-up text's token before it, where the lookup starts inside a token; empty for none.
     std::string_view before;
+    // The readings ruby gives in the line: where rows of a base have that reading, those known to have another are
+    // not taken; a row without a reading always is.
+    const RubyReadings* read = nullptr;
     SkipFunc skip;
     // Remembers the base and user records of lookups; null for none. The lookups that share it run on one thread,
-    // over one snapshot, with the same user, priorDict and persons.
+    // over one snapshot, with the same user, priorDict, persons and read.
     LookupMemo* memo = nullptr;
 };
 
@@ -337,6 +341,22 @@ public:
     // as their source. With an empty key, modes 1..3 query "D", "I", "V".
     std::vector<Candidate> RetrieveRecords(std::string_view key HDTRANS_LIFETIMEBOUND, LookupMode mode) const;
 
+    // How the rows of base and of its keys that go on in the kana after it are read by the ruby r, with after the
+    // text after the base.
+    enum class RubyRows {
+        None,     // no row, or none the ruby decides between
+        Same,     // rows with that reading, and none known to have another
+        Picked,   // rows with that reading, and rows known to have another
+        Piece,    // that reading alone inside a compound
+        Several,  // rows of several senses, none with a reading
+        Other     // rows known to have another reading alone
+    };
+    RubyRows ReadRows(const RubyReading& r, std::string_view after, bool& rare) const;
+    // Whether a row of base other than a verb or an adjective in い has that reading.
+    bool NounReadAs(std::string_view base, std::string_view reading) const { return FilterOf(base, reading, 0, false).Selects(); }
+    // Whether ko is the Korean of the base of r only under another reading.
+    bool ReadOtherwise(const RubyReading& r, std::string_view ko) const;
+
     // The name-layer records of key, whether or not the key takes part in lookups.
     std::vector<Record> NameRecords(std::string_view key) const;
     // Whether the name layer has a person record (sem QPN) under key.
@@ -398,6 +418,13 @@ private:
     // The base and user records that prefix text, in order, and how many were found.
     void BaseCandidates(std::string_view text, LookupMode mode, const LookupContext& ctx, std::vector<Candidate>& list,
                         int& found) const;
+    // each(k, source, take) gives take the rows of key k (lookup_impl.h).
+    template <class Each>
+    void BaseCandidatesOf(std::string_view text, LookupMode mode, const LookupContext& ctx, std::vector<Candidate>& list,
+                          int& found, const Each& each) const;
+    // BaseCandidates for a line with ctx.read.
+    void BaseCandidatesRead(std::string_view text, LookupMode mode, const LookupContext& ctx, std::vector<Candidate>& list,
+                            int& found) const;
     Candidates GetWordInfoImpl(std::string_view text HDTRANS_LIFETIMEBOUND, LookupMode mode, const LookupContext& ctx) const;
     std::vector<Candidate> RetrieveRecordsImpl(std::string_view key HDTRANS_LIFETIMEBOUND, LookupMode mode) const;
     const Respelling* Place(std::string_view key) const;
@@ -405,6 +432,23 @@ private:
     void NameEntries(std::string_view text, LookupMode mode, const LookupContext& ctx,
                      const std::vector<const UserEntry*>& owned, std::vector<UserEntry>& out) const;
     bool StrongName(std::string_view s, std::size_t n) const;
+    // The rows of one key that ruby chooses among: those with a reading but the verbs and
+    // adjectives in い of the base itself.
+    struct ReadingFilter {
+        std::vector<int32_t> same, other;  // ids of the rows with the ruby's reading and with another
+        std::vector<Record> rubyOnly;      // rows with the flag ruby and its reading
+        bool words = false;                // other holds more than rows for a kanji inside a compound
+        std::vector<int32_t> pieces;       // ids of the rows for a kanji inside a compound with the reading
+        bool Selects() const { return !same.empty() || !rubyOnly.empty(); }
+    };
+    ReadingFilter FilterOf(std::string_view key, std::string_view reading, char32_t next, bool longer) const;
+    // The ruby whose base starts source with kana alone after it; null for none.
+    static const RubyReading* RubyOver(const RubyReadings& rubies, std::string_view source);
+    // The rows of key k, source, that the ruby in the line leaves where text starts with it; false where it
+    // chooses none.
+    bool ReadBy(const RubyReadings& rubies, std::string_view text, std::string_view source, int k,
+                std::vector<Record>& rows) const;
+
     bool KanaWords(std::string_view key) const;
     bool KanaTitle(std::string_view s, std::size_t n, std::string_view after, int k) const;
     int MarkedKey(std::string_view key, std::string_view after) const;

@@ -1353,7 +1353,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 珍中の珍	희귀 중의 희귀	N110			GN				llm			i:1348
 序でがあ	기회가 &HN@	M428			GN				llm			i:1349
 序でが有	기회가 &HN@	M428			GN				llm			i:1350
-対にな	짝이 &C6@	M428		Dx	GN				llm			i:1351
+対にな	짝이 &C6@	M428		Dx	GN				llm		ついにな	i:1351
 通勤の足	출근 수단	N110			GN				llm			i:1352
 通を気取	전문가인 척&AV@	M428		Pn	GN				llm			i:1353
 杖を携え	지팡이를 &L4@	M427		Pn	GN				llm			i:1354
@@ -6741,7 +6741,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 馬鹿を言え	헛소리 하지 마	A9D0			GN				llm			i:6737
 バカを言え	바보 같은 소리 하지 마	A9D0			GN				llm			i:6738
 人生の先輩	인생 선배	N110			GN				llm			i:6739
-人気があ	인기가 &HN@	M428			GN				llm			i:6740
+人気があ	인기가 &HN@	M428			GN				llm		にんきがあ	i:6740
 身を尽く	헌신&AV@	M423		Pn	GN				llm			i:6741
 思うところがあ	생각하는 바가 &HN@	M428			GN				llm			i:6742
 思う所があ	생각하는 바가 &HN@	M428			GN				llm			i:6743

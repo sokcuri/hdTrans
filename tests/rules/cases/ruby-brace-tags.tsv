@@ -1,102 +1,96 @@
-# 규칙: LAY-4
+# 규칙: LAY-4 LAY-70
 rule	input	expected	kind	layer
-normalize:ruby	階下から、{rb}微{/rb}{rt}かす{/rt}かに声が聞こえる。	아래층에서, {rb}희미하게{/rb}{rt}희미하게{/rt} 목소리가 들린다.	fix	normalize
-normalize:ruby	{rb}怪訝{/rb}{rt}けげん{/rt}な顔をした。	{rb}의아스러운{/rb}{rt}의아한{/rt} 표정을 했다.	fix	normalize
-normalize:ruby	「なんでそんなに、{rb}歪{/rb}{rt}ゆが{/rt}んでるんだよ……」	「왜 그렇게, {rb}비뚤어져 있어{/rb}{rt}뒤틀리고 있어{/rt}……」	fix	normalize
+normalize:ruby-reading	階下から、{rb}微{/rb}{rt}かす{/rt}かに声が聞こえる。	아래층에서, 희미하게 목소리가 들린다.	fix	normalize
+normalize:ruby-reading	{rb}怪訝{/rb}{rt}けげん{/rt}な顔をした。	의아스러운 표정을 했다.	fix	normalize
+normalize:ruby-reading	「なんでそんなに、{rb}歪{/rb}{rt}ゆが{/rt}んでるんだよ……」	「왜 그렇게, 비뚤어져 있어……」	fix	normalize
 normalize:ruby	そうか……{rb}現実{/rb}{rt}ここ{/rt}に彼女はいないんだ……。	그런가……{rb}현실{/rb}{rt}여기{/rt}에 그녀는 없어…….	keep	normalize
 normalize:ruby	{k=-5.0}―――{/k}そこは海だった。	{k=-5.0}―――{/k}거기는 바다였다.	keep	normalize
-normalize:ruby	カモがネギを{rb}背負{/rb}{rt}しょ{/rt}って……？	카모가 파를 {rb}짊어져{/rb}{rt}짊어져{/rt}……?	fix	normalize
-normalize:ruby	なんとなく俺も{rb}安堵{/rb}{rt}あんど{/rt}する。	왠지 나도 {rb}안도{/rb}{rt}안도{/rt}한다.	keep	normalize
-compose:text-gate	大事な皿を{rb}割って{/rb}{rt}わって{/rt}しまった。	소중한 접시를 {rb}깨어{/rb}{rt}깨어{/rt}버렸다.	fix	compose
+normalize:ruby-reading	カモがネギを{rb}背負{/rb}{rt}しょ{/rt}って……？	카모가 파를 짊어져……?	fix	normalize
+normalize:ruby-reading	なんとなく俺も{rb}安堵{/rb}{rt}あんど{/rt}する。	왠지 나도 안도한다.	fix	normalize
+normalize:ruby-reading	大事な皿を{rb}割って{/rb}{rt}わって{/rt}しまった。	소중한 접시를 깨어버렸다.	fix	normalize
 compose:text-gate	皿を割ってしまった。	접시를 깨어버렸다.	keep	compose
-word:ruby-neighbour	彼は窓の外を{rb}眺めて{/rb}{rt}ながめて{/rt}いる。	그는 창 밖을 {rb}바라보고{/rb}{rt}바라보고{/rt} 있다.	fix	global-ending
+normalize:ruby-reading	彼は窓の外を{rb}眺めて{/rb}{rt}ながめて{/rt}いる。	그는 창 밖을 바라보고 있다.	fix	normalize
 word:ruby-neighbour	{rb}現実{/rb}{rt}ここ{/rt}に彼女はいない。	{rb}현실{/rb}{rt}여기{/rt}에 그녀는 없다.	keep	defaults
-normalize:ruby	先生が俺を{rb}庇{/rb}{rt}かば{/rt}ってくれた。	선생님이 나를 {rb}감싸{/rb}{rt}감싸{/rt} 주었다.	fix	normalize
-normalize:ruby	{rb}掬{/rb}{rt}すく{/rt}ったまぐろの上に、わさびを乗せた。	{rb}떠올린{/rb}{rt}건져올린{/rt} 참치 위에, 와사비를 실었다.	fix	normalize
-normalize:ruby	布団を{rb}剥{/rb}{rt}は{/rt}がした。	이불을 {rb}벗겼다{/rb}{rt}벗겼다{/rt}.	fix	normalize
-normalize:ruby	{rb}委{/rb}{rt}ゆだ{/rt}ねる。	{rb}맡긴다{/rb}{rt}맡긴다{/rt}.	fix	normalize
-normalize:ruby	ぶつぶつ{rb}呟{/rb}{rt}つぶや{/rt}いたあと、立ち上がった。	{rb}중얼거린 뒤{/rb}{rt}중얼거린 뒤{/rt}, 일어섰다.	keep	normalize
-normalize:ruby	{rb}寂{/rb}{rt}さみ{/rt}しいけれど、平気。	{rb}외롭지만{/rb}{rt}외롭지만{/rt}, 괜찮아.	keep	normalize
+normalize:ruby-reading	先生が俺を{rb}庇{/rb}{rt}かば{/rt}ってくれた。	선생님이 나를 감싸 주었다.	fix	normalize
+normalize:ruby-reading	{rb}掬{/rb}{rt}すく{/rt}ったまぐろの上に、わさびを乗せた。	떠올린 참치 위에, 와사비를 실었다.	fix	normalize
+normalize:ruby-reading	布団を{rb}剥{/rb}{rt}は{/rt}がした。	이불을 벗겼다.	fix	normalize
+normalize:ruby-reading	{rb}委{/rb}{rt}ゆだ{/rt}ねる。	맡긴다.	fix	normalize
+normalize:ruby-reading	ぶつぶつ{rb}呟{/rb}{rt}つぶや{/rt}いたあと、立ち上がった。	중얼거린 뒤, 일어섰다.	fix	normalize
+normalize:ruby-reading	{rb}寂{/rb}{rt}さみ{/rt}しいけれど、平気。	외롭지만, 괜찮아.	fix	normalize
 normalize:ruby	{rb}夢{/rb}{rt}ここ{/rt}で目が覚めた。	{rb}꿈{/rb}{rt}여기{/rt}에서 깨어났다.	keep	normalize
-normalize:ruby	{rb}人気{/rb}{rt}ひとけ{/rt}がない。	{rb}인기척{/rb}{rt}인기척{/rt}이 없다.	keep	normalize
-word:ruby-neighbour	{rb}食{/rb}{rt}た{/rt}べてくれた。	{rb}먹어{/rb}{rt}먹어{/rt} 주었다.	fix	rewrites
-word:ruby-neighbour	{rb}飲{/rb}{rt}の{/rt}んでしまった。	{rb}마셔{/rb}{rt}마셔{/rt}버렸다.	fix	rewrites
-word:ruby-neighbour	涙を{rb}拭{/rb}{rt}ぬぐ{/rt}ってくれた。	눈물을 {rb}닦아{/rb}{rt}닦아{/rt} 주었다.	fix	rewrites
-word:ruby-neighbour	{rb}食{/rb}{rt}た{/rt}べたい。	{rb}먹고 싶다{/rb}{rt}먹고 싶다{/rt}.	fix	local-ending
-word:ruby-neighbour	パンを{rb}食{/rb}{rt}た{/rt}べて寝た。	빵을 {rb}먹고{/rb}{rt}먹고{/rt} 잤다.	keep	rewrites
+normalize:ruby-reading	{rb}人気{/rb}{rt}ひとけ{/rt}がない。	인기척이 없다.	fix	normalize
+normalize:ruby-reading	{rb}食{/rb}{rt}た{/rt}べてくれた。	먹어 주었다.	fix	normalize
+normalize:ruby-reading	{rb}飲{/rb}{rt}の{/rt}んでしまった。	마셔버렸다.	fix	normalize
+normalize:ruby-reading	涙を{rb}拭{/rb}{rt}ぬぐ{/rt}ってくれた。	눈물을 닦아 주었다.	fix	normalize
+normalize:ruby-reading	{rb}食{/rb}{rt}た{/rt}べたい。	먹고 싶다.	fix	normalize
+normalize:ruby-reading	パンを{rb}食{/rb}{rt}た{/rt}べて寝た。	빵을 먹고 잤다.	fix	normalize
 word:ruby-neighbour	涙を拭ってくれた。	눈물을 닦아 주었다.	keep	rewrites
-normalize:ruby	少し{rb}見惚{/rb}{rt}みほ{/rt}れる。	조금 {rb}넋을 잃고 본다{/rb}{rt}넋을 잃고 본다{/rt}.	keep	normalize
-normalize:ruby	拳を握ってぐっと{rb}堪{/rb}{rt}こら{/rt}えた。	주먹을 쥐어 꾹 {rb}참았다{/rb}{rt}참았다{/rt}.	keep	normalize
-normalize:ruby	身体を{rb}捻{/rb}{rt}ねじ{/rt}って周りを見てみても、	몸을 {rb}비틀어{/rb}{rt}비틀어{/rt} 주위를 봐도,	keep	normalize
-normalize:ruby	{rb}挫{/rb}{rt}くじ{/rt}けたり……	{rb}꺾이거나{/rb}{rt}꺾이거나{/rt}……	keep	normalize
-normalize:ruby	あれって{rb}剥{/rb}{rt}は{/rt}がせるのか？	그건 {rb}벗길 수 있는 건가{/rb}{rt}벗길 수 있는 건가{/rt}?	fix	normalize
-normalize:ruby	あの{rb}蔑{/rb}{rt}さげす{/rt}んだ目。	그 {rb}업신여긴{/rb}{rt}업신여긴{/rt} 눈.	keep	normalize
-word:ruby-neighbour	なんで{rb}寂{/rb}{rt}さみ{/rt}しそうなの？	왜 {rb}외로워 보여{/rb}{rt}외로워 보여{/rt}?	fix	rewrites
-normalize:ruby	通知表を{rb}剥{/rb}{rt}は{/rt}がそうとまでしてくるとは……	성적표를 {rb}벗기려고까지 해 오다니{/rb}{rt}벗기려고까지 해 오다니{/rt}……	fix	normalize
-normalize:ruby	手に持った{rb}瓶{/rb}{rt}びん{/rt}を落とさないで済んだ。	손에 든 {rb}병{/rb}{rt}병{/rt}을 떨어뜨리지 않고 끝났다.	keep	normalize
-normalize:ruby	頬から{rb}滴{/rb}{rt}しずく{/rt}が一粒落ちる。	뺨에서 {rb}물방울{/rb}{rt}물방울{/rt}이 한 알 떨어진다.	keep	normalize
-normalize:ruby	{rb}軽蔑{/rb}{rt}けいべつ{/rt}と哀れみが混じったような、	{rb}경멸{/rb}{rt}경멸{/rt}과 동정이 섞인 것 같은,	keep	normalize
-normalize:ruby	俺は少し{rb}安堵{/rb}{rt}あんど{/rt}して、	나는 조금 {rb}안도{/rb}{rt}안도{/rt}해,	keep	normalize
+normalize:ruby-reading	少し{rb}見惚{/rb}{rt}みほ{/rt}れる。	조금 넋을 잃고 본다.	fix	normalize
+normalize:ruby-reading	拳を握ってぐっと{rb}堪{/rb}{rt}こら{/rt}えた。	주먹을 쥐어 꾹 참았다.	fix	normalize
+normalize:ruby-reading	身体を{rb}捻{/rb}{rt}ねじ{/rt}って周りを見てみても、	몸을 비틀어 주위를 봐도,	fix	normalize
+normalize:ruby-reading	{rb}挫{/rb}{rt}くじ{/rt}けたり……	꺾이거나……	fix	normalize
+normalize:ruby-reading	あれって{rb}剥{/rb}{rt}は{/rt}がせるのか？	그건 벗길 수 있는 건가?	fix	normalize
+normalize:ruby-reading	あの{rb}蔑{/rb}{rt}さげす{/rt}んだ目。	그 업신여긴 눈.	fix	normalize
+normalize:ruby-reading	なんで{rb}寂{/rb}{rt}さみ{/rt}しそうなの？	왜 외로워 보여?	fix	normalize
+normalize:ruby-reading	通知表を{rb}剥{/rb}{rt}は{/rt}がそうとまでしてくるとは……	성적표를 벗기려고까지 해 오다니……	fix	normalize
+normalize:ruby-reading	手に持った{rb}瓶{/rb}{rt}びん{/rt}を落とさないで済んだ。	손에 든 병을 떨어뜨리지 않고 끝났다.	fix	normalize
+normalize:ruby-reading	頬から{rb}滴{/rb}{rt}しずく{/rt}が一粒落ちる。	뺨에서 물방울이 한 알 떨어진다.	fix	normalize
+normalize:ruby-reading	{rb}軽蔑{/rb}{rt}けいべつ{/rt}と哀れみが混じったような、	경멸과 동정이 섞인 것 같은,	fix	normalize
+normalize:ruby-reading	俺は少し{rb}安堵{/rb}{rt}あんど{/rt}して、	나는 조금 안도해,	fix	normalize
 normalize:ruby	{rb}他人{/rb}{rt}ひと{/rt}に見られないなら……	{rb}타인{/rb}{rt}사람{/rt}에게 보이지 않으면……	keep	normalize
 normalize:ruby	{rb}夢{/rb}{rt}むこう{/rt}では眠りについたような気がする。	{rb}꿈{/rb}{rt}저쪽{/rt}에서는 잠든 것 같다.	keep	normalize
 normalize:ruby	やっぱり{rb}体面{/rb}{rt}そこ{/rt}を気にするんだな。	역시 {rb}체면{/rb}{rt}거기{/rt}를 신경 쓰는구나.	keep	normalize
-normalize:ruby	まさか先生が{rb}庇{/rb}{rt}かば{/rt}ってくれるとも思わなかった	설마 선생님이 {rb}감싸{/rb}{rt}감싸{/rt} 준다고도 생각하지 않았다	fix	normalize
-normalize:ruby	{rb}庇{/rb}{rt}かば{/rt}ってくれたんだよ……	{rb}감싸{/rb}{rt}감싸{/rt} 줬어……	fix	normalize
-normalize:ruby	先生も俺を{rb}庇{/rb}{rt}かば{/rt}ってくれて、	선생님도 나를 {rb}감싸{/rb}{rt}감싸{/rt} 주어,	fix	normalize
-normalize:ruby	そこに頭を{rb}委{/rb}{rt}ゆだ{/rt}ねてみる。	거기에 머리를 {rb}맡겨{/rb}{rt}맡겨{/rt} 본다.	fix	normalize
-word:ruby-neighbour	そして正しく{rb}裁{/rb}{rt}さば{/rt}いてほしい。	그리고 올바르게 {rb}재판해 줬으면 좋겠다{/rb}{rt}처리해 줬으면 좋겠다{/rt}.	fix	local-ending
-word:ruby-neighbour	希望が{rb}溢{/rb}{rt}あふ{/rt}れてる。	희망이 {rb}흘러넘치고 있다{/rb}{rt}넘치고 있다{/rt}.	fix	local-ending
-word:ruby-neighbour	どうしてこうも無責任に{rb}裁{/rb}{rt}さば{/rt}くのか。	왜 이렇게도 무책임하게 {rb}재판하는 건가{/rb}{rt}처리하는 건가{/rt}.	keep	local-ending
-normalize:ruby	ずっと、{rb}囚{/rb}{rt}とら{/rt}われているんだな……	계속, {rb}붙잡히고{/rb}{rt}얽매이고{/rt} 있는구나……	current	normalize
-normalize:ruby	一応、{rb}訊{/rb}{rt}き{/rt}いておくけど	일단, {rb}물어{/rb}{rt}물어{/rt} 두는데	fix	normalize
-normalize:ruby	彼女は買い物袋を{rb}提{/rb}{rt}さ{/rt}げていて、	그녀는 장바구니를 {rb}들고{/rb}{rt}낮추고{/rt} 있어,	current	normalize
-normalize:ruby	サラダ作りに{rb}勤{/rb}{rt}いそ{/rt}しんでくれている。	샐러드 만들기에 {rb}힘써{/rb}{rt}힘써{/rt} 주고 있다.	current	normalize
-word:ruby-neighbour	{rb}食{/rb}{rt}た{/rt}べて、走った。	{rb}먹어{/rb}{rt}먹어{/rt}, 달렸다.	current	rewrites
-word:ruby-neighbour	{rb}飲{/rb}{rt}の{/rt}んで、走った。	{rb}마셔{/rb}{rt}마셔{/rt}, 달렸다.	current	rewrites
-word:ruby-neighbour	{rb}読{/rb}{rt}よ{/rt}んで、走った。	{rb}읽어{/rb}{rt}읽어{/rt}, 달렸다.	current	rewrites
-word:ruby-neighbour	{rb}飲{/rb}{rt}の{/rt}んでしまう。	{rb}마셔{/rb}{rt}마셔{/rt}버린다.	fix	rewrites
-defaults:lone-kanji	{rb}愛{/rb}{rt}あい{/rt}	{rb}사랑{/rb}{rt}사랑{/rt}	keep	defaults
-defaults:lone-kanji	{rb}心{/rb}{rt}こころ{/rt}	{rb}마음{/rb}{rt}마음{/rt}	keep	defaults
-defaults:lone-kanji	{rb}食{/rb}{rt}しょく{/rt}	{rb}밥{/rb}{rt}식{/rt}	current	defaults
-defaults:lone-kanji	{rb}夢{/rb}{rt}ゆめ{/rt}	{rb}꿈{/rb}{rt}유메{/rt}	current	defaults
-defaults:lone-kanji	{rb}夢{/rb}{rt}ゆめ{/rt}。	{rb}꿈{/rb}{rt}유메{/rt}.	current	defaults
+normalize:ruby-reading	まさか先生が{rb}庇{/rb}{rt}かば{/rt}ってくれるとも思わなかった	설마 선생님이 감싸 준다고도 생각하지 않았다	fix	normalize
+normalize:ruby-reading	{rb}庇{/rb}{rt}かば{/rt}ってくれたんだよ……	감싸 줬어……	fix	normalize
+normalize:ruby-reading	先生も俺を{rb}庇{/rb}{rt}かば{/rt}ってくれて、	선생님도 나를 감싸 주어,	fix	normalize
+normalize:ruby-reading	そこに頭を{rb}委{/rb}{rt}ゆだ{/rt}ねてみる。	거기에 머리를 맡겨 본다.	fix	normalize
+normalize:ruby-reading	そして正しく{rb}裁{/rb}{rt}さば{/rt}いてほしい。	그리고 올바르게 재판해 줬으면 좋겠다.	fix	normalize
+normalize:ruby-reading	希望が{rb}溢{/rb}{rt}あふ{/rt}れてる。	희망이 흘러넘치고 있다.	fix	normalize
+normalize:ruby-reading	どうしてこうも無責任に{rb}裁{/rb}{rt}さば{/rt}くのか。	왜 이렇게도 무책임하게 재판하는 건가.	fix	normalize
+normalize:ruby-reading	ずっと、{rb}囚{/rb}{rt}とら{/rt}われているんだな……	계속, 붙잡히고 있구나……	fix	normalize
+normalize:ruby-reading	一応、{rb}訊{/rb}{rt}き{/rt}いておくけど	일단, 물어 두는데	fix	normalize
+normalize:ruby-reading	彼女は買い物袋を{rb}提{/rb}{rt}さ{/rt}げていて、	그녀는 장바구니를 들고 있어,	fix	normalize
+normalize:ruby-reading	サラダ作りに{rb}勤{/rb}{rt}いそ{/rt}しんでくれている。	샐러드 만들기에 힘써 주고 있다.	fix	normalize
+normalize:ruby-reading	{rb}食{/rb}{rt}た{/rt}べて、走った。	먹어, 달렸다.	fix	normalize
+normalize:ruby-reading	{rb}飲{/rb}{rt}の{/rt}んで、走った。	마셔, 달렸다.	fix	normalize
+normalize:ruby-reading	{rb}読{/rb}{rt}よ{/rt}んで、走った。	읽어, 달렸다.	fix	normalize
+normalize:ruby-reading	{rb}飲{/rb}{rt}の{/rt}んでしまう。	마셔버린다.	fix	normalize
+normalize:ruby-reading	{rb}愛{/rb}{rt}あい{/rt}	사랑	fix	normalize
+normalize:ruby-reading	{rb}心{/rb}{rt}こころ{/rt}	마음	fix	normalize
+normalize:ruby-reading	{rb}食{/rb}{rt}しょく{/rt}	밥	fix	normalize
+normalize:ruby-reading	{rb}夢{/rb}{rt}ゆめ{/rt}	꿈	fix	normalize
+normalize:ruby-reading	{rb}夢{/rb}{rt}ゆめ{/rt}。	꿈.	fix	normalize
 defaults:lone-kanji	夢	꿈	fix	defaults
-rewrite:ruby-idiom-verb	遠くで{rb}声{/rb}{rt}こえ{/rt}がした	먼 곳에서 {rb}목소리{/rb}{rt}목소리{/rt}가 들렸다	fix	rewrites
-rewrite:ruby-idiom-verb	{rb}声{/rb}{rt}こえ{/rt}がする	{rb}목소리{/rb}{rt}목소리{/rt}가 들린다	fix	rewrites
-rewrite:ruby-idiom-verb	どこからか母の{rb}声{/rb}{rt}こえ{/rt}がして	어디에선가 어머니의 {rb}목소리{/rb}{rt}목소리{/rt}가 들려	fix	rewrites
-rewrite:ruby-idiom-verb	{rb}味{/rb}{rt}あじ{/rt}がした。	{rb}맛{/rb}{rt}맛{/rt}이 났다.	fix	rewrites
-# 맞는 출력: {rb}손해{/rb}{rt}손해{/rt}를 보았다
-rewrite:ruby-idiom-verb	{rb}損{/rb}{rt}そん{/rt}をした	{rb}손해{/rb}{rt}손{/rt}를 보았다	current	rewrites
-# 맞는 출력: 문이 개폐되는 {rb}소리{/rb}{rt}소리{/rt}가 났다.
-rewrite:ruby-idiom-verb	ドアが開閉される{rb}音{/rb}{rt}おと{/rt}がした。	문이 개폐되는 {rb}소리{/rb}{rt}와{/rt}가 났다.	current	rewrites
-# 맞는 출력: 랜턴을 {rb}손{/rb}{rt}손{/rt}에 넣었다
-rewrite:ruby-idiom-verb	ランタンを{rb}手{/rb}{rt}て{/rt}にした	랜턴을 {rb}손{/rb}{rt}이라고{/rt}에 넣었다	current	rewrites
-# 맞는 출력: 믿을 수 없는 것을 {rb}말했다{/rb}{rt}말했다{/rt}
-normalize:ruby	信じられない事を{rb}口{/rb}{rt}くち{/rt}にした	믿을 수 없는 것을 {rb}말했다{/rb}{rt}썩어로 했다{/rt}	current	normalize
-# 맞는 출력: 뒤에서 빛난 {rb}느낌{/rb}{rt}느낌{/rt}이 들었다
-normalize:ruby	後ろで光った{rb}気{/rb}{rt}き{/rt}がした	뒤에서 빛난 {rb}것 같았다{/rb}{rt}생각이 들었다{/rt}	current	normalize
-# 맞는 출력: {rb}목소리{/rb}{rt}목소리{/rt}가 들리지 않는다
-normalize:ruby	{rb}声{/rb}{rt}こえ{/rt}がしない	{rb}목소리가 들리지 않는다{/rb}{rt}목소리가 하지 않는다{/rt}	current	normalize
-# 맞는 출력: {rb}화가 났다{/rb}{rt}화가 났다{/rt}.
-normalize:ruby	{rb}頭{/rb}{rt}あたま{/rt}にきた。	{rb}화가 났다{/rb}{rt}머리에 왔다{/rt}.	current	normalize
-# 맞는 출력: {rb}신경 쓴다{/rb}{rt}신경 쓴다{/rt}.
-normalize:ruby	{rb}気{/rb}{rt}き{/rt}にする。	{rb}신경 쓴다{/rb}{rt}와로 한다{/rt}.	current	normalize
-# 맞는 출력: {rb}대상으로 한다{/rb}{rt}대상으로 한다{/rt}
-normalize:ruby	{rb}対{/rb}{rt}つい{/rt}にする	{rb}대상으로 한다{/rb}{rt}마침내 한다{/rt}	current	normalize
-normalize:ruby	{rb}酌{/rb}{rt}しゃく{/rt}をした。	{rb}술을 따랐다{/rb}{rt}술을 따랐다{/rt}.	keep	normalize
-normalize:ruby	彼を{rb}袖{/rb}{rt}そで{/rt}にした。	그를 {rb}소홀히 했다{/rb}{rt}거들떠 보지 않았다{/rt}.	keep	normalize
-rewrite:ruby-idiom-verb	{rb}声{/rb}{rt}こえ{/rt}が聞こえた	{rb}목소리{/rb}{rt}목소리{/rt}가 들렸다	keep	rewrites
-rewrite:ruby-idiom-verb	{rb}犬{/rb}{rt}いぬ{/rt}がワンワンと吠えた	{rb}개{/rb}{rt}개{/rt}가 멍멍 짖었다	keep	rewrites
-rewrite:ruby-idiom-verb	{rb}心{/rb}{rt}こころ{/rt}がどきどきした	{rb}마음{/rb}{rt}마음{/rt}이 두근두근했다	keep	rewrites
-sound:ruby-particle	{rb}彼{/rb}{rt}かれ{/rt}がしがしと頭を掻いた。	{rb}그{/rb}{rt}그{/rt}벅벅 머리를 긁적였다.	keep	sound
-normalize:ruby	{rb}上{/rb}{rt}あ{/rt}がった	{rb}올랐다{/rb}{rt}올랐다{/rt}	keep	normalize
-normalize:ruby	頭を{rb}撫{/rb}{rt}な{/rt}でた	머리를 {rb}쓰다듬었다{/rb}{rt}쓰다듬었다{/rt}	keep	normalize
-normalize:ruby	{rb}読{/rb}{rt}よ{/rt}もう	{rb}읽자{/rb}{rt}읽자{/rt}	keep	normalize
-normalize:ruby	{rb}死{/rb}{rt}し{/rt}ね	{rb}죽어라{/rb}{rt}죽어라{/rt}	keep	normalize
-normalize:ruby-r-tag	そこに<R すが>縋</R>ったのか。	거기에 <R 매달린 건가>매달린 건가</R>.	fix	normalize
-normalize:ruby-r-tag	<R なだ>宥</R>めつつ、ふといたずら心が芽生える。	<R 달래면서>달래면서</R>, 문득 장난심이 싹튼다.	fix	normalize
-normalize:ruby-r-tag	「<R あいにく>生憎</R>ですが、岡田さんは不在です」	「<R 공교롭게도>공교롭게도</R>입니다만, 오카다 씨는 부재입니다」	fix	normalize
-normalize:ruby-r-tag	彼は<R あんど>安堵</R>した。	그는 <R 안도>안도</R>했다.	fix	normalize
-normalize:ruby-r-tag	<R げんじつ>現実</R>は厳しい。	<R 현실>현실</R>은 어렵다.	fix	normalize
+normalize:ruby-reading	遠くで{rb}声{/rb}{rt}こえ{/rt}がした	먼 곳에서 목소리가 들렸다	fix	normalize
+normalize:ruby-reading	{rb}声{/rb}{rt}こえ{/rt}がする	목소리가 들린다	fix	normalize
+normalize:ruby-reading	どこからか母の{rb}声{/rb}{rt}こえ{/rt}がして	어디에선가 어머니의 목소리가 들려	fix	normalize
+normalize:ruby-reading	{rb}味{/rb}{rt}あじ{/rt}がした。	맛이 났다.	fix	normalize
+normalize:ruby-reading	{rb}損{/rb}{rt}そん{/rt}をした	손해 보았다	fix	normalize
+normalize:ruby-reading	ドアが開閉される{rb}音{/rb}{rt}おと{/rt}がした。	문이 개폐되는 소리가 났다.	fix	normalize
+normalize:ruby-reading	ランタンを{rb}手{/rb}{rt}て{/rt}にした	랜턴을 손에 들었다	fix	normalize
+normalize:ruby-reading	信じられない事を{rb}口{/rb}{rt}くち{/rt}にした	믿을 수 없는 것을 말했다	fix	normalize
+normalize:ruby-reading	後ろで光った{rb}気{/rb}{rt}き{/rt}がした	뒤에서 빛난 것 같았다	fix	normalize
+normalize:ruby-reading	{rb}声{/rb}{rt}こえ{/rt}がしない	목소리가 들리지 않는다	fix	normalize
+normalize:ruby-reading	{rb}頭{/rb}{rt}あたま{/rt}にきた。	화가 났다.	fix	normalize
+normalize:ruby-reading	{rb}気{/rb}{rt}き{/rt}にする。	신경 쓴다.	fix	normalize
+normalize:ruby-reading	{rb}対{/rb}{rt}つい{/rt}にする	대상으로 한다	fix	normalize
+normalize:ruby-reading	{rb}酌{/rb}{rt}しゃく{/rt}をした。	술을 따랐다.	fix	normalize
+normalize:ruby-reading	彼を{rb}袖{/rb}{rt}そで{/rt}にした。	그를 소홀히 했다.	fix	normalize
+normalize:ruby-reading	{rb}声{/rb}{rt}こえ{/rt}が聞こえた	목소리가 들렸다	fix	normalize
+normalize:ruby-reading	{rb}犬{/rb}{rt}いぬ{/rt}がワンワンと吠えた	개가 멍멍 짖었다	fix	normalize
+normalize:ruby-reading	{rb}心{/rb}{rt}こころ{/rt}がどきどきした	마음이 두근두근했다	fix	normalize
+sound:ruby-particle	{rb}彼{/rb}{rt}あいつ{/rt}がしがしと頭を掻いた。	{rb}그{/rb}{rt}저 녀석{/rt} 벅벅 머리를 긁적였다.	keep	sound
+normalize:ruby-reading	{rb}上{/rb}{rt}あ{/rt}がった	올랐다	fix	normalize
+normalize:ruby-reading	頭を{rb}撫{/rb}{rt}な{/rt}でた	머리를 쓰다듬었다	fix	normalize
+normalize:ruby-reading	{rb}読{/rb}{rt}よ{/rt}もう	읽자	fix	normalize
+normalize:ruby-reading	{rb}死{/rb}{rt}し{/rt}ね	죽어라	fix	normalize
+normalize:ruby-reading	そこに<R すが>縋</R>ったのか。	거기에 매달린 건가.	fix	normalize
+normalize:ruby-reading	<R なだ>宥</R>めつつ、ふといたずら心が芽生える。	달래면서, 문득 장난심이 싹튼다.	fix	normalize
+normalize:ruby-reading	「<R あいにく>生憎</R>ですが、岡田さんは不在です」	「공교롭게도입니다만, 오카다 씨는 부재입니다」	fix	normalize
+normalize:ruby-reading	彼は<R あんど>安堵</R>した。	그는 안도했다.	fix	normalize
+normalize:ruby-reading	<R げんじつ>現実</R>は厳しい。	현실은 어렵다.	fix	normalize
 normalize:ruby-r-tag	<R ここ>現実</R>に彼女はいない	<R 여기>현실</R>에 그녀는 없다	fix	normalize
-normalize:ruby-r-tag	パンを<R た>食</R>べて寝た。	빵을 <R 먹고>먹고</R> 잤다.	fix	normalize
+normalize:ruby-reading	パンを<R た>食</R>べて寝た。	빵을 먹고 잤다.	fix	normalize
+rewrite:ruby-idiom-verb	{rb}味{/rb}{rt}におい{/rt}がした。	{rb}맛{/rb}{rt}냄새{/rt}가 났다.	keep	rewrites
+normalize:ruby	{rb}店{/rb}{rt}ここ{/rt}にする。	{rb}가게{/rb}{rt}여기{/rt}로 한다.	keep	normalize
+word:ruby-neighbour	{rb}眺めて{/rb}{rt}みつめて{/rt}いる。	{rb}바라보고{/rb}{rt}응시하고{/rt} 있다.	keep	global-ending

@@ -1,0 +1,5 @@
+#! layer=words
+# 한자를 달리 쓴 동사와 형용사(朱い, 燦めく)
+key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
+朱	$F7@	H7M0			GN			LEX-8460			あか	w:45400
+燦め	반짝&C5@	M421			GN			LEX-8460			きらめ	w:45401

@@ -1,0 +1,19 @@
+# 규칙: LEX-8460 LEX-8461
+rule	input	expected	kind	layer
+dict:LEX-8460	朱い花が咲いた。	붉은 꽃이 피었다.	fix	lookup
+dict:LEX-8460	空が朱かった。	하늘이 붉었다.	fix	lookup
+dict:LEX-8460	朱く染まる。	붉게 물든다.	fix	lookup
+dict:LEX-8460	朱色の傘を買った。	주홍색 우산을 샀다.	keep	lookup
+dict:LEX-8460	朱を入れる。	교정한다.	keep	lookup
+dict:LEX-8460	朱に交われば赤くなる。	근묵자흑.	keep	lookup
+dict:LEX-8460	星が燦めいていた。	별이 반짝대고 있었다.	fix	lookup
+dict:LEX-8460	燦めく星を見た。	반짝대는 별을 보았다.	fix	lookup
+dict:LEX-8461	努力は空しく終わった。	노력은 허무하게 끝났다.	fix	lookup
+dict:LEX-8461	希望は虚しく消えた。	희망은 허무하게 사라졌다.	fix	lookup
+dict:LEX-8461	空しい日々だった。	허무한 날들이었다.	keep	lookup
+dict:LEX-8461	依怙贔屓はよくない。	편애는 좋지 않다.	fix	lookup
+dict:LEX-8461	依怙贔屓するな。	편애하지 마.	fix	lookup
+dict:LEX-8460	空が青い。	하늘이 푸르다.	keep	lookup
+dict:LEX-8460	燦々と輝く。	눈부시게 빛난다.	keep	lookup
+dict:LEX-8460	朱雀門を見た。	스자쿠문을 보았다.	keep	lookup
+dict:LEX-8461	虚しい気分だ。	허무한 기분이다.	keep	lookup
