@@ -1,0 +1,143 @@
+#! layer=pack
+# 낱말 뜻을 목적어, 주어, 이웃 말로 고르는 행
+id	lemma	pos	slot	kind	cond	target	pri	spec	prov	note	cue
+sense-defaults:kawaisou	そう	na	sense	colloc	かわいそう	불쌍하다	50	LEX-8600	audit	かわいそう。 불쌍하다	
+sense-defaults:umai:1	うまい|ウマい	adj	sense	frame	subj=つけ方|見せ方|攻め方|走り方|投げ方|打ち方|作り方|歌い方|書き方|売り方|やりかた|立ち回り|人|カラオケ|歌|絵|字|演奏|ドロー|剣さばき|クロス|シュート|ショット|ドリブル|トス|パス|パット|口|話|嘘|ウソ|言い方|教え方|使い方|やり方|戦い方|弾き方|運転|操縦|射撃|ダンス|踊り|スケート|スキー|サッカー|野球|ゴルフ|テニス|将棋|泳ぎ|日本語|英語|中国語|芝居|演技|表現|感情表現|ピアノ|ギター|商売|文章|文|説明|冗談|例え|比喩|喋り|しゃべり|トーク|編集|モノマネ|ものまね|扱い|組み合わせ|配置|バランス|構図|模様|セリフ|ツッコミ|ボケ|手つき|さばき|しゃくり|戦術|切り返し|こと	능숙하다	50	LEX-8601	audit	歌がうまい 노래가 능숙하다	
+sense-defaults:umai:2	うまい|ウマい	adj	sense	frame	after=つけ方|見せ方|攻め方|走り方|投げ方|打ち方|作り方|歌い方|書き方|売り方|全然|歌|絵|字|演奏|ドロー|剣さばき|クロス|シュート|ショット|ドリブル|トス|パス|パット|口|話|嘘|ウソ|言い方|教え方|使い方|やり方|戦い方|弾き方|運転|操縦|射撃|ダンス|踊り|スケート|スキー|サッカー|野球|ゴルフ|テニス|将棋|泳ぎ|日本語|英語|中国語|芝居|演技|表現|感情表現|ピアノ|ギター|商売|文章|文|説明|冗談|例え|比喩|喋り|しゃべり|トーク|編集|モノマネ|ものまね|扱い|組み合わせ|配置|バランス|構図|模様|セリフ|ツッコミ|ボケ|手つき|さばき|しゃくり|戦術|切り返し|子|人|奴|やつ|のは|のが|のも	능숙하다	50	LEX-8601	audit	ダンス うまいからね 댄스 능숙하니까	
+sense-defaults:umai:3	うまい|ウマい	adj	sense	frame	subj=@person	능숙하다	50	LEX-8601	audit	この子はうまい 이 아이는 능숙하다	
+sense-defaults:umai:4	うまい|ウマい	adj	sense	frame	with=@person	능숙하다	50	LEX-8601	audit		
+sense-defaults:umai:5	うまい|ウマい	adj	sense	frame	head=人|やつ|奴|選手|子|ひと|方|人間|言葉|言い訳|演奏|歌|絵|字|嘘|手|やり方|方法|使い方|表現|冗談|男|女|役者|俳優|説明|文章|例え	능숙하다	50	LEX-8601	audit	うまい言い訳 능숙한 변명	
+sense-defaults:umai:7	うまい|ウマい	adj	sense	frame	form=neg	능숙하다	50	LEX-8601	audit	そこまでうまくない 그렇게까지 능숙하지 않다	
+sense-defaults:hazusu:1	外す|はずす	v5:규칙	sense	frame	obj=シュート|キック|ペナルティーキック|フリーキック|フリースロー|ＰＫ|PK|パット|ゴール|馬券|馬券内|予想|チャンス|獲物|急所|ポイント	놓치다	50	LEX-8602	audit	シュートを外す 슛을 놓치다	
+sense-defaults:hazusu:2	外す|はずす	v5:규칙	sense	frame	obj=弾|初弾|初撃|銃弾|一発|射撃|狙い|照準|矢|攻撃|一撃|斬撃	빗맞히다	50	LEX-8602	audit	初撃を外しても 첫 공격을 빗맞혀도	
+sense-defaults:hazusu:3	外す|はずす	v5:규칙	sense	frame	obj=殻|皮|ラップ|袋|包み|包装|フィルム	벗기다	50	LEX-8602	audit	殻を外して 껍질을 벗겨	
+sense-defaults:hazusu:4	外す|はずす	v5	sense	frame	obj=ベルト|シートベルト|結束バンド|足枷|手錠|ブレーキ|ネックレス|ロープ|縄|紐|ひも|ブラ|ブラジャー|金具	풀다	50	LEX-8602	audit	シートベルトを外し 벨트를 풀고	
+sense-defaults:hazusu:5	外す|はずす	v5	sense	frame	obj=板|板材|蓋|ふた|フタ|鍋ぶた|カバー|看板|取っ手|支え|呼吸器|管|パネル|制御パネル|補助輪|扉|ドア|網戸|シール	떼다	50	LEX-8602	audit	看板を外す 간판을 떼다	
+sense-defaults:hazusu:6	外す|はずす	v5:규칙	sense	frame	obj=音|音程|キー|リズム	틀리다	50	LEX-8602	audit	音を外す 음을 틀리다	
+sense-defaults:toriageru:1	取り上げる|とりあげる	v1	sense	frame	obj=銃|武器|刀|剣|ナイフ|包丁|スマホ|携帯|携帯電話|スマートフォン|ゲーム|ゲーム機|おもちゃ|玩具|酒|鍵|財布|荷物|仕事|権利|資格|免許|土地|領地|マイク|リモコン|杖|SNS|ＳＮＳ|通帳|パスポート|本|漫画	빼앗다	50	LEX-8603	audit	銃を取り上げる 총을 빼앗다	
+sense-defaults:toriageru:2	取り上げる|とりあげる	v1	sense	frame	from=@person	빼앗다	50	LEX-8603	audit	子どもから取り上げる 아이에게서 빼앗다	
+sense-defaults:noseru:1	のせる	v1	sense	frame	obj=@person|客|お客|お客さん|乗客|生徒|園児|けが人|患者|荷物|選手|家族	태우다	50	LEX-8604	audit	客をのせる 손님을 태우다	
+sense-defaults:noseru:3	のせる	v1	sense	frame	obj=思い|想い|情報|気持ち|声|願い|メッセージ|心	싣다	50	LEX-8604	audit	思いをのせた曲 마음을 실은 곡	
+sense-defaults:kairo:1	カイロ	n	sense	frame	next=近郊|空港|国際空港|市|市内|大学|宣言|条約|支局|県|発|行き|郊外|市民|博物館|オリジナル	카이로	50	LEX-8605	audit	カイロ近郊 카이로 근교	
+sense-defaults:kairo:2	カイロ	n	sense	frame	after=首都|(|（|古都|エジプト・|エジプト|エジプトの	카이로	50	LEX-8605	audit	首都カイロ 수도 카이로	
+sense-defaults:kairo:3	カイロ	n	sense	frame	pred=ある|行く|着く|到着|到着する|会談|会談する|協議|協議する|開く|開かれる|行われる|訪れる|訪問する|住む|滞在|滞在する|飛ぶ|発つ|向かう|出る|戻る|帰る|旅|旅行|街|町|街並み|人々	카이로	50	LEX-8605	audit	カイロに行く 카이로에 가다	
+sense-defaults:betsuni:2	別に	adv	sense	frame	after=また|もっと|それぞれ|ごと|的	따로	50	LEX-8606	audit	それぞれ別に 각각 따로	
+sense-defaults:choudo:1	ちょうど	adv	sense	frame	after=kg|ｋｇ|㎏|cm|ｃｍ|㎝|g|ｇ|大きさ|サイズ|度|時|円|分|秒|人|個|本|枚|年|キロ|メートル|グラム|％|パーセント|歳|回|点|度分	정확히	50	LEX-8608	audit	29度ちょうどです	
+sense-defaults:soredake:1	それだけ	adv	sense	frame	next=重要|重要度|重要性|大きい|大きな|多い|多く|多くの|人気|本気|難しい|強い|強く|高い|深い|長い|早い|速い|すごい|凄い|大変|大切|大事|大事な|必死|期待|期待する|影響|影響力|価値|インパクト|リスク|危険|危険性|信頼|信頼する|愛|愛する|真剣|厳しい|大雨|広い|広く|近い|偏り|苦労|苦労する|努力|努力する|美味しい|おいしい|嬉しい|うれしい|楽しい|辛い|悪い|良い|成長|成長する|注目|優秀|有名|怖い|特別|貴重|レベル|完成度|時間|お金|手間|負担	그만큼	50	LEX-8607	audit	それだけ重要度が増している 그만큼 중요도가 더하고 있다	
+sense-defaults:betsuni:1	別に	adv	sense	frame	after=は|を|が|も next=する|なる	따로	50	LEX-8606	audit	好みは別にして 취향은 따로 하고	
+sense-defaults:niataru:1	に当たる	v5	sense	frame	after=ミッション|任務|守り|警護|警備|捜査|対応|治療|救助|救助活動|消火|消火活動|支援|支援活動|仲介|仕事|作業|業務|交渉|調査|復旧|復旧作業|看護|介護|指導|撮影|操縦|捜索|捕獲|鎮圧|取材|処理|制作|運営|経営|開発|診察|工事|活動|物事|外交|防衛|攻略|戦い|整備|管理|警戒|案内|接客	에 임하다	50	LEX-8609	audit	消火活動に当たる 소화 활동에 임하다	
+sense-defaults:niataru:2	に当たる	v5	sense	frame	after=車|別の車|的|旗|本体|ポスト|バー|ネット|フェンス|山|木|電柱|バット|ボール|グラブ|ブロック|公邸|艦|船	에 부딪치다	50	LEX-8609	audit	木に当たる 나무에 부딪치다	
+sense-defaults:niataru:3	に当たる	v5	sense	frame	after=仲間|俺|私|僕|彼|誰か|やつ|奴|選手|打者|バッター	에게 맞다	50	LEX-8609	audit	仲間に当たる 동료에게 맞다	
+sense-defaults:niataru:4	に当たる	v5	sense	frame	subj=ボール|球|石|弾|流れ弾|矢|拳|パンチ|スライディング|打球|シュート after=顔|頭|体|足|手|腕|肩|胸|お腹|背中|膝	에 맞다	50	LEX-8609	audit	ボールが頭に当たる 공이 머리에 맞다	
+sense-defaults:niataru:5	に当たる	v5	sense	frame	after=日光|陽|風|夜風|潮風|太陽|日差し|陽射し|外の風	을 쐬다	50	LEX-8609	audit	夜風に当たる 밤바람을 쐬다	
+sense-defaults:todoku:1	届く	v5	sense	frame	subj=荷物|宅配便|商品|品|品物|カニ|料理|弁当|お弁当|ピザ|ケーキ|花|ラブレター|手紙|お手紙|はがき|ハガキ|葉書|メッセージ|メール|便り|お便り|通知|書類|資料|請求書|請求|知らせ|報せ|ニュース|情報|報告|連絡|プレゼント|もの|物|やつ|写真|動画|映像|データ|注文|封筒|小包|本|服|チケット|招待状|爆弾|支援物資|物資|声明|苦情|依頼|レシピ|返事|返信	도착하다	50	LEX-8609	audit	メッセージが届く 메시지가 도착하다	
+sense-defaults:todoku:2	届く	v5	sense	frame	dat=自宅|家|家庭|会社|番組|手元|編集部|事務所|うち|学校|職場	도착하다	50	LEX-8609	audit	自宅に届く 자택에 도착하다	
+sense-defaults:todoku:3	届く	v5	sense	frame	head=荷物|商品|手紙|メッセージ|カニ|ケーキ|メール|通知|写真|品|プレゼント|料理|映像|動画	도착하다	50	LEX-8609	audit	届いた荷物 도착한 짐	
+sense-defaults:wareru:1	割れる	v1:규칙	sense	frame	subj=足取り|場所|居場所|身元|正体|アジト|ホシ|隠れ家	밝혀지다	50	LEX-8609	audit	身元が割れる 신원이 밝혀지다	
+sense-defaults:wareru:2	割れる	v1	sense	frame	subj=意見|評価|票|世論|判断|見解	갈리다	50	LEX-8609	audit	意見が割れる 의견이 갈리다	
+sense-defaults:nitsumaru0:1	煮詰まる	v5:규칙	sense	frame	subj=煮汁|汁|ソース|スープ|タレ|たれ|つゆ|水分|水|出汁|だし|みりん|ジャム|鍋	졸아들다	50	LEX-8609	audit	煮汁が煮詰まる 국물이 졸아들다	
+sense-defaults:nitsumaru:1	煮詰まる	v5:규칙	sense	frame	subj=議論|話|話し合い|交渉|協議|計画|構想|相談	마무리되다	50	LEX-8609	audit	議論が煮詰まる 논의가 마무리되다	
+sense-defaults:hassuru:1	発する	v:규칙	sense	frame	obj=警告|命令|熱|光|声|音|気配|匂い|臭い|信号|電波|警報|悲鳴|奇声|怒声|威圧感|殺気|オーラ|注意報|指示|質問|第一声|一言|号令|異臭	내다	50	LEX-8609	audit	警告を発する 경고를 내다	
+sense-defaults:oreru:1	折れる	v1:규칙	sense	frame	subj=@person after=が|は|も	꺾이다	50	LEX-8609	audit	彼が折れた 그가 꺾였다	
+sense-defaults:nozomu:1	望む	v5	sense	frame	form=neg	바라다	50	LEX-8609	audit	望まない 바라지 않다	
+sense-defaults:tsukkomu:1	突っ込む	v5	sense	frame	dat=トースター|ポケット|口|鞄|カバン|かばん|バッグ|箱|袋|穴|鍋|ゴミ箱|引き出し|冷蔵庫|懐|靴|布団|ロッカー|電子レンジ|オーブン	집어넣다	50	LEX-8609	audit	トースターに突っ込む 토스터에 집어넣다	
+sense-defaults:tsukkomu:2	突っ込む	v5	sense	frame	obj=手|両手|足|指|頭|首|顔|腕|もの|物|棒|銃|銃口	집어넣다	50	LEX-8609	audit	手を突っ込む 손을 집어넣다	
+sense-defaults:tsukkomu:3	突っ込む	v5	sense	frame	head=話|議論|質問|内容|取材|分析|ところ	파고들다	50	LEX-8609	audit	突っ込んだ議論 파고든 논의	
+sense-defaults:majiwaru:1	交わる	v5	sense	frame	subj=線|直線|道|道路|川|海流|2本|二本|視線|点|平行線|ライン|航路|運命|人生|前線|風|気圧	만나다	50	LEX-8609	audit	線が交わる 선이 만나다	
+sense-defaults:majiwaru:2	交わる	v5	sense	frame	head=場所|地点|点|ところ|交差点|角度	만나다	50	LEX-8609	audit		
+sense-defaults:tsumeru:1	詰める	v1	sense	frame	obj=距離|間合い|間隔|差|間|隙間|秒|点差|席|裾|丈|時間差|タイム差	좁히다	50	LEX-8609	audit	距離を詰める 거리를 좁히다	
+sense-defaults:naosu:1	治る|なおる|直る	v5	sense	frame	subj=傷|病気|風邪|怪我|ケガ|けが|病|火傷|やけど|熱|頭痛|腰痛	낫다	50	LEX-8609	audit		
+sense-defaults:nakusu:1	なくす|無くす|失くす	v5	sense	frame	obj=玩具|おもちゃ|財布|鍵|カギ|かぎ|携帯|スマホ|指輪|切符|チケット|傘|眼鏡|メガネ|パスポート|カード|手帳|帽子|ペン|消しゴム|荷物|書類|お財布|リップクリーム|レンズ|コンタクト|写真|イヤリング|ピアス|宝物|免許証|手紙|地図|本|靴|ボール|武器|リモコン|定期|大切なもの	잃어버리다	50	LEX-8609	audit	鍵をなくす 열쇠를 잃어버리다	
+sense-defaults:nakusu:3	なくす|無くす|失くす	v5	sense	frame	obj=自信|やる気|食欲|気力|意識|居場所|職|家族|友達|信用|信頼|言葉|表情|興味|元気|戦意|理性|余裕	잃다	50	LEX-8609	audit	自信をなくす 자신감을 잃다	
+sense-defaults:nakusu:4	なくす|無くす|失くす	v5	sense	frame	after=自信|やる気|食欲|元気	잃다	50	LEX-8609	audit		
+sense-defaults:otosu:1	落とす	v5	sense	frame	obj=関|函谷関|本陣|要塞	함락시키다	50	LEX-8609	audit	城を落とす 성을 함락시키다	
+sense-defaults:otosu:2	落とす	v5	sense	frame	subj=汚れ|油汚れ|カビ|シミ|しみ|ぬめり|水垢|焦げ	없애다	50	LEX-8609	audit	汚れは洗剤で落とす 때는 세제로 없앤다	
+sense-defaults:otosu:3	落とす	v5	sense	frame	obj=ゲーム|セット|試合|星|第１セット|第2セット|勝ち点|初戦|一戦|第２ゲーム	내주다	50	LEX-8609	audit	セットを落とす 세트를 내주다	
+sense-defaults:otosu:4	落とす	v5	sense	frame	obj=ＢＭＩ|体重|脂肪|肉|贅肉|お腹|カロリー	빼다	50	LEX-8609	audit	体重を落とす 체중을 빼다	
+sense-defaults:otosu:5	落とす	v5	sense	frame	obj=汚れ|カビ|サビ|シミ|しみ|油|油汚れ|皮脂|垢|色|臭い|ニオイ|におい|花粉|ぬめり|ヌメリ|水垢|焦げ|コゲ|菌|雑菌|糊	없애다	50	LEX-8609	audit	汚れを落とす 때를 없애다	
+sense-defaults:fureru:1	触れる	v1	sense	frame	dat=肌|手|指|頬|唇|体|身体|髪|空気|外気|水|床|地面|顔|背中|腕|首|胸|肩|耳|額|傷|傷口|壁|銃|武器|金属	닿다	50	LEX-8609	audit	肌に触れる 피부에 닿다	
+sense-defaults:fureru:2	触れる	v1	sense	frame	dat=こと|事項|機密事項|日程|中身|見直し|政策|後継|話題|件|問題|話|テーマ|内容|過去|事件|事実|核心|真相|詳細|発言|理由	대해 언급하다	50	LEX-8609	audit	その話に触れる 그 이야기에 대해 언급하다	
+sense-defaults:fureru:3	触れる	v1	sense	frame	next=回る	퍼뜨리다	50	LEX-8609	audit		
+sense-defaults:tsumu:1	摘む|つむ	v5	sense	frame	obj=花|お花|茶|お茶|茶葉|葉|葉っぱ|草|薬草|苺|イチゴ|いちご|ハーブ|実|芽|ブドウ|ぶどう|綿|山菜|果実|若葉|つくし|菜の花|バラ	따다	50	LEX-8609	audit	花を摘む 꽃을 따다	
+sense-defaults:tsumu:2	摘む	v5	sense	frame	obj=鼻|頬|鼻先|耳|ほっぺ|皮|肌|皮膚|袖|裾	꼬집다	50	LEX-8609	audit	鼻を摘む 코를 꼬집다	
+sense-defaults:tsumu:3	摘む	v5	sense	frame	obj=髪|髪の毛|糸|料理|おかず|唐揚げ|コイン|紙|切符|端|チップ|薬|錠剤|駒|石	집다	50	LEX-8609	audit	おかずを摘む 반찬을 집다	
+sense-defaults:tawamu:1	たわむ	v5:규칙	sense	frame	subj=眉|眉毛|眉根|表情	일그러지다	50	LEX-8609	audit	眉がたわむ 눈썹이 일그러지다	
+sense-defaults:hameru:1	はめる|嵌める	v1	voice	frame	dat=@person obj=-	passive:속다	50	LEX-8609	audit	彼にはめられた 그에게 속았다	
+sense-defaults:fureru0:1	触れる	v1	sense	frame	after=ついては|ついても|さっき|さっきも|先ほど|先ほども|一言も|冒頭で|発言で|会見で|声明では|発表では|ＶＴＲで	언급하다	50	LEX-8609	audit	日程については触れていない 일정에 대해서는 언급하지 않았다	
+sense-defaults:fureru0:2	触れる	v1	sense	frame	dat=思い|想い|心|文化|食文化|異文化|日本文化|囲碁|将棋|スポーツ|実社会|社会|化学|科学|食|感情|趣旨|可能性|素晴らしさ|短歌|日常|新作|世相|時代|宇宙|芸術|作品|自然|優しさ|温かさ|愛|人柄|歴史|世界|一端|魅力|音楽|本物|考え|機会|伝統|情報|言葉|美しさ|真実|風土|暮らし|人情|知識|概念|本質|気持ち	접하다	50	LEX-8609	audit	文化に触れる 문화를 접하다	
+sense-defaults:shiboru:1	絞る	v5	sense	frame	obj=ボリューム|音量|出力|光量|明かり|照明	낮추다	50	LEX-8609	audit	音量を絞る 음량을 낮추다	
+sense-defaults:shiboru:2	絞る	v5	sense	frame	obj=トリガー|引き金|引金	당기다	50	LEX-8609	audit	引き金を絞る 방아쇠를 당기다	
+sense-defaults:shiboru:3	絞る	v5	sense	frame	obj=テーマ|対象|話題|人数|数|ポイント|地域|内容|目標|狙い|目的|期間|時間|項目|品目|種類|メニュー|一つ|１つ|1つ	좁히다	50	LEX-8609	audit	テーマを絞る 주제를 좁히다	
+sense-defaults:sasu:1	差す|射す|さす	v5	sense	frame	subj=日|陽|光|朝日|西日|陽光|日差し|月明かり|月光|夕日|薄日|日の光|太陽	비치다	50	LEX-8609	audit	日が差す 해가 비치다	
+sense-defaults:kakeru:1	かける|掛ける	v1	sense	frame	obj=黒糖|きな粉|青のり|かつお節|ごま|ゴマ|黒蜜|メープルシロップ|みそ|味噌|つゆ|餡|あん|マヨ|ポン酢|ぽん酢|オリーブオイル|ごま油|ラー油|レモン汁|パウダー|香水|除草剤|殺虫剤|消毒液|スプレー|ソーダ|とろみ|調味料|塩こしょう|生クリーム|ジャム|練乳|酢醤油|特製ソース|デミグラスソース|チョコソース|トマトソース|粉チーズ|追いソース|グレービー|薬味	뿌리다	50	LEX-8609	audit	きな粉をかける 콩가루를 뿌리다	
+sense-defaults:agaru:1	揚がる	v5:규칙	sense	frame	subj=- loc=-	튀겨지다	50	LEX-8609	audit	カラッと揚がる 바삭하게 튀겨지다	
+sense-defaults:agaru:2	揚がる	v5:규칙	sense	frame	subj=唐揚げ|から揚げ|天ぷら|コロッケ|カツ|とんかつ|フライ|ポテト|衣|エビ|海老|えび|揚げ物|肉|ドーナツ|かき揚げ|串カツ|豆腐|魚|野菜|パン|芋|いも	튀겨지다	50	LEX-8609	audit		
+sense-defaults:kikuyowaru:1	弾む	v5	sense	frame	subj=息|呼吸	가빠지다	50	LEX-8609	audit		
+sense-defaults:toreru:1	取れる	v1:규칙	sense	frame	subj=汚れ|カビ|シミ|しみ|臭い|におい|ニオイ|匂い|色|血|油|焦げ|泥|粘り気|くすみ	빠지다	50	LEX-8609	audit	汚れが取れない 때가 빠지지 않는다	
+sense-defaults:toreru:2	取れる	v1:규칙	sense	frame	subj=疲れ|疲労|痛み|凝り|こり|だるさ|むくみ	풀리다	50	LEX-8609	audit	疲れが取れる 피로가 풀리다	
+sense-defaults:toreru:3	取れる	v1:규칙	sense	frame	subj=ボタン|蓋|ふた|首|腕|歯|かさぶた|部品|タグ|ラベル|電球|取っ手|耳|仮面	떨어지다	50	LEX-8609	audit	ボタンが取れる 단추가 떨어지다	
+sense-defaults:toreru:4	取れる	v1	sense	frame	subj=確認	되다	50	LEX-8609	audit		
+sense-defaults:tomeru:1	止める|とめる	v1	sense	frame	obj=火|コンロ|ガスコンロ|エアコン|暖房|冷房|テレビ|アラーム|目覚まし|目覚まし時計|スイッチ|音楽|換気扇|エンジン	끄다	50	LEX-8609	audit	火を止める 불을 끄다	
+sense-defaults:tomeru:2	止める|とめる	v1	sense	frame	obj=喧嘩|ケンカ|けんか|争い|戦い	말리다	50	LEX-8609	audit	喧嘩を止める 싸움을 말리다	
+sense-defaults:toru:2	取る|とる	v5	sense	frame	obj=コート|上着|靴|カツラ|かつら|ウィッグ|ゴーグル|マフラー|スカーフ|お面|面|包帯	벗다	50	LEX-8609	audit		
+sense-defaults:furu:1	振る|ふる	v5	sense	frame	obj=話|話題|ネタ|質問	던지다	50	LEX-8609	audit	話を振る 이야기를 던지다	
+sense-defaults:ochikomu:1	落ち込む	v5:규칙	sense	frame	subj=売り上げ|売上|景気|消費|業績|数|客|客足|収入|需要|生産|視聴率|株価|成績|気温|輸出|業界|経済|市場|利益|人口|支持率|映画界|出荷|出荷量|販売|収穫量|漁獲量	줄어들다	50	LEX-8609	audit	売り上げが落ち込む 매출이 줄어들다	
+sense-defaults:hikitate:1	引き立てる	v1	sense	frame	obj=味|香り|甘み|甘さ|旨味|旨み|うまみ|うま味|風味|美しさ|おいしさ|美味しさ|魅力|素材|料理|色|存在感|甘味|コク|酸味|食感|存在|主役|良さ|よさ|雰囲気|曲|歌|味わい|顔|肌	돋보이게 하다	50	LEX-8609	audit	味を引き立てる 맛을 돋보이게 하다	
+sense-defaults:nobiru:1	伸びる|のびる	v1:ㄹ	sense	frame	subj=票|店舗数|税金|距離|需要|消費|視聴者数|利用者|人口|輸出|生産|販売|販売数|シェア|伸び率|受注|消費支出|支出|客数|動員数|登録者|登録者数|再生回数|閲覧|飛距離|タイム|力|能力|英語力|平均寿命|利益|売れ行き|ダウンロード数	늘다	50	LEX-8609	audit	票が伸びる 표가 늘다	
+sense-defaults:nobiru:2	伸びる|のびる	v1	sense	frame	subj=茎|根|枝|蔓|影|光|道|線|列|筋|ツル|アーム|通路|線路|高速道路|道路|橋|打球|ボール|雲|前線	뻗다	50	LEX-8609	audit	枝が伸びる 가지가 뻗다	
+sense-defaults:nobiru:3	伸びる|のびる	v1	sense	frame	subj=期間|時間|期限|締め切り|放送|工期|延長|試合	길어지다	50	LEX-8609	audit		
+sense-defaults:ochitsuku:1	落ち着く	v5	sense	frame	form=ta head=場所|部屋|空間|雰囲気|環境|色|声|店|曲|味|香り|匂い|におい|音|大人|女性|男性|口調|色合い|デザイン|街|町|佇まい|内装|住宅街|音楽|トーン|生活|暮らし	차분하다	50	LEX-8609	audit	落ち着いた雰囲気 차분한 분위기	
+sense-defaults:ochitsuku:2	落ち着く	v5:규칙	sense	frame	subj=事態|容体|容態|症状|天気|天候|騒動|騒ぎ|価格|状況|情勢|相場|風|雨|波|仕事|忙しさ|列|状態|生活|物価|株価|需要|流行|病状|痛み|熱|感染|身の回り	진정되다	50	LEX-8609	audit	騒動が落ち着く 소동이 진정되다	
+sense-defaults:karai:1	辛い	adj	sense	frame	subj=唐辛子|とうがらし|わさび|ワサビ|カレー|キムチ|スープ|ラーメン|麻婆豆腐|タレ|たれ|ソース|大根|からし|山椒|これ|料理|スパイス|麺|鍋|チゲ	맵다	50	LEX-8610	audit	これ辛い 이거 맵다	
+sense-defaults:karai:2	辛い	adj	sense	frame	next=食べる|食べられる|炒める|好き|苦手|物|もの	맵다	50	LEX-8610	audit	辛いの苦手 매운 거 못 먹어	
+sense-defaults:karai:3	辛い	adj	sense	frame	after=ピリッと|ピリ|ヒリヒリ|旨|うま|めちゃくちゃ|激	맵다	50	LEX-8610	audit		
+sense-defaults:tane:1	種	n	sense	frame	pred=蒔く|まく|撒く|植える|落ちる|取り出す|取り除く|取る|出す|飛ばす|吐き出す|埋める|育てる|飲み込む|発芽する|芽吹く|入る|落とす|集める|付く|つく|食べる|割る|採る|運ぶ|くりぬく|こす	씨앗	50	LEX-8611	audit	種を取り出す 씨앗을 꺼내다	
+sense-defaults:sabi:1	サビ	n	sense	frame	pred=落とす|落ちる|取る|取れる|つく|付く|出る|浮く|防ぐ|浮き出る|除去|除去する	녹	50	LEX-8611	audit	サビを落とす 녹을 없애다	
+sense-defaults:kaku:1	角	n	sense	frame	after=飛車と|銀|桂|飛車|金|王手|四六の|同	각	50	LEX-8611	audit		
+sense-defaults:tokuto:1	続投	n	sense	frame	after=は|が|も|の next=だ	유임	70	LEX-8600	audit	首相は続投だ 총리는 유임이다	
+sense-defaults:tokuto:2	続投	n	sense	frame	subj=- next=だ	계속 투구	50	LEX-8600	audit	続投だ！ 계속 투구다!	
+sense-defaults:agaru2:1	揚がる	v5	sense	frame	subj=- loc=- after=遺体|死体|旗|国旗|凧|帆|花火|歓声|幕|アドバルーン	-	70	LEX-8609	audit	遺体 揚がってまへん 시신 오르지 않았습니다	
+sense-defaults:samakata:1	方	n	sense	frame	after=奥様|お奥様|医者様|お医者様|子様|お子様|客様|お客様|母様|お母様|父様|お父様|嬢様|お嬢様|殿様|お殿様|神様|お神様|姫様|お姫様|嫁様|お嫁様|坊様|お坊様|偉方|お偉方|皆様|先生|奥さま|お客さま|お子さま|お母さま|お嬢さま next=が|も|は|って|で|しか|の|、|とか|など pred=いる|いらっしゃる|おる|来る|いらす|お越し|住む|亡くなる|お見え|多い|集まる|参加する|増える	-	70	LEX-8612	audit	奥様方が来た 사모님들이 왔다	
+sense-defaults:samakata:2	方	n	sense	frame	after=奥様|お奥様|医者様|お医者様|子様|お子様|客様|お客様|母様|お母様|父様|お父様|嬢様|お嬢様|殿様|お殿様|神様|お神様|姫様|お姫様|嫁様|お嫁様|坊様|お坊様|偉方|お偉方|皆様|先生|奥さま|お客さま|お子さま|お母さま|お嬢さま	-	70	LEX-8612	audit	奥様方が来た 사모님들이 왔다	
+sense-defaults:ikiume:1	方	n	sense	frame	next=が|も|は|って|で|しか|の|、|とか|など pred=いる|いらっしゃる|おる|来る|いらす|お越し|住む|亡くなる|お見え|多い|集まる|参加する|増える	분	50	LEX-8612	audit	そういう方もいる 그런 분도 있다	
+sense-defaults:ikiume:2	方	n	sense	frame	pred=呼ぶ|紹介|紹介する|聞く|会う|出会う|語る|話す|話しかける	분	50	LEX-8612	audit	そういう方に会う 그런 분을 만나다	
+sense-defaults:ochitsuku2:1	落ち着く	v5:규칙	sense	frame	form=ta head=- subj=- final=？|か？|かな？|ね。|な。|みたい	진정되다	60	LEX-8609	audit	もう落ち着いた？ 이제 진정됐어?	
+sense-defaults:ochitsuku2:2	落ち着く	v5:규칙	sense	frame	form=- final=ね|な|なー|よね|のよね|なあ|なぁ|わ|わね|んだよね|んだよな|ね。|な。|よね。|わ。|なあ。 subj=-	마음이 편해지다	50	LEX-8609	audit	なんか落ち着くな 왠지 마음이 편해지네	
+sense-defaults:ochitsuku2:3	落ち着く	v5:규칙	sense	frame	form=- subj=家|うち|部屋|自分の部屋|場所|ここ|実家|お風呂|風呂|空間|店|お店|布団|匂い|香り	마음이 편해지다	50	LEX-8609	audit	家が一番落ち着く 집이 제일 마음이 편해지다	
+sense-defaults:ochitsuku2:4	落ち着く	v5	sense	frame	next=て|てい|ている|てる|てます final=ね|な|なー|よね|のよね|なあ|なぁ|わ|わね|んだよね|んだよな|ね。|な。|よね。|わ。|なあ。 subj=-	-	60	LEX-8609	audit		
+sense-defaults:kyuu:1	急	na	sense	frame	head=階段|坂|坂道|斜面|山道|傾斜|傾斜地|勾配|崖|石段|上り坂|下り坂|上り|下り|登り|角度	가파르다	50	LEX-8609	audit	急な階段 가파른 계단	
+sense-defaults:umaiku:1	いく|いう|行く	v5	sense	frame	after=うまいこと|ウマいこと	되다	50	LEX-8601	audit	うまいこといった 잘됐다	
+sense-defaults:amarini:1	余りに	adv	sense	frame	after=件|人|割|トン|円|個|本|年|か月|ヵ月|カ月|時間|キロ|メートル|％|日|台|枚|社|軒|棟|万円|億円|ヘクタール|％	남짓에	50	LEX-8613	audit	300件余りに上る 300건 남짓에 오르다	
+sense-defaults:mane:1	真似|まね|マネ	n	sense	frame	after=ような|よう|みたいな|みたい|ふざけた|勝手な|とんでもない|舐めた|なめた|バカな|そんな|こんな|あんな|どんな	짓	50	LEX-8613	audit	命を狙うような真似 목숨을 노리는 것 같은 짓	
+sense-defaults:kanojo:1	彼女	n	sense	frame	next=を pred=作る	여자친구	50	LEX-8613	audit	彼女を作る 여자친구를 만들다	
+sense-defaults:kanojo:2	彼女	n	sense	frame	next=が pred=欲しい|ほしい|できる	여자친구	50	LEX-8613	audit	彼女が欲しい 여자친구를 갖고 싶다	
+sense-defaults:kanojo:3	彼女	n	sense	frame	next=作る|欲しい|ほしい|できる|いる|いない	여자친구	50	LEX-8613	audit	彼女いないの？ 여자친구 없어?	
+sense-defaults:komanew:1	駒を進める	v1:하다	sense	frame	dat=*	진출하다	50	LEX-8613	audit	ベスト16に駒を進める 베스트 16에 진출하다	
+sense-defaults:komanew:2	駒を進める	v1:하다	sense	frame	to=*	진출하다	50	LEX-8613	audit		
+sense-defaults:saku:1	策	n	sense	frame	after=の|この|その|あの|どんな|何か|良い|いい|新たな|次の|他に|別の	계책	50	LEX-8613	audit	お前の策 네 계책	
+sense-defaults:fight:1	ファイト	intj	sense	colloc	^ファイト$	파이팅	80	LEX-8613	audit		
+sense-defaults:tsukkomare:1	突っ込む	v5	voice	frame	dat=@person obj=-	passive:핀잔을 듣다	50	LEX-8613	audit	友達に突っ込まれる 친구에게 핀잔을 듣다	
+sense-defaults:hou:1	方	n	sense	frame	mod=詳しい|優しい|やさしい|すごい|凄い|素敵だ|素晴らしい|美しい|綺麗だ|きれいだ|気さくだ|立派だ|有名だ|高名だ|偉い|若い|明るい|おとなしい|厳しい|怖い|不思議だ|大切だ|大事だ|熱心だ|親切だ|特別だ|独特だ|丁寧だ|誠実だ|温かい|聡明だ|寛大だ|上品だ|陽気だ|愉快だ|豪胆だ|おしゃれだ|オシャレだ|しとやかだ|可愛らしい|かわいらしい|かよわい|頼もしい|尊い|魅力的だ|几帳面だ	분	50	LEX-8612	audit	優しい方でした 다정한 분이었습니다	
+sense-defaults:hou:2	方	n	sense	frame	mod=詳しい|優しい|やさしい|すごい|凄い|素敵だ|素晴らしい|美しい|綺麗だ|きれいだ|気さくだ|立派だ|有名だ|高名だ|偉い|若い|明るい|おとなしい|厳しい|怖い|不思議だ|大切だ|大事だ|熱心だ|親切だ|特別だ|独特だ|丁寧だ|誠実だ|温かい|聡明だ|寛大だ|上品だ|陽気だ|愉快だ|豪胆だ|おしゃれだ|オシャレだ|しとやかだ|可愛らしい|かわいらしい|かよわい|頼もしい|尊い|魅力的だ|几帳面だ next=が pred=いい|良い|よい|好きだ|ましだ|マシだ|楽だ|多い|似合う|得だ	-	60	LEX-8612	audit		
+sense-defaults:hou:3	方	n	sense	frame	after=いろんな|いろいろな|色んな|色々な|さまざまな|様々な|こういう|そういう|どういう|ああいう|こんな|どんな|あんな|多くの|全ての|すべての|大勢の|さっきの	분	50	LEX-8612	audit	いろんな方に会う 여러 분을 만나다	
+sense-defaults:hiraki:1	開き	n	sense	frame	next=が pred=ある|出る|大きい|広がる|縮まる	격차	50	LEX-8613	audit	3倍近く開きがある 3배 가까이 격차가 있다	
+sense-defaults:tsuzuki:1	続き	n	sense	frame	next=を|から|も|の|、|。 after=の|この|その|…	다음	50	LEX-8613	audit	話の続きを聞く 이야기의 다음을 듣다	
+sense-defaults:tsuzuki:2	続き	n	sense	frame	pred=する|始める|やる	-	60	LEX-8613	audit		
+sense-defaults:tsuzuki:3	続き	n	sense	frame	next=を|から|は after=-	다음	50	LEX-8613	audit	続きを読む 다음을 읽다	
+sense-defaults:bouzu:1	坊主	n	sense	frame	next=に|の pred=する|なる|刈る	까까머리	50	LEX-8613	audit	坊主にする 까까머리로 하다	
+sense-defaults:bouzu:2	坊主	n	sense	frame	after=丸|黒髪|短髪|金髪	까까머리	50	LEX-8613	audit		
+sense-defaults:kome:1	米	n	sense	frame	pred=作る|炊く|買う|売る|食べる|蒸す|洗う|研ぐ|とぐ|育てる|収穫する|運ぶ|こだわる|使う|振る|もらう|頂く|いただく|保存する|高い|安い|高騰する|ある	쌀	50	LEX-8613	audit	米を作る 쌀을 만들다	
+sense-defaults:kome:2	米	n	sense	frame	next=の|と|も|って|、|は|が|を after=-|の|、|お|と|で	쌀	50	LEX-8613	audit	米の平均価格 쌀의 평균 가격	
+sense-defaults:kome:3	米	n	sense	frame	next=の|と mod=-  head=大統領|政府|議会|長官|国務長官|軍|関税|国防長官|当局|経済|企業|攻撃|要求|政権|大学|投資|イラン|中国|日本|露|中|韓国	-	60	LEX-8613	audit		
+sense-defaults:karakuri:1	からくり	n	sense	frame	next=時計|装置|人形|仕掛け|屋敷|箱	태엽 장치	50	LEX-8613	audit	からくり時計 태엽 장치 시계	
+sense-defaults:soba:1	そば	n	sense	frame	next=を pred=食べる|食う|打つ|茹でる|ゆでる|作る|頼む|注文|注文する|売る|すする|提供する|使う|販売する|いただく|焼く|召し上がる|楽しむ|味わう|切る|出す	메밀국수	50	LEX-8613	audit	そばを食べる 메밀국수를 먹다	
+sense-defaults:soba:4	そば	n	sense	frame	next=が|は|も|って|と pred=おいしい|美味しい|うまい|旨い|まずい|食べる|好きだ|伸びる|届く|冷たい|温かい|高い|細い|太い|合う	메밀국수	50	LEX-8613	audit	そばがおいしい 메밀국수가 맛있다	
+sense-defaults:soba:6	そば	n	sense	frame	form=cop after=-	메밀국수	50	LEX-8613	audit	そばです 메밀국수입니다	
+sense-defaults:kiku:1	聞く	v5	sense	frame	dat=@person obj=- ending=く|け|かな|かず|かれ|きます|きたい|きに|こう|くけど|くが|くしか|くこと|くの	묻다	50	LEX-8614	audit	先生に聞く 선생님에게 묻다	
+sense-defaults:kiku:2	聞く	v5	sense	frame	dat=@person obj=- form=te-request	묻다	50	LEX-8614	audit	彼に聞いてください 그에게 물어 주세요	
+sense-defaults:kiku:3	聞く	v5	sense	frame	dat=@person obj=- next=みる|みれば|みよう|みた|みて|みたら|みろ|みな|みます	묻다	50	LEX-8614	audit	彼に聞いてみる 그에게 물어보다	
+sense-defaults:kiku:4	聞く	v5	sense	frame	after=率直に|単刀直入に|念のため|念のために|一応|逆に|ついでに|参考までに|試しに|正直に	묻다	50	LEX-8614	audit	率直に聞く 솔직하게 묻다	
+sense-defaults:waku:1	沸く	v5	sense	frame	dat=歓喜|喜び|景気|好景気|熱狂|感動|笑い|話題	들끓다	50	LEX-8609	audit	歓喜に沸く 환희에 들끓다	
+sense-defaults:sonaeru:1	備える	v1	sense	frame	dat=* obj=-	대비하다	50	LEX-8609	audit	危険に備える 위험에 대비하다	
+sense-defaults:kakeru2:1	かける|掛ける|腰掛ける	v1	sense	frame	dat=椅子|いす|イス|ソファ|ソファー|ベンチ|座席 obj=-	앉다	50	LEX-8609	audit	椅子にかける 의자에 앉다	
+sense-defaults:hou:6	方	n	sense	frame	next=で pred=いう|言う|言える	-	60	LEX-8612	audit		
