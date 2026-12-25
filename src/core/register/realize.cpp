@@ -383,6 +383,7 @@ std::string Generate(const Tables& t, const std::vector<Node>& nodes, const std:
     bool fusePending = false;
     Kind prevKind = Kind::Punct;
     bool prevAdn = false;
+    std::u32string noun;  // the last noun or raw word written: the host of a copula after marks (추가……예요)
     for (std::size_t i = 0; i < xs.size(); ++i) {
         const XNode& x = xs[i];
         const Node& n = x.n;
@@ -414,6 +415,7 @@ std::string Generate(const Tables& t, const std::vector<Node>& nodes, const std:
                 w.Emit(text, attach, n.id);
                 if (wr != t.words.end() && wr->second.attach == "next") w.noSpace = true;
                 if (consumeNext) ++i;
+                noun = ToU32(text);
                 prevKind = Kind::N;
                 prevAdn = false;
                 break;
@@ -429,7 +431,7 @@ std::string Generate(const Tables& t, const std::vector<Node>& nodes, const std:
                 const std::string cls = !n.kcls.empty() ? n.kcls : LookupPredicate(t, n.lemma).cls;
                 const bool cop = cls == "COP" && ToU32(n.lemma).size() <= 2;
                 int fin = 0;
-                const std::string text = RealizeV(t, x, w.word, fusePending, fin);
+                const std::string text = RealizeV(t, x, cop && prevKind == Kind::Punct && !noun.empty() ? noun : w.word, fusePending, fin);
                 if (fin) w.FuseLastFinal(fin);
                 fusePending = false;
                 bool attach = cop || n.glue;
@@ -477,6 +479,7 @@ std::string Generate(const Tables& t, const std::vector<Node>& nodes, const std:
             }
             case Kind::Raw:
                 w.Emit(n.lemma, n.glue, n.id);
+                noun = ToU32(n.lemma);
                 prevKind = Kind::Raw;
                 break;
         }

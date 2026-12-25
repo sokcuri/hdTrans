@@ -2,7 +2,7 @@
 rule	input	expected	kind	layer
 cx:humble-give:10	わたくしがお持ちしますね	제가 가져다 드릴게요	fix	rewrites
 cx:humble-give:10	甘いものをお持ちしますね。	단 것을 가져다 드릴게요.	fix	rewrites
-cx:humble-give:10	資料はわたしがお持ちしましょう。	자료는 내가 가져다 드릴게요.	fix	rewrites
+cx:humble-give:10	資料はわたしがお持ちしましょう。	자료는 제가 가져다 드릴게요.	fix	rewrites
 cx:humble-give:10	お持ちしました。	!rule:cx:humble-give:10	keep	rewrites
 cx:humble-give:12	お持ちしましょうか？	가져다 드릴까요?	fix	rewrites
 cx:humble-give:12	お茶、新しい物をお持ちしましょうか。	차, 새로운 것을 가져다 드릴까요.	fix	rewrites

@@ -1,0 +1,25 @@
+# 규칙: REG-16
+rule	input	expected	kind	layer
+cx:kureru-asks:10	「貸してくれますか？」	has:빌려 주시겠어요?	fix	rewrites
+cx:kureru-asks:10	「やってくれますか？」	has:해 주시겠어요?	fix	rewrites
+cx:kureru-asks:10	「貸してくれてますか？」	!rule:cx:kureru-asks:10	keep	rewrites
+cx:kureru-asks:10	「水をくれますか？」	!rule:cx:kureru-asks:10	keep	rewrites
+cx:kureru-asks:20	見てくれるんですか？	봐 주는 겁니까?	fix	rewrites
+cx:kureru-asks:20	「この衝動、どうしてくれるんですか」	!rule:cx:kureru-asks:20	keep	rewrites
+cx:kureru-asks:20	「これをくれるんですか？」	!rule:cx:kureru-asks:20	keep	rewrites
+cx:kureru-asks:30	来てくれるでしょうか？	와 줄까요?	fix	rewrites
+cx:kureru-asks:30	来てくれるかな？	!rule:cx:kureru-asks:30	keep	rewrites
+cx:kureru-asks:35	来てくれるんでしょうか？	와 주는 걸까요?	fix	rewrites
+cx:kureru-asks:35	来てくれるでしょうか？	!rule:cx:kureru-asks:35	keep	rewrites
+cx:kureru-asks:40	来てくれるんですよね？	와 주는 거죠?	fix	rewrites
+cx:kureru-asks:40	来てくれるんですね。	!rule:cx:kureru-asks:40	keep	rewrites
+cx:kureru-asks:10	貸してくれますか？	빌려 주겠습니까?	fix	rewrites
+cx:kureru-asks:10	やってくれますか？	해 주겠습니까?	fix	rewrites
+cx:kureru-asks:10	納得してくれますか？	납득해 주겠습니까?	fix	rewrites
+cx:kureru-asks:10	連れて行ってくれますか？	데려가 주겠습니까?	fix	rewrites
+cx:kureru-asks:10	彼は納得してくれますか？	그는 납득해 주겠습니까?	fix	rewrites
+cx:kureru-asks:10	貸してくれてますか？	!rule:cx:kureru-asks:10	keep	rewrites
+cx:kureru-asks:10	水をくれますか？	!rule:cx:kureru-asks:10	keep	rewrites
+cx:kureru-asks:10	貸してくれませんか？	!rule:cx:kureru-asks:10	keep	rewrites
+cx:kureru-asks:10	貸してくれましたか？	!rule:cx:kureru-asks:10	keep	rewrites
+cx:kureru-asks:10	彼が貸してくれますから	!rule:cx:kureru-asks:10	keep	rewrites

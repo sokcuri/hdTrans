@@ -15,6 +15,7 @@
 //= adverb.fact-question	Adverbs before a sentence-final negative question that ask whether something is so, not for an act (まだ来ない？ 아직 오지 않아?, 全然食べないの？): no invitation (spec MNG-7).
 //= adverb.realization	Adverbs of a thing found to be so as one thought (やっぱり, 結局, 案の定): a sentence-final んじゃない after one that asks nothing affirms it, 〜잖아 (やっぱりあんたがやったんじゃない！ 역시 네가 한 거잖아!), and forbids nothing (spec MNG-9).
 //= adverb.suppose	Words of supposition that make a と or たら in their sentence a condition, not a step that followed (もしあの時断っていたら 거절했다면, 仮に負けたとしたら).
+//= copula.plain-clause	The plain copula and its forms after a noun, which make a clause of their own of a first person said after a polite sentence (分かりました、私の負けだ 내 패배다; spec REG-64).
 //= ending.unread-kana-verb	Ends of an unread kana run after a space or a katakana word that show a verb the analysis missed: た, て, る or ない after an i- or e-row kana, た and て after っ or ん, ない after an a-row kana (ほれた, すねてる, おもわない); such a run is dropped rather than read by sound. A noun in た after another row (ねぷた) is no verb.
 //= ending.told-past	Ends of a sentence that tell what happened in a nominalised past (笑うのだった, 連絡が入るのであった): the past copula there is no state.
 //= ko-ending.quote	Korean endings of a quotation (다고, 라고, 다는): a って at the start of the ending that reads one quotes, it is no て form (気を付けろって).
@@ -906,6 +907,63 @@ adverb.foresee	明後日
 adverb.foresee	来週
 adverb.foresee	来年
 adverb.foresee	心配いらな
+
+copula.plain-clause	だ
+copula.plain-clause	だよ
+copula.plain-clause	だね
+copula.plain-clause	だな
+copula.plain-clause	だぞ
+copula.plain-clause	だし
+copula.plain-clause	だが
+copula.plain-clause	だけど
+copula.plain-clause	だから
+copula.plain-clause	だった
+copula.plain-clause	だろ
+copula.plain-clause	だろう
+copula.plain-clause	じゃ
+copula.plain-clause	なの
+copula.plain-clause	なのよ
+copula.plain-clause	なのに
+copula.plain-clause	なので
+copula.plain-clause	なのか
+copula.plain-clause	なんだ
+copula.plain-clause	なんだよ
+copula.plain-clause	なら
+copula.plain-clause	か
+copula.plain-clause	かな
+copula.plain-clause	かも
+copula.plain-clause	かよ
+copula.plain-clause	よ
+copula.plain-clause	ね
+copula.plain-clause	じゃん
+copula.plain-clause	ぜ
+copula.plain-clause	だぜ
+copula.plain-clause	だわ
+copula.plain-clause	だもん
+copula.plain-clause	だもの
+copula.plain-clause	だっけ
+copula.plain-clause	だって
+copula.plain-clause	だろうか
+copula.plain-clause	だからね
+copula.plain-clause	だったか
+copula.plain-clause	だったんだ
+copula.plain-clause	だったのか
+copula.plain-clause	だったのに
+copula.plain-clause	だったな
+copula.plain-clause	だったね
+copula.plain-clause	だったよ
+copula.plain-clause	だったら
+copula.plain-clause	なのね
+copula.plain-clause	なんだな
+copula.plain-clause	なんだね
+copula.plain-clause	なんだけど
+copula.plain-clause	なんだから
+copula.plain-clause	じゃないか
+copula.plain-clause	じゃないの
+copula.plain-clause	じゃない
+copula.plain-clause	じゃなかった
+copula.plain-clause	なわけ
+copula.plain-clause	なわけない
 
 noun.mood-state	気分
 noun.mood-state	気持ち
@@ -7045,6 +7103,10 @@ pronoun.humble-first-person	おいら
 pronoun.humble-first-person	うち
 pronoun.humble-singular	うち
 pronoun.humble-first-person	オイラ
+pronoun.humble-first-person	わたしが
+pronoun.humble-first-person	私自身
+pronoun.humble-first-person	ボク
+pronoun.humble-first-person	僕の名前は
 
 pronoun.second-person-genitive	君
 pronoun.second-person-genitive	お前
