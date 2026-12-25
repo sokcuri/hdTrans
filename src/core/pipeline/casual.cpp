@@ -2399,10 +2399,12 @@ std::string RewriteSlurred(std::string_view in, const RunLookup& runs) {
     return ReplaceAll(text, SpokenVerbContraction, [](const Match& m) { return std::string(m.group[1]); });
 }
 
-std::string RewriteCasual(std::string_view in, const RunLookup& runs, bool contracted) {
+std::string RewriteCasual(std::string_view in, const RunLookup& runs, bool contracted, bool every) {
+    // Whether to try a pattern on s: one that needs one of texts has no match in an s without.
+    const auto holds = [every](std::string_view s, std::initializer_list<std::string_view> texts) { return every || HoldsAny(s, texts); };
     std::string text = ReplaceAll(in, Shiren, [](const Match& m) { return Cat({"かも", m.group[1], "ない"}); });
-    if (HoldsAny(text, {"ねっつの"})) text = ReplaceAll(text, TeNeTsuNo, [](const Match& m) { return Cat({m.group[1], "いないっての"}); });
-    if (HoldsAny(text, {"ね"})) text = ReplaceAll(text, Nee, [](const Match& m) {
+    if (holds(text, {"ねっつの"})) text = ReplaceAll(text, TeNeTsuNo, [](const Match& m) { return Cat({m.group[1], "いないっての"}); });
+    if (holds(text, {"ね"})) text = ReplaceAll(text, Nee, [](const Match& m) {
         const Match g = Rematch(m, Nee);
         std::string stem(g.group[1]);
         if (stem == "て" || stem == "で") {
@@ -2414,13 +2416,13 @@ std::string RewriteCasual(std::string_view in, const RunLookup& runs, bool contr
         }
         return Cat({stem, "ない", g.group[2]});
     });
-    if (HoldsAny(text, {"ぃ"})) text = ReplaceAll(text, ScreamI, [](const Match& m) { return std::string(m.group[1]); });
-    if (HoldsAny(text, {"ぁ", "ぃ", "ぅ", "ぇ", "ぉ"})) text = ReplaceAll(text, MixedVowelRun, [](const Match& m) {
+    if (holds(text, {"ぃ"})) text = ReplaceAll(text, ScreamI, [](const Match& m) { return std::string(m.group[1]); });
+    if (holds(text, {"ぁ", "ぃ", "ぅ", "ぇ", "ぉ"})) text = ReplaceAll(text, MixedVowelRun, [](const Match& m) {
         std::string out;
         for (size_t k = 0; k < (m.group[0].size() - m.group[2].size()) / m.group[1].size(); k++) out += m.group[1];
         return out + std::string(m.group[2]);
     });
-    if (HoldsAny(text, {"んな"})) text = ReplaceAll(text, DrawnDemonstrative, [](const Match& m) { return Cat({m.group[1], "んな"}); });
+    if (holds(text, {"んな"})) text = ReplaceAll(text, DrawnDemonstrative, [](const Match& m) { return Cat({m.group[1], "んな"}); });
     // A negative stem in ra, ka, ma... after more kana than Nee takes, or an ichidan or potential stem, before
     // ねぇ, ねえ or ねー: a verb of the dictionary in its dictionary form (見当たらねぇ 見当たらない,
     // 止まらねえ, 放っておかねぇ, もらえねぇか). Not the particle after から or なら (ですからねえ).
@@ -2429,120 +2431,120 @@ std::string RewriteCasual(std::string_view in, const RunLookup& runs, bool contr
         text = ReplaceAll(text, ImperativeIAt, [](const Match& m) { return std::string(m.group[1]); });
         imperativeRuns = nullptr;
     }
-    if (HoldsAny(text, {"内に", "うちに"})) text = ReplaceAll(text, NaiUchi, [](const Match&) { return std::string("ないうちに"); });
+    if (holds(text, {"内に", "うちに"})) text = ReplaceAll(text, NaiUchi, [](const Match&) { return std::string("ないうちに"); });
     if (runs.dictionaryVerb != nullptr) {
         verbNeeRuns = &runs;
-        if (HoldsAny(text, {"ね"})) text = ReplaceAll(text, VerbNeeAt, [](const Match& m) { return Cat({m.group[1], "ない", m.group[2]}); });
+        if (holds(text, {"ね"})) text = ReplaceAll(text, VerbNeeAt, [](const Match& m) { return Cat({m.group[1], "ない", m.group[2]}); });
         verbNeeRuns = nullptr;
     }
-    if (HoldsAny(text, {"ね"})) text = ReplaceAll(text, NounNee, [](const Match& m) {
+    if (holds(text, {"ね"})) text = ReplaceAll(text, NounNee, [](const Match& m) {
         const bool wake = m.group[1] == "わけ" || m.group[1] == "訳";  // わけがない, not 訳ない (easy)
         return Cat({m.group[1], wake ? "がない" : "ない"});
     });
-    if (HoldsAny(text, {"がね"})) text = ReplaceAll(text, GaNee, [](const Match& m) { return Cat({m.group[1], "ない"}); });
-    if (HoldsAny(text, {"ね"})) text = ReplaceAll(text, DrawnCallNee, [](const Match&) { return std::string("ねえ"); });
-    if (HoldsAny(text, {"ね"})) text = ReplaceAll(text, LoneNee, [](const Match&) { return std::string("ないよ"); });
-    if (HoldsAny(text, {"ちま", "じま"})) text = ReplaceAll(text, Chimau, [](const Match& m) {
+    if (holds(text, {"がね"})) text = ReplaceAll(text, GaNee, [](const Match& m) { return Cat({m.group[1], "ない"}); });
+    if (holds(text, {"ね"})) text = ReplaceAll(text, DrawnCallNee, [](const Match&) { return std::string("ねえ"); });
+    if (holds(text, {"ね"})) text = ReplaceAll(text, LoneNee, [](const Match&) { return std::string("ないよ"); });
+    if (holds(text, {"ちま", "じま"})) text = ReplaceAll(text, Chimau, [](const Match& m) {
         const Match g = Rematch(m, Chimau);
         if (!g.group[1].empty()) return Cat({g.group[1], "ちゃ", g.group[2]});
         return Cat({"んじゃ", g.group[3]});
     });
-    if (HoldsAny(text, {"ちった", "じった"})) text = ReplaceAll(text, Chitta, [](const Match& m) {
+    if (holds(text, {"ちった", "じった"})) text = ReplaceAll(text, Chitta, [](const Match& m) {
         const Match g = Rematch(m, Chitta);
         if (!g.group[1].empty()) return Cat({g.group[1], "ちゃった"});
         return std::string("んじゃった");
     });
-    if (HoldsAny(text, {"ってんだ"})) text = ReplaceAll(text, NounTteNda, [](const Match& m) {
+    if (holds(text, {"ってんだ"})) text = ReplaceAll(text, NounTteNda, [](const Match& m) {
         const Match g = Rematch(m, NounTteNda);
         return Cat({g.group[1], "っていうんだ"});
     });
     // The copula でやがる first, so that the でいやがる of ている is not taken for it.
-    if (HoldsAny(text, {"でやが"})) text = ReplaceAll(text, DeYagaru, [](const Match& m) { return std::string(m.group[1]); });
-    if (HoldsAny(text, {"いやが"})) text = ReplaceAll(text, TeIyagaru, [](const Match& m) { return Cat({m.group[1], "やが"}); });
-    if (HoldsAny(text, {"あんの"})) text = ReplaceAll(text, AnNo, [](const Match& m) {
+    if (holds(text, {"でやが"})) text = ReplaceAll(text, DeYagaru, [](const Match& m) { return std::string(m.group[1]); });
+    if (holds(text, {"いやが"})) text = ReplaceAll(text, TeIyagaru, [](const Match& m) { return Cat({m.group[1], "やが"}); });
+    if (holds(text, {"あんの"})) text = ReplaceAll(text, AnNo, [](const Match& m) {
         const Match g = Rematch(m, AnNo);
         return Cat({"あるの", g.group[1]});
     });
-    if (HoldsAny(text, {"もう"})) text = ReplaceAll(text, Moota, [](const Match& m) {
+    if (holds(text, {"もう"})) text = ReplaceAll(text, Moota, [](const Match& m) {
         const Match g = Rematch(m, Moota);
         return Cat({g.group[1], "しま", g.group[2] == "た" ? "った" : "って"});
     });
-    if (HoldsAny(text, {"つっ"})) text = ReplaceAll(text, Tsutte, [](const Match& m) {
+    if (holds(text, {"つっ"})) text = ReplaceAll(text, Tsutte, [](const Match& m) {
         return Cat({m.group[1] == "ん" ? "んて" : "って", "言っ", m.group[2]});
     });
-    if (HoldsAny(text, {"っつの"})) text = ReplaceAll(text, TsuNo, [](const Match&) { return std::string("っての"); });
-    if (HoldsAny(text, {"っつ"})) text = ReplaceAll(text, Tsuu, [](const Match&) { return std::string("という"); });
+    if (holds(text, {"っつの"})) text = ReplaceAll(text, TsuNo, [](const Match&) { return std::string("っての"); });
+    if (holds(text, {"っつ"})) text = ReplaceAll(text, Tsuu, [](const Match&) { return std::string("という"); });
     // The prohibition spelled with ん is read first, so that its emphasis っ goes as that of
     // るな does (すんなッ！ するな！).
     casualRuns = &runs;
-    if (HoldsAny(text, {"んな"})) text = ReplaceAll(text, contracted ? Nna<true> : Nna<false>, [](const Match& m) {
+    if (holds(text, {"んな"})) text = ReplaceAll(text, contracted ? Nna<true> : Nna<false>, [](const Match& m) {
         // A drawn run reads as one ー, which keeps the prohibition (するなー), not the なぁ of wonder.
         if (m.group[2].size() > std::string_view("ぁ").size() && In(At(m.group[2], 0).cp, U"ぁー～―")) return Cat({m.group[1], "るなー"});
         if (m.group[3].data() != nullptr) return PausedProhibition(m.group[1]);
         return Cat({m.group[1], "るな", m.group[2]});
     });
     casualRuns = nullptr;
-    if (HoldsAny(text, {"っ", "ッ"})) text = ReplaceAll(text, NaTsu, [](const Match& m) { return Cat({m.group[1], "な", m.group[2]}); });
-    if (HoldsAny(text, {"すん"})) text = ReplaceAll(text, Sun, [](const Match& m) {
+    if (holds(text, {"っ", "ッ"})) text = ReplaceAll(text, NaTsu, [](const Match& m) { return Cat({m.group[1], "な", m.group[2]}); });
+    if (holds(text, {"すん"})) text = ReplaceAll(text, Sun, [](const Match& m) {
         const Match g = Rematch(m, Sun);
         return ContractedRu(Cat({g.group[1], "す"}), g.group[2]);
     });
-    if (HoldsAny(text, {"くれん"})) text = ReplaceAll(text, Run, [](const Match& m) {
+    if (holds(text, {"くれん"})) text = ReplaceAll(text, Run, [](const Match& m) {
         const Match g = Rematch(m, Run);
         return ContractedRu(g.group[1], g.group[2]);
     });
-    if (HoldsAny(text, {kKya})) text = ReplaceAll(text, Literal<kKya>, [](const Match&) { return std::string("しかない"); });
-    if (HoldsAny(text, {"てぇか"})) text = ReplaceAll(text, Teeka, [](const Match& m) { return Cat({m.group[1], "たいか"}); });
-    if (HoldsAny(text, {kUssai})) text = ReplaceAll(text, Literal<kUssai>, [](const Match&) { return std::string("うるさい"); });
-    if (HoldsAny(text, {kSsuKatakana})) text = ReplaceAll(text, Literal<kSsuKatakana>, [](const Match&) { return std::string("っす"); });
-    if (HoldsAny(text, {"ッス"})) text = ReplaceAll(text, SsuKatakanaAfterWord, [](const Match&) { return std::string("っす"); });
-    if (HoldsAny(text, {kNaiNsuKatakana})) text = ReplaceAll(text, Literal<kNaiNsuKatakana>, [](const Match&) { return std::string("ないんす"); });
-    if (HoldsAny(text, {"いす"})) text = ReplaceAll(text, AdjectiveSu, [](const Match& m) { return Cat({"いっす", m.group[1]}); });
-    if (HoldsAny(text, {"っす"})) text = ReplaceAll(text, SsuMidSentence, [](const Match& m) { return std::string(m.group[1]); });
+    if (holds(text, {kKya})) text = ReplaceAll(text, Literal<kKya>, [](const Match&) { return std::string("しかない"); });
+    if (holds(text, {"てぇか"})) text = ReplaceAll(text, Teeka, [](const Match& m) { return Cat({m.group[1], "たいか"}); });
+    if (holds(text, {kUssai})) text = ReplaceAll(text, Literal<kUssai>, [](const Match&) { return std::string("うるさい"); });
+    if (holds(text, {kSsuKatakana})) text = ReplaceAll(text, Literal<kSsuKatakana>, [](const Match&) { return std::string("っす"); });
+    if (holds(text, {"ッス"})) text = ReplaceAll(text, SsuKatakanaAfterWord, [](const Match&) { return std::string("っす"); });
+    if (holds(text, {kNaiNsuKatakana})) text = ReplaceAll(text, Literal<kNaiNsuKatakana>, [](const Match&) { return std::string("ないんす"); });
+    if (holds(text, {"いす"})) text = ReplaceAll(text, AdjectiveSu, [](const Match& m) { return Cat({"いっす", m.group[1]}); });
+    if (holds(text, {"っす"})) text = ReplaceAll(text, SsuMidSentence, [](const Match& m) { return std::string(m.group[1]); });
     // てんす and でんす are the contracted ている before it (言ってんすか 言ってるんですか).
-    if (HoldsAny(text, {"んす", "んス", "んっ", "なのっ"})) text = ReplaceAll(text, contracted ? Nsu<true> : Nsu<false>, [contracted](const Match& m) {
+    if (holds(text, {"んす", "んス", "んっ", "なのっ"})) text = ReplaceAll(text, contracted ? Nsu<true> : Nsu<false>, [contracted](const Match& m) {
         const bool te = contracted && (m.group[1] == "て" || m.group[1] == "で");
         const bool no = m.group[1].ends_with("の");
         return Cat({m.group[1], te ? "るんです" : no ? "です" : "んです", m.group[2]});
     });
-    if (HoldsAny(text, {"んなん"})) text = ReplaceAll(text, KonnaN, [](const Match& m) { return Cat({m.group[1], "の"}); });
-    if (HoldsAny(text, {"かい"})) text = ReplaceAll(text, QuestionKai, [](const Match& m) { return Cat({m.group[1], m.group[2]}); });
-    if (HoldsAny(text, {"いっか"})) text = ReplaceAll(text, Ikka, [](const Match& m) { return Cat({"いいか", m.group[1]}); });
-    if (HoldsAny(text, {"とんでもね"})) text = ReplaceAll(text, Tondemo, [](const Match&) { return std::string("とんでもない"); });
-    if (HoldsAny(text, {"しょー", "しょ～"})) text = ReplaceAll(text, Mashou, [](const Match& m) { return Cat({m.group[1], "しょう"}); });
-    if (HoldsAny(text, {"うとして"})) text = ReplaceAll(text, UtoShite, [](const Match& m) { return Cat({"うとしてい", m.group[1]}); });
-    if (HoldsAny(text, {"てく", "でく"})) text = ReplaceAll(text, Teku, [](const Match& m) { return Cat({m.group[1], "いく", m.group[2]}); });
+    if (holds(text, {"んなん"})) text = ReplaceAll(text, KonnaN, [](const Match& m) { return Cat({m.group[1], "の"}); });
+    if (holds(text, {"かい"})) text = ReplaceAll(text, QuestionKai, [](const Match& m) { return Cat({m.group[1], m.group[2]}); });
+    if (holds(text, {"いっか"})) text = ReplaceAll(text, Ikka, [](const Match& m) { return Cat({"いいか", m.group[1]}); });
+    if (holds(text, {"とんでもね"})) text = ReplaceAll(text, Tondemo, [](const Match&) { return std::string("とんでもない"); });
+    if (holds(text, {"しょー", "しょ～"})) text = ReplaceAll(text, Mashou, [](const Match& m) { return Cat({m.group[1], "しょう"}); });
+    if (holds(text, {"うとして"})) text = ReplaceAll(text, UtoShite, [](const Match& m) { return Cat({"うとしてい", m.group[1]}); });
+    if (holds(text, {"てく", "でく"})) text = ReplaceAll(text, Teku, [](const Match& m) { return Cat({m.group[1], "いく", m.group[2]}); });
     const bool copulaJa = CopulaJa(text);
-    if (HoldsAny(text, {"じゃね"})) text = ReplaceAll(text, Janee, [&](const Match& m) { return Cat({m.group[1], copulaJa ? "だね" : "じゃない"}); });
-    if (HoldsAny(text, {"っか"})) text = ReplaceAll(text, VolitionalKa, [](const Match& m) { return Cat({m.group[1], "うか"}); });
-    if (HoldsAny(text, {"んで"})) text = ReplaceAll(text, NdeStart, [](const Match&) { return std::string("それで"); });
-    if (HoldsAny(text, {"りゃ"})) text = ReplaceAll(text, Rya, [](const Match& m) { return std::string(m.group[1]); });
+    if (holds(text, {"じゃね"})) text = ReplaceAll(text, Janee, [&](const Match& m) { return Cat({m.group[1], copulaJa ? "だね" : "じゃない"}); });
+    if (holds(text, {"っか"})) text = ReplaceAll(text, VolitionalKa, [](const Match& m) { return Cat({m.group[1], "うか"}); });
+    if (holds(text, {"んで"})) text = ReplaceAll(text, NdeStart, [](const Match&) { return std::string("それで"); });
+    if (holds(text, {"りゃ"})) text = ReplaceAll(text, Rya, [](const Match& m) { return std::string(m.group[1]); });
     // The conditional first, so that 死にゃ is 死ねば and no には.
     if (runs.verbForm != nullptr) {
         verbNeeRuns = &runs;
-        if (HoldsAny(text, {"ゃ"})) text = ReplaceAll(text, GodanYa, GodanYaForm);
+        if (holds(text, {"ゃ"})) text = ReplaceAll(text, GodanYa, GodanYaForm);
         verbNeeRuns = nullptr;
     }
-    if (HoldsAny(text, {"にゃ"})) text = ReplaceAll(text, KanjiNya, [](const Match&) { return std::string("には"); });
-    if (HoldsAny(text, {"でなければ", "でないと", "でなきゃ"})) text = ReplaceAll(text, DenakerebaStart, [](const Match&) { return std::string("そうで"); });
-    if (HoldsAny(text, {"そ"})) text = ReplaceAll(text, SoCopulaStart, [](const Match&) { return std::string("そう"); });
-    if (HoldsAny(text, {"そ"})) text = ReplaceAll(text, LoneSo, [](const Match&) { return std::string("そう"); });
-    if (HoldsAny(text, {"しゃ"})) text = ReplaceAll(text, Shaanai, [](const Match&) { return std::string("しょうがない"); });
-    if (text.find("なぁ") != std::string::npos) text = ReplaceAll(text, CallNaa, [](const Match&) { return std::string("なあ"); });
+    if (holds(text, {"にゃ"})) text = ReplaceAll(text, KanjiNya, [](const Match&) { return std::string("には"); });
+    if (holds(text, {"でなければ", "でないと", "でなきゃ"})) text = ReplaceAll(text, DenakerebaStart, [](const Match&) { return std::string("そうで"); });
+    if (holds(text, {"そ"})) text = ReplaceAll(text, SoCopulaStart, [](const Match&) { return std::string("そう"); });
+    if (holds(text, {"そ"})) text = ReplaceAll(text, LoneSo, [](const Match&) { return std::string("そう"); });
+    if (holds(text, {"しゃ"})) text = ReplaceAll(text, Shaanai, [](const Match&) { return std::string("しょうがない"); });
+    if (holds(text, {"なぁ"})) text = ReplaceAll(text, CallNaa, [](const Match&) { return std::string("なあ"); });
     text = ReplaceAll(text, Saate, [](const Match&) { return std::string("さて"); });
     text = ReplaceAll(text, Hidee, [](const Match&) { return std::string("ひどい"); });
     text = ReplaceAll(text, OiTsu, [](const Match&) { return std::string("おい"); });
-    if (HoldsAny(text, {kSoyuKoto})) text = ReplaceAll(text, Literal<kSoyuKoto>, [](const Match&) { return std::string("そういうこと"); });
+    if (holds(text, {kSoyuKoto})) text = ReplaceAll(text, Literal<kSoyuKoto>, [](const Match&) { return std::string("そういうこと"); });
     text = ReplaceAll(text, NnKa, [](const Match& m) { return Cat({m.group[1], "のか"}); });
     text = ReplaceAll(text, Naani, [](const Match&) { return std::string("なに"); });
     text = ReplaceAll(text, KoKara, [](const Match& m) { return Cat({m.group[1], "こから"}); });
     text = ReplaceAll(text, AruN, [](const Match& m) { return ContractedRu("あ", m.group[2]); });
-    if (HoldsAny(text, {kMokkai})) text = ReplaceAll(text, Literal<kMokkai>, [](const Match&) { return std::string("もう一回"); });
+    if (holds(text, {kMokkai})) text = ReplaceAll(text, Literal<kMokkai>, [](const Match&) { return std::string("もう一回"); });
     text = ReplaceAll(text, JanKa, [](const Match&) { return std::string("じゃん"); });
     casualRuns = &runs;
-    if (text.find("ゃいまして") != std::string::npos) text = ReplaceAll(text, ChaiMashite, [](const Match& m) { return std::string(m.group[1]); });
+    if (holds(text, {"ゃいまして"})) text = ReplaceAll(text, ChaiMashite, [](const Match& m) { return std::string(m.group[1]); });
     // とく, といた, どけ...: the と or ど of every form and what goes on from it (Toku).
-    const bool toku = HoldsAny(text, {"とく", "とこ", "とい", "とき", "とけ", "どく", "どこ", "どい", "どき", "どけ"});
+    const bool toku = holds(text, {"とく", "とこ", "とい", "とき", "とけ", "どく", "どこ", "どい", "どき", "どけ"});
     if (toku) text = ReplaceAll(text, TokuInText, [&](const Match& m) {
         // the groups of the match alone, whose end closes the form (書いときな of 書いときなさい); where the match alone
         // is no form, because the stem needs the kanji before it (the かっ of 預かっとく), those of the whole text

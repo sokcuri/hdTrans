@@ -404,7 +404,6 @@ bool PersonNoun(const dict::Codes& c) {
     return false;
 }
 
-// Whether the word source, after the character before, is the kind of word rule is for.
 // s.ends_with(tail) and s.starts_with(head), the last byte first: most Japanese characters share their first ones.
 bool EndsLike(std::string_view s, std::string_view tail) {
     return !tail.empty() && s.size() >= tail.size() && s.back() == tail.back() && s.ends_with(tail);
@@ -416,6 +415,7 @@ bool StartsLike(std::string_view s, std::string_view head) {
 // Whether what WordFits reads of a rule is its kind of word alone.
 constexpr bool KindAlone(ConstraintWord word) { return word != ConstraintWord::Source && word != ConstraintWord::EndsInSource; }
 
+// Whether the word source, after the character before, is the kind of word rule is for.
 // beforeClass: NameClassOf(before).
 bool WordFits(const ConstraintRule& rule, std::string_view source, std::string_view before, int beforeClass,
               const dict::KeySet* cued) {
