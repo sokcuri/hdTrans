@@ -39,3 +39,6 @@ names:in-lines	行くぞ！ (草薙)うん。	has:(쿠사나기)	fix	fixed
 names:in-lines	誰だ？ (弥生)私よ。	has:(야요이)	fix	fixed
 names:in-lines	そう…林》得意な分野だ。	has:하야시》	fix	fixed
 names:in-lines	《そっか…未来》と言った。	has:미래》	keep	fixed
+names:in-lines	渡邊さんが来た。	has:와타나베 씨	fix	fixed
+names:in-lines	酒井さんが来た。	has:사카이 씨	keep	fixed
+names:in-lines	尚文が来た。	has:나오후미가	fix	fixed
