@@ -31,5 +31,5 @@ ending:書くべし	恐るべき力	무서운 힘	keep	builtin-ending
 pattern:学生なれど	弱き者なれど、勇気はある。	약자지만, 용기는 있다.	fix	builtin-pattern
 pattern:学生なれども	本日、天気晴朗なれども波高し。	오늘, 날씨 청랑하지만 파고해.	fix	builtin-pattern
 ending:書くまいぞ	行くまいぞ。	가지 않겠다.	fix	builtin-ending
-ending:書くまいぞ	キジはこうやって焼いてもうまいぞ	꿩은 이렇게 구워도 능숙해	keep	builtin-ending
+ending:書くまいぞ	キジはこうやって焼いてもうまいぞ	꿩은 이렇게 구워도 맛있어	keep	builtin-ending
 pattern:学生なのかもしれぬ	彼が犯人なのかもしれぬ	그가 범인인지도 모른다	fix	builtin-pattern

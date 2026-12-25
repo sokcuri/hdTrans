@@ -131,7 +131,7 @@ normalize:dialect-polite	あれざます	그것입니다	fix	normalize
 normalize:dialect-polite	何ざます 一体!?	무엇입니다 도대체!?	fix	normalize
 normalize:dialect-word	サラダとシャラダの違いは何よ ほんで もしくはシーザーサラダ	샐러드와 샤라다의 차이는 뭐야 그래서 혹은 시저 샐러드	fix	normalize
 normalize:dialect-word	ほんで… よし｡	그래서… 좋아.	fix	normalize
-normalize:dialect-word	ええ生地 選べたよって うれしいわあ！ よかった～！	좋은 옷감 선택할 수 있던 따라 기뻐 아! 다행이다~!	fix	normalize
+normalize:dialect-word	ええ生地 選べたよって うれしいわあ！ よかった～！	좋은 반죽 선택할 수 있던 따라 기뻐 아! 다행이다~!	fix	normalize
 normalize:dialect-word	ほんで行ってみたら つまみに激辛のチーズが出た	그래서 가 보았더니 안주에 극강 매운맛의 치즈가 나왔다	fix	normalize
 normalize:dialect-word	いつから ここにおるんじゃ？ ゆんべからでございます｡	언제부터 여기에 있지? 어젯밤부터입니다.	fix	normalize
 normalize:dialect-word	ええ店ないな ほんまに	좋은 가게 없다 진짜로	fix	normalize

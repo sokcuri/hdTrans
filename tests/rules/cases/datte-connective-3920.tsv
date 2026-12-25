@@ -54,7 +54,7 @@ segment:datte-space	ぬれぎぬだって 言ってるだろ。	누명이라고 
 segment:datte-space	この名刺があったって 言ったんじゃないですか?	이 명함이 있었다고 한 거 아니에요?	fix	segment
 sense:initial-datte	「だって、それは自分のことを守るためで{k=-5.0}―――{/k} 」	「그치만, 그건 자신을 지키기 때문에{k=-5.0}―――{/k} 」	fix	senses
 sense:initial-datte	だって、社交界デビューすら嫌でしかたないのに……	그치만, 사교계 데뷔조차 싫어서 어쩔 수 없는데……	fix	senses
-sense:initial-datte	だって、この状況から穴熊なんて崩し方わかんないよ。角も、香車も、桂馬もないのに	그치만, 이 상황에서 오소리 같은 건 무너뜨리는 방법 몰라. 모퉁이도, 향차도, 계마도 없는데	fix	senses
+sense:initial-datte	だって、この状況から穴熊なんて崩し方わかんないよ。角も、香車も、桂馬もないのに	그치만, 이 상황에서 오소리 같은 건 무너뜨리는 방법 몰라. 각도, 향차도, 계마도 없는데	fix	senses
 sense:initial-datte	だって お兄ちゃんが違うって言ってるだもん	그치만 오빠가 다르다고 하는인걸	fix	senses
 sense:initial-datte	だって そうでもしないと 娯楽とか楽しめないじゃん｡	그치만 그래도 하지 않으면 오락이라든지 즐길 수 없잖아.	fix	senses
 sense:initial-datte	だって、その……そんなの……」	그치만, 그……그런 것……」	fix	senses
@@ -145,7 +145,7 @@ cx:datte-quote:20	正解なくても なくたって答えは僕らの胸の中�
 cx:datte-quote:20	考えなくたって答えは出てる	생각하지 않아도 대답은 나오고 있다	fix	rewrites
 cx:datte-quote:20	そうやって かいがいしく 世話を焼いたって答えは出ないわよ	그렇게 바지런하게 보살펴 주어도 대답은 나오지 않아	fix	rewrites
 cx:datte-quote:20	正解なんてもうなくたって 答えは僕らの胸の中にある	정답 같은 건 이제 없어도 대답은 우리의 가슴속에 있다	fix	rewrites
-cx:datte-quote:20	そんなこと聞かれたって 答えは １つしかないよ	그런 것 질문을 받아도 대답은 1개밖에 없어	fix	rewrites
+cx:datte-quote:20	そんなこと聞かれたって 答えは １つしかないよ	그런 질문을 받아도 대답은 1개밖에 없어	fix	rewrites
 cx:datte-quote:20	[TEL] あんなこと いくらやったって答えは同じだ。	[TEL] 그런 일 아무리 해도 대답은 같다.	fix	rewrites
 cx:datte-quote:20	誰に何を聞いたって 答えは同じですよ？	누구에게 무엇을 들어도 대답은 같아요?	fix	rewrites
 cx:datte-quote:20	話し合ったって 答えは同じよ。	서로 이야기해도 대답은 같아.	fix	rewrites

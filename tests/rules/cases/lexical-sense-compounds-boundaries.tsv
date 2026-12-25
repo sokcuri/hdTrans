@@ -1,7 +1,7 @@
 rule	input	expected	kind	layer
 dict:sole-compound	足の裏も痛くない。	발바닥도 아프지 않다.	fix	lookup
 dict:sole-compound	足の裏から血が出た。	발바닥에서 피가 나왔다.	fix	lookup
-dict:sole-compound	足の裏に触れないで。	발바닥에 접하지 마.	fix	lookup
+dict:sole-compound	足の裏に触れないで。	발바닥에 닿지 마.	fix	lookup
 dict:sole-compound	足の裏の傷を洗った。	발바닥의 상처를 씻었다.	fix	lookup
 dict:petty-adjective	ケチくさいですね。	쩨쩨하네요.	fix	lookup
 dict:petty-adjective	ケチくさくありません。	쩨쩨하지는 않습니다.	fix	lookup

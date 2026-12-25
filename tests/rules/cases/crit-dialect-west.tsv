@@ -20,7 +20,7 @@ normalize:dialect-teiru-yaro	だから 終わった言うてるやろ！	has:말
 normalize:dialect-teiru-yaro	知ってたやろ？	has:알고 있었지	fix	normalize
 normalize:dialect-teiru-yaro	見とるやろ。	has:보고 있지	fix	normalize
 normalize:dialect-teiru-yaro	宿題やろ。	has:숙제지	keep	normalize
-normalize:dialect-toru-potential	もうやっとられん。	has:할 수 없다	fix	normalize
+normalize:dialect-toru-potential	もうやっとられん。	has:버틸 수 없다	fix	normalize
 normalize:dialect-toru-potential	読んどられへん。	has:읽고 있을 수 없다	fix	normalize
 normalize:dialect-word	こないに荒れるんやったら	has:이렇게	fix	normalize
 normalize:dialect-word	バスがこないに決まってる。	has:오지 않을 게 뻔하다	keep	normalize

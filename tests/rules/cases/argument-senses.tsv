@@ -91,7 +91,7 @@ pack:argument-senses:40	敵が何度も大地に武器を打ちつけるよう�
 sense:hazusu-objects	エプロンを外し、貴重品だけ持って店を飛び出す。	has:에이프런을 벗고	fix	senses
 sense:hazusu-objects	慌てて布を押さえていた片手を外し、なんとか受け取る。	has:한 손을 떼고	fix	senses
 sense:hazusu-objects	アイアンナックルは外している。	has:빼고 있다	fix	senses
-sense:hazusu-objects	ネックレスを外した。	has:목걸이를 벗었다	keep	senses
+sense:hazusu-objects	ネックレスを外した。	has:목걸이를 풀었다	keep	senses
 sense:tsuno-horn	髪はややベージュな金色の巻き毛のロングヘア、巻いた角、	has:감은 뿔	fix	senses
 sense:karai-smell	辛い匂いが漂ってきて空腹を刺激する。	has:매운 냄새	fix	senses
 sense:karai-smell	とても辛い過去。	has:괴로운 과거	keep	senses

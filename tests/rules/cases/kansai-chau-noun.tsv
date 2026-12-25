@@ -4,7 +4,7 @@ normalize:kansai-chau-noun	親子やったんちゃうか？	부모와 자식이
 normalize:kansai-chau-noun	行くんちゃう？	가는 거 아니야?	fix	normalize
 normalize:kansai-chau-noun	携帯は替えないほうがいいんちゃう？	휴대폰은 바꾸지 않는 편이 좋은 거 아니야?	fix	normalize
 normalize:kansai-chau-noun	仕事ちゃうん？	일이 아닌 거야?	fix	normalize
-normalize:kansai-chau-noun	うまいんちゃう？	능숙한 거 아니야?	fix	normalize
+normalize:kansai-chau-noun	うまいんちゃう？	맛있는 거 아니야?	fix	normalize
 normalize:kansai-chau-noun	もう帰ったんちゃうか？	벌써 돌아갔지 않은가?	fix	normalize
 normalize:kansai-chau-noun	忘れてるんちゃうかな。	잊고 있는 것이 아닐까.	fix	normalize
 normalize:kansai-chau-noun	全然ちゃうやん。	전혀 다르잖아.	fix	normalize
@@ -15,7 +15,7 @@ normalize:kansai-chau-noun	バレちゃうかな。	들켜버릴까.	keep	normal
 normalize:kansai-chau-noun	見ちゃう？	봐버려?	keep	normalize
 normalize:kansai-chau-noun	死んじゃうよ。	죽어버릴 거야.	keep	normalize
 normalize:kansai-chau-noun	やっちゃうぞ。	해 치우겠어.	keep	normalize
-normalize:kansai-chau-noun	めちゃくちゃうまい。	엄청 능숙하다.	keep	normalize
+normalize:kansai-chau-noun	めちゃくちゃうまい。	엄청 맛있다.	keep	normalize
 normalize:kansai-chau-noun	嘘ちゃうで。	거짓말 아니야.	keep	normalize
 normalize:kansai-chau-noun	キレちゃうよ。	이성을 잃어버릴 거야.	keep	normalize
 normalize:kansai-chau-noun	明日来ちゃうから。	내일 와버리니까.	keep	normalize

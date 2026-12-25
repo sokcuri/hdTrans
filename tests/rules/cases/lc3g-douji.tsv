@@ -1,6 +1,6 @@
 # 규칙: GRM-181
 rule	input	expected	kind	layer
-cx:lc3g-douji:10	触れたと同時に。	has:접한 것과	fix	rewrites
+cx:lc3g-douji:10	触れたと同時に。	has:닿은 것과	fix	rewrites
 cx:lc3g-douji:10	それを認めたと同時に俺の中に	has:인정한 것과	fix	rewrites
 cx:lc3g-douji:10	声を掛けたと同時に気付いた。	has:건 것과	fix	rewrites
 cx:lc3g-douji:10	言ったと同時に殴った、のか？	has:말한 것과	fix	rewrites

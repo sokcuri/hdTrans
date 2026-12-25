@@ -1,0 +1,260 @@
+# 규칙: LEX-8600 LEX-8613 LEX-8614 LEX-8615
+rule	input	expected	kind	layer
+dict:LEX-8600	俺の額には古傷が残っている	has:옛 상처	fix	fixed
+dict:LEX-8600	田中さんの腕前は折り紙付きです	has:확실	fix	fixed
+dict:LEX-8600	折り紙付きの市場	has:확실한	fix	fixed
+dict:LEX-8600	ちゃん付けしないで下さい	has:‘짱’ 호칭	fix	fixed
+dict:LEX-8600	君付けとかで呼ばれてるイメージがあるんですよ	has:‘군’ 호칭	fix	fixed
+dict:LEX-8600	社長をさん付けで呼ぶという	has:‘씨’를 붙여	fix	fixed
+dict:LEX-8600	やはり、ちゃん付けで呼びます	has:‘짱’을 붙여	fix	fixed
+dict:LEX-8600	別にどうもしないよ	has:아무렇지도	fix	fixed
+dict:LEX-8600	本選びって自分の内面が出るじゃないですか	has:책 고르기	fix	fixed
+dict:LEX-8600	私の飲みかけの紅茶	has:마시다 만	fix	fixed
+dict:LEX-8600	相変わらずテキトーだなぁ	has:적당	fix	fixed
+dict:LEX-8600	何でも叶うなら、遊び倒したい	has:실컷	fix	fixed
+dict:LEX-8600	と並び称されるほど	has:나란히 일컬어	fix	fixed
+dict:LEX-8600	ごま油香る本場仕込みのジューシーなあんが絶品です	has:본고장에서 배운	fix	fixed
+dict:LEX-8600	振りかざした刃を、俺は甘んじて受ける	has:달게	fix	fixed
+dict:LEX-8600	帯を快く書いていただきました	has:흔쾌히	fix	fixed
+dict:LEX-8600	みんな、くだりがあってね	has:대목	fix	fixed
+dict:LEX-8600	家の抱き枕と抱き心地が似てますよー	has:안았을 때의 느낌	fix	fixed
+dict:LEX-8600	最後にひとつ、手締めでもしたら	has:손뼉 마무리	fix	fixed
+dict:LEX-8600	一丁締め	has:손뼉 한 번 마무리	fix	fixed
+dict:LEX-8600	そうそう、一本締め	has:손뼉 마무리	fix	fixed
+dict:LEX-8600	どこがちょちょいのちょいだよ	has:식은 죽 먹기	fix	fixed
+dict:LEX-8600	元気なんてこれっぽちもないくせに、俺を気遣ってくれる	has:눈곱만큼도	fix	fixed
+dict:LEX-8600	軽蔑する気になんか、これっぽっちもならない	has:눈곱만큼도	fix	fixed
+dict:LEX-8600	楽しませてくれるじゃない、謎の白頭巾軍団	has:흰 두건	fix	fixed
+dict:LEX-8600	路電の停留所が見えてきた	has:노면 전차	fix	fixed
+dict:LEX-8600	田中さんの勝ち筋はないのか	has:이길 길	fix	fixed
+dict:LEX-8600	じゃあ、挨拶回りに行ってきます	has:인사 다니기	fix	fixed
+dict:LEX-8600	クラブ長の元に挨拶まわりに行ってくれるかな	has:인사 다니기	fix	fixed
+dict:LEX-8600	かやぶきは通気性	has:초가	fix	fixed
+dict:LEX-8600	彼が石化してしまったんだ	has:석화	fix	fixed
+dict:LEX-8600	見えたパンツにゾッコン	has:홀딱 반함	fix	fixed
+dict:LEX-8600	また下がってきて偽陰性になる	has:위음성	fix	fixed
+dict:LEX-8600	オールインクルーシブです	has:올인클루시브	fix	fixed
+dict:LEX-8600	オールインクルーシブです	has:올인	fix	fixed
+dict:LEX-8600	そうこうしているうちにごみ袋でつけ置き中の	has:담가 두기	fix	fixed
+dict:LEX-8600	明日土曜日は昼すぎ通り雨の可能性があると	has:지나가는 비	fix	fixed
+dict:LEX-8600	南京下見といって下見板張りのなかでも	has:비늘판벽	fix	fixed
+dict:LEX-8600	南京下見といって下見板張りのなかでも	has:비늘판	fix	fixed
+dict:LEX-8600	記憶が難しい高次脳機能障がい	has:장애	fix	fixed
+dict:LEX-8600	障がい者の目ではないと思う	has:장애인	fix	fixed
+dict:LEX-8600	学祭に制服着てさ	has:학교 축제	fix	fixed
+dict:LEX-8600	地上げで稼いでいるとか	has:땅 매입	fix	fixed
+dict:LEX-8600	馬込とは大違いでしょう	has:큰 차이	fix	fixed
+dict:LEX-8600	街の中心部にある五つ星ホテル	has:5성급 호텔	fix	fixed
+dict:LEX-8600	私がお世話になった三つ星	has:별 세 개	fix	fixed
+dict:LEX-8600	なので、クール便で	has:냉장 택배	fix	fixed
+dict:LEX-8600	角ハイください	has:가쿠하이볼	fix	fixed
+dict:LEX-8600	６一飛車を用意した手なので	has:비차	fix	fixed
+dict:LEX-8600	モミジが奇麗に彩っています	has:단풍	fix	fixed
+dict:LEX-8600	一番飼ってみたいフクロウですね	has:부엉이	fix	fixed
+dict:LEX-8600	史上初の米中ロ首脳会談も実現	has:미중러	fix	fixed
+dict:LEX-8600	深せんでの米中露、そして米中首脳会談で	has:미중러	fix	fixed
+dict:LEX-8600	月火水チーム、解答参りましょう	has:월화수	fix	fixed
+dict:LEX-8600	木金土日はそこそこ天気、もつと思うんですよね	has:목금토	fix	fixed
+dict:LEX-8600	弾んだ声で演劇部員の女の子が近づいてくる	has:들뜬 목소리	fix	fixed
+dict:LEX-8600	奇跡なので、おふた方とも	has:두 분	fix	fixed
+dict:LEX-8600	厳粛な雰囲気のお二方が	has:두 분	fix	fixed
+dict:LEX-8600	ひしっと抱き合う二人	has:꼭	fix	fixed
+dict:LEX-8600	居たたまれないので、友達に断って先に出てきた	has:견딜 수	fix	fixed
+dict:LEX-8600	見積もりを取って後日ということではなく	has:견적	fix	fixed
+dict:LEX-8600	出たな、鍋奉行	has:전골 담당	fix	fixed
+dict:LEX-8600	日本大好き夫婦に日本の鍋の素は	has:전골 육수	fix	fixed
+dict:LEX-8600	鍋つゆコーナーありますね	has:전골 육수	fix	fixed
+dict:LEX-8600	鍋パーティーなんて最高	has:전골 파티	fix	fixed
+dict:LEX-8600	更に、博多の牛もつ鍋は１人前大盛り１１００円	has:곱창전골	fix	fixed
+dict:LEX-8600	海鮮鍋の前にさ	has:해물전골	fix	fixed
+dict:LEX-8600	うま塩が２票と寄せ鍋が１票	has:모둠전골	fix	fixed
+dict:LEX-8600	かに鍋 いきたいですよね	has:게전골	fix	fixed
+dict:LEX-8600	鴨鍋１つ頂いていいですか	has:오리전골	fix	fixed
+dict:LEX-8600	京野菜と和牛が入った極上味噌鍋に	has:된장전골	fix	fixed
+dict:LEX-8600	四川料理を代表する火鍋を表現した作品や	has:훠궈	fix	fixed
+dict:LEX-8600	この大玉みたらし団子ですか	has:미타라시 경단	fix	fixed
+dict:LEX-8600	つけめんと中華そばの2種類	has:중화 소바	fix	fixed
+dict:LEX-8600	粗びきの十割そばでございます	has:주와리 소바	fix	fixed
+dict:LEX-8600	二八そばとは そば粉８に対して	has:니하치 소바	fix	fixed
+dict:LEX-8600	新そばの時季だよね	has:햇메밀국수	fix	fixed
+dict:LEX-8600	この秋、地元で取れたそばの実を使い	has:메밀 열매	fix	fixed
+dict:LEX-8600	そば屋さんをオープンするほど	has:메밀국수집	fix	fixed
+dict:LEX-8600	江戸前の そばつゆって濃いんですよ	has:메밀국수 장국	fix	fixed
+dict:LEX-8600	日本初の大型からくり時計が登場	has:움직이는 인형 시계	fix	fixed
+dict:LEX-8600	使い捨てカイロはなかなか温まらない	has:일회용 핫팩	fix	fixed
+dict:LEX-8600	これをパスタ生地に包んで	has:파스타 반죽	fix	fixed
+dict:LEX-8600	パン生地の中にフィリングを閉じ込め	has:빵 반죽	fix	fixed
+dict:LEX-8600	今月は合わせて５円引き上げます	has:엔 인상	fix	fixed
+dict:LEX-8600	ほかの地域でも一律で１０円引き下げます	has:엔 인하	fix	fixed
+dict:LEX-8600	ミシュランガイド二つ星	has:별 두 개	fix	fixed
+dict:LEX-8600	一つ星の名店でも提供	has:별 한 개	fix	fixed
+dict:LEX-8600	よだれ鶏	has:요다레도리	fix	fixed
+dict:LEX-8600	２円引き上げられました	has:엔 인상	fix	fixed
+dict:LEX-8600	これが うまいこといったら	has:잘	fix	fixed
+dict:LEX-8600	機先を制するように、先生が付け加える	has:기선을 제압	fix	fixed
+dict:LEX-8600	着替えないといけないし、早々にお引き取り願おう	has:돌아가 달라고	fix	fixed
+dict:LEX-8600	眉をたわめた後、田中さんは、先生の	has:찌푸	fix	fixed
+dict:LEX-8600	なんとなく角切りになってれば	has:깍둑썰기	fix	fixed
+dict:LEX-8600	模擬戦の目的はチームの課題を浮き彫りにする事	has:부각시	fix	fixed
+dict:LEX-8600	経営の課題が浮き彫りとなった	has:부각	fix	fixed
+dict:LEX-8600	見かけない顔だね	has:낯선 얼굴	fix	fixed
+dict:LEX-8600	迎えた今節は後半開始早々	has:시작하자마자	fix	fixed
+dict:LEX-8600	試合開始早々から	has:시작하자마자	fix	fixed
+dict:LEX-8600	どうも よくご無事で	has:무사하셔서 다행입	fix	fixed
+dict:LEX-8600	よく無事で	has:무사해서 다행이야	fix	fixed
+dict:LEX-8600	今月いっぱいで この店閉めようと思っとるんじゃよ	has:이번 달까지	fix	fixed
+dict:LEX-8600	今年いっぱいで会社との	has:올해까지	fix	fixed
+dict:LEX-8600	ご覧のような医療費の拡大です	has:보시는 것과 같은	fix	fixed
+dict:LEX-8600	スケトウダラを味噌仕立てで煮込んだ郷土料理	has:된장풍	fix	fixed
+dict:LEX-8600	クリーム仕立てのトマトスープを使用して	has:크림풍	fix	fixed
+dict:LEX-8600	審査員の胃に優しいスープ仕立てに	has:수프풍	fix	fixed
+dict:LEX-8600	濃厚コンソメ仕立てのだしをかけて召し上がれ	has:콩소메풍	fix	fixed
+dict:LEX-8600	一本取られた	has:한 방	fix	fixed
+dict:LEX-8600	歌舞伎界の大名跡	has:명적	fix	fixed
+dict:LEX-8600	歌舞伎界の大名跡	has:큰 명적	fix	fixed
+dict:LEX-8600	何物にも代え難いといいます	has:무엇과도 바꿀 수	fix	fixed
+dict:LEX-8600	まずは ここ この局面から数手	has:몇 수	fix	fixed
+dict:LEX-8600	公になったら	has:공개	fix	fixed
+dict:LEX-8600	やってられないだろう	has:버틸 수	fix	fixed
+dict:LEX-8600	やってらんないっすよ	has:버틸 수	fix	fixed
+dict:LEX-8600	ああ まいったよ	has:난감하네	fix	fixed
+dict:LEX-8600	まいったねハハハ	has:난감하네	fix	fixed
+dict:LEX-8600	あ〜あ まいったわ	has:난감하네	fix	fixed
+dict:LEX-8600	世界平和だなんてよく言うよ	has:말은 잘하네	fix	fixed
+dict:LEX-8600	フン よく言うわ	has:말은 잘하네	fix	fixed
+dict:LEX-8600	んな泥臭ぇ姿で よく言うぜ	has:말은 잘하네	fix	fixed
+dict:LEX-8600	大雨に加え、落雷があったため試合開始早々に試合を中断	has:시작하자마자	fix	fixed
+dict:LEX-8600	心配の種があります	has:걱정거리	fix	fixed
+dict:LEX-8600	正解は柿の種でした	has:카키노타네	fix	fixed
+dict:LEX-8600	やんちゃ坊主	has:개구쟁이	fix	fixed
+dict:LEX-8600	お笑い芸人と一緒にしないで	has:똑같이 취급하지 마	fix	fixed
+dict:LEX-8600	おまえと一緒にするな	has:똑같이 취급하지 마	fix	fixed
+dict:LEX-8600	あの子と一緒にすんな	has:똑같이 취급하지 마	fix	fixed
+dict:LEX-8600	新たなブランド米が誕生したのです	has:브랜드 쌀	fix	fixed
+dict:LEX-8600	地元の酒米を使った	has:양조용 쌀	fix	fixed
+dict:LEX-8600	一体どうしたっていうんですか	has:어떻게 된 겁니까	fix	fixed
+dict:LEX-8600	一体どうしたって言うんですか	has:어떻게 된 겁니까	fix	fixed
+dict:LEX-8600	深大寺そばってしちゃうんですよ	has:진다이지 소바	fix	fixed
+dict:LEX-8600	町そばの名店	has:동네 소바	fix	fixed
+dict:LEX-8600	えきそばって何	has:에키 소바	fix	fixed
+dict:LEX-8600	今年はタコスや油そば	has:아부라 소바	fix	fixed
+dict:LEX-8600	そば茶 たまに見ますよね	has:메밀차	fix	fixed
+dict:LEX-8600	ここでは そば打ち体験や	has:메밀국수 만들기	fix	fixed
+dict:LEX-8600	ここでは そば打ち体験や	has:메밀국수 만들기 체험	fix	fixed
+dict:LEX-8600	うどん派を そば派に変えてしまったと	has:메밀국수파	fix	fixed
+dict:LEX-8600	あの、そば好き有名人も憂慮	has:메밀국수 애호가	fix	fixed
+dict:LEX-8600	３．５キロの天そばと３．１	has:튀김 소바	fix	fixed
+dict:LEX-8600	あったかい春菊天そばは、うれしい３５０円です	has:쑥갓튀김 소바	fix	fixed
+dict:LEX-8600	８月に常陸秋そばの種をまいて	has:히타치 가을 메밀	fix	fixed
+dict:LEX-8600	昔、なぜか日本そばを焼いて出してきたことがあったっけ	has:일본 메밀국수	fix	fixed
+dict:LEX-8600	じゃあおろしそばっぽい味なのかな	has:무즙 소바	fix	fixed
+dict:LEX-8600	夜店の焼そばか	has:야키소바	fix	fixed
+dict:LEX-8600	僕は固焼きそばですね	has:가타야키소바	fix	fixed
+dict:LEX-8600	へぎそばって そうなんすね	has:헤기소바	fix	fixed
+dict:LEX-8600	沖縄そば	has:오키나와 소바	fix	fixed
+dict:LEX-8600	富士そばさんですよ	has:후지소바	fix	fixed
+dict:LEX-8600	あんかけそば	has:앙카케 소바	fix	fixed
+dict:LEX-8600	そばチェーンの店	has:메밀국수 체인	fix	fixed
+dict:LEX-8600	前年産より中国産玄そばも二千五百円も	has:통메밀	fix	fixed
+dict:LEX-8600	昔から この辺りで食べられてる今庄そばになります	has:이마조 소바	fix	fixed
+dict:LEX-8600	そば売り場へ	has:메밀국수 매장	fix	fixed
+dict:LEX-8614	変なこと聞いてごめんなさい	has:이상한 걸	fix	fixed
+dict:LEX-8614	変なことを聞くけど	has:이상한 걸	fix	fixed
+dict:LEX-8614	何で そんなこと聞くねん	has:그런 걸	fix	fixed
+dict:LEX-8614	どうしてそんなことを聞く	has:그런 걸	fix	fixed
+dict:LEX-8614	街の皆さんにこんなことを聞いてみました	has:이런 걸	fix	fixed
+dict:LEX-8615	口溶けのいいふんわりのバゲットに	has:입안에서 녹는 느낌	fix	fixed
+dict:LEX-8615	せっかくだし、髪留めも使わせてもらおう	has:머리핀	fix	fixed
+dict:LEX-8615	磯焼けが始まる前の２０１８年	has:갯녹음	fix	fixed
+dict:LEX-8615	今度 お茶漬けにさせてねえッ	has:오차즈케	fix	fixed
+dict:LEX-8615	もう丸焦げ	has:새까맣게 탐	fix	fixed
+dict:LEX-8615	ずっと、部活漬けだったかな	has:동아리 활동에 파묻힘	fix	fixed
+dict:LEX-8600	丼ご飯と一緒に かき込んで	has:퍼	fix	fixed
+dict:LEX-8600	我らは魔女の称号を得た人間を高く買っている	has:높이	fix	fixed
+dict:LEX-8600	ただ、最後までお付き合いお願いしますね	has:끝까지 함께	fix	fixed
+dict:LEX-8600	こうしちゃいられない	has:이러고 있을 때가 아	fix	fixed
+dict:LEX-8600	あーあ、見ちゃいられないわね	has:보고 있을 수	fix	fixed
+dict:LEX-8600	食感も良くて味、言うことなし	has:더 바랄 게 없음	fix	fixed
+dict:LEX-8600	なあなあで現状に甘えてたツケね	has:대충	fix	fixed
+dict:LEX-8600	冴え渡る	has:빛을 발	fix	fixed
+dict:LEX-8600	これだけ高く買い取ってもなお	has:비싸게 매입	fix	fixed
+dict:LEX-8600	ひとつき当たり１１回勤務で	has:한 달당	fix	fixed
+dict:LEX-8600	当たりです	has:정답입	fix	fixed
+dict:LEX-8615	マムシのアルコール漬け くれ	has:알코올 절임	fix	fixed
+dict:LEX-8600	一体、どんなからくり装置が完成したのか	has:자동 장치	fix	fixed
+dict:LEX-8613	取材はこの辺でいいですか	has:이쯤이면	fix	fixed
+dict:LEX-8613	それでは、この辺で終わりにします	has:이쯤에서 끝	fix	fixed
+dict:LEX-8613	それじゃ、今日はこの辺でね	has:오늘은 이쯤에서	fix	fixed
+dict:LEX-8613	じゃ、この辺で	has:그럼, 이쯤에서	fix	fixed
+dict:LEX-8615	仕事も趣味も音楽漬けの毎日を送る田中さん	has:음악에 파묻힌	fix	fixed
+dict:LEX-8600	ひとつき当たりの使える金額がおよそ６４００円増加して	has:한 달당	fix	fixed
+dict:LEX-8600	書きかけなんだ	has:쓰다 만 것	fix	fixed
+dict:LEX-8600	ＧＷ明けには花粉が収まるといいな	has:골든위크 뒤에	fix	fixed
+dict:LEX-8614	そんなこと聞かれても、どう答えていいのやら	has:그런 질문을	fix	fixed
+dict:LEX-8600	どうも参ったな	has:아무래도 난처하네	fix	fixed
+dict:LEX-8600	中盤でベロを出すのがいい	has:혀를 내	fix	fixed
+dict:LEX-8600	ベロの奥のほうを挙上させる	has:혀의	fix	fixed
+dict:LEX-8600	中盤でベロを出すのがいい	has:혀를	fix	fixed
+dict:LEX-8600	ベロがしっかり上あごにつくようになると	has:혀가	fix	fixed
+dict:LEX-8600	いやいや うまいこと言うな	has:재치 있게 말하네	fix	fixed
+dict:LEX-8600	いやいや うまいこと言うな	has:재치 있게 말	fix	fixed
+dict:LEX-8613	この辺で止めておこう	has:이쯤에서 그만	fix	fixed
+dict:LEX-8600	続投する考えを示しています	has:유임할 생각	fix	fixed
+dict:sense-defaults:101	仕切り直しだよ	has:재시작	fix	lookup
+dict:sense-defaults:102	単純に悪目立ちしたくないだけよ	has:나쁘게 눈에	fix	lookup
+dict:sense-defaults:105	それが俺の育ての親の教えだ	has:길러 준 부모	fix	lookup
+dict:sense-defaults:107	海の香りをさらに引き立てた	has:돋보이게	fix	lookup
+dict:sense-defaults:108	ここは いったん仕切り直して	has:다시 시작	fix	lookup
+dict:sense-defaults:109	社長の言うこと聞かへんからさ	has:말을	fix	lookup
+dict:sense-defaults:110	言うこときかないと食べちゃうわよ	has:말을	fix	lookup
+dict:sense-defaults:117	この日も早朝の声かけから始まります	has:말 걸기	fix	lookup
+dict:sense-defaults:165	5人の供述のすり合わせで5人が	has:조율	fix	lookup
+dict:sense-defaults:166	もう一度吹き抜けを見上げる	has:뚫린 공간	fix	lookup
+dict:sense-defaults:167	焦げの味というか	has:탄 부분	fix	lookup
+dict:sense-defaults:168	小さな綻びから	has:허점	fix	lookup
+dict:sense-defaults:173	５分以上かかる泡立てが２分ほど振ると	has:거품 내기	fix	lookup
+dict:sense-defaults:175	しかも、濁点抜きの間違えで	has:실수	fix	lookup
+dict:sense-defaults:176	相変わらず剣の冴えが天才的だな	has:예리함	fix	lookup
+dict:sense-defaults:178	西京漬けとかに漬かっていると	has:절임	fix	lookup
+dict:sense-defaults:179	並び替えミスがないようにしたいが	has:재배열	fix	lookup
+dict:sense-defaults:180	収穫した年の中で縮れが強いホウキモロコシだけを使って	has:곱슬기	fix	lookup
+dict:sense-defaults:181	皇居の通り抜けが行われています	has:통과	fix	lookup
+dict:sense-defaults:182	身請けのお話が来ているとか	has:몸값 치르기	fix	lookup
+dict:sense-defaults:183	警視庁はもう１人の逃げ遅れについても	has:대피하지 못한 사람	fix	lookup
+dict:sense-defaults:184	もしかして、そっちにも財務部のがさ入れが	has:가택 수색	fix	lookup
+dict:sense-defaults:185	イライラ	has:짜증	fix	lookup
+dict:sense-defaults:188	あと言い間違えっちゅうのもあって	has:말실수	fix	lookup
+dict:sense-defaults:190	CM明けた	has:광고가 끝	fix	lookup
+dict:sense-defaults:193	ＣＭ明け １号車	has:광고 뒤	fix	lookup
+dict:sense-defaults:197	ＧＷ明け初日の昼休み──	has:골든위크 뒤	fix	lookup
+dict:sense-defaults:217	何という和みパワーの持ち主だろうか	has:편안함	fix	lookup
+dict:sense-defaults:104	改めて続投の意を示していた	has:유임	fix	lookup
+dict:LEX-8600	言い間違えた。	has:잘못 말했다	keep	lookup
+dict:LEX-8615	ブレーキを踏み間違えた。	has:잘못 밟았다	fix	fixed
+dict:LEX-8615	踏み間違えによる事故。	has:잘못 밟기	fix	lookup
+dict:LEX-8615	文字を並び替えると、	has:재배열하면	fix	lookup
+dict:LEX-8600	食べかけた。	has:먹으려고 했다	keep	lookup
+dict:LEX-8600	食べかけのまま。	has:먹다 만 채	fix	fixed
+dict:LEX-8600	食べかけだ。	has:먹다 만 것이다	fix	lookup
+dict:LEX-8600	少しして、彼が来た。	has:잠시 후	fix	fixed
+dict:LEX-8600	少ししていただきました。	lacks:잠시 후	keep	fixed
+dict:LEX-8600	ＧＷが明けた。	lacks:골든위크 뒤	keep	fixed
+dict:LEX-8600	連休明けた。	has:연휴 끝났다	keep	lookup
+dict:LEX-8600	人を踏みつけにするな。	has:짓밟지 마	fix	fixed
+dict:LEX-8600	障害がある。	has:장애가 있다	keep	lookup
+dict:LEX-8600	鍋を火にかける。	has:냄비를	keep	lookup
+dict:LEX-8600	作業着姿の男。	has:작업복	keep	lookup
+dict:LEX-8600	飛行機に乗る。	has:비행기를	keep	lookup
+dict:LEX-8615	心が和みます。	lacks:편안함	keep	lookup
+dict:LEX-8615	鍋が焦げつきます。	lacks:눌어붙음	keep	lookup
+dict:LEX-8615	一晩漬け込んで	lacks:재우기	keep	lookup
+dict:LEX-8615	仕事漬けの毎日。	has:일에 파묻힌	fix	fixed
+dict:LEX-8608	午後三時ちょうどに着く。	has:3시 정각에	fix	fixed
+dict:LEX-8608	その時ちょうど電話が鳴った。	has:마침	keep	local
+dict:LEX-8613	この辺で一番高いビル。	has:이 근처에서	fix	fixed
+dict:LEX-8613	この辺に駅はありますか。	has:이 근처에	keep	lookup
+dict:LEX-8613	この辺では有名だ。	has:이 근처에서는	fix	fixed
+dict:LEX-8613	今日はこの辺で終わります。	has:이쯤에서	fix	fixed
+dict:LEX-8614	言うことがある。	lacks:말을 들	keep	lookup
+dict:LEX-8614	お前の言うことは聞かない。	has:듣지 않는다	keep	lookup
+dict:LEX-8614	言うことを聞け。	has:말을 들어라	keep	lookup

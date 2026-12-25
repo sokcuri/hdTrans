@@ -1,0 +1,21 @@
+# 규칙: LEX-8600 LEX-8601 LEX-8609 LEX-8612 LEX-8613 LEX-8614 LEX-8616
+rule	input	expected	kind	layer
+dict:LEX-8600	偽陰性になる。	has:위음성	fix	fixed
+dict:LEX-8600	偽陽性の人。	has:위양성	fix	fixed
+dict:LEX-8613	あの人たちと一緒にするな。	has:똑같이 취급하지 마	fix	fixed
+dict:LEX-8600	もうやってられない。	has:버틸 수 없	fix	fixed
+dict:LEX-8600	彼女に気取られないようこっそり胸を撫で下ろす。	has:들키지 않	fix	fixed
+dict:LEX-8600	お引き取り願います。	has:돌아가 주시기	fix	fixed
+dict:LEX-8601	これ、うまい。	has:맛있	fix	local
+dict:LEX-8601	カラオケがうまい。	has:능숙	keep	local
+dict:LEX-8609	日光に当たると溶ける。	lacks:해당	fix	packs
+dict:LEX-8609	私が折れてしまうわけにはいかないんだ。	lacks:부러	fix	packs
+dict:LEX-8609	自信をなくした人。	has:잃	fix	packs
+dict:LEX-8616	どうしても潰したくないのです。	lacks:아무래도	fix	local
+dict:LEX-8616	どうしても必要なんだ。	lacks:아무래도	fix	local
+dict:LEX-8612	そういう方もいる。	has:분	fix	packs
+dict:LEX-8614	逆に聞きたい。	has:묻고	fix	packs
+dict:LEX-8614	音楽を聞きたい。	has:듣고	keep	local
+dict:LEX-8609	枝が折れてしまった。	has:부러	keep	lookup
+dict:LEX-8613	みんなと一緒に行こう。	has:함께	keep	lookup
+dict:LEX-8609	これは詐欺に当たる。	has:해당	keep	lookup

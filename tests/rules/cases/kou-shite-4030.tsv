@@ -19,7 +19,7 @@ cx:kou-shite:15	そうして夜が更けていった	그렇게 해서 밤이 깊
 cx:kou-shite:15	そうして、二人はその運だめしに	has:그렇게 해서, 두 사람은	fix	rewrites
 cx:kou-shite:10	こうしてくれ	이렇게 해 줘	keep	rewrites
 cx:kou-shite:10	こうしておけば大丈夫だ	has:이렇게 해 두면	keep	rewrites
-cx:kou-shite:10	こうしてはいられない	has:이렇게 하고 있을 수 없다	keep	rewrites
+cx:kou-shite:10	こうしてはいられない	has:이러고 있을 때가 아니다	keep	rewrites
 cx:kou-shite:10	こうしてもいい？	has:이렇게 해도	keep	rewrites
 cx:kou-shite:10	こうしてから寝る	has:이렇게 하고 나서	keep	rewrites
 cx:kou-shite:10	こうしてみると	has:이렇게 해 보면	keep	rewrites

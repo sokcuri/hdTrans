@@ -33,6 +33,6 @@ rewrite:past-sequence	彼女は振り返ると、そこに彼がいた。	has:�
 rewrite:past-sequence	振り返ると、そこに彼がいた。	has:돌아보니,	keep	rewrites
 rewrite:past-sequence	財布を開けると、お金がなかった。	has:여니,	keep	rewrites
 rewrite:past-sequence	本を読んでいると、お湯が沸いた。	has:있으니,	keep	rewrites
-rewrite:past-sequence	秘部に触れると、美穂のかわいらしいお尻がぴくんと跳ねた。	has:접하자,	keep	rewrites
+rewrite:past-sequence	秘部に触れると、美穂のかわいらしいお尻がぴくんと跳ねた。	has:닿자,	keep	rewrites
 rewrite:past-sequence	などと、とりとめのない事を考えて居ると、水口の油障子が、がたごと云って、お金が帰って来た。	has:있는데,	keep	rewrites
 rewrite:past-sequence	と、一彦の手からひったくるように鍵をとると、お礼もいわずに元きた道へ走り去りました。	has:집자,	keep	rewrites

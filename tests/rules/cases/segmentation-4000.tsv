@@ -17,7 +17,7 @@ segment:te-no	帰ってのんびりする	돌아가 빈둥거린다	keep	analysi
 segment:te-no	来てのお楽しみ	has:온	keep	analysis
 segment:te-no	初めてのこと	첫 일	keep	analysis
 normalize:kana-nee	お前は見つからねえって言うが	너는 발견되지 않는다고 말하지만	fix	normalize
-normalize:kana-nee	どうしても助からねえ	아무래도 살아나지 않는다	fix	normalize
+normalize:kana-nee	どうしても助からねえ	아무리 해도 살아나지 않는다	fix	normalize
 normalize:kana-nee	ですからねえ	lacks:않	keep	normalize
 normalize:kana-nee	東京からねえ	lacks:않	keep	normalize
 normalize:kana-nee	君ならねぇ	너라면	keep	normalize

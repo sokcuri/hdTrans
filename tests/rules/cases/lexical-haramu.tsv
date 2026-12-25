@@ -107,7 +107,7 @@ dict:w:42204	帆に風を孕ませた	돛에 바람을 품게 했다	keep	local
 dict:w:14963	スカートが風を孕んだ	스커트가 바람을 품었다	keep	local
 dict:w:42204	風を孕ませて走る	바람을 품게 해 달린다	keep	local
 dict:w:42204	空気を孕ませる	공기를 품게 한다	keep	local
-dict:w:42204	生地に空気を孕ませる	옷감에 공기를 품게 한다	keep	local
+dict:w:42204	生地に空気を孕ませる	반죽에 공기를 품게 한다	keep	local
 dict:w:42202	胎児を孕む	태아를 임신한다	fix	defaults
 pack:argument-senses:35815	子種を孕む	씨를 품는다	keep	packs
 dict:w:42202	子どもを孕む	아이를 임신한다	fix	defaults

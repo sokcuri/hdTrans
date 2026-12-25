@@ -25,7 +25,7 @@ conjugation:stressed-negative	私の息子達はお前などに負けはせん�
 conjugation:stressed-negative	ほう、隠しはせんのだな？	호오, 숨기지는 않는구나?	fix	conjugation
 conjugation:stressed-negative	この街の結界など恐れはせんわ！	has:무서워하지는 않아	fix	conjugation
 conjugation:stressed-negative	目の前の敵は、決して見逃しはせぬ。	눈앞의 적은, 결코 놓치지는 않는다.	fix	conjugation
-conjugation:stressed-negative	あの人は別に責めはしないだろう	그 사람은 따로 탓하지는 않을 것이다	fix	conjugation
+conjugation:stressed-negative	あの人は別に責めはしないだろう	그 사람은 딱히 탓하지는 않을 것이다	fix	conjugation
 conjugation:stressed-negative	さして驚きはしない。	별로 놀라지는 않는다.	fix	conjugation
 normalize:rya-negative	ボンクラ共がいくら集まったところで対して変わりゃせん。	has:바뀌지는 않는다	fix	normalize
 normalize:rya-negative	これくらいじゃ壊れりゃしないだろう	이 정도는 망가지지는 않을 것이다	fix	normalize
@@ -42,7 +42,7 @@ sound:old-suru-negative	如何せん、上手くいかなかったらしい。	�
 sound:old-suru-negative	この処方せん、全部鑑査したものだよね。	이 처방전, 전부 감사한 것이지.	keep	sound
 sound:old-suru-negative	予期せぬ人物の顔がスクリーンに映った。	예기치 못한 인물의 얼굴이 스크린에 비쳤다.	keep	sound
 sound:old-suru-negative	俺の目は誤魔化せんぞ！	내 눈은 속일 수 없어!	keep	sound
-sound:old-suru-negative	俺は先生に、聞く。	나는 선생님에게, 듣는다.	keep	sound
+sound:old-suru-negative	俺は先生に、聞く。	나는 선생님에게, 묻는다.	keep	sound
 sound:old-suru-negative	４万８千円	4만 8천엔	keep	sound
 sound:old-suru-negative	船が大きく揺れた。	배가 크게 흔들렸다.	keep	sound
 sound:old-suru-negative	予防線を引く	예방선을 긋는다	keep	sound

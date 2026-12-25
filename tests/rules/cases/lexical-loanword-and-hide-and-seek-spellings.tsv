@@ -43,9 +43,9 @@ dict:names.145100	「コックローチ・ドーパントを見たよ」	「코�
 dict:names.295108	ビースト・ドーパント	비스트 도펀트	fix	defaults
 dict:names.295108	ビースト・ドーパントを見た。	비스트 도펀트를 보았다.	fix	defaults
 dict:names.295108	「ビースト・ドーパントを見たよ」	「비스트 도펀트를 봤어」	fix	defaults
-dict:jisjk:17669	寄せ鍋	모둠냄비	fix	defaults
-dict:jisjk:17669	寄せ鍋を食べた。	모둠냄비를 먹었다.	fix	defaults
-dict:jisjk:17669	「寄せ鍋を食べたよ」	「모둠냄비를 먹었어」	fix	defaults
+dict:jisjk:17669	寄せ鍋	모둠전골	fix	defaults
+dict:jisjk:17669	寄せ鍋を食べた。	모둠전골을 먹었다.	fix	defaults
+dict:jisjk:17669	「寄せ鍋を食べたよ」	「모둠전골을 먹었어」	fix	defaults
 dict:jisjk:261240	ジョイパット	조이패드	fix	defaults
 dict:jisjk:261240	ジョイパットを見た。	조이패드를 보았다.	fix	defaults
 dict:jisjk:261240	「ジョイパットを見たよ」	「조이패드를 봤어」	fix	defaults

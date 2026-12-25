@@ -46,7 +46,7 @@ cx:novel-fixes-2:1130	嫌だな、かかわり合いになりたくないな。	
 cx:novel-fixes-2:1130	あの人とは関わり合いがない。	!rule:cx:novel-fixes-2:1130	keep	rewrites
 cx:novel-fixes-2:1140	喧嘩中の二人は聞く耳を持たない。	has:귀를 기울이지 않는다	fix	rewrites
 cx:novel-fixes-2:1140	聞く耳がない。	!rule:cx:novel-fixes-2:1140	keep	rewrites
-cx:novel-fixes-2:1145	「私達の人生を滅茶苦茶にしたやつらは何不自由なく生きているっていうのに？！」	has:엉망진창으로 만든 녀석들은	fix	rewrites
+cx:novel-fixes-2:1145	「私達の人生を滅茶苦茶にしたやつらは何不自由なく生きているっていうのに？！」	has:엉망으로 만든 녀석들은	fix	rewrites
 cx:novel-fixes-2:1145	めちゃくちゃに強い。	!rule:cx:novel-fixes-2:1145	keep	rewrites
 cx:novel-fixes-2:1150	ぐちゃぐちゃに潰れる三人を見て、後悔するんだろうと直感した。	has:엉망진창으로 무너지는	fix	rewrites
 cx:novel-fixes-2:1150	めちゃくちゃに強い。	!rule:cx:novel-fixes-2:1150	keep	rewrites

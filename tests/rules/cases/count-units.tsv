@@ -268,7 +268,7 @@ cx:tai-count:6	一体のゴーレムが現れた。	한 마리의 골렘이 나�
 cx:tai-count:10	この辺一体いつから	이 근처 도대체 언제부터	keep	rewrites
 cx:count-units:135	花を三輪さんに渡した。	꽃을 미와 씨에게 건네주었다.	keep	rewrites
 cx:count-units:135	椿は三輪に言った。	츠바키는 미와에게 말했다.	keep	rewrites
-cx:count-units:135	菊が三輪の家に届いた。	국화가 미와의 집에 닿았다.	keep	rewrites
+cx:count-units:135	菊が三輪の家に届いた。	국화가 미와의 집에 도착했다.	keep	rewrites
 cx:count-units:130	二輪の薔薇を贈った。	두 송이의 장미를 선물했다.	fix	rewrites
 cx:count-units:115	飛行機は一機くんのものだ。	비행기는 카즈키 군의 것이다.	keep	rewrites
 cx:count-units:51	二切れのパン	두 조각의 빵	keep	rewrites

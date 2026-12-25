@@ -1,0 +1,384 @@
+# 규칙: LEX-8600 LEX-8601 LEX-8602 LEX-8603 LEX-8604 LEX-8605 LEX-8606 LEX-8607 LEX-8608 LEX-8609 LEX-8610 LEX-8611 LEX-8612 LEX-8613 LEX-8614 LEX-8616 LEX-8617 LEX-8618
+rule	input	expected	kind	layer
+pack:sense-defaults:umai:1	生地やパーツの配置が とてもうまいわ。	rule:pack:sense-defaults:umai:1=능숙하다	fix	packs
+pack:sense-defaults:umai:1	歌がうまい。	rule:pack:sense-defaults:umai:1=능숙하다	keep	packs
+pack:sense-defaults:umai:2	ダンス うまいからね	rule:pack:sense-defaults:umai:2=능숙하다	keep	packs
+pack:sense-defaults:umai:3	この子はうまい。	rule:pack:sense-defaults:umai:3=능숙하다	keep	packs
+pack:sense-defaults:umai:5	うまい言い訳だ。	rule:pack:sense-defaults:umai:5=능숙하다	keep	packs
+pack:sense-defaults:umai:7	そこまでうまくない。	rule:pack:sense-defaults:umai:7=능숙하다	keep	packs
+pack:sense-defaults:umaiku:1	これが うまいこといったら	rule:pack:sense-defaults:umaiku:1=되다	fix	packs
+pack:sense-defaults:umaiku:1	書かせていただきました。うまいこといったところで	rule:pack:sense-defaults:umaiku:1=되다	fix	packs
+pack:sense-defaults:hazusu:1	ポイントを外す。	rule:pack:sense-defaults:hazusu:1=놓치다	fix	packs
+pack:sense-defaults:hazusu:1	ＰＫを外した。	rule:pack:sense-defaults:hazusu:1=놓치다	fix	packs
+pack:sense-defaults:hazusu:1	先ほどは真ん中３６ｍからの位置のペナルティーキックを外してし	rule:pack:sense-defaults:hazusu:1=놓치다	fix	packs
+pack:sense-defaults:hazusu:1	予想を外した。	rule:pack:sense-defaults:hazusu:1=놓치다	fix	packs
+pack:sense-defaults:hazusu:2	弾を外した。	rule:pack:sense-defaults:hazusu:2=빗맞히다	fix	packs
+pack:sense-defaults:hazusu:3	あと何か糖度を測るために袋を外すロボットを作るのかなと	rule:pack:sense-defaults:hazusu:3=벗기다	fix	packs
+pack:sense-defaults:hazusu:3	事後にラップを外して処分して換気扇を消せば	rule:pack:sense-defaults:hazusu:3=벗기다	fix	packs
+pack:sense-defaults:hazusu:4	「は、そうでした。今、拘束してる結束バンドを外しますね」	rule:pack:sense-defaults:hazusu:4=풀다	fix	packs
+pack:sense-defaults:hazusu:4	著しく軽減できる代わりにブレーキを外しすぎて	rule:pack:sense-defaults:hazusu:4=풀다	fix	packs
+pack:sense-defaults:hazusu:5	それで制御パネルを外すんだ。	rule:pack:sense-defaults:hazusu:5=떼다	fix	packs
+pack:sense-defaults:hazusu:5	カバーを外す。	rule:pack:sense-defaults:hazusu:5=떼다	fix	packs
+pack:sense-defaults:hazusu:5	封鎖していた板を外し。	rule:pack:sense-defaults:hazusu:5=떼다	fix	packs
+pack:sense-defaults:hazusu:6	音を外した。	rule:pack:sense-defaults:hazusu:6=틀리다	fix	packs
+pack:sense-defaults:toriageru:1	子どもからおもちゃを取り上げる。	rule:pack:sense-defaults:toriageru:1=빼앗다	keep	packs
+pack:sense-defaults:toriageru:1	携帯を取り上げる。	rule:pack:sense-defaults:toriageru:1=빼앗다	keep	packs
+pack:sense-defaults:noseru:1	人をのせたバス。	rule:pack:sense-defaults:noseru:1=태우다	keep	packs
+pack:sense-defaults:noseru:3	声だけに情報をのせてお伝えするのが。	rule:pack:sense-defaults:noseru:3=싣다	fix	packs
+pack:sense-defaults:kairo:1	カイロ近郊で	rule:pack:sense-defaults:kairo:1=카이로	keep	packs
+pack:sense-defaults:kairo:3	カイロに行く。	rule:pack:sense-defaults:kairo:3=카이로	keep	packs
+pack:sense-defaults:betsuni:2	また別に効かないものが出てくるって	rule:pack:sense-defaults:betsuni:2=따로	fix	packs
+pack:sense-defaults:soredake:1	それだけ重要度が増しています。	rule:pack:sense-defaults:soredake:1=그만큼	fix	packs
+pack:sense-defaults:soredake:1	それだけ大雨につながるということ。	rule:pack:sense-defaults:soredake:1=그만큼	fix	packs
+pack:sense-defaults:choudo:1	また、新潟２０度ちょうどあるんですね。	rule:pack:sense-defaults:choudo:1=정확히	fix	packs
+pack:sense-defaults:agaru:1	揚がっちゃうよ	rule:pack:sense-defaults:agaru:1=튀겨지다	fix	packs
+pack:sense-defaults:agaru:1	漬け込み入りません。この揚がり方です！	rule:pack:sense-defaults:agaru:1=튀겨지다	fix	packs
+pack:sense-defaults:agaru:2	さくさくに揚がった天ぷらに、	rule:pack:sense-defaults:agaru:2=튀겨지다	fix	packs
+pack:sense-defaults:agaru:2	〈さあ とんかつが揚がったようです〉	rule:pack:sense-defaults:agaru:2=튀겨지다	fix	packs
+pack:sense-defaults:agaru:2	天ぷらが揚がった。	rule:pack:sense-defaults:agaru:2=튀겨지다	keep	packs
+pack:sense-defaults:fureru0:1	僕は個人的にはさっき触れたように東京圏の中の話であれば	rule:pack:sense-defaults:fureru0:1=언급하다	fix	packs
+pack:sense-defaults:fureru0:2	ふだん化学に触れない方にもノーベル賞の研究に触れる	rule:pack:sense-defaults:fureru0:2=접하다	fix	packs
+pack:sense-defaults:fureru0:2	芸術に触れる。	rule:pack:sense-defaults:fureru0:2=접하다	keep	packs
+pack:sense-defaults:fureru:1	〈それが 水に触れた瞬間にブワッと広がって	rule:pack:sense-defaults:fureru:1=닿다	fix	packs
+pack:sense-defaults:fureru:1	額に何かが触れ、すぐに離れた。	rule:pack:sense-defaults:fureru:1=닿다	fix	packs
+pack:sense-defaults:fureru:1	肌に触れる。	rule:pack:sense-defaults:fureru:1=닿다	keep	packs
+pack:sense-defaults:fureru:1	手に触れる。	rule:pack:sense-defaults:fureru:1=닿다	keep	packs
+pack:sense-defaults:fureru:2	ことに触れ、こう指摘しています。	rule:pack:sense-defaults:fureru:2=대해 언급하다	fix	packs
+pack:sense-defaults:fureru:2	問題に触れる。	rule:pack:sense-defaults:fureru:2=대해 언급하다	fix	packs
+pack:sense-defaults:fureru:2	話題に触れました。	rule:pack:sense-defaults:fureru:2=대해 언급하다	fix	packs
+pack:sense-defaults:fureru:3	触れて回る。	rule:pack:sense-defaults:fureru:3=퍼뜨리다	fix	packs
+pack:sense-defaults:furu:1	……といっても、どんなネタを振れば反応してくれるんだろう。	rule:pack:sense-defaults:furu:1=던지다	fix	packs
+pack:sense-defaults:hameru:1	彼にはめられた。	rule:pack:sense-defaults:hameru:1=passive:속다	fix	packs
+pack:sense-defaults:hassuru:1	カメラが特殊な電波を発していました。	rule:pack:sense-defaults:hassuru:1=내다	fix	packs
+pack:sense-defaults:hassuru:1	熱を発する。	rule:pack:sense-defaults:hassuru:1=내다	fix	packs
+pack:sense-defaults:hassuru:1	頭のどこかが警告を発する。	rule:pack:sense-defaults:hassuru:1=내다	fix	packs
+pack:sense-defaults:hassuru:1	悲鳴を発する。	rule:pack:sense-defaults:hassuru:1=내다	keep	packs
+pack:sense-defaults:hikitate:1	味を引き立てる。	rule:pack:sense-defaults:hikitate:1=돋보이게 하다	fix	packs
+pack:sense-defaults:hikitate:1	エビのおいしさを引き立てた	rule:pack:sense-defaults:hikitate:1=돋보이게 하다	fix	packs
+pack:sense-defaults:hikitate:1	素材のうまみを引き立てます。	rule:pack:sense-defaults:hikitate:1=돋보이게 하다	fix	packs
+pack:sense-defaults:kakeru2:1	椅子にかけてください。	rule:pack:sense-defaults:kakeru2:1=앉다	fix	packs
+pack:sense-defaults:kakeru:1	仕上げに抹茶パウダーをかけた	rule:pack:sense-defaults:kakeru:1=뿌리다	fix	packs
+pack:sense-defaults:kakeru:1	<オリーブオイルと塩こしょうを かけたら…	rule:pack:sense-defaults:kakeru:1=뿌리다	fix	packs
+pack:sense-defaults:kikuyowaru:1	弾んだ呼吸を徐々に整えていきましょう。	rule:pack:sense-defaults:kikuyowaru:1=가빠지다	fix	packs
+pack:sense-defaults:kyuu:1	急な坂を上る。	rule:pack:sense-defaults:kyuu:1=가파르다	fix	packs
+pack:sense-defaults:kyuu:1	獣の足跡を追い 急な斜面を登ります。	rule:pack:sense-defaults:kyuu:1=가파르다	fix	packs
+pack:sense-defaults:kyuu:1	急な上り坂の入り口にさしかかる。	rule:pack:sense-defaults:kyuu:1=가파르다	fix	packs
+pack:sense-defaults:majiwaru:1	県道と交わる道路には、	rule:pack:sense-defaults:majiwaru:1=만나다	fix	packs
+pack:sense-defaults:majiwaru:1	とすると この交わっている直線は何ていいましたっけ？	rule:pack:sense-defaults:majiwaru:1=만나다	fix	packs
+pack:sense-defaults:majiwaru:1	二つの線が交わる。	rule:pack:sense-defaults:majiwaru:1=만나다	fix	packs
+pack:sense-defaults:majiwaru:2	道路と交わる場所。	rule:pack:sense-defaults:majiwaru:2=만나다	fix	packs
+pack:sense-defaults:nakusu:1	リップクリームをなくしちゃうんですよ。	rule:pack:sense-defaults:nakusu:1=잃어버리다	fix	packs
+pack:sense-defaults:nakusu:1	財布をなくしちゃった。	rule:pack:sense-defaults:nakusu:1=잃어버리다	keep	packs
+pack:sense-defaults:nakusu:1	財布をなくしちゃう。	rule:pack:sense-defaults:nakusu:1=잃어버리다	keep	packs
+pack:sense-defaults:nakusu:1	財布をなくした。	rule:pack:sense-defaults:nakusu:1=잃어버리다	keep	packs
+pack:sense-defaults:nakusu:3	自信をなくす。	rule:pack:sense-defaults:nakusu:3=잃다	fix	packs
+pack:sense-defaults:nakusu:4	自信なくした。	rule:pack:sense-defaults:nakusu:4=잃다	fix	packs
+pack:sense-defaults:nakusu:4	あ〜 ダメだ今ので やる気なくした。	rule:pack:sense-defaults:nakusu:4=잃다	fix	packs
+pack:sense-defaults:nakusu:4	「あー……やる気なくすわ……」	rule:pack:sense-defaults:nakusu:4=잃다	fix	packs
+pack:sense-defaults:naosu:1	怪我が直る。	rule:pack:sense-defaults:naosu:1=낫다	fix	packs
+pack:sense-defaults:naosu:1	怪我が治った。	rule:pack:sense-defaults:naosu:1=낫다	keep	packs
+pack:sense-defaults:naosu:1	風邪がなおる。	rule:pack:sense-defaults:naosu:1=낫다	keep	packs
+pack:sense-defaults:niataru:1	人たちの支援活動に当たり、	rule:pack:sense-defaults:niataru:1=에 임하다	fix	packs
+pack:sense-defaults:niataru:1	実際に対応に当たる自治体。	rule:pack:sense-defaults:niataru:1=에 임하다	fix	packs
+pack:sense-defaults:niataru:1	消火活動に当たる。	rule:pack:sense-defaults:niataru:1=에 임하다	fix	packs
+pack:sense-defaults:niataru:1	警備に当たる警察官。	rule:pack:sense-defaults:niataru:1=에 임하다	keep	packs
+pack:sense-defaults:niataru:2	来るか、逆にティーの後ろの山に当たって	rule:pack:sense-defaults:niataru:2=에 부딪치다	fix	packs
+pack:sense-defaults:niataru:2	右の木に当たりました！	rule:pack:sense-defaults:niataru:2=에 부딪치다	fix	packs
+pack:sense-defaults:niataru:2	電柱に当たる。	rule:pack:sense-defaults:niataru:2=에 부딪치다	keep	packs
+pack:sense-defaults:niataru:3	「私に当たらないでください」	rule:pack:sense-defaults:niataru:3=에게 맞다	fix	packs
+pack:sense-defaults:niataru:3	私に当たったらどうするつもりよ！	rule:pack:sense-defaults:niataru:3=에게 맞다	fix	packs
+pack:sense-defaults:niataru:4	相手のスライディングが足に当たり一瞬バランスを崩しますが	rule:pack:sense-defaults:niataru:4=에 맞다	fix	packs
+pack:sense-defaults:niataru:5	風に当たりたい。	rule:pack:sense-defaults:niataru:5=을 쐬다	fix	packs
+pack:sense-defaults:niataru:5	日差しに当たる。	rule:pack:sense-defaults:niataru:5=을 쐬다	fix	packs
+pack:sense-defaults:niataru:5	「『少しは太陽に当たるようにして下さいね。』」	rule:pack:sense-defaults:niataru:5=을 쐬다	fix	packs
+pack:sense-defaults:niataru:5	ちょっと 夜風に当たってくるよ。	rule:pack:sense-defaults:niataru:5=을 쐬다	fix	packs
+pack:sense-defaults:nitsumaru0:1	煮汁が煮詰まるまで 煮たものがこちらですね。	rule:pack:sense-defaults:nitsumaru0:1=졸아들다	fix	packs
+pack:sense-defaults:nitsumaru0:1	煮汁が煮詰まったら火を止める。	rule:pack:sense-defaults:nitsumaru0:1=졸아들다	fix	packs
+pack:sense-defaults:nitsumaru:1	話が煮詰まってきた。	rule:pack:sense-defaults:nitsumaru:1=마무리되다	fix	packs
+pack:sense-defaults:nitsumaru:1	計画が煮詰まった。	rule:pack:sense-defaults:nitsumaru:1=마무리되다	fix	packs
+pack:sense-defaults:nobiru:1	税金が伸びたら逆に削られるんです。	rule:pack:sense-defaults:nobiru:1=늘다	fix	packs
+pack:sense-defaults:nobiru:1	距離が伸びたらしいんですよ。	rule:pack:sense-defaults:nobiru:1=늘다	fix	packs
+pack:sense-defaults:nobiru:2	しゅっと こう 茎が伸びて	rule:pack:sense-defaults:nobiru:2=뻗다	fix	packs
+pack:sense-defaults:nobiru:2	折り重なるようにその列が伸びています。	rule:pack:sense-defaults:nobiru:2=뻗다	fix	packs
+pack:sense-defaults:nobiru:3	時間が伸びた。	rule:pack:sense-defaults:nobiru:3=길어지다	fix	packs
+pack:sense-defaults:nozomu:1	中東の平和は望めません。	rule:pack:sense-defaults:nozomu:1=바라다	fix	packs
+pack:sense-defaults:nozomu:1	誰も一人きりの世界なんて望んでない。	rule:pack:sense-defaults:nozomu:1=바라다	fix	packs
+pack:sense-defaults:ochikomu:1	販売が落ち込んできています。それでもプレーヤーの数は	rule:pack:sense-defaults:ochikomu:1=줄어들다	fix	packs
+pack:sense-defaults:ochikomu:1	売り上げが落ち込む。	rule:pack:sense-defaults:ochikomu:1=줄어들다	fix	packs
+pack:sense-defaults:ochikomu:1	映画界が どんどん落ち込んでいくしみたいなことですよね。	rule:pack:sense-defaults:ochikomu:1=줄어들다	fix	packs
+pack:sense-defaults:ochitsuku2:1	「……落ち着いた？」	rule:pack:sense-defaults:ochitsuku2:1=진정되다	fix	packs
+pack:sense-defaults:ochitsuku2:1	「少しは落ち着いた？」	rule:pack:sense-defaults:ochitsuku2:1=진정되다	fix	packs
+pack:sense-defaults:ochitsuku2:2	ええ 落ち着きますよね。	rule:pack:sense-defaults:ochitsuku2:2=마음이 편해지다	fix	packs
+pack:sense-defaults:ochitsuku2:3	家が一番落ち着く。	rule:pack:sense-defaults:ochitsuku2:3=마음이 편해지다	fix	packs
+pack:sense-defaults:ochitsuku2:3	この部屋は落ち着くなあ。	rule:pack:sense-defaults:ochitsuku2:3=마음이 편해지다	fix	packs
+pack:sense-defaults:ochitsuku:1	落ち着いた声で話す。	rule:pack:sense-defaults:ochitsuku:1=차분하다	fix	packs
+pack:sense-defaults:ochitsuku:1	落ち着いた環境のもとで	rule:pack:sense-defaults:ochitsuku:1=차분하다	fix	packs
+pack:sense-defaults:ochitsuku:1	落ち着いた雰囲気で はい…眺めも良くてね。	rule:pack:sense-defaults:ochitsuku:1=차분하다	fix	packs
+pack:sense-defaults:ochitsuku:1	落ち着いた色合い。	rule:pack:sense-defaults:ochitsuku:1=차분하다	fix	packs
+pack:sense-defaults:ochitsuku:2	日本が好きでコロナの流行が落ち着いてから	rule:pack:sense-defaults:ochitsuku:2=진정되다	fix	packs
+pack:sense-defaults:ochitsuku:2	痛みが落ち着く。	rule:pack:sense-defaults:ochitsuku:2=진정되다	fix	packs
+pack:sense-defaults:ochitsuku:2	葉物野菜を中心に価格が落ち着いたことが要因と	rule:pack:sense-defaults:ochitsuku:2=진정되다	fix	packs
+pack:sense-defaults:oreru:1	彼が折れた。	rule:pack:sense-defaults:oreru:1=꺾이다	fix	packs
+pack:sense-defaults:oreru:1	だけど、俺が折れてしまうわけにはいかないんだ。	rule:pack:sense-defaults:oreru:1=꺾이다	fix	packs
+pack:sense-defaults:otosu:1	函谷関を落とす。	rule:pack:sense-defaults:otosu:1=함락시키다	fix	packs
+pack:sense-defaults:otosu:2	汚れは洗剤で落とす。	rule:pack:sense-defaults:otosu:2=없애다	fix	packs
+pack:sense-defaults:otosu:3	第１セットを落とした。	rule:pack:sense-defaults:otosu:3=내주다	fix	packs
+pack:sense-defaults:otosu:3	このゲームを落としてしまう。	rule:pack:sense-defaults:otosu:3=내주다	fix	packs
+pack:sense-defaults:otosu:3	２ゲームを落としますが、エースの意地を見せます。	rule:pack:sense-defaults:otosu:3=내주다	fix	packs
+pack:sense-defaults:otosu:4	体重を落とす。	rule:pack:sense-defaults:otosu:4=빼다	fix	packs
+pack:sense-defaults:otosu:5	サビを落とす。	rule:pack:sense-defaults:otosu:5=없애다	fix	packs
+pack:sense-defaults:sasu:1	薄日がさすでしょう。	rule:pack:sense-defaults:sasu:1=비치다	fix	packs
+pack:sense-defaults:sasu:1	日がさす。	rule:pack:sense-defaults:sasu:1=비치다	fix	packs
+pack:sense-defaults:shiboru:1	音量を絞る。	rule:pack:sense-defaults:shiboru:1=낮추다	fix	packs
+pack:sense-defaults:shiboru:2	引き金を絞る。	rule:pack:sense-defaults:shiboru:2=당기다	fix	packs
+pack:sense-defaults:shiboru:2	言われトリガーを絞ると──	rule:pack:sense-defaults:shiboru:2=당기다	fix	packs
+pack:sense-defaults:shiboru:3	旗に狙いを絞ったダイナミックな作戦を選びました。	rule:pack:sense-defaults:shiboru:3=좁히다	fix	packs
+pack:sense-defaults:shiboru:3	テーマを絞った部屋でして、ままごと遊びとか、ちっちゃいころ、	rule:pack:sense-defaults:shiboru:3=좁히다	fix	packs
+pack:sense-defaults:shiboru:3	対象を絞った。	rule:pack:sense-defaults:shiboru:3=좁히다	keep	packs
+pack:sense-defaults:sonaeru:1	深刻化する前に定額で備える。	rule:pack:sense-defaults:sonaeru:1=대비하다	fix	packs
+pack:sense-defaults:sonaeru:1	災害に備える。	rule:pack:sense-defaults:sonaeru:1=대비하다	keep	packs
+pack:sense-defaults:tawamu:1	眉がたわんだ。	rule:pack:sense-defaults:tawamu:1=일그러지다	fix	packs
+pack:sense-defaults:tawamu:1	うっとりとした微笑みが消え、眉がたわむ。	rule:pack:sense-defaults:tawamu:1=일그러지다	fix	packs
+pack:sense-defaults:todoku:1	もう買わずに、届いたカニを	rule:pack:sense-defaults:todoku:1=도착하다	fix	packs
+pack:sense-defaults:todoku:1	届いた商品の電源を入れると	rule:pack:sense-defaults:todoku:1=도착하다	fix	packs
+pack:sense-defaults:todoku:1	荷物が届きました。	rule:pack:sense-defaults:todoku:1=도착하다	keep	packs
+pack:sense-defaults:todoku:1	手紙が届いた。	rule:pack:sense-defaults:todoku:1=도착하다	keep	packs
+pack:sense-defaults:todoku:2	自宅に突然届いた身に覚えのない契約書に多額の請求。	rule:pack:sense-defaults:todoku:2=도착하다	fix	packs
+pack:sense-defaults:todoku:3	これが実際に届いた商品。袋に入っていたのは歯ブラシ１本	rule:pack:sense-defaults:todoku:3=도착하다	fix	packs
+pack:sense-defaults:tomeru:1	煮汁が煮詰まったら火を止める。	rule:pack:sense-defaults:tomeru:1=끄다	fix	packs
+pack:sense-defaults:tomeru:1	「早く火を止めろ」	rule:pack:sense-defaults:tomeru:1=끄다	fix	packs
+pack:sense-defaults:tomeru:1	火を止める。	rule:pack:sense-defaults:tomeru:1=끄다	fix	packs
+pack:sense-defaults:tomeru:1	そうしましたら１回、火を止めて	rule:pack:sense-defaults:tomeru:1=끄다	fix	packs
+pack:sense-defaults:tomeru:2	喧嘩を止める。	rule:pack:sense-defaults:tomeru:2=말리다	fix	packs
+pack:sense-defaults:toreru:1	これでこすってあげると奇麗に油が取れていきます。	rule:pack:sense-defaults:toreru:1=빠지다	fix	packs
+pack:sense-defaults:toreru:1	汚れが取れる。	rule:pack:sense-defaults:toreru:1=빠지다	keep	packs
+pack:sense-defaults:toreru:2	なんか足のむくみが取れる感じがして	rule:pack:sense-defaults:toreru:2=풀리다	fix	packs
+pack:sense-defaults:toreru:2	疲れが取れた。	rule:pack:sense-defaults:toreru:2=풀리다	keep	packs
+pack:sense-defaults:toreru:3	ボタンが取れた。	rule:pack:sense-defaults:toreru:3=떨어지다	keep	packs
+pack:sense-defaults:toreru:4	そう呼ばれるようになったそうですがまだ確認は取れてません。	rule:pack:sense-defaults:toreru:4=되다	fix	packs
+pack:sense-defaults:toru:2	コートを取る。	rule:pack:sense-defaults:toru:2=벗다	fix	packs
+pack:sense-defaults:tsukkomu:1	冬なんかポケットにカイロと一緒に突っ込んで	rule:pack:sense-defaults:tsukkomu:1=집어넣다	fix	packs
+pack:sense-defaults:tsukkomu:1	「えぇっ！？　口にボールを突っ込むの！？」	rule:pack:sense-defaults:tsukkomu:1=집어넣다	fix	packs
+pack:sense-defaults:tsukkomu:1	口に手を突っ込む。	rule:pack:sense-defaults:tsukkomu:1=집어넣다	keep	packs
+pack:sense-defaults:tsukkomu:2	手を突っ込む。	rule:pack:sense-defaults:tsukkomu:2=집어넣다	keep	packs
+pack:sense-defaults:tsukkomu:3	り取りして、突っ込んだ議論をした上で採決して、本会議にかける	rule:pack:sense-defaults:tsukkomu:3=파고들다	fix	packs
+pack:sense-defaults:tsukkomu:3	必ずしも突っ込んだ議論が行われてはいなかったという、	rule:pack:sense-defaults:tsukkomu:3=파고들다	fix	packs
+pack:sense-defaults:tsumeru:1	それでも第３クオーターから立て直し、徐々に点差を詰めて	rule:pack:sense-defaults:tsumeru:1=좁히다	fix	packs
+pack:sense-defaults:tsumeru:1	差を詰める。	rule:pack:sense-defaults:tsumeru:1=좁히다	fix	packs
+pack:sense-defaults:tsumeru:1	しかし、徐々に点差を詰めると	rule:pack:sense-defaults:tsumeru:1=좁히다	fix	packs
+pack:sense-defaults:tsumu:1	こういうふうに回して こう葉を摘んで…	rule:pack:sense-defaults:tsumu:1=따다	fix	packs
+pack:sense-defaults:tsumu:1	花を摘む。	rule:pack:sense-defaults:tsumu:1=따다	fix	packs
+pack:sense-defaults:tsumu:1	仕上げは、一緒に摘んだハーブを添えて。	rule:pack:sense-defaults:tsumu:1=따다	fix	packs
+pack:sense-defaults:tsumu:2	鼻をむにゅっと摘んだ。	rule:pack:sense-defaults:tsumu:2=꼬집다	fix	packs
+pack:sense-defaults:tsumu:3	おかずを摘む。	rule:pack:sense-defaults:tsumu:3=집다	fix	packs
+pack:sense-defaults:waku:1	あの日、鉄道の開通に、町じゅうが歓喜に沸いた、	rule:pack:sense-defaults:waku:1=들끓다	fix	packs
+pack:sense-defaults:wareru:1	犯人の身元が割れた。	rule:pack:sense-defaults:wareru:1=밝혀지다	fix	packs
+pack:sense-defaults:wareru:2	私たちは話し合いを始め意見は真っ二つに割れました。	rule:pack:sense-defaults:wareru:2=갈리다	fix	packs
+pack:sense-defaults:wareru:2	意見が割れる。	rule:pack:sense-defaults:wareru:2=갈리다	fix	packs
+pack:sense-defaults:wareru:2	もめたり まあ…でも意見が割れて	rule:pack:sense-defaults:wareru:2=갈리다	fix	packs
+pack:sense-defaults:karai:1	これはもう辛いのが好きな方はこれを多めにしてください 豆板醤	rule:pack:sense-defaults:karai:1=맵다	fix	packs
+pack:sense-defaults:karai:1	ここにね この さっき作ったちょっとピリ辛なタレを	rule:pack:sense-defaults:karai:1=맵다	fix	packs
+pack:sense-defaults:karai:1	この料理は辛い。	rule:pack:sense-defaults:karai:1=맵다	keep	packs
+pack:sense-defaults:karai:1	辛いラーメン。	rule:pack:sense-defaults:karai:1=맵다	keep	packs
+pack:sense-defaults:karai:1	辛いカレー。	rule:pack:sense-defaults:karai:1=맵다	keep	packs
+pack:sense-defaults:karai:2	私、辛いの苦手なんですけど	rule:pack:sense-defaults:karai:2=맵다	fix	packs
+pack:sense-defaults:karai:2	辛いのは好きだが	rule:pack:sense-defaults:karai:2=맵다	fix	packs
+pack:sense-defaults:karai:3	豚肉 もりもり入ってめちゃくちゃ辛くてみたいな。	rule:pack:sense-defaults:karai:3=맵다	fix	packs
+pack:sense-defaults:kaku:1	同竜 同角９七銀から	rule:pack:sense-defaults:kaku:1=각	fix	packs
+pack:sense-defaults:sabi:1	サビを落とす。	rule:pack:sense-defaults:sabi:1=녹	fix	packs
+pack:sense-defaults:sabi:1	サビが浮く。	rule:pack:sense-defaults:sabi:1=녹	keep	packs
+pack:sense-defaults:tane:1	種を取り出す。	rule:pack:sense-defaults:tane:1=씨앗	fix	packs
+pack:sense-defaults:hou:1	［…で 偉い方］	rule:pack:sense-defaults:hou:1=분	fix	packs
+pack:sense-defaults:hou:1	優しい方だ。	rule:pack:sense-defaults:hou:1=분	fix	packs
+pack:sense-defaults:hou:1	「とてもすごい方なんですね」	rule:pack:sense-defaults:hou:1=분	fix	packs
+pack:sense-defaults:hou:3	いろんな方の。	rule:pack:sense-defaults:hou:3=분	fix	packs
+pack:sense-defaults:hou:3	そういう方になりました。	rule:pack:sense-defaults:hou:3=분	fix	packs
+pack:sense-defaults:ikiume:1	て方もいるかもしれません。	rule:pack:sense-defaults:ikiume:1=분	fix	packs
+pack:sense-defaults:ikiume:1	多くの方が亡くなりました。	rule:pack:sense-defaults:ikiume:1=분	fix	packs
+pack:sense-defaults:ikiume:2	「京船桜が丘の方と話すときです」	rule:pack:sense-defaults:ikiume:2=분	fix	packs
+pack:sense-defaults:ikiume:2	「入巣さんはそういう方とよく会うんですか？」	rule:pack:sense-defaults:ikiume:2=분	fix	packs
+pack:sense-defaults:amarini:1	延べ５億８０００万件余りに上る	rule:pack:sense-defaults:amarini:1=남짓에	fix	packs
+pack:sense-defaults:amarini:1	百人余りに上る。	rule:pack:sense-defaults:amarini:1=남짓에	fix	packs
+pack:sense-defaults:amarini:1	だけで３割余りに及んでいますね。	rule:pack:sense-defaults:amarini:1=남짓에	fix	packs
+pack:sense-defaults:bouzu:1	なんか 坊主にしろって言われるんです。	rule:pack:sense-defaults:bouzu:1=까까머리	fix	packs
+pack:sense-defaults:bouzu:2	黒髪坊主で	rule:pack:sense-defaults:bouzu:2=까까머리	fix	packs
+pack:sense-defaults:fight:1	ファイト！	rule:pack:sense-defaults:fight:1=파이팅	keep	packs
+pack:sense-defaults:fight:1	もう一杯。ファイト！	rule:pack:sense-defaults:fight:1=파이팅	keep	packs
+pack:sense-defaults:hiraki:1	差の開きが大きい。	rule:pack:sense-defaults:hiraki:1=격차	fix	packs
+pack:sense-defaults:kanojo:1	彼女を作る。	rule:pack:sense-defaults:kanojo:1=여자친구	keep	packs
+pack:sense-defaults:kanojo:2	彼女ができるって、こういうことなのか。	rule:pack:sense-defaults:kanojo:2=여자친구	fix	packs
+pack:sense-defaults:kanojo:2	［それまでに彼女ができるといいな］	rule:pack:sense-defaults:kanojo:2=여자친구	fix	packs
+pack:sense-defaults:kanojo:3	何やねん。彼女いたけどって。	rule:pack:sense-defaults:kanojo:3=여자친구	fix	packs
+pack:sense-defaults:kanojo:3	彼女いるの？	rule:pack:sense-defaults:kanojo:3=여자친구	fix	packs
+pack:sense-defaults:kanojo:3	さっき言ってたでしょ？彼女作る気ないって。	rule:pack:sense-defaults:kanojo:3=여자친구	fix	packs
+pack:sense-defaults:karakuri:1	からくり箱	rule:pack:sense-defaults:karakuri:1=태엽 장치	fix	packs
+pack:sense-defaults:komanew:1	ベスト16に駒を進めました。	rule:pack:sense-defaults:komanew:1=진출하다	fix	packs
+pack:sense-defaults:komanew:1	準決勝に駒を進めた。	rule:pack:sense-defaults:komanew:1=진출하다	fix	packs
+pack:sense-defaults:komanew:2	決勝へ駒を進めていました。	rule:pack:sense-defaults:komanew:2=진출하다	fix	packs
+pack:sense-defaults:kome:1	米は高い。	rule:pack:sense-defaults:kome:1=쌀	fix	packs
+pack:sense-defaults:kome:1	米を炊く。	rule:pack:sense-defaults:kome:1=쌀	keep	packs
+pack:sense-defaults:kome:2	[…で 米は	rule:pack:sense-defaults:kome:2=쌀	fix	packs
+pack:sense-defaults:mane:1	そんなマネはさせないからな。	rule:pack:sense-defaults:mane:1=짓	fix	packs
+pack:sense-defaults:mane:1	二度とこんなまねをするな。行くぞ！	rule:pack:sense-defaults:mane:1=짓	fix	packs
+pack:sense-defaults:saku:1	何か策があるのかね？	rule:pack:sense-defaults:saku:1=계책	fix	packs
+pack:sense-defaults:saku:1	何か策はないだろうか。	rule:pack:sense-defaults:saku:1=계책	fix	packs
+pack:sense-defaults:soba:1	そばを食べる。	rule:pack:sense-defaults:soba:1=메밀국수	keep	packs
+pack:sense-defaults:soba:4	「そばがおいしいなら しかたがない」。	rule:pack:sense-defaults:soba:4=메밀국수	fix	packs
+pack:sense-defaults:soba:6	そばです。	rule:pack:sense-defaults:soba:6=메밀국수	fix	packs
+pack:sense-defaults:tsukkomare:1	友達に突っ込まれる。	rule:pack:sense-defaults:tsukkomare:1=passive:핀잔을 듣다	fix	packs
+pack:sense-defaults:tsuzuki:1	仕事の続きをする。	rule:pack:sense-defaults:tsuzuki:1=다음	fix	packs
+pack:sense-defaults:tsuzuki:1	昨日の続きをする前に	rule:pack:sense-defaults:tsuzuki:1=다음	fix	packs
+pack:sense-defaults:tsuzuki:1	さて、本の続きを……	rule:pack:sense-defaults:tsuzuki:1=다음	fix	packs
+pack:sense-defaults:tsuzuki:1	話の続きを聞かせて。	rule:pack:sense-defaults:tsuzuki:1=다음	fix	packs
+pack:sense-defaults:tsuzuki:3	続きから始める。	rule:pack:sense-defaults:tsuzuki:3=다음	fix	packs
+pack:sense-defaults:tsuzuki:3	続きを読む。	rule:pack:sense-defaults:tsuzuki:3=다음	fix	packs
+pack:sense-defaults:kiku:1	「……なら、プロに聞く？」	rule:pack:sense-defaults:kiku:1=묻다	fix	packs
+pack:sense-defaults:kiku:1	先生に聞く。	rule:pack:sense-defaults:kiku:1=묻다	keep	packs
+pack:sense-defaults:kiku:2	彼に聞いてください。	rule:pack:sense-defaults:kiku:2=묻다	keep	packs
+pack:sense-defaults:kiku:3	彼に聞いてみる。	rule:pack:sense-defaults:kiku:3=묻다	keep	packs
+pack:sense-defaults:kiku:4	逆に聞きたい。	rule:pack:sense-defaults:kiku:4=묻다	fix	packs
+pack:sense-defaults:kiku:4	一応 聞きますよ	rule:pack:sense-defaults:kiku:4=묻다	fix	packs
+dict:LEX-8601	うまい寿司屋を知ってる。	has:맛있는	fix	local
+dict:LEX-8601	この酒はうまい。	has:맛있다	keep	local
+dict:LEX-8601	食べてみたら、うまいな。	has:맛있네	fix	local
+dict:LEX-8601	冷やしたのがうまい。	has:맛있다	fix	local
+dict:LEX-8601	焼いた方がうまい。	has:맛있다	fix	local
+dict:LEX-8601	冷たい方がうまい。	has:맛있다	fix	local
+dict:LEX-8601	字を書くのがうまい。	has:능숙하다	keep	local
+dict:LEX-8601	教え方うまいね。	has:능숙하네	keep	local
+dict:LEX-8601	カラオケとか一緒に行ってて ホント うまいなと思って	has:능숙하다	keep	local
+dict:LEX-8601	うまくなったね。	has:능숙해졌네	keep	local
+dict:LEX-8601	うまくいく。	has:잘된다	keep	local
+dict:LEX-8602	今回の作戦から外したから問題はない	has:뺐	fix	local
+dict:LEX-8602	外してくれ。	has:빼 줘	fix	local
+dict:LEX-8602	マスクを外した。	has:벗었다	keep	local
+dict:LEX-8602	席を外します。	has:자리를 비웁니다	keep	local
+dict:LEX-8602	彼をメンバーから外した。	has:제외했다	keep	local
+dict:LEX-8603	番組で取り上げる話題。	has:다루는	fix	local
+dict:LEX-8603	特集で取り上げました。	has:다루었습니다	fix	local
+dict:LEX-8603	携帯を取り上げる。	has:빼앗는다	keep	local
+dict:LEX-8604	皿にのせる。	has:올린다	fix	local
+dict:LEX-8604	パンにのせて食べる。	has:올려	fix	local
+dict:LEX-8604	肩に手をのせる。	has:올린다	keep	local
+dict:LEX-8604	車にのせてください。	has:태워	keep	local
+dict:LEX-8604	馬にのせてやる。	has:태워	keep	local
+dict:LEX-8604	リズムにのせて歌う。	has:실어	fix	local
+dict:LEX-8604	人をのせたバス。	has:태운	keep	local
+dict:LEX-8605	カイロで温まる。	has:핫팩으로	fix	local
+dict:LEX-8605	エジプトのカイロ。	has:카이로	keep	local
+dict:LEX-8605	カイロの空港に着いた。	has:카이로의	keep	local
+dict:LEX-8605	首都カイロで会談した。	has:카이로에서	keep	local
+dict:LEX-8606	別に探してなどいません	has:딱히	fix	local
+dict:LEX-8606	別に怒っていませんよ。	has:딱히	fix	local
+dict:LEX-8606	別にありません。	has:딱히	keep	local
+dict:LEX-8606	別に買わなくていい。	has:딱히	keep	local
+dict:LEX-8606	別にいいけど。	has:딱히	keep	local
+dict:LEX-8606	別に置いてある。	has:따로	keep	local
+dict:LEX-8606	別に用意する。	has:따로	keep	local
+dict:LEX-8606	別に料金がかかります。	has:따로	fix	local
+dict:LEX-8606	お金を別にしてる。	has:따로	keep	local
+dict:LEX-8607	それだけは嫌だ。	has:그것만은	keep	local
+dict:LEX-8607	それだけです。	has:그것뿐	keep	local
+dict:LEX-8608	ちょうど今、来たところだ。	has:마침	keep	local
+dict:LEX-8608	ちょうどいいところに	has:마침	keep	local
+dict:LEX-8608	その時ちょうど電話が鳴った。	has:마침	fix	local
+dict:LEX-8609	これは詐欺に当たる。	has:해당된다	keep	local
+dict:LEX-8609	宝くじに当たる。	has:당첨된다	keep	local
+dict:LEX-8609	手が届かない。	has:닿지	keep	local
+dict:LEX-8609	窓ガラスが割れた。	has:깨졌다	keep	local
+dict:LEX-8609	枝が折れる。	has:부러진다	keep	local
+dict:LEX-8609	荷物を箱に詰める。	has:채운다	keep	local
+dict:LEX-8609	差別をなくす。	has:없앤다	keep	local
+dict:LEX-8609	速度を落とす。	has:낮춘다	keep	local
+dict:LEX-8609	メイクを落とす。	has:씻어낸다	keep	local
+dict:LEX-8609	枝がたわむ。	has:휜다	keep	local
+dict:LEX-8609	雑巾を絞る。	has:짠다	keep	local
+dict:LEX-8609	傘をさす。	has:우산을 쓴다	keep	local
+dict:LEX-8609	電話をかける。	has:건다	keep	local
+dict:LEX-8609	眼鏡をかける。	has:쓴다	keep	local
+dict:LEX-8609	凧が揚がる。	has:오른다	keep	local
+dict:LEX-8609	ボールが弾んだ。	has:튀었다	keep	local
+dict:LEX-8609	魚がよく取れる。	has:잡힌다	keep	local
+dict:LEX-8609	車を止める。	has:세운다	keep	local
+dict:LEX-8609	息を止めて。	has:멈추어	keep	local
+dict:LEX-8609	手を振る。	has:흔든다	keep	local
+dict:LEX-8609	背が伸びた。	has:자랐다	keep	local
+dict:LEX-8609	落ち着いてください。	has:침착해	keep	local
+dict:LEX-8609	騒ぎが落ち着く。	has:진정된다	keep	local
+dict:LEX-8609	息を引き取った。	has:숨을 거두었다	keep	local
+dict:LEX-8609	どうぞお引き取りください。	has:나가	keep	local
+dict:LEX-8609	機能を備える。	has:갖춘다	keep	local
+dict:LEX-8609	お湯が沸いた。	has:끓었다	keep	local
+dict:LEX-8609	直して。	has:고쳐	keep	local
+dict:LEX-8609	もう直らない。	has:고쳐지지	fix	local
+dict:LEX-8609	怪我が直る。	has:낫는다	fix	local
+dict:LEX-8609	自由を謳う。	has:내세운다	fix	local
+dict:LEX-8609	大会を制する。	has:제패한다	keep	local
+dict:LEX-8609	家におります。	has:있습니다	fix	local
+dict:LEX-8609	駅におりました。	has:내렸습니다	keep	local
+dict:LEX-8610	辛い思い出。	has:괴로운	keep	local
+dict:LEX-8610	別れが辛い。	has:괴롭다	keep	local
+dict:LEX-8610	辛い。	has:괴롭다	keep	local
+dict:LEX-8611	種の保存。	has:종의	keep	local
+dict:LEX-8611	植物の種。	has:씨앗	fix	local
+dict:LEX-8611	ヒマワリの種。	has:씨앗	fix	local
+dict:LEX-8611	この曲のサビが好き。	has:후렴을	fix	local
+dict:LEX-8611	鉄のサビ。	has:녹	keep	local
+dict:LEX-8612	早く行った方がいい。	has:가는 것이	keep	local
+dict:LEX-8612	若い方がいい。	has:젊은 것이	keep	local
+dict:LEX-8612	北の方へ行く。	has:북쪽으로	keep	local
+dict:LEX-8612	知っている方もいるでしょう。	has:분도	keep	local
+dict:LEX-8612	難しい方でいうとこちらです。	has:편으로	keep	local
+dict:LEX-8613	余りにひどい。	has:너무 심하다	keep	local
+dict:LEX-8613	鳥の鳴きまねをする。	has:흉내	keep	local
+dict:LEX-8613	彼女は学生だ。	has:그녀는	keep	local
+dict:LEX-8613	彼女が笑った。	has:그녀가	keep	local
+dict:LEX-8613	将棋の駒を進める。	has:말을 움직인다	fix	local
+dict:LEX-8613	そばにいて。	has:곁에	keep	local
+dict:LEX-8613	私のそばで。	has:곁에서	keep	local
+dict:LEX-8613	駅のそばの店。	has:옆의	keep	local
+dict:LEX-8613	そばを収穫する。	has:메밀을	fix	local
+dict:LEX-8613	そばの香りを	has:메밀의	fix	local
+dict:LEX-8613	坊主がお経を読む。	has:스님이	keep	local
+dict:LEX-8613	米軍基地。	has:미군	keep	local
+dict:LEX-8613	戸の開きが悪い。	has:열림	keep	local
+dict:LEX-8613	一緒に行こう。	has:함께	keep	local
+dict:LEX-8613	当たりが出ると景品をもらえる	has:당첨이	fix	local
+dict:LEX-8613	当たりだ！	has:당첨	fix	local
+dict:LEX-8613	一人当たりの量。	has:1인당	keep	local
+dict:LEX-8613	心当たりがある。	has:짐작	keep	local
+dict:LEX-8613	急な話で驚いた。	has:갑작스러운	keep	local
+dict:LEX-8613	鹿の角。	has:뿔	keep	local
+dict:LEX-8613	机の角。	has:모서리	keep	local
+dict:LEX-8613	角を曲がる。	has:모퉁이를	keep	local
+dict:LEX-8614	音楽を聞く。	has:듣는다	keep	local
+dict:LEX-8614	話を聞く。	has:듣는다	keep	local
+dict:LEX-8616	なかなか来ない。	has:좀처럼	keep	local
+dict:LEX-8616	なかなか見つからないですね。	has:좀처럼	keep	local
+dict:LEX-8616	なかなかいい店だ。	has:꽤	keep	local
+dict:LEX-8616	どうしても行きたい。	has:꼭	fix	local
+dict:LEX-8616	どうしても必要なんだ。	has:꼭	fix	local
+dict:LEX-8616	どうしても思い出せない。	has:아무리 해도	fix	local
+dict:LEX-8616	どうしても潰したくないのです。	has:절대	fix	local
+dict:LEX-8616	どうしてもだめだ。	has:아무래도	keep	local
+dict:LEX-8617	具体的な日程には触れていません。	has:언급	fix	local
+dict:LEX-8617	この件については触れていません。	has:언급	fix	local
+dict:LEX-8617	肌に触れる。	has:닿는다	keep	local
+dict:LEX-8617	人の優しさに触れて。	has:접해	keep	local
+dict:LEX-8618	シャツの生地。	has:옷감	keep	local
+dict:LEX-8618	生地をこねる。	has:반죽을	keep	local
+dict:LEX-8618	生地がふわふわです	has:반죽	fix	local
+dict:LEX-8618	採寸と生地。	has:옷감	keep	local
+dict:LEX-8618	コスプレ衣装用の生地を買いに出る。	has:옷감	keep	local
+dict:LEX-8618	生地の買い出し。	has:옷감	keep	local
+dict:LEX-8614	そんなこと聞かれても、	has:그런 질문을 받아도	fix	local
+dict:LEX-8616	どうしても会いたくなった。	has:꼭	fix	local
+dict:LEX-8617	島の伝統などに触れながら	has:접하	keep	local
+dict:LEX-8601	さすがだね、弓道がうまい。	has:능숙	keep	local
+dict:LEX-8606	好みは別にして	has:따로	keep	local
+dict:LEX-8600	舌、ベロ出した	has:혀를 내밀	fix	local
+dict:LEX-8613	もうこの辺で止めておこう。	has:그만두자	keep	local
+dict:LEX-8613	このへんで休もう。	has:이쯤에서	fix	local
+dict:LEX-8600	首相は続投だ。	has:유임	keep	local
+dict:LEX-8602	手を挙げて制した。	has:억제	keep	local
+dict:LEX-8600	食べかけのがある。	has:먹다 만 것이	keep	local

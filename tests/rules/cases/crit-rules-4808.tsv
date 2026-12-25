@@ -1,7 +1,7 @@
 # 규칙: LEX-18, LEX-4808
 rule	input	expected	kind	layer
 cx:neg-clause-nanka:10	クリスマス…っ、弥生、怒ってなんか無いよ？	크리스마스…, 야요이, 화내고 있지 않아?	fix	rewrites
-cx:neg-clause-nanka:10	別に怒ってなんかいない	따로 화내고 있지 않다	keep	rewrites
+cx:neg-clause-nanka:10	別に怒ってなんかいない	딱히 화내고 있지 않다	keep	rewrites
 cx:neg-clause-nanka:10	弥生は…秋は…苦手。怒ってなんか…ない、です。	3월은…가을은…골칫거리. 화내고 있지… 않은, 입니다.	keep	rewrites
 cx:neg-clause-nanka:10	なんか変だ	왠지 이상하다	keep	rewrites
 cx:meaning-flips-1:182	あたいは、戦いが終わっても……やることが、あんのによ……。	나는, 싸움이 끝나도……하는 것이, 있는 것에…….	fix	rewrites

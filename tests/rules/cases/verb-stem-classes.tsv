@@ -35,7 +35,7 @@ lexical:verb-stems	金が貯った	돈이 모였다	fix	lookup
 lexical:verb-stems	雨が止んだ	비가 그쳤다	keep	lookup
 lexical:verb-stems	雨が止まない	비가 그치지 않는다	keep	lookup
 lexical:verb-stems	彼を止めた	그를 막았다	keep	lookup
-lexical:verb-stems	えぐい味	칼칼한 맛	keep	lookup
+lexical:verb-stems	えぐい味	아린 맛	keep	lookup
 lexical:verb-stems	「きっと、事故ってわけじゃないんだよね？」	「분명, 사고라는 게 아니야?」	keep	lookup
 lexical:verb-stems	事故の原因	사고의 원인	keep	lookup
 lexical:verb-stems	詠唱する	영창한다	keep	lookup

@@ -194,7 +194,7 @@ cx:mimetic-adnominal:380	がらんとした馬車の中で	텅 빈 마차 안에
 cx:mimetic-adnominal:380	中に入るとがらんとした部屋しかない。	안에 들어오면 텅 빈 방밖에 없다.	fix	rewrites
 cx:mimetic-adnominal:380	廊下は誰もおらずがらんとしている。	!rule:cx:mimetic-adnominal:380	keep	rewrites
 cx:mimetic-adnominal:390	ならふんわりした服を選ぶとしようか	그렇다면 부드러운 옷을 선택한다고 할까	fix	rewrites
-cx:mimetic-adnominal:390	少しふんわりした生地だ。	조금 부드러운 옷감이다.	fix	rewrites
+cx:mimetic-adnominal:390	少しふんわりした生地だ。	조금 부드러운 반죽이다.	fix	rewrites
 cx:mimetic-adnominal:390	手を振ってくるふんわりした桃色の髪の女の人	손을 흔들어 오는 부드러운 분홍색 머리카락의 여자	fix	rewrites
 cx:mimetic-adnominal:390	昔と同じふんわりした笑顔にもどって	옛날과 같은 부드러운 웃는 얼굴에 돌아와	fix	rewrites
 cx:mimetic-adnominal:390	同時にふんわりしている。	!rule:cx:mimetic-adnominal:390	keep	rewrites

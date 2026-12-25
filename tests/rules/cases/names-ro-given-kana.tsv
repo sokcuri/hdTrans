@@ -10,7 +10,7 @@ lookup:ro-given-name	ジュンイチロウ	준이치로우	keep	lookup
 lookup:ro-given-name	ケンジロウ！	켄지로우!	keep	lookup
 lookup:ro-given-name	(ケンシロウ)｢何で｣	(켄시로) ｢왜｣	keep	lookup
 lookup:ro-given-name	タツゴロウ	타츠고로우	keep	lookup
-lookup:ro-given-name	フクロウの次でございます	has:후쿠로우의	keep	lookup
+lookup:ro-given-name	フクロウの次でございます	has:부엉이의	keep	lookup
 lookup:ro-given-name	いちろうした。	재수 했다.	keep	lookup
 lookup:ro-given-name	言ったろう？	말했지?	keep	lookup
 lookup:ro-given-name	地下水道の警護ごくろう。	지하 수로 경호 수고.	keep	lookup

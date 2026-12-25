@@ -14,7 +14,7 @@ cx:notice-words-1:94	バレないとでも思ったか？	들키지 않는다고
 cx:notice-words-1:94	私が知らないとでも思っているのですか。	제가 모른다고 생각합니까.	fix	rewrites
 cx:notice-words-1:94	冗談だとでも思ってるのか。	농담이라고 생각하는 거야.	fix	rewrites
 cx:notice-words-1:94	俺がそんなことするとでも思ってるのか？	has:한다고 생각하는 거야?	fix	rewrites
-cx:notice-words-1:94	そうとでも思わないとやってられない。	그렇다고라도 생각하지 않으면 할 수 없다.	keep	rewrites
+cx:notice-words-1:94	そうとでも思わないとやってられない。	그렇다고라도 생각하지 않으면 버틸 수 없다.	keep	rewrites
 cx:notice-words-1:94	夢だとでも思え。	꿈이라고라도 생각해라.	keep	rewrites
 cx:notice-words-1:94	そうとでも思わなきゃ、やってられないよ。	!rule:cx:notice-words-1:94	keep	rewrites
 cx:notice-words-1:95	俺が気づかないとでも思ってんの？	rule:cx:notice-words-1:95=0 거야	fix	rewrites
