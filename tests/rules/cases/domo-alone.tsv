@@ -42,3 +42,4 @@ sound:domo-alone	「どうも、どうも」	「네, 네」	fix	sound
 sound:domo-alone	「どうも、お疲れさん」	「네, 수고했어」	fix	sound
 sound:domo-alone	「どうも、ご苦労さん」	lacks:안녕하세요	keep	sound
 sound:domo-alone	「どうも、ありがとう」	has:고마워	keep	sound
+sound:domo-alone	「どうも失礼します」	「정말 실례합니다」	fix	sound

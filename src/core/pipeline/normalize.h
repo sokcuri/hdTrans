@@ -216,6 +216,11 @@ NegativeTail KansaiNegativeTail(std::string_view rest);
 // written (output::kSilentComma: じゃあどっち じゃあ、どっち 그럼 어느 쪽).
 std::string RewriteInterjections(std::string_view text);
 
+// A small katakana vowel that draws out the hiragana before it, not before more katakana, in hiragana (なんでもねェよ
+// なんでもねぇよ, 夢のようじゃねェか; not スゲェ) (spec SND-44). Not after the な that may
+// forbid a verb (泣くなァ); with runs.holds, dropped inside a word that has the long vowel already (じいィさん じいさん).
+std::string SmallVowelsInHiragana(std::string text, const RunLookup& runs = {});
+
 // Words said with an emphatic っ or ん inside written plain (さっすが さすが, しっかたない
 // しかたない, すんごい すごい, あったりまえ あたりまえ, くっさい くさい, バッカ バカ, ばっかじゃ
 // バカじゃ where a clause starts, 大っ嫌い 大嫌い).

@@ -582,6 +582,7 @@
 //= spelling.katakana-ending-after-kana	Endings of spelling.katakana-ending that are respelled only after hiragana, the stem of a verb (行きマース; not 一マス).
 //= spelling.katakana-particle	Final particles written in katakana, respelled like spelling.katakana-ending but only after hiragana or kanji (楽しいネー, 天気ネ; not Decemberネー).
 //= spelling.old-form	Old forms of kanji that the Jōyō kanji table gives with their new forms, and variant forms with the form Japanese text uses (說 説, 嚙 噛, 𠮷 吉), OLD=NEW: an old form that no dictionary word holds, not even on its own, is written in its new form before lookup, so that both read alike (格好惡い 格好悪い, 隱れる 隠れる; 赤澤 of a name stays).
+//= spelling.paused-word	Words said with a pause inside whose tail is a word of its own, HEAD=TAIL with HEAD what the kana before the pause end in (どう……して どうして, ありがとう、ございます; spec SND-43).
 //= spelling.slurred	Slurred spellings of a demonstrative and its noun, of a casual なる and of すると after そう or こう, FROM=TO, read as TO where no hiragana other than a particle stands before them (そん時はそん時 その時はその時, あん子 あの子, やんなる 嫌になる, そーすっと そうすると; spec LEX-5076).
 //= spelling.slurred-inner	Spellings with an emphatic っ inside a casual ending, FROM=TO, read as TO wherever they stand (行かなくっちゃ 行かなくちゃ; spec LEX-5076).
 //= spelling.variant	Spellings of a grammatical word written as its other spelling before lookup, VARIANT=SPELLING, so that both read alike (痛い程に 痛いほどに, 見たとき 見た時).
@@ -7913,6 +7914,17 @@ spelling.old-form	鷗=鴎
 spelling.old-form	屛=屏
 spelling.old-form	繫=繋
 spelling.old-form	蠟=蝋
+spelling.paused-word	=ございます
+spelling.paused-word	=ございました
+spelling.paused-word	=します
+spelling.paused-word	どう=して
+spelling.paused-word	なん=で
+spelling.paused-word	ありが=とう
+spelling.paused-word	わた=し
+spelling.paused-word	あな=た
+spelling.paused-word	も=ない
+spelling.paused-word	と=ない
+spelling.paused-word	とう=さん
 spelling.slurred	そん時=その時
 spelling.slurred	こん時=この時
 spelling.slurred	どん時=どの時
@@ -15180,8 +15192,12 @@ noun.colored-thing	宝玉
 noun.colored-thing	玉
 noun.colored-thing	波
 //= sound.drawn-word	Interjection rows whose ー before the last kana draws out a word said as an exclamation (すごーい 대단해~, すごーーい 대단해애애; spec SND-23), unlike the usual spelling of はーい or おーい.
+//= sound.jan-predicate	Words the sound lexicon has as interjections that are a predicate before じゃん, so that a drawn じゃーん after one is that じゃん and not the clang (そうじゃーん 그렇잖아~; spec SND-40).
 sound.drawn-word	すごーい
 sound.drawn-word	ねむーい
+sound.jan-predicate	いや
+sound.jan-predicate	そう
+sound.jan-predicate	どう
 noun.rule-act	遠慮
 noun.rule-act	手加減
 noun.rule-act	反則

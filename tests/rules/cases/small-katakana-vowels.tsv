@@ -1,0 +1,25 @@
+# 규칙: SND-44
+rule	input	expected	kind	layer
+normalize:small-katakana	なんでもねェよ	아무것도 아니야	fix	normalize
+normalize:small-katakana	てめェ、誰だ	네놈, 누구냐	fix	normalize
+normalize:small-katakana	よォし、行くぞ	좋아, 가겠어	fix	normalize
+normalize:small-katakana	さァ行くぞ	자 가겠어	keep	normalize
+normalize:small-katakana	このファイルを開く	이 파일을 연다	keep	normalize
+normalize:small-katakana	夢じゃねェか	꿈이잖아	fix	normalize
+normalize:small-katakana	やりゃァいい	하면 된다	fix	normalize
+normalize:small-katakana	スゲェな	대단해	keep	normalize
+normalize:small-katakana	大将が背を見せて逃げるなァァ!!	has:도망치지 마	keep	normalize
+normalize:small-katakana	お前が泣くなァ！	네가 울지 마!	keep	normalize
+normalize:small-katakana	素人が手を出すなァァ！	has:대지 마	keep	normalize
+normalize:small-katakana	ガキがほざくなァ！	lacks:구나	keep	normalize
+normalize:small-katakana	泣くなァ！	울지 마!	keep	normalize
+normalize:small-katakana	余計なことをするなァ！	lacks:구나	keep	normalize
+normalize:small-katakana	お前が邪魔すんなァ！	네가 방해하지 마!	fix	normalize
+normalize:small-katakana	ふざけんなァ！	장난치지 마!	fix	normalize
+normalize:small-katakana	綺麗だなァ	예쁘구나	fix	normalize
+normalize:small-katakana	いないなァ	없다	fix	normalize
+normalize:small-katakana	行かねェ	가지 않는다	fix	normalize
+normalize:small-katakana	いいねェ	lacks:않	keep	normalize
+normalize:small-katakana	じいィさん	할아버지	fix	normalize
+normalize:small-katakana	おばあァちゃん	할머니	fix	normalize
+normalize:small-katakana	ちいィさい	작다	fix	normalize
