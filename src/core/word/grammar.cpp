@@ -5002,6 +5002,37 @@ void PluralPronoun(Flusher& f) {
     }
 }
 
+namespace {
+
+// Whether a casual first person keeps 나 in a polite sentence (spec REG-64): the sentence ends in the wish ますように
+// (ボクだけど元気になれますように), or an earlier plain statement of the same quote says it (ボクは怖れない。それがボクの
+// 正義です).
+bool CasualPersonStays(const Flusher& f, const Item* it) {
+    if (!dict::InClass(HDTRANS_CLASS("pronoun.casual-first-person"), it->group->surface)) return false;
+    const Item* last = it;
+    for (const Item* q = it->After(); q != nullptr; q = q->next)
+        if (!MarkItem(q)) last = q;
+    if (last->DirectSurface().ends_with("ますように")) return true;
+    if (f.w.QuoteDepth(it->tokenIndex) == 0) return false;
+    bool statement = false, start = false;
+    for (int t = it->tokenIndex - 1; t >= 0 && !start; t--) {
+        std::string_view s = f.w.Typed(t);
+        for (const std::string_view mark : {"「", "『", "」", "』"}) {
+            const std::size_t at = s.rfind(mark);
+            if (at == std::string_view::npos) continue;
+            s.remove_prefix(at + mark.size());
+            start = true;
+        }
+        if (Has(s, "。")) statement = true;
+        if (!statement) continue;
+        if (PoliteSurface(s)) return false;
+        if (Has(s, it->group->surface)) return true;
+    }
+    return false;
+}
+
+}  // namespace
+
 // The first person of a polite sentence in its humble form: 나 저, 내 제, 우리 저희
 // (私はそう思います 저는 그렇게 생각합니다).
 void HumbleFirstPerson(Flusher& f) {
@@ -5023,7 +5054,7 @@ void HumbleFirstPerson(Flusher& f) {
         else continue;
         // a word whose 우리 is a group or a home (うちの学園 우리 학원) is humbled only where it reads the speaker
         if (target.starts_with("저희") && dict::InClass(HDTRANS_CLASS("pronoun.humble-singular"), it->group->surface)) continue;
-        if (!PoliteAfter(f, it)) continue;
+        if (!PoliteAfter(f, it) || CasualPersonStays(f, it)) continue;
         if (target == "저" && it->After() != nullptr && it->After()->selected >= 0 &&
             ItemLemma(f, it->After(), it->After()->selected).starts_with("(이)가")) {
             target = "제";

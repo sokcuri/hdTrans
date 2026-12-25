@@ -503,9 +503,7 @@ bool BuildAligned(Words& r, const PreLine& line, std::vector<Node>& nodes) {
         }
         if (it.kind == PreItem::Kind::N || it.kind == PreItem::Kind::Raw) {
             const Kind nk = it.kind == PreItem::Kind::N && IsHangulWord(it.t) ? Kind::N : Kind::Raw;
-            const bool written = a.Text(it.t, nk);
-            if (written) nodes.back().noun = it.noun;
-            if (written && nk == Kind::N) {
+            if (a.Text(it.t, nk) && nk == Kind::N) {
                 // a word written whole (입니다, 부탁드립니다) may be a predicate
                 Node lit;
                 std::string host;
@@ -515,7 +513,6 @@ bool BuildAligned(Words& r, const PreLine& line, std::vector<Node>& nodes) {
                     lit.glue = nodes.back().glue;
                     lit.from = nodes.back().from;
                     lit.to = nodes.back().to;
-                    lit.noun = it.noun;
                     nodes.back() = lit;
                 } else if (r.rw.fused.contains(ToU8(ToU32(it.t).substr(0, 1))) && ReadRestWord(r, it.t, want, mood, fused) &&
                            fused.size() == 2 && fused[1].kind == Kind::V && fused[1].ctype == CType::final_ &&
@@ -602,12 +599,6 @@ bool EndsWithAny(const std::string& s, const std::string& list) {
     return false;
 }
 
-bool StartsWithAny(const std::string& s, const std::string& list) {
-    for (const auto& e : Split(list, '|'))
-        if (!e.empty() && s.starts_with(e)) return true;
-    return false;
-}
-
 // A copula read with its noun as one predicate (것이다): the noun and 이다 apart, so that speech fuses them
 // (거야) as it does when they come apart.
 void SplitNounCopula(const Tables& t, std::vector<Node>& nodes) {
@@ -658,28 +649,6 @@ std::string ContractPast(const std::string& s) {
     return ToU8(u);
 }
 
-// Whether a word is 이것, 그것 or 저것 in a spoken form (그거, 그건, 그걸), which stands in the translation unread.
-bool SpokenThing(const Tables& t, const std::string& w) {
-    return std::any_of(t.spoken.begin(), t.spoken.end(),
-                       [&](const SpokenRow& r) { return r.result == w && r.host.size() > std::string_view("것").size() && r.host.ends_with("것"); });
-}
-
-// REG-62: whether a word can be what a copula apart from it says: a noun or a pronoun of the source whose Korean ends in
-// Hangul (2층, 한 사람), no answer or cry (네, 어) and no predicate (안 돼, 예쁘다). Whatever a closed quote holds is a name.
-bool CopulaHost(const Tables& t, const Node& n, bool quoted) {
-    if (n.kind != Kind::N && n.kind != Kind::Raw) return false;
-    // a pronoun already in its spoken form (그것 → 그거)
-    for (const auto& sr : t.spoken)
-        if (sr.next == "COP" && sr.mode == "fuse" && sr.result == n.lemma) return true;
-    const std::u32string w = ToU32(n.lemma);
-    if (w.empty() || !hangul::IsSyllable(w.back())) return false;
-    const auto hosts = Split(t.G("copula.host"), '|');
-    if (quoted || std::find(hosts.begin(), hosts.end(), n.lemma) != hosts.end()) return true;
-    if (!n.noun || t.lemmaPos.contains(n.lemma) || t.stems.contains(n.lemma)) return false;
-    const auto nots = Split(t.G("copula.not-host"), '|');
-    return std::find(nots.begin(), nots.end(), n.lemma) == nots.end();
-}
-
 // REG-25: a sentence-final word in 합쇼체 the alignment left unread (a phrase row such as 정말입니까 or 어떻습니까, the
 // 있습니다 of 수 있습니다, 이릅니다, 보았습니다) is read as the predicate the tables know, or as a noun with the copula,
 // so that its level can change like any other sentence end.
@@ -702,34 +671,8 @@ void ReadHapsyoFinals(Words& r, const Tables& t, std::vector<Node>& nodes) {
         if (stem.size() >= 2 && (stem.back() == U'았' || stem.back() == U'었' || stem.back() == U'였')) stem.pop_back();
         std::vector<Bundle> found;
         std::string lemma = ToU8(stem) + "다", pos, cls;
-        // REG-62: the copula alone after a comma, a pause or a closed quote (추가……입니까, 『S특』였습니다) is read with the noun
-        // before the marks; without one (「입니까」, 그것을, 입니까 / 안 돼, 입니까) it has no host
-        const std::string before = ToU8(w.substr(0, w.size() - 3));
-        const bool past = b == U'습' && (before == "였" || before == "이었");
-        if (past || lemma == t.G("lemma.cop")) {
-            std::size_t k = q;
-            while (k > 0 && nodes[k - 1].kind == Kind::Punct && nodes[k - 1].punct != Punct::end && nodes[k - 1].punct != Punct::q &&
-                   nodes[k - 1].punct != Punct::excl && nodes[k - 1].punct != Punct::qopen)
-                --k;
-            bool quoted = false;
-            for (std::size_t j = k; j < q; ++j) quoted = quoted || nodes[j].punct == Punct::qclose;
-            if (k == 0 || k == q || !CopulaHost(t, nodes[k - 1], quoted)) continue;
-            h.host = nodes[k - 1].lemma;
-            std::vector<Bundle> c = r.Find(t.G("lemma.cop"), "C", "COP", past ? n.lemma : surface, h);
-            std::erase_if(c, [](const Bundle& x) { return x.level != Level::hapsyo || x.node.ctype != CType::final_; });
-            if (c.empty()) continue;
-            Node v = c.front().node;
-            v.kind = Kind::V;
-            v.lemma = t.G("lemma.cop");
-            v.kcls = "COP";
-            v.vpos = "C";
-            v.glue = n.glue;
-            v.from = n.from;
-            v.to = n.to;
-            v.was = Level::hapsyo;
-            nodes[q] = v;
-            continue;
-        }
+        // the copula alone after a comma or a pause (어머님, 입니다) has no host to be read with
+        if (lemma == t.G("lemma.cop")) continue;
         if (!stem.empty() && (t.stems.contains(lemma) || t.lemmaPos.contains(lemma))) {
             ItemPosClass(t, lemma, pos, cls);
             found = r.Find(lemma, pos, cls, surface, h);
@@ -842,21 +785,17 @@ std::vector<std::u32string> SourceSentences(const std::string& ja) {
     return out;
 }
 
-// A source sentence without the marks after it and a sentence-final よ, ね.
-std::u32string SentenceEnd(std::u32string e) {
-    while (!e.empty() && std::u32string_view(U"ー〜～っッ…‥・ 　").find(e.back()) != std::u32string_view::npos) e.pop_back();
-    for (const std::u32string_view tail : {std::u32string_view(U"よね"), std::u32string_view(U"よ"), std::u32string_view(U"ね")})
-        if (e.size() > tail.size() && std::u32string_view(e).ends_with(tail)) {
-            e.resize(e.size() - tail.size());
-            break;
-        }
-    return e;
-}
-
 // REG-12: the end of each sentence of the source's quote, the marks after it and a sentence-final よ, ね left out.
 std::vector<std::u32string> SourceSentenceEnds(const std::string& ja) {
     std::vector<std::u32string> out = SourceSentences(ja);
-    for (auto& e : out) e = SentenceEnd(std::move(e));
+    for (auto& e : out) {
+        while (!e.empty() && std::u32string_view(U"ー〜～っッ…‥・ 　").find(e.back()) != std::u32string_view::npos) e.pop_back();
+        for (const std::u32string_view tail : {std::u32string_view(U"よね"), std::u32string_view(U"よ"), std::u32string_view(U"ね")})
+            if (e.size() > tail.size() && std::u32string_view(e).ends_with(tail)) {
+                e.resize(e.size() - tail.size());
+                break;
+            }
+    }
     return out;
 }
 
@@ -886,59 +825,24 @@ bool ExplanatoryEnd(std::u32string_view e) {
     return std::u32string_view(U"るただいなうすつぬむぐ").find(c) != std::u32string_view::npos;
 }
 
-// REG-61: whether a piece of a source sentence before 、 is a sentence of its own: it ends in です or ます, or in one of
-// their finite forms, with only か, よ, ね, わ after it (そうですか、, 残念です、; not ですが、, ますので、, まして、).
-// A question that only calls for attention (いいですか、よく聞いて: lower.comma-not) is none.
-bool FiniteEnd(std::u32string_view s, const Tables& t, bool comma) {
-    if (comma && EndsWithAny(ToU8(s), t.G("lower.comma-not"))) return false;
-    const auto cut = [&](std::u32string_view set) {
-        while (!s.empty() && set.find(s.back()) != std::u32string_view::npos) s.remove_suffix(1);
-    };
-    cut(U"ー〜～っッぁぃぅぇぉ…‥・ 　よねわ");
-    if (s.ends_with(U"か")) s.remove_suffix(1);
-    for (const std::u32string_view e : {U"です", U"ます", U"でした", U"ました", U"ません", U"でしょう", U"ましょう", U"ください", U"下さい", U"っす"})
-        if (s.size() > e.size() && s.ends_with(e)) return true;
-    return false;
-}
-
-// REG-25: the source sentences split again at a run of …/‥ right after a polite sentence end (楽しかったです……本当に),
-// and by Breaks::commas also at a 、 there (残念です、本当に; REG-61). Breaks::trailing ends a sentence also at a clause that
-// trails off politely after a conjunction (そうじゃないんですけど……怖かったんです), as the translation may.
-// explained tells per piece whether the source sentence it came from ends in the explanatory んです: a piece before … shares
-// it (すみません……忘れたんです), one before 、 does not.
-enum class Breaks { commas, ellipses, trailing };
-std::vector<std::u32string> PoliteSentences(const RegisterTables& rt, const Tables& t, const std::vector<std::u32string>& sents, Breaks split,
-                                            std::vector<bool>& explained) {
+// REG-25: the source sentences split again at a run of …/‥ right after a polite sentence end (楽しかったです……本当に).
+std::vector<std::u32string> PoliteSentences(const RegisterTables& rt, const std::vector<std::u32string>& sents) {
     std::vector<std::u32string> out;
-    explained.clear();
     for (const auto& s : sents) {
-        const bool explains = ExplanatoryEnd(SentenceEnd(s));
         std::size_t start = 0;
         for (std::size_t i = 0; i < s.size(); ++i) {
-            const bool comma = split == Breaks::commas && s[i] == U'、';
-            if (!comma && s[i] != U'…' && s[i] != U'‥') continue;
+            if (s[i] != U'…' && s[i] != U'‥') continue;
             std::size_t j = i;
-            while (j < s.size() && (s[j] == s[i] || (!comma && (s[j] == U'…' || s[j] == U'‥')))) ++j;
+            while (j < s.size() && (s[j] == U'…' || s[j] == U'‥')) ++j;
             // a rest of marks and a lone small っ (無理です……っ) is no sentence of its own
-            // and before a quotative or a continuing では it is quoted or goes on (負けました、と言え)
-            const std::string next = comma ? ToU8(s.substr(j)) : std::string();
-            if (comma && StartsWithAny(next, t.G("lower.comma-goes-on")) && !StartsWithAny(next, t.G("lower.comma-word"))) continue;
             const bool rest = s.substr(j).find_first_not_of(U"っッー〜～！!？?。、…‥・ 　") != std::u32string::npos;
-            if (i > start && rest && (split == Breaks::trailing || FiniteEnd(s.substr(start, i - start), t, comma)) && CuesOfSentence(rt, "「" + ToU8(s.substr(start, i - start)) + "」").pend) {
+            if (i > start && rest && CuesOfSentence(rt, "「" + ToU8(s.substr(start, i - start)) + "」").pend) {
                 out.push_back(s.substr(start, i - start));
-                explained.push_back(explains && !comma);
                 start = j;
             }
             i = j - 1;
         }
-        // a small っ after a dash (ましたぁ――っ) is a mark of the cry, no part of the ending
-        std::u32string piece = start < s.size() ? s.substr(start) : std::u32string();
-        if (piece.find_first_of(U"―─—") != std::u32string::npos)
-            while (!piece.empty() && std::u32string_view(U"っッ―─—").find(piece.back()) != std::u32string_view::npos) piece.pop_back();
-        if (!piece.empty()) {
-            out.push_back(std::move(piece));
-            explained.push_back(explains);
-        }
+        if (start < s.size()) out.push_back(s.substr(start));
     }
     return out;
 }
@@ -966,10 +870,8 @@ std::u32string BareEnd(std::u32string_view s) {
 // lower.event-not) or a verb of lower.event (届きます, 沸騰します).
 bool EventEnd(std::u32string_view s, const Tables& t) {
     std::u32string e = BareEnd(s);
-    const std::u32string_view v = e;
-    const std::size_t masu = v.ends_with(U"ます") || v.ends_with(U"マス") ? 2 : v.ends_with(U"ません") ? 3 : 0;
-    if (masu == 0) return false;
-    e.erase(e.size() - masu);
+    if (e.size() < 2 || (!std::u32string_view(e).ends_with(U"ます") && !std::u32string_view(e).ends_with(U"マス"))) return false;
+    e.erase(e.size() - 2);
     for (const auto& w : Split(t.G("lower.event-not"), '|'))
         if (!w.empty() && std::u32string_view(e).ends_with(ToU32(w))) return false;
     for (const auto& w : Split(t.G("lower.event"), '|'))
@@ -1308,13 +1210,6 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
             u.level = u.narration ? Level::haera : dec.level;
             u.persona = dec.persona;
             reg = AssignRegister(d.levels, t, nodes, dec);
-            // REG-16: no -시- of the giver on a bare present question (見てくれてますか 봐 줘요?): 주세요 asks nothing, it requests.
-            // With -겠-, a negative or the past it still asks (주시겠어요?, 주셨어요?)
-            for (auto& g : reg)
-                for (const Node& n : nodes)
-                    if (n.id == g.node && dec.honGive && n.lemma == "주다" && n.mood == Mood::q && n.tense == Tense::nonpast && n.modal.empty() &&
-                        n.neg == Neg::none)
-                        g.hon = false;
             if (u.narration)
                 for (auto& g : reg) g.level = Level::haera;
             if (perQuote && !u.narration)
@@ -1334,151 +1229,141 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
             const std::u32string ja32 = ToU32(line.ja);
             const std::size_t firstQuote = ja32.find_first_of(U"「『");
             const bool message = firstQuote != std::u32string::npos && ja32[firstQuote] == U'『';
-            // REG-61: first with 、 after a polite sentence end as the end of a sentence; without it where the translation's
-            // sentences are then not the source's
-            const bool lowerable = !u.narration && !perQuote && !dec.keep && politeLine && !message;
-            const std::vector<std::u32string> jaQuote = lowerable ? SourceSentences(line.ja) : std::vector<std::u32string>{};
-            for (const Breaks split : {Breaks::commas, Breaks::ellipses, Breaks::trailing}) {
-                // a request in -십시오 or 바랍니다 keeps its quote from the lowering at 、 (監視しています、ご安心ください)
-                if (split == Breaks::commas && ContainsAny(line.out, t.G("lower.comma-held"))) continue;
-                std::vector<bool> explained;
-                const std::vector<std::u32string> jaSents = PoliteSentences(d.levels, t, jaQuote, split, explained);
-                // per source sentence: whether it ends in です or ます, or does so before an afterthought after 、
-                // (楽しかったです、本当に)
-                std::vector<bool> pend(jaSents.size(), false), pendBeforeTail(jaSents.size(), false);
-                std::vector<bool> firstPerson(jaSents.size(), false);
-                bool quoteHeld = false;
-                if (!jaSents.empty()) {
-                    const SentenceCues c = CuesOfSentence(d.levels, line.ja);
-                    quoteHeld = line.keigo || c.set || c.keigo || c.arch || c.stiff || Addressed(line.ja, t);
-                }
-                for (std::size_t s = 0; s < jaSents.size() && !quoteHeld; ++s) {
-                    const SentenceCues c = CuesOfSentence(d.levels, "「" + ToU8(jaSents[s]) + "」");
-                    // keigo, a set phrase, a report, old speech or a tic at any sentence end sets the level of the quote
-                    if (c.set || c.keigo || c.arch || c.stiff) quoteHeld = true;
-                    pend[s] = c.pend;
-                    firstPerson[s] = c.first;
-                    const std::size_t comma = jaSents[s].find_last_of(U"、，");
-                    if (!c.pend && comma != std::u32string::npos && comma > 0)
-                        pendBeforeTail[s] = CuesOfSentence(d.levels, "「" + ToU8(jaSents[s].substr(0, comma)) + "」").pend;
-                }
-                if (!jaSents.empty() && !quoteHeld) {
-                    // a run of …/‥ right after a polite sentence end ends a sentence too, as in the source (PoliteSentences)
-                    const auto boundary = [&](std::size_t k) {
-                        if (nodes[k].kind != Kind::Punct || nested[k]) return false;
-                        if (nodes[k].punct == Punct::end || nodes[k].punct == Punct::q || nodes[k].punct == Punct::excl) return true;
-                        if ((nodes[k].punct != Punct::ellipsis && !(split == Breaks::commas && nodes[k].punct == Punct::comma)) || k == 0) return false;
-                        const Node& p = nodes[k - 1];
-                        return p.kind == Kind::V && p.ctype == CType::final_ && (p.was == Level::hapsyo || p.was == Level::haeyo);
-                    };
-                    // the translation's sentences (a run of marks ends one) must be the source's, one for one
-                    // (a run of marks before any word, 「！？　…, ends none)
-                    std::size_t runs = 0;
-                    bool tail = false;
-                    std::vector<std::size_t> sentenceOf(nodes.size(), 0);
-                    for (std::size_t k = 0; k < nodes.size(); ++k) {
-                        if (boundary(k)) {
-                            if (tail) ++runs;
-                            tail = false;
-                        } else if (nodes[k].kind != Kind::Punct) {
-                            tail = true;
-                        }
-                        sentenceOf[k] = runs;
+            std::vector<std::u32string> jaSents;
+            if (!u.narration && !perQuote && !dec.keep && politeLine && !message)
+                jaSents = PoliteSentences(d.levels, SourceSentences(line.ja));
+            // per source sentence: whether it ends in です or ます, or does so before an afterthought after 、
+            // (楽しかったです、本当に)
+            std::vector<bool> pend(jaSents.size(), false), pendBeforeTail(jaSents.size(), false);
+            std::vector<bool> firstPerson(jaSents.size(), false);
+            bool quoteHeld = false;
+            if (!jaSents.empty()) {
+                const SentenceCues c = CuesOfSentence(d.levels, line.ja);
+                quoteHeld = line.keigo || c.set || c.keigo || c.arch || c.stiff || Addressed(line.ja, t);
+            }
+            for (std::size_t s = 0; s < jaSents.size() && !quoteHeld; ++s) {
+                const SentenceCues c = CuesOfSentence(d.levels, "「" + ToU8(jaSents[s]) + "」");
+                // keigo, a set phrase, a report, old speech or a tic at any sentence end sets the level of the quote
+                if (c.set || c.keigo || c.arch || c.stiff) quoteHeld = true;
+                pend[s] = c.pend;
+                firstPerson[s] = c.first;
+                const std::size_t comma = jaSents[s].find_last_of(U"、，");
+                if (!c.pend && comma != std::u32string::npos && comma > 0)
+                    pendBeforeTail[s] = CuesOfSentence(d.levels, "「" + ToU8(jaSents[s].substr(0, comma)) + "」").pend;
+            }
+            if (!jaSents.empty() && !quoteHeld) {
+                // a run of …/‥ right after a polite sentence end ends a sentence too, as in the source (PoliteSentences)
+                const auto boundary = [&](std::size_t k) {
+                    if (nodes[k].kind != Kind::Punct || nested[k]) return false;
+                    if (nodes[k].punct == Punct::end || nodes[k].punct == Punct::q || nodes[k].punct == Punct::excl) return true;
+                    if (nodes[k].punct != Punct::ellipsis || k == 0) return false;
+                    const Node& p = nodes[k - 1];
+                    return p.kind == Kind::V && p.ctype == CType::final_ && (p.was == Level::hapsyo || p.was == Level::haeyo);
+                };
+                // the translation's sentences (a run of marks ends one) must be the source's, one for one
+                // (a run of marks before any word, 「！？　…, ends none)
+                std::size_t runs = 0;
+                bool tail = false;
+                std::vector<std::size_t> sentenceOf(nodes.size(), 0);
+                for (std::size_t k = 0; k < nodes.size(); ++k) {
+                    if (boundary(k)) {
+                        if (tail) ++runs;
+                        tail = false;
+                    } else if (nodes[k].kind != Kind::Punct) {
+                        tail = true;
                     }
-                    // the speaker's will or an announcement keeps 합쇼체: a statement of an action verb in the present
-                    // (気をつけます 조심합니다, not 조심해요, which asks; the promise -ㄹ게요 is another reading), with -겠-
-                    // (頑張ります 노력하겠습니다), and a proposal (頑張りましょう 힘냅시다). The explanatory んです tells
-                    // circumstances, not a will (REG-23: 行くんです 가요), so its action verb is lowered.
-                    const auto willed = [&](std::size_t q) {
+                    sentenceOf[k] = runs;
+                }
+                // the speaker's will or an announcement keeps 합쇼체: a statement of an action verb in the present
+                // (気をつけます 조심합니다, not 조심해요, which asks; the promise -ㄹ게요 is another reading), with -겠-
+                // (頑張ります 노력하겠습니다), and a proposal (頑張りましょう 힘냅시다). The explanatory んです tells
+                // circumstances, not a will (REG-23: 行くんです 가요), so its action verb is lowered.
+                const std::vector<std::u32string> jaEnds = SourceSentenceEnds(line.ja);
+                const auto willed = [&](std::size_t q) {
+                    const Node& n = nodes[q];
+                    if (n.mood == Mood::prop || (n.modal == "gess" && n.mood != Mood::q)) return true;
+                    if (sentenceOf[q] < jaEnds.size() && ExplanatoryEnd(jaEnds[sentenceOf[q]])) return false;
+                    const std::string pos = !n.vpos.empty() ? n.vpos : LookupPredicate(t, n.lemma).pos;
+                    if (n.mood != Mood::decl || n.tense != Tense::nonpast || pos != "V" || n.kcls == "EXIST") return false;
+                    // asked by its tone (遅れちゃいますよ？ 늦어버립니다?): a question, not a will
+                    for (std::size_t k = q + 1; k < nodes.size() && nodes[k].kind == Kind::Punct; ++k)
+                        if (nodes[k].punct == Punct::q) return false;
+                    // a state the source writes as a verb (混乱します 혼란해요): the Korean tables give an adjective
+                    if (LookupPredicate(t, n.lemma).pos == "A") return false;
+                    const std::size_t s = sentenceOf[q];
+                    // no will: a verb of state, feeling or cognition (모르다, 믿다), a passive or a change (정해지다, 시작되다),
+                    // an event the speaker does not do (始まります, 届きます), an obligation (-아야 하다)
+                    for (const auto& w : Split(t.G("lower.not-will"), '|'))
+                        if (n.lemma == w) return false;
+                    for (const auto& w : Split(t.G("lower.not-will-shape"), '|'))
+                        if (!w.empty() && n.lemma.size() > w.size() && n.lemma.ends_with(w)) return false;
+                    if (s < jaSents.size() && EventEnd(jaSents[s], t)) return false;
+                    for (std::size_t k = q; k-- > 0;) {
+                        if (nodes[k].kind == Kind::Punct) continue;
+                        if (nodes[k].kind == Kind::V && nodes[k].ctype == CType::conn && EndsWithAny(nodes[k].eomi, t.G("lower.obligation")))
+                            return false;
+                        break;
+                    }
+                    // an event with a subject other than the speaker (雨が降ります 비가 와요)
+                    return !(s < jaSents.size() && !firstPerson[s] && OtherSubject(jaSents[s], t));
+                };
+                const auto keepEomi = [&](const std::string& e) {
+                    const auto keep = Split(t.G("lower.keep-eomi"), '|');
+                    return !e.empty() && std::find(keep.begin(), keep.end(), e) != keep.end();
+                };
+                if (runs + (tail ? 1 : 0) == jaSents.size()) {
+                    const std::u32string out32 = ToU32(line.out);
+                    for (std::size_t q = 0; q < nodes.size(); ++q) {
                         const Node& n = nodes[q];
-                        if (n.mood == Mood::prop || (n.modal == "gess" && n.mood != Mood::q)) return true;
-                        if (sentenceOf[q] < explained.size() && explained[sentenceOf[q]]) return false;
-                        const std::string pos = !n.vpos.empty() ? n.vpos : LookupPredicate(t, n.lemma).pos;
-                        if (n.mood != Mood::decl || n.tense != Tense::nonpast || pos != "V" || n.kcls == "EXIST") return false;
-                        // asked by its tone (遅れちゃいますよ？ 늦어버립니다?): a question, not a will
-                        for (std::size_t k = q + 1; k < nodes.size() && nodes[k].kind == Kind::Punct; ++k)
-                            if (nodes[k].punct == Punct::q) return false;
-                        // a state the source writes as a verb (混乱します 혼란해요): the Korean tables give an adjective
-                        if (LookupPredicate(t, n.lemma).pos == "A") return false;
-                        const std::size_t s = sentenceOf[q];
-                        // no will: a verb of state, feeling or cognition (모르다, 믿다), a passive or a change (정해지다, 시작되다),
-                        // an event the speaker does not do (始まります, 届きます), an obligation (-아야 하다)
-                        for (const auto& w : Split(t.G("lower.not-will"), '|'))
-                            if (n.lemma == w) return false;
-                        for (const auto& w : Split(t.G("lower.not-will-shape"), '|'))
-                            if (!w.empty() && n.lemma.ends_with(w) && (n.lemma.size() > w.size() || (n.glue && q > 0 && nodes[q - 1].kind == Kind::V)))
-                                return false;
-                        if (s < jaSents.size() && EventEnd(jaSents[s], t)) return false;
-                        for (std::size_t k = q; k-- > 0;) {
-                            if (nodes[k].kind == Kind::Punct) continue;
-                            if (nodes[k].kind == Kind::V && nodes[k].ctype == CType::conn && EndsWithAny(nodes[k].eomi, t.G("lower.obligation")))
-                                return false;
-                            break;
+                        if (n.kind != Kind::V || n.ctype != CType::final_ || nested[q] || thinkOf(q) || n.to <= n.from) continue;
+                        bool end = true;  // the sentence's last word
+                        bool laterV = false;  // a predicate after it in the sentence
+                        for (std::size_t k = q + 1; k < nodes.size() && !boundary(k); ++k) {
+                            if (nodes[k].kind != Kind::Punct) end = false;
+                            if (nodes[k].kind == Kind::V) laterV = true;
                         }
-                        // an event with a subject other than the speaker (雨が降ります 비가 와요)
-                        return !(s < jaSents.size() && !firstPerson[s] && OtherSubject(jaSents[s], t));
-                    };
-                    const auto keepEomi = [&](const std::string& e) {
-                        const auto keep = Split(t.G("lower.keep-eomi"), '|');
-                        return !e.empty() && std::find(keep.begin(), keep.end(), e) != keep.end();
-                    };
-                    const bool counted = runs + (tail ? 1 : 0) == jaSents.size();
-                    if (!counted && split != Breaks::trailing) continue;
-                    if (counted) {
-                        const std::u32string out32 = ToU32(line.out);
-                        for (std::size_t q = 0; q < nodes.size(); ++q) {
-                            const Node& n = nodes[q];
-                            if (n.kind != Kind::V || n.ctype != CType::final_ || nested[q] || thinkOf(q) || n.to <= n.from) continue;
-                            bool end = true;  // the sentence's last word
-                            bool laterV = false;  // a predicate after it in the sentence
-                            for (std::size_t k = q + 1; k < nodes.size() && !boundary(k); ++k) {
-                                if (nodes[k].kind != Kind::Punct) end = false;
-                                if (nodes[k].kind == Kind::V) laterV = true;
-                            }
-                            // or the last predicate, an afterthought without one after a comma (즐거웠어요, 정말)
-                            const bool afterthought = !end && !laterV && q + 1 < nodes.size() && nodes[q + 1].kind == Kind::Punct &&
-                                                      nodes[q + 1].punct == Punct::comma && sentenceOf[q] < pend.size() &&
-                                                      pendBeforeTail[sentenceOf[q]];
-                            if (!(end || afterthought) || sentenceOf[q] >= pend.size() || !(pend[sentenceOf[q]] || afterthought) ||
-                                n.was != Level::hapsyo)
-                                continue;
-                            // one level in a sentence: another word in it written in 합쇼체 (뛰어나고 있습니다만, …) keeps its end;
-                            // a verb read from the same written word (말해 of 말해버렸습니다) is the end itself
-                            bool other = false;
-                            for (std::size_t k = 0; k < nodes.size(); ++k)
-                                if (k != q && sentenceOf[k] == sentenceOf[q] && nodes[k].kind != Kind::Punct && nodes[k].to > nodes[k].from &&
-                                    (nodes[k].from != n.from || nodes[k].to != n.to) &&
-                                    HoldsHapsyo(out32.substr(nodes[k].from, nodes[k].to - nodes[k].from), t.G("mixed.hapsyo")))
-                                    other = true;
-                            if (!other && !keepEomi(n.wasEomi) && !willed(q)) {
-                                lower[q] = true;
-                                // REG-37: a question asked by its ending may take ? if the source asks with ですか, ますか,
-                                // ませんか, ましたか (not でしょうか) and no pause or ! follows (そうだったんですか…… muses, ですか！ exclaims).
-                                // Not a musing ね after it (ですかね), a negative copula that asserts (ではありませんか: asked.not), nor the
-                                // copula itself (やはりですか, わけですか confirm more than ask: 합쇼체 as before)
-                                std::u32string_view e = jaSents[sentenceOf[q]];
-                                while (!e.empty() && std::u32string_view(U"ー〜～っッぁぃぅぇぉ…‥・ 　、」』").find(e.back()) != std::u32string_view::npos)
-                                    e.remove_suffix(1);
-                                std::size_t k = q + 1;  // the mark after it, past a stretch (그렇습니까~……)
-                                while (k < nodes.size() && nodes[k].kind == Kind::Punct && nodes[k].to > nodes[k].from &&
-                                       out32.substr(nodes[k].from, nodes[k].to - nodes[k].from).find_first_not_of(U"~～") == std::u32string::npos)
-                                    ++k;
-                                const bool pause = k < nodes.size() && nodes[k].kind == Kind::Punct &&
-                                                   (nodes[k].punct == Punct::ellipsis || nodes[k].punct == Punct::excl);
-                                // 주는 거예요 of てくれるんですか asks (REG-16)
-                                const bool giving = dec.honGive && q > 0 && (nodes[q - 1].lemma == "거" || nodes[q - 1].lemma == "것") &&
-                                                    (e.ends_with(U"くれるんですか") || e.ends_with(U"くれるのですか"));
-                                asked[q] = !pause && (giving || (nodes[q].kcls != "COP" && nodes[q].vpos != "C")) && (e.ends_with(U"すか") || e.ends_with(U"せんか") || e.ends_with(U"したか")) &&
-                                           !EndsWithAny(ToU8(e), t.G("asked.not"));
-                                if (q + 1 < nodes.size() && nodes[q + 1].kind == Kind::Punct && nodes[q + 1].punct == Punct::comma) {
-                                    tailEnd[q] = true;
-                                    if (lastEnd[quoteOf[q]] >= nodes.size() || lastEnd[quoteOf[q]] < q) lastEnd[quoteOf[q]] = q;
-                                }
+                        // or the last predicate, an afterthought without one after a comma (즐거웠어요, 정말)
+                        const bool afterthought = !end && !laterV && q + 1 < nodes.size() && nodes[q + 1].kind == Kind::Punct &&
+                                                  nodes[q + 1].punct == Punct::comma && sentenceOf[q] < pend.size() &&
+                                                  pendBeforeTail[sentenceOf[q]];
+                        if (!(end || afterthought) || sentenceOf[q] >= pend.size() || !(pend[sentenceOf[q]] || afterthought) ||
+                            n.was != Level::hapsyo)
+                            continue;
+                        // one level in a sentence: another word in it written in 합쇼체 (뛰어나고 있습니다만, …) keeps its end;
+                        // a verb read from the same written word (말해 of 말해버렸습니다) is the end itself
+                        bool other = false;
+                        for (std::size_t k = 0; k < nodes.size(); ++k)
+                            if (k != q && sentenceOf[k] == sentenceOf[q] && nodes[k].kind != Kind::Punct && nodes[k].to > nodes[k].from &&
+                                (nodes[k].from != n.from || nodes[k].to != n.to) &&
+                                HoldsHapsyo(out32.substr(nodes[k].from, nodes[k].to - nodes[k].from), t.G("mixed.hapsyo")))
+                                other = true;
+                        if (!other && !keepEomi(n.wasEomi) && !willed(q)) {
+                            lower[q] = true;
+                            // REG-37: a question asked by its ending may take ? if the source asks with ですか, ますか,
+                            // ませんか, ましたか (not でしょうか) and no pause or ! follows (そうだったんですか…… muses, ですか！ exclaims).
+                            // Not a musing ね after it (ですかね), a negative copula that asserts (ではありませんか: asked.not), nor the
+                            // copula itself (やはりですか, わけですか confirm more than ask: 합쇼체 as before)
+                            std::u32string_view e = jaSents[sentenceOf[q]];
+                            while (!e.empty() && std::u32string_view(U"ー〜～っッ…‥・ 　、」』").find(e.back()) != std::u32string_view::npos)
+                                e.remove_suffix(1);
+                            std::size_t k = q + 1;  // the mark after it, past a stretch (그렇습니까~……)
+                            while (k < nodes.size() && nodes[k].kind == Kind::Punct && nodes[k].to > nodes[k].from &&
+                                   out32.substr(nodes[k].from, nodes[k].to - nodes[k].from).find_first_not_of(U"~～") == std::u32string::npos)
+                                ++k;
+                            const bool pause = k < nodes.size() && nodes[k].kind == Kind::Punct &&
+                                               (nodes[k].punct == Punct::ellipsis || nodes[k].punct == Punct::excl);
+                            // 주는 거예요 of てくれるんですか asks (REG-16)
+                            const bool giving = dec.honGive && q > 0 && (nodes[q - 1].lemma == "거" || nodes[q - 1].lemma == "것") &&
+                                                (e.ends_with(U"くれるんですか") || e.ends_with(U"くれるのですか"));
+                            asked[q] = !pause && (giving || (nodes[q].kcls != "COP" && nodes[q].vpos != "C")) && (e.ends_with(U"すか") || e.ends_with(U"せんか") || e.ends_with(U"したか")) &&
+                                       !EndsWithAny(ToU8(e), t.G("asked.not"));
+                            if (afterthought) {
+                                tailEnd[q] = true;
+                                if (lastEnd[quoteOf[q]] >= nodes.size() || lastEnd[quoteOf[q]] < q) lastEnd[quoteOf[q]] = q;
                             }
                         }
                     }
                 }
-                break;
             }
             lowered = lower;
             // a predicate written with -시- for the listener keeps it (하십시오 → 하세요, 하시겠습니까 → 하실래요)
@@ -1734,7 +1619,7 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
             const std::size_t lastV = qi < lastEnd.size() ? lastEnd[qi] : nodes.size();
             bool afterthought = lastV < nodes.size() && lowered[lastV];
             for (std::size_t k = lastV + 1; afterthought && k < nodes.size(); ++k)
-                if (quoteOf[k] == qi && nodes[k].kind != Kind::Punct && !(tailEnd[lastV] && SpokenThing(t, nodes[k].lemma)) &&
+                if (quoteOf[k] == qi && nodes[k].kind != Kind::Punct &&
                     ((nodes[k].kind != Kind::N && nodes[k].kind != Kind::P) || EndsWithAny(nodes[k].lemma, "다|까|요|죠")))
                     afterthought = false;
             for (std::size_t q = nodes.size(); q-- > 0 && !afterthought;) {

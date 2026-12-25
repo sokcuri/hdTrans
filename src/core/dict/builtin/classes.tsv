@@ -591,6 +591,7 @@ aux.stem-only	たい
 //= pronoun.first-person	The first-person pronouns 私, わたくし, あたし, 僕 and 俺 in kanji, hiragana and katakana; a katakana one beside one in another spelling in its sentence is a second self (ワタシと私).
 //= pronoun.first-person-genitive	First-person pronouns whose genitive takes the short form (나의 내, 저의 제).
 //= pronoun.hiragana-end	Pronouns and nouns that end in hiragana, after which a word reads as following a noun (これ, みんな, 予定通り).
+//= pronoun.casual-first-person	First persons of a casual voice (ボク), 저 in a polite sentence only where the same quote has not said them plainly and the sentence is no wish in ますように (spec REG-64).
 //= pronoun.humble-first-person	First-person pronouns, and their のこと read as the pronoun, read as the humble 저 or 저희 in polite speech (私はそう思います 저는 그렇게 생각합니다, 私のこともお見知りおきを 저도).
 //= pronoun.humble-singular	Members of pronoun.humble-first-person whose 우리 reading is a group or a home, not the speaker (うちの学園 우리 학원): only their 나 and 내 readings are humbled (うちがやります 제가).
 //= pronoun.rough-second-person	Second-person pronouns of rough or scornful speech, alone and plural (お前, 貴様, てめえ, あんた): the subject of a quotation before a sentence-final 思うな, which then forbids (お前が勝てると思うな 네가 이길 수 있다고 생각하지 마).
@@ -7402,6 +7403,7 @@ pronoun.humble-first-person	わたしが
 pronoun.humble-first-person	私自身
 pronoun.humble-first-person	ボク
 pronoun.humble-first-person	僕の名前は
+pronoun.casual-first-person	ボク
 
 pronoun.second-person-genitive	君
 pronoun.second-person-genitive	お前
