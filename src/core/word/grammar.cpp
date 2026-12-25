@@ -4870,6 +4870,46 @@ bool AngleAfter(std::string_view after) {
     return dict::StartsWithMember(HDTRANS_CLASS("word.do-angle"), after) > 0;
 }
 
+// A count of times is as likely as a degree after 0 to 9 (7度の優勝, 7度の予想), so one reads as the degree only
+// beside what times never have: zero, a sign, a range, a step or a level, a word of temperature in the sentence.
+bool SingleDegree(std::string_view number, std::string_view before, std::string_view after) {
+    if (dict::StartsWithMember(HDTRANS_CLASS("word.do-ordinal"), after) > 0 ||
+        dict::EndsWithMember(HDTRANS_CLASS("word.do-count"), before) > 0) {
+        return false;
+    }
+    if (number == "0" || dict::EndsWithMember(HDTRANS_CLASS("word.do-sign"), before) > 0) return true;
+    const auto pastAbout = [](std::string_view t) {
+        for (std::size_t n = 0; (n = dict::StartsWithMember(HDTRANS_CLASS("particle.do-about"), t)) > 0;) t.remove_prefix(n);
+        return t;
+    };
+    if (dict::StartsWithMember(HDTRANS_CLASS("word.do-step"), pastAbout(after)) > 0) return true;
+    // 5度から10度, 2度〜6度: from here on or up to here, the range a value (週に2度から3度 and 2度から3度は会った are times)
+    const auto value = [&](std::string_view t) {
+        t = pastAbout(t);
+        return t.empty() || dict::StartsWithMember(HDTRANS_CLASS("word.do-step"), t) > 0 ||
+               dict::StartsWithMember(HDTRANS_CLASS("word.do-value"), t) > 0;
+    };
+    const auto digit = [](std::string_view t) { return !t.empty() && text::IsDigit(text::DecodeRune(t).cp); };
+    if (const std::size_t n = dict::StartsWithMember(HDTRANS_CLASS("particle.do-range"), after); n > 0 && digit(after.substr(n))) {
+        std::string_view to = after.substr(n);
+        while (digit(to)) to.remove_prefix(text::DecodeRune(to).size);
+        if (to.starts_with("度")) return value(to.substr(std::string_view("度").size()));
+    }
+    if (const std::size_t n = dict::EndsWithMember(HDTRANS_CLASS("particle.do-range"), before);
+        n > 0 && before.substr(0, before.size() - n).ends_with("度")) {
+        std::string_view from = before.substr(0, before.size() - n - std::string_view("度").size());
+        const std::size_t length = from.size();
+        while (!from.empty() && text::IsDigit(DecodeLastRune(from).cp)) from.remove_suffix(DecodeLastRune(from).size);
+        if (from.size() < length) return value(after) && dict::EndsWithMember(HDTRANS_CLASS("word.do-count"), from) == 0;
+    }
+    for (const std::string_view end : {"。", "！", "？", "!", "?", "\n"}) {
+        if (const std::size_t at = before.rfind(end); at != std::string_view::npos) before.remove_prefix(at + end.size());
+    }
+    const bool warm = std::ranges::any_of(dict::ClassMembers(HDTRANS_CLASS("noun.do-warmth")),
+                                          [&](std::string_view w) { return before.find(w) != std::string_view::npos; });
+    return warm && (after.empty() || dict::StartsWithMember(HDTRANS_CLASS("word.do-value"), after) > 0);
+}
+
 }  // namespace
 
 void DegreeAfterNumber(Flusher& f) {
@@ -4884,8 +4924,17 @@ void DegreeAfterNumber(Flusher& f) {
             return (c >= '0' && c <= '9') || c == '.' || c == ',';
         });
         if (!digits || !IsDigit(number[0])) continue;
-        if (number.find('.') == std::string_view::npos && (number.size() < 2 || number[0] == '0')) continue;
         const std::string_view after = From(it->text, it->start + it->length);
+        if (number.find('.') == std::string_view::npos && (number.size() < 2 || number[0] == '0')) {
+            if (number.size() != 1) continue;
+            // ASCII digits start a token of their own: the words before and after are read over it.
+            std::string before;
+            for (const Item* b = p->prev; b != nullptr && before.size() < 240; b = b->prev) before.insert(0, b->group->surface);
+            std::string rest(after);
+            rest += it->detail->nextText;
+            if (SingleDegree(number, before, rest)) SelectLemma(f, it, "도");
+            continue;
+        }
         if (dict::StartsWithMember(HDTRANS_CLASS("word.do-times"), after) > 0) {
             continue;
         }

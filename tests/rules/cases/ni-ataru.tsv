@@ -1,0 +1,40 @@
+# 규칙: LEX-167
+rule	input	expected	kind	layer
+cx:ni-ataru:10	捜索に当たっています。	수색에 임하고 있습니다.	fix	rewrites
+cx:ni-ataru:10	治療にあたった医師	has:치료에 임한	fix	rewrites
+cx:ni-ataru:10	水害の復旧工事に当たっていた	has:복구 공사에 임하고	fix	rewrites
+cx:ni-ataru:10	取り締まりに当たる警察官	단속에 임하는 경찰관	fix	rewrites
+cx:ni-ataru:10	取り締まりに当たる可能性がある	단속에 해당될 가능성이 있다	keep	rewrites
+cx:ni-ataru:10	今の国会に当たる機関	has:국회에 해당	keep	rewrites
+cx:ni-ataru:15	育成などに当たってきました。	육성 등에 임해 왔습니다.	fix	rewrites
+cx:ni-ataru:15	罪などに当たる	lacks:임	keep	rewrites
+cx:ni-ataru:20	右の木に当たりました！	오른쪽의 나무에 부딪쳤습니다!	fix	rewrites
+cx:ni-ataru:20	破片が建物に当たったということです。	has:건물에 부딪쳤다는	fix	rewrites
+cx:ni-ataru:20	電車に当たれば死んでしまう	has:전철에 부딪치면	fix	rewrites
+cx:ni-ataru:20	自転車は車に当たる	자전거는 차에 해당된다	keep	rewrites
+cx:ni-ataru:20	石が頭に当たった	has:머리에 닿	keep	rewrites
+cx:ni-ataru:30	日光に当たると溶けちまうんだ！	has:일광을 쬐면	fix	rewrites
+cx:ni-ataru:30	太陽に当たっていない	태양을 쬐지 않았다	fix	rewrites
+cx:ni-ataru:30	雨に当たる	비를 맞는다	keep	rewrites
+cx:ni-ataru:40	夜風にあたりたい気分……	has:밤바람을 쐬고 싶	fix	rewrites
+cx:ni-ataru:40	風に当たりながら歩く	바람을 쐬면서 걷는다	fix	rewrites
+cx:ni-ataru:40	雨に当たりながら歩く	has:비를 맞	keep	rewrites
+cx:ni-ataru:50	誕生日にあたり、映像を公開した	생일에 즈음해, 영상을 공개했다	fix	rewrites
+cx:ni-ataru:50	節目に当たり、	전환점에 즈음해,	fix	rewrites
+cx:ni-ataru:50	去年の誕生日にあたる日	has:생일에 해당	keep	rewrites
+cx:ni-ataru:60	開催に当たり、挨拶する	개최에 있어, 인사한다	fix	rewrites
+cx:ni-ataru:60	導入にあたって、検討する	도입에 있어, 검토한다	fix	rewrites
+cx:ni-ataru:60	開催に当たる	lacks:에 있	keep	rewrites
+cx:ni-ataru:70	入るに当たって注意する	들어가기에 즈음해 주의한다	fix	rewrites
+cx:ni-ataru:70	読むに当たり、調べた	읽기에 즈음해, 조사했다	fix	rewrites
+cx:ni-ataru:70	審査に当たって	lacks:즈음	keep	rewrites
+cx:ni-ataru:80	作品を読むに当たっては	작품을 읽기에 있어서는	fix	rewrites
+cx:ni-ataru:80	任務に当たっては注意する	임무에 있어서는 주의한다	keep	rewrites
+ni-ataru:1	導入にあたっては検討する	도입에 있어서는 검토한다	fix	rewrites
+ni-ataru:1	寄付にあたっての注意事項	기부에 있어서의 주의사항	fix	rewrites
+cx:ni-ataru:10	工事に当たる費用	공사에 해당되는 비용	keep	rewrites
+cx:ni-ataru:10	工事に当たる職員	has:공사에 임하는	fix	rewrites
+cx:ni-ataru:10	業務に当たるかどうか	lacks:임	keep	rewrites
+cx:ni-ataru:10	彼の発言は支援に当たらない	lacks:임	keep	rewrites
+cx:ni-ataru:10	これが業務に当たる	lacks:임	keep	rewrites
+cx:ni-ataru:10	実戦に当たらないといけない	has:실전에 임해야	fix	rewrites

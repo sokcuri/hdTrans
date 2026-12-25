@@ -5,8 +5,8 @@ cx:neg-clause-nanka:10	歪んでなんかない…	has:비뚤어져 있지 않�
 cx:neg-clause-nanka:10	お、お、思ってなんかないわよーっ！	has:생각하고 있지 않아	fix	rewrites
 cx:neg-clause-nanka:10	別に貶めてなんかないわ。	has:깎아내리고 있지 않아	fix	rewrites
 cx:neg-clause-nanka:10	揉めてなんてないよね？	lacks:왠지	fix	rewrites
-cx:neg-clause-nanka:10	えっ、の…呑んでなんかないよぉ？	has:있지 않아	fix	rewrites
-cx:neg-clause-nanka:10	怒ってなんかないですよ？	has:화내고 있지 않아요	fix	rewrites
+cx:neg-clause-nanka:10	えっ、の…呑んでなんかないよぉ？	has:있지 않은데?	fix	rewrites
+cx:neg-clause-nanka:10	怒ってなんかないですよ？	has:화내고 있지 않은데요?	fix	rewrites
 cx:neg-clause-nanka:10	何も隠してなんかないよ。	has:숨기고 있지 않아	fix	rewrites
 cx:neg-clause-nanka:10	泣いてなんかないもん	has:울고 있지 않은걸	fix	rewrites
 cx:neg-clause-nanka:10	悔しくなんかないもん！！	!rule:cx:neg-clause-nanka:10	keep	rewrites

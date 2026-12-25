@@ -1,0 +1,83 @@
+# 규칙: GRM-3946
+rule	input	expected	kind	layer
+cx:yo-asked:10	どこに行くよ？	lacks:데?	keep	rewrites
+cx:yo-asked:10	よく聞くのよ？	lacks:데?	keep	rewrites
+cx:yo-asked:30	「先に行きますよ？」	lacks:데요?	keep	rewrites
+cx:yo-asked:30	「行きますか？」	lacks:데요?	keep	rewrites
+cx:yo-asked:48	無理しちゃダメだよ	무리하면 안 돼	fix	rewrites
+cx:yo-asked:48	無理しちゃダメ	무리하면 안 돼	keep	rewrites
+cx:yo-asked:25	「そうだよ？」	「맞는데?」	fix	rewrites
+cx:yo-asked:25	「そうなの？」	lacks:맞는데	keep	rewrites
+cx:yo-asked:25	君だってそうだよ？	너도 그런데?	keep	rewrites
+cx:yo-asked:26	「そうですよ？」	「맞는데요?」	fix	rewrites
+cx:yo-asked:26	「そうですか？」	lacks:맞는데	keep	rewrites
+cx:yo-asked:27	「違うよ？」	「아닌데?」	fix	rewrites
+cx:yo-asked:27	「違うの？」	lacks:아닌데	keep	rewrites
+cx:yo-asked:28	「違いますよ？」	「아닌데요?」	fix	rewrites
+cx:yo-asked:28	「違いますか？」	lacks:아닌데	keep	rewrites
+cx:yo-asked:30	ずっと前から知ってるよ？	훨씬 전부터 알고 있는데?	fix	rewrites
+cx:yo-asked:30	もうご飯食べたよ？	has:먹었는데?	fix	rewrites
+cx:yo-asked:30	私、泳げないよ？	has:없는데?	fix	rewrites
+cx:yo-asked:30	「見たことありますよ？」	「본 적 있는데요?」	fix	rewrites
+cx:yo-asked:30	早くしないと遅刻しちゃうよ？	has:버릴 건데?	fix	rewrites
+cx:yo-asked:30	ここにいるよ？	여기에 있는데?	fix	rewrites
+cx:yo-asked:30	もうご飯食べた？	lacks:는데?	keep	rewrites
+cx:yo-asked:30	ちゃんと聞くんだよ？	lacks:데?	keep	rewrites
+cx:yo-asked:30	先に行って待ってるのよ？	lacks:데?	keep	rewrites
+cx:yo-asked:30	どうするよ？	lacks:데?	keep	rewrites
+cx:yo-asked:30	手伝ってよ？	lacks:데?	keep	rewrites
+cx:yo-asked:30	無理するなよ？	lacks:데?	keep	rewrites
+cx:yo-asked:30	ずっと前から知ってるよ	lacks:데	keep	rewrites
+cx:yo-asked:33	まだ練習できてないのよ？	아직 연습하지 못하는데?	fix	rewrites
+cx:yo-asked:33	まだ確認できてないの？	lacks:데?	keep	rewrites
+cx:yo-asked:35	それは買いかぶりすぎよ？	has:데?	fix	rewrites
+cx:yo-asked:35	食べすぎ？	lacks:데?	keep	rewrites
+cx:yo-asked:40	安いよ？	싼데?	fix	rewrites
+cx:yo-asked:40	そんなに高くないですよ？	그렇게 높지 않은데요?	fix	rewrites
+cx:yo-asked:40	このお店、結構おいしいわよ？	이 가게, 상당히 맛있는데?	fix	rewrites
+cx:yo-asked:40	そういう意味じゃないよ？	그런 의미가 아닌데?	fix	rewrites
+cx:yo-asked:40	あなたには関係ないのよ？	has:데?	fix	rewrites
+cx:yo-asked:40	どんだけ安いんだよ？	lacks:데?	keep	rewrites
+cx:yo-asked:40	どこが安いのよ？	lacks:데?	keep	rewrites
+cx:yo-asked:40	安いよね？	lacks:데?	keep	rewrites
+cx:yo-asked:40	それはよかった？	lacks:데?	keep	rewrites
+cx:yo-asked:40	安いかよ？	lacks:데?	keep	rewrites
+cx:yo-asked:46	本物だったよ？	진짜였는데?	fix	rewrites
+cx:yo-asked:46	本物だった？	lacks:데?	keep	rewrites
+cx:yo-asked:50	もう高校生だよ？	이제 고교생인데?	fix	rewrites
+cx:yo-asked:50	まだ成長期ですよ！？	has:성장기인데요!	fix	rewrites
+cx:yo-asked:50	敵の罠かもしれないよ、これは罠だよ？	has:함정인데?	fix	rewrites
+cx:yo-asked:50	何だよ？	lacks:데?	keep	rewrites
+cx:yo-asked:50	誰だよ？	lacks:데?	keep	rewrites
+cx:yo-asked:50	なあ相棒よ？	lacks:데?	keep	rewrites
+cx:yo-asked:50	もう高校生だよ	lacks:데	keep	rewrites
+cx:yo-asked:52	全部本当なんですよ？	전부 사실인데요?	fix	rewrites
+cx:yo-asked:52	全部本当なんですよ	lacks:데요	keep	rewrites
+cx:yo-asked:29	これで終わりじゃありませんよ？	이것으로 끝이 아닌데요?	fix	rewrites
+cx:yo-asked:29	これで終わりじゃありませんよ	lacks:데요	keep	rewrites
+cx:yo-asked:44	風邪ひいちゃいますよ？	has:버리는데요?	fix	rewrites
+cx:yo-asked:44	昨日は安かったんだよ？	어제는 쌌는데?	fix	rewrites
+cx:yo-asked:44	風邪ひいちゃいますよ	lacks:데요	keep	rewrites
+cx:yo-asked:10	じゃあ、いくよ？	그럼, 갈게?	fix	rewrites
+cx:yo-asked:10	どんどん減っていくよ？	lacks:갈게	keep	rewrites
+cx:yo-asked:12	じゃあ……１個、もらうよ？	has:받을게?	fix	rewrites
+cx:yo-asked:30	「本気ですよ、撃ちますよ？」	lacks:데요?	keep	rewrites
+cx:yo-asked:30	行き損ねますよ？	가지 못하는데요?	fix	rewrites
+cx:yo-asked:50	だめよ？	안 돼?	keep	rewrites
+cx:yo-asked:50	「触っちゃダメよ？」	「만지면 안 돼?」	keep	rewrites
+cx:yo-asked:50	無理しちゃダメだよ？	무리하면 안 돼?	keep	rewrites
+cx:yo-asked:50	確認しないとダメよ？	has:안 돼?	keep	rewrites
+cx:yo-asked:50	無理しちゃだめですよ？	무리하면 안 돼요?	keep	rewrites
+cx:yo-asked:50	約束だよ？	약속이야?	keep	rewrites
+cx:yo-asked:50	みんなには内緒よ？	has:비밀이야?	keep	rewrites
+cx:yo-asked:30	頼むよ？	부탁해?	keep	rewrites
+cx:yo-asked:30	んだって、こんなもんがあんだよ？	lacks:데?	keep	rewrites
+cx:yo-asked:30	なんだって、こんなもんがあんだよ？	lacks:데?	keep	rewrites
+cx:yo-asked:30	ちゃんと食べるんですよ？	lacks:데요?	keep	rewrites
+cx:yo-asked:30	どしたのよ？	lacks:데?	keep	rewrites
+cx:yo-asked:30	彼が手伝うよ？	그가 돕는데?	fix	rewrites
+cx:yo-asked:30	毎日学校に行くよ？	매일 학교에 가는데?	fix	rewrites
+cx:yo-asked:12	誰からもらうよ？	lacks:받을게	keep	rewrites
+cx:yo-asked:30	「それは便利なんですよ、使えるんですよ？」	lacks:건데요	keep	rewrites
+cx:yo-asked:30	入るよ？	들어가?	keep	rewrites
+cx:yo-asked:50	恨みっこなしだよ？	lacks:인데?	keep	rewrites

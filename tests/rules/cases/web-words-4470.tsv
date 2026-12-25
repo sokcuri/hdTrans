@@ -67,7 +67,7 @@ sense:普通に	普通に勝てる。	그냥 이길 수 있다.	keep	senses
 sense:普通に	「世の中から陰キャがいなくなったら、陽キャは全員普通になるわけで」	has:전원 보통으로 되는	keep	senses
 sense:普通に	普通の生活がしたい。	보통 생활을 하고 싶다.	keep	senses
 sense:普通に	それが普通だ。	그것이 보통이다.	keep	senses
-compose:spoken-juo	「こ、交換じゃなくて、普通にあげるよ、ごはんニワトリ」	has:그냥 줘,	fix	compose
+compose:spoken-juo	「こ、交換じゃなくて、普通にあげるよ、ごはんニワトリ」	has:그냥 줄게,	fix	compose
 sense:踵	婚約後は踵のある靴はやめた。	has:굽이 있는 신발은	fix	senses
 sense:踵	それだけ言い残すと、富竹さんは踵を返し、去って行った。	has:발길을 돌려	keep	senses
 sense:踵	靴の踵を折ってから走り出す。	has:구두의 굽을	keep	senses

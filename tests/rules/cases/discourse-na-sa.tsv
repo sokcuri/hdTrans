@@ -85,7 +85,7 @@ cx:sa-final:10	「そうさ、俺がやった」	has:그래	keep	rewrites
 cx:sa-final:10	「誰だってそう思うさ」	has:생각하지	keep	rewrites
 cx:sa-final:10	「知ってるさ」	lacks:거야	keep	rewrites
 cx:tete-ii:10	「先食べてていいよ。」	has:먹고 있어도 돼	fix	rewrites
-cx:tete-ii:10	「寝てていいわよ？」	has:있어도 돼	fix	rewrites
+cx:tete-ii:10	「寝てていいわよ？」	has:있어도 되는데?	fix	rewrites
 cx:tete-ii:10	「先に行ってていい」	has:있어도 돼	fix	rewrites
 cx:tete-ii:10	「ここで本読んでていいかな？」	has:있어도 될까	fix	rewrites
 cx:tete-ii:10	「先帰ってていいから」	has:있어도 되니까	fix	rewrites

@@ -124,3 +124,6 @@ cx:te-request:1	「すみません、ここに名前を書いていただいて�
 cx:te-request:9	「悪いけど、待たせて」	has:기다리게 해」	keep	rewrites
 names:parts	鬼人「殺す」	has:귀인 「	keep	names
 names:parts	【鬼人】「殺す」	has:【귀인】	keep	names
+cx:yo-promise:10	手伝うよ	has:도울게	fix	rewrites
+cx:yo-promise:10	「じゃあ、手伝うよ！」	lacks:도와	fix	rewrites
+cx:yo-promise:10	手伝ってよ	lacks:도울게	keep	rewrites

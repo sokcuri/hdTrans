@@ -32,7 +32,7 @@ normalize:rya-negative	これくらいじゃ壊れりゃしないだろう	이 �
 normalize:rya-negative	誰も咎めりゃしない。	아무도 나무라지는 않는다.	fix	normalize
 normalize:kansai-negative	だが、負けへんで！	has:지지 않아!	fix	normalize
 normalize:kansai-negative	やっぱり離れへん。	역시 떨어지지 않는다.	fix	normalize
-normalize:kansai-negative	ウチらは手加減せえへんで？	has:힘 조절하지 않아?	fix	normalize
+normalize:kansai-negative	ウチらは手加減せえへんで？	has:힘 조절하지 않는데?	fix	normalize
 normalize:kansai-negative	このままやと作れへん！	has:만들 수 없어	fix	normalize
 sound:old-suru-negative	三鬼めがけて突進せんとする	lacks:않	keep	sound
 sound:old-suru-negative	怨敵を成敗せんとする武将	lacks:않	keep	sound

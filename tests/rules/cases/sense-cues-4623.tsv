@@ -1,6 +1,6 @@
 # 규칙: LEX-4623
 rule	input	expected	kind	layer
-cx:sense-cues-1:370	「今度、一緒に料理しようよ。私が一から教えるよ？」	「다음에, 함께 요리하자. 내가 처음부터 가르쳐?」	fix	rewrites
+cx:sense-cues-1:370	「今度、一緒に料理しようよ。私が一から教えるよ？」	「다음에, 함께 요리하자. 내가 처음부터 가르칠게?」	fix	rewrites
 cx:sense-cues-1:370	それは残念だね。私はケーキの事は詳しくないが今度探して持ってこよう。	그것은 유감이네. 나는 케이크의 일은 자세하지 않지만 다음에 찾아 가져오자.	fix	rewrites
 cx:sense-cues-1:370	「また、今度誘ってください。もう少し、将棋の勉強しておきますんで」	「또, 다음에 불러 주세요. 좀 더, 쇼기가 공부해 두기 때문에」	fix	rewrites
 cx:sense-cues-1:370	今度こそ完璧だ	이번이야말로 완벽하다	keep	rewrites

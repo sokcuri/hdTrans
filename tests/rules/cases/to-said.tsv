@@ -1,0 +1,18 @@
+# 규칙: GRM-3917
+rule	input	expected	kind	layer
+cx:quote-to-1:20	撮影者によると爆発音も聞こえた	has:촬영자에 의하면	keep	rewrites
+cx:to-said:10	雨が降ると予想される	비가 온다고 예상된다	keep	rewrites
+cx:to-said:10	会見を今日行うと発表。	회견을 오늘 실시한다고 발표.	fix	rewrites
+cx:to-said:10	朝になると予想以上に寒い	아침이 되면 예상 이상으로 춥다	keep	rewrites
+cx:to-said:10	市のまとめによりますと認定後の５月から	has:의하면	keep	rewrites
+cx:to-said:20	船を見どころとして見ていただけると思います。	has:봐준다고 생각합니다	fix	rewrites
+cx:to-said:20	見ていただけると助かります	lacks:준다고	keep	rewrites
+cx:to-said:30	慎重に判断した結果ですとしています。	신중하게 판단한 결과라고 하고 있습니다.	fix	rewrites
+cx:to-said:30	年寄りの口癖ですと言っていたのが	has:말버릇이라고 말	fix	rewrites
+cx:to-said:30	学生ですと割引があります	lacks:이라고	keep	rewrites
+cx:to-said:50	今後日本もそうなると思います。	향후 일본도 그렇게 된다고 생각합니다.	fix	rewrites
+cx:to-said:50	そうなると言葉がない	그렇게 되면 말이 없다	keep	rewrites
+cx:to-said:60	昔の夢をよく見ると言う	옛 꿈을 자주 본다고 말한다	fix	rewrites
+cx:to-said:60	よく見ると知っている顔だった	has:자세히 보면	keep	rewrites
+cx:to-said:70	そう言われると思って用意していました	그런 말을 듣는다고 생각해 준비해 있었습니다	fix	rewrites
+cx:to-said:70	そう言われると困る	has:들으면	keep	rewrites

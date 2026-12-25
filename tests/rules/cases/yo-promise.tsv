@@ -1,0 +1,49 @@
+# 규칙: SPC-17
+rule	input	expected	kind	layer
+cx:yo-promise:5	先に言っておくよ	has:말해 둘게	fix	rewrites
+cx:yo-promise:5	「言っておくよ」	has:말해 둘게	fix	rewrites
+cx:yo-promise:5	先に言っておいて	lacks:둘게	keep	rewrites
+cx:yo-promise:5	先に言っておいたよ	lacks:둘게	keep	rewrites
+cx:yo-promise:10	手伝うよ	도울게	fix	rewrites
+cx:yo-promise:10	僕も手伝うよ。	나도 도울게.	fix	rewrites
+cx:yo-promise:10	「じゃあ、手伝うよ！」	「그럼, 도울게!」	fix	rewrites
+cx:yo-promise:10	後で連絡するよ	has:연락할게	fix	rewrites
+cx:yo-promise:10	俺が教えるよ	내가 가르칠게	fix	rewrites
+cx:yo-promise:10	買い物に行ってくるよ	has:올게	fix	rewrites
+cx:yo-promise:10	鍵を開けておくよ	has:열어 둘게	fix	rewrites
+cx:yo-promise:10	ここで待つよ	여기서 기다릴게	fix	rewrites
+cx:yo-promise:10	荷物、俺が持つよ	has:가질게	fix	rewrites
+cx:yo-promise:10	手伝え	도와라	keep	rewrites
+cx:yo-promise:10	手伝ってよ	has:도와	keep	rewrites
+cx:yo-promise:10	手伝いなさいよ	lacks:도울게	keep	rewrites
+cx:yo-promise:10	手伝ったよ	도왔어	keep	rewrites
+cx:yo-promise:10	彼が手伝うよ	lacks:도울게	keep	rewrites
+cx:yo-promise:10	妹も歌うよ	lacks:노래할게	keep	rewrites
+cx:yo-promise:10	彼が高く買うよ	lacks:살게	keep	rewrites
+cx:yo-promise:10	みんなよく食べるよ	lacks:먹을게	keep	rewrites
+cx:yo-promise:10	放っておくと食べるよ	lacks:먹을게	keep	rewrites
+cx:yo-promise:10	雨が降り始めるよ	lacks:시작할게	keep	rewrites
+cx:yo-promise:10	日本では箸を使うよ	lacks:쓸게	keep	rewrites
+cx:yo-promise:10	しつこく聞いてくるよ	lacks:올게	keep	rewrites
+cx:yo-promise:20	「説明しておく」	「설명해 둘게」	fix	rewrites
+cx:yo-promise:20	「ちょっと見てくる」	has:보고 올게	fix	rewrites
+cx:yo-promise:20	「俺が持つ」	「내가 가질게」	fix	rewrites
+cx:yo-promise:20	「声が聞こえてくる」	lacks:올게	keep	rewrites
+cx:yo-promise:20	「しつこく聞いてくる」	「끈질기게 물어 와」	keep	rewrites
+cx:yo-promise:20	「雨が降ってくる」	lacks:올게	keep	rewrites
+cx:yo-promise:20	「誰が持つ？」	lacks:들게	keep	rewrites
+cx:yo-promise:10	手伝うよ？	도울게?	fix	rewrites
+cx:yo-promise:10	「いつでも貸すよ？」	「언제든 빌려 줄게?」	fix	rewrites
+cx:yo-promise:10	ちょっと見てくるよ？	has:보고 올게?	fix	rewrites
+cx:yo-promise:10	一緒に頑張るよ！	lacks:게	keep	rewrites
+cx:yo-promise:10	みんな、始めるよ！	lacks:게	keep	rewrites
+cx:yo-promise:10	さあ、みんなで歌うよ！	lacks:게	keep	rewrites
+cx:yo-promise:10	ほら、早く食べるよ！	lacks:게	keep	rewrites
+cx:yo-promise:10	さっさと片付けるよ！	lacks:게	keep	rewrites
+cx:yo-promise:10	ほら、急ぐよ！	lacks:게	keep	rewrites
+cx:yo-promise:10	早く逃げるよ！	lacks:게	keep	rewrites
+cx:yo-promise:10	取るように言えよ	lacks:게	keep	rewrites
+cx:yo-promise:10	取るように言ってよ	lacks:게	keep	rewrites
+cx:yo-promise:10	あの人なら教えるよ	lacks:게	keep	rewrites
+cx:yo-promise:10	ここでは水を使うよ	lacks:게	keep	rewrites
+cx:yo-promise:5	言っとけよ	lacks:둘게	keep	rewrites

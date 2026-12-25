@@ -25,7 +25,7 @@ segment:datte-space	どっちにしたって 間違いなく怒られちゃう�
 segment:datte-space	今すぐと言ったって 家内を連れてこなくちゃ…	당장이라고 해도 아내를 데려와야 한다…	fix	segment
 segment:datte-space	なあﾃﾂﾔ 魔王竜っつったって 大した防御力ね～んだから ｻｸｯと倒しちまおうぜ｡	저기 테츠야 마왕용이라고 말해도 대단한 방어력이네 니까 싹둑 쓰러뜨려버리자.	fix	segment
 segment:datte-space	なくなったって 警察には届けられねえんだから	없어져도 경찰에게는 도착되지 않을 거니까	fix	segment
-segment:datte-space	何やったって 無駄だもん！ 事実上の敗北ですよ？	뭐 해도 쓸데없는걸! 사실상의 패배예요?	fix	segment
+segment:datte-space	何やったって 無駄だもん！ 事実上の敗北ですよ？	뭐 해도 쓸데없는걸! 사실상의 패배인데요?	fix	segment
 segment:datte-space	こんな難しい手術 僕に代われって言われたって 無理ですよ｡	has:고 해도 무리예요.	fix	segment
 segment:datte-space	チアだって 全国優勝して 私の欲しいもの全部 かなたが 持ってっちゃった気がしたんだ。	치어도 전국 우승해 내 갖고 싶은 것 전부 저쪽이 가져가버렸다 생각이 든 거야.	fix	segment
 segment:datte-space	安心してください！ 何が出たって 俺が やっつけてやりますよ。 う… うん。	안심해 주세요! 무엇이 나와도 내가 해치워 줘요. 으… 응.	fix	segment
@@ -117,7 +117,7 @@ segment:datte-space	えっ？あんた だって さっき 裏千家とか何か
 segment:datte-space	あなた だって エールワン？	당신도 에일 원?	fix	segment
 segment:datte-space	お茶 買ったの？ あんた だって 佐藤さん 来たから	차 샀어? 너도 사토 씨 왔으니까	fix	segment
 segment:datte-space	あらっ あなた だって 完成版しか見てないでしょう？	어머나 당신도 완성판밖에 보지 않을 거예요?	fix	segment
-segment:datte-space	本気で言ってる？ あんた だって 踊り子だよ？	진심으로 말해? 너도 무희야?	fix	segment
+segment:datte-space	本気で言ってる？ あんた だって 踊り子だよ？	진심으로 말해? 너도 무희인데?	fix	segment
 segment:datte-space	でも だって ほら あたしだけ事件とかそういうの関係ないじゃないですか	하지만 그치만 자 저만 사건이라든지 그런 것 관계없잖아요	keep	segment
 segment:datte-space	だって だって 近いよ…	그치만 그치만 가까워…	keep	segment
 segment:datte-space	いいでしょ 何でも こんな時間に わざわざ何でもええもん買いに行かんでも だって ないんだもん	좋지 뭐든 이런 시간에 일부러 뭐든지 좋은 걸 사러 가지 않아도 그치만 없는걸	keep	segment

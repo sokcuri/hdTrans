@@ -50,7 +50,7 @@ cx:corpus-fixes-1:100	予約は確定しますか？	has:예약은 확정합니�
 cx:corpus-fixes-1:100	試合が終了したら帰る。	!rule:cx:corpus-fixes-1:100	keep	rewrites
 cx:corpus-fixes-1:100	試合が終了したら帰る。	has:경기가 종료하면	keep	rewrites
 cx:corpus-fixes-1:100	提督、新造艦が完成したようですよ？	!rule:cx:corpus-fixes-1:100	keep	rewrites
-cx:corpus-fixes-1:100	提督、新造艦が完成したようですよ？	has:완성한 것 같아요	keep	rewrites
+cx:corpus-fixes-1:100	提督、新造艦が完成したようですよ？	has:완성한 것 같은데요?	keep	rewrites
 cx:corpus-fixes-1:100	作戦が完了する。	has:작전이 완료된다	fix	rewrites
 cx:corpus-fixes-1:105	「遊園地とこの近辺は住民の避難が完了してて、交通規制もしてるから	!rule:cx:corpus-fixes-1:105	keep	rewrites
 cx:corpus-fixes-1:105	作業は完了していません。	!rule:cx:corpus-fixes-1:105	keep	rewrites

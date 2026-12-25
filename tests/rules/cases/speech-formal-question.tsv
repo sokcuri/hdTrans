@@ -12,7 +12,7 @@ compose:formal-question	…ぁ、御免なさい、呼びました？	…아, �
 compose:formal-question	作戦完了したわ。レポートを見ます？	작전 완료했어. 리포트를 봅니까?	fix	compose
 compose:formal-question	「その、迷惑でした？」	「그, 민폐였어요?」	fix	compose
 compose:formal-question	「一応、言いますけど、あくまで見守るだけですよ？」	「일단, 말하는데요, 어디까지나 지켜볼 뿐이에요?」	fix	compose
-compose:formal-question	ほらほら、まだ序盤戦ですよ？	자 자, 아직 초반전이에요?	fix	compose
+compose:formal-question	ほらほら、まだ序盤戦ですよ？	자 자, 아직 초반전인데요?	fix	compose
 compose:formal-question	潜ります？潜らせちゃいます？	잠수합니까? 잠수하게 해버립니까?	fix	compose
 compose:formal-question	提督、お帰りなさい！	제독, 어서 오세요!	keep	compose
 compose:formal-question	勝手は！榛名が！許しません！	멋대로는! 하루나가! 용서하지 않습니다!	keep	compose

@@ -11,3 +11,7 @@ cx:nandeshou-copula:12	それが正しいということなんでしょう。	la
 cx:nandeshou-copula:14	それが正しいということなんでしょうか。	has:까요	keep	rewrites
 cx:ndarou-na:10	いつまでも続くんだろうな	has:겠지	keep	rewrites
 cx:ndarou-na:10	どこに行くんだろうな	has:걸까	keep	rewrites
+cx:yo-asked:40	安いよ？	lacks:싸?	fix	rewrites
+cx:yo-asked:50	もう高校生だよ？	lacks:이야?	fix	rewrites
+cx:yo-asked:50	だめよ？	lacks:데?	keep	rewrites
+cx:yo-asked:40	どこが安いのよ？	lacks:데?	keep	rewrites

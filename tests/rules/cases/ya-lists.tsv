@@ -1,0 +1,13 @@
+# 규칙: GRM-8231
+rule	input	expected	kind	layer
+cx:ya-lists:20	防衛省や自衛隊の組織体質や	방위성이나 자위대 조직 체질이나	fix	rewrites
+cx:ya-lists:10	気象庁は強風のほか、落雷や	has:벼락이나	fix	rewrites
+cx:ya-lists:20	店内改装などに対する補助や	has:보조나	fix	rewrites
+cx:ya-lists:20	今日は雨や	오늘은 비야	keep	rewrites
+cx:ya-lists:20	お前や	너야	keep	rewrites
+cx:ya-lists:20	これは猫や犬の餌や	has:먹이야	keep	rewrites
+cx:ya-lists:20	猫や犬の餌や！	has:먹이야	keep	rewrites
+cx:ya-lists:20	「りんごやみかんの山や」	has:산이야	keep	rewrites
+cx:ya-lists:10	今日は雨や	오늘은 비야	keep	rewrites
+cx:ya-lists:20	ホンマや ホンマや	has:진짜야	keep	rewrites
+cx:ya-lists:20	牛だけじゃないんや確かに ホンマや	has:진짜야	keep	rewrites

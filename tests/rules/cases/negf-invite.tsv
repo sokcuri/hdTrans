@@ -12,7 +12,7 @@ cx:neg-final-invite:10	クッキーを作ってみないか？	has:만들어 보
 cx:neg-final-invite:10	「わからない？」	!rule:cx:neg-final-invite:10	keep	rewrites
 cx:neg-final-invite:10	「……いない？」	!rule:cx:neg-final-invite:10	keep	rewrites
 cx:neg-final-invite:10	でもなんかさ、どんどん、聴衆の数、増えてない？	has:늘어나지 않아?	keep	rewrites
-cx:neg-final-invite:10	え？ これ、私にくれるの？ いいの？ 返さないよ？	has:돌려주지 않아?	keep	rewrites
+cx:neg-final-invite:10	え？ これ、私にくれるの？ いいの？ 返さないよ？	has:돌려주지 않는데?	keep	rewrites
 cx:neg-final-invite:10	「……誰にも言わない？」	lacks:않을래	keep	rewrites
 cx:neg-final-invite:10	まだ来ない？	아직 오지 않아?	keep	rewrites
 cx:neg-final-invite:10	家を訪ねてみようと考えるのは自然だと思わない？	has:생각하지 않아?	keep	rewrites
