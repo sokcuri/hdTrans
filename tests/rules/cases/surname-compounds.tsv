@@ -1,0 +1,46 @@
+# 규칙: LEX-8540, LEX-8311
+rule	input	expected	kind	layer
+segment:surname-title	牧野夫妻	마키노 부부	fix	segment
+segment:surname-title	牧野夫妻が	마키노 부부가	fix	segment
+segment:surname-title	牧野夫婦の家	마키노 부부의 집	fix	segment
+segment:surname-title	松本夫妻は	마츠모토 부부는	fix	segment
+segment:surname-title	岡本夫婦が来た	오카모토 부부가 왔다	fix	segment
+segment:surname-title	中野夫妻と会った	나카노 부부와 만났다	fix	segment
+segment:surname-title	谷間夫妻	타니마 부부	fix	segment
+segment:surname-title	藤原被告は	후지와라 피고는	fix	segment
+segment:surname-title	北原被告の弁護士	기타하라 피고의 변호사	fix	segment
+segment:surname-title	菅原被告に懲役	has:스가와라 피고	fix	segment
+segment:surname-title	田原被告人は	타하라 피고인은	fix	segment
+segment:surname-title	谷本夫人は	타니모토 부인은	fix	segment
+segment:surname-title	岡田父親	오카다 아버지	fix	segment
+segment:surname-title	松長兄弟	마츠나가 형제	fix	segment
+segment:surname-title	林家兄弟	has:형제	fix	segment
+segment:surname-title	藤家兄妹	has:남매	fix	segment
+segment:surname-title	中里親子が	나카사토 부모와 자식이	fix	segment
+segment:surname-title	寿人夫妻	히사토 부부	fix	segment
+segment:surname-title	松野客室	마츠노 객실	fix	segment
+segment:surname-title	藤田刀	후지타칼	fix	segment
+segment:surname-title	牧野夫は	마키노 남편은	fix	segment
+segment:surname-title	中大兄弟	중앙대학 형제	fix	segment
+segment:surname-title	北大王者	lacks:키타	fix	segment
+segment:surname-title	関大将来	lacks:세키	fix	segment
+segment:surname-title	牧野さん夫妻	마키노 씨 부부	keep	segment
+segment:surname-title	高野夫妻	타카노 부부	keep	segment
+segment:surname-title	関大臣夫妻	세키 대신 부부	keep	segment
+segment:surname-title	関大臣就任	세키 대신 취임	keep	segment
+segment:surname-title	関大使夫妻	세키 대사 부부	keep	segment
+segment:surname-title	北総理が	키타 총리가	keep	segment
+segment:surname-title	奥師匠	오쿠 스승	keep	segment
+segment:surname-title	城夫妻	죠 부부	keep	segment
+segment:surname-title	幹夫の妻	미키오의 아내	keep	segment
+segment:surname-title	田老夫婦	덴 노부부	keep	segment
+segment:surname-title	中大兄皇子	나카노오에 황자	keep	segment
+segment:surname-title	中大生	중앙대학생	keep	segment
+segment:surname-title	原被告の双方	has:원고와 피고	keep	segment
+segment:surname-title	野夫の歌	시골 농부의 노래	keep	segment
+segment:surname-title	里親になる	수양부모가 된다	keep	segment
+segment:surname-title	水夫が	뱃사람이	keep	segment
+segment:surname-title	長男夫婦	장남 부부	keep	segment
+segment:surname-title	岡本人質事件	오카모토 인질 사건	keep	segment
+segment:surname-title	関大将軍	has:대장군	keep	segment
+segment:surname-title	菅生番組	스가오 프로그램	fix	segment
