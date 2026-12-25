@@ -1,0 +1,13 @@
+# 규칙: LEX-8374
+rule	input	expected	kind	layer
+constraint:kun-hiragana-name	泣いているあおくんが来た。	울고 있는 아오 군이 왔다.	fix	lookup
+constraint:kun-hiragana-name	今日もたかくんと行く。	오늘도 타카 군과 간다.	keep	lookup
+constraint:kun-hiragana-name	空が青くなる。	하늘이 푸르러진다.	keep	lookup
+constraint:kun-hiragana-name	走るのは早くんない。	달리는 것은 빨리 없다.	keep	lookup
+constraint:kun-hiragana-name	青くなった空だ。	푸르러진 하늘이다.	keep	lookup
+constraint:kun-hiragana-name	好きなひろくんに会う。	좋아하는 히로 군을 만난다.	fix	lookup
+constraint:kun-hiragana-name	さむくんの本だ。	사무 군의 책이다.	keep	lookup
+constraint:kun-no-adjective	蒼くんなんだし。	아오이 군이니까.	fix	lookup
+constraint:kun-hiragana-name	じつはそうたくんが来た。	has:실은	keep	lookup
+constraint:kun-hiragana-name	ありがとうしょうたくん！	has:고마워	keep	lookup
+constraint:kun-hiragana-name	昨日こうたくんに会った。	has:어제	keep	lookup

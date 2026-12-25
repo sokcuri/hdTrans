@@ -11,6 +11,7 @@ namespace hdTrans::word {
 enum class ConstraintWord : uint8_t {
     Katakana,  // a whole katakana run of two or more characters
     Hiragana,  // a hiragana run of two or more characters outside a kana or kanji word
+    HiraganaPart,  // a hiragana word of two or more characters, also right after hiragana or a kanji
     Kanji,     // a kanji word not after another kanji or the prefixes お and ご
     Source,    // the word whose source is the rule's source
     EndsInSource,  // a word whose source ends in the rule's source (していただけ, いただけ)
@@ -134,6 +135,8 @@ enum class ConstraintContext : uint8_t {
                         // adjective (見, バレ), or a word in hiragana alone (荒れ, かい); not after a
                         // noun, a word the dictionary lacks, the ん of a nominalizer or at a token start
                         // (マザコン|ちゃう, 行くん|ちゃう)
+    BeforeKunOfName,    // くん follows and then a particle, the copula, a mark or nothing (あおくんは, 蒼くんなんだし; not
+                        // 高くんない, 赤くんなる, 近くんとこ)
     ParticleSplit,      // right after a kanji or katakana word, the word is a hiragana noun that starts
                         // with a one-kana particle of particle.split-lead, and the kana after that particle
                         // start a dictionary word of two characters or more that goes on past the word's
@@ -178,6 +181,10 @@ enum class ConstraintReject : uint8_t {
     // Every verb sense (M) of the word, even when no other sense remains: the text falls back to the
     // shorter words or the reading of its characters.
     AllVerbs,
+    // The senses that are an adjective in い (H), even when no other sense remains, unless a user entry reads the word:
+    // its く goes with くん. A name replaces them: the person sense of the word (then every sense), the name layer's or
+    // the sound of the kana.
+    AdjectiveForName,
     // Every sense, when the word has a name: a person sense among the candidates or in the
     // name layer (for a kana word one that sounds like the kana) that is no Korean word of
     // its other senses; that name replaces them. Not when a person noun, a user entry or a

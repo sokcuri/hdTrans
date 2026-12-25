@@ -10,8 +10,14 @@ struct RubyWords {
     // Whether base, one kanji, and the kana after it are a verb or an adjective of the base that inflects in
     // them (囚|われて, 挿|れて).
     bool (*inflects)(const void* context, std::string_view base, std::string_view kana);
+    // Whether the dictionary has a verb or an adjective of base that reading, which the table of readings lacks, and
+    // the kana after it spell (弄|まさぐ|る).
+    bool (*spells)(const void* context, std::string_view base, std::string_view reading, std::string_view after);
     // Whether base is a word of the dictionary and neither a person nor a place.
     bool (*common)(const void* context, std::string_view base);
+    // Whether the dictionary has the word that reading and the kana after it spell and none of base with them (翔|と|ぶ): the
+    // ruby alone says what the word means.
+    bool (*kanaAlone)(const void* context, std::string_view base, std::string_view reading, std::string_view after);
     // Whether the text without the ruby reads base, before after, as reading does: the dictionary has one sense
     // of it or a row with that reading, which the lookup then takes (LAY-74).
     bool (*settles)(void* context, std::string_view base, std::string_view reading, std::string_view after);
@@ -37,7 +43,8 @@ struct RubyWords {
 // end tags left out is written <ruby>base<rt>reading</rt></ruby>, the form StripRuby reads. Marks of emphasis
 // 《﹅﹅》 after a kanji or kana are dropped, and so is the hiragana reading in parentheses of a common word
 // (漢字(かんじ)); after a person or a place the names read it.
-// Ruby whose reading the dictionary cannot follow stays (RubyWords::settles). The base of a person's name is
+// Ruby whose reading the dictionary cannot follow stays (RubyWords::settles), and so does the markup with both texts over a
+// word the dictionary knows by its kana alone (RubyWords::kanaAlone). The base of a person's name is
 // read as the ruby before an honorific, after a surname and as a speaker label in parentheses
 // (RubyWords::name); alone on the line it is written 《》, the form the names read there.
 std::string DropRubyReadings(std::string_view line, const RubyWords& words);
@@ -64,6 +71,9 @@ bool HasReadingBefore(std::string_view kanji, char32_t next);
 // a stem of one whose okurigana after starts with (躓|つまづ|いた), a word of word_readings.tsv its
 // own, and kana of the base themselves. False for a base without kanji.
 bool ReadingOf(std::string_view base, std::string_view reading, std::string_view after);
+
+// Whether reading is a kun reading of base, one kanji, as the table writes it (鎧|よろい, not 車|しゃ or 話|ばなし).
+bool KunReadingOf(std::string_view base, std::string_view reading);
 
 // ReadingOf for a base of two kanji or more, each read by an on reading (いっぽん, せいぶつ; not なまもの).
 bool OnReadingOf(std::string_view base, std::string_view reading);

@@ -21,7 +21,7 @@ Candidates Snapshot::GetWordInfo(std::string_view text, LookupMode mode, const L
 
 void Snapshot::BaseCandidates(std::string_view text, LookupMode mode, const LookupContext& ctx, std::vector<Candidate>& list,
                               int& found) const {
-    if (ctx.read != nullptr) return BaseCandidatesRead(text, mode, ctx, list, found);
+    if (ctx.read != nullptr || ctx.stems != nullptr) return BaseCandidatesRead(text, mode, ctx, list, found);
     BaseCandidatesOf(text, mode, ctx, list, found, [&](int k, std::string_view, auto&& take) { base_.EachRecord(k, take); });
 }
 

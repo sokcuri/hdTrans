@@ -11,7 +11,7 @@ pack:argument-senses:102	オレ以外に被害が出ても寝覚めが悪いか�
 pack:argument-senses:102	苦渋の決断になるが、怪我人が出てからでは遅い。	has:부상자가 나오고	keep	packs
 pack:argument-senses:103	あまり艦を揺らされますと、発着艦訓練に支障が出るから……。	has:지장이 생기니까	fix	packs
 pack:argument-senses:104	今後の方針に重大な影響が出るからである。	has:영향이 나타나기	fix	packs
-pack:argument-senses:106	俺は通知表の入った封筒を手に持ち、職員室をあとにした。	has:손에 들어	fix	packs
+pack:argument-senses:106	俺は通知表の入った封筒を手に持ち、職員室をあとにした。	has:손에 들고	fix	packs
 pack:argument-senses:107	「しっかり持ってろよ」	has:잡아라	fix	packs
 pack:argument-senses:108	ああ、気をしっかり持って！	lacks:잡아	keep	packs
 pack:argument-senses:109	だが、長くは持たないだろう。	has:버티지 않을	fix	packs

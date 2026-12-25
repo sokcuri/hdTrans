@@ -1,4 +1,4 @@
-# 규칙: MNG-1, MNG-15, MNG-16, GRM-50, GRM-51, GRM-55, GRM-62, LEX-18, MNG-7, MNG-8, MNG-9, GRM-45, GRM-46, GRM-3400, GRM-8100, GRM-8101, GRM-8102, GRM-17, GRM-8234, GRM-8236
+# 규칙: MNG-1, MNG-15, MNG-16, GRM-50, GRM-51, GRM-55, GRM-62, LEX-18, MNG-7, MNG-8, MNG-9, GRM-45, GRM-46, GRM-3400, GRM-8100, GRM-8101, GRM-8102, GRM-17, GRM-8234, GRM-8236, LEX-8375
 rule	input	expected	kind	layer
 verb:synthetic-causative-potential	これ以上 続けさせられないってさ｡	has:계속하게 할 수 없	fix	analysis
 verb:synthetic-causative-potential	命令には従わせられないらしいぜ？	has:따르게 할 수 없	fix	analysis
@@ -185,3 +185,4 @@ cx:positive-ike:10	ここから駅までいけるんだ。	lacks:안 되	fix	rew
 cx:positive-ike:10	いけるんですか？	lacks:안 	fix	rewrites
 cx:positive-ike:10	いけないんじゃない？	has:안 되	keep	rewrites
 cx:positive-ike:10	それはいけんよ。	has:안 돼	keep	rewrites
+constraint:daiji-itaru	幸い大事には至らなかった。	has:큰일에는 이르지 않	fix	lookup

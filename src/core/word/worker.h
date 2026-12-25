@@ -51,6 +51,9 @@ struct SegTokenPaths;
 struct SegWindow;
 struct KanaTextPhrase;
 
+// The codes of a given name of the name layer (一郎), or null when no name layer is loaded.
+const dict::Codes* GivenNameCodes(const dict::Snapshot& snapshot);
+
 class Worker {
 public:
     Worker(const tokenizer::Tokens& tokens, const dict::Snapshot& snapshot, const dict::LookupContext& lookup,

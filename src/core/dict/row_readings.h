@@ -19,6 +19,9 @@ struct RubyReading {
 // The rubies of a line that pick rows, by their base; each base stands once in the line.
 using RubyReadings = std::map<std::string, RubyReading, std::less<>>;
 
+// The rubies of a line over bases with okurigana, by the base and the first kana after it (止め for 止《や》めた).
+using StemReadings = std::map<std::string, std::string, std::less<>>;
+
 // No text holds these keys: they start with control characters, so the lookup of a word never passes them.
 std::string ReadingsKey(std::string_view key, bool rubyOnly);
 
@@ -54,6 +57,9 @@ bool SameReading(std::string_view row, std::string_view read);
 
 // SameReading with no change of sound but づ ず and ぢ じ.
 bool ExactReading(std::string_view row, std::string_view read);
+
+// Whether the reading column row, of a verb or an adjective in い, has a dictionary form whose stem is read (やめる for やめ).
+bool StemOf(std::string_view row, std::string_view read);
 
 // reading with its first kana voiceless (ばなし はなし).
 std::string Voiceless(std::string_view reading);

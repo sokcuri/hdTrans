@@ -1,0 +1,34 @@
+# 규칙: GRM-8310 GRM-8311 GRM-8312 GRM-8313
+rule	input	expected	kind	layer
+cx:te-object-comma:20	袋を手に提げ、店を出る。	봉투를 손에 들고, 가게를 나온다.	fix	rewrites
+cx:te-object-comma:20	鞄を抱え、駅へ向かう。	가방을 안고, 역으로 향한다.	fix	rewrites
+cx:te-object-comma:20	手を上げ、質問した。	손을 들어, 질문했다.	keep	rewrites
+cx:tatte-comma:10	噂されたって、所詮は噂だもん。	소문이 나도, 결국은 소문인걸.	keep	rewrites
+cx:tatte-comma:10	噂になったって、所詮噂だもん。	소문이 되어도, 결국 소문인걸.	fix	rewrites
+cx:tatte-comma:10	殺されたって、言わない。	살해당했다고, 말하지 않는다.	keep	rewrites
+cx:tatte-comma:20	殴られたって文句は言えない。	맞아도 불평은 말할 수 없다.	fix	rewrites
+cx:tatte-comma:20	あの人が殴られたって聞いた。	그 사람이 맞았다고 들었다.	keep	rewrites
+cx:darou-tte:10	なんで生きてるんだろうって。	왜 사는 걸까 하고.	fix	rewrites
+cx:darou-tte:10	どうしたんだろうって、心配した。	어떻게 했을까 하고, 걱정했다.	fix	rewrites
+cx:darou-tte:10	来るんだろうって言った。	올까 하고 말했다.	keep	rewrites
+cx:darou-tte:20	いつか来るだろうって。	언젠가 올 것이라고.	fix	rewrites
+cx:darou-tte:20	いつか来るだろうって思った。	언젠가 올 것이다라고 생각했다.	keep	rewrites
+cx:darou-tte:30	誰だろうって。	누구일까 하고.	fix	rewrites
+cx:darou-tte:30	冗談でしょって。	농담이겠지 하고.	fix	rewrites
+cx:darou-tte:30	何だろうって考える。	무엇일까라고 생각하나.	keep	rewrites
+cx:darou-tte:40	明日は雨だろうって。	내일은 비일 것이라고.	fix	rewrites
+cx:darou-tte:40	雨だろうって思った。	비일 것이다라고 생각했다.	keep	rewrites
+cx:ni-atai:10	見るに値する。	볼 가치가 있다.	fix	rewrites
+cx:ni-atai:10	値する金額だ。	상당하는 금액이다.	keep	rewrites
+cx:ni-atai:20	尊敬に値する人だ。	존경할 가치가 있는 사람이다.	fix	rewrites
+cx:ni-atai:20	会うに値しない。	만날 가치가 있지 않다.	fix	rewrites
+cx:ni-atai:20	尊敬する人だ。	존경하는 사람이다.	keep	rewrites
+cx:ni-atai:30	罰に値する行いだ。	벌의 가치가 있는 행동이다.	fix	rewrites
+cx:ni-atai:30	罰を受ける行いだ。	벌을 받는 행동이다.	keep	rewrites
+cx:tatte-comma:10	助けようとしてくれたんだって、後から知った。	도우려고 해 주었다고, 나중에 알았다.	keep	rewrites
+cx:tatte-comma:10	死んだって、後悔はしない。	죽어도, 후회는 하지 않는다.	keep	rewrites
+cx:darou-tte:10	意味がないんじゃないかって。	의미가 없지 않을까 하고.	fix	rewrites
+cx:darou-tte:10	どこまで沈むかって！	어디까지 가라앉을까는!	keep	rewrites
+cx:ni-atai:20	報酬に値する仕事だ。	보수의 가치가 있는 일이다.	keep	rewrites
+cx:ni-atai:30	彼は{0}に値する男だ。	has:{0}	keep	rewrites
+cx:ni-atai:30	その言葉は100に値する。	lacks:100의	keep	rewrites

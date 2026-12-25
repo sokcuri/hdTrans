@@ -40,3 +40,31 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 金	금	N110	XXX	Mo	GN			LAY-74	ruby		きん	w:45441
 数	수	N110	XXX		GN			LAY-74	ruby		かず	w:45442
 十分	10분	N110	XXXUMe		GN			LAY-74	ruby		じゅっぷん/じっぷん	w:45443
+除け	피&AV@	M437			GN			LAY-74	ruby		よける	w:45600
+弾	튕&A2@	M441			GN			LAY-74	ruby		はじく	w:45601
+惚け	시치미를 &C8@	M427			GN			LAY-74	ruby		とぼける	w:45602
+過	지나&A1@	M418			GN			LAY-74	ruby		よぎる	w:45603
+止ま	머&Mx@	M418	VPl		GN			LAY-74	ruby		とどまる	w:45604
+止め	그만두기	N110			GN			LAY-74	ruby		やめ	w:45605
+止められな	그만둘 수 $FA@	H7N0			GN			LAY-74	ruby		やめられない	w:45606
+止められ	그만둘 수 &HN@	M427			GN			LAY-74	ruby		やめられる	w:45607
+止めさせ	그만두게 &AV@	M437			GN			LAY-74	ruby		やめさせる	w:45608
+酷	잔혹$AB@	H7U0			GN			LAY-74	ruby		むごい	w:45609
+支え	막&AW@	M427	VTp		GN			LAY-74	ruby		つかえる	w:45610
+退け	치&AI@	M447			GN			LAY-74	ruby		どける/のける	w:45611
+退	비&AQ@	M421			GN			LAY-74	ruby		どく/のく	w:45612
+懐	&M3@	M441	SFl		GN			LAY-74	ruby		いだく	w:45613
+逸れ	떨어&AL@	M427			GN			LAY-74	ruby		はぐれる	w:45614
+煩	시끄$G7@	H7U0			GN			LAY-74	ruby		うるさい	w:45615
+温	따뜻$AB@	H7N0	SFlVSs		GN			LAY-74	ruby		ぬくい	w:45616
+弄	더&H7@	M428			GN			LAY-74	ruby		まさぐる	w:45617
+認め	&HY@	M437			GN			LAY-74	ruby		したためる	w:45618
+堪え	사무&AO@	M427			GN			LAY-74	ruby		こたえる	w:45619
+気取	알아차&AA@	M438			GN			LAY-74	ruby		けどる	w:45620
+除け	치&AI@	M447			GN	20600	||1 S-1== "に"	앞의 조사가 に이면 곁으로 치우다로 고른다(脇に除《よ》ける 옆에 치운다, LAY-74).	ruby		よける	w:45651
+陰	음침%A1@	G8U0			GN			LAY-74	ruby		いん	w:45652
+退けられ	치워&AL@	M427			GN			LAY-74	ruby		どけられる/のけられる	w:45655
+退けられ	치울 수 &HN@	M427			GN	20601	||1 &&2 S-1== "を" U+0!= "Lて"	앞의 조사가 を이면 가능이고, て 앞은 당한 일이다(本を退《ど》けられる 책을 치울 수 있다, LAY-74).	ruby		どけられる/のけられる	w:45656
+堪え	&FM@	M427			GN	20602	||1 U+0== "00られ"	堪《こた》えられない는 참을 수 없다이다(LAY-74).	ruby		こたえる	w:45657
+触れ	손댈 수 &HN@	M427			GN			LAY-74	ruby		さわれる	w:45658
+触れ	손&C5@	M427			GN	20603	||1 Y+0== "6라"	触《さわ》れよ는 시키는 말이다(LAY-74).	ruby		さわれる	w:45659

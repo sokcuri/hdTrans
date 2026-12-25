@@ -129,3 +129,4 @@ lookup:lone-iru	飲んでいいよ	has:마셔도 돼	keep	lookup
 lookup:lone-iru	入っている	has:들어가 있다	keep	lookup
 normalize:ruby-reading	笑《わら》うな！	웃지 마!	keep	normalize
 normalize:ruby-reading	<R わら>笑</R>うな！	웃지 마!	fix	normalize
+normalize:ruby-reading	もう{rb}止{/rb}{rt}や{/rt}めてくれ。	has:그만	fix	normalize

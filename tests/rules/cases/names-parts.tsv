@@ -83,7 +83,7 @@ names:parts	この鳥は水薙といいます。	lacks:미즈나기	keep	fixed
 names:parts	{rb}潰{/rb}{rt}つぶ{/rt}さなきゃいけないわね？	lacks:츠부	fix	fixed
 names:parts	{rb}潰{/rb}{rt}つぶ{/rt}さない	lacks:츠부	fix	fixed
 names:parts	{rb}潰{/rb}{rt}つぶ{/rt}した	lacks:츠부	fix	fixed
-names:parts	{rb}陽葵{/rb}{rt}ひまり{/rt}は笑った。	has:{rt}히마리{/rt}는	keep	fixed
+names:parts	{rb}陽葵{/rb}{rt}ひまり{/rt}は笑った。	히마리는 웃었다.	fix	fixed
 names:parts	{rb}陽葵{/rb}{rt}ひまり{/rt}さんが来た。	has:히마리 씨가	keep	fixed
 names:parts	ツンデレには譲れない。	has:츤데레에게는	fix	fixed
 names:parts	ツンデレキャラだ。	has:츤데레 캐릭터	keep	fixed

@@ -150,4 +150,11 @@ bool SameStem(std::string_view row, std::string_view read, char32_t next) {
     });
 }
 
+bool StemOf(std::string_view row, std::string_view read) {
+    return AnyOf(row, [&](std::u32string a) {
+        std::u32string b = Plain(read);
+        return !b.empty() && SameStart(a, b) && a.starts_with(b) && a.size() <= b.size() + 1;
+    });
+}
+
 }  // namespace hdTrans::dict
