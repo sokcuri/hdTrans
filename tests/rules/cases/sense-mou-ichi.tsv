@@ -1,0 +1,36 @@
+# 규칙: LEX-8346, LEX-28
+rule	input	expected	kind	layer
+cx:more-count:54	もう一方は空室だったと思うが。	has:다른 한쪽은	fix	rewrites
+cx:more-count:54	「もう一方は？」	「다른 한쪽은?」	fix	rewrites
+cx:more-count:54	もう一方の手	다른 한쪽 손	keep	rewrites
+cx:more-count:54	もう一方通行だ	이제 일방통행이다	keep	rewrites
+cx:more-count:55	写真、もう一枚だけ。	사진, 한 장만 더.	fix	rewrites
+cx:more-count:55	お互いもう一歩ずつ歩み寄り	has:한 걸음씩 더	fix	rewrites
+cx:more-count:55	もう一匹くらい飼いたい	한 마리 정도 더 기르고 싶다	fix	rewrites
+cx:more-count:55	もう一年くらい会ってない	이제 일년 정도 만나지 않다	keep	rewrites
+cx:more-count:56	「もう一声あれば」	「한마디 더 있으면」	fix	rewrites
+cx:more-count:56	もう一点取られた	벌써 한 점 빼앗겼다	keep	rewrites
+cx:more-count:56	もう一枚もない	이제 한 장도 없다	keep	rewrites
+cx:more-count:58	もう一度練習します	한번 더 연습합니다	keep	rewrites
+cx:more-count:59	もう一枚は彼のものだ	또 한 장은 그의 것이다	keep	rewrites
+cx:more-count:56	賛成には、もう一声必要だ	has:한마디 더 필요	fix	rewrites
+cx:more-count:56	もう一点、質問があります	has:한 점 더	fix	rewrites
+cx:more-count:57	寝る前にもう一冊くらい読む	has:한 권 정도 더	fix	rewrites
+cx:more-count:58	腕立てをもう一セットやる	has:1세트 더	fix	rewrites
+cx:more-count:59	もう一点は、値段のことだ。	has:또 한 점은	fix	rewrites
+cx:more-count:55	もう一個だけだ	lacks:더	keep	rewrites
+cx:more-count:55	残りはもう一枚だけです	lacks:더	keep	rewrites
+cx:more-count:57	もう一冊だけです	lacks:더	keep	rewrites
+cx:more-count:55	もう一枚くらいしかない	lacks:더	keep	rewrites
+cx:more-count:58	もう一セットしかない	lacks:더	keep	rewrites
+cx:more-count:58	もう一セットの箱	lacks:더	keep	rewrites
+cx:more-count:58	もう一セットで終わりだ	lacks:더	keep	rewrites
+cx:more-count:58	もう一セットも残ってない	lacks:더	keep	rewrites
+cx:more-count:58	もう一セットは終わった	lacks:더	keep	rewrites
+cx:more-count:60	もう一ヶ月だけ待つ	한 달만 더 기다린다	fix	rewrites
+cx:more-count:60	もう一日だけ待って	has:하루만 더	fix	rewrites
+cx:more-count:55	もう一枚だけじゃない	lacks:더	keep	rewrites
+cx:more-count:60	もう一年だけだった	lacks:더	keep	rewrites
+cx:more-count:55	もう一個だけ残っている	lacks:더	keep	rewrites
+cx:more-count:57	もう一冊だけ残っている	lacks:더	keep	rewrites
+cx:more-count:60	もう一週間だけ残っている	lacks:더	keep	rewrites

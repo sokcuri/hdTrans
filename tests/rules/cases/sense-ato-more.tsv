@@ -1,0 +1,28 @@
+# 규칙: LEX-8344
+rule	input	expected	kind	layer
+cx:verb-pair:46	あとちょっと待って	조금만 더 기다려	fix	rewrites
+cx:verb-pair:46	あとちょっと気になることがある	그리고 조금 신경 쓰이는 일이 있다	keep	rewrites
+cx:verb-pair:46	あと三日だ	앞으로 3일이다	keep	rewrites
+cx:verb-pair:47	消灯時間まではあともうちょっとあると思う	has:조금 더 있다	fix	rewrites
+cx:verb-pair:47	もう少し待って	좀 더 기다려	keep	rewrites
+cx:verb-pair:47	あともう一つある	그리고 하나 더 있다	keep	rewrites
+cx:verb-pair:48	「あともう少しで夏休みですね！」	「곧 여름 방학이군요!」	fix	defaults
+cx:verb-pair:51	「あとそれと……見てください！」	「그리고……봐 주세요!」	fix	defaults
+dict:w:44440	あとちょっとのところで、逃げられた	한 끗 차이로, 도망갔다	fix	defaults
+cx:verb-pair:51	あとはよろしく	나머지는 잘 부탁드립니다	keep	defaults
+cx:verb-pair:48	あと少しで着く	곧 도착한다	keep	defaults
+cx:verb-pair:46	荷物を運ぶから、あとちょっとだけ待ってくれ	has:조금만 더 기다려	fix	rewrites
+cx:verb-pair:46	棚が低いので、あと少しだけ上げてください	has:조금만 더	fix	rewrites
+cx:verb-pair:47	準備も進み、あともう少し頑張れば終わる	has:조금 더 노력하면	fix	rewrites
+cx:verb-pair:49	あともう少しで勝てた	거의 이길 수 있었다	fix	rewrites
+cx:verb-pair:49	あともう少しで殺されるところだった	has:거의	fix	rewrites
+cx:verb-pair:49	あともう少しで倒せたのに	has:거의	fix	rewrites
+cx:verb-pair:48	あともう少しで着く	곧 도착한다	fix	rewrites
+cx:verb-pair:48	あともう少しでも早ければ	has:조금이라도 더	keep	rewrites
+cx:verb-pair:51	あとそれとは別に	has:그것과는 별도로	keep	rewrites
+cx:verb-pair:51	あとそれとも帰る？	has:아니면	keep	rewrites
+cx:verb-pair:46	あとちょっと、相談がある	lacks:조금만 더	keep	rewrites
+cx:verb-pair:46	あと少しだけ、いいですか	lacks:조금만 더	keep	rewrites
+cx:verb-pair:46	あとちょっとだけ、お願いがあるの	lacks:조금만 더	keep	rewrites
+cx:verb-pair:47	あともう少し、いいですか	has:그리고	keep	rewrites
+cx:verb-pair:49	もう少しで勝てた	has:거의 이길	keep	rewrites

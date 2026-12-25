@@ -1,0 +1,26 @@
+# 규칙: LEX-8342, LEX-6652
+rule	input	expected	kind	layer
+pack:ctx-sense:2	身体を押しつけ合う	몸을 서로 갖다 댄다	fix	packs
+pack:ctx-sense:7	肩を壁に押しつける	어깨를 벽에 갖다 댄다	keep	packs
+pack:ctx-sense:3	護衛の車を壁に押しつけてしまった。	has:벽에 밀어붙여	fix	packs
+pack:ctx-sense:3	彼を壁に押しつける	그를 벽에 밀어붙인다	fix	packs
+pack:ctx-sense:4	銃口を額に押しつける	총구를 이마에 들이댄다	fix	packs
+pack:ctx-sense:4	ナイフを首に押しつけた	나이프를 목에 들이대었다	fix	packs
+pack:ctx-sense:5	荷物を俺に押しつけて帰った	짐을 나에게 떠넘겨 돌아갔다	fix	packs
+pack:ctx-sense:2	価値観を押しつけるな	가치관을 강요하지 마	keep	packs
+pack:ctx-sense:2	自分の考えを他人に押しつける	자신의 생각을 타인에게 강요한다	keep	packs
+pack:ctx-sense:2	規則を体に押しつける	규칙을 몸에 강요한다	keep	packs
+pack:ctx-sense:3	子供に勉強を押しつける親	아이에게 공부를 강요하는 부모	keep	packs
+pack:ctx-sense:5	責任を部下に押しつける	책임을 부하에게 떠넘긴다	keep	packs
+pack:ctx-sense:2	意見を押し付けないで	의견을 강요하지 마	keep	packs
+pack:ctx-sense:2	押しつけがましい	강요하는 듯하다	keep	packs
+pack:ctx-sense:2	猫が身体を押しつけてくる。	has:몸을 갖다 대어	fix	packs
+pack:ctx-sense:3	棚を壁に押しつける	선반을 벽에 밀어붙인다	fix	packs
+pack:ctx-sense:5	新人にだけ仕事を押しつけるつもりか	has:떠넘길	keep	packs
+pack:ctx-sense:5	リスクを下請けに押しつける	has:떠넘긴다	fix	packs
+pack:ctx-sense:10	グラスを唇に押しつける	잔을 입술에 갖다 댄다	fix	packs
+pack:ctx-sense:10	冷たい缶を頬に押しつける	has:뺨에 갖다 댄다	fix	packs
+pack:ctx-sense:10	冷たい缶を頬に押し付ける	lacks:떠넘	fix	packs
+pack:ctx-sense:10	チョコを口に押しつける	has:갖다 댄다	fix	packs
+pack:ctx-sense:10	コップを額に押しつけて冷やす	has:갖다 대	fix	packs
+pack:ctx-sense:5	女らしい役割を押しつける社会	has:강요하는	keep	packs

@@ -1,0 +1,21 @@
+# 규칙: LEX-8345
+rule	input	expected	kind	layer
+cx:verb-pair:42	「大丈夫、なんともないよ」	「괜찮아, 아무렇지도 않아」	fix	rewrites
+cx:verb-pair:42	あの時は、嬉しくもなんともなかったな。	has:아무렇지도 않았	fix	rewrites
+cx:verb-pair:42	食べてもなんともなかった	먹어도 아무렇지도 않았다	fix	rewrites
+cx:verb-pair:42	道中はなんともなかった？	has:아무렇지도 않았어	fix	rewrites
+cx:verb-pair:42	なんとも情けない話だ	정말 한심한 이야기다	keep	rewrites
+cx:verb-pair:43	俺はなんともいえない気持ちになった。	has:뭐라고 말할 수 없는	fix	rewrites
+cx:verb-pair:44	もはや、なんとも思わない。	has:아무렇게도 생각하지 않는다	fix	rewrites
+cx:verb-pair:44	なんとも思い切った話だ	정말 대담한 이야기다	keep	rewrites
+cx:verb-pair:52	「私の口からはなんとも」	has:뭐라고	fix	local
+cx:verb-pair:52	なんとも落ち着いた気分になる。	has:정말	keep	local
+cx:verb-pair:52	なんとも美しい	정말 아름답다	keep	local
+cx:verb-pair:43	なんともいえない味だった。	has:뭐라고 말할 수 없는	fix	rewrites
+cx:verb-pair:43	なんとも古い建物	정말 오래된 건물	keep	rewrites
+cx:verb-pair:44	負けてもなんとも思ってない	has:아무렇게도 생각하지 않	fix	rewrites
+cx:verb-pair:52	「いや、今の段階ではなんとも……」	has:뭐라고	fix	local
+cx:verb-pair:52	この景色はなんとも	lacks:뭐라고	keep	rewrites
+cx:verb-pair:52	それはなんとも	lacks:뭐라고	keep	rewrites
+cx:verb-pair:52	なんとも……情けない話だ	has:정말	keep	rewrites
+cx:verb-pair:52	今はなんとも。	has:뭐라고	fix	rewrites

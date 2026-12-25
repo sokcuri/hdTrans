@@ -1,0 +1,25 @@
+# 규칙: LEX-8347
+rule	input	expected	kind	layer
+dict:w:44428	私っていじられキャラ嫌いじゃないよ	has:놀림받는 캐릭터	fix	defaults
+dict:w:44429	なぜ私がいじられ役なんだ	has:놀림받는 역할	fix	defaults
+pack:ctx-sense:8	後輩をいじる	후배를 놀린다	fix	packs
+pack:ctx-sense:8	友達をいじるな	친구를 놀리지 마	fix	packs
+pack:ctx-sense:8	妹をいじりすぎた	여동생을 너무 놀렸다	fix	packs
+pack:ctx-sense:8	携帯をいじる。	휴대폰을 만진다.	keep	packs
+pack:ctx-sense:8	ＰＣをいじっている	PC를 만지고 있다	keep	packs
+pack:ctx-sense:8	髪をいじる	머리카락을 만진다	keep	packs
+dict:w:44431	彼はいじり甲斐がある	has:놀리는 보람	fix	defaults
+dict:w:44432	いじりがいのある後輩だ	has:놀리는 보람	fix	defaults
+dict:w:44433	土いじりが好き	흙 만지기를 좋아해	fix	defaults
+pack:ctx-sense:9	人間をいじる研究	has:만지는	keep	packs
+pack:ctx-sense:9	人間をいじって改造する	lacks:놀려	keep	packs
+pack:ctx-sense:9	赤ちゃんをいじるな	has:만지지	keep	packs
+pack:ctx-sense:9	自分をいじる	has:만진다	keep	packs
+cx:verb-pair:54	いじり甲斐のあるバイクだ	has:만지는 보람	fix	rewrites
+cx:verb-pair:54	いじりがいのある機械だ	has:만지는 보람	fix	rewrites
+cx:verb-pair:54	この車はいじりがいがある	has:만지는 보람	fix	rewrites
+dict:w:44434	機械いじりがいい	has:기계 만지기	keep	local
+cx:verb-pair:54	いじり甲斐のある後輩だ	has:놀리는 보람	keep	rewrites
+cx:verb-pair:58	いじりがいのある部下だ	has:놀리는 보람	keep	rewrites
+cx:verb-pair:58	いじりがいのあるパソコン	has:만지는 보람	fix	rewrites
+cx:verb-pair:58	この機械はいじりがいがある	has:만지는 보람	fix	rewrites

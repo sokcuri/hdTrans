@@ -1,0 +1,14 @@
+# 규칙: LEX-8340
+rule	input	expected	kind	layer
+pack:ctx-sense:1	結構な数の依頼を断っているらしい。	has:상당한 수의	fix	packs
+pack:ctx-sense:1	結構な量がありますね。	상당한 양이 있네요.	fix	packs
+pack:ctx-sense:1	結構な大きさに見える。	상당한 크기로 보인다.	fix	packs
+pack:ctx-sense:1	結構なスピードで走ってた	상당한 스피드로 달렸다	fix	packs
+pack:ctx-sense:1	けっこうな距離だ	상당한 거리다	fix	packs
+pack:ctx-sense:1	結構な時間が経った	상당한 시간이 지났다	fix	packs
+pack:ctx-sense:1	結構な腕前だ	상당한 솜씨다	fix	packs
+pack:ctx-sense:1	結構なことじゃないか	좋은 일이잖아	keep	packs
+pack:ctx-sense:1	結構なご趣味で	좋은 취미로	keep	packs
+pack:ctx-sense:1	結構な品をいただいた	좋은 물건을 받았다	keep	packs
+pack:ctx-sense:1	手で書くと結構な手間だ。	손으로 쓰면 상당한 수고다.	fix	packs
+pack:ctx-sense:1	結構な天気だ	좋은 날씨다	keep	packs
