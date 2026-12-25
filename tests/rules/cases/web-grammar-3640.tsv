@@ -118,7 +118,7 @@ dict:jisjk:359324	それは、ある日のことだった。	has:어느 날	keep
 dict:jisjk:362276	もっとも、まだ読み書きは苦手らしいが。	다만, 아직 읽고 쓰기는 서투른 것 같지만.	fix	local
 dict:jisjk:362276	ラムサス（やはり“奴”なのか……まさかと思いたいが。	has:생각하고 싶지만.	fix	local
 dict:jisjk:362276	できることなら、紗弓実にも変わってほしいが。	has:변하였으면 하지만.	fix	local
-dict:jisjk:362276	壊れることはないが……	has:없겠지만……	keep	local
+dict:jisjk:362276	壊れることはないが……	has:없지만……	keep	local
 dict:jisjk:362276	着てくれたら嬉しいが。	입어 주면 기쁘겠지만.	keep	local
 conjugation:rare-desire	清潔にしてくれたら良いお姉ちゃんだが、今は触られたくない。	has:지금은 만져지고 싶지 않다.	fix	conjugation
 conjugation:rare-desire	「くっ……握られたくない」	「큭……잡히고 싶지 않아」	fix	conjugation

@@ -5,7 +5,7 @@ cx:verb-pair:41	普通に送ろうかって聞いただけだし	has:물었을	f
 cx:verb-pair:41	聞くか聞くまいか迷う。	들을까 듣지 않든지인가 망설인다.	keep	rewrites
 cx:verb-pair:41	どこかで聞いた	어디선가 들었다	keep	rewrites
 cx:verb-pair:41	いつか聞いた歌	언젠가 들은 노래	keep	rewrites
-cx:verb-pair:41	誰が言ったか聞いてない	누가 말했는지 듣지 않다	keep	rewrites
+cx:verb-pair:41	誰が言ったか聞いてない	누가 말했는지 듣지 않았다	keep	rewrites
 cx:verb-pair:41	音楽でも聞くか	음악이라도 들을까	keep	rewrites
 cx:verb-pair:41	店員に在庫がないか聞いて	has:물어	fix	rewrites
 cx:verb-pair:41	誰も店長になにを買うか聞いてない	has:묻지 않	fix	rewrites

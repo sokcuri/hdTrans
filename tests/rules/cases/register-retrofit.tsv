@@ -39,7 +39,7 @@ register:REG-1	「よろしくお願いします」じゃねーわ！！	「잘 
 register:REG-12	「そうじゃないですけど……	「그렇지 않지만……	keep	register
 register:REG-1	「わかった」と彼は言った。	「알았다」라고 그는 말했다.	keep	register
 register:REG-1	「行くよ」と言って走った。	「가」라고 말해 달렸다.	keep	register
-register:REG-1	「まだ終わってない	「아직 끝나지 않다	keep	register
+register:REG-1	「まだ終わってない	「아직 끝나지 않았다	keep	register
 register:REG-3	「お先にどうぞ」	「먼저 하세요」	keep	register
 register:REG-3	「どうぞ」	「자」	keep	register
 register:REG-3	「ちゃんと待っててくださぁい」	「제대로 기다리고 있어 주세요」	keep	register

@@ -1,0 +1,35 @@
+# 규칙: GRM-8206, GRM-8207, GRM-8208, GRM-8212
+rule	input	expected	kind	layer
+cx:lone-connective:5	「だけどね、もう現実になっちゃったんだなぁ」	has:하지만 말이야,	fix	rewrites
+cx:lone-connective:5	「学生だけどね」	lacks:하지만	keep	rewrites
+cx:lone-connective:5	「好きだけどね」	lacks:하지만 말	keep	rewrites
+cx:lone-connective:10	けど……そこまで笑う必要はないんじゃないか？	has:하지만……	fix	rewrites
+cx:lone-connective:10	「わからない……けど……」	has:하지만……	fix	rewrites
+cx:lone-connective:10	「うん……だけど、朝になって悪くなってしまって」	has:하지만,	fix	rewrites
+cx:lone-connective:10	「夢……だけど」	lacks:하지만	keep	rewrites
+cx:lone-connective:10	「行くけど」	lacks:하지만	keep	rewrites
+cx:lone-connective:12	「目的を果たしたから……だからって、いなくなるのか？」	has:그렇다고 해서	fix	rewrites
+cx:lone-connective:12	「嘘だからって許さない」	lacks:그렇다고	keep	rewrites
+cx:lone-connective:15	「……だからね、鈴木さん」	has:그러니까 말이야,	fix	rewrites
+cx:lone-connective:15	「約束だからね！」	lacks:그러니까	keep	rewrites
+cx:lone-connective:20	「戻ってくるから……だから……」	has:……그러니까……	fix	rewrites
+cx:lone-connective:20	「学生……だから」	lacks:그러니까	keep	rewrites
+cx:lone-connective:30	「いや、だって怪我から復帰したばかりですから」	has:그치만	fix	rewrites
+cx:lone-connective:30	「うん、だってさ」	lacks:그치만	keep	rewrites
+cx:lone-connective:30	「中止だって」	lacks:그치만	keep	rewrites
+cx:lone-connective:40	「なのに……なのに……」	has:그런데……그런데	fix	rewrites
+cx:lone-connective:40	「子供なのに」	lacks:그런데	keep	rewrites
+cx:lone-connective:50	「そう、なんだ」	has:그렇, 구나	fix	rewrites
+cx:lone-connective:50	「留守、なんだ」	has:부재중, 이야	keep	rewrites
+cx:lone-connective:51	「……そう……なんだ……」	has:그렇……구나	fix	rewrites
+cx:lone-connective:51	「夢……なんだ」	lacks:구나	keep	rewrites
+cx:lone-connective:60	「まあ、なんだ……諦めろ……」	has:뭐랄까……	fix	rewrites
+cx:lone-connective:60	「えーと……なんだ？」	lacks:뭐랄까	keep	rewrites
+cx:lone-connective:70	「うわっ、なんだ、これは」	has:뭐야,	fix	rewrites
+cx:lone-connective:70	「俺、なんだ」	lacks:뭐야	keep	rewrites
+cx:yone-after-state:10	「それで全部解決してるんだよね」	has:해결하고 있지」	fix	rewrites
+cx:yone-after-state:10	「高いよね」	has:비싸지	keep	rewrites
+cx:masu-kedo:10	「避けてませんけど……」	has:않았습니다만	fix	rewrites
+cx:masu-kedo:10	「好きだけど」	lacks:니다만	keep	rewrites
+cx:masu-kedo:20	「寒かったですけど、少し慣れましたよ」	has:추웠습니다만,	fix	rewrites
+cx:masu-kedo:20	「痛かったけど、少し慣れた」	lacks:니다만	keep	rewrites

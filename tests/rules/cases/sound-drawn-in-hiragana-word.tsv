@@ -3,7 +3,7 @@ rule	input	expected	kind	layer
 sound:drawn-in-word	「かーしこまりましたー」	「알겠습니다~」	fix	sound
 sound:drawn-in-word	「寒くなーい？」	「춥지 않아~?」	fix	sound
 sound:drawn-in-word	だいじょぶ？ 疲れてなーい？	괜찮아? 지치지 않아~?	fix	sound
-sound:drawn-in-word	むー、聞いてなーい！	무우, 듣지 않아~!	fix	sound
+sound:drawn-in-word	むー、聞いてなーい！	무우, 듣지 않았다~!	fix	sound
 sound:drawn-in-word	この時間が一番眠くなーい？	이 시간이 제일 졸리지 않아~?	fix	sound
 sound:drawn-in-word	お姉さまにこんな顔見せられな～い…。	has:없어~	fix	sound
 sound:drawn-in-word	「あれ？　蒼せんぱーい」	has:선배~	fix	sound

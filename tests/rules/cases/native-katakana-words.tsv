@@ -3,7 +3,7 @@ rule	input	expected	kind	layer
 lex:native-katakana	ねぇ、今日はドコ寄ってく？	저기, 오늘은 어디 다가가?	fix	protect
 lex:native-katakana	エッ？あなた…ソノ手……？	엣? 당신…그 손……?	fix	protect
 lex:native-katakana	マダマダ……ッ！ニガシハ……シナイヨッ！	아직도……! 에가 하지는……하지 않아!	fix	protect
-lex:native-katakana	「エルより強いよ。ヨロシクねっと」	「엘보다 강해. 잘 부탁해 와」	fix	protect
+lex:native-katakana	「エルより強いよ。ヨロシクねっと」	「엘보다 강해. 잘 부탁해」	fix	protect
 lex:native-katakana	司令、今年もヨロシクなっ！	사령관, 올해도 잘 부탁해!	fix	protect
 lex:native-katakana	ホンキデ……ヤッテ…ヤルゼッ！	진심으로……해…준다!	fix	protect
 lex:native-katakana	「……ホンキ」	「……진심」	fix	protect
