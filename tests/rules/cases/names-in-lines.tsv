@@ -1,0 +1,11 @@
+# 규칙: LEX-8482
+rule	input	expected	kind	layer
+names:in-lines	吉田さんが来た。	has:요시다 씨	fix	fixed
+names:in-lines	松田さんが来た。	has:마츠다 씨	fix	fixed
+names:in-lines	安田先生だ。	has:야스다 선생님	fix	fixed
+names:in-lines	坂田さんと話す。	has:사카타 씨	fix	fixed
+names:in-lines	植田さんは笑った。	has:우에다 씨	fix	fixed
+names:in-lines	小泉さんが来た。	has:코이즈미 씨	keep	fixed
+names:in-lines	松田の町。	has:마츠다의	keep	fixed
+names:in-lines	山内さんが来た。	has:야마우치 씨	fix	fixed
+names:in-lines	宮川さんが来た。	has:미야가와 씨	fix	fixed

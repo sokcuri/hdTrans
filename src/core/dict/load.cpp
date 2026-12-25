@@ -765,14 +765,37 @@ bool SnapshotLoader::CompilePlain(const std::vector<std::size_t>& rest) {
     return true;
 }
 
-// The first Korean of a person sense (QPN) among records that differs from ko in
-// spelling only: the same sound and as many characters.
+// The class of a syllable's first consonant that tells か from が, た from だ and ち from じ: 0 for the plain
+// ㄱ ㄷ ㅂ ㅈ, 1 for ㅋ ㅌ ㅍ ㅊ, 2 for the others.
+static int OnsetVoice(char32_t c) {
+    if (c < 0xAC00 || c > 0xD7A3) return 2;
+    const int onset = static_cast<int>((c - 0xAC00) / 588);
+    if (onset == 0 || onset == 3 || onset == 7 || onset == 12) return 0;
+    return onset >= 14 && onset <= 17 ? 1 : 2;
+}
+
+// Whether a and b, of the same sound, tell the same kana after their first syllable: the spelling rules differ in the
+// first consonant only (기자키 and 키자키, but 요시다 よしだ and 요시타 よした).
+static bool SameVoiceInside(std::string_view a, std::string_view b) {
+    for (bool first = true; !a.empty() && !b.empty(); first = false) {
+        const text::Rune x = text::DecodeRune(a), y = text::DecodeRune(b);
+        const int vx = OnsetVoice(x.cp), vy = OnsetVoice(y.cp);
+        if (!first && vx != vy && vx != 2 && vy != 2) return false;
+        a.remove_prefix(x.size);
+        b.remove_prefix(y.size);
+    }
+    return true;
+}
+
+// The Korean of a person sense (QPN) among records that differs from ko in spelling only: of the senses with its
+// sound and as many characters, the first that is not ko and has the voicing of the first of them, the reading
+// the dictionary gives the person (SameVoiceInside; spec LEX-8482).
 std::string SnapshotLoader::PersonSpelling(std::string_view ko, const std::vector<Record>& records) const {
+    std::string_view person;
     for (const Record& r : records) {
-        if (r.codes->sem.HasPrefix("QPN") && r.target != ko && text::SameSound(r.target, ko) &&
-            text::RuneCount(r.target) == text::RuneCount(ko)) {
-            return std::string(r.target);
-        }
+        if (!r.codes->sem.HasPrefix("QPN") || !text::SameSound(r.target, ko) || text::RuneCount(r.target) != text::RuneCount(ko)) continue;
+        if (person.empty()) person = r.target;
+        if (r.target != ko && SameVoiceInside(r.target, person)) return std::string(r.target);
     }
     return {};
 }
