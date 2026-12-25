@@ -1,4 +1,4 @@
-# 규칙: LEX-8482
+# 규칙: LEX-8482 LEX-8483 LEX-8484
 rule	input	expected	kind	layer
 names:in-lines	吉田さんが来た。	has:요시다 씨	fix	fixed
 names:in-lines	松田さんが来た。	has:마츠다 씨	fix	fixed
@@ -7,5 +7,21 @@ names:in-lines	坂田さんと話す。	has:사카타 씨	fix	fixed
 names:in-lines	植田さんは笑った。	has:우에다 씨	fix	fixed
 names:in-lines	小泉さんが来た。	has:코이즈미 씨	keep	fixed
 names:in-lines	松田の町。	has:마츠다의	keep	fixed
+names:in-lines	祐貴なら来る。	has:유키라면	fix	fixed
+names:in-lines	祐貴しか来ない。	has:유키밖에	fix	fixed
+names:in-lines	祐貴じゃない。	has:유키가	fix	fixed
+names:in-lines	祐貴さえ来た。	has:유키마저	fix	fixed
+names:in-lines	京介っ！	has:교스케!	fix	fixed
+names:in-lines	祐貴は来た。	has:유키는	keep	fixed
+names:in-lines	家近い人。	has:집 가까운	keep	fixed
+names:in-lines	家近すぎる。	lacks:이에치카	keep	fixed
+names:in-lines	時見せた笑顔。	has:때 보인	keep	fixed
+names:in-lines	子来た。	has:아이 왔다	keep	fixed
+names:in-lines	子来ない。	has:아이 오지	keep	fixed
+names:in-lines	粂遥香です。	has:구메 하루카입니다	fix	fixed
+names:in-lines	粂美咲は笑った。	has:구메 미사키는 웃었다	fix	fixed
+names:in-lines	粂悠真が来た。	has:구메 유마가	fix	fixed
+names:in-lines	粂工場が来た。	lacks:구메	keep	fixed
+names:in-lines	粂市が来た。	lacks:구메	keep	fixed
 names:in-lines	山内さんが来た。	has:야마우치 씨	fix	fixed
 names:in-lines	宮川さんが来た。	has:미야가와 씨	fix	fixed

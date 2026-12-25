@@ -467,6 +467,7 @@ private:
     bool AddressedName(std::string_view s, std::size_t n) const;
     enum class LoneKind { None, Noun, Person };
     LoneKind LoneKanjiName(std::string_view s, std::size_t n, std::string_view before) const;
+    bool GivenAfter(std::string_view key, std::string_view after) const;
     bool OldForm(std::string_view key) const;
     bool CuedKey(std::string_view key) const;
     bool PhraseKey(std::string_view key) const;

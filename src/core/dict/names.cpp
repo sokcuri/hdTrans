@@ -20,6 +20,7 @@
 #include "core/text/kana.h"
 #include "core/text/unicode.h"
 #include "core/text/utf8.h"
+#include "core/word/conjugation.h"
 
 namespace hdTrans::dict {
 
@@ -561,6 +562,42 @@ std::size_t Snapshot::TitleAt(std::string_view text) const {
     return best;
 }
 
+namespace {
+
+// Whether hiragana after a stem of codes goes on as a form of it: an ending of its conjugation (繁る, 繁って, but
+// 和繁なら, 和繁っ！), what follows the continuative of an ichidan verb, an ending of an adjective in い (近さ, 近そう; not
+// 近さん, 近みたい) or the な of one in な (静かな; not なの, なんて, など; spec LEX-8483).
+bool InflectsWith(const Codes& codes, std::string_view after) {
+    static constexpr std::array<std::string_view, 24> kIchidan = {"たい", "たく", "たが", "たり", "なが", "なさ", "ない", "なか",
+                                                                 "なく", "なけ", "なき", "ぬ",   "そう", "やす", "にく", "すぎ",
+                                                                 "つつ", "ちゃ", "とく", "ます", "ませ", "まし", "れる", "れた"};
+    static constexpr std::array<std::string_view, 15> kAdjective = {"い", "く", "かっ", "かろ", "け", "さ", "み", "そう",
+                                                                   "すぎ", "め", "げ", "がっ", "がる", "がり", "き"};
+    static constexpr std::array<std::string_view, 12> kNoForm = {"しか", "さん", "さえ", "みたい", "なら", "らしい",
+                                                                "らしく", "らしか", "たち", "くらい", "くだ", "くれ"};
+    const std::string_view part = codes.partText;
+    if (part.empty() || HasPrefixIn(after, kNoForm)) return false;
+    if (part.size() != 4) return true;
+    // The second character of the part code: 4 a verb, 7 an adjective in い, 8 and 9 one in な.
+    if (part[1] == '7') return HasPrefixIn(after, kAdjective);
+    if (part[1] == '8' || part[1] == '9') {
+        if (!after.starts_with("な")) return false;
+        const char32_t next = FirstRune(after.substr(std::string_view("な").size()));
+        return next != U'の' && next != U'ん' && next != U'ど' && next != U'！' && next != U'。';
+    }
+    if (part[1] != '4') return true;
+    const int kind = part[3] - '0';
+    bool ichidan = false;
+    for (int branch = 0; branch < word::kConjugationBranches; branch++) {
+        const std::string_view form = word::Conjugation(kind, branch);
+        ichidan = ichidan || (branch == 0 && form == "る" && word::Conjugation(kind, 7) == "て");
+        if (!form.empty() && form.find_first_of("(X") == std::string_view::npos && after.starts_with(form)) return true;
+    }
+    return ichidan && HasPrefixIn(after, kIchidan);
+}
+
+}  // namespace
+
 // Whether the name key s[:n] is not a word of the base dictionary: the base and user
 // dictionaries have no sense with it nor, for katakana, with its hiragana spelling
 // (アレ, イク); it is not a single character, a number (CountedKey), hiragana only, a phrase
@@ -577,20 +614,26 @@ bool Snapshot::StrongName(std::string_view s, std::size_t n) const {
     }
     const std::string_view after = s.substr(n);
     const bool inflected = IsHiragana(FirstRune(after)) && !HasPrefixIn(after, kNameFollowers);
+    // A person's name before hiragana that is no form of its last stem stays the name (和繁なら, 和繁っ！); any other
+    // name gives way to the stem.
+    const bool person = inflected && NamePerson(key);
     for (std::size_t i = 0; i < key.size();) {
         const std::size_t at = i;
         i += DecodeRune(key.substr(i)).size;
         if (at == 0) continue;
-        bool crosses = false;
+        bool crosses = false, stem = false, longer = false;
         base_.Prefixes(s.substr(at), [&](int k, std::size_t l) {
             base_.EachRecord(k, [&](const Record& r) {
                 const PartCode p = r.codes->part;
                 if (p.Empty()) return true;
-                crosses = crosses || (at + l > n && !p.TagIn("MSTUV")) || (at + l == n && p.TagIn("MHG") && inflected);
+                crosses = crosses || (at + l > n && !p.TagIn("MSTUV")) ||
+                          (at + l == n && p.TagIn("MHG") && inflected && (!person || InflectsWith(*r.codes, after)));
+                stem = stem || (at + l == n && p.TagIn("MHG"));
+                longer = longer || (at + l > n && p.TagIn("MHG"));
                 return true;
             });
         });
-        if (crosses) return false;
+        if (crosses || (person && stem && longer)) return false;
     }
     return true;
 }
@@ -620,9 +663,29 @@ bool Snapshot::AddressedName(std::string_view s, std::size_t n) const {
            HasPrefixIn(s.substr(n), internal::kNameHonorifics) && !PersonName(key).empty();
 }
 
+// Whether after, all its kanji, is a given name of the name layer and no word of the dictionary, right after the surname
+// key: the two are one person's name (粂悠真; spec LEX-8484).
+bool Snapshot::GivenAfter(std::string_view key, std::string_view after) const {
+    std::size_t end = 0;
+    while (end < after.size() && text::IsKanji(FirstRune(after.substr(end)))) end += DecodeRune(after.substr(end)).size;
+    const std::string_view given = after.substr(0, end);
+    const auto has = [&](std::string_view k, std::string_view part) {
+        const std::vector<Record> rows = names_.Records(k);
+        return std::any_of(rows.begin(), rows.end(), [&](const Record& r) {
+            return r.codes != nullptr && r.codes->sem.HasCode("QPN") && r.codes->gram.HasCode(part);
+        });
+    };
+    const std::vector<Record> words = base_.Records(given);
+    const bool word = std::any_of(words.begin(), words.end(), [](const Record& r) { 
+        return r.codes == nullptr || !(r.codes->sem.HasPrefix("QPN") || internal::PlaceSense(r.codes->sem));
+    });
+    return RuneCount(given) >= 2 && !word && has(given, "Wb") && has(key, "Wa");
+}
+
 // How the name key s[:n] reads where it stands alone: one kanji that no other dictionary has, with a person row of
 // two syllables or more first, no old form, and no kanji, Latin letter or digit right before it (before: the text
-// before s in its token) nor a kanji after it (路電, Ａ棟 keep the readings of the character). A common noun row of
+// before s in its token) nor a kanji after it (路電, Ａ棟 keep the readings of the character)
+// but a given name (GivenAfter). A common noun row of
 // two syllables or more whose Korean is no person row's makes it that noun (栞 책갈피, 宵 초저녁; LoneNoun); a noun row
 // that is only the name's sound makes it the person (筧 카케이: LonePerson), the reading of the character being no word.
 Snapshot::LoneKind Snapshot::LoneKanjiName(std::string_view s, std::size_t n, std::string_view before) const {
@@ -638,7 +701,8 @@ Snapshot::LoneKind Snapshot::LoneKanjiName(std::string_view s, std::size_t n, st
             return LoneKind::None;
         }
     }
-    if (n < s.size() && text::IsKanji(FirstRune(s.substr(n)))) return LoneKind::None;
+    const bool given = GivenAfter(key, s.substr(n));
+    if (!given && n < s.size() && text::IsKanji(FirstRune(s.substr(n)))) return LoneKind::None;
     if (OldForm(key)) return LoneKind::None;
     std::vector<std::string_view> persons;
     bool named = false, first = true;
@@ -649,6 +713,7 @@ Snapshot::LoneKind Snapshot::LoneKanjiName(std::string_view s, std::size_t n, st
         persons.push_back(r.target);
     }
     if (!named) return LoneKind::None;
+    if (given) return LoneKind::Person;
     bool noun = false, sound = false;
     for (const Record& r : names_.Records(key)) {
         if (!LoneRow(r)) continue;
