@@ -22,8 +22,10 @@ struct Case {
 
 // Stand-ins for the dictionary: 囃 and 穿 inflect in the kana after them; 漢字 and 結果 are common words.
 bool Inflects(const void*, std::string_view base, std::string_view) { return base == "囃" || base == "穿"; }
+bool Spells(const void*, std::string_view base, std::string_view reading, std::string_view) { return base == "退" && reading == "ど"; }
 bool Common(const void*, std::string_view base) { return base == "漢字" || base == "結果"; }
 
+bool KanaAlone(const void*, std::string_view base, std::string_view, std::string_view) { return base == "翔"; }
 bool Settles(void*, std::string_view base, std::string_view reading, std::string_view) { return base != "生物" || reading != "なまもの"; }
 bool Person(const void*, std::string_view, std::string_view kana) { return kana == "そら" || kana == "まこと"; }
 bool Named(const void*, std::string_view kanji) { return kanji == "田中"; }
@@ -40,7 +42,7 @@ void Name(void* context, std::string_view base, std::string_view reading) {
 
 std::string Drop(std::string_view line, std::string* names = nullptr) {
     tested = line;
-    return DropRubyReadings(line, {Inflects, Common, Settles, Person, Named, Addressed, Repeats, Name, names});
+    return DropRubyReadings(line, {Inflects, Spells, Common, KanaAlone, Settles, Person, Named, Addressed, Repeats, Name, names});
 }
 
 }  // namespace
@@ -72,7 +74,12 @@ HD_TEST(pipeline_ruby_reading_of) {
 
 HD_TEST(pipeline_drop_ruby_readings) {
     const Case cases[] = {
+        // The markup with both texts stays over a word known by its kana alone; the other forms show one text.
+        {"空を{rb}翔{/rb}{rt}と{/rt}ぶ。"sv, "空を{rb}翔{/rb}{rt}と{/rt}ぶ。"sv},
+        {"空を[と]翔ぶ。"sv, "空を翔ぶ。"sv},
         {"石に{rb}躓{/rb}{rt}つまづ{/rt}いた。"sv, "石に躓いた。"sv},
+        {"早く{rb}退{/rb}{rt}ど{/rt}け。"sv, "早く退け。"sv},
+        {"早く{rb}退{/rb}{rt}の{/rt}け。"sv, "早く{rb}退{/rb}{rt}の{/rt}け。"sv},
         {"石に<R つまづ>躓</R>いた。"sv, "石に躓いた。"sv},
         {"石に[つまづ]躓いた。"sv, "石に躓いた。"sv},
         {"{rb}囚{/rb}{rt}とら{/rt}われた"sv, "囚われた"sv},

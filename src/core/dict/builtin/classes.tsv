@@ -183,6 +183,7 @@ aux.stem-only	たい
 //= follower.noun-not-stem	What follows a noun and never a verb stem: copulas, particles, ある (わけだ, わけが, わけあって), and what also follows the stem of a verb in its own use (わけ、, わけない 分けない, わけは).
 //= follower.quoting-to	The と that quotes the katakana run before it, which leaves the run a sound (メキメキという, ゴロゴロと言う).
 //= follower.stem	What follows a kana verb stem in its own use as well as a noun: the negative, は, も and に (わけない 分けない, わけは).
+//= follower.after-kun	What follows the honorific くん beside the particles of particle.after-name: the other particles and the copula, before which an adjective in く takes no ん (あおくんから, 蒼くんなんだし; spec LEX-8374).
 //= follower.continuative-only	What follows a verb's continuative and no noun without a particle, beside suffix.continuative: そう of seeming, ながら, やすい, にくい, づらい and たい (雨降りそう 비가 올 것 같다; spec LEX-5810).
 //= follower.compound-second	Starts of the second verb of a compound that a verb's continuative runs into without a particle, beside follower.continuative-only, suffix.continuative and suffix.compound-action (縫い + 込んだ, 呼び + 合う, 摘み + 取る, 誘き + 寄せる, 書き + 出す, 使い + 切る): after an adjective the continuative stays the verb, not the noun the adjective describes (すごい呼び合う; spec GRM-4350).
 //= follower.copula-after-sou	What follows the そう after a kana stem in だ whose continuative is a noun and makes it the hearsay そうだ after the copula, not a volitional (彼の考えだそうだ 그의 생각이라고 한다, 流れだそうです; spec LEX-7480).
@@ -2251,6 +2252,23 @@ follower.stem	なかっ
 follower.stem	は
 follower.stem	も
 follower.stem	に
+follower.after-kun	から
+follower.after-kun	まで
+follower.after-kun	より
+follower.after-kun	って
+follower.after-kun	だ
+follower.after-kun	で
+follower.after-kun	じゃ
+follower.after-kun	なん
+follower.after-kun	なの
+follower.after-kun	なら
+follower.after-kun	だけ
+follower.after-kun	しか
+follower.after-kun	さえ
+follower.after-kun	すら
+follower.after-kun	ばかり
+follower.after-kun	くらい
+follower.after-kun	ぐらい
 follower.continuative-only	そう
 follower.continuative-only	ながら
 follower.continuative-only	やすい

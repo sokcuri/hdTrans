@@ -36,6 +36,15 @@ bool NameEndsAt(std::string_view rest, int last) {
 
 }  // namespace
 
+const dict::Codes* GivenNameCodes(const dict::Snapshot& snapshot) {
+    for (const names::RoCore& c : names::RoCores()) {
+        for (const dict::Record& r : snapshot.NameRecords(c.kanji)) {
+            if (r.codes != nullptr && r.codes->sem.HasPrefix("QPN") && r.codes->gram.Contains("Wb")) return r.codes->asPlain;
+        }
+    }
+    return nullptr;
+}
+
 // Text path, mode 0. A run that starts at query and is one kanji and a 郎 core (凶一郎), or a
 // katakana or hiragana spelling of such a name (キョウイチロウ, きょういちろう), is one given name:
 // where the dictionaries lack it, a name made from its reading (names::RoGivenName; katakana
@@ -117,16 +126,7 @@ void Worker::ReadGivenNames(dict::Candidates& found, std::string_view query) {
         target = text::FromKana(key, text::Preset::FanShort, true);
     }
     if (target.empty()) return;
-    // The codes of a given name of the name layer (一郎).
-    const dict::Codes* codes = nullptr;
-    for (const names::RoCore& c : names::RoCores()) {
-        for (const dict::Record& r : snapshot.NameRecords(c.kanji)) {
-            if (codes == nullptr && r.codes != nullptr && r.codes->sem.HasPrefix("QPN") && r.codes->gram.Contains("Wb")) {
-                codes = r.codes->asPlain;
-            }
-        }
-        if (codes != nullptr) break;
-    }
+    const dict::Codes* const codes = GivenNameCodes(snapshot);
     if (codes == nullptr) return;
     if (arena.namesUsed == arena.names.size()) arena.names.emplace_back();
     std::vector<dict::UserEntry>& kept = arena.names[arena.namesUsed++];

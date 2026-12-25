@@ -26,12 +26,16 @@ constexpr ConstraintRule kRules[] = {
      "가타카나 단어 + 경칭(さん·くん·様 등): 사람·동물·직함 뜻이 없으면 일반 뜻을 버리고 인명 읽기 (ハル君 헐군 → 하루군)", {}},
     {"honorific-hiragana", ConstraintWord::Hiragana, "", ConstraintContext::FamiliarHonorific, ConstraintReject::NonPerson,
      "히라가나 형용사 어간과 くん, 君, ちゃん: 같은 음가의 기존 인명을 읽되 동사 활용은 보존", {}},
+    {"kun-hiragana-name", ConstraintWord::HiraganaPart, "", ConstraintContext::BeforeKunOfName, ConstraintReject::AdjectiveForName,
+     "조사, 계사, 문장 부호가 이어지는 くん 앞의 히라가나 형용사 어간은 인명 (悔いているあおくんは 푸르게 는 → 아오 군은, LEX-8374)", {}},
     {"honorific-kanji-name", ConstraintWord::Kanji, "", ConstraintContext::Honorific,
      ConstraintReject::NonName,
      "한자 단어 + 경칭: 사전에 인명 뜻이 있고 사람 명사 뜻이 없으면 인명 뜻만 (翼くん 날개 군 → 츠바사군, 東雲さん 새벽 씨 → 시노노메 씨)", {}},
     {"honorific-kanji-name-place", ConstraintWord::Kanji, "", ConstraintContext::Honorific,
      ConstraintReject::NonNameBesidePlace,
      "한자 단어 + 경칭: 인명 뜻 말고는 지명 뜻뿐이면 인명 뜻만 (太郎殿 타로전 → 타로님)", {}},
+    {"kun-no-adjective", ConstraintWord::Kanji, "", ConstraintContext::BeforeKunOfName, ConstraintReject::AdjectiveForName,
+     "조사, 계사, 문장 부호가 이어지는 くん 앞의 한자는 く로 끝나는 형용사가 아님 (蒼くんなんだし 푸르게 니까 → 아오이 군이니까, LEX-8374)", {}},
     {"cued-name", ConstraintWord::Cued, "", ConstraintContext::NotCommonSense, ConstraintReject::NonCuedName,
      "줄이나 문서의 단서(함종 뒤, 자매 호칭과 개조와 급 앞, 화자 표시, 자기소개)가 이름이라 한 단어는 인명 뜻만, 날씨나 하늘이나 바다 뜻을 살리는 서술어 앞은 제외 (駆逐艦村雨 구축함 소나기 → 무라사메, 時雨が降る는 그대로)", {}},
     {"chan-after-word", ConstraintWord::WithKanji, "", ConstraintContext::BeforeChan, ConstraintReject::Word,
@@ -227,6 +231,12 @@ constexpr ConstraintRule kRules[] = {
      "け 앞의 きもいわ는 말끝이 아니라 わけ, いわし의 앞이다 (きもいわけがない)", {}, "け|し|ー"},
     {"kasutta-dake-desu", ConstraintWord::Source, "かすっただけで", ConstraintContext::BeforeListed, ConstraintReject::Word,
      "す 앞의 で는 です의 앞이다 (かすっただけです 스쳤을 뿐입니다)", {}, "す"},
+    {"daiji-itaru", ConstraintWord::Source, "大事", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "に至る 앞의 大事는 형용사 소중하다가 아니라 관용구 大事に至る의 큰일 (大事には至らない 큰일에는 이르지 않는다, LEX-8375)", {},
+     "に至|には至|にも至|に到|には到|にも到|にいたる|にいたら|にいたり|にいたっ|にはいたら|にはいたり|にはいたっ|にもいたら|にもいたり"},
+    {"daijini-itaru", ConstraintWord::Source, "大事に", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "至る 앞의 大事に도 관용구 大事に至る의 처음 (大事に至った 큰일에 이르렀다). 大事にいたわる는 그대로 (LEX-8375)", {},
+     "至|は至|も至|到|は到|も到|いたる|いたら|いたり|いたっ|はいたら|はいたり|はいたっ|もいたら|もいたり"},
     {"dasou-before-volitional", ConstraintWord::EndsInSource, "出そう", ConstraintContext::BeforeListedOrAfterObject, ConstraintReject::Word,
      "と, か, よ, ぜ, ぞ, ね, や, って, が, ものなら 앞이나 を 목적어 뒤의 出そう는 出る의 そう(나올 것 같다)가 아니라 出す의 의지형 (出そうとする 내려고 한다, 元気出そうぜ 기운 내자, 出そうものなら 냈다가는). 涙が出そうだ, 出そうな顔는 그대로 나올 것 같다 (LEX-8123)", {},
      "と|か|よ|ぜ|ぞ|ね|や|って|が|ものな"},
@@ -455,6 +465,8 @@ bool WordFits(const ConstraintRule& rule, std::string_view source, std::string_v
     case ConstraintWord::Hiragana:
         return text::RuneCount(source) >= 2 && AllOfClass(source, kClassHiragana) &&
                beforeClass != kClassHiragana && beforeClass != kClassKanji;
+    case ConstraintWord::HiraganaPart:
+        return text::RuneCount(source) >= 2 && AllOfClass(source, kClassHiragana);
     case ConstraintWord::Kanji:
         return AllOfClass(source, kClassKanji) && beforeClass != kClassKanji && FindHonorificPrefix(before) == -1;
     case ConstraintWord::Source:
@@ -476,6 +488,17 @@ bool WordFits(const ConstraintRule& rule, std::string_view source, std::string_v
         return dict::InClass(HDTRANS_CLASS("copula.kansai-negative"), source);
     }
     return false;
+}
+
+// Whether s starts with くん and what follows the honorific of a name: a particle, the copula, a mark or nothing. An adjective in
+// く takes no ん there; くんない, くんなる, くんねえ and the んとこ of のところ go on from it (高くんない, 近くんとこ).
+bool KunOfName(std::string_view s) {
+    constexpr std::string_view kKun = "くん";
+    if (!s.starts_with(kKun)) return false;
+    s.remove_prefix(kKun.size());
+    if (s.empty() || NameClassOf(FirstChar(s)) == kClassOther) return true;
+    return !s.starts_with("とこ") && (dict::StartsWithMember(HDTRANS_CLASS("particle.after-name"), s) > 0 ||
+                                    dict::StartsWithMember(HDTRANS_CLASS("follower.after-kun"), s) > 0);
 }
 
 // Whether s starts with a numeral and has 前 within eight characters, before any break.
@@ -702,6 +725,8 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
         return !adjacent.empty() && kNumerals.find(text::DecodeRune(adjacent).cp) != std::u32string_view::npos;
     case ConstraintContext::BeforeTopicTte:  // and Worker::TeAspectAt, in ApplyConstraints
         return after.starts_with("って") && adjacent != "を";
+    case ConstraintContext::BeforeKunOfName:
+        return KunOfName(after);
     case ConstraintContext::BeforeListed:
     case ConstraintContext::BeforeListedOrAfterObject:
     case ConstraintContext::AfterNounBeforeListed:  // and Worker::NotAfterNoun, in ApplyConstraints
@@ -1195,11 +1220,17 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
     // The kinds of word no source of the list is. The rules only take sources from the list: a name they put in it
     // has the source of the candidates it replaces.
     uint32_t unfit = 0;
+    // Whether a くん may stand after a source of the list, read no farther than that.
+    std::size_t reach = 0;
+    for (const dict::Candidate& c : list) reach = std::max(reach, c.source.size());
+    const bool kun = query.substr(0, reach + std::string_view("くん").size()).find("くん") != std::string_view::npos ||
+                     following.starts_with("くん");
     for (const ConstraintRule& rule : kRules) {
         // Every candidate source is a prefix of the query, so a rule's source can only match one then.
         if (rule.word == ConstraintWord::Source && !StartsLike(query, rule.source)) continue;
         const uint32_t kind = KindAlone(rule.word) ? uint32_t{1} << static_cast<unsigned>(rule.word) : 0;
         if ((unfit & kind) != 0) continue;
+        if (!kun && rule.context == ConstraintContext::BeforeKunOfName) continue;
         bool fits = false;
         std::size_t i = 0;
         while (i < list.size()) {
@@ -1240,6 +1271,7 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
             std::vector<std::size_t> rejected;
             const dict::Codes* nameCodes = nullptr;
             std::string_view nameTarget;
+            std::string sounded;
             int nameId = 0;
             std::vector<dict::Record> records;
             switch (rule.reject) {
@@ -1376,6 +1408,38 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
                     if (list[k].codes != nullptr && list[k].codes->part.Tag() == 'M') rejected.push_back(k);
                 }
                 break;
+            case ConstraintReject::AdjectiveForName: {
+                for (const std::size_t k : same) {
+                    if (list[k].codes->part.Tag() == 'H') rejected.push_back(k);
+                }
+                if (rejected.empty() ||
+                    std::any_of(same.begin(), same.end(), [&](std::size_t k) { return list[k].user != nullptr; })) {
+                    break;
+                }
+                // The name takes the place of every sense, so that a cut inside it does not win (ひ|ろく|ん of ひろくん).
+                if (const auto person = std::find_if(same.begin(), same.end(),
+                                                     [&](std::size_t k) { return NameSense(*list[k].codes); });
+                    person != same.end()) {
+                    nameCodes = list[*person].codes->asPlain, nameTarget = list[*person].target, nameId = list[*person].id;
+                    rejected = same;
+                    break;
+                }
+                // None among the candidates: the name layer's, else the sound of the kana (うざくん 우자 군).
+                if (HasKanji(source)) {
+                    records = snapshot.NameRecords(source);
+                    for (const dict::Record& r : records) {
+                        if (r.codes == nullptr || !r.codes->sem.HasPrefix("QPN") || !HangulText(r.target)) continue;
+                        nameCodes = r.codes->asPlain, nameTarget = r.target, nameId = r.id;
+                        break;
+                    }
+                } else if (const dict::Record* r = PersonReading(snapshot, list, same, source, records)) {
+                    nameCodes = r->codes->asPlain, nameTarget = r->target, nameId = r->id;
+                } else if (const dict::Codes* given = GivenNameCodes(snapshot); given != nullptr) {
+                    sounded = text::FromKana(source, text::Preset::FanShort, true);
+                    if (!sounded.empty()) nameCodes = given, nameTarget = sounded;
+                }
+                break;
+            }
             case ConstraintReject::NonVerbs: {
                 auto verb = [&](std::size_t k) { return list[k].codes->part.Tag() == 'M'; };
                 if (std::none_of(same.begin(), same.end(), verb)) break;
@@ -1411,7 +1475,8 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
             e.file = -2;
             e.line = nameId;
             e.name = true;
-            e.nameLayer = true;
+            // A name the くん shows stands inside a kana run too, where a row of the name layer does not (KanaBounded).
+            e.nameLayer = rule.reject != ConstraintReject::AdjectiveForName;
             dict::Candidate name;
             name.source = e.key;
             name.target = e.target;

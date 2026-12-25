@@ -8,6 +8,8 @@ dict:LEX-8460	朱を入れる。	교정한다.	keep	lookup
 dict:LEX-8460	朱に交われば赤くなる。	근묵자흑.	keep	lookup
 dict:LEX-8460	星が燦めいていた。	별이 반짝대고 있었다.	fix	lookup
 dict:LEX-8460	燦めく星を見た。	반짝대는 별을 보았다.	fix	lookup
+dict:LEX-8460	国を衛った。	나라를 지켰다.	fix	lookup
+dict:LEX-8460	衛さんが来た。	마모루 씨가 왔다.	keep	lookup
 dict:LEX-8461	努力は空しく終わった。	노력은 허무하게 끝났다.	fix	lookup
 dict:LEX-8461	希望は虚しく消えた。	희망은 허무하게 사라졌다.	fix	lookup
 dict:LEX-8461	空しい日々だった。	허무한 날들이었다.	keep	lookup

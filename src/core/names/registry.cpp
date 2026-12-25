@@ -901,17 +901,23 @@ void Registry::Add(std::string_view rawLine) {
         const bool goesOn = IsHiragana(next) && !InRunes(next, "のはがをにともへやっ") && !called;
         // These tags also read hard words (訥々, 病葉): only a base the name layer has as a person, one before an
         // honorific, or one no dictionary has that is read as a person of the name layer (羽織子 はおり) is a name.
-        if (goesOn || !AllRunes(base, IsKanji) || !IsKanaText(kana)) continue;
+        if (!AllRunes(base, IsKanji) || !IsKanaText(kana)) continue;
+        // No word goes on after a full name (佐伯愛 さえきめぐみ です); one of three kanji is read whole, both its parts.
+        const auto [family, given] = RuneCount(base) == 3 && AllRunes(kana, IsHiragana) ? GivenSplit(base) : std::pair<std::string, std::string>();
+        const auto parts = given.empty() ? std::nullopt : DividedKana(kana, family, given);
+        if (!IsKanji(next) && (FullNameReading(base, kana) || (parts && !parts->first.empty() && !parts->second.empty()))) {
+            count(gloss_, base);
+            SetReading(base, kana);
+            continue;
+        }
+        if (goesOn) continue;
         const auto person = [&](const std::string& t) {
             const DictFlags f = Flags(t);
             return f.layerGiven || f.layerSurname || f.person;
         };
         const bool unknown = Flags(base).records == 0 && Flags(base).layerName.empty() && RuneCount(base) >= 2 && !base.ends_with("々") &&
                              !IsKanji(next) && (person(ToHiragana(kana)) || person(ToKatakana(kana)));
-        if (!IsKanji(next) && FullNameReading(base, kana)) {
-            count(gloss_, base);
-            SetReading(base, kana);
-        } else if ((called || ((LayerPerson(base) || unknown) && PlausibleReading(base, kana))) &&
+        if ((called || ((LayerPerson(base) || unknown) && PlausibleReading(base, kana))) &&
             (NameSpelling(base, kana) || (!RubyGloss(base, kana, after) && !Gikun(base, kana) && !OrdinaryReading(base, kana)))) {
             count(gloss_, base);
             SetReading(base, kana);
@@ -1958,6 +1964,8 @@ std::optional<std::pair<std::string, std::string>> Registry::DividedKana(std::st
         return std::any_of(spellings.begin(), spellings.end(), [&](const std::string& s) { return text::SameSound(s, sound); });
     };
     const std::vector<std::string> xs = PersonSpellings(x), ys = PersonSpellings(y);
+    // One that reads the surname whole gives the given name no reading (佐藤健一(さとう)).
+    if (sounds(kana, xs)) return std::pair(std::string(kana), std::string());
     // The longest head that reads the surname, else the longest tail that reads the given name.
     for (std::size_t i = cuts.size(); i-- > 1;) {
         // The rest reads each of its kanji.
@@ -2112,6 +2120,11 @@ void Registry::SplitReading(const std::string& x, const std::string& y, const st
     at.push_back(rs.size());
     const std::array<text::Preset, 4> presets = {preset, text::Preset::Fan, text::Preset::FanShort, text::Preset::Official};
     const std::string h = known(y);
+    const auto whole = [&](const std::string& ko) {
+        return !ko.empty() && std::any_of(presets.begin(), presets.end(), [&](text::Preset p) { return text::FromKana(rs, p) == ko; });
+    };
+    // One that reads a part whole reads that part alone (佐藤健一(さとう), 佐藤健一(けんいち)).
+    if (whole(h) || whole(known(x))) return;
     if (!h.empty() && reading_[x].empty()) {
         for (std::size_t idx = 1; idx + 1 < at.size(); idx++) {
             for (const text::Preset p : presets) {

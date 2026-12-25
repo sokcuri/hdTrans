@@ -393,6 +393,13 @@ bool ReadingOf(std::string_view base, std::string_view reading, std::string_view
     return a.From(0, 0);
 }
 
+bool KunReadingOf(std::string_view base, std::string_view reading) {
+    if (text::RuneCount(base) != 1) return false;
+    const std::vector<KanjiReading>* readings = ReadingsOf(text::DecodeRune(base).cp);
+    const Kana kana = PlainKana(reading);
+    return readings != nullptr && std::any_of(readings->begin(), readings->end(), [&](const KanjiReading& r) { return !r.on && r.kana == kana; });
+}
+
 bool OnReadingOf(std::string_view base, std::string_view reading) {
     const std::vector<char32_t> runes = Runes(base);
     const Kana kana = PlainKana(reading);
@@ -424,12 +431,13 @@ std::string DropRubyReadings(std::string_view line, const RubyWords& words) {
     using namespace internal;
     if (!HasRubyMarkup(line)) return std::string(line);
     // One kanji whose okurigana inflect it is read by the hiragana over it where the table has no reading
-    // that takes them (挿《い》れて); where it has one, other hiragana are a gloss (穿《つらぬ》いた).
+    // that takes them (挿《い》れて) or the dictionary has it; where it has one, other hiragana are a gloss (穿《つらぬ》いた).
     const auto readsStem = [&](const RubyTag& t, std::string_view after) {
         const std::string_view kana = HiraganaStart(after);
         if (kana.empty() || text::RuneCount(t.base) != 1 || !IsKanjiClass(text::DecodeRune(t.base).cp)) return false;
-        return HiraganaStart(t.reading).size() == t.reading.size() && !HasReadingBefore(t.base, text::DecodeRune(kana).cp) &&
-               words.inflects(words.context, t.base, kana);
+        if (HiraganaStart(t.reading).size() != t.reading.size()) return false;
+        return (!HasReadingBefore(t.base, text::DecodeRune(kana).cp) && words.inflects(words.context, t.base, kana)) ||
+               words.spells(words.context, t.base, t.reading, after);
     };
     // Whether base, the text of out before it, is a person's name here: before an honorific or after a surname. The
     // lookup then reads it by its ruby, so a base that stands twice in the line is no name.
@@ -449,6 +457,33 @@ std::string DropRubyReadings(std::string_view line, const RubyWords& words) {
         if (!OnlySpaces(before) || !OnlySpaces(after) || !words.person(words.context, t.base, t.reading)) return {};
         return Cat({"｜", t.base, "《", t.reading, "》"});
     };
+    // Whether the hiragana kana read a surname, a full name or a part of one, kanji that are no word of the dictionary (佐伯,
+    // 佐伯健吾 by さえき, けんご or さえきけんご).
+    const auto readsName = [&](std::string_view base, std::string_view kana) {
+        // One kanji may be a word or a name (光, 実): its ruby stays beside it.
+        if (KanjiEnd(base) != base || text::RuneCount(base) < 2 || HiraganaStart(kana).size() != kana.size() ||
+            words.common(words.context, base)) {
+            return false;
+        }
+        if (words.named(words.context, base) && words.person(words.context, base, kana)) return true;
+        const auto next = [](std::string_view s, std::size_t at) { return at + text::DecodeRune(s.substr(at)).size; };
+        for (std::size_t cut = next(base, 0); cut < base.size(); cut = next(base, cut)) {
+            const std::string_view family = base.substr(0, cut), given = base.substr(cut);
+            if (!words.named(words.context, family)) continue;
+            const auto readsGiven = [&](std::string_view part) { return words.person(words.context, given, part) || ReadingOf(given, part, {}); };
+            // One kanji after a surname is a name only by its reading (佐藤家《うち》 is no name).
+            if (words.person(words.context, family, kana)) return true;
+            if (text::RuneCount(given) > 1 ? readsGiven(kana) : words.person(words.context, given, kana)) return true;
+            for (std::size_t k = next(kana, 0); k < kana.size(); k = next(kana, k)) {
+                if (words.person(words.context, family, kana.substr(0, k)) && readsGiven(kana.substr(k))) return true;
+            }
+        }
+        return false;
+    };
+    // The 《》 form of a ruby over such a name, which the names read by it once (｜佐伯健吾《さえき》).
+    const auto asName = [&](const RubyTag& t) {
+        return readsName(t.base, t.reading) ? Cat({"｜", t.base, "《", t.reading, "》"}) : std::string();
+    };
     std::string out;
     bool japanese = false;  // the character before is kanji or kana
     for (size_t p = 0; p < line.size();) {
@@ -457,9 +492,12 @@ std::string DropRubyReadings(std::string_view line, const RubyWords& words) {
         if ((rest.starts_with("{rb}") || rest.starts_with("<R ")) && TagAt(line, p, t)) {
             const std::string_view after = line.substr(t.end);
             const bool reading = ReadingOf(t.base, t.reading, after) || readsStem(t, after);
-            const std::string lone = reading ? alone(out, t, after) : std::string();
+            std::string lone = reading ? alone(out, t, after) : std::string();
             const bool drop = EmphasisMarks(t.reading) || (KanjiEnd(t.base) == t.base && name(out, t.base, t.reading, after)) ||
-                              (reading && words.settles(words.context, t.base, t.reading, after));
+                              (reading && !words.kanaAlone(words.context, t.base, t.reading, after) &&
+                               words.settles(words.context, t.base, t.reading, after));
+            // A name is read by its ruby even where the reading is one of its kanji (佐伯愛《さえきめぐみ》).
+            if (lone.empty() && !EmphasisMarks(t.reading) && (!drop || text::RuneCount(t.base) > 2)) lone = asName(t);
             out.append(!lone.empty() ? std::string_view(lone) : drop ? t.base : line.substr(p, t.end - p));
             p = t.end;
             japanese = drop;

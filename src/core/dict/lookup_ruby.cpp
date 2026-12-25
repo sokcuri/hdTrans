@@ -84,8 +84,12 @@ Snapshot::ReadingFilter Snapshot::FilterOf(std::string_view key, std::string_vie
     }
     // A sense of a longer key that only a cue gives leaves the base its own (十分《じゅっぷん》に).
     if (longer && !plain) out.same.clear();
+    // An adjectival noun beside a noun of the same reading is the word before な alone (陰《いん》な, not 陰《いん》で).
+    const bool noun = std::any_of(rare.begin(), rare.end(), [&](const Record& r) {
+        return r.codes != nullptr && r.codes->part.At(0) == 'N' && same(r, RubyRowReading(r.target));
+    });
     for (const Record& r : rare) {
-        if (!fits(r)) continue;
+        if (!fits(r) || (noun && next != U'な' && r.codes->part.At(0) == 'G')) continue;
         if (!same(r, RubyRowReading(r.target))) {
             out.words = true;
             continue;
@@ -243,11 +247,83 @@ bool Snapshot::ReadBy(const RubyReadings& rubies, std::string_view text, std::st
     return true;
 }
 
+std::string Snapshot::StemReadingOver(const StemReadings& stems, std::string_view text, std::string_view source) {
+    std::size_t kanji = 0;  // the end of the last kanji
+    for (std::size_t p = 0; p < source.size();) {
+        const std::size_t size = text::DecodeRune(source.substr(p)).size;
+        if (HasKanji(source.substr(p, size))) kanji = p + size;
+        p += size;
+    }
+    if (kanji == 0 || kanji >= text.size()) return {};
+    const auto at = stems.find(text.substr(0, kanji + text::DecodeRune(text.substr(kanji)).size));
+    return at == stems.end() ? std::string() : at->second + std::string(source.substr(kanji));
+}
+
+bool Snapshot::StemRows(std::string_view reading, std::string_view text, std::string_view source, std::vector<Record>* rows) const {
+    const char32_t next = source.size() < text.size() ? text::DecodeRune(text.substr(source.size())).cp : U'\0';
+    const bool bare = HasKanji(LastCharacter(source));
+    const auto reads = [&](std::string_view row) { return bare ? SameStem(row, reading, next) : StemOf(row, reading); };
+    // A noun has the okurigana in it (止め).
+    const auto word = [&](const Record& r) { return Inflecting(r) || (!bare && r.codes != nullptr && r.codes->part.TagIn("NI") && !OnPiece(r) && !IsNameRow(r)); };
+    std::vector<int32_t> same, alone;  // the rows read so, and those with no other reading
+    std::string picked, left, rare;  // the tags of the rows read so, of those read otherwise and of those with the flag ruby
+    std::vector<Record> out;
+    for (const Record& r : base_.Records(ReadingsKey(source, true))) {
+        if (!word(r) || !reads(RubyRowReading(r.target))) continue;
+        out.push_back(r);
+        out.back().target = RubyRowKo(r.target);
+        picked.push_back(r.codes->part.At(0));
+        left.push_back(r.codes->part.At(0));
+        rare.push_back(r.codes->part.At(0));
+    }
+    for (const Record& r : base_.Records(ReadingsKey(source, false))) {
+        if (!word(r)) continue;
+        const bool is = reads(r.target);
+        if (is) same.push_back(r.id);
+        (is ? picked : left).push_back(r.codes->part.At(0));
+        if (is && r.target.find('/') == std::string_view::npos) alone.push_back(r.id);
+    }
+    if (std::none_of(picked.begin(), picked.end(), [&](char tag) { return left.find(tag) != std::string::npos; })) return false;
+    if (rows == nullptr) return true;
+    std::vector<std::string> marked;  // the parts of the rows marked XXX
+    for (const Record& r : base_.Records(source)) {
+        const char tag = r.codes == nullptr ? '\0' : r.codes->part.At(0);
+        if (tag != '\0' && r.codes->sem.HasCode("XXX")) marked.push_back(r.codes->partText);
+        const bool chosen = word(r) && picked.find(tag) != std::string::npos && left.find(tag) != std::string::npos;
+        if (!chosen || (rare.find(tag) == std::string::npos && Holds(same, r.id))) out.push_back(r);
+    }
+    // The sense for a line without a cue is the one marked XXX. Where a row of another reading has it, it is the first row left
+    // without a cue, or else the first the rows give this reading alone.
+    for (const char tag : picked) {
+        Record* plain = nullptr;
+        const auto rank = [&](const Record& r) { return (r.rule == 0 ? 2 : 0) + (Holds(alone, r.id) ? 1 : 0); };
+        bool kept = false;
+        for (Record& r : out) {
+            if (r.codes->part.At(0) != tag) continue;
+            kept = kept || r.codes->sem.HasCode("XXX");
+            if (plain == nullptr || rank(r) > rank(*plain)) plain = &r;
+        }
+        if (kept || plain == nullptr) continue;
+        // A mark on a row that inflects otherwise chose nothing here (とおす beside かよう).
+        const char row = plain->codes->part.At(3);
+        if (rare.find(tag) == std::string::npos && std::none_of(marked.begin(), marked.end(), [&](const std::string& part) {
+                return part.starts_with(tag) && (tag != 'M' || (part.size() > 3 && part[3] == row));
+            })) {
+            continue;
+        }
+        plain->rule = 0;
+        plain->codes = plain->codes->withXXX;
+    }
+    *rows = std::move(out);
+    return true;
+}
+
 void Snapshot::BaseCandidatesRead(std::string_view text, LookupMode mode, const LookupContext& ctx, std::vector<Candidate>& list,
                                   int& found) const {
     BaseCandidatesOf(text, mode, ctx, list, found, [&](int k, std::string_view source, auto&& take) {
         std::vector<Record> chosen;
-        if (!ReadBy(*ctx.read, text, source, k, chosen)) {
+        const std::string stem = ctx.stems == nullptr ? std::string() : StemReadingOver(*ctx.stems, text, source);
+        if (!(!stem.empty() && StemRows(stem, text, source, &chosen)) && (ctx.read == nullptr || !ReadBy(*ctx.read, text, source, k, chosen))) {
             base_.EachRecord(k, take);
             return;
         }

@@ -53,6 +53,9 @@ const dict::Snapshot* Dictionary() {
          "つい\t무심코\tE311\tXXX\t\tGN\t29\n"
          "つい\t불과\tE311\t\t\tGN\t30\n"
          "先\t앞\tN110\tXXX\t\tGN\t31\n"
+         "大\t대\tN110\t\t\tGN\t9003\n"
+         "大事\t소중%A1@\tG8U0\t\t\tGN\t9001\n"
+         "大事\t큰일\tN110\t\t\tGN\t9002\n"
          "先\t곳\tN110\tVPl\t\tGN\t32\n"
          "先に\t먼저\tM300\tUMe\t\tGN\t33\n"
          "先に\t곳에\tM300\t\t\tGN\t34\n"
@@ -201,7 +204,7 @@ void CheckCases(std::initializer_list<Case> cases, std::string_view before = {})
 }  // namespace
 
 HD_TEST(constraint_rules_table) {
-    HD_CHECK_EQ(word::ConstraintRules().size(), size_t{132});
+    HD_CHECK_EQ(word::ConstraintRules().size(), size_t{136});
     for (const word::ConstraintRule& r : word::ConstraintRules()) {
         HD_CHECK(!r.id.empty());
         HD_CHECK(!r.note.empty());
@@ -235,6 +238,7 @@ HD_TEST(constraint_honorific_katakana) {
     });
 }
 
+// An adjective stem before the くん of a name is that name inside a run too (悔いているあおくんは).
 HD_TEST(constraint_honorific_hiragana) {
     CheckCases({
         {"あおくんが", "あおくんが", "あお", "아오!"},
@@ -249,13 +253,22 @@ HD_TEST(constraint_honorific_hiragana) {
         {"あおく染まる", "あおく染まる", "あお", "$C2@ 우러러&AY@"},
         {"あおさんが", "あおさんが", "あお", "$C2@ 우러러&AY@"},
         {"あおたん", "あおたん", "あお", "$C2@ 우러러&AY@"},
-        {"みあおくん", "あおくん", "あお", "$C2@ 우러러&AY@"},
-        {"真あおくん", "あおくん", "あお", "$C2@ 우러러&AY@"},
+        {"みあおくん", "あおくん", "あお", "아오! 우러러&AY@"},
+        {"真あおくん", "あおくん", "あお", "아오! 우러러&AY@"},
         {"つづくんだ", "つづくんだ", "つづ", "계속되&AA@"},
         {"あにくん", "あにくん", "あに", "형"},
         {"ねこちゃん", "ねこちゃん", "ねこ", "고양이"},
         {"うみくん", "うみくん", "うみ", "바다"},
         {"りんくん", "りんくん", "りん", "린"},
+    });
+}
+
+// 大事 before 至る gives way to the phrase 大事に至る; before いたわる it stays.
+HD_TEST(constraint_daiji_itaru) {
+    CheckCases({
+        {"大事に至る", "大事に至る", "大事", ""},
+        {"大事には至らない", "大事には至らない", "大事", ""},
+        {"大事にいたわる", "大事にいたわる", "大事", "소중%A1@ 큰일"},
     });
 }
 

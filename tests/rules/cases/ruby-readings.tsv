@@ -81,7 +81,6 @@ normalize:ruby-reading	{rb}大事{/rb}{rt}だいじ{/rt}な人だ。	소중한 �
 normalize:ruby-reading	{rb}刻{/rb}{rt}とき{/rt}が来た。	때가 왔다.	fix	normalize
 normalize:ruby-reading	{rb}縁{/rb}{rt}ゆかり{/rt}の地だ。	연고의 땅이다.	fix	normalize
 normalize:ruby-reading	{rb}一時{/rb}{rt}いちじ{/rt}に会う。	1시에 만난다.	fix	normalize
-normalize:ruby-reading	仕事を止《や》めた。	일을 멈추었다.	keep	normalize
 normalize:ruby-reading	車を{rb}止{/rb}{rt}と{/rt}めた。	차를 세웠다.	fix	normalize
 normalize:ruby-reading	額《がく》に入れて飾る。	액자에 넣어 장식한다.	fix	normalize
 normalize:ruby-reading	{rb}銀杏{/rb}{rt}いちょう{/rt}の並木を歩く。	은행나무의 가로수를 걷는다.	fix	normalize
@@ -159,3 +158,53 @@ normalize:ruby-reading	{rb}目指{/rb}{rt}めざ{/rt}した場所だ。	목표�
 normalize:ruby-reading	{rb}縁{/rb}{rt}ふち{/rt}が欠けた。	가장자리가 빠졌다.	fix	normalize
 normalize:ruby-reading	行くんが一番早い。	가는 것이 제일 빠르다.	keep	normalize
 normalize:ruby-reading	聞くんがいいと思う。	묻는 것이 좋다고 생각한다.	keep	normalize
+normalize:ruby-reading	もう{rb}止{/rb}{rt}や{/rt}めてくれ。	이제 그만두어 줘.	fix	normalize
+normalize:ruby-reading	仕事を{rb}止め{/rb}{rt}やめ{/rt}た。	일을 그만두었다.	fix	normalize
+normalize:ruby-reading	敵に<R けど>気取</R>られた。	적에게 알아차려졌다.	fix	normalize
+normalize:ruby-reading	身体に[こた]堪える寒さだ。	몸에 사무치는 추위다.	fix	normalize
+normalize:ruby-reading	水たまりを{rb}除{/rb}{rt}よ{/rt}けて歩く。	웅덩이를 피해 걷는다.	fix	normalize
+normalize:ruby-reading	脇に除《よ》けておく。	옆에 치워 둔다.	fix	normalize
+normalize:ruby-reading	そこを退《ど》いて。	거기를 비켜.	fix	normalize
+normalize:ruby-reading	迷子になって{rb}逸{/rb}{rt}はぐ{/rt}れた。	미아가 되어 떨어졌다.	fix	normalize
+normalize:ruby-reading	こんな陰《いん》な自分が嫌いだ。	이런 음침한 자신이 싫다.	fix	normalize
+normalize:ruby-reading	車を止《と》めた。	차를 세웠다.	keep	normalize
+normalize:ruby-reading	血に{rb}塗{/rb}{rt}まみ{/rt}れた剣	피 투성이가 된 검	keep	normalize
+normalize:ruby-reading	学校に通《かよ》う。	학교에 다닌다.	keep	normalize
+normalize:ruby-reading	車を止めて仕事を止《や》めた。	차를 세워 일을 멈추었다.	keep	normalize
+normalize:ruby-reading	お茶を注《つ》ぐ。	차를 따른다.	keep	normalize
+normalize:ruby-reading	夏季限定{rb}鱸{/rb}{rt}すずき{/rt}の料理	하계 한정 농어의 요리	fix	normalize
+normalize:ruby-reading	高級<R まぐろ>鮪</R>を買う。	고급 참치를 산다.	fix	normalize
+normalize:ruby-reading	新型鎧《よろい》を着る。	신형갑옷을 입는다.	keep	normalize
+normalize:ruby-reading	大型船《せん》が来た。	대형배가 왔다.	keep	normalize
+normalize:ruby-reading	高級車《しゃ》を買う。	고급차를 산다.	keep	normalize
+normalize:ruby-reading	怖い話《ばなし》を聞く。	무서운 이야기를 듣는다.	keep	normalize
+normalize:ruby-reading	（倉持安吾（くらもち））証拠は？	(쿠라모치 안고) 증거는?	fix	normalize
+normalize:ruby-reading	{rb}倉持安吾{/rb}{rt}くらもち{/rt}が来た。	쿠라모치 안고가 왔다.	fix	normalize
+normalize:ruby-reading	(佐藤健一(さとう))行くぞ。	(사토 켄이치) 가겠어.	fix	normalize
+normalize:ruby-reading	<R さえきけんご>佐伯健吾</R>が来た。	사에키 켄고가 왔다.	fix	normalize
+normalize:ruby-reading	{rb}佐伯{/rb}{rt}さえき{/rt}が来た。	사에키가 왔다.	fix	normalize
+normalize:ruby-reading	佐伯健吾(けんご)が来た。	사에키 켄고가 왔다.	keep	normalize
+normalize:ruby-reading	{rb}山田太郎{/rb}{rt}ばか{/rt}が来た。	{rb}야마다 타로{/rb}{rt}바보{/rt}가 왔다.	keep	normalize
+normalize:ruby-reading	{rb}運命{/rb}{rt}さだめ{/rt}に従う。	{rb}운명{/rb}{rt}규정{/rt}에 따른다.	keep	normalize
+normalize:ruby-reading	仕事を止《や》めた。	일을 그만두었다.	fix	normalize
+normalize:ruby-reading	{rb}佐伯愛{/rb}{rt}さえきめぐみ{/rt}です。	사에키 메구미입니다.	fix	normalize
+normalize:ruby-reading	{rb}佐藤家{/rb}{rt}うち{/rt}と出かける。	{rb}사토가{/rb}{rt}집{/rt}과 나간다.	keep	normalize
+normalize:ruby-reading	{rb}光{/rb}{rt}ひかる{/rt}がいる。	{rb}빛{/rb}{rt}빛나는{/rt}이 있다.	keep	normalize
+normalize:ruby-reading	陰《いん》で終わる。	음으로 끝난다.	keep	normalize
+normalize:ruby-reading	止《と》めて！	멈추어!	fix	normalize
+normalize:ruby-reading	止《や》めて！	그만해!	keep	normalize
+normalize:ruby-reading	本を{rb}退{/rb}{rt}ど{/rt}けられる。	책을 치울 수 있다.	fix	normalize
+normalize:ruby-reading	本を退《ど》けられない。	책을 치울 수 없다.	fix	normalize
+normalize:ruby-reading	本が{rb}退{/rb}{rt}ど{/rt}けられる。	책이 치워진다.	fix	normalize
+normalize:ruby-reading	寒さが{rb}堪{/rb}{rt}こた{/rt}えられない。	추위를 참을 수 없다.	keep	normalize
+normalize:ruby-reading	寂しさに堪《た》えられない。	외로움에 견딜 수 없다.	fix	normalize
+normalize:ruby-reading	熱くて触《さわ》れない。	뜨거워서 손댈 수 없다.	fix	normalize
+normalize:ruby-reading	もっと触《さわ》れよ。	좀 더 손대어라.	keep	normalize
+normalize:ruby-reading	手が触《ふ》れない。	손이 닿지 않는다.	keep	normalize
+normalize:ruby-reading	鳥が{rb}翔{/rb}{rt}と{/rt}ぶ。	has:{rt}난다{/rt}	fix	normalize
+normalize:ruby-reading	<R はや>迅</R>い風が吹いた。	has:<R 빠른>	fix	normalize
+normalize:ruby-reading	{rb}緋{/rb}{rt}あか{/rt}い花が咲いた。	has:{rt}붉은{/rt}	fix	normalize
+normalize:ruby-reading	客が{rb}來{/rb}{rt}く{/rt}る。	손님이 온다.	keep	normalize
+normalize:ruby-reading	仕事を{rb}任{/rb}{rt}まか{/rt}す。	일을 맡긴다.	keep	normalize
+normalize:ruby-reading	ここは小さな{rb}舎{/rb}{rt}や{/rt}です。	lacks:{rt}	keep	normalize
+normalize:ruby-reading	太鼓を{rb}叩{/rb}{rt}たた{/rt}く。	북을 친다.	fix	normalize

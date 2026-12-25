@@ -56,6 +56,7 @@
 #include <cstdint>
 #include <memory>
 #include <mutex>
+#include <set>
 #include <string>
 #include <string_view>
 #include <unordered_map>
@@ -186,6 +187,10 @@ struct LookupContext {
     // The readings ruby gives in the line: where rows of a base have that reading, those known to have another are
     // not taken; a row without a reading always is.
     const RubyReadings* read = nullptr;
+    // The rubies that read a verb or an adjective in い, or null.
+    const StemReadings* stems = nullptr;
+    // The bases of one kanji that ruby reads as words of their own (鎧《よろい》), or null.
+    const std::set<std::string, std::less<>>* rubyWords = nullptr;
     SkipFunc skip;
     // Remembers the base and user records of lookups; null for none. The lookups that share it run on one thread,
     // over one snapshot, with the same user, priorDict, persons and read.
@@ -356,6 +361,12 @@ public:
     bool NounReadAs(std::string_view base, std::string_view reading) const { return FilterOf(base, reading, 0, false).Selects(); }
     // Whether ko is the Korean of the base of r only under another reading.
     bool ReadOtherwise(const RubyReading& r, std::string_view ko) const;
+
+    // Whether the ruby over the stem of source, which starts text, chooses between verbs or adjectives in い of it: rows
+    // has the rows of source it leaves. Without rows only the answer is given.
+    bool StemRows(std::string_view reading, std::string_view text, std::string_view source, std::vector<Record>* rows) const;
+    // The reading stems gives source where text starts with it; empty for none.
+    static std::string StemReadingOver(const StemReadings& stems, std::string_view text, std::string_view source);
 
     // The name-layer records of key, whether or not the key takes part in lookups.
     std::vector<Record> NameRecords(std::string_view key) const;

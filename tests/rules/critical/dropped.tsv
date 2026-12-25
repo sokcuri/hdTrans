@@ -1,4 +1,4 @@
-# 규칙: MNG-5, LEX-29, GRM-8230, GRM-8231, GRM-8232, GRM-8233, GRM-8236, LEX-8327, LAY-74
+# 규칙: MNG-5, LEX-29, GRM-8230, GRM-8231, GRM-8232, GRM-8233, GRM-8236, LEX-8327, LAY-74, LEX-8374
 rule	input	expected	kind	layer
 normalize:caption-inline-reading	（安田美沙子(みさこ)）毎年 見てます	has:야스다 미사코	fix	normalize
 normalize:caption-inline-reading	（丸山和也(かずや)）これは… やらせは ないんですね？	has:마루야마 카즈야	fix	normalize
@@ -60,3 +60,5 @@ normalize:ruby-reading	彼女は笑《わら》った。	그녀는 웃었다.	ke
 normalize:ruby-reading	顔が陰《かげ》った。	얼굴이 흐려졌다.	keep	normalize
 normalize:ruby-reading	敵を降《くだ》した。	적을 끌어 내렸다.	keep	normalize
 normalize:ruby-reading	{rb}笑{/rb}{rt}わら{/rt}えば幸せになる。	웃으면 행복해진다.	fix	normalize
+names:ruby-part	（倉持安吾（くらもち））証拠は？	has:쿠라모치 안고	fix	normalize
+constraint:kun-hiragana-name	泣いているあおくんが来た。	has:아오 군이	fix	lookup
