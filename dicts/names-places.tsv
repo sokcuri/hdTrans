@@ -412,7 +412,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 ゆりかもめ新橋駅	유리카모메신바시역	N130	QCTVPl		GN				replace			places:409
 ゆりかもめ東京臨海新交通臨海線	유리카모메 도쿄 임해 신교통 임해선	N130	VTp		GN				replace			places:410
 よこはまコスモワールド	요코하마 코스모월드	N130	QCTVPl		GN				replace			places:411
-よこはま動物園	요코하마 동물원 주라시아	N130	QCTVPl		GN				replace			places:412
+よこはま動物園	요코하마 동물원	N130	QCTVPl		GN				replace			places:412
 よこはま動物園ズーラシア	요코하마 동물원 주라시아	N130	QCTVPl		GN				replace			places:413
 よしかわ駅	요시카와역	N130	QCTVPl		GN				replace			places:414
 よみうりランド	요미우리랜드	N130	QCTVPl		GN				replace			places:415
@@ -566,11 +566,11 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 シーボルト記念館	시보루토 기념관	N130	QCTVPl		GN				replace			places:563
 ジブリテーマパーク	지브리 공원	N130	QCTVPl		GN				replace			places:564
 ジブリパーク	지브리 공원	N130	QCTVPl		GN				replace			places:565
-ジャングリア	정글리아 오키나와	N130	QCTVPl		GN				replace			places:566
+ジャングリア	정글리아	N130	QCTVPl		GN				replace			places:566
 ジャングリア沖縄	정글리아 오키나와	N130	QCTVPl		GN				replace			places:567
 ジヤトコ前駅	자트코마에역	N130	QCTVPl		GN				replace			places:568
 スカイタワー41	스카이 타워 41	N130	QCTVPl		GN				replace			places:569
-スカイビル	요코하마 스카이빌딩	N130	QCTVPl		GN				replace			places:570
+スカイビル	스카이빌딩	N130	QCTVPl		GN				replace			places:570
 スクリーン	스쿠린	N130	QCTVPl		GN							places:571
 スクリーン駅	스쿠린역	N130	QCTVPl		GN				replace			places:572
 スズキ歴史館	스즈키 역사관	N130	QCTVPl		GN				replace			places:573
@@ -1038,7 +1038,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 三所駅	미토코로역	N130	QCTVPl		GN				replace			places:1036
 三才	산사이	N130	QCTVPl		GN				replace			places:1037
 三才駅	산사이역	N130	QCTVPl		GN				replace			places:1038
-三文字	산모지	N130	QCTVPl		GN							places:1039
+三文字	산몬지	N130	QPNVHn	Wa	GN							places:1039
 三文字駅	산모지역	N130	QCTVPl		GN				replace			places:1040
 三方	미카타	N130	QCTVPl		GN				replace			places:1041
 三方駅	미카타역	N130	QCTVPl		GN				replace			places:1042
@@ -4117,7 +4117,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 備中川面駅	빗추카와모역	N130	QCTVPl		GN				replace			places:4113
 備中広瀬	빗추히로세	N130	QCTVPl		GN							places:4114
 備中広瀬駅	빗추히로세역	N130	QCTVPl		GN				replace			places:4115
-備中松山城	마츠야마성	N130	QCTVPl		GN				replace			places:4116
+備中松山城	빗추마츠야마성	N130	QCTVPl		GN				replace			places:4116
 備中神代	빗추코지로	N130	QCTVPl		GN							places:4117
 備中神代駅	빗추코지로역	N130	QCTVPl		GN				replace			places:4118
 備中箕島	빗추미시마	N130	QCTVPl		GN							places:4119
@@ -6818,7 +6818,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 品川区	시나가와구	N130	QCTVPl		GN				replace			places:6814
 品川駅	시나가와역	N130	QCTVPl		GN				replace			places:6815
 品鶴線	힌카쿠선	N130	VTp		GN				replace			places:6816
-哲学堂	철학당 공원	N130	QCTVPl		GN				replace			places:6817
+哲学堂	철학당	N130	QCTVPl		GN				replace			places:6817
 哲学堂公園	철학당 공원	N130	QCTVPl		GN				replace			places:6818
 唐の原	도노하루	N130	QCTVPl		GN							places:6819
 唐の原駅	도노하루역	N130	QCTVPl		GN				replace			places:6820
@@ -7057,7 +7057,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 国立歴史民族博物館	국립역사민속박물관	N130	QCTVPl		GN				replace			places:7053
 国立民族学博物館	국립민족학박물관	N130	QCTVPl		GN				replace			places:7054
 国立科学博物館	국립과학박물관	N130	QCTVPl		GN				replace			places:7055
-国立競技場	신국립 경기장	N130	QCTVPl		GN				replace			places:7056
+国立競技場	국립경기장	N130	QCTVPl		GN				replace			places:7056
 国立競技場駅	고쿠리츠쿄기조역	N130	QCTVPl		GN				replace			places:7057
 国立西洋美術館	국립서양미술관	N130	QCTVPl		GN				replace			places:7058
 国立長崎原爆死没者追悼平和祈念館	국립 나가사키 원폭사망자 추도 평화기념관	N130	QCTVPl		GN				replace			places:7059
@@ -10356,7 +10356,6 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 岩国	이와쿠니	N130	QCTVPl		GN				replace			places:10353
 岩国城	이와쿠니성	N130	QCTVPl		GN				replace			places:10354
 岩国城山	이와쿠니성	N130	QCTVPl		GN				replace			places:10355
-岩国基地	이와쿠니 비행장	N130	QCTVPl		GN				replace			places:10356
 岩国市	이와쿠니시	N130	QCTVPl		GN				replace			places:10357
 岩国空港	이와쿠니 비행장	N130	QCTVPl		GN				replace			places:10358
 岩国航空基地	이와쿠니 비행장	N130	QCTVPl		GN				replace			places:10359
@@ -10483,7 +10482,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 岳南富士岡駅	가쿠난후지오카역	N130	QCTVPl		GN				replace			places:10480
 岳南江尾	가쿠난에노오	N130	QCTVPl		GN							places:10481
 岳南江尾駅	가쿠난에노오역	N130	QCTVPl		GN				replace			places:10482
-岳南線	가쿠난 전차 가쿠난선	N130	VTp		GN				replace			places:10483
+岳南線	가쿠난선	N130	VTp		GN				replace			places:10483
 岸和田	기시와다	N130	QCTVPl		GN				replace			places:10484
 岸和田市	기시와다시	N130	QCTVPl		GN				replace			places:10485
 岸和田駅	기시와다역	N130	QCTVPl		GN				replace			places:10486
@@ -10902,8 +10901,8 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 常呂駅	도코로역	N130	QCTVPl		GN				replace			places:10899
 常山	츠네야마	N130	QCTVPl		GN							places:10900
 常山駅	츠네야마역	N130	QCTVPl		GN				replace			places:10901
-常楽寺	조라쿠지 절	N130	QCTVPl		GN				replace			places:10902
-常樂寺	조라쿠지 절	N130	QCTVPl		GN				replace			places:10903
+常楽寺	조라쿠지	N130	QCTVPl		GN				replace			places:10902
+常樂寺	조라쿠지	N130	QCTVPl		GN				replace			places:10903
 常永	조에이	N130	QCTVPl		GN							places:10904
 常永駅	조에이역	N130	QCTVPl		GN				replace			places:10905
 常滑	도코나메	N130	QCTVPl		GN							places:10906
@@ -11768,8 +11767,8 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 愛野駅	아이노역	N130	QCTVPl		GN				replace			places:11765
 愛鷹山	아시타카산	N130	QCTVPl		GN				replace			places:11766
 愛鷹連峰	아시타카산	N130	QCTVPl		GN				replace			places:11767
-感応寺	간노지 절	N130	QCTVPl		GN				replace			places:11768
-感應寺	간노지 절	N130	QCTVPl		GN				replace			places:11769
+感応寺	간노지	N130	QCTVPl		GN				replace			places:11768
+感應寺	간노지	N130	QCTVPl		GN				replace			places:11769
 感状山城	간조 산성	N130	QCTVPl		GN				replace			places:11770
 感田	간다	N130	QCTVPl		GN				replace			places:11771
 感田駅	간다역	N130	QCTVPl		GN				replace			places:11772
@@ -12188,7 +12187,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 新十津川	신토츠카와	N130	QCTVPl		GN				replace			places:12185
 新十津川町	신토츠카와정	N130	QCTVPl		GN				replace			places:12186
 新十津川駅	신토츠카와역	N130	QCTVPl		GN				replace			places:12187
-新千歳	신치토세 공항	N130	QCTVPl		GN				replace			places:12188
+新千歳	신치토세	N130	QCTVPl		GN				replace			places:12188
 新千歳空港	신치토세 공항	N130	QCTVPl		GN				replace			places:12189
 新千歳空港駅	신치토세쿠코역	N130	QCTVPl		GN				replace			places:12190
 新千葉	신치바	N130	QCTVPl		GN				replace			places:12191
@@ -12485,7 +12484,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 新温泉町	신온센정	N130	QCTVPl		GN				replace			places:12482
 新湊線	신미나토선	N130	VTp		GN				replace			places:12483
 新潟	니가타	N130	QCTVPl		GN				replace			places:12484
-新潟スタジアム	니가타 스타디움 빅 스완	N130	QCTVPl		GN				replace			places:12485
+新潟スタジアム	니가타 스타디움	N130	QCTVPl		GN				replace			places:12485
 新潟大学	니가타 대학	N130	QCTVPl		GN				replace			places:12486
 新潟大学前駅	니가타다이가쿠마에역	N130	QCTVPl		GN				replace			places:12487
 新潟市	니가타시	N130	QCTVPl		GN				replace			places:12488
@@ -12747,7 +12746,6 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 日吉津村	히에즈촌	N130	QCTVPl		GN				replace			places:12744
 日吉町	히요시초	N130	QCTVPl		GN				replace			places:12745
 日吉町駅	히요시초역	N130	QCTVPl		GN				replace			places:12746
-日吉神社	히요시타이샤	N130	QCTVPl		GN				replace			places:12747
 日吉駅	히요시역	N130	QCTVPl		GN				replace			places:12748
 日向	휴가	N130	QCTVPl		GN							places:12749
 日向住吉	휴가스미요시	N130	QCTVPl		GN							places:12750
@@ -12959,7 +12957,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 旭ヶ丘駅	아사히가오카역	N130	QCTVPl		GN				replace			places:12956
 旭前駅	아사히마에역	N130	QCTVPl		GN				replace			places:12957
 旭区	아사히구	N130	QCTVPl		GN				replace			places:12958
-旭山動物園	아사히카와시 아사히야마 동물원	N130	QCTVPl		GN				replace			places:12959
+旭山動物園	아사히야마 동물원	N130	QCTVPl		GN				replace			places:12959
 旭岳	아사히다케	N130	QCTVPl		GN				replace			places:12960
 旭川	아사히카와	N130	QCTVPl		GN				replace			places:12961
 旭川動物園	아사히카와시 아사히야마 동물원	N130	QCTVPl		GN				replace			places:12962
@@ -13234,7 +13232,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 有明アーバンスポーツパーク	아리아케 어번 스포츠 파크	N130	QCTVPl		GN				replace			places:13231
 有明コロシアム	아리아케 콜로시엄	N130	QCTVPl		GN				replace			places:13232
 有明ジメックス	아리아케 체조 경기장	N130	QCTVPl		GN				replace			places:13233
-有明テニスの森	아리아케 테니스의 숲 공원	N130	QCTVPl		GN				replace			places:13234
+有明テニスの森	아리아케 테니스의 숲	N130	QCTVPl		GN				replace			places:13234
 有明テニスの森公園	아리아케 테니스의 숲 공원	N130	QCTVPl		GN				replace			places:13235
 有明テニスの森駅	아리아케테니스노모리역	N130	QCTVPl		GN				replace			places:13236
 有明体操競技場	아리아케 체조 경기장	N130	QCTVPl		GN				replace			places:13237
@@ -16476,8 +16474,8 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 浦ノ崎	우라노사키	N130	QCTVPl		GN							places:16473
 浦ノ崎駅	우라노사키역	N130	QCTVPl		GN				replace			places:16474
 浦上	우라카미	N130	QCTVPl		GN				replace			places:16475
-浦上天主堂	가톨릭 우라카미 교회	N130	QCTVPl		GN				replace			places:16476
-浦上教会	가톨릭 우라카미 교회	N130	QCTVPl		GN				replace			places:16477
+浦上天主堂	우라카미 천주당	N130	QCTVPl		GN				replace			places:16476
+浦上教会	우라카미 교회	N130	QCTVPl		GN				replace			places:16477
 浦上駅	우라카미역	N130	QCTVPl		GN				replace			places:16478
 浦佐	우라사	N130	QCTVPl		GN							places:16479
 浦佐駅	우라사역	N130	QCTVPl		GN				replace			places:16480
@@ -16916,7 +16914,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 湯尾駅	유노오역	N130	QCTVPl		GN				replace			places:16914
 湯島	유시마	N130	QCTVPl		GN							places:16915
 湯島天満宮	유시마 텐만구	N130	QCTVPl		GN				replace			places:16916
-湯島天神	유시마 텐만구	N130	QCTVPl		GN				replace			places:16917
+湯島天神	유시마 텐진	N130	QCTVPl		GN				replace			places:16917
 湯島神社	유시마 텐만구	N130	QCTVPl		GN				replace			places:16918
 湯島駅	유시마역	N130	QCTVPl		GN				replace			places:16919
 湯川	유가와	N130	QCTVPl		GN				replace			places:16920
@@ -17626,7 +17624,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 生見	누쿠미	N130	QCTVPl		GN				replace			places:17624
 生見駅	누쿠미역	N130	QCTVPl		GN				replace			places:17625
 生野	이쿠노	N130	QCTVPl		GN				replace			places:17626
-生野コリアンタウン	오사카 이쿠노 코리아타운	N130	QCTVPl		GN				replace			places:17627
+生野コリアンタウン	이쿠노 코리아타운	N130	QCTVPl		GN				replace			places:17627
 生野区	이쿠노구	N130	QCTVPl		GN				replace			places:17628
 生野屋	이쿠노야	N130	QCTVPl		GN				replace			places:17629
 生野屋駅	이쿠노야역	N130	QCTVPl		GN				replace			places:17630
@@ -18845,7 +18843,6 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 神田川	간다강	N130	QCTVPl		GN				replace			places:18843
 神田明神	간다묘진	N130	QCTVPl		GN				replace			places:18844
 神田神保町	간다진보초	N130	QCTVPl		GN				replace			places:18845
-神田神社	간다묘진	N130	QCTVPl		GN				replace			places:18846
 神田須田町	간다스다초	N130	QCTVPl		GN				replace			places:18847
 神田駅	간다역	N130	QCTVPl		GN				replace			places:18848
 神町	진마치	N130	QCTVPl		GN							places:18849
@@ -19495,7 +19492,6 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 箱根山地	하코네산	N130	QCTVPl		GN				replace			places:19493
 箱根板橋	하코네이타바시	N130	QCTVPl		GN							places:19494
 箱根板橋駅	하코네이타바시역	N130	QCTVPl		GN				replace			places:19495
-箱根海賊船	하코네 관광선	N130	QCTVPl		GN				replace			places:19496
 箱根湯本	하코네유모토	N130	QCTVPl		GN							places:19497
 箱根湯本駅	하코네유모토역	N130	QCTVPl		GN				replace			places:19498
 箱根火山	하코네산	N130	QCTVPl		GN				replace			places:19499
@@ -19940,7 +19936,6 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 美作落合駅	미마사카오치아이역	N130	QCTVPl		GN				replace			places:19938
 美作追分	미마사카오이와케	N130	QCTVPl		GN							places:19939
 美作追分駅	미마사카오이와케역	N130	QCTVPl		GN				replace			places:19940
-美保基地	미호 비행장	N130	QCTVPl		GN				replace			places:19941
 美保航空基地	미호 비행장	N130	QCTVPl		GN				replace			places:19942
 美保飛行場	미호 비행장	N130	QCTVPl		GN				replace			places:19943
 美利河	피리카	N130	QCTVPl		GN				replace			places:19944
@@ -20515,7 +20510,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 花原市	게바라이치	N130	QCTVPl		GN				replace			places:20513
 花原市駅	게바라이치역	N130	QCTVPl		GN				replace			places:20514
 花咲	하나사키	N130	QCTVPl		GN							places:20515
-花咲スポーツ公園硬式野球場	아사히카와 하나사키 스포츠 공원 경식 야구장	N130	QCTVPl		GN				replace			places:20516
+花咲スポーツ公園硬式野球場	하나사키 스포츠 공원 경식 야구장	N130	QCTVPl		GN				replace			places:20516
 花咲駅	하나사키역	N130	QCTVPl		GN				replace			places:20517
 花園	하나조노	N130	QCTVPl		GN				replace			places:20518
 花園大学	하나조노 대학	N130	QCTVPl		GN				replace			places:20519
@@ -20774,7 +20769,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 荒川橋駅	아라카와바시역	N130	QCTVPl		GN				replace			places:20772
 荒川沖	아라카와오키	N130	QCTVPl		GN				replace			places:20773
 荒川沖駅	아라카와오키역	N130	QCTVPl		GN				replace			places:20774
-荒川線	노면전차 아라카와선	N130	VTp		GN				replace			places:20775
+荒川線	아라카와선	N130	VTp		GN				replace			places:20775
 荒平	아라히라	N130	QCTVPl		GN							places:20776
 荒平駅	아라히라역	N130	QCTVPl		GN				replace			places:20777
 荒木	아라키	N130	QCTVPl		GN							places:20778
@@ -20997,7 +20992,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 蕨野山	와라비노산	N130	QCTVPl		GN				replace			places:20995
 蕨駅	와라비역	N130	QCTVPl		GN				replace			places:20996
 蕪島	가부시마섬	N130	QCTVPl		GN				replace			places:20997
-蕪嶋神社	가부시마	N130	QCTVPl		GN				replace			places:20998
+蕪嶋神社	가부시마 신사	N130	QCTVPl		GN				replace			places:20998
 薊野	아조노	N130	QCTVPl		GN				replace			places:20999
 薊野駅	아조노역	N130	QCTVPl		GN				replace			places:21000
 薩摩今和泉	사츠마이마이즈미	N130	QCTVPl		GN							places:21001
@@ -21612,7 +21607,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 西武柳沢駅	세이부 야기사와역	N130	QCTVPl		GN				replace			places:21610
 西武池袋線	세이부 이케부쿠로선	N130	VTp		GN				replace			places:21611
 西武狭山線	세이부 사야마선	N130	VTp		GN				replace			places:21612
-西武球場	세이부 돔	N130	QCTVPl		GN				replace			places:21613
+西武球場	세이부 구장	N130	QCTVPl		GN				replace			places:21613
 西武球場前駅	세이부큐조마에역	N130	QCTVPl		GN				replace			places:21614
 西武秩父	세이부 지치부	N130	QCTVPl		GN							places:21615
 西武秩父線	세이부 지치부선	N130	VTp		GN				replace			places:21616
@@ -23130,7 +23125,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 金毘羅宮	고토히라궁	N130	QCTVPl		GN				replace			places:23128
 金沢	가나자와	N130	QCTVPl		GN				replace			places:23129
 金沢21世紀美術館	가나자와 21세기 미술관	N130	QCTVPl		GN				replace			places:23130
-金沢シーサイドライン	요코하마 시사이드라인 가나자와 시사이드라인	N130	VTp		GN				replace			places:23131
+金沢シーサイドライン	가나자와 시사이드라인	N130	VTp		GN				replace			places:23131
 金沢八景	가나자와핫케이	N130	QCTVPl		GN							places:23132
 金沢八景駅	가나자와핫케이역	N130	QCTVPl		GN				replace			places:23133
 金沢内	가나자와우치	N130	QCTVPl		GN				replace			places:23134
@@ -24589,7 +24584,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 高光駅	다카미츠역	N130	QCTVPl		GN				replace			places:24588
 高円寺	고엔지	N130	QCTVPl		GN							places:24589
 高円寺駅	고엔지역	N130	QCTVPl		GN				replace			places:24590
-高勝寺	고쇼지 절	N130	QCTVPl		GN				replace			places:24591
+高勝寺	고쇼지	N130	QCTVPl		GN				replace			places:24591
 高千穂	다카치호	N130	QCTVPl		GN							places:24592
 高千穂峡	다카치호 협곡	N130	QCTVPl		GN				replace			places:24593
 高千穂峡谷	다카치호 협곡	N130	QCTVPl		GN				replace			places:24594
@@ -25287,7 +25282,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 鹿部町	시카베정	N130	QCTVPl		GN				replace			places:25286
 鹿部駅	시카베역	N130	QCTVPl		GN				replace			places:25287
 鹿骨	시시보네	N130	QCTVPl		GN				replace			places:25288
-鹿骨新橋	시시보네신바시 교	N130	QCTVPl		GN				replace			places:25289
+鹿骨新橋	시시보네신바시	N130	QCTVPl		GN				replace			places:25289
 麹町	고지마치	N130	QCTVPl		GN				replace			places:25290
 麹町駅	고지마치역	N130	QCTVPl		GN				replace			places:25291
 麻布	아자부	N130	QCTVPl		GN				replace			places:25292

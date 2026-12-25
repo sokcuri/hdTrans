@@ -1,0 +1,56 @@
+# 규칙: LEX-8300, LEX-8301
+rule	input	expected	kind	layer
+dict:name-alias-rows	「お腹空いてるんでしょ？　そんな非常食みたいなのじゃなくて、もう少しマシなご飯食べようよ」	has:비상식량	fix	defaults
+dict:name-alias-rows	非常食を用意した。	비상식량을 준비했다.	fix	defaults
+dict:name-alias-rows	非常食が足りない。	비상식량이 부족하다.	fix	defaults
+dict:name-alias-rows	非常食用のクッキー	비상식량용의 쿠키	fix	defaults
+dict:name-alias-rows	災害用非常食を配る。	has:비상식량을	fix	defaults
+dict:name-alias-rows	非常食品を備える。	비상 식품을 갖춘다.	fix	defaults
+dict:name-alias-rows	非常食ちゃん、おはよう。	비상식량짱, 좋은 아침.	fix	defaults
+dict:name-alias-rows	今日もグミを食べてきた。	has:구미를	fix	defaults
+dict:name-alias-rows	ギターのリフが格好いい。	has:리프가	fix	defaults
+dict:name-alias-rows	バンジーに挑戦する。	has:번지에	fix	defaults
+dict:name-alias-rows	滝壺に落ちた。	has:용소에	fix	defaults
+dict:name-alias-rows	三文字で答えろ。	세 글자로 대답해라.	fix	defaults
+dict:name-alias-rows	軍事境界線を越えた。	군사 분계선을 넘었다.	fix	defaults
+dict:name-alias-rows	国防総省が発表した。	국방부가 발표했다.	fix	defaults
+dict:name-alias-rows	アメリカ東北部は寒い。	미국 동북부는 춥다.	fix	defaults
+dict:name-alias-rows	南東部で大雨だ。	has:남동부	fix	defaults
+dict:name-alias-rows	キャロラインが来た。	캐롤라인이 왔다.	fix	defaults
+dict:name-alias-rows	野村監督が来た。	노무라 감독이 왔다.	fix	defaults
+dict:name-alias-rows	海賊女帝が来た。	해적 여제가 왔다.	fix	defaults
+dict:name-alias-rows	帽子屋で帽子を買った。	모자가게에서 모자를 샀다.	fix	defaults
+dict:name-alias-rows	河原崎さんが来た。	카와라사키 씨가 왔다.	fix	defaults
+dict:name-alias-rows	最優秀選手賞を含む４冠に輝いた。	lacks:메이저	fix	defaults
+dict:name-alias-rows	衆議院議員が来た。	중의원 의원이 왔다.	fix	defaults
+dict:name-alias-rows	孝徳天皇の時代	고토쿠 천황의 시대	fix	defaults
+dict:name-alias-rows	国防総省で働く。	국방부에서 일한다.	fix	defaults
+dict:name-alias-rows	滝壺で泳ぐ。	has:용소에서	fix	defaults
+dict:name-alias-rows	軍事境界線で会談した。	군사 분계선에서 회담했다.	fix	defaults
+dict:name-alias-rows	桟敷席で芝居を見る。	has:관람석에서	fix	defaults
+dict:name-alias-rows	交通省で働く。	교통성에서 일한다.	fix	defaults
+dict:name-alias-rows	大阪メトロで働く。	오사카메트로에서 일한다.	fix	defaults
+dict:name-alias-rows	キャロラインに聞く。	캐롤라인에게 묻는다.	fix	defaults
+dict:name-alias-rows	国母陛下のお成りだ。	has:국모 폐하	fix	defaults
+dict:name-alias-rows	湯島天神に行く。	유시마 텐진에 간다.	fix	defaults
+dict:name-alias-rows	二代目火影と初代火影	has:초대 호카게	fix	defaults
+dict:name-alias-rows	東北部隊が動いた。	도호쿠 부대가 움직였다.	keep	defaults
+dict:name-alias-rows	南東部隊を送る。	남동 부대를 보낸다.	keep	defaults
+dict:name-alias-rows	本州軍と戦う。	혼슈군과 싸운다.	keep	defaults
+dict:name-alias-rows	今後主に使う。	향후 주로 쓴다.	keep	defaults
+dict:name-alias-rows	非常食堂に集まる。	비상 식당에 모인다.	keep	defaults
+dict:name-alias-rows	国母さんが来た。	고쿠보 씨가 왔다.	keep	defaults
+dict:name-alias-rows	野村さんが来た。	노무라 씨가 왔다.	keep	defaults
+dict:name-alias-rows	メグミが来た。	메구미가 왔다.	keep	defaults
+dict:name-alias-rows	リフトに乗る。	리프트를 탄다.	keep	defaults
+dict:name-alias-rows	セーラー服を着る。	세라복을 입는다.	keep	defaults
+dict:name-alias-rows	ホホホと笑う。	호호호 하고 웃는다.	keep	defaults
+dict:name-alias-rows	習近平が来た。	시진핑이 왔다.	keep	defaults
+dict:name-alias-rows	銅鑼湾に着いた。	코즈웨이베이에 도착했다.	keep	defaults
+dict:name-alias-rows	非常食料を配る。	비상 식량을 나눠준다.	keep	defaults
+dict:name-alias-rows	非常食料庫に入る。	has:비상 식량고	keep	defaults
+dict:name-alias-rows	非常食料品を買う。	비상 식료품을 산다.	keep	defaults
+dict:name-alias-rows	非常食器を洗う。	has:비상 식기	keep	defaults
+dict:w:44016	国母選手が滑った。	고쿠보 선수가 미끄러졌다.	keep	defaults
+dict:w:44016	国母監督が来た。	고쿠보 감독이 왔다.	keep	defaults
+dict:w:44016	国母、パス！	고쿠보, 패스!	keep	defaults
