@@ -1,0 +1,53 @@
+# 규칙: GRM-8282, GRM-8283
+rule	input	expected	kind	layer
+cx:noun-sugiru:10	すごいネガティブすぎ！	has:네거티브가 지나치다!	fix	rewrites
+cx:noun-sugiru:10	今のはヒントすぎ。	has:힌트가 지나치다.	fix	rewrites
+cx:noun-sugiru:20	仕組みがストレートすぎました。	has:스트레이트가 지나쳤습니다.	fix	rewrites
+cx:noun-sugiru:20	マヌケすぎて笑える。	has:멍청이가 지나쳐	fix	rewrites
+cx:noun-sugiru:20	ストレートすぎるよ。	has:스트레이트가 지나쳐.	fix	rewrites
+cx:kai-ga-aru:10	頑張ったかいがあった。	has:노력한 보람이	fix	rewrites
+cx:kai-ga-aru:10	今日まで続けてきたかいがありました。	has:온 보람이	fix	rewrites
+cx:kai-ga-aru:10	練習したかいもなく負けた。	has:연습한 보람도	fix	rewrites
+cx:kai-ga-aru:10	修正したかいのある仕事だ。	has:수정한 보람이	fix	rewrites
+cx:noun-sugiru:20	トンネルすぎて右です。	!rule:cx:noun-sugiru:20	keep	rewrites
+cx:noun-sugiru:20	コンビニすぎたら左に曲がって。	!rule:cx:noun-sugiru:20	keep	rewrites
+cx:noun-sugiru:20	トンネルすぎると海だ。	!rule:cx:noun-sugiru:20	keep	rewrites
+cx:noun-sugiru:20	スーパーすぎたところです。	!rule:cx:noun-sugiru:20	keep	rewrites
+cx:noun-sugiru:20	マンションすぎて左。	!rule:cx:noun-sugiru:20	keep	rewrites
+cx:noun-sugiru:20	ガソリンスタンドすぎたら右に曲がる。	!rule:cx:noun-sugiru:20	keep	rewrites
+cx:noun-sugiru:20	センターすぎた辺り。	!rule:cx:noun-sugiru:20	keep	rewrites
+cx:noun-sugiru:20	ホテルすぎて少し歩く。	!rule:cx:noun-sugiru:20	keep	rewrites
+cx:noun-sugiru:20	チェックポイントすぎた！	!rule:cx:noun-sugiru:20	keep	rewrites
+cx:noun-sugiru:20	ゲートすぎたら教えて。	!rule:cx:noun-sugiru:20	keep	rewrites
+cx:noun-sugiru:10	食べすぎた。	!rule:cx:noun-sugiru:10	keep	rewrites
+cx:noun-sugiru:20	夏すぎの話。	!rule:cx:noun-sugiru:20	keep	rewrites
+cx:noun-sugiru:10	昼すぎに来る。	!rule:cx:noun-sugiru:10	keep	rewrites
+cx:noun-sugiru:20	三時すぎに会う。	!rule:cx:noun-sugiru:20	keep	rewrites
+cx:noun-sugiru:10	ホテルをすぎた。	!rule:cx:noun-sugiru:10	keep	rewrites
+cx:noun-sugiru:20	トンネルを過ぎて右。	!rule:cx:noun-sugiru:20	keep	rewrites
+cx:noun-sugiru:10	ピークを過ぎた。	!rule:cx:noun-sugiru:10	keep	rewrites
+cx:noun-sugiru:20	かわいすぎる。	!rule:cx:noun-sugiru:20	keep	rewrites
+cx:noun-sugiru:10	静かすぎる。	!rule:cx:noun-sugiru:10	keep	rewrites
+cx:noun-sugiru:20	シンプルすぎる。	!rule:cx:noun-sugiru:20	keep	rewrites
+cx:noun-sugiru:10	リアルすぎる。	!rule:cx:noun-sugiru:10	keep	rewrites
+cx:noun-sugiru:20	バス停を過ぎた。	!rule:cx:noun-sugiru:20	keep	rewrites
+cx:kai-ga-aru:10	もう食べたかい？	!rule:cx:kai-ga-aru:10	keep	rewrites
+cx:kai-ga-aru:10	元気だったかい。	!rule:cx:kai-ga-aru:10	keep	rewrites
+cx:kai-ga-aru:10	見たかいと聞いた。	!rule:cx:kai-ga-aru:10	keep	rewrites
+cx:kai-ga-aru:10	海がある。	!rule:cx:kai-ga-aru:10	keep	rewrites
+cx:kai-ga-aru:10	貝がある。	!rule:cx:kai-ga-aru:10	keep	rewrites
+cx:kai-ga-aru:10	会があった。	!rule:cx:kai-ga-aru:10	keep	rewrites
+cx:kai-ga-aru:10	わかったかい、みんな。	!rule:cx:kai-ga-aru:10	keep	rewrites
+cx:kai-ga-aru:10	そうだったかい。	!rule:cx:kai-ga-aru:10	keep	rewrites
+cx:kai-ga-aru:10	やりがいがある。	!rule:cx:kai-ga-aru:10	keep	rewrites
+cx:kai-ga-aru:10	生きがいがある。	!rule:cx:kai-ga-aru:10	keep	rewrites
+cx:kai-ga-aru:10	何度見たか忘れた。	!rule:cx:kai-ga-aru:10	keep	rewrites
+cx:kai-ga-aru:10	理解がある。	!rule:cx:kai-ga-aru:10	keep	rewrites
+compose:noun-na-sugiru	経験がなさすぎました。	has:너무 없었습니다.	fix	compose
+compose:noun-na-sugiru	情報がなさ過ぎる。	has:너무 없다.	fix	compose
+compose:noun-na-sugiru	緊張感なさすぎ！	has:너무 없어!	fix	compose
+compose:noun-na-sugiru	季節感がなさすぎる。	has:너무 없다.	fix	compose
+compose:noun-na-sugiru	自信なさそうだ。	lacks:너무	keep	compose
+compose:noun-na-sugiru	時間がない。	lacks:너무	keep	compose
+compose:noun-na-sugiru	大人しすぎる。	lacks:없	keep	compose
+compose:noun-na-sugiru	きれいすぎる。	lacks:없	keep	compose

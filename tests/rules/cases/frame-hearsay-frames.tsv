@@ -1,0 +1,45 @@
+# 규칙: GRM-8260, GRM-8261
+rule	input	expected	kind	layer
+cx:nda-souda:12	この時期は毎年人気なんだそうで。	has:인기라고 해.	fix	rewrites
+cx:nda-souda:44	星を探すのが好きなんだそう。	has:좋아한다고 한다.	fix	rewrites
+cx:nda-souda:46	ここで星を探すのが好きなんだそうです。	has:좋아한다고	fix	rewrites
+cx:nda-souda:46	運転するのが好きなんだそうだ。	has:좋아한다고	fix	rewrites
+cx:nda-souda:10	使い方を覚えるのが決まりなんだそう。	has:결정이라고 한다.	fix	rewrites
+cx:nda-souda:52	家族で食べるのが楽しみなんだそうだ。	has:기다려진다고	fix	rewrites
+cx:nda-souda:20	昔はここも学校だったんだそう。	has:학교였다고 한다.	fix	rewrites
+cx:nda-souda:22	三人とも学生だったんだそうです。	has:학생이었다고 합니다.	fix	rewrites
+cx:nda-souda:30	この粉で膨らむのだそう。	has:오른다고 한다.	fix	rewrites
+cx:nda-souda:30	八十歳で長年の夢へ踏み出したのだそう。	has:내디뎠다고 한다.	fix	rewrites
+cx:nda-souda:32	毎朝お参りに行くんだそうです。	has:간다고	fix	rewrites
+cx:nda-souda:32	誰も住んでいないんだそうだよ。	has:않는다고	fix	rewrites
+cx:nda-souda:42	店の中は静かだったんだそうです。	has:조용했었다고	fix	rewrites
+cx:nda-souda:50	粒の大きさが重要なんだそう。	has:중요하다고 한다.	fix	rewrites
+cx:nda-souda:52	この工程が大切なんだそうです。	has:중요하다고	fix	rewrites
+cx:nado-toshite:20	危険があるなどとして中止を求めています。	has:있다며	fix	rewrites
+cx:nado-toshite:20	書類を捨てたなどとして逮捕されました。	has:버렸다며	fix	rewrites
+cx:nado-toshite:20	格差が広がっているなどとして、議論になった。	has:있다며,	fix	rewrites
+cx:nado-toshite:20	影響は少ないなどとし、続ける方針です。	has:적다며,	fix	rewrites
+cx:nda-souda:10	なんだ、そうだったのか。	!rule:cx:nda-souda:10	keep	rewrites
+cx:nda-souda:12	そうなんだ、そうか。	!rule:cx:nda-souda:12	keep	rewrites
+cx:nda-souda:20	なんだそうか。	!rule:cx:nda-souda:20	keep	rewrites
+cx:nda-souda:22	雨が降りそうだ。	!rule:cx:nda-souda:22	keep	rewrites
+cx:nda-souda:30	彼は来ないそうだ。	!rule:cx:nda-souda:30	keep	rewrites
+cx:nda-souda:32	あそこにあるのそうだよね。	!rule:cx:nda-souda:32	keep	rewrites
+cx:nda-souda:42	なんだ、そういうことか。	!rule:cx:nda-souda:42	keep	rewrites
+cx:nda-souda:44	飲んだそうだ。	!rule:cx:nda-souda:44	keep	rewrites
+cx:nda-souda:46	学んだそうです。	!rule:cx:nda-souda:46	keep	rewrites
+cx:nda-souda:50	もう済んだそうだね。	!rule:cx:nda-souda:50	keep	rewrites
+cx:nda-souda:52	行くんだ、そう決めた。	!rule:cx:nda-souda:52	keep	rewrites
+cx:nda-souda:10	私が行くんだ。そうだろう？	!rule:cx:nda-souda:10	keep	rewrites
+cx:nado-toshite:20	犬などとして飼う。	!rule:cx:nado-toshite:20	keep	rewrites
+cx:nado-toshite:20	主力などとして活躍した。	!rule:cx:nado-toshite:20	keep	rewrites
+cx:nado-toshite:20	燃料などとして使われる。	!rule:cx:nado-toshite:20	keep	rewrites
+cx:nado-toshite:20	危ないなどと言っている。	!rule:cx:nado-toshite:20	keep	rewrites
+cx:nado-toshite:20	無理だなどと思わない。	!rule:cx:nado-toshite:20	keep	rewrites
+cx:nado-toshite:20	そんなことはないなどと笑った。	!rule:cx:nado-toshite:20	keep	rewrites
+cx:nado-toshite:20	薬などとして売られている。	!rule:cx:nado-toshite:20	keep	rewrites
+cx:nado-toshite:20	行くなどと約束した。	!rule:cx:nado-toshite:20	keep	rewrites
+cx:nado-toshite:20	助手などとして働く。	!rule:cx:nado-toshite:20	keep	rewrites
+cx:nado-toshite:20	土産などとして人気だ。	!rule:cx:nado-toshite:20	keep	rewrites
+cx:nado-toshite:20	嘘だなどと叫んだ。	!rule:cx:nado-toshite:20	keep	rewrites
+cx:nado-toshite:20	肥料などとして利用する。	!rule:cx:nado-toshite:20	keep	rewrites
