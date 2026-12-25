@@ -115,6 +115,11 @@ public:
     std::vector<std::string> HonorificOnlyNames();
     // The accepted names of the line that are names only where a cue stands (Name::cued).
     std::vector<std::string> CuedNames(std::string_view line);
+    // The accepted names no dictionary has as a word or a name that are names only where a cue stands (Name::cued) and
+    // that the document writes after a surname twice, or guesses after one (GuessedFullName): ProveGiven takes one the
+    // lines also treat as a person as the name everywhere (spec LEX-8481).
+    std::vector<std::string> CuedGivens();
+    void ProveGiven(const std::string& t);
     // Whether t is accepted only from where a bare name stands with no word row of its own (LayerKanaNames).
     bool LayerSlotName(std::string_view t);
     // Whether t is an accepted name or stands where a name stands in the lines added.
@@ -346,6 +351,7 @@ private:
     std::map<std::string, std::string> commonSurnames_;
     // The Korean guessed for the given names of no dictionary after a surname (GuessedFullName), valid while scoresValid_.
     std::map<std::string, std::string> guessedGivens_;
+    std::set<std::string> provenGivens_;  // ProveGiven
     // The Korean of a kanji name no dictionary has, for a run a cue shows to be a name: the part of two of the dictionaries'
     // full names or more it is, else the readings of its kanji (internal::GuessedName), else the part of one; "" for none.
     std::string UnlistedName(std::string_view t);

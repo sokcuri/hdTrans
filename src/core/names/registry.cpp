@@ -1247,6 +1247,27 @@ std::vector<std::string> Registry::Names() {
     return out;
 }
 
+std::vector<std::string> Registry::CuedGivens() {
+    std::vector<std::string> out;
+    for (const auto& [t, n] : Accepted()) {
+        if (!n.cued || n.hasParts || !AllRunes(t, IsKanji) || RuneCount(t) < 2 || Flags(t).records > 0 || !Flags(t).layerName.empty()) continue;
+        int full = guessedGivens_.contains(t) ? 2 : 0;
+        for (auto it = runs_.begin(); full < 2 && it != runs_.end(); ++it) {
+            const std::string& run = it->first;
+            if (run.size() <= t.size() || !run.ends_with(t)) continue;
+            const std::string x = run.substr(0, run.size() - t.size());
+            if (RuneCount(x) >= 2 && RuneCount(x) <= 3 && (Flags(x).surname || Flags(x).layerSurname)) full += it->second;
+        }
+        if (full >= 2) out.push_back(t);
+    }
+    return out;
+}
+
+void Registry::ProveGiven(const std::string& t) {
+    provenGivens_.insert(t);  // for the next scoring; the present one needs only the mark
+    if (const auto it = scores_.find(t); it != scores_.end()) it->second.cued = false;
+}
+
 std::vector<std::string> Registry::FullNameParts() {
     std::set<std::string> out;
     for (const auto& [t, c] : runs_) {
@@ -1704,7 +1725,7 @@ const std::map<std::string, Name>& Registry::Accepted() {
         g.given = true;
     }
     // A surname and a given name no dictionary has (水野美瑠香), where the document also writes the given name
-    // alone twice, is a full name (spec LEX-8401).
+    // alone twice or the full name three times, is a full name (spec LEX-8401).
     for (const auto& [t, c] : runs_) {
         const auto [x, y] = GuessedFullName(t);
         if (y.empty()) continue;
@@ -1712,7 +1733,7 @@ const std::map<std::string, Name>& Registry::Accepted() {
         // Three uses alone where the dictionaries have the surname as a place only (三浜).
         const int uses = alone == ended_.end() ? 0 : alone->second;
         const bool surname = Flags(x).surname || Flags(x).layerSurname || Flags(x).person;
-        if (uses < (surname ? 2 : 3) || namedOnly(t, c)) continue;
+        if ((uses < (surname ? 2 : 3) && !(surname && c >= 3)) || namedOnly(t, c)) continue;
         SetDivided(t, x, y);
         if (weakPart(y, c, false)) continue;
         guessedGivens_[y] = internal::GuessedGiven(y);
@@ -1852,6 +1873,9 @@ const std::map<std::string, Name>& Registry::Accepted() {
         if (n.score >= need) scores_[t] = n;
     }
     for (const auto& [t, n] : partNames) scores_.emplace(t, n);
+    for (const std::string& t : provenGivens_) {
+        if (const auto it = scores_.find(t); it != scores_.end()) it->second.cued = false;
+    }
     framedOnly_.clear();
     for (const auto& [t, c] : framed_) {
         (void)c;

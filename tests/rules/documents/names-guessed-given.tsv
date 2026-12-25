@@ -1,4 +1,4 @@
-# 규칙: LEX-8401
+# 규칙: LEX-8401 LEX-8481
 rule	input	expected	kind	layer
 names:guessed-given	水野美瑠香さんが来た。\n美瑠香は笑った。\n「待って、美瑠香」	has:미즈노 미루카 씨가	fix	fixed
 names:guessed-given	水野美瑠香が来た。\n美瑠香は笑った。\n「待って、美瑠香」	has:미즈노 미루카가	fix	fixed
@@ -20,3 +20,7 @@ names:parts	田中冬海が来た。\n冬海が荒れる。\n冬海を渡る。	
 names:parts	佐藤心海が来た。\n心海の底。\n心海に沈む。	lacks:코코미의	keep	fixed
 names:parts	佐藤水琴さんが来た。\n水琴の音が響く。	lacks:미코토의	keep	fixed
 names:parts	稜平「はい」\n稜平は店を閉めた。\n稜平くん、待って。	료헤이 「네」\n능평은 가게를 닫았다.\n료헤이 군, 기다려.	fix	fixed
+names:proven-given	水野美瑠香が来た。\n美瑠香は笑った。\n美瑠香が泣いた。\n美瑠香の声だ。\n美瑠香と歩く。	has:미루카의 목소리	fix	fixed
+names:proven-given	水野美瑠香が来た。\n水野美瑠香だ。\n美瑠香の声だ。	lacks:미루카의	keep	fixed
+names:proven-given	水野霊刃が来た。\n霊刃を振るう。\n霊刃が光る。\n霊刃は折れた。\n霊刃、発動！	lacks:레이진	keep	fixed
+names:proven-given	佐藤心海が来た。\n佐藤心海だ。\n心海の底。\n心海は深い。\n心海が光る。\n心海を見る。	lacks:코코미의	keep	fixed

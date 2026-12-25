@@ -254,6 +254,31 @@ bool CompileNames(const dict::Snapshot& snap, const names::List& list, std::uniq
     return packErrors.empty();
 }
 
+namespace {
+
+// Whether the lines write the kanji t alone where a person stands (names::PersonSlotAt) three times or more and in one
+// use of twenty; a call before 、 does not count, where a thing is named too (霊刃、発動; spec LEX-8481).
+bool StandsAsPerson(const dict::Snapshot& snap, std::span<const std::string> lines, const std::string& t) {
+    std::vector<std::pair<std::string, std::size_t>> uses;
+    for (const std::string& raw : lines) {
+        if (raw.find(t) == std::string::npos) continue;
+        const std::string line = names::StripRuby(raw);
+        for (std::size_t at = line.find(t); at != std::string::npos; at = line.find(t, at + t.size())) {
+            if (KanjiBounded(line, at, t.size())) uses.emplace_back(line, at);
+        }
+    }
+    // PersonSlotAt is the costly part: only up to the slots that are enough.
+    const std::size_t need = std::max<std::size_t>(3, (uses.size() + 19) / 20);
+    std::size_t slots = 0;
+    for (const auto& [line, at] : uses) {
+        const std::string_view before = std::string_view(line).substr(0, at), after = std::string_view(line).substr(at + t.size());
+        if (!after.starts_with("、") && names::PersonSlotAt(snap, t, before, after) && ++slots >= need) return true;
+    }
+    return false;
+}
+
+}  // namespace
+
 std::unique_ptr<DocumentContext> BuildDocument(const dict::Snapshot& snap, std::span<const std::string> lines,
                                                bool extraBuiltin, const DocumentNames* names) {
     std::vector<std::string> canonicalLines;
@@ -273,6 +298,9 @@ std::unique_ptr<DocumentContext> BuildDocument(const dict::Snapshot& snap, std::
     doc->registry = std::make_unique<names::Registry>(names != nullptr ? names->registry : doc->data->registry);
     names::Registry& r = *doc->registry;
     for (const std::string& line : lines) r.Add(line);
+    for (const std::string& t : r.CuedGivens()) {
+        if (StandsAsPerson(snap, lines, t)) r.ProveGiven(t);
+    }
 
     doc->registryKey = r.Key();
     bool female = false, maleKin = false, quoted = false;
