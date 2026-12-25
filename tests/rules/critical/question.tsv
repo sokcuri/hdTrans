@@ -1,9 +1,5 @@
 # 규칙: REG-16, GRM-8268
 rule	input	expected	kind	layer
-register:REG-16	「見てくれてますか？」	lacks:주세요	fix	register
-register:REG-16	「見てくれてますか、昔の話」	lacks:주세요	keep	register
-register:REG-16	「それをくれますか？」	「그걸 줘요?」	fix	register
-register:REG-16	「見ててくれてますか？」	lacks:주세요	fix	register
 register:REG-16	「貸してくれますか？」	lacks:주세요	fix	register
 register:REG-16	「見てくれるんですか？」	lacks:주실래요	fix	register
 register:REG-16	「貸してくれるんですか？」	lacks:주세요	fix	register

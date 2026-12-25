@@ -27,7 +27,7 @@ register:REG-16	「僕なんかが行ってもいいんですか？」	has:가�
 register:REG-16	「手伝ってくださいますか？」	「도와 주시겠습니까?」	keep	register
 register:REG-16	「来てくださったんですか？」	「와 주셨습니까?」	keep	register
 register:REG-16	「先生はいらっしゃいますか？」	「선생님은 계십니까?」	keep	register
-register:REG-16	「お菓子をくれますか？」	「과자를 줘요?」	fix	register
+register:REG-16	「お菓子をくれますか？」	lacks:줘요	keep	register
 register:REG-16	「見てくれますか？」	「봐 주시겠어요?」	keep	register
 register:REG-16	「見てくれていますか？」	「봐 주고 있어요?」	keep	register
 register:REG-16	「見てくれましたか？」	「봐 주셨어요?」	keep	register
@@ -37,11 +37,12 @@ register:REG-16	「見てください」	「봐 주세요」	keep	register
 register:REG-16	「貸してくれますか？」	「빌려 주시겠어요?」	fix	register
 register:REG-16	「納得してくれますか？」	「납득해 주시겠어요?」	fix	register
 register:REG-16	「先生が貸してくれますか？」	「선생님이 빌려 주겠어요?」	fix	register
-register:REG-16	「水をくれますか？」	「물을 줘요?」	fix	register
+register:REG-16	「水をくれますか？」	lacks:줘요	keep	register
+register:REG-16	「聞いてくれてますか？」	lacks:줘요	keep	register
 register:REG-16	「見てくれるんですか」	「봐 주는 거예요?」	fix	register
 register:REG-16	「貸してくれるんですか？」	「빌려 주는 거예요?」	fix	register
 register:REG-16	「教えてくれるのですか？」	「가르쳐 주는 거예요?」	fix	register
-register:REG-16	「これをくれるんですか？」	「이걸 줘요?」	fix	register
+register:REG-16	「これをくれるんですか？」	lacks:줘요	keep	register
 register:REG-16	見てくれるんですか？	봐 주는 겁니까?	fix	register
 register:REG-16	見てくれるの？	봐 줄래?	keep	register
 register:REG-16	「戻って来てくれるでしょうか？」	「돌아와 줄까요?」	fix	register

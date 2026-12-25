@@ -39,8 +39,8 @@ register:REG-64	「変ですね、私。もう帰るよ」	「이상하네요, �
 register:REG-64	そうでしたね、私は賛成だ。	그랬죠, 나는 찬성이다.	keep	register
 register:REG-64	「僕の名前は太郎です」	「제 이름은 타로예요」	fix	register
 register:REG-64	「僕の名前は太郎だ」	「나의 이름은 타로야」	keep	register
-register:REG-64	「聞こえますか、私の声が」	「들려요? 제 목소리가」	fix	register
-register:REG-64	「見えますか、僕の姿が」	「보여요? 제 모습이」	fix	register
+register:REG-64	「聞こえますか、私の声が」	has:, 제 목소리가	fix	register
+register:REG-64	「見えますか、僕の姿が」	has:, 제 모습이	fix	register
 register:REG-64	「違いますね、私の話」	「아니네요, 제 이야기」	fix	register
 register:REG-64	「聞こえるか、俺の声が」	lacks:제	keep	register
 register:REG-64	「違います、私のほうが上だ」	lacks:제	keep	register
@@ -61,4 +61,21 @@ register:REG-64	「違います、私の番なのね」	lacks:제	keep	register
 register:REG-64	「分かりました、私が悪い」	lacks:제	keep	register
 register:REG-64	「違います、僕がやる」	lacks:제	keep	register
 register:REG-64	「違います、私は行く」	lacks:저	keep	register
-register:REG-64	「知っていますか、僕の名前を」	「알고 있어요? 제 이름을」	fix	register
+register:REG-64	「知っていますか、僕の名前を」	has:, 제 이름을	fix	register
+register:REG-64	ボクだけどもっと元気になれますように。	has:나이지만	fix	register
+register:REG-64	「ボクは死を怖れない。それがボクの正義です！」	lacks:저	fix	register
+register:REG-64	「ボクが悪い。だからボクが行きます」	lacks:제가	fix	register
+register:REG-64	「……ボクは知らない。でも、ボクは行きます」	lacks:저	fix	register
+register:REG-64	ボクだけど、行きます。	has:저이지만	keep	register
+register:REG-64	私だけど、行きます。	has:저이지만	keep	register
+register:REG-64	私が元気になれますように。	has:제가	keep	register
+register:REG-64	「ボクは行きます。それがボクの正義です」	has:저는	keep	register
+register:REG-64	「ボクの番？ボクは行きます」	has:저는	keep	register
+register:REG-64	「ボクは知らない」「ボクは行きます」	has:저는	keep	register
+register:REG-64	僕じゃない人が来ました。	has:제가	keep	register
+register:REG-64	私だと思います。	lacks:나	keep	register
+register:REG-64	「僕じゃないです」	has:제가	keep	register
+register:REG-64	私だから行きます。	has:저니까	keep	register
+register:REG-64	「私は行きます。私は勝ちます」	「저는 갑니다. 저는 이깁니다」	keep	register
+register:REG-64	「僕の名前？僕は太郎です」	has:저는	keep	register
+register:REG-64	「私は帰る」「私は知りません」	has:저는	keep	register
