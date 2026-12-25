@@ -97,6 +97,18 @@ HD_TEST(engine_document_names) {
     HD_CHECK_EQ(translate("今日はゆきちゃんと遊んだ。", kana.get()), std::string("오늘은 유키짱과 놀았다."));
     HD_CHECK_EQ(translate("しろちゃんと遊ぶ。", kana.get()), std::string("시로짱과 논다."));
 
+    // A row of the layer kana-text stands back for a listed name and for a surface the document shows to be a name.
+    names::List spacedParsed;
+    HD_REQUIRE(names::ParseList("くさ\t쿠사\nひつじ\t히츠지\n", spacedParsed));
+    std::unique_ptr<pipeline::DocumentNames> spaced;
+    HD_REQUIRE(pipeline::CompileNames(*loaded.snapshot, spacedParsed, spaced));
+    HD_CHECK_EQ(translate("くさに いって", spaced.get()), std::string("쿠사에게 말해"));
+    HD_CHECK_EQ(translate("くさを よんで", spaced.get()), std::string("쿠사를 불러"));
+    HD_CHECK_EQ(translate("ひつじを よんで", spaced.get()), std::string("히츠지를 불러"));
+    HD_CHECK_EQ(translate("くさが はえた", nullptr), std::string("풀이 났다"));
+    const std::vector<std::string> labelled = {"くさ「おはよう」", "くさ「またね」", "くさが きた"};
+    HD_CHECK_EQ(internal::TranslateDocument(*loaded.snapshot, *generated, labelled, {}, {}).back(), std::string("쿠사가 왔다"));
+
     HD_CHECK_EQ(translate("睦月は来た。", nullptr), std::string("1월은 왔다."));
     HD_CHECK_EQ(translate("もしもしみみちゃん？", nullptr), std::string("여보세요 귀짱?"));
 

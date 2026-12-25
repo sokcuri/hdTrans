@@ -517,7 +517,7 @@ bool internal::ReadLayer(std::string_view text, FileLayer& layer) {
     if (!line.starts_with("layer=")) return false;
     line.remove_prefix(6);
     constexpr std::string_view kNames[] = {"base", "words", "names", "user", "kana", "readings", "prefilter", "postfilter",
-                                           "pack", "pack-classes", "seg-costs"};
+                                           "pack", "pack-classes", "seg-costs", "kana-text", "kana-fallback"};
     for (std::size_t i = 0; i < std::size(kNames); i++) {
         if (line == kNames[i]) {
             layer = static_cast<FileLayer>(i);
@@ -637,15 +637,16 @@ bool SnapshotLoader::ReadLayers() {
             }
             if (!filter) f.layer = column ? FileLayer::User : FileLayer::Base;
         } else if (!internal::ReadLayer(f.text, f.layer)) {
-            message = "the first line is not #! layer=base|words|names|user|kana|readings|prefilter|postfilter|pack|pack-classes|seg-costs";
+            message = "the first line is not #! layer=base|words|names|user|kana|readings|prefilter|postfilter|pack|pack-classes|seg-costs|kana-text|kana-fallback";
         } else if (f.layer != FileLayer::Base) {
             const bool plainLayer = f.layer == FileLayer::Kana || f.layer == FileLayer::Readings ||
                                     f.layer == FileLayer::PreFilter || f.layer == FileLayer::PostFilter ||
                                     f.layer == FileLayer::Pack || f.layer == FileLayer::PackClasses ||
-                                    f.layer == FileLayer::SegCosts;
+                                    f.layer == FileLayer::SegCosts || f.layer == FileLayer::KanaText ||
+                                    f.layer == FileLayer::KanaFallback;
             const bool column = Column(f);
             if (column && plainLayer)
-                message = "a column file cannot be of the layer kana, readings, prefilter, postfilter, pack, pack-classes or seg-costs";
+                message = "a column file cannot be of the layer kana, readings, prefilter, postfilter, pack, pack-classes, seg-costs, kana-text or kana-fallback";
             if (!column && !plainLayer) message = "a plain file cannot be of the layer words, names or user";
         }
         if (message) {
@@ -665,7 +666,7 @@ bool SnapshotLoader::CompilePlain(const std::vector<std::size_t>& rest) {
     Snapshot& s = *snap;
     bool ok = true;
     userdict::Context builtin{&s.codes_, &s.families_, nullptr};
-    std::vector<UserEntry> endings, phrases, entries, kana;
+    std::vector<UserEntry> endings, phrases, entries, kana, kanaText, kanaFallback;
     for (const std::string_view name : BuiltinNames()) {
         if (OwnBuiltin(name)) continue;
         const std::string data = BuiltinText(name);
@@ -694,9 +695,10 @@ bool SnapshotLoader::CompilePlain(const std::vector<std::size_t>& rest) {
             s.sourceInfo_.push_back({files[i].name, LoadFileKind::Shipped, {}});
             continue;
         }
-        if (files[i].layer == FileLayer::Kana) {
-            std::vector<UserEntry> k = userdict::KanaSpellings(text, s.base_, s.codes_);
-            std::move(k.begin(), k.end(), std::back_inserter(kana));
+        if (files[i].layer == FileLayer::Kana || files[i].layer == FileLayer::KanaText || files[i].layer == FileLayer::KanaFallback) {
+            std::vector<UserEntry> k = userdict::KanaSpellings(text, s.base_, s.codes_, files[i].layer == FileLayer::KanaText);
+            std::vector<UserEntry>& into = files[i].layer == FileLayer::Kana ? kana : files[i].layer == FileLayer::KanaText ? kanaText : kanaFallback;
+            std::move(k.begin(), k.end(), std::back_inserter(into));
             s.sourceInfo_.push_back({files[i].name, LoadFileKind::Shipped, {}});
             continue;
         }
@@ -737,6 +739,8 @@ bool SnapshotLoader::CompilePlain(const std::vector<std::size_t>& rest) {
     for (std::vector<UserEntry>* part : {&kana, &endings, &phrases, &entries}) {
         std::move(part->begin(), part->end(), std::back_inserter(textView));
     }
+    if (!kanaText.empty()) s.kanaText_ = std::make_unique<const UserText>(std::move(kanaText));
+    if (!kanaFallback.empty()) s.kanaFallback_ = std::make_unique<const UserText>(std::move(kanaFallback));
     s.rawPlain_ = std::make_unique<const UserText>(std::move(rawView));
     s.textPlain_ = std::make_unique<const UserText>(std::move(textView));
 

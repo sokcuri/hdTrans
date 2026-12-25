@@ -1002,6 +1002,7 @@ struct LineSpeech {
     bool setPhrase = false;
     bool oldSelf = false;
     bool taste = false;
+    bool kanaText = false;
     output::QuoteState quotes;
     std::vector<std::uint8_t> styles;
 };
@@ -1291,6 +1292,7 @@ void TranslateChunk(const dict::Snapshot& snap, const dict::LookupContext& looku
     settings.setLine = speech.setPhrase;
     settings.oldSelfLine = speech.oldSelf;
     settings.tasteLine = speech.taste;
+    settings.kanaText = speech.kanaText;
     settings.narrated = speech.narrated;
     word::Analyze(s.tokens, snap, lookup, settings, s.arena, analysis);
     if (observer.analysis) observer.analysis(observer.context, index, s.tokens, analysis);
@@ -1443,6 +1445,7 @@ std::string TranslateBody(const dict::Snapshot& snap, pipeline::DocumentContext&
         speech.setPhrase = word::LineHolds(facts.text, dict::ClassMembers(HDTRANS_CLASS("speech.set-cue")), {});
         speech.politeAnswer = word::LineHolds(facts.text, dict::ClassMembers(HDTRANS_CLASS("speech.polite-answer")), {});
         speech.taste = word::LineHolds(facts.text, dict::ClassMembers(HDTRANS_CLASS("word.taste-cue")), {});
+        speech.kanaText = word::KanaTextLine(facts.text);
         speech.oldSelf = word::LineHolds(body, dict::ClassMembers(HDTRANS_CLASS("speech.old-self-cue")),
                                          dict::ClassMembers(HDTRANS_CLASS("speech.old-self-lookalike")));
         speech.narrated = ctx.narrated;

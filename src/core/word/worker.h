@@ -49,6 +49,7 @@ struct SegEdge;
 struct SegRunMemo;
 struct SegTokenPaths;
 struct SegWindow;
+struct KanaTextPhrase;
 
 class Worker {
 public:
@@ -134,6 +135,16 @@ public:
     const char* kanaAfterAt = nullptr;
     // Whether KanaAfterWord held during the lookup DoLookup makes (the word before changed what it read).
     mutable bool kanaAfterHeld_ = false;
+    // The rows of the layer kana-fallback that this reading may use, each where the reading without them left a defect:
+    // the token and the text from the key to its end (FallbackKeys; spec LEX-8371).
+    struct KanaLicense {
+        int token = 0;
+        std::string rest;
+        const dict::UserEntry* row = nullptr;
+    };
+    std::vector<KanaLicense> kanaLicenses;
+    // Whether a word of the token before runs into token, with no space between them (デレデレ|すな, 11|がつの).
+    bool JoinsBefore(int token) const;
     // The candidates of the last general lookup that the word before did not change, by its query, token and surface:
     // LatticeKana reads the rows at the search's own cursor from them instead of looking the same text up again.
     struct GeneralLookup {
@@ -268,6 +279,8 @@ private:
     // The lattice of the katakana run LatticeKatakana reads (one at a time).
     const SegWindow& SegWindowFor(std::string_view s, int start, int end, int token);
     std::shared_ptr<SegWindow> segWindow_;
+    // The phrase LatticeKanaText read last.
+    std::shared_ptr<KanaTextPhrase> kanaPhrase_;
     // At the start of a katakana run: the run read whole by its sound first, where the lattice says so.
     Record* LatticeKatakana(Record* records, std::string_view full, int cursor, int token);
     // Inside a kanji run: the first word of the lattice's path first, where the lattice says so.
@@ -275,6 +288,11 @@ private:
     Record* SurnameBeforeTitle(Record* records, std::string_view run);
     // Inside a hiragana stretch: the first word of the lattice's path first, where the search breaks a kana word.
     Record* LatticeKana(Record* records, std::string_view full, int cursor, int token, const Item* parent);
+    // The rows of the layer kana-text whose key text starts with; none where a name of the document that is as long
+    // starts there too (spec LEX-8372).
+    std::vector<const dict::UserEntry*> KanaTextAt(std::string_view text) const;
+    // In a line written in kana (Settings::kanaText): the first word of the cheapest path to the end of the phrase first.
+    Record* LatticeKanaText(Record* records, std::string_view full, int cursor, int token, const Item* parent);
     // The spans of the current token whose record LatticeKatakana or LatticeKanji put first; SegReport says
     // "lattice" where the search's path keeps one of them as a word.
     std::vector<std::pair<int, int>> segDecided_;

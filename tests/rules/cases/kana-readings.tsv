@@ -1,0 +1,65 @@
+# 규칙: LEX-8371
+rule	input	expected	kind	layer
+lookup:kana-readings	このうごきが 大事だ	has:움직임이	fix	lookup
+lookup:kana-readings	たすきを受け取った	has:어깨띠를	fix	lookup
+lookup:kana-readings	どんな ほうほうで行く？	has:방법으로	fix	lookup
+lookup:kana-readings	たいようの光	has:태양의	fix	lookup
+lookup:kana-readings	たいちょう！	has:대장	fix	lookup
+lookup:kana-readings	あっ ながれぼしだ。	has:유성이다	fix	lookup
+lookup:kana-readings	きょうは かようびだ	has:화요일	fix	lookup
+lookup:kana-readings	あんないしてもらえますか？	has:안내	fix	lookup
+lookup:kana-readings	この たまごやき、おいしい	has:계란말이	fix	lookup
+lookup:kana-readings	はやおきして走る	has:일찍 일어나	fix	lookup
+lookup:kana-readings	ゆうびんしゃが来た	has:우편차가	fix	lookup
+lookup:kana-readings	よういするよ	has:준비할게	fix	lookup
+lookup:kana-readings	いいんですか？	lacks:위원	keep	lookup
+lookup:kana-readings	いいんじゃないか	lacks:위원	keep	lookup
+lookup:kana-readings	なにしてんの	lacks:시점	keep	lookup
+lookup:kana-readings	もうそうですね	lacks:망상	keep	lookup
+lookup:kana-readings	泣かないように	lacks:내용	keep	lookup
+lookup:kana-readings	もう はじめたいし	lacks:대사	keep	lookup
+lookup:kana-readings	止めてちょうだい	lacks:수첩	keep	lookup
+lookup:kana-readings	見てほしい	has:봐	keep	lookup
+lookup:kana-readings	彼に言わないようだ	lacks:내용	keep	lookup
+lookup:kana-readings	よそうと思う	lacks:예상	keep	lookup
+lookup:kana-readings	名前をよぼうとした	lacks:예방	keep	lookup
+lookup:kana-readings	解いてきものを洗う	lacks:기모노	keep	lookup
+lookup:kana-readings	席に着いてはいない	lacks:수배	keep	lookup
+lookup:kana-readings	そうことわった	lacks:창고	keep	lookup
+lookup:kana-readings	着替えに いってんの？	lacks:일점	keep	lookup
+lookup:kana-readings	こうかな？	lacks:효과	keep	lookup
+lookup:kana-readings	楽しみたいようだ	lacks:태양	keep	lookup
+lookup:kana-readings	彼は若いんだ	lacks:위원	keep	lookup
+lookup:kana-readings	はいください	has:네 주세요	keep	lookup
+lookup:kana-readings	お茶をはいください	lacks:하이쿠	keep	lookup
+lookup:kana-readings	ねどこまで 行くの	lacks:잠자리	keep	lookup
+lookup:kana-readings	型をねどこまで	lacks:잠자리	keep	lookup
+lookup:kana-readings	もうとうに過ぎた	has:벌써	keep	lookup
+lookup:kana-readings	いっしょにすもうと言った	has:살자고	keep	lookup
+lookup:kana-readings	だめだめです	has:안 됩니다	keep	lookup
+lookup:kana-readings	だめだめだね	has:안 되네	keep	lookup
+lookup:kana-readings	きんこーん、チャイムだ	lacks:금고	keep	lookup
+lookup:kana-readings	ニャーちゅうと 鳴く	lacks:도중	keep	lookup
+lookup:kana-readings	それが私のしめいだ	lacks:지명	keep	lookup
+lookup:kana-readings	ちゅうしゃがこわい	lacks:주사	keep	lookup
+lookup:kana-readings	とうなんの風	lacks:도난	keep	lookup
+lookup:kana-readings	どうじょうをやぶる	lacks:동정	keep	lookup
+lookup:kana-readings	えんぎがいいですね	lacks:연기	keep	lookup
+lookup:kana-readings	取り出す ひとつひとつに	has:하나 하나에	keep	lookup
+lookup:kana-readings	きょうあすは 晴れ	has:오늘 내일	keep	lookup
+lookup:kana-readings	こころを ひょうげんしてんだ	has:표현하는	fix	lookup
+lookup:kana-readings	背中をおすまいと決めた	has:누르지 않으려고	keep	lookup
+lookup:kana-readings	絶対にボタンをおすまいと思った	has:누르지 않으려고	keep	lookup
+lookup:kana-readings	そらげんきにしてた？	has:건강하게	keep	lookup
+lookup:kana-readings	そらげんきでね	lacks:허세	keep	lookup
+lookup:kana-readings	かそくどてきとうだね	has:가속도 적당	keep	lookup
+lookup:kana-readings	それですしょうゆを取って	has:그것입니다 간장을	keep	lookup
+lookup:kana-readings	それですしょうゆをかけた	has:그것입니다 간장을	keep	lookup
+lookup:kana-readings	おつかれはてて眠った	has:지쳐버려	keep	lookup
+lookup:kana-readings	そつぎょうごめんね	has:졸업 미안해	keep	lookup
+lookup:kana-readings	たいほから18年	has:체포로부터	fix	lookup
+lookup:kana-readings	あたらしい たいよう	has:태양	fix	lookup
+lookup:kana-readings	へやに よういしてください	has:준비해	fix	lookup
+lookup:kana-readings	このたすきじゃ駄目だ	has:어깨띠	fix	lookup
+lookup:kana-readings	彼はずのうめいせきなんです	has:두뇌 명석	fix	lookup
+lookup:kana-readings	前をみずてっぽうを撃った	has:물총	fix	lookup

@@ -31,7 +31,7 @@
 //     base words (userdict::KanaSpellings), of the layers prefilter and postfilter
 //     filter rows (filter.h), and the base files plain dictionaries (userdict::Parse),
 //     numbered in order from 0; a plain line that does not compile fails the load. The
-//     layers kana, readings, prefilter, postfilter and seg-costs are for plain files only, the
+//     layers kana, kana-text, kana-fallback, readings, prefilter, postfilter and seg-costs are for plain files only, the
 //     others but base for column files only.
 //   - The user dictionary file, when given and present, loads after the folders.
 //     Its dictionary header, if any, is "#! layer=user": as a column file it joins
@@ -47,6 +47,10 @@
 //     after the sense table, so a folder without them numbers the marker families as before.
 //   - The plain file of the layer seg-costs holds the edge costs of the segmentation
 //     lattice (seg_costs.h); without it the lattice is off.
+//   - Plain files of the layer kana-text hold kana spellings like those of the layer kana that
+//     are read only in a line written in kana (Snapshot::KanaText).
+//   - Plain files of the layer kana-fallback hold kana spellings that are read only where the
+//     other rows leave a defect (Snapshot::KanaFallback).
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -81,7 +85,7 @@ namespace internal {
 class SnapshotFile;
 }
 
-enum class FileLayer : uint8_t { Base, Words, Names, User, Kana, Readings, PreFilter, PostFilter, Pack, PackClasses, SegCosts };
+enum class FileLayer : uint8_t { Base, Words, Names, User, Kana, Readings, PreFilter, PostFilter, Pack, PackClasses, SegCosts, KanaText, KanaFallback };
 
 // A *.tsv file of a dictionary folder.
 struct File {
@@ -291,6 +295,10 @@ public:
     // The plain entries of the text path: the kana spellings, the builtin endings,
     // phrases and patterns, then the entries of the plain dictionaries.
     const UserText& TextPlain(bool extra = false) const { return *(extra ? textExtraPlain_ : textPlain_); }
+    // The kana spellings read only in a line written in kana, or null for none. No other lookup returns them.
+    const UserText* KanaText() const { return kanaText_.get(); }
+    // The kana spellings read only over a defect of the reading without them (word::Analyze), or null for none.
+    const UserText* KanaFallback() const { return kanaFallback_.get(); }
     // The shared dictionary data used to build document contexts.
     const pipeline::DocumentData& DocumentData() const;
     // The builtin sense table.
@@ -425,7 +433,7 @@ private:
     std::vector<std::string> ruleBodies_;
     userdict::Families families_;
     mutable output::Families outputFamilies_;
-    std::unique_ptr<const UserText> rawPlain_, textPlain_, rawExtraPlain_, textExtraPlain_;
+    std::unique_ptr<const UserText> rawPlain_, textPlain_, rawExtraPlain_, textExtraPlain_, kanaText_, kanaFallback_;
     userdict::SenseTable senses_;
     PackTable packs_;
     SegCosts segCosts_;

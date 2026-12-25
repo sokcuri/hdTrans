@@ -511,7 +511,7 @@ std::unique_ptr<DocumentContext> BuildDocument(const dict::Snapshot& snap, std::
     if (names != nullptr) {
         for (dict::UserEntry& e : userdict::Parse(names->rows, -1, ctx).entries) doc->extra.push_back(std::move(e));
         for (dict::UserEntry& e : doc->extra) {
-            if (names->keys.contains(e.key)) e.file = kListedFile;
+            if (names->keys.contains(e.key)) e.file = dict::kListedFile;
         }
         doc->key += names->key;
     }
@@ -1176,7 +1176,7 @@ LineLookup LookupOf(DocumentContext& doc, const LineFacts& facts) {
                    std::binary_search(honorificOnly.begin(), honorificOnly.end(), k);
         };
         for (const dict::UserEntry& e : doc.extra) {
-            if ((e.file == kListedFile || !doc.data->dictKeys.contains(e.key) || hon(e.key)) &&
+            if ((e.file == dict::kListedFile || !doc.data->dictKeys.contains(e.key) || hon(e.key)) &&
                 !std::binary_search(facts.skip.begin(), facts.skip.end(), e.key)) entries.push_back(e);
         }
         DocumentContext::CachedLookup cached;

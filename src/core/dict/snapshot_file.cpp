@@ -958,7 +958,8 @@ public:
                 (layer != static_cast<unsigned>(FileLayer::Base) && layer != static_cast<unsigned>(FileLayer::Kana) &&
                  layer != static_cast<unsigned>(FileLayer::Readings) && layer != static_cast<unsigned>(FileLayer::PreFilter) &&
                  layer != static_cast<unsigned>(FileLayer::PostFilter) && layer != static_cast<unsigned>(FileLayer::Pack) &&
-                 layer != static_cast<unsigned>(FileLayer::PackClasses) && layer != static_cast<unsigned>(FileLayer::SegCosts)) ||
+                 layer != static_cast<unsigned>(FileLayer::PackClasses) && layer != static_cast<unsigned>(FileLayer::SegCosts) &&
+                 layer != static_cast<unsigned>(FileLayer::KanaText) && layer != static_cast<unsigned>(FileLayer::KanaFallback)) ||
                 !ReadLayer(f.text, actualLayer) || static_cast<unsigned>(actualLayer) != layer) { Fail(); return false; }
             f.layer = actualLayer;
             f.name = RestoredSourcePath(folders, static_cast<std::size_t>(f.folder), name);

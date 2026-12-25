@@ -94,6 +94,8 @@
 //= aux.head-through	Surfaces of the auxiliaries written right after a stem through which the predicate still modifies the noun after them (甘すぎるケーキ 너무 단 케이크, 高すぎる本; spec LEX-7151).
 //= aux.te-through	Surfaces of the auxiliaries after a て form through which the predicate still modifies the noun after them (伸びてくる指先 뻗어 오는 손끝, 伸びている指).
 //= aux.te-kana-stem	Kana stems of the auxiliary verbs that follow a て form: いく, みる, くる, しまう.
+//= aux.stem-only	The auxiliary たい, which follows a verb stem alone: with no word or a particle before it, it is a piece of another word (たい|ほから; spec LEX-8371).
+aux.stem-only	たい
 //= aux.te-start	Starts of the auxiliaries that follow a て form (ている, てしまう, てほしい, ていただく).
 //= casual.ikanai-after	The particles, phrases and adverbs of going well after which a kana いか with the casual negative ねえ or ん is the negative of いく, it won't do (そうはいかねえ, わけにはいかん, うまくいかねえ), not the かねる of いいかねえ nor the ダメ of それはいかん.
 //= casual.nna-word	Words that end in んな and are no prohibition spelled with ん (ごめんな is no ごめるな).
@@ -15623,6 +15625,30 @@ name.person-question	どちら様
 name.person-question	どちらさま
 //= honorific.and-word	An honorific with と after it that spells another word, so that と after the honorific is no particle there (だからちゃんと; not わたるさんと会った; spec LEX-6300).
 honorific.and-word	ちゃんと
+//= particle.after-one-kana-noun	Case particles after which one kana of the layer kana-text at the start of a phrase is a noun, in a line written in kana (てを ふる, めが まわる; not ては, ても; spec LEX-8372).
+particle.after-one-kana-noun	を
+particle.after-one-kana-noun	が
+particle.after-one-kana-noun	に
+particle.after-one-kana-noun	の
+particle.after-one-kana-noun	で
+//= particle.before-kana-text	Particles after which a kana spelling of the layer kana-text starts inside a phrase, in a line written in kana (ピアノのおとを, ひかりとおと). A noun after another particle starts a phrase of its own, after a space (にほんはつの is はつ, no つの; spec LEX-8372).
+particle.before-kana-text	の
+particle.before-kana-text	と
+//= particle.kana-text-verb-head	Particles that a verb row holds at its head, so that it stands right after a noun of the layer kana-text (おとがある, もじになる; spec LEX-8372).
+particle.kana-text-verb-head	が
+particle.kana-text-verb-head	に
+particle.kana-text-verb-head	を
+particle.kana-text-verb-head	は
+particle.kana-text-verb-head	も
+//= word.over-kana-text	Kana words that start with a kana spelling of the layer kana-text and are not that word (おとおり ください is no おと), and names made of one and an honorific (おとちゃん; spec LEX-8372).
+word.over-kana-text	おとおり
+word.over-kana-text	おととと
+word.over-kana-text	おとなり
+word.over-kana-text	おとがめ
+word.over-kana-text	おとちゃん
+word.over-kana-text	おとくん
+word.over-kana-text	おとさま
+word.over-kana-text	たねさま
 //= particle.kana-word-after	Particles of two kana or more after which a word spelled in kana starts as its own word, where the kana before them is no particle of kKanaBefore (口からもんくを, 持ちながられいせいな; spec LEX-6801): not なんか or だい, which are as often words of their own.
 particle.kana-word-after	から
 particle.kana-word-after	まで
