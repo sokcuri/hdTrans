@@ -1153,7 +1153,7 @@ bool OldCopulaJato(std::string_view s, size_t pos, Match& m) {
 }
 
 // The Kansai そや and せや (そうだ; spec LEX-5997) where a clause starts, before な, ね, から, ねん, ろ, で, a mark or the end (そやけど stays for its own row) (そやな 그렇지,
-// そやから 그러니까, そやねん 그렇다니까, そやろ 그렇지): そうだ, だから for そやから, そうなんだ for そやねん, そうだろ for そやろ;
+// そやから 그러니까, そやねん 맞아, そやろ 그렇지): そうだ, だから for そやから, そうなんだよ for そやねん, そうだろ for そやろ;
 // with そら or そりゃ before it, そりゃ and the same (そらそやろ そりゃそうだろ).
 bool KansaiSoya(std::string_view s, size_t pos, Match& m) {
     if (pos > 0 && !In(LastRune(s.substr(0, pos)).cp, U"「『（(　 、，,。！？!?…‥―─～）)》≫＞") && !s.substr(0, pos).ends_with("ああ")) {
@@ -1208,8 +1208,11 @@ bool KansaiSoya(std::string_view s, size_t pos, Match& m) {
         return true;
     }
     if (after.starts_with("ねん")) {
-        m.group[1] = "そうなんだ";
         m.end = p + std::string_view("ねん").size();
+        // Where the sentence ends it asserts, そうなんだよ, and is not the そうなんだ of one who hears it (せやねん 맞아).
+        const std::string_view rest = after.substr(std::string_view("ねん").size());
+        const bool ends = rest.empty() || In(At(rest, 0).cp, U"。、！？!?…‥―～〜ー」』）)♪ 　");
+        m.group[1] = ends || rest.starts_with("て") ? "そうなんだよ" : "そうなんだ";
         return true;
     }
     // そやろ ends the sentence or goes on with a particle: そうだろ (そやろ？ 그렇지?, そらそやろ).
@@ -2204,6 +2207,8 @@ std::string SpokenForms(std::string_view in, bool exclamationNa, bool dialectFor
             if (runs.verb != nullptr && m.group[1] != "する") {
                 // group 1 is the last kana of the verb, at the start of the match
                 const std::string_view verb = source.substr(0, m.begin + m.group[1].size());
+                // What one can do is not forbidden: いけるんじゃない says it seems to work.
+                if (dict::EndsWithMember(HDTRANS_CLASS("verb.can-do"), verb) > 0) return Group1Plus(m, "んじゃないの");
                 const std::string_view stem = verb.substr(0, m.begin);
                 const bool teru = m.group[1] == "る" && (stem.ends_with("て") || stem.ends_with("で") ||
                                                          stem.ends_with("てい") || stem.ends_with("でい"));

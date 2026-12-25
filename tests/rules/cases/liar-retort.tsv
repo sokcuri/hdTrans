@@ -1,0 +1,4 @@
+# 규칙: LEX-8331
+rule	input	expected	kind	layer
+cx:liar-quote:10	嘘つけと言った	거짓말하지 말라고 말했다	fix	rewrites
+cx:liar-quote:10	嘘をつけと言った	거짓말하라고 했다	keep	rewrites

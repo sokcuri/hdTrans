@@ -1,14 +1,14 @@
 # 규칙: GRM-8205
 rule	input	expected	kind	layer
-cx:wake-de:10	忙しくなるわけで、何かしら目標がないと続かない。	has:바빠지는 셈이라,	fix	rewrites
-cx:wake-de:10	最悪、ストーカーと思われる可能性もあるわけで……	has:있는 셈이라	fix	rewrites
-cx:wake-de:10	「というわけで、花火は却下」	lacks:셈이라	keep	rewrites
+cx:wake-de:10	忙しくなるわけで、何かしら目標がないと続かない。	has:바빠지는 거라,	fix	rewrites
+cx:wake-de:10	最悪、ストーカーと思われる可能性もあるわけで……	has:있는 거라	fix	rewrites
+cx:wake-de:10	「というわけで、花火は却下」	lacks:거라	keep	rewrites
 cx:wake-de:10	行くわけではない。	lacks:셈	keep	rewrites
 cx:wake-de:10	行くわけです。	lacks:셈	keep	rewrites
-cx:wake-de:20	疲労困憊するのも当然なわけで……	has:당연한 셈이라	fix	rewrites
-cx:wake-de:20	廃部は決めていたわけで……	has:있던 셈이라	fix	rewrites
+cx:wake-de:20	疲労困憊するのも当然なわけで……	has:당연한 거라	fix	rewrites
+cx:wake-de:20	廃部は決めていたわけで……	has:있던 거라	fix	rewrites
 cx:wake-de:20	深いわけで困る。	lacks:셈	keep	rewrites
-cx:wake-de:30	佐藤さんはやってるわけで……	has:하고 있는 셈이라	fix	rewrites
+cx:wake-de:30	佐藤さんはやってるわけで……	has:하고 있는 거라	fix	rewrites
 cx:wake-de:15	くだらないわけで、二人は別れた。	has:시시한 이유로	fix	rewrites
 cx:wake-de:15	つまらないわけで、二人は別れた。	has:시시한 이유로	fix	rewrites
 cx:wake-de:15	些細なわけで、二人は別れた。	has:사소한 이유로	fix	rewrites
@@ -16,9 +16,9 @@ cx:wake-de:15	悲しいわけで、彼は町を去った。	has:슬픈 이유로
 cx:wake-de:15	やむを得ないわけで、欠席した。	has:어쩔 수 없는 이유로	fix	rewrites
 cx:wake-de:15	特別なわけで、彼は選ばれた。	has:특별한 이유로	fix	rewrites
 cx:wake-de:15	「深いわけで、言えない」	has:깊은 이유로	fix	rewrites
-cx:wake-de:15	事情が複雑なわけで、困る。	has:셈이라	keep	rewrites
-cx:wake-de:20	リスクも高いわけで、やめた。	has:높은 셈이라	fix	rewrites
-cx:wake-de:20	心意気を無にできなかったわけで……	has:셈이라	fix	rewrites
+cx:wake-de:15	事情が複雑なわけで、困る。	has:거라	keep	rewrites
+cx:wake-de:20	リスクも高いわけで、やめた。	has:높은 거라	fix	rewrites
+cx:wake-de:20	心意気を無にできなかったわけで……	has:거라	fix	rewrites
 cx:wake-de:20	同じわけで、欠席した。	has:같은 이유로	keep	rewrites
 cx:wake-de:20	ひょんなわけで、二人は出会った。	has:이유로	keep	rewrites
 cx:wake-de:30	そういうわけで、よろしく。	has:그런 이유로	keep	rewrites

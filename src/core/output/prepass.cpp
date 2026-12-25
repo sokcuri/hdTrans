@@ -212,9 +212,10 @@ bool Blank(std::string_view s) {
 
 // An item that no dictionary word reads its text as: its surface is the text, and the
 // text is one kana or none of its entries holds Hangul. A word a collocation row read is read
-// even when the row leaves it empty (ホーマーを打つ 홈런을 치다).
+// even when the row leaves it empty (ホーマーを打つ 홈런을 치다), and so is one whose Korean a rewrite moved to another word
+// (プレーさせてもらった 플레이했다).
 bool Unread(const ResolvedItem& it, std::string_view text) {
-    if (it.surface != text || it.packed) return false;
+    if (it.surface != text || it.packed || (it.reread && WordStartKatakana(text::DecodeRune(text).cp))) return false;
     if (text::RuneCount(text) == 1) return true;
     if (internal::HasSyllable(it.first.text)) return false;
     if (it.selected > 0 && internal::HasSyllable(it.entry.text)) return false;

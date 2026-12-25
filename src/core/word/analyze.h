@@ -105,6 +105,8 @@ struct Settings {
     // with no cue at all (bare), and the line answers with no polite はい or いいえ.
     bool casualCue = false;
     std::span<const LineLevel> quoteLevels;
+    // Text path: a space parts the chunk from more of its line, read by the construction feature before-blank.
+    bool blankAhead = false;
     // Text path: the line uses the tic ぽい (PoiTicLine).
     bool poiTic = false;
     // Text path: the line speaks humbly to a superior, or threatens or commands an inferior

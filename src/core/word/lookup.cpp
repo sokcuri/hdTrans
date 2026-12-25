@@ -1696,7 +1696,7 @@ bool Worker::EndingApplies(const Entry& e, std::string_view rest, int token) con
 // An ending in か before ら gives its か to the particle から (疲れただろうから: だろう + から,
 // いいでしょうから, 渡してるんですから), and one in もので or わけで gives its で to the copula after it
 // (CopulaAfterNominal).
-bool Worker::CutsWord(std::string_view before, std::string_view ending, std::string_view after, int start) const {
+bool Worker::CutsWord(std::string_view before, std::string_view ending, std::string_view after, int start, bool shortStem) const {
     if (!settings.text) return false;
     if (!settings.lineBreaks.empty() && current >= 0 && current < TokenCount()) {
         const std::string_view own = Tok(current).text;
@@ -1736,23 +1736,46 @@ bool Worker::CutsWord(std::string_view before, std::string_view ending, std::str
     // An ending in けども or とも gives its も, and one in と its と, to an adverb that starts with it and
     // reaches further than the words after the ending do (分からないけどもう一度: けど + もう一度, けどもしかしたら,
     // 笑われるともはや: 笑われると + もはや, 分からないとても: 分からない + とても, とにかく; not けども + うん).
-    const auto givesToAdverb = [&](std::string_view kana) {
+    const auto givesToAdverb = [&](std::string_view kana, std::size_t shortest, std::size_t beyond) {
         if (after.empty()) return false;
         const std::string_view rest = after.substr(0, std::min<std::size_t>(after.size(), 24));
-        std::size_t word = 0;
-        for (const dict::Candidate& c : snapshot.GetWordInfo(rest, dict::LookupMode::General, lookupContext).list) {
-            if (c.user == nullptr || !c.user->nameLayer) word = std::max(word, text::RuneCount(c.source));
-        }
         std::string query(kana);
         query += rest;
+        std::size_t adverb = 0;
         for (const dict::Candidate& c : snapshot.GetWordInfo(query, dict::LookupMode::General, lookupContext).list) {
             const std::string_view part = c.codes != nullptr ? std::string_view(c.codes->partText) : std::string_view();
-            const std::size_t n = text::RuneCount(c.source);
-            if ((c.user == nullptr || !c.user->nameLayer) && At(part, 0) == 'E' && n >= 2 && n >= word + 1) return true;
+            if ((c.user == nullptr || !c.user->nameLayer) && (At(part, 0) == 'E' || (beyond > 1 && part.starts_with("F31")))) {
+                adverb = std::max(adverb, text::RuneCount(c.source));
+            }
         }
-        return false;
+        if (adverb < shortest) return false;
+        for (const dict::Candidate& c : snapshot.GetWordInfo(rest, dict::LookupMode::General, lookupContext).list) {
+            if ((c.user == nullptr || !c.user->nameLayer) && adverb < text::RuneCount(c.source) + beyond) return false;
+        }
+        return adverb >= beyond;
     };
-    if ((ending.ends_with("けども") || ending.ends_with("とも")) && givesToAdverb("も")) return true;
+    if ((ending.ends_with("けども") || ending.ends_with("とも")) && givesToAdverb("も", 2, 1)) return true;
+    // A て form in ては gives its は to the answer はい before a mark or the end of the text (持っていただいてはい、どうぞ).
+    if (ending.ends_with("は") && after.starts_with("い")) {
+        const std::string te = std::string(before) + std::string(ending);
+        const std::string_view rest = after.substr(std::string_view("い").size());
+        const char32_t next = rest.empty() ? U'。' : text::DecodeRune(rest).cp;
+        if ((te.ends_with("ては") || te.ends_with("では")) && !te.ends_with("ではでは") &&
+            std::u32string_view(U"。、，,！？!?…♪　 ").find(next) != std::u32string_view::npos) {
+            return true;
+        }
+    }
+    // So does a て form in ても or てた its も or た, to an adverb of three kana or more that reaches further by two
+    // (使っていただいてもちろん: いただいて + もちろん, 食べてたくさん寝た: 食べて + たくさん; not 食べてもし, 見てたぶん).
+    // A stem of one kana (shortStem) is as easily another word (撮ってよってたまに: よ + って).
+    if (!shortStem && !after.empty()) {
+        for (const std::string_view kana : {"も", "た"}) {
+            if (!ending.ends_with(kana)) continue;
+            const std::string_view rest = ending.substr(0, ending.size() - kana.size());
+            const std::string_view te = rest.empty() ? before : rest;
+            if ((te.ends_with("て") || te.ends_with("で")) && givesToAdverb(kana, 3, 2)) return true;
+        }
+    }
     // An ending in ての or での (来ての) gives its の to a verb or an adverb that starts with it and reaches further than the
     // words after the ending do (倒れてのたうち回った: 倒れて + のたうち回った, 走ってのぞいた: のぞく; spec GRM-4002).
     const std::string teNo = std::string(before) + std::string(ending);
@@ -1791,11 +1814,11 @@ bool Worker::CutsWord(std::string_view before, std::string_view ending, std::str
         }
     }
     // An ending in か gives it to かなり (してしまうかなり: してしまう + かなり).
-    if (ending.ends_with("か") && after.starts_with("なり") && givesToAdverb("か")) return true;
+    if (ending.ends_with("か") && after.starts_with("なり") && givesToAdverb("か", 2, 1)) return true;
     static constexpr std::string_view kToAdverbRests[] = {"ても", "っても", "もかく", "にかく"};
     if (ending.ends_with("と") &&
         std::any_of(std::begin(kToAdverbRests), std::end(kToAdverbRests), [&](std::string_view r) { return after.starts_with(r); }) &&
-        givesToAdverb("と")) {
+        givesToAdverb("と", 2, 1)) {
         return true;
     }
     if (ending.ends_with("です") && !after.empty()) {

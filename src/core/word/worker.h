@@ -248,7 +248,7 @@ public:
     // no ending before the break for a text no longer than that word (燃えていると / この: と before こ; 面白くて /
     // はまりました).
     std::size_t LineWordAt(std::string_view text, bool content = false) const;
-    bool CutsWord(std::string_view before, std::string_view ending, std::string_view after, int start) const;
+    bool CutsWord(std::string_view before, std::string_view ending, std::string_view after, int start, bool shortStem = false) const;
     bool WordAfterAdnominal(std::string_view after) const;
     uint8_t Register(const dict::UserEntry& u) const;
     Record* CreateSyntheticRecord(int token, std::string_view source, bool emptyTarget);

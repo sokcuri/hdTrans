@@ -1,0 +1,5 @@
+# 규칙: GRM-8291
+rule	input	expected	kind	layer
+cx:wo-hajime:5	弟をはじめとした、家族みんな	남동생을 비롯한, 가족 모두	fix	rewrites
+cx:wo-hajime:5	東京をはじめとした都市	도쿄를 비롯한 도시	fix	rewrites
+cx:wo-hajime:5	旅をはじめとしたい	여행을 시작으로 하고 싶다	keep	rewrites

@@ -1,0 +1,24 @@
+# 규칙: GRM-8292
+rule	input	expected	kind	layer
+cx:appear-leave:10	番組に出させてもらって、緊張した	프로그램에 나가, 긴장했다	fix	rewrites
+cx:appear-leave:10	番組に出させてもらって	프로그램에 나가서	fix	rewrites
+cx:appear-leave:10	荷物を外に出させてもらって	짐을 밖에 내게 해 줘	keep	rewrites
+cx:appear-leave:20	番組に出させてもらった	프로그램에 나갔다	fix	rewrites
+cx:appear-leave:20	お金を出させてもらった	돈을 냈다	keep	rewrites
+cx:appear-leave:30	映画に出させていただきました	영화에 나갔습니다	fix	rewrites
+cx:appear-leave:30	資料を出させていただきました	자료를 냈습니다	keep	rewrites
+cx:sasete-morau:6	きっちり仕返しさせてもらうわよ	빈틈없이 앙갚음할 거야	fix	rewrites
+cx:sasete-morau:6	勝たせてもらうわよ	이기게 해 줄 거야	keep	rewrites
+cx:appear-leave:40	端役で出させてもらって、緊張した	단역으로 출연해, 긴장했다	fix	rewrites
+cx:appear-leave:40	校門で配布物を出させてもらって、助かった	교문에서 배포물을 내서, 살았다	keep	rewrites
+cx:appear-leave:50	主人公の妻という役で出させてもらった	주인공의 아내라는 역으로 출연했다	fix	rewrites
+cx:appear-leave:50	窓口で書類を出させてもらった	창구에서 서류를 냈다	keep	rewrites
+cx:appear-leave:60	先生の役で出させていただきました	선생님의 역으로 출연했습니다	fix	rewrites
+cx:appear-leave:60	会場で飲み物を出させていただきました	회장에서 음료를 냈습니다	keep	rewrites
+cx:leave-ending:5	工具を使わせていただいて、助かりました。	공구를 쓰게 해 주셔서, 살았습니다.	fix	rewrites
+cx:leave-ending:5	初めて出させていただいて、嬉しいです。	처음으로 내게 해 주셔서, 기쁩니다.	fix	rewrites
+cx:leave-ending:5	書類を出させていただいて。	서류를 내서.	keep	rewrites
+cx:leave-ending:10	たばこを吸わせてもらって。	담배를 피워서.	fix	rewrites
+cx:leave-ending:10	車を貸してもらって。	차를 빌려.	keep	rewrites
+cx:favour-recipient:40	部長に帰らせていただきました。	부장에게 돌아갔습니다.	fix	rewrites
+cx:favour-recipient:40	会議に参加させていただきました。	회의에 참가했습니다.	keep	rewrites

@@ -1,0 +1,5 @@
+# 규칙: GRM-8332
+rule	input	expected	kind	layer
+cx:so-am-i:10	俺もそうなんだ。	나도 그래.	fix	rewrites
+cx:so-am-i:10	俺もそうなんや。	나도 그래.	fix	rewrites
+cx:so-am-i:10	へえ、そうなんだ。	헤에, 그렇구나.	keep	rewrites

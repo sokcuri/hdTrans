@@ -1,0 +1,31 @@
+# 규칙: GRM-8280, LEX-8332
+rule	input	expected	kind	layer
+cx:ji-sugi:6	時刻は４時過ぎ。	시각은 4시 넘어.	fix	rewrites
+cx:ji-sugi:6	今の時間は３時過ぎ。	지금의 시간은 3시 넘어.	fix	rewrites
+cx:ji-sugi:6	２分過ぎ。	lacks:넘어	keep	rewrites
+cx:ji-sugi:10	２分過ぎ…。	lacks:시각	keep	rewrites
+cx:ji-sugi:10	開始２分過ぎ。	lacks:시각	keep	rewrites
+cx:ji-sugi:10	後半１０分過ぎ。	lacks:시각	keep	rewrites
+cx:ji-sugi:5	四十過ぎ。	40 넘어.	fix	rewrites
+cx:ji-sugi:5	言い過ぎ。	심한 말.	keep	rewrites
+cx:ji-sugi:18	四十歳過ぎになった	40세 넘은 나이가 되었다	fix	rewrites
+cx:ji-sugi:18	話が長過ぎになった	이야기가 너무 길게 되었다	keep	rewrites
+cx:ji-sugi:19	もう四十過ぎだ。	이제 40 넘은 나이다.	fix	rewrites
+cx:ji-sugi:19	それは言い過ぎだ。	그것은 심한 말이다.	keep	rewrites
+cx:ji-sugi:20	兄は四十歳過ぎだ。	형은 40세 넘은 나이다.	fix	rewrites
+cx:ji-sugi:20	今は四時過ぎだ。	지금은 4시 지난 시각이다.	keep	rewrites
+cx:ji-sugi:21	四十歳過ぎに店を出した	40세 넘어서 가게를 냈다	fix	rewrites
+cx:ji-sugi:21	四時過ぎに店を出した	4시 지나서 가게를 냈다	keep	rewrites
+cx:ji-sugi:22	四十歳過ぎから走り始めた	40세 지나서부터 달리기 시작했다	fix	rewrites
+cx:ji-sugi:22	四時過ぎから走り始めた	4시 넘어서부터 달리기 시작했다	keep	rewrites
+cx:ji-sugi:24	４時過ぎに駅に着いた	4시 지나서 역에 도착했다	fix	rewrites
+cx:ji-sugi:24	食べ過ぎに注意する	과식에 주의한다	keep	rewrites
+cx:ji-sugi:18	四十過ぎになる	40 넘은 나이가 된다	fix	rewrites
+cx:ji-sugi:12	「また９時過ぎか……」	「또 9시 지난 시각인가……」	fix	rewrites
+cx:ji-sugi:12	時計を見ると、もう２３時過ぎだった。	시계를 보니, 이제 23시 지난 시각이었다.	fix	rewrites
+cx:ji-sugi:12	１７時半すぎだった。	17시 반 지난 시각이었다.	fix	rewrites
+cx:ji-sugi:10	夜の十時過ぎまで働く	밤 10시 지나서까지 일한다	fix	rewrites
+cx:ji-sugi:12	もう二時過ぎです。	이제 2시 지난 시각입니다.	fix	rewrites
+cx:ji-sugi:12	まだ８時すぎだよ。	아직 8시 지난 시각이야.	fix	rewrites
+cx:ji-sugi:12	今日は食べ過ぎです。	오늘은 과식입니다.	keep	rewrites
+cx:ji-sugi:12	二時過ぎでした。	2시 지난 시각이었습니다.	fix	rewrites

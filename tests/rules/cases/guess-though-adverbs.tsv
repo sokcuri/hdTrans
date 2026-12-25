@@ -1,0 +1,9 @@
+# 규칙: GRM-8209
+rule	input	expected	kind	layer
+cx:supposed-iga:30	多分誰も来ないが。	아마 아무도 오지 않겠지만.	fix	rewrites
+cx:supposed-iga:30	どうせ高いが……	어차피 높겠지만……	fix	rewrites
+cx:supposed-iga:30	俺なら行かないが	나라면 가지 않겠지만	fix	rewrites
+cx:supposed-iga:30	私だったら買わないが	나라면 사지 않겠지만	fix	rewrites
+cx:supposed-iga:30	きっと美味しいが	분명 맛있겠지만	fix	rewrites
+cx:supposed-iga:30	誰も来ないが。	lacks:겠지만	keep	rewrites
+cx:supposed-iga:30	今日は寒いが。	lacks:겠지만	keep	rewrites

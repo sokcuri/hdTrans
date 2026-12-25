@@ -16,7 +16,7 @@ cx:nari-no:20	子供なりに頑張った。	has:아이 나름대로	fix	rewrite
 cx:baai-ni-yotte:10	場合によっては中止する。	has:따라서는	fix	rewrites
 cx:baai-ni-yotte:10	場合によっては、延期もある。	has:따라서는,	fix	rewrites
 cx:ji-sugi:10	午後三時過ぎ。	has:지난 시각.	fix	rewrites
-cx:ji-sugi:10	時計を見れば、午前５時過ぎ。	has:지난 시각.	fix	rewrites
+cx:ji-sugi:10	時計を見れば、午前５時過ぎ。	has:5시 넘어.	fix	rewrites
 cx:ji-sugi:10	昨日午後８時半過ぎ	has:지난 시각	fix	rewrites
 cx:tabi-ni:12	会うたびごとに驚く。	!rule:cx:tabi-ni:12	keep	rewrites
 cx:tabi-ni:12	会うたびごとに変わる。	!rule:cx:tabi-ni:12	keep	rewrites

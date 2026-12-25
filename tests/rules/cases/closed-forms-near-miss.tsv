@@ -85,7 +85,7 @@ cx:lone-connective:70	「好き、なんだ」	lacks:뭐야	keep	rewrites
 cx:lone-connective:70	「嫌い、なんだ」	lacks:뭐야	keep	rewrites
 cx:lone-connective:70	「怖い、なんだ」	lacks:뭐야	keep	rewrites
 cx:tto-end:10	「できたっと」	lacks:수 있던」	keep	rewrites
-cx:te-request:40	「教えていただいてもいいですか」	has:가르쳐 주셔도	fix	rewrites
-cx:yone-after-state:20	「もう友達だって思ってるんだよね」	has:생각하지	fix	rewrites
+cx:te-request:1	「教えていただいてもいいですか」	has:가르쳐 주셔도	fix	rewrites
+cx:yone-after-state:20	「もう友達だって思ってるんだよね」	has:생각하고 있지	fix	rewrites
 cx:yone-after-state:20	「高いよね」	has:비싸지	keep	rewrites
 cx:te-request:4	「すまんな、荷物を持ってもらって」	has:줘서	fix	rewrites

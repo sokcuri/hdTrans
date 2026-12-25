@@ -1,8 +1,8 @@
 # 규칙: GRM-8292
 rule	input	expected	kind	layer
-cx:sasete-morau:8	番組に出演させてもらって。	has:출연해.	fix	rewrites
-cx:leave-ending:10	番組に出演させてもらって。	has:출연해.	fix	rewrites
-cx:sasete-morau:10	楽しく仕事をさせてもらって…	has:해…	fix	rewrites
+cx:sasete-morau:8	番組に出演させてもらって。	has:출연해서.	fix	rewrites
+cx:leave-ending:10	番組に出演させてもらって。	has:출연해서.	fix	rewrites
+cx:sasete-morau:10	楽しく仕事をさせてもらって…	has:해서…	fix	rewrites
 cx:sasete-morau:8	練習に参加させてもらい、上達した。	has:참가해,	fix	rewrites
 cx:sasete-morau:8	利用させてもらっています。	has:이용하고	fix	rewrites
 cx:sasete-morau:8	面談させてもらったり、話を聞いたりした。	has:면담하거나,	fix	rewrites

@@ -1,0 +1,8 @@
+# 규칙: GRM-8208
+rule	input	expected	kind	layer
+cx:yone-after-state:15	今すごく困ってるのよね	지금 정말 곤란하지	fix	rewrites
+cx:yone-after-state:15	君は間違ってるのよね	너는 틀리지	keep	rewrites
+cx:yone-after-state:17	窓が開いてるのよね	창이 열려 있지	fix	rewrites
+cx:yone-after-state:17	窓を開けてるのよね	창을 열고 있지	keep	rewrites
+cx:yone-after-state:18	隣に座ってるのよね	옆에 앉아 있지	fix	rewrites
+cx:yone-after-state:18	もう始まってるのよね	이제 시작되고 있지	keep	rewrites

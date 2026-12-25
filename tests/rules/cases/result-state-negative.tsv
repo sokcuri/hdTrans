@@ -1,0 +1,7 @@
+# 규칙: GRM-8201
+rule	input	expected	kind	layer
+cx:neg-done:28	まだ自宅に戻ってない	아직 자택으로 돌아가지 않았다	fix	rewrites
+cx:neg-done:28	もう何も残ってない。	이제 아무것도 남지 않았다.	fix	rewrites
+cx:neg-done:28	鍵が見つかってないんだけど	열쇠가 발견되지 않았는데	fix	rewrites
+cx:neg-done:28	まだ残ってない？	아직 남지 않았어?	keep	rewrites
+cx:neg-done:28	ここには誰も住んでない	여기에는 아무도 살지 않는다	keep	rewrites

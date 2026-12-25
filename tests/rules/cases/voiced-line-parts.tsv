@@ -1,0 +1,8 @@
+# 규칙: GRM-8206, GRM-8218
+rule	input	expected	kind	layer
+cx:sore-dake:20	それだけ、置いていって	그것만, 두고 가	fix	rewrites
+cx:sore-dake:20	それだけは言えない	그것만은 말할 수 없다	keep	rewrites
+cx:sore-dake:10	それだけ とは言えない	그것만이라고는 할 수 없다	fix	rewrites
+cx:ndarou-na:10	何か言うんだろうな	뭔가 말하겠지	keep	rewrites
+cx:ndarou-na:10	いつまでもそう言うんだろうな	언제까지나 그렇게 말하겠지	keep	rewrites
+cx:ndarou-na:10	どんな味がするんだろうな	어떤 맛이 나는 걸까	keep	rewrites

@@ -544,6 +544,7 @@ private:
         return text_.substr(offsets_[from], offsets_[to] - offsets_[from]);
     }
     bool UtteranceStart(size_t p) const;
+    bool AfterCaptionMark(size_t p) const;
     bool AfterInterjection(size_t p) const;
     bool PauseAt(size_t p) const;
     size_t LaughterEnd(size_t p) const;
@@ -668,6 +669,19 @@ bool SoundText::UtteranceStart(size_t p) const {
     if (p == 0 || p == stutterEnd_) return true;
     if (AfterInterjection(p)) return true;
     return In(rs_[p - 1], U"\n「『（(。！？!?♪♡♥❤ 　―");
+}
+
+// Whether speech opens at character p after a mark of a caption: an opening mark (≫おーっと), two ＞ (＞＞おーっと), or a label in
+// brackets that opens its line ((父)おーっと; not 彼氏（仮）っていうか, whose bracket belongs to the word before it).
+bool SoundText::AfterCaptionMark(size_t p) const {
+    if (p == 0) return false;
+    const std::u32string_view rs = rs_;
+    if (In(rs[p - 1], U"《≫〈⚟")) return true;
+    if (In(rs[p - 1], U"＞>")) return p >= 2 && In(rs[p - 2], U"＞>");
+    if (!In(rs[p - 1], U")）")) return false;
+    const size_t line = rs.rfind(U'\n', p - 1);
+    const size_t first = rs.find_first_not_of(U" 　", line == std::u32string_view::npos ? 0 : line + 1);
+    return In(rs[first], U"(（") && rs.find_first_of(U")）", first) == p - 1;
 }
 
 size_t SoundText::FinalParticleAt(size_t i) const {
@@ -917,7 +931,8 @@ bool SoundText::MatchAt(size_t p, SoundMatch& best, bool inChain, bool afterPart
             }
             // No word starts with っ, so a key in っ (ったく, ってか) also starts a clause after a
             // comma (なんだよ、ったく…).
-            bool start = UtteranceStart(from) || (s.key.front() == U'ッ' && from > 0 && In(rs_[from - 1], U"、，,")),
+            bool start = UtteranceStart(from) || (s.open && AfterCaptionMark(from)) ||
+                         (s.key.front() == U'ッ' && from > 0 && In(rs_[from - 1], U"、，,")),
                  pause = PauseAt(end) || (In(rs_[end - 1], U"？?") && p != stutterEnd_);  // a key that asks ends in its own pause (ね？)
             // After an interjection a ね agrees (まぁ、ね、), it calls no one; only a bare ね？ asks.
             if (s.key == U"ネ" && AfterInterjection(from) && (end != p + s.key.size() || !(end < rs_.size() && In(rs_[end], U"？?")))) {
