@@ -87,3 +87,38 @@ voice:ability-scope	ここなら誰にも見られる心配はない	lacks:볼 �
 cx:receive-potential:10	褒めてもらえたことは一度もない	has:칭찬해 주었던	fix	rewrites
 cx:receive-potential:10	助けてもらえたことは事実だ	lacks:줄 수	fix	rewrites
 cx:receive-potential:12	手伝ってもらえることは、もうありません	has:받을 수 있는	keep	rewrites
+cx:te-request:3	「ありがとう、残ってくれて」	has:줘서	fix	rewrites
+cx:te-request:3	「それ、貸してくれ」	has:빌려 줘	keep	rewrites
+cx:te-request:9	「安心して」	has:안심해	keep	rewrites
+cx:te-request:20	「友達になって」	lacks:돼서	keep	rewrites
+cx:te-request:20	「二人が行って」	lacks:서	keep	rewrites
+cx:te-request:9	「もっと興奮して」	lacks:서	keep	rewrites
+cx:te-request:20	「お願い、火がついて」	lacks:서」	keep	rewrites
+cx:te-request:20	「頼む、時間があって」	lacks:서」	keep	rewrites
+cx:te-request:20	「お願い、手が届いて」	lacks:서」	keep	rewrites
+cx:te-request:20	「神様、火がついて」	lacks:서」	keep	rewrites
+cx:te-request:20	「早く火がついて」	lacks:서」	keep	rewrites
+cx:te-request:20	「そっちが折れて」	lacks:서」	keep	rewrites
+cx:te-request:20	「両方が折れて」	lacks:서」	keep	rewrites
+cx:te-request:20	「そちらが遅れて」	lacks:서」	keep	rewrites
+cx:te-request:20	「一刻も早く傷が治って」	lacks:서」	keep	rewrites
+cx:te-request:20	「一刻も早く雨が降って」	lacks:서」	keep	rewrites
+cx:te-request:20	「一日も早く傷が治って」	lacks:서」	keep	rewrites
+cx:te-request:20	「なるべく早く傷が治って」	lacks:서」	keep	rewrites
+cx:te-request:20	「今すぐ雨が降って」	lacks:서」	keep	rewrites
+cx:te-request:20	「今度こそ夢が叶って」	lacks:서」	keep	rewrites
+cx:te-request:20	「絶対に夢が叶って」	lacks:서」	keep	rewrites
+cx:te-request:20	「次こそ手が届いて」	lacks:서」	keep	rewrites
+cx:te-request:20	「必ず声が届いて」	lacks:서」	keep	rewrites
+cx:te-request:20	「いつか夢が叶って」	lacks:서」	keep	rewrites
+cx:te-request:20	「なんとか手が届いて」	lacks:서」	keep	rewrites
+cx:te-request:20	「どうしても手が届いて」	lacks:서」	keep	rewrites
+cx:te-request:20	「一度でいいから夢が叶って」	lacks:서」	keep	rewrites
+cx:te-request:20	「お祈りします。夢が叶って」	lacks:서」	keep	rewrites
+cx:te-request:20	「頑張れ、手が届いて」	lacks:서」	keep	rewrites
+cx:te-request:20	「動け、火がついて」	lacks:서」	keep	rewrites
+cx:te-request:1	「ボタンを押していただいて、番号を入力してください」	lacks:주셔서	keep	rewrites
+cx:te-request:1	ここに名前を書いていただいて。	lacks:주셔서	keep	rewrites
+cx:te-request:1	まず靴を脱いでいただいて。	lacks:주셔서	keep	rewrites
+cx:te-request:1	「すみません、ここに名前を書いていただいて」	lacks:주셔서	keep	rewrites
+cx:te-request:9	「悪いけど、待たせて」	has:기다리게 해」	keep	rewrites

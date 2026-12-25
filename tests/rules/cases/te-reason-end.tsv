@@ -1,0 +1,122 @@
+# 규칙: GRM-8200
+rule	input	expected	kind	layer
+cx:te-request:1	「ありがとうございます、教えていただいて」	has:가르쳐 주셔서	fix	rewrites
+cx:te-request:40	「教えていただいてもいいですか？」	has:가르쳐 주셔도	fix	rewrites
+cx:te-request:40	料理を作っていただいている。	lacks:주셔도	keep	rewrites
+cx:te-request:1	「教えてもらって」	lacks:주셔서	keep	rewrites
+cx:te-request:20	「面白いかと思って」	lacks:생각해서	keep	rewrites
+cx:te-request:20	「隣の人にあげようと思って」	has:주려고 해」	keep	rewrites
+cx:te-request:20	どこか２人になれるタイミングかなと思って。	lacks:생각해서	keep	rewrites
+cx:te-request:20	「俺を思って」	lacks:생각해서	keep	rewrites
+cx:te-request:20	「そう思って？」	lacks:생각해서	keep	rewrites
+cx:te-request:20	「練習相手だと思って、かかってきて」	lacks:생각해서	keep	rewrites
+cx:te-request:20	「冷静に考えて」	has:생각해」	keep	rewrites
+cx:te-request:3	「ありがとうね、頼みを聞いてくれて」	has:들어 줘서	fix	rewrites
+cx:te-request:3	「ありがとうございます、来ていただいて」	has:주셔서	fix	rewrites
+cx:te-request:3	「戦力になりそうな人がきてくれて」	has:와 줘서	fix	rewrites
+cx:te-request:3	「来てくださって……」	has:와 주셔서	fix	rewrites
+cx:te-request:3	「それ、貸してくれ」	has:빌려 줘」	keep	rewrites
+cx:te-request:3	「助けてくれてもいいのに」	lacks:줘서	keep	rewrites
+cx:te-request:4	「すまんな、気を遣ってもらって」	has:써 줘서	fix	rewrites
+cx:te-request:4	「先生に診てもらって」	lacks:서」	keep	rewrites
+cx:te-request:4	「誰かに代わってもらって」	lacks:서」	keep	rewrites
+cx:te-request:4	「これをもらって」	lacks:받아서	keep	rewrites
+cx:te-request:5	「どこかで見たような気がして……」	has:같아서……	fix	rewrites
+cx:te-request:20	「目が覚めて」	lacks:서	keep	rewrites
+cx:te-request:20	「お腹が空いて」	lacks:서	keep	rewrites
+cx:te-request:20	「一刻も早く雨が降って」	lacks:서	keep	rewrites
+cx:te-request:20	「一秒でも早く傷が治って」	lacks:서	keep	rewrites
+cx:te-request:20	「一日も早く傷が治って」	lacks:서	keep	rewrites
+cx:te-request:20	「なるべく早く傷が治って」	lacks:서	keep	rewrites
+cx:te-request:20	「できるだけ早く手紙が届いて」	lacks:서	keep	rewrites
+cx:te-request:20	「今すぐ火がついて」	lacks:서	keep	rewrites
+cx:te-request:20	「今だけ電話が鳴って」	lacks:서	keep	rewrites
+cx:te-request:20	「今度こそ火がついて」	lacks:서	keep	rewrites
+cx:te-request:20	「次こそ手が届いて」	lacks:서	keep	rewrites
+cx:te-request:20	「今日こそ手紙が届いて」	lacks:서	keep	rewrites
+cx:te-request:20	「今日だけは雨が降って」	lacks:서	keep	rewrites
+cx:te-request:20	「なんとか手が届いて」	lacks:서	keep	rewrites
+cx:te-request:20	「何とか傷が治って」	lacks:서	keep	rewrites
+cx:te-request:20	「絶対に手紙が届いて」	lacks:서	keep	rewrites
+cx:te-request:20	「必ず声が届いて」	lacks:서	keep	rewrites
+cx:te-request:20	「きっと夢が叶って」	lacks:서	keep	rewrites
+cx:te-request:20	「いつか夢が叶って」	lacks:서	keep	rewrites
+cx:te-request:20	「一度でいいから声が届いて」	lacks:서	keep	rewrites
+cx:te-request:20	「一度だけ声が届いて」	lacks:서	keep	rewrites
+cx:te-request:20	「頼むって、火がついて」	lacks:서	keep	rewrites
+cx:te-request:20	「お祈りします。夢が叶って」	lacks:서	keep	rewrites
+cx:te-request:20	「祈ってる。夢が叶って」	lacks:서	keep	rewrites
+cx:te-request:20	「あと少し、手が届いて」	lacks:서	keep	rewrites
+cx:te-request:20	「もう少しで手が届いて」	lacks:서	keep	rewrites
+cx:te-request:20	「動け、火がついて」	lacks:서	keep	rewrites
+cx:te-request:20	「みんなの夢が叶って」	lacks:서	keep	rewrites
+cx:te-request:20	「あなたの傷が治って」	lacks:서	keep	rewrites
+cx:te-request:20	「あなたに声が届いて」	lacks:서	keep	rewrites
+cx:te-request:20	「彼に手紙が届いて」	lacks:서	keep	rewrites
+cx:te-request:20	「この子の傷が治って」	lacks:서	keep	rewrites
+cx:te-request:20	「変な音がして」	lacks:서	keep	rewrites
+cx:te-request:20	「少し急ぎの用事があって」	lacks:서	keep	rewrites
+cx:te-request:20	「俺のそばにいて」	lacks:있어서	keep	rewrites
+cx:te-request:5	「気をつけて」	has:조심해	keep	rewrites
+cx:te-request:20	「電車が遅れて」	lacks:서	keep	rewrites
+cx:te-request:20	「手が震えて……」	lacks:서…	keep	rewrites
+cx:te-request:20	「お前がやって」	has:네가 해」	keep	rewrites
+cx:te-request:20	「寒いから戻って！」	lacks:서!	keep	rewrites
+cx:te-request:20	「裏切られて」	lacks:서」	keep	rewrites
+cx:te-request:20	「呼ばれて」	lacks:서」	keep	rewrites
+cx:te-request:20	「早く逃げて！」	lacks:서!	keep	rewrites
+cx:te-request:8	「すみません、私の注意不足で」	has:부족해서	fix	rewrites
+cx:te-request:8	「なんだか、変なスイッチが入っちゃったみたいで」	has:것 같아서	fix	rewrites
+cx:te-request:8	「お願い、いつまでも綺麗で」	lacks:서」	keep	rewrites
+cx:te-request:20	「お願い、火がついて」	lacks:서」	keep	rewrites
+cx:te-request:20	「頼む、火がついて」	lacks:서」	keep	rewrites
+cx:te-request:20	「早く火がついて」	lacks:서」	keep	rewrites
+cx:te-request:20	「神様、火がついて」	lacks:서」	keep	rewrites
+cx:te-request:20	「神様！　手が届いて」	lacks:서」	keep	rewrites
+cx:te-request:20	「お願い、手が届いて」	lacks:서」	keep	rewrites
+cx:te-request:20	「お願い。火がついて」	lacks:서」	keep	rewrites
+cx:te-request:20	「お願い、時間があって」	lacks:서」	keep	rewrites
+cx:te-request:20	「頼む、時間があって」	lacks:서」	keep	rewrites
+cx:te-request:20	「頼む、エンジンがかかって」	lacks:서」	keep	rewrites
+cx:te-request:20	「いいから、電車が遅れて」	lacks:서」	keep	rewrites
+cx:te-request:20	「そっちが折れて」	lacks:서」	keep	rewrites
+cx:te-request:20	「そちらが折れて」	lacks:서」	keep	rewrites
+cx:te-request:20	「こっちが折れて」	lacks:서」	keep	rewrites
+cx:te-request:20	「あっちが折れて」	lacks:서」	keep	rewrites
+cx:te-request:20	「向こうが折れて」	lacks:서」	keep	rewrites
+cx:te-request:20	「両方が折れて」	lacks:서」	keep	rewrites
+cx:te-request:20	「そっちが遅れて」	lacks:서」	keep	rewrites
+cx:te-request:20	「そっちが倒れて」	lacks:서」	keep	rewrites
+cx:te-request:20	「そっちが震えて」	lacks:서」	keep	rewrites
+cx:te-request:20	「マスターが壊れて」	lacks:서」	keep	rewrites
+cx:te-request:20	「ミカが倒れて」	lacks:서」	keep	rewrites
+cx:te-request:20	「お前らが遅れて」	lacks:서」	keep	rewrites
+cx:te-request:20	「枝が折れて」	lacks:서	keep	rewrites
+cx:te-request:20	「火がついて」	lacks:서	keep	rewrites
+cx:te-request:20	「雨が降って」	lacks:서	keep	rewrites
+cx:te-request:9	「そこで感動して」	lacks:서」	keep	rewrites
+cx:te-request:20	「お願い、俺を信じようと思って」	lacks:서」	keep	rewrites
+cx:te-request:8	「マスター、どうかご無事で」	has:무사해」	keep	rewrites
+cx:te-request:8	「弟のことが心配で……」	has:걱정이라서	keep	rewrites
+cx:te-request:9	「すまん、緊張して」	has:긴장해서	fix	rewrites
+cx:te-request:9	「ごめん、待たせて」	has:기다리게 해서	fix	rewrites
+cx:te-request:9	「ごめん、心配かけて」	has:끼쳐서	fix	rewrites
+cx:te-request:9	「安心して」	has:안심해」	keep	rewrites
+cx:te-request:9	「声を聞かせて」	lacks:서」	keep	rewrites
+cx:te-request:20	「今度できればと思ってて」	lacks:생각해서	keep	rewrites
+cx:te-request:20	「いいと思ってる」	lacks:생각해서	keep	rewrites
+cx:te-request:1	お好きな飲み物を選んでいただいて。	lacks:주셔서	keep	rewrites
+cx:te-request:1	「少しずつ飲んでいただいて」	lacks:주셔서	keep	rewrites
+cx:te-request:1	「すみません、靴を脱いでいただいて」	lacks:주셔서	keep	rewrites
+cx:te-request:1	「次のページを見ていただいて」	lacks:주셔서	keep	rewrites
+cx:te-request:1	塩を少し入れていただいて、よく混ぜます。	lacks:주셔서	keep	rewrites
+cx:te-request:3	「わざわざ来ていただいて」	lacks:주셔서	keep	rewrites
+cx:te-request:1	教えていただいて、ありがとうございます。	has:가르쳐 주셔서	fix	rewrites
+cx:te-request:1	「一緒に選んでいただいて、助かりました」	has:선택해 주셔서	fix	rewrites
+cx:te-request:20	「自分のことだと思って」	lacks:생각해서	keep	rewrites
+cx:te-request:20	「私はいないと思って」	lacks:생각해서	keep	rewrites
+cx:te-request:20	「私だと思って大切にして」	lacks:생각해서	keep	rewrites
+cx:te-request:20	「もう会えないと思って」	lacks:생각해서	keep	rewrites
+cx:te-request:4	「悪いけど、送ってもらって」	lacks:서」	keep	rewrites
+cx:te-request:1	「先に書いていただいて、待っていただけると助かります」	lacks:주셔서	keep	rewrites
+cx:te-request:1	「ありがとうございます。ではここに名前を書いていただいて」	lacks:주셔서	keep	rewrites

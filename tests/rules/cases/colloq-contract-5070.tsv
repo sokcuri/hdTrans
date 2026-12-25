@@ -65,7 +65,7 @@ normalize:prohibition-janai	話かけんじゃねえこのクズどもっ！	has
 normalize:prohibition-janai	盗撮してる共犯でもいたんじゃねえの？	lacks:도달	keep	normalize
 normalize:prohibition-janai	「いいんじゃねえの、これはこれで」	has:좋은 거 아니야	keep	normalize
 normalize:prohibition-janai	そうなんじゃねえか	lacks:되는	keep	normalize
-normalize:prohibition-janai	火事は寄合所で起きてるんじゃねぇ、現場で起きてるんだ！	has:아닌	keep	normalize
+normalize:prohibition-janai	火事は寄合所で起きてるんじゃねぇ、現場で起きてるんだ！	has:아니라	keep	normalize
 normalize:prohibition-nna	「邪魔すんなぁーーーー」	has:방해하지 마	fix	normalize
 normalize:prohibition-nna	ふざけんなこんなありきたりな話あってたまるか	has:장난치지 마 이런	fix	normalize
 normalize:prohibition-nna	ふざけんなてめえ！	has:장난치지 마	fix	normalize

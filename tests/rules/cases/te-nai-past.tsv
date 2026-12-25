@@ -1,0 +1,26 @@
+# 규칙: GRM-8201, GRM-8202
+rule	input	expected	kind	layer
+cx:neg-done:30	「誰も一人でなんて言ってない」	has:말하지 않았어	fix	rewrites
+cx:neg-done:30	「まだ地図をもらってないから、場所がわからない」	has:받지 않았으니까	fix	rewrites
+cx:neg-done:30	「まだ誰も答えてないんだけど」	has:대답하지 않았는데	fix	rewrites
+cx:neg-done:30	「まだいいって言ってないが」	has:말하지 않았지만	fix	rewrites
+cx:neg-done:30	話を聞くと、課題が終わっていないとのことだった。	has:끝나지 않았다는	fix	rewrites
+cx:neg-done:30	「行き先は決まってないですね」	has:정해지지 않았네요	fix	rewrites
+cx:neg-done:30	「まだ選挙は終わっていないわ」	has:끝나지 않았어	fix	rewrites
+cx:neg-done:30	「だから言ってないって」	has:말하지 않았다고	fix	rewrites
+cx:neg-done:30	「席が決まってなくて……」	has:정해지지 않아서	keep	rewrites
+cx:neg-done:30	「前と変わってないだろ」	has:다르지 않지	keep	rewrites
+cx:neg-done:30	「普段は飲んでない」	has:마시지 않아	keep	rewrites
+cx:neg-done:30	「うまく行ってない」	has:되지 않아	keep	rewrites
+cx:neg-done:80	「気にしてない」	has:신경 쓰지 않아	fix	rewrites
+cx:neg-done:80	あながち間違ってない。	has:잘못하지 않는다	fix	rewrites
+cx:neg-done:80	「笑ってないけど」	has:웃지 않는데	fix	rewrites
+cx:neg-done:80	「困ってない」	has:곤란하지 않아	keep	rewrites
+cx:neg-done:81	「まだ使ってない」	has:쓰지 않았어	fix	rewrites
+cx:neg-done:81	「昨日の夜から一度も起きてないけど」	has:일어나지 않았는데	fix	rewrites
+cx:neg-done:81	俺たちは仲間を見捨てない。	has:버리지 않는다	keep	rewrites
+cx:neg-done:81	「ゴミを捨てない！」	has:버리지 않아	keep	rewrites
+cx:neg-done:82	自分はそんな展開を望んでいない。	has:바라지 않는다	fix	rewrites
+cx:neg-done:82	「私はジンクスなど信じていない」	has:믿지 않아	fix	rewrites
+cx:neg-done:82	声が届かないとは、思っていなかった。	has:생각하지 않았다	keep	rewrites
+cx:neg-done:30	「負けてないぞ」	has:지지 않아	keep	rewrites

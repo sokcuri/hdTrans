@@ -770,6 +770,12 @@
 //= noun.spared-event	Verbal nouns of what befalls one (怪我, 負傷, 犠牲), whose する in ずに済む is the same as verb.spared-event.
 //= verb.spontaneous	Ichidan stems whose られ is a feeling or a sight that comes by itself, never the potential (将来が案じられる, 気配が感じられる, 迷いは見受けられない 망설임은 보이지 않는다).
 //= verb.state-teiru	Stems of the verbs of thinking and perceiving whose ている reads as the simple form (見えている 보인다); a stem ending in 思 counts too.
+//= verb.tenai-done	Stems of the verbs of an act or a change done once and no habit, whose てない before any ending is what has not been done, the past negative (言ってないから 말하지 않았으니까, 決まってないけど 정해지지 않았는데; spec GRM-8201); a verb that may be a habit (食べる, 使う) needs a word such as まだ.
+//= verb.tenai-state	Stems of the verbs of a state, a feeling or a bearing whose てない at the end of a sentence is how things are now, 지 않는다 (気にしてない 신경 쓰지 않는다, 付き合ってない 사귀지 않는다), besides verb.state-tenai; that of other verbs is what has not been done, the past negative (spec GRM-8202).
+//= lead.te-plea	Words of a plea that call for the て after them (神様, どうか; spec GRM-8200).
+//= word.reason-kind	Starts of the words that say what kind of reason a わけ is (くだらない, つまらない, 些細な, 深い): わけで after one is 이유로, not 는 셈이라 (spec GRM-8205).
+//= verb.takes-ni	Starts of verbs that take their partner in に (それに驚く, それに見合う, それに従う): a それに right before one is the pronoun with its particle, not the conjunction 게다가 (spec GRM-8216).
+//= noun.undergone-feeling	Verbal nouns and mimetic words of a feeling or a state one falls into and is not asked to (緊張, 興奮, びっくり): their して that ends a line is a reason, 해서, not a request (spec GRM-8200).
 //= verb.state-tenai	Stems of the verbs of holding, knowing or being like whose てない before a final particle is the present state, not what has not happened yet (覚えてないよ 기억 안 나, 持ってないよ; spec LEX-5052).
 //= verb.to-person	Verbs of giving, handing, telling or asking whose に is the person the act goes to (渡す, あげる, 言う, 頼む).
 //= verb.teach	Verbs of teaching and telling that take what is taught with って (しないようにって教えた, 42って教えた); a と after a noun before one is the partner (友達と教えた), so they are no verb.naming.
@@ -9755,6 +9761,7 @@ verb.spontaneous	見受け
 verb.state-teiru	見え
 verb.state-teiru	聞こえ
 verb.state-teiru	想
+verb.state-teiru	劣
 verb.state-tenai	覚え
 verb.state-tenai	憶え
 verb.state-tenai	持
@@ -16319,3 +16326,131 @@ noun.excess-quality	ヘビー
 noun.excess-quality	ヘビｰ
 noun.excess-quality	ファン
 noun.excess-quality	ヒント
+verb.tenai-done	言
+verb.tenai-done	聞
+verb.tenai-done	決ま
+verb.tenai-done	決め
+verb.tenai-done	終わ
+verb.tenai-done	終え
+verb.tenai-done	忘れ
+verb.tenai-done	諦め
+verb.tenai-done	あきらめ
+verb.tenai-done	話
+verb.tenai-done	伝え
+verb.tenai-done	来
+verb.tenai-done	帰
+verb.tenai-done	始ま
+verb.tenai-done	始め
+verb.tenai-done	見つか
+verb.tenai-done	見つけ
+verb.tenai-done	届
+verb.tenai-done	着い
+verb.tenai-done	答え
+verb.tenai-done	渡
+verb.tenai-done	済
+verb.tenai-done	壊
+verb.tenai-done	経
+verb.tenai-done	変わ
+verb.tenai-done	返
+verb.tenai-done	生まれ
+verb.tenai-state	望
+verb.tenai-state	気に
+verb.tenai-state	怒
+verb.tenai-state	泣
+verb.tenai-state	笑
+verb.tenai-state	困
+verb.tenai-state	付き合
+verb.tenai-state	つきあ
+verb.tenai-state	合
+verb.tenai-state	慣れ
+verb.tenai-state	残
+verb.tenai-state	つい
+verb.tenai-state	付い
+verb.tenai-state	繋が
+verb.tenai-state	つなが
+verb.tenai-state	空
+verb.tenai-state	効
+verb.tenai-state	向
+verb.tenai-state	間違
+verb.tenai-state	待
+verb.tenai-state	悩
+verb.tenai-state	住
+verb.tenai-state	生き
+verb.tenai-state	働
+verb.tenai-state	負け
+verb.tenai-state	信頼され
+verb.tenai-state	役に立
+verb.tenai-state	役立
+verb.tenai-state	足り
+verb.tenai-state	分か
+verb.tenai-state	疑
+verb.tenai-state	期待され
+verb.tenai-state	嫌
+verb.tenai-state	許され
+verb.tenai-state	知られ
+verb.tenai-state	恨
+verb.tenai-state	憎
+verb.tenai-state	焦
+verb.tenai-state	迷
+verb.tenai-state	悲し
+verb.tenai-state	喜
+verb.tenai-state	怖が
+verb.tenai-state	嫌が
+verb.tenai-state	寂しが
+verb.tenai-state	欲しが
+verb.tenai-state	羨ましが
+verb.tenai-state	頼
+lead.te-plea	神様
+lead.te-plea	神さま
+lead.te-plea	かみさま
+lead.te-plea	どうか
+lead.te-plea	どうぞ
+lead.te-plea	是非
+lead.te-plea	ぜひ
+lead.te-plea	さぁ
+lead.te-plea	ほれ
+lead.te-plea	ねー
+lead.te-plea	いい加減
+word.reason-kind	くだらな
+word.reason-kind	下らな
+word.reason-kind	つまらな
+word.reason-kind	詰まらな
+word.reason-kind	些細
+word.reason-kind	ささい
+word.reason-kind	ひょん
+word.reason-kind	特別
+word.reason-kind	特殊
+word.reason-kind	深
+word.reason-kind	悲し
+word.reason-kind	ばかばかし
+word.reason-kind	馬鹿馬鹿し
+word.reason-kind	バカバカし
+word.reason-kind	やむを得な
+word.reason-kind	やむをえな
+word.reason-kind	言えな
+word.reason-kind	複雑
+word.reason-kind	単純
+word.reason-kind	重大
+word.reason-kind	個人的
+word.reason-kind	奇妙
+word.reason-kind	不思議
+word.reason-kind	おかし
+word.reason-kind	正当
+word.reason-kind	妙
+verb.takes-ni	見合
+verb.takes-ni	驚
+verb.takes-ni	沿
+verb.takes-ni	加え
+verb.takes-ni	気付
+verb.takes-ni	気づ
+verb.takes-ni	応え
+verb.takes-ni	従
+verb.takes-ni	基づ
+verb.takes-ni	耐え
+verb.takes-ni	逆ら
+verb.takes-ni	惹か
+noun.undergone-feeling	緊張
+noun.undergone-feeling	興奮
+noun.undergone-feeling	動揺
+noun.undergone-feeling	感動
+noun.undergone-feeling	後悔

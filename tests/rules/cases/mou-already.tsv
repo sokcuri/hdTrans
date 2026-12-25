@@ -2,7 +2,7 @@
 rule	input	expected	kind	layer
 cx:sense-cues-1:166	「あ、もう着いちゃった」	「아, 벌써 도착해버렸어」	fix	rewrites
 cx:sense-cues-1:166	もう通信は切れていた。	벌써 통신은 끊어져 있었다.	fix	rewrites
-cx:sense-cues-1:166	「もう食べちゃったんですけど……」	「벌써 먹어버렸습니다지만……」	fix	rewrites
+cx:sense-cues-1:166	「もう食べちゃったんですけど……」	「벌써 먹어버렸습니다만……」	fix	rewrites
 cx:sense-cues-1:166	「もう寝てますが」	「벌써 자고 있습니다만」	fix	rewrites
 cx:sense-cues-1:166	「もう知ってるよ」	「벌써 알고 있어」	fix	rewrites
 cx:sense-cues-1:166	「もう決めたんだ」	「벌써 결정한 거야」	keep	rewrites
@@ -16,7 +16,7 @@ cx:sense-cues-1:166	「もう駄目かと思った」	「이제 안 된 줄 알�
 cx:sense-cues-1:166	「もう１球残っている」	「이제 1구 남아 있어」	keep	rewrites
 cx:sense-cues-1:166	千里は、もう片方で手を握った。	천리는, 이제 다른 한쪽으로 손을 잡았다.	keep	rewrites
 cx:sense-cues-1:166	「今はもう……知ってるでしょ？」	「지금은 이제……알고 있지?」	keep	rewrites
-cx:sense-cues-1:166	「もう泣いてない」	「이제 울지 않다」	keep	rewrites
+cx:sense-cues-1:166	「もう泣いてない」	「이제 울지 않아」	keep	rewrites
 cx:sense-cues-1:166	「もう全然反省してる感じしない」	「이제 전혀 반성하고 있는 느끼고 하지 않아」	keep	rewrites
 cx:sense-cues-1:166	「もう、何してるの」	「이제, 뭐해」	keep	rewrites
 cx:sense-cues-1:166	もう待っている人はいなかった	이제 기다리고 있는 사람은 없었다	keep	rewrites

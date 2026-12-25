@@ -82,7 +82,7 @@ lookup:verb-before-te-form	ヒトサンマルマル。握り飯美味かった�
 lookup:verb-before-te-form	あの人、クールでぶっきらぼうを装ってるが、実は気配りができて面倒見もいい。	그 사람, 쿨해 무뚝뚝함을 가장하고 있지만, 실은 배려를 할 수 있어 돌보기도 좋다.	keep	lookup
 cx:stem-noun-object:10	「それはお互い様よ。ミサキの面倒見てくれてありがとう。助かったわ、色々とね」	「그건 피차일반이야. 미사키를 돌봐 줘서 고마워. 살았어, 여러모로」	fix	rewrites
 cx:stem-noun-object:10	夕飯作ってる時くらい子どもの面倒見ててよ…	저녁 만들고 있을 때 정도 아이를 돌보고 있어…	fix	rewrites
-cx:stem-noun-object:10	だから 捜してください 兄はずっと僕の面倒見てくれて...	그러니까 찾아 주세요 형은 계속 나를 돌봐 줘...	fix	rewrites
+cx:stem-noun-object:10	だから 捜してください 兄はずっと僕の面倒見てくれて...	그러니까 찾아 주세요 형은 계속 나를 돌봐 주어서...	fix	rewrites
 cx:stem-noun-object:10	母親が子供の面倒見るのは 当然じゃないか。	어머니가 아이를 돌보는 것은 당연하잖아.	fix	rewrites
 cx:stem-noun-object:10	でも 何万って靴の面倒見てきた人 そうは いないと思いますよ。	하지만 몇만은 신발을 돌봐 온 사람 그렇게는 없다고 생각해요.	fix	rewrites
 cx:stem-noun-object:10	物心ついた頃から ずっと 肇の面倒見てきて 仕送りもして	철이 들었을 무렵부터 계속 조를 돌봐 와 송금도 해	fix	rewrites

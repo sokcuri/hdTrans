@@ -1,0 +1,29 @@
+# 규칙: GRM-8203, GRM-8204
+rule	input	expected	kind	layer
+cx:comma-terminal:2	「すごい、鈴木さん」	has:대단해,	fix	rewrites
+cx:comma-terminal:2	「悪い、先行ってて」	has:미안해,	fix	rewrites
+cx:comma-terminal:2	「まあいい、明日また来よう」	has:뭐 좋아,	fix	rewrites
+cx:comma-terminal:2	「そんなことない、誤解だっ」	has:그렇지 않아,	fix	rewrites
+cx:comma-terminal:2	「どうする、鈴木君？」	has:어떻게 해,	fix	rewrites
+cx:comma-terminal:2	「頼む、力を貸してくれ」	has:부탁해,	fix	rewrites
+cx:comma-terminal:2	「わかる、その気持ちはよくわかる」	has:알아,	fix	rewrites
+cx:comma-terminal:2	「ただの猫じゃない、油断するな！」	has:고양이가 아니야,	fix	rewrites
+cx:comma-terminal:2	「ひどい、傷だ」	has:심한, 상처	keep	rewrites
+cx:comma-terminal:2	「どうする、つもりですか？」	has:어떻게 하는,	keep	rewrites
+cx:comma-terminal:2	「仕事を頼む、相手がいない」	lacks:부탁해,	keep	rewrites
+cx:comma-terminal:4	仕方がない、行こう。	has:어쩔 수 없다,	fix	rewrites
+cx:comma-terminal:4	この声は間違いない、あの人だ。	has:틀림없다,	fix	rewrites
+cx:comma-terminal:4	赤い、青い花が咲く。	has:붉은, 푸른	keep	rewrites
+cx:comma-terminal:4	新しい、イベントが生まれる。	has:새로운,	keep	rewrites
+cx:comma-terminal:4	もう必要ない、思い出だけの部屋。	has:필요 없는,	keep	rewrites
+cx:comma-terminal:6	≪繰り返す、攻撃を許可する≫	has:반복한다,	fix	rewrites
+cx:comma-terminal:6	何度も繰り返す、現実のリプレイ。	has:반복하는,	keep	rewrites
+cx:comma-terminal:50	「スポーツじゃない、戦争だ」	has:스포츠가 아니라,	fix	rewrites
+cx:comma-terminal:50	瓶の中に、水ではない、苦い液体があった。	has:아니라,	fix	rewrites
+cx:comma-terminal:50	俺だけじゃない、たぶん周りの部員達もだ。	has:아니라, 아마	fix	rewrites
+cx:comma-terminal:50	他の誰でもない、この俺だ。	lacks:아니라	keep	rewrites
+cx:comma-terminal:50	普通じゃない、力。	has:보통이 아닌,	keep	rewrites
+cx:comma-terminal:60	調整する、って言ってたから。	has:조정한다,	fix	rewrites
+cx:comma-terminal:60	どこにでもある、普通の町。	has:있는,	keep	rewrites
+cx:comma-terminal:62	「あたしが若く見えた、ってことよね？」	has:보였다,	fix	rewrites
+cx:comma-terminal:62	自分のために作った、小さな箱。	has:만든,	keep	rewrites
