@@ -760,6 +760,41 @@ HD_TEST(pipeline_rewrite_emphasis) {
     for (const auto& c : cases) HD_CHECK_EQ(internal::RewriteEmphasis(c.in, ctx, *snap), std::string(c.want));
 }
 
+// A ゔ no key holds: a name of the name layer in katakana, where the kana before it (two at least) and after it read
+// as words, or the sound it is heard as.
+HD_TEST(pipeline_read_unheld_vu) {
+    const std::string header = "key\tko\tpos\tsem\tgram\tdict\tid\n";
+    const auto loaded = dict::Load({
+        {0, "base.tsv", header + "あの\t저\tE300\t\t\tGN\t1\nちゃん\t짱\tN130\t\t\tGN\t2\nヴォーカル\t보컬\tN110\t\t\tGN\t3\n"},
+        {1, "names.tsv", "#! layer=names\n" + header + "ヴィーナ\t비나\tN130\tQPNVHn\tWb\tGN\t4\nシヴァ\t시바\tN130\tQPNVHn\tWb\tGN\t5\n"},
+    });
+    HD_REQUIRE(loaded.snapshot != nullptr);
+    LineContext ctx;
+    const auto read = [&](std::string_view text) { return internal::ReadUnheldVu(text, ctx, *loaded.snapshot); };
+    const struct { const char *in, *want; } cases[] = {
+        {"ゔぃーな", "ヴィーナ"},
+        {"ゔぃーなちゃん", "ヴィーナちゃん"},
+        {"う゛ぃーなちゃん", "ヴィーナちゃん"},
+        {"あのゔぃーなちゃん", "あのヴィーナちゃん"},
+        {"ねゔぃーな", "ねびーな"},          // one kana before it
+        {"むむゔぃーな", "むむびーな"},      // no word before it
+        {"ゔぃーなむむ", "びーなむむ"},      // nor after it
+        {"しゔぁるみゃー", "しばるみゃー"},  // シヴァ and no word after it
+        {"ゔぉーかる", "ゔぉーかる"},        // held
+        {"う゛ぉーかる", "ゔぉーかる"},
+        {"ゔゔゔ！", "ううう！"},
+        {"ゔゅゔょゔゃゔぇゔ、ゔな", "びゅびょびゃべう、ぶな"},
+        {"かな漢字", "かな漢字"},
+    };
+    for (const auto& c : cases) HD_CHECK_EQ(read(c.in), std::string(c.want));
+    // The words of a long run are walked once: every name in it is still read, and none after kana that are no words.
+    std::string names, spelled;
+    for (int k = 0; k < 40; k++) names += "あの", spelled += "あの";
+    names += "ゔぃーなちゃん", spelled += "ヴィーナちゃん";
+    HD_CHECK_EQ(read(names), spelled);
+    HD_CHECK_EQ(read("むむ" + names), "むむ" + spelled.substr(0, spelled.size() - std::string_view("ヴィーナちゃん").size()) + "びーなちゃん");
+}
+
 HD_TEST(pipeline_join_spelled_out) {
     const auto loaded = dict::Load({{
         0, "base.tsv",

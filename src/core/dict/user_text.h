@@ -114,6 +114,8 @@ public:
     std::vector<const UserEntry*> Search(std::string_view text, LookupMode mode) const;
     // Whether an entry of any mode whose key prefixes text (Search) is longer than past bytes.
     bool KeyPast(std::string_view text, std::size_t past) const;
+    // The byte length of the longest key, 0 for none.
+    std::size_t LongestKey() const { return maxKey_; }
 
 private:
     const UserText* base_ = nullptr;

@@ -80,6 +80,9 @@ public:
     // The longest key that is a prefix of s.
     Match LongestPrefix(std::string_view s) const;
 
+    // The length of the longest key in UTF-16 units, read from the levels of the tree in time linear in it.
+    std::size_t Depth() const;
+
     // Calls f(std::string_view key, int number) for every key in code-point order.
     template <class F>
     void Each(F&& f) const;

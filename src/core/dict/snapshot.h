@@ -330,6 +330,8 @@ public:
     // Whether GetWordInfo of text may give a candidate whose source is longer than past bytes: a
     // key of the base, user or name dictionaries or of the plain entries of ctx that starts text is.
     bool KeyPast(std::string_view text, std::size_t past, const LookupContext& ctx) const;
+    // No source of a candidate of GetWordInfo with ctx and no key of NameRecords has more characters than this.
+    std::size_t LongestKey(const LookupContext& ctx) const;
     // Whether key is a key of the base or user dictionary.
     bool DictionaryWord(std::string_view key) const { return BaseWord(key); }
     // The byte length of the longest name-layer work title (QWK) that starts text and takes part
