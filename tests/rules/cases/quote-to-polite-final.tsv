@@ -1,0 +1,70 @@
+# 규칙: LEX-8314, SPC-12
+rule	input	expected	kind	layer
+cx:to-final:50	終わりましたと。	끝났다고.	fix	rewrites
+cx:to-final:50	でかなり困りましたと。	has:곤란했다고	fix	rewrites
+cx:to-final:50	行きましたと	갔다고	fix	rewrites
+cx:to-final:40	塾に通いましょうと。	has:다니자고	fix	rewrites
+cx:to-final:40	ルールを作りましょうと。	has:만들자고	fix	rewrites
+cx:to-final:30	夫に言われてますと。	has:있다고	fix	rewrites
+cx:to-final:30	見ませんでしたと。	보지 않았다고.	fix	rewrites
+cx:to-final:15	そういう要素が強いですと。	has:강하다고	fix	rewrites
+cx:to-final:15	必要ですと。	필요하다고.	fix	rewrites
+cx:to-final:17	絶対にありませんと。	절대로 없다고.	fix	rewrites
+cx:to-final:20	いいかもしれませんと。	has:모른다고	fix	rewrites
+cx:to-final:60	いいのかなと思っていますと。	has:생각한다고	fix	rewrites
+cx:to-final:14	無理ですと。	무리라고.	fix	rewrites
+cx:to-final:16	話じゃありませんと。	이야기가 아니라고.	fix	rewrites
+cx:to-final:20	もうしないと言ってますと。	has:말한다고	fix	rewrites
+cx:to-final:62	とても感慨深く感じていますと。	has:느끼고 있다고	fix	rewrites
+cx:to-final:62	いま考えていますと。	has:생각하고 있다고	fix	rewrites
+cx:to-final:64	すごく大事なものですと。	has:것이라고	fix	rewrites
+cx:to-final:70	いいことかもしれないと。	has:모른다고	fix	rewrites
+cx:to-final:72	危害を加えてはならないと。	has:안 된다고	fix	rewrites
+cx:to-final:72	上げていかなきゃいけないと。	has:된다고	fix	rewrites
+cx:to-final:72	きちんと説明しないといけないと。	has:안 된다고	fix	rewrites
+cx:to-final:74	くれるわけではないと。	has:아니라고	fix	rewrites
+cx:to-final:76	もう終わりたくないと。	has:싶지 않다고	fix	rewrites
+cx:to-final:55	買うほうですよと。	사는 편이에요.	fix	rewrites
+cx:to-final:55	本当だよねと。	사실이지.	fix	rewrites
+dict:jisjk:343126	お客様に終わりましたという連絡	lacks:던	fix	local-ending
+dict:jisjk:343126	春が来ましたと書いてある。	has:왔습니다라고	fix	local-ending
+dict:jisjk:343126	終わりましたって言われた	lacks:던	fix	local-ending
+dict:jisjk:343126	お送りしました資料をご確認ください。	has:보내 드렸던 자료	keep	local-ending
+cx:to-final:62	テレビを見ていますと。	has:보고 있으면	keep	rewrites
+cx:to-final:62	時間がありますと。	시간이 있으면.	keep	rewrites
+cx:to-final:64	この場合ですと。	has:이라면	keep	rewrites
+cx:to-final:64	東京ですと。	has:이라면	keep	rewrites
+cx:to-final:64	車ですと。	has:이라면	keep	rewrites
+cx:to-final:64	三人ですと。	has:이라면	keep	rewrites
+cx:to-final:64	通常ですと。	has:이라면	keep	rewrites
+cx:to-final:62	毎日続けていますと。	has:있으면	keep	rewrites
+cx:to-final:62	仕事を続けていますと。	has:있으면	keep	rewrites
+cx:to-final:62	笑っていますと。	has:있으면	keep	rewrites
+cx:to-final:62	泣いていますと。	has:있으면	keep	rewrites
+cx:to-final:62	彼を呼んでいますと。	has:있으면	keep	rewrites
+cx:to-final:62	音楽を聞いていますと。	has:있으면	keep	rewrites
+cx:to-final:62	タップしますと。	탭하면.	keep	rewrites
+cx:to-final:62	地図によりますと。	지도에 의하면.	keep	rewrites
+cx:to-final:62	正直 申しますと。	has:말씀드리면	keep	rewrites
+cx:to-final:62	春になりますと。	봄이 되면.	keep	rewrites
+cx:to-final:62	見ていきますと。	보고 가면.	keep	rewrites
+cx:to-final:62	使っていますと、壊れます。	has:있으면	keep	rewrites
+cx:to-final:64	今日ですと、会えます。	has:오늘이라면	keep	rewrites
+cx:to-final:64	このままですと。	has:이대로이라면	keep	rewrites
+cx:to-final:64	今ですと。	has:지금이라면	keep	rewrites
+cx:to-final:15	嬉しいですと言った。	has:말했다	keep	rewrites
+cx:to-final:17	ありませんとは言えない	lacks:없다고.	keep	rewrites
+cx:to-final:20	言ってますとも。	lacks:말한다고	keep	rewrites
+cx:to-final:40	行きましょうとも。	lacks:자고	keep	rewrites
+cx:to-final:50	行きましたとき	lacks:다고	keep	rewrites
+cx:to-final:70	かもしれないとも思う	lacks:다고.	keep	rewrites
+cx:to-final:60	思っていますと、	has:생각하면	keep	rewrites
+cx:to-final:14	無理ですとも。	lacks:무리라고.	keep	rewrites
+cx:to-final:16	話じゃありませんとも。	lacks:아니라고.	keep	rewrites
+cx:to-final:72	したたかにならないと。	lacks:다고	keep	rewrites
+cx:to-final:72	いけないと思った。	안 된다고 생각했다.	keep	rewrites
+cx:to-final:76	早く行かないと。	빨리 가야 한다.	keep	rewrites
+cx:to-final:74	プロじゃないと。	프로가 아니면.	keep	rewrites
+cx:to-final:30	お迎えにいきませんと。	has:않으면	keep	rewrites
+cx:to-final:55	姉と。	언니와.	keep	rewrites
+cx:to-final:55	いいですねと。	좋네요.	keep	rewrites

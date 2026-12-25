@@ -1,0 +1,4 @@
+# 규칙: LAY-45, LAY-14
+rule	input	expected	kind	layer
+wrapped:marked-label	戦争の中にいる\n島田》でも違う	전쟁 안에 있다\n시마다》하지만 다르다	fix	driver
+wrapped:marked-label	長く続く雨の\n影響は大きい》	길게 계속되는 비의\n영향은 크다》	keep	driver

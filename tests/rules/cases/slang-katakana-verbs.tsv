@@ -52,7 +52,7 @@ normalize:kata-hore	大切なのは その絵にホレたか どうか	중요한
 normalize:kata-hore	こんな男に ２回もホレるなんて～	이런 남자에게 2번이나 반하다니~	fix	normalize
 normalize:kata-hore	あっ 言っておくが 俺にはホレるなよ？	앗 말하지만 나에게는 반하지 마?	fix	normalize
 normalize:kata-hore	だからやるんだよ。ホレ行きな	그러니까 해. 자 가	fix	normalize
-normalize:kata-hore	こないだなんかね、ホレ薬とハゲ薬をまちがえちゃって	지난번무슨, 미약과 대머리약을 오인해서	fix	normalize
+normalize:kata-hore	こないだなんかね、ホレ薬とハゲ薬をまちがえちゃって	지난번 뭔가, 미약과 대머리약을 오인해서	fix	normalize
 normalize:kata-hore	ハラホレヒレハレ～！	하라호레히레하레~!	keep	normalize
 normalize:kata-hore	ヒレホレー ヒレホレー	히레호레이 히레호레이	keep	normalize
 dict:w:34167	ホレおばあさんはこういうと、門をしめてしまいました。	홀레 할머니는 이렇게 말하자, 문을 차지해버렸습니다.	fix	lookup

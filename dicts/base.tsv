@@ -7386,7 +7386,7 @@ ttt	ttt	K110			GN				jisjk:201744
 お取引いただいております貴社	거래를 하고 계시는 귀사	I110			GN				jisjk:260640		
 お取引き	거래	N110		Hd	GN				jisjk:165744		
 お受け	받아들&AJ@	M449			GN				jisjk:374750		
-お口に合	입맛에 &FB@	M420			GN				jisjk:267612		
+お口に合	입맛에 &FB@	M420		Sv	GN				jisjk:267612		
 お古	고물	N110			GN				jisjk:13842		
 お召し	부르심	N110			GN				jisjk:373377		
 お召しあが	드&AE@	M448			GN				jisjk:266650		
@@ -17985,7 +17985,7 @@ ttt	ttt	K110			GN				jisjk:201744
 これからも	앞으로도	E311			GN				jisjk:396		
 これかれ	이것과 저것	N120			GN				jisjk:183122		
 これくらい	이 정도	N110			GN				jisjk:265861		
-これこれ	이러이러	N110			GN				jisjk:183124		
+これこれ	이거 이거	N110			GN				jisjk:183124		
 これこれの	이러이러한 	N120			GN				jisjk:350692		
 これざた	세상 소문	I110	UTsUHr		GN				jisjk:40992		
 これしき	이 정도	N110			GN				jisjk:183126		
@@ -21478,9 +21478,9 @@ ttt	ttt	K110			GN				jisjk:201744
 しっくりこな	이해가 안 $KX@	H7N0			GN				jisjk:139149		
 しっくりと	잘 어울&AA@	M42;			GN				jisjk:202405		
 しっくりとあ	잘 어울&AA@	M420	VCp		GN				jisjk:122375		
-しっくりと合	잘 어울&AA@	M420	VCp		GN				jisjk:122374		
+しっくりと合	잘 어울&AA@	M420	VCp	Sv	GN				jisjk:122374		
 しっくりと行	잘 조화&C6@	M42?			GN				jisjk:121326		
-しっくり合	잘 어울&AA@	M420			GN				jisjk:121308		
+しっくり合	잘 어울&AA@	M420		Sv	GN				jisjk:121308		
 しっくり行	잘 조화&C6@	M42?			GN				jisjk:121313		
 しっけ	습기	1110			GN				jisjk:106407		
 しっけつ	실혈	N110	QHP		GN				jisjk:187788		-1
@@ -29785,8 +29785,8 @@ ttt	ttt	K110			GN				jisjk:201744
 そろばん	주판	N110			GN				jisjk:41229		
 そろばんがあ	계산이 &FB@	M420			GN				jisjk:138071		
 そろばんがもてな	수지가 맞지 $DH@	H7N0			GN				jisjk:136864		
-そろばんが合	수지가 &FB@	M420			GN				jisjk:118189		
-そろばんが合	계산이 &FB@	M420			GN				jisjk:138070		
+そろばんが合	수지가 &FB@	M420		Sv	GN				jisjk:118189		
+そろばんが合	계산이 &FB@	M420		Sv	GN				jisjk:138070		
 そろばんが持てな	수지가 맞지 $DH@	H7N0			GN				jisjk:136862		
 そろばんずく	타산적인 태도	N110			GN				jisjk:201072		
 そろばんをはじ	주판을 &F6@	M441			GN				jisjk:138074		
@@ -34735,7 +34735,7 @@ ttt	ttt	K110			GN				jisjk:201744
 と判断	(이)라고 판단	N110		TuPj	GN				jisjk:259619		
 と化	(으)로 변&AV@	M423		PjTu	GN				jisjk:266769		
 と受け取られ	(으)로 받아들여&AL@	M427		Tu	GN				jisjk:142703		
-と合	(와)과 &FB@	M4U0		Tu	GN				jisjk:261767		
+と合	(와)과 &FB@	M4U0		TuSv	GN				jisjk:261767		
 と合わせ	(와)과 합&AV@	M427		TuPj	GN				jisjk:264185		
 と合致	(와)과 합치&AV@	M429		Tu	GN				jisjk:147974		
 と同じ	(와)과 %B3@	G8U0		TuPj	GN				jisjk:117001		
@@ -36884,7 +36884,7 @@ ttt	ttt	K110			GN				jisjk:201744
 に似てるよう	(을)를 닮은 것 %B3@	G8U0		TuPj	GN				jisjk:139270		
 に似付かわし	에 걸$KS@	H7U0		TuPj	GN			명사 뒤 に似付かわしい는 `에 걸맞다`다(GRM-3963).	grm:3963:に似付かわし-1		
 に似付かわしくな	에 어울리지 $DH@	H7U0		TuPj	GN			명사 뒤 に似付かわしくない는 `에 어울리지 않는`이다(場に 자리에)(GRM-3963).	grm:3963:に似付かわしくな-1		
-に似合	에 어울&AA@	M420		PjTu	GN				jisjk:265890		
+に似合	에 어울&AA@	M420		PjTuSv	GN				jisjk:265890		
 に侍	모&AE@	M419			GN				jisjk:91263		
 に係	(와)과 관련&C6@	M428		TuPj	GN				jisjk:145017		
 に係わ	(와)과 관계&C6@	M428		TuPj	GN				jisjk:145012		
@@ -36923,8 +36923,8 @@ ttt	ttt	K110			GN				jisjk:201744
 に反対され	(이)가 반대&AV@	M427		Tu	GN				jisjk:201845		
 に取り入れてい	에 도입&AV@	M42?		Tu	GN				jisjk:145292		
 に叱られ	에게 야단&FB@	M427		TuPj	GN				jisjk:265346		
-に合	에 &FB@	M420		TuPj	GN				jisjk:264965		
-に合	에게 &FB@	M420		PjTu	GN	3166	||1 A-1== "VHn"	「に合」가 사람 코드 VHn이 있는 단어 뒤에 오면 ‘에게 맞다’를 고른다.	jisjk:341963		
+に合	에 &FB@	M420		TuPjSv	GN				jisjk:264965		
+に合	에게 &FB@	M420		PjTuSv	GN	3166	||1 A-1== "VHn"	「に合」가 사람 코드 VHn이 있는 단어 뒤에 오면 ‘에게 맞다’를 고른다.	jisjk:341963		
 に合わせ	에 맞&CL@	M427		PjTu	GN				jisjk:265413		
 に合致	에 합치&AV@	M429		TuPj	GN				jisjk:364243		
 に向か	(으)로 향&AV@	M410	XXX	PjTu	GN				jisjk:91278		
@@ -40796,7 +40796,7 @@ ttt	ttt	K110			GN				jisjk:201744
 ました	5던 것	S5:0			GN	2549	||1 &&2 S+1== "よう" P+1== "8**"	뒤에 よう 형용동사가 오면 어미 ました를 았던 것으로 고른다. (미발동: rare-context)	jisjk:266452		
 ました	5음	S5:0			GN	2658	||1 &&2 S+1== "にもかかわらず" P+1== "3**"	부사 にもかかわらず 바로 앞의 어미 ました를 과거 명사형 '-았음'으로 고른다. (미발동: rare-context)	jisjk:267127		
 ました	8	S5:0			GN	2720	||2 &&2 A+1-= "VHn" ||2 S+2== "です" S+2== "だ" &&2 A+1-= "VHn" P+2== "4**"	ました는 다음 말이 사람 의미 계열이고 그다음 말이 です·だ 또는 동사이면 과거 관형형 8을 고른다.	jisjk:267505		
-ました	5던	S5:0			GN	3400	||2 G+0!= "Ow" &&4 S+0== "いた" D+0== "&A7@" P+0== "4**" Y+0= ""	문장 중간의 ました를 던으로 고르고 いた가 니다 계열 후보일 때는 어미 번역을 지운다.	jisjk:343126		
+ました	5던	S5:0			GN	3400	||2 &&10 G+0!= "Ow" S+1!= "と" S+1!= "とさ" S+1!= "Lと言" S+1!= "Lとい" S+1!= "Lって" S+1!= "とか" S+1!= "Lとの" S+1!= "とも" S+1!= "と、" &&4 S+0== "いた" D+0== "&A7@" P+0== "4**" Y+0= ""	문장 중간의 ました를 던으로 고르고(인용의 と, って 앞은 빼고) いた가 니다 계열 후보일 때는 어미 번역을 지운다.	jisjk:343126		
 ました	6 있었습니다	S570			GN	4566	||1 G+0== "Dx"	ました는 현재 동사에 Dx 문법 코드가 있으면 과거 지속 상태인 ‘-어 있었습니다’ 계열 어미로 고른다.	jisjk:365712		
 ました	1고 있었습니까	S570			GN	4881	||1 D+1== "?"	물음표 앞의 ました 어미를 고 있었습니까로 고른다.	jisjk:374161		
 ましたか	5습니까	S5:0			GN				jisjk:4417		
@@ -42752,7 +42752,7 @@ ttt	ttt	K110			GN				jisjk:201744
 やたらと	쓸데없이	E300			GN	3647	||2 P+1== "7**8**" &&3 P+1== "1**" P+2== "2**" P+3== "7**8**"	やたらと는 형용사·형용동사 앞이나 명사와 조사를 거쳐 그 품사가 이어지는 앞에서 '쓸데없이'를 고른다.	jisjk:345024		
 やたらに	쓸데없이	E311			GN				jisjk:1339		
 やたらに	함부로	E311			GN				jisjk:265149		
-やたらよく合	의외로 잘&FB@	M420		Pe	GN				jisjk:264973		
+やたらよく合	의외로 잘&FB@	M420		PeSv	GN				jisjk:264973		
 やだな	싫다	N110			GN				jisjk:373968		
 やっかい	귀%C4@	G8U0			GN				jisjk:147246		
 やっかい	폐	N110			GN				jisjk:344083		
@@ -43403,7 +43403,7 @@ ttt	ttt	K110			GN				jisjk:201744
 よく分からな	잘 $C4@	H7M0		Av	GN				jisjk:117160		
 よく効	잘 &J6@	E421		Ma	GN	1308	||1 &&2 U+0== "Lません" D+0= "효과가 &M9@"	よく効는 `잘 듣다`이고 ません 계열 어미에서는 `효과가 없다`다(LEX-4914).	jisjk:117066		
 よく合	자주 만&A5@	M420			GN	2318	||1 &&2 P-1== "2**" A-2== "QPNVHnVPl"	よく合가 사람·인명·장소 의미 명사와 조사 뒤에 오면 자주 만나다를 고른다. (미발동: rare-word) [의심] 合う의 사람·장소 보어만으로 자주 만나다를 고르므로 잘 맞다·어울리다 의미의 彼とよく合う까지 만남으로 오독할 수 있다.	jisjk:265410		
-よく合	잘 어울&AA@	M420	XXX		GN				jisjk:265411		
+よく合	잘 어울&AA@	M420	XXX	Sv	GN				jisjk:265411		
 よく尋ねられる質問	자주 받는 질문	N110			GN				jisjk:151904		
 よく映	잘 어울&AA@	M428			GN				jisjk:147435		
 よく晴れて暖か	아주 맑고 따뜻$AB@	H7N0			GN				jisjk:138336		
@@ -50042,7 +50042,7 @@ ttt	ttt	K110			GN				jisjk:201744
 ウベハウス中海工業	우베 하우스 츄가이공업	N130	QIDVGt		GN				jisjk:43978		
 ウベボード	우베보드	N130	QIDVGt		GN				jisjk:43979		
 ウマ	말	N130	QAA		GN				jisjk:103517		
-ウマが合	서로 마음이 &FB@	M420		Pn	GN				jisjk:364728		
+ウマが合	서로 마음이 &FB@	M420		PnSv	GN				jisjk:364728		
 ウマル	우말	N130	QPN		GN				jisjk:366860		
 ウマ肥ゆる秋	천고마비의 계절	A9D0			GN				jisjk:340348		
 ウミガメ	바다거북	N130	QAA		GN				jisjk:97794		
@@ -66794,7 +66794,7 @@ ttt	ttt	K110			GN				jisjk:201744
 ソラリス	솔라리스	N110			IT				jisjk:260093		
 ソラリゼーション	솔라리제이션	N110			GN				jisjk:130555		
 ソラーリ	소라리	N130	QPN		GN				jisjk:365953		
-ソリが合	뜻이 &FB@	M4U0		Pn	GN				jisjk:375326		
+ソリが合	뜻이 &FB@	M4U0		PnSv	GN				jisjk:375326		
 ソリア	소리아	N130	QPN		GN				jisjk:368156		
 ソリアーノ	소리아노	N130	QPN		GN				jisjk:367732		
 ソリオン	솔리온	N110	VEl		GN				jisjk:130556		
@@ -97854,7 +97854,7 @@ ttt	ttt	K110			GN				jisjk:201744
 三慧	삼혜	N110	UCl		GN				jisjk:232815		
 三慶物産	산케이 물산	I130	QIDVGt		GN				jisjk:72501		
 三慶興産	산케이 흥산	I130	QIDVGt		GN				jisjk:72502		
-三成	미나리	N130	QPN	Wa	GN				jisjk:8028		
+三成	미츠나리	N130	QPN	Wb	GN				jisjk:8028		
 三成	미나리	N130	QCT		GN				jisjk:8029		
 三成	삼성	N130	QST		GN				jisjk:374068		
 三成洞	삼성동	N130	QCT		GN				jisjk:375498		
@@ -121016,7 +121016,7 @@ ttt	ttt	K110			GN				jisjk:201744
 似て非なる	비슷하면서도 다른	C0D1			GN				jisjk:4696		
 似の	닮은	N110		BhNn	GN				jisjk:357503		
 似付かわしくな	어울리지 $DH@	H7U0			GN			似付かわしくない는 동사 어울리다의 부정이라 꾸밀 때 `어울리지 않는`이다(GRM-3963).	grm:3963:似付かわしくな-1		
-似合	어울&AA@	M420			GN				jisjk:93270		
+似合	어울&AA@	M420		Sv	GN				jisjk:93270		
 似合い	조화	N110			GN				jisjk:7713		
 似合いの	잘 어울리는	E0H0			GN				jisjk:123600		
 似合わし	적합$AB@	H7U0			GN				jisjk:5628		
@@ -133850,7 +133850,7 @@ ttt	ttt	K110			GN				jisjk:201744
 出口町	데구치쵸	N130	QCTVPl		GN				jisjk:310648		
 出口端ノ丁	데구치하시노쵸	I130	QCTVPl		GN				jisjk:310650		
 出合	만&A5@	M420			GN				jisjk:13042		
-出合	어울&AA@	M410	UClVAcVCp		GN				jisjk:13043		
+出合	어울&AA@	M410	UClVAcVCp	Sv	GN				jisjk:13043		
 出合い	만남	N110			GN				jisjk:13044		
 出合い	합류점	N110			BZ	4002	||1 &&5 S-1== "で" G-3== "NjNd" S+1== "が" P+2== "4**" D-1= "에서"	수치 표현을 동반한 で 뒤이고 が와 동사가 뒤따르면 出合い를 합류점으로 고르고 で를 에서로 바꾼다. (미발동: rare-word)	jisjk:355078		-1
 出合い茶屋	밀회 장소	N110	VBl		GN				jisjk:244938		
@@ -133879,7 +133879,7 @@ ttt	ttt	K110			GN				jisjk:201744
 出城	데시로	N130	QCTVPl		GN				jisjk:310654		
 出場	출전	N110		HdHc	GN				jisjk:36347		
 出場中	출전중	N110	UMe		GN				jisjk:190183		
-出場枠	출전 범위	N110	VPl		GN				jisjk:190185		
+出場枠	출전 자리	N110	VPl		GN				jisjk:190185		
 出場校	출전교	N110	VBl		GN				jisjk:190181		
 出塁	출루	N110			GN				jisjk:103106		
 出塁率	출루율	I110			GN				jisjk:103107		
@@ -148194,7 +148194,7 @@ ttt	ttt	K110			GN				jisjk:201744
 反っ歯	뻐드렁니	N110	VBp		GN				jisjk:200832		
 反ら	뒤로 젖&AW@	M433			GN				jisjk:92957		
 反り	휘어진 상태	N110			GN				jisjk:7591		
-反りが合	뜻이 &FB@	M420		Pn	GN				jisjk:360143		
+反りが合	뜻이 &FB@	M420		PnSv	GN				jisjk:360143		
 反りが合わな	뜻이 맞지 $DH@	H7N0			GN				jisjk:136840		
 反りを打	휘게 &AV@	M444			GN				jisjk:138056		
 反り橋	홍예다리	N110	VBl		GN				jisjk:240585		
@@ -149548,7 +149548,7 @@ ttt	ttt	K110			GN				jisjk:201744
 口に乗	입에 &E6@	M418	UTs		GN				jisjk:92046		
 口に出	말&AV@	M433	UTs		GN				jisjk:92047		
 口に出来な	입에 담을 수$FA@	H7U0			GN				jisjk:261988		
-口に合	입맛에 &FB@	M420			GN				jisjk:201524		
+口に合	입맛에 &FB@	M420		Sv	GN				jisjk:201524		
 口に含	입에 &H5@	M425		Pn	GN				jisjk:343199		
 口のききかたが悪	말버릇이 나$A5@	H7U0			GN				jisjk:202278		
 口のなか	입속	N110	VBlVBp		GN				jisjk:176101		
@@ -151543,7 +151543,7 @@ ttt	ttt	K110			GN				jisjk:201744
 各項	각 항	N110	VPl		GN				jisjk:14449		
 各項目	각 항목	N110			GN				jisjk:362928		
 各駅	각 역	N110			GN				jisjk:96247		
-合	&FB@	M410			GN				jisjk:95870		
+合	&FB@	M410		Sv	GN				jisjk:95870		
 合いかぎ	곁쇠	I110			GN				jisjk:108831		
 合いことば	표어	I110	UTs		GN				jisjk:88568		
 合いごま	말	N110	VRw		GN				jisjk:123791		
@@ -155092,7 +155092,7 @@ ttt	ttt	K110			GN				jisjk:201744
 呼号	큰소리&AO@	M419			GN				jisjk:119882		
 呼名	호명	N110			GN				jisjk:39196		
 呼吸	호흡	N110		Hd	GN				jisjk:39205		
-呼吸が合	호흡이 &FB@	M410			GN				jisjk:95991		
+呼吸が合	호흡이 &FB@	M410		Sv	GN				jisjk:95991		
 呼吸が荒	호흡이 거$J7@	H7U0			GN				jisjk:257564		
 呼吸をのみこ	요령을 터득&AV@	M425			GN				jisjk:119259		
 呼吸を知ってい	요령을 &K6@	M417			GN				jisjk:95993		
@@ -206801,7 +206801,7 @@ ttt	ttt	K110			GN				jisjk:201744
 息がかか	후원을 &FD@	M418			GN				jisjk:93789		
 息がつ	이자가 &HC@	M421			GN				jisjk:137995		
 息が切れ	숨이 &AN@	M427			GN				jisjk:143847		
-息が合	마음이 &FB@	M420			GN				jisjk:143842		
+息が合	마음이 &FB@	M420		Sv	GN				jisjk:143842		
 息が弾	숨이 거칠어&AL@	M425	QHP		GN				jisjk:143859		
 息が急	숨이 &AN@	M421	QHP		GN				jisjk:143850		
 息が止ま	숨이 막&AW@	M428	SFl		GN				jisjk:143857		
@@ -206820,7 +206820,7 @@ ttt	ttt	K110			GN				jisjk:201744
 息づき	호흡	N110			GN				jisjk:76375		
 息づまりそう	숨막힐 것 %B3@	G8U0			GN				jisjk:139290		
 息の下	숨결 속	N110			GN				jisjk:125278		
-息の合	마음이 &FB@	M420			GN				jisjk:143938		
+息の合	마음이 &FB@	M420		Sv	GN				jisjk:143938		
 息の根	숨통	I110	VBp		GN				jisjk:76376		
 息の根を止め	숨통을 &Hk@	M447			GN				jisjk:143957		
 息の緒	생명	N110			GN				jisjk:125277		
@@ -214964,7 +214964,7 @@ ttt	ttt	K110			GN				jisjk:201744
 推薦を取りつけ	추천을 얻어&A6@	M447			GN				jisjk:136605		
 推薦人	추천인	N110	VHn		GN				jisjk:196267		
 推薦候補	추천후보	I110			GN				jisjk:111657		
-推薦枠	추천 범위	N110	VPl		GN				jisjk:196271		
+推薦枠	추천 자리	N110	VPl		GN				jisjk:196271		
 推計	추계	N110	UTh	Hd	GN				jisjk:36125		
 推計学	추계학	N110			GN				jisjk:237713		
 推計課税	추계과세	N110			GN				jisjk:237712		
@@ -250631,7 +250631,7 @@ ttt	ttt	K110			GN				jisjk:201744
 気が付	&Mg@	M411			GN				jisjk:92209		
 気が付	정신이 &L4@	M421			GN	2566	||1 M+0== "53*"	어미 코드가 53 계열이면 「気が付」를 ‘정신이 들다’로 고른다. (미발동: rare-context)	jisjk:266524		
 気が利	생각이 잘 미&AO@	M411			GN				jisjk:92207		
-気が合	마음이 &FB@	M410			GN				jisjk:92216		
+気が合	마음이 &FB@	M410		Sv	GN				jisjk:92216		
 気が向	기분이 내&AQ@	M411			GN				jisjk:92217		
 気が多	변덕스$G7@	H7U0			GN				jisjk:5436		
 気が差	꺼림칙한 느낌이 &L4@	M413			GN				jisjk:92214		
@@ -250839,7 +250839,7 @@ ttt	ttt	K110			GN				jisjk:201744
 気合	기합	N110			GN				jisjk:17831		
 気合い	기합	I110			GN				jisjk:63821		
 気合が入ってい	기합이 들어가서 $DE@	H7N0			GN				jisjk:122228		
-気合が合	서로 호흡이 &FB@	M410			GN				jisjk:92240		
+気合が合	서로 호흡이 &FB@	M410		Sv	GN				jisjk:92240		
 気合入	기합이 들어&A1@	M428			GN				jisjk:264546		
 気味	기미	N110	VBp		GN				jisjk:17799		
 気味	기색	N110	UFl		GN				jisjk:17798		
@@ -286720,9 +286720,9 @@ ttt	ttt	K110			GN				jisjk:201744
 秀十郎	히데쥬우로우	N130	QPN	Wb	GN				jisjk:348756		
 秀句	뛰어난 문구	N110	UTs		GN				jisjk:189236		
 秀司	슈지	N130	QPN		GN				jisjk:101199		
-秀吉	히데키치	N130	QPN	Wb	GN				jisjk:9661		
+秀吉	히데요시	N130	QPN	Wb	GN				jisjk:9661		
 秀吉	슈키치	N130	QPN	Wb	GN				jisjk:343022		
-秀吉	히데요시	N130	QPN	Wb	GN				jisjk:343023		
+秀吉	히데키치	N130	QPN	Wb	GN				jisjk:343023		
 秀吉	스기루	N130	QPN	Wb	GN				jisjk:343024		
 秀吟	뛰어난 시가	N110			GN				jisjk:189234		
 秀和	히데카즈	N130	QPN	Wb	GN				jisjk:9704		
@@ -292345,7 +292345,7 @@ ttt	ttt	K110			GN				jisjk:201744
 算用数字	산용숫자	I110			GN				jisjk:72404		
 算的	산적	N110			GN				jisjk:100695		
 算盤	주판	N110	VPe		GN				jisjk:25495		
-算盤が合	수지가 &FB@	M410			GN				jisjk:93374		
+算盤が合	수지가 &FB@	M410		Sv	GN				jisjk:93374		
 算盤尽く	타산적인 태도	N110			GN				jisjk:201071		
 算編	산편	N110			GN				jisjk:100703		
 算術	산술	N110		Hd	GN				jisjk:25498		
@@ -300160,7 +300160,7 @@ ttt	ttt	K110			GN				jisjk:201744
 義男	요시오	N130	QPN		GN				jisjk:104221		
 義眼	의안	N110	VBp		GN				jisjk:31071		
 義紀	요시노리	N130	QPN	Wb	GN				jisjk:118592		
-義経	의경	N110	VBkVSwUCl		GN				jisjk:255276		
+義経	요시츠네	N130	QPN	Wb	GN				jisjk:255276		
 義経千本桜	의경천본사쿠라	N110	UArUAr		GN				jisjk:255277		
 義経記	의경기	N110	VBkVSw		GN				jisjk:230967		
 義絶	의절	N110		Hd	GN				jisjk:31076		
@@ -300842,7 +300842,7 @@ ttt	ttt	K110			GN				jisjk:201744
 考えてもい	생각해도 $DE@	H7N0			GN				jisjk:122144		
 考えてもいな	생각하지도 못$AB@	H7N0			GN				jisjk:122145		
 考えにく	생각하기 어$G8@	H7N0			GN				jisjk:120226		
-考えに合	생각에 &FB@	M410			GN				jisjk:265117		
+考えに合	생각에 &FB@	M410		Sv	GN				jisjk:265117		
 考えはな	생각은 $FA@	H7N0			GN				jisjk:122147		
 考えもつかな	상상도 할 수 $FA@	H7U0			GN				jisjk:268206		
 考えもの	생각해 볼 일	I110			GN				jisjk:109152		
@@ -319642,7 +319642,7 @@ ttt	ttt	K110			GN				jisjk:201744
 見受けられ	보&AJ@	M427			CT			GRM-700	jisjk:260611		
 見台	받침대	N110	VPeVBkVSw		GN				jisjk:178519		
 見合	중매	N110			GN				jisjk:155213		
-見合	어울&AA@	M420			GN				jisjk:344057		
+見合	어울&AA@	M420		Sv	GN				jisjk:344057		
 見合	마주&AY@	M420			GN	3530	||1 S-2== "顔"	見合의 두 단어 앞에 顔가 있으면 마주보다를 고른다. (미발동: rare-context)	jisjk:344058		
 見合い	맞선	N110		Hd	GN				jisjk:6799		
 見合い	균형	N110			BZ				jisjk:360782		-1
@@ -322436,7 +322436,7 @@ ttt	ttt	K110			GN				jisjk:201744
 話がつ	얘기가 끝&A5@	M411			GN				jisjk:96030		
 話がわか	말을 이해&AV@	M418			GN				jisjk:96031		
 話が上手	말을 잘$Kz@	H7N0		Av	GN				jisjk:137673		
-話が合	얘기가 들어&FB@	M410			GN				jisjk:96034		
+話が合	얘기가 들어&FB@	M410		Sv	GN				jisjk:96034		
 話が変わ	화제가 바&CW@	M418			GN				jisjk:96032		
 話が違	얘기가 &EF@	M410			GN				jisjk:96033		
 話こ	이야기에 빠&AL@	M4U5			GN				jisjk:117005		
@@ -329277,7 +329277,7 @@ ttt	ttt	K110			GN				jisjk:201744
 身に付け	몸에 지&A7@	M447			GN	1334	||1 S-2== "R力"	두 단어 앞 표기가 力으로 끝나면 身に付け를 '몸에 지니다'로 고른다. (미발동: rare-context)	jisjk:118124		
 身に付け	습득&AV@	M447			GN	1335	||2 S-2== "技術" &&3 P-1== "2**" P-2== "1**" A-2-= "UTt"	두 단어 앞이 「技術」이거나 기술 의미 계열 명사와 조사 뒤이면 「身に付け」를 ‘습득하다’로 고른다. (미발동: rare-context)	jisjk:118126		
 身に余	분수에 넘&AO@	M418			GN				jisjk:93884		
-身に合	몸에 &FB@	M410			GN				jisjk:93885		
+身に合	몸에 &FB@	M410		Sv	GN				jisjk:93885		
 身に覚えがあ	기억이 &HN@	M428		MaPn	GN	1331	||1 &&2 U+0== "Lません" D+0= "기억이 &M9@"	身に覚えがあ의 어미가 ません으로 시작하면 번역을 기억이 없다로 바꾼다. (미발동: rare-word)	jisjk:118076		
 身に覚えのあ	익숙&Mf@	M428			GN				jisjk:363576		
 身のうえ	신상	I110			GN				jisjk:76947		
@@ -339908,9 +339908,9 @@ ttt	ttt	K110			GN				jisjk:201744
 釣り出	낚아 &A6@	M433			GN				jisjk:94912		
 釣り出	꾀어&A6@	M443			GN				jisjk:143960		
 釣り台	멜대	N110			GN				jisjk:244162		
-釣り合	어울&AA@	M410			GN				jisjk:94915		
+釣り合	어울&AA@	M410		Sv	GN				jisjk:94915		
 釣り合	평형을 이&CB@	M420			GN				jisjk:143905		
-釣り合	어울&AA@	M420	VCp		GN				jisjk:143909		
+釣り合	어울&AA@	M420	VCp	Sv	GN				jisjk:143909		
 釣り合い	균형	N110			GN				jisjk:11470		
 釣り堀	조어장	I110	VPl		GN				jisjk:83756		
 釣り場	낚시터	K110			GN				jisjk:201751		
@@ -339954,7 +339954,7 @@ ttt	ttt	K110			GN				jisjk:201744
 釣具	낚시 도구	N110	VPe		GN				jisjk:33719		
 釣出	꾀어&A6@	M443			GN				jisjk:143963		
 釣合	균형	N110			GN				jisjk:33732		
-釣合	어울&AA@	M410			GN				jisjk:143912		
+釣合	어울&AA@	M410		Sv	GN				jisjk:143912		
 釣合い	균형	N110			GN				jisjk:83773		
 釣場	낚시 장소	N110	VPl		GN				jisjk:33728		
 釣士田	료시다	N130	QCTVPl		GN				jisjk:338518		
@@ -342821,7 +342821,7 @@ ttt	ttt	K110			GN				jisjk:201744
 長老沼	쵸로누마	I110	QCT		GN				jisjk:82362		
 長老派教会	장로파 교회	N110	UClVBl		GN				jisjk:243454		
 長考	장고	N110		Hd	GN				jisjk:32239		
-長者	연장자	N110	VHn		GN				jisjk:32287		
+長者	부자	N110	VHn		GN				jisjk:32287		
 長者	쵸쟈	N130	QCTVPl		GN				jisjk:308908		
 長者ケ原	쵸쟈가하라	I130	QCTVPl		GN				jisjk:308910		
 長者丁	쵸쟈테이	N130	QCTVPl		GN				jisjk:308915		
@@ -343949,7 +343949,7 @@ ttt	ttt	K110			GN				jisjk:201744
 間違	잘못&AV@	M430			GN	620	||2 &&3 ||2 S-1== "は" S-1== "が" P-1== "2**" A-2== "QPNVHnVGt" &&4 M+0== "530" S-1== "ひとつ" P-1== "1**" D-1= "조금만"	사람 명사와 주격·주제 조사 뒤의 間違를 '잘못하다'로 고르고 ひとつ 뒤의 가정형이면 앞말을 '조금만'으로 바꾼다.	jisjk:91668		
 間違	틀림	N110			GN				jisjk:91669		
 間違	틀&AA@	M430		Dx	GN	3313	||1 S-1== "を"	を 바로 뒤에서 間違를 틀리다로 고른다. (미발동: rare-context)	jisjk:342695		
-間違	잘못&C6@	M430		Dx	GN	4745	||1 &&2 U+0== "Lる" M+0== "57*"	間違의 어미가 る로 시작하고 57 계열이면 잘못되다라는 번역을 고른다. (미발동: rare-context)	jisjk:373352		
+間違	잘못&C6@	M430		Dx	GN	4745	||1 &&2 ||2 U+0== "Lる" U+0== "Lます" M+0== "57*"	間違의 어미가 る나 ま로 시작하고 57 계열이면 잘못되다라는 번역을 고른다. (미발동: rare-context)	jisjk:373352		
 間違い	실수	N110		Hd	GN				jisjk:60394		
 間違いあ	틀림&HN@	M4U8		Ma	GN	3333	||1 &&2 U+0== "Lません" D+0= "틀림&M9@"	間違いあ는 어미가 ません으로 시작하면 어간을 틀림없다로 바꾼다.	jisjk:342809		
 間違いな	틀림$FA@	H7U0			GN				jisjk:5331		
@@ -344003,8 +344003,8 @@ ttt	ttt	K110			GN				jisjk:201744
 閠月	윤달	N110	UMe		GN				jisjk:202881		
 関	관계&AV@	M439			GN				jisjk:91988		
 関	관	N110	XXX	On	GN				jisjk:258536		
-関	칸	N130	QPN	Wa	GN				jisjk:364538		
-関	세키	N130	QPN	Wa	GN				jisjk:365048		
+関	세키	N130	QPN	Wa	GN				jisjk:364538		
+関	칸	N130	QPN	Wa	GN				jisjk:365048		
 関	관계&AV@	M438			GN				jisjk:366341		
 関が丘	세키가오카	N130	QCTVPl		GN				jisjk:303947		
 関が原	세키가하라	I110	QCT		GN				jisjk:62116		
@@ -353958,7 +353958,7 @@ ttt	ttt	K110			GN				jisjk:201744
 馨一郎	케이이치로우	N130	QPN	Wb	GN				jisjk:356766		
 馬	말	N110	QAAVTp		GN				jisjk:116136		
 馬	마	N110		OnZ7	GN				jisjk:259143		
-馬が合	서로 마음이 &FB@	M420			GN				jisjk:92663		
+馬が合	서로 마음이 &FB@	M420		Sv	GN				jisjk:92663		
 馬く町	바쿠로쵸	I110	VPl		GN				jisjk:68316		
 馬ぐわ	써레	N110	VPe		GN				jisjk:203576		
 馬の耳に念仏	소 귀에 경 읽기	N110	UTs		GN				jisjk:127045		

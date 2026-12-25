@@ -1,0 +1,16 @@
+# 규칙: LAY-47
+rule	input	expected	kind	layer
+names:nested-reading	(振(ふ)り子(こ)が刻(きざ)む音)	(진자가 새기는 소리)	fix	names
+names:nested-reading	(転(ころ)がる音(おと))	(구르는 소리)	fix	names
+names:nested-reading	(ドアの閉(し)まる音(おと))	(문이 닫히는 소리)	fix	names
+names:nested-reading	(風(かぜ)の音(おと))	(바람 소리)	fix	names
+names:nested-reading	(正解の音(おと))	(정답의 소리)	fix	names
+names:nested-reading	(操作音(そうさおん))はい	lacks:소사온	fix	names
+names:nested-reading	(鳴(な)き声(ごえ))	(울음소리)	keep	names
+names:nested-reading	(拍手(はくしゅ))	(박수)	keep	names
+names:nested-reading	（結果(まあまあ)）	has:자자	keep	names
+names:nested-reading	（姉(ゆき)）はい	has:유키	keep	names
+names:nested-reading	(猫（たま）)にゃあ	has:타마	keep	names
+names:nested-reading	(恭(きょう))はい	has:쿄	keep	names
+names:nested-reading	猫（たま）が	has:타마	keep	names
+names:nested-reading	(3人(さんにん))	(3명)	keep	names

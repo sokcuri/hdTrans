@@ -1,0 +1,64 @@
+# 규칙: LAY-45, LAY-46, LEX-1
+rule	input	expected	kind	layer
+names:marked-label	屋敷》そうなんですよ。	has:야시키》	fix	names
+names:marked-label	御手洗》新たな	has:미타라이》	fix	names
+names:marked-label	関》これ、上のパンですよね。	has:세키》	fix	names
+names:marked-label	青木》これをこの瓶で。	has:아오키》	fix	names
+names:marked-label	すがや》どうも〜！	has:스가야》	fix	names
+names:marked-label	馬場》で、オニオンの上に	has:그리고, 양파	fix	segment
+names:marked-label	高橋》では正解です	has:그럼 정답	fix	segment
+names:marked-label	上田》でも稼いだのは	has:하지만 번	fix	segment
+names:marked-label	上田》じゃ、予想で言ってみよう。	has:그러면, 예상	fix	segment
+names:marked-label	鈴木≫でも、山形でイタリア野菜。	has:하지만, 야마가타	fix	segment
+names:marked-label	実況≫ですから、当然	has:그러니까, 당연히	fix	segment
+names:marked-label	石原≫だから、つまんないから	has:그러니까, 재미없	fix	segment
+names:marked-label	鈴木≫あと、今ちょっと	has:그리고, 지금	fix	segment
+names:marked-label	⚟高橋≫でも違う。	has:하지만 다르다	fix	segment
+names:marked-label	高橋》　今日は暑い。	has:》　오늘은	fix	segment
+names:marked-label	最高だ》	최고다》	keep	names
+names:marked-label	今年は稲作に集中しますわ》	has:집중해요》	keep	names
+names:marked-label	最高だ》と言った。	has:라고 말했다	keep	names
+names:marked-label	≪高橋≫でも違う。	has:라도 다르다	keep	names
+names:marked-label	《高橋》でも違う。	has:라도 다르다	keep	names
+names:marked-label	高橋≫も来た。	has:≫도 왔다	keep	names
+names:marked-label	高橋≫は、来た。	has:≫는, 왔다	keep	names
+names:marked-label	≫372過疎	≫372 과소	keep	names
+names:marked-label	実況》ここでラストホイッスル。	has:실황》	keep	names
+names:marked-label	急げ 仲間》	has:동료》	keep	names
+names:marked-label	高橋≫はい、分かりました。	has:≫네, 알겠습니다	keep	names
+names:voice-label	(青木の声)加西です。	has:(아오키의 목소리)	fix	names
+names:voice-label	(金子の声)誰とも	has:(카네코의	fix	names
+names:voice-label	(ひかりの声)確かに	lacks:히카리	keep	names
+names:voice-label	(甲斐の声)うん。	has:(카이의	fix	names
+names:voice-label	(世界の声)はい	lacks:세카이	keep	names
+names:voice-label	(未来の声)はい	lacks:미라이	keep	names
+names:voice-label	(勇気の声)はい	lacks:유우키	keep	names
+names:voice-label	(正義の声)はい	lacks:마사요시	keep	names
+names:voice-label	(永遠の声)はい	lacks:토와	keep	names
+names:voice-label	(大地の声)はい	lacks:다이치	keep	names
+names:voice-label	(宇宙の声)はい	lacks:타카오키	keep	names
+names:voice-label	(太陽の声)はい	lacks:타이요	keep	names
+names:voice-label	(小鳥の声)はい	lacks:코토리	keep	names
+names:voice-label	(子猫の声)はい	lacks:코네코	keep	names
+names:voice-label	(大空の声)はい	lacks:오오조라	keep	names
+names:voice-label	(こころの声)はい	lacks:코코로	keep	names
+names:voice-label	(からすの声)はい	lacks:카라스	keep	names
+names:voice-label	(すずめの声)はい	lacks:스즈메	keep	names
+names:voice-label	(うぐいすの声)はい	lacks:우구이스	keep	names
+names:marked-label	東京≫では雪が降りました。	has:도쿄≫에서는	keep	segment
+names:marked-label	東京≫では雪が降りました。	has:도쿄≫에서는	keep	segment
+names:marked-label	映画》では主役を演じた	has:영화》에서는	keep	segment
+names:marked-label	設定≫では変更できません	has:설정≫에서는	keep	segment
+names:marked-label	記者≫では質問です	has:그럼 질문	fix	segment
+names:marked-label	男性》でも、寒いですよ。	has:하지만, 추워	fix	segment
+names:marked-label	山田太郎≫でも違う	has:하지만 다르다	fix	segment
+names:voice-label	(心の声)誰とも	has:(마음의 소리)	keep	names
+names:voice-label	(男の声)どうやって	has:(남자의	keep	names
+names:voice-label	(医師の声)いいかげんにしなさい！	has:(의사의	keep	names
+names:voice-label	(動物の声)誰とも	has:(동물의	keep	names
+names:voice-label	(氷の声)誰とも	has:(얼음의	keep	names
+names:voice-label	(スタッフ)はい	has:(스태프)	keep	names
+names:voice-label	(笑い声)はい	has:(웃음소리)	keep	names
+names:voice-label	(拍手)はい	has:(박수)	keep	names
+names:voice-label	(落胆の声)誰とも	has:(낙담의	keep	names
+names:voice-label	青木の声が聞こえた。	lacks:(	keep	names

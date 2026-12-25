@@ -146,6 +146,11 @@ public:
     // ((のぼる)うん 노보루, ［たまお］はい, ゆう：うん, ひかる「待って」): a run of two to six kana that the
     // dictionaries have as no whole common word, role or sound, read as the katakana names are (spec LEX-5800).
     std::string ReadKanaLabels(std::string_view line);
+    // line with each given name of two hiragana and one kanji of name.kana-given-tail-reading before an honorific
+    // written in Hangul by its sound (とみ子さん 토미코, なつ美ちゃん 나츠미): the name layer has the whole reading
+    // as a given name and the dictionaries have no word written so (いい子ちゃん; spec LEX-8312).
+    std::string ReadKanaGivens(std::string_view line);
+    bool Adnominal(std::string_view t) const;
     // line with each one-kanji name in a name box (names::BoxNameAt) written as the name layer's person reading
     // (【月】「月がきれい」 → 【츠키】「月がきれい」), so the word stays the word elsewhere in the line (spec LEX-6060).
     std::string ReadBoxNames(std::string_view line);

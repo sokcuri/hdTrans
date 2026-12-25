@@ -12140,7 +12140,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 土ボタル	반딧불	N110	VAm		GN							jisjk:243976
 地蛍	반딧불	N110	VAm		GN							jisjk:243976
 蛍蛆	반딧불	N110	VAm		GN							jisjk:243976
-うまが合	서로 마음이 &FB@	M420		Pn	GN							jisjk:364728
+うまが合	서로 마음이 &FB@	M420		PnSv	GN							jisjk:364728
 馬があ	서로 마음이 &FB@	M420		Pn	GN							jisjk:364728
 謳い文句	표어	I110			GN							jisjk:40422
 歌い文句	표어	I110			GN							jisjk:40422
@@ -19248,7 +19248,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 御積もり	마지막 술잔	N110	VFd		GN							jisjk:165605
 発弦楽器	발현악기	N110	VPeUSoQMU		GN							jisjk:249828
 採算が取れ	채산이 &FB@	M427			GN							jisjk:120152
-採算が合	채산이 &FB@	M420			GN							jisjk:120149
+採算が合	채산이 &FB@	M420		Sv	GN							jisjk:120149
 御体	몸	K110			GN							jisjk:268141
 ヘッドフォンステレオ	헤드폰 스테레오	N110	VPeUHr		GN							jisjk:358099
 ヘッドホン・ステレオ	헤드폰 스테레오	N110	VPeUHr		GN							jisjk:358099
@@ -19340,7 +19340,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 御持僧	중	N110	VHn		GN							jisjk:231717
 暴きたて	폭로&AV@	M447			GN							jisjk:138304
 あばき立て	폭로&AV@	M447			GN							jisjk:138304
-そりが合	뜻이 &FB@	M4U0		Pn	GN							jisjk:375326
+そりが合	뜻이 &FB@	M4U0		PnSv	GN							jisjk:375326
 男達	남자들	N110	VHn		GN							jisjk:160000
 組み合わせ論	조합론	I110			GN							jisjk:83719
 此許	여기	N110	VPl		GN							jisjk:231020

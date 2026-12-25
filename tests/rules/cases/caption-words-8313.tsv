@@ -1,0 +1,61 @@
+# 규칙: LEX-8313
+rule	input	expected	kind	layer
+dict:LEX-8313	親グマ１頭が	has:어미 곰	fix	lookup
+dict:LEX-8313	子グマを失った	has:새끼 곰을	fix	lookup
+dict:LEX-8313	母グマが目撃された	has:어미 곰이	fix	lookup
+dict:LEX-8313	お題を予想	주제를 예상	fix	lookup
+dict:LEX-8313	３問目は	has:3번째 문제는	fix	lookup
+dict:LEX-8313	二問目です	두 번째 문제입니다	fix	lookup
+dict:LEX-8313	現金などを奪った	has:현금 등을	fix	lookup
+dict:LEX-8313	現金なので	has:현금	fix	lookup
+dict:LEX-8313	ＩＴ長者。	has:부자	fix	lookup
+dict:LEX-8313	行く当てもない	갈 곳도 없다	fix	lookup
+dict:LEX-8313	業界歴21年	has:업계 경력	fix	lookup
+dict:LEX-8313	海鮮おせち	has:오세치	fix	lookup
+dict:LEX-8313	豪華おせちを	has:오세치를	fix	lookup
+dict:LEX-8313	「悪い悪い」	「미안 미안」	fix	lookup
+dict:LEX-8313	「おっと、悪い悪い」	has:미안 미안	fix	lookup
+dict:LEX-8313	ああ これこれ。	has:이거 이거	fix	lookup
+dict:LEX-8313	秀吉さん	히데요시 씨	fix	lookup
+dict:LEX-8313	義経が戦う	has:요시츠네	fix	lookup
+dict:LEX-8313	三成が来た	has:미츠나리	fix	lookup
+dict:LEX-8313	秀長様	has:히데나가	fix	lookup
+dict:LEX-8313	≫次の方。	≫다음 분.	fix	lookup
+dict:LEX-8313	次の方、どうぞ	has:다음 분	fix	lookup
+dict:LEX-8313	予算枠を超える	has:예산 한도	fix	lookup
+dict:LEX-8313	出演枠を増やす	has:출연 자리	fix	lookup
+dict:LEX-8313	ツキノワグマ	아시아흑곰	keep	lookup
+dict:LEX-8313	題名	제목	keep	lookup
+dict:LEX-8313	一番人気の店	has:제일 인기	keep	lookup
+dict:LEX-8313	番人気取り	파수꾼척	keep	lookup
+dict:LEX-8313	２番人気	2번 인기	keep	lookup
+dict:LEX-8313	性格が悪い悪い	has:나빠 나빠	keep	lookup
+dict:LEX-8313	頭が悪い悪い	has:나빠 나빠	keep	lookup
+dict:LEX-8313	お前が悪い悪い	has:나빠 나빠	keep	lookup
+dict:LEX-8313	体に悪い悪い	has:나빠 나빠	keep	lookup
+dict:LEX-8313	それは悪い悪い	has:나빠 나빠	keep	lookup
+dict:LEX-8313	これこれと言って	has:이러이러	keep	lookup
+dict:LEX-8313	これこれという	has:이러이러	keep	lookup
+dict:LEX-8313	これこれ然々	has:이러이러	keep	lookup
+dict:LEX-8313	部族の長者	부족의 연장자	keep	lookup
+dict:LEX-8313	左より次の方、	has:다음 쪽	keep	lookup
+dict:LEX-8313	行く当てが外れた	has:기대가 어긋	keep	lookup
+dict:LEX-8313	番人がいる	has:파수꾼	keep	lookup
+dict:LEX-8313	問題	문제	keep	lookup
+dict:LEX-8313	現金な反応	타산적인 반응	keep	lookup
+dict:LEX-8313	年長者	연장자	keep	lookup
+dict:LEX-8313	億万長者	억만장자	keep	lookup
+dict:LEX-8313	長者番付	부호 순위	keep	lookup
+dict:LEX-8313	当てにする	믿는다	keep	lookup
+dict:LEX-8313	悪い悪い子	has:나쁜	keep	lookup
+dict:LEX-8313	これこれの理由で	has:이러이러한	keep	lookup
+dict:LEX-8313	次の方法	다음 방법	keep	lookup
+dict:LEX-8313	次の方向	다음 방향	keep	lookup
+dict:LEX-8313	次の方がいい	다음이 좋다	keep	lookup
+dict:LEX-8313	右の方	오른편	keep	lookup
+dict:LEX-8313	お前の方だ	네 쪽이다	keep	lookup
+dict:LEX-8313	予算枠組み	예산 틀	keep	lookup
+dict:LEX-8313	窓枠	창틀	keep	lookup
+dict:LEX-8313	枠内	틀 안	keep	lookup
+dict:LEX-8313	小熊さん	오구마 씨	keep	lookup
+dict:LEX-8313	石田三成	이시다 미츠나리	keep	lookup

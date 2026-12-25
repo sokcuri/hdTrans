@@ -24,6 +24,7 @@
 //= particle.quoting-after	Words that quote or frame the clause before them after a predicate or a mark (捨てられるぞと脅された, 半分になる﹀という掟, 使えるか分からなかった), so a と or たら inside it is no step of the sentence.
 //= particle.split-lead	One-kana particles that, right after a noun, may start a hiragana word that a longer dictionary word after the particle splits (刺身にわさび: に + わさび, not にわ 庭 + さび; constraint particle-split).
 //= verb.perception	Verbs of seeing and the passive words of them the dictionary has (見る, 覗く, 見つめる, 見られる; not 聞く, which also asks): with a person before に their passive is that person's act, with no object needed (誰かに見られている 누군가가 보고 있다; spec GRM-2).
+//= verb.final-quote	Stems of the verbs of saying, thinking and feeling whose ていますと before 。 quotes (感じていますと。 느끼고 있다고; spec LEX-8314); not 聞く, 笑う, 続ける, whose ますと is a condition.
 //= verb.quote-stem	Stems of verbs of thinking, noticing or deciding that also start other words (気付, 察, 想像, 決め, 仰): a word that starts with one takes a quotation before it (と決めつけた, と察知した, と勘違いされ), unless it is one of word.quote-stem-other or the adverb 決まって.
 //= noun.count-compound	Nouns after a count of people that Korean joins to the Sino-Korean 인 of the count (4人家族 4인가족, 3人生活, 8人体制), which the counter-cuts-word constraint leaves to the dictionary.
 //= verb.su-transitive	Stems, from their last kanji, of す verbs that are the common transitive verb of their pair, whose せ is their potential (動かせる, 動かせてる 움직일 수 있다; spec LEX-5014), not the lexical causative of the shorter verb that 尖らす and 湿らす are.
@@ -604,6 +605,8 @@
 //= suffix.kanji-noun	Kanji that end a compound noun as a suffix where the dictionary gives them no suffix code Z7 (同僚 + 艦, 珊瑚 + 諸島, 清流 + 線, 高層 + 階, 冠水 + 路, 白金 + 色, 地中海 + 風, 島 + 沖, 同盟国 + 軍, 甲斐国 + 主, 善人 + 面, 外国人 + 数, 生徒会 + 報): in a run of kanji the cover of fewest loose kanji reads them bound to the word before (spec LEX-6350), also where the run goes on after a kanji word read before them (同志 + 国 + 連携; LEX-7051).
 //= suffix.label-parent	Ends of a speaker label Xの父 that name a relative of the name X (アリスの母).
 //= suffix.label-role	Ends of a speaker label that make it a role, not a name (サッカー部員, 担当者, 女子生徒).
+//= suffix.label-sound	Ends of a word of three kanji or more in a caption's brackets that name a sound, KANJI=KANA of its reading (操作音(そうさおん), 爆発音; spec LAY-47).
+//= suffix.label-voice	Ends of a speaker label Xの声 that name the voice of X (アヤメの声; spec LAY-46).
 //= suffix.person-after-surname	Person suffixes that follow a surname without being a given name (田中家, 佐藤夫妻).
 //= suffix.plural-pronoun	Plural suffixes that a pronoun runs into as one plural pronoun (私たち, 僕ら, 俺ども), and that a word already plural takes as nothing (あいつら共).
 //= suffix.stem-noun	Nouns a verb's continuative runs into as one noun (考え中, 取調べ側, 伸び放題, 助け甲斐, 掛け率, 出来次第): an ichidan stem before one stays the noun, even after を or が (spec GRM-3847).
@@ -4099,6 +4102,8 @@ ko-verb.casual-state	떨린다
 ko-verb.casual-state	고 한다
 ko-verb.casual-state	야 한다
 ko-verb.casual-state	면 한다
+ko-verb.casual-state	맞는다
+ko-verb.casual-state	어울린다
 
 ko-verb.holding	잡다
 ko-verb.holding	쥐다
@@ -4755,6 +4760,15 @@ verb.perception	眺める
 verb.perception	見張る
 verb.perception	盗み見る
 verb.perception	睨む
+verb.final-quote	思
+verb.final-quote	考え
+verb.final-quote	感じ
+verb.final-quote	信じ
+verb.final-quote	存じ
+verb.final-quote	言
+verb.final-quote	言われ
+verb.final-quote	申
+verb.final-quote	述べ
 verb.quote-stem	気付
 verb.quote-stem	気づ
 verb.quote-stem	気が付
@@ -8060,6 +8074,9 @@ suffix.label-parent	の兄
 suffix.label-parent	の姉
 suffix.label-parent	の弟
 suffix.label-parent	の妹
+suffix.label-sound	音=おん
+suffix.label-voice	の声
+suffix.label-voice	の心の声
 
 suffix.label-role	生徒
 suffix.label-role	女子
@@ -15561,6 +15578,12 @@ name.kana-given-tail	菜
 name.kana-given-tail	実
 name.kana-given-tail	世
 name.kana-given-tail	里
+//= name.kana-given-tail-reading	The kanji of name.kana-given-tail with one reading, KANJI=KANA, after which an honorific makes two hiragana and the kanji a given name (とみ子さん 토미코; spec LEX-8312).
+name.kana-given-tail-reading	子=こ
+name.kana-given-tail-reading	美=み
+name.kana-given-tail-reading	江=え
+name.kana-given-tail-reading	代=よ
+name.kana-given-tail-reading	枝=え
 //= name.kana-given-particle	Particles that go on after a noun inside their clause (山本さえ選手には 마저, 田中とも選手と, 上田からは監督が): a hiragana run between a surname and a title that is one of them, alone or with one particle of particle.after-name after it, stays the particle even when it is also a given name; before an honorific of honorific.kana-call it is the name (spec LEX-6900).
 name.kana-given-particle	さえ
 name.kana-given-particle	とも

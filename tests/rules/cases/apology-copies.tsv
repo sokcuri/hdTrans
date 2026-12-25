@@ -1,0 +1,4 @@
+# 규칙: LEX-8313
+rule	input	expected	kind	layer
+cx:apology-copies:10	性格が悪い悪い	has:나빠 나빠	fix	rewrites
+cx:apology-copies:10	ああ、悪い悪い。	has:미안 미안	keep	rewrites
