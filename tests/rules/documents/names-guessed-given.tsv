@@ -1,0 +1,22 @@
+# 규칙: LEX-8401
+rule	input	expected	kind	layer
+names:guessed-given	水野美瑠香さんが来た。\n美瑠香は笑った。\n「待って、美瑠香」	has:미즈노 미루카 씨가	fix	fixed
+names:guessed-given	水野美瑠香が来た。\n美瑠香は笑った。\n「待って、美瑠香」	has:미즈노 미루카가	fix	fixed
+names:guessed-given	水野新工場が完成した。\n新工場は広い。\n新工場で働く。	has:공장은	keep	fixed
+names:guessed-given	東京湾岸を走る。\n湾岸は渋滞だ。\n湾岸を抜けた。	lacks:완간	keep	fixed
+names:parts	涼村稜平が来た。\n涼村は笑った。\n稜平が振り向いた。	스즈무라 료헤이가 왔다.\n양촌은 웃었다.\n능평이 뒤돌아 보았다.	fix	fixed
+names:parts	由紀乃《ゆきの》が来た。\n由紀乃さんは笑った。\n由紀乃の声だ。	has:유키노의	fix	fixed
+names:parts	美位子《みいね》が来た。\n美位子さんは笑った。	has:미이네 씨	keep	fixed
+names:parts	稜平《りょうへ》が来た。\n稜平さんは笑った。	has:료헤 씨	keep	fixed
+names:parts	水野美瑠香《みずのみるき》が来た。\n美瑠香は笑った。\n「美瑠香、待って」\n美瑠香の声。	has:미즈노 미루키가	fix	fixed
+names:parts	田中冬海が来た。\n冬海が荒れる。	has:겨울바다가	keep	fixed
+names:parts	田中冬海が来た。\n冬海さんは笑った。	has:후유미 씨는	fix	fixed
+names:parts	田中夕空が来た。\n夕空が赤い。	lacks:유아가 붉	keep	fixed
+names:parts	田中由紀乃が来た。\n田中由紀乃が笑った。\n由紀乃の声だ。	lacks:유키노의	keep	fixed
+names:parts	私は田中由紀乃といいます。\n由紀乃は笑った。	lacks:유키노	keep	fixed
+names:parts	赤月といいます。\n赤月が昇る。	lacks:아카츠키	keep	fixed
+names:parts	この月は赤月といいます。\n赤月が昇る。	lacks:아카츠키	keep	fixed
+names:parts	田中冬海が来た。\n冬海が荒れる。\n冬海を渡る。	has:겨울바다가	keep	fixed
+names:parts	佐藤心海が来た。\n心海の底。\n心海に沈む。	lacks:코코미의	keep	fixed
+names:parts	佐藤水琴さんが来た。\n水琴の音が響く。	lacks:미코토의	keep	fixed
+names:parts	稜平「はい」\n稜平は店を閉めた。\n稜平くん、待って。	료헤이 「네」\n능평은 가게를 닫았다.\n료헤이 군, 기다려.	fix	fixed

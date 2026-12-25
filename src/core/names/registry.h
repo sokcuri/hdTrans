@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <deque>
 #include <map>
+#include <optional>
 #include <memory>
 #include <set>
 #include <string>
@@ -52,6 +53,10 @@ struct DictFlags {
     // target among them.
     bool layerSurname = false, layerGiven = false;
     std::string layerName;
+    // A surname or given name that the dictionaries have only inside full names (internal::NamePart): no evidence of a
+    // name by itself.
+    bool partSurname = false, partGiven = false;
+    bool partOne = false;  // in one full name only
 };
 
 // An accepted surface.
@@ -68,6 +73,9 @@ struct Name {
     // Seen where a bare name stands with no word row of its own (LayerKanaNames): that use proves it, so its
     // other uses hold as those of other proven names do (spec LEX-7780).
     bool layerSlot = false;
+    // Read by a name part alone (internal::NamePart), or shown only by a full name that a part divides: a name where an
+    // honorific or a title follows it or it labels a speaker, the word elsewhere (spec LEX-8401).
+    bool cued = false;
     std::vector<std::string> parts;
     // A person of the name layer before a title: the Korean of its row, which the reading of the parts must
     // sound like to replace it, or which a name of one part reads (spec LEX-6901).
@@ -105,6 +113,8 @@ public:
     bool FullNamePart(std::string_view t);
     // The accepted surfaces that are names only before an honorific (Name::honorificOnly).
     std::vector<std::string> HonorificOnlyNames();
+    // The accepted names of the line that are names only where a cue stands (Name::cued).
+    std::vector<std::string> CuedNames(std::string_view line);
     // Whether t is accepted only from where a bare name stands with no word row of its own (LayerKanaNames).
     bool LayerSlotName(std::string_view t);
     // Whether t is an accepted name or stands where a name stands in the lines added.
@@ -126,6 +136,13 @@ public:
     // The Korean of the person t: a person row of the base dictionary, else the first person row of the name
     // layer; a katakana name as RenderPart writes it. "" for none.
     std::string PersonReading(std::string_view t);
+    // Whether the hiragana t is a form of a verb or an adjective of the dictionaries (いい, 来た).
+    bool InflectedRun(std::string_view t);
+    // The kana a ruby or a gloss of the lines reads the name t with, "" for none.
+    std::string RubyReading(std::string_view t) const;
+    // Whether the Korean of the accepted name t is a reading guessed from its kanji (RenderPart): no row, ruby,
+    // gloss or list gives it; for a full name, of one of its parts (spec LEX-8404).
+    bool Guessed(std::string_view t);
     // The accepted names that are not listed, as name-list lines with their Korean: a full
     // name, a surname as family, a name only before an honorific with hon.
     std::vector<Listed> Proposed();
@@ -176,6 +193,19 @@ private:
     // katakana loan word over kanji that are not only a person of the name layer, a pronoun over a base that is no
     // person, or a common word over a base with a common noun row of the name layer; never before an honorific.
     bool RubyGloss(std::string_view base, std::string_view reading, std::string_view after);
+    // Whether the kana reading over base in ruby may be the sound of the name base (三浜《みはま》, 羽織子《はおり》), not what the
+    // word means there (三浜《ウチ》, 隊長《カピターノ》): kana reads as itself; a base of kanji as a name or place row of it,
+    // or with the first or the last kanji read as names or its on reading read it, voiced or not, and a mora or more
+    // for each other kanji. A base no dictionary has is not judged (true; spec LEX-8400).
+    bool PlausibleReading(std::string_view base, std::string_view reading);
+    // Whether the kana piece is a reading of the kanji k: its on reading or one names read it with, voiced or not.
+    bool KanjiReads(std::string_view k, std::string_view piece);
+    // Whether base, two kanji no dictionary has, is read as names read its kanji (NameKana) and that is a person of the
+    // dictionaries: a name even where the kana is also a word (沙紀《さき》 beside 先).
+    bool NameSpelling(std::string_view base, std::string_view reading);
+    // Whether the hiragana t, no person of the name layer, is words said together: a pronoun or a word of
+    // name.phrase-head and then another word or the end of the pronoun (それだ, そうなる, いうこと, あんたら; spec LEX-8402).
+    bool PhraseRun(std::string_view t);
     std::set<std::string_view> Words(std::string_view s);
     unsigned WordClasses(std::string_view s);
     // Whether s is a noun or a verb, and no adjectival noun or stem of a する verb (spec LEX-6301).
@@ -216,8 +246,6 @@ private:
     // from a to b is a name there only before が or は, which that と never takes (」とおるが言った; spec LEX-7780).
     static bool QuotedToAt(std::string_view line, std::size_t a, std::size_t b);
     std::vector<std::string> LayerKanaNames(std::string_view line, std::vector<std::pair<std::string, std::string>>* pairs = nullptr);
-    // Whether the hiragana t is a form of a verb or an adjective of the dictionaries (いい, 来た).
-    bool InflectedRun(std::string_view t);
     // Whether the hiragana run t of a speaker label is a name (ReadKanaLabels); bracketed: the label is in brackets,
     // which also tag sounds and voices.
     bool KanaLabelName(std::string_view t, bool bracketed);
@@ -263,7 +291,7 @@ private:
 
     // Scores, splits and the accepted names (registry.cpp).
     const std::map<std::string, Name>& Accepted();
-    std::pair<std::string, std::string> GivenSplit(std::string_view t);
+    std::pair<std::string, std::string> GivenSplit(std::string_view t, bool* byPart = nullptr);
     // The Korean of a person row of the name layer for the two-kanji common word x that reads x as names
     // read its kanji (internal::GuessedName: 氷室 히무로); "" for none.
     std::string CommonSurnameReading(std::string_view x) const;
@@ -316,6 +344,27 @@ private:
     // The common words GivenSplit took for the surname of a full name (氷室 of 氷室将嗣) and their
     // name-layer Korean (히무로), which they read as in that full name only.
     std::map<std::string, std::string> commonSurnames_;
+    // The Korean guessed for the given names of no dictionary after a surname (GuessedFullName), valid while scoresValid_.
+    std::map<std::string, std::string> guessedGivens_;
+    // The Korean of a kanji name no dictionary has, for a run a cue shows to be a name: the part of two of the dictionaries'
+    // full names or more it is, else the readings of its kanji (internal::GuessedName), else the part of one; "" for none.
+    std::string UnlistedName(std::string_view t);
+    // Whether a word, a surname or a place of the dictionaries starts t and ends inside it after byte i.
+    bool LongerHead(std::string_view t, std::size_t i);
+    // Whether only a name part reads t: no list, ruby or guess does.
+    bool PartOnly(std::string_view t);
+    // The surname and given name of a kanji run no dictionary has whose surname they have and whose rest of two or
+    // three kanji they lack but names' readings of its kanji give (水野美瑠香; spec LEX-8401); empty for none.
+    std::pair<std::string, std::string> GuessedFullName(std::string_view t);
+    // The reading the text writes over the full name t (糸村稜雅《いとむらりょうま》) divided over x and y; two empty strings when
+    // it writes none, none when it divides nowhere. A short one that opens with no reading of x is the reading of y.
+    std::optional<std::pair<std::string, std::string>> Divided(std::string_view t, std::string_view x, std::string_view y);
+    std::optional<std::pair<std::string, std::string>> DividedKana(std::string_view kana, std::string_view x, std::string_view y);
+    // Whether t is a full name whose surname and given name the hiragana kana divides over.
+    bool FullNameReading(std::string_view t, std::string_view kana);
+    void SetDivided(std::string_view t, std::string_view x, std::string_view y);
+    // The Korean spellings the text, the dictionaries and name_parts.tsv give t.
+    std::vector<std::string> PersonSpellings(std::string_view t);
     struct Tables {
         std::map<std::string, std::string> readings;  // surface to reading or Hangul
         std::map<std::string, std::string> fixed;     // plain-dictionary name renderings
@@ -358,6 +407,11 @@ private:
     std::map<std::string, int> gloss_;                  // surfaces with a kana gloss or ruby
     std::map<std::string, std::string> reading_;        // first gloss or ruby reading
     std::map<std::string, int> runs_;                   // kanji runs
+    std::set<std::string> speakers_;                    // framed_ before 「 or in a name box
+    std::map<std::string, int> givenAs_;                // kanji runs given as the name of a person or a thing (_といいます)
+    std::set<std::string> framedOnly_;                  // framed_ without another cue, valid while scoresValid_
+    std::map<char32_t, std::vector<std::string>> cued_;  // the accepted names with Name::cued by their first rune
+    unsigned cuedBuilt_ = 0;                            // the scoresBuilt_ of cued_
     std::map<std::string, int> ended_;                  // kanji runs before a particle, an honorific or no hiragana
     std::map<std::string, int> kana_;                   // katakana runs
     std::map<std::array<std::string, 3>, int> joined_;  // kanji and katakana pairs

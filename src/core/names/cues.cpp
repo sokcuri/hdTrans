@@ -12,6 +12,7 @@
 #include "core/dict/classes.h"
 #include "core/dict/codes.h"
 #include "core/names/chars.h"
+#include "core/names/given.h"
 #include "core/names/labels.h"
 #include "core/names/registry.h"
 #include "core/names/name_cues.h"
@@ -516,6 +517,11 @@ bool SquareLabelAt(std::string_view before, std::string_view after) { return Lab
 
 bool NameBoxAt(std::string_view before, std::string_view after) { return LabelInBracketsAt(before, after, true, true); }
 
+bool GivenAsName(std::string_view after) {
+    constexpr std::string_view kWords[] = {"と申します", "と申す", "っていいます", "って言います", "といいます", "と言います", "っていうの", "って言うの"};
+    return std::any_of(std::begin(kWords), std::end(kWords), [&](std::string_view w) { return after.starts_with(w); });
+}
+
 bool SpeechAfterLabel(std::string_view rest) {
     while (rest.starts_with(" ") || rest.starts_with("　")) rest.remove_prefix(rest.starts_with(" ") ? 1 : std::string_view("　").size());
     if (rest.empty() || rest.starts_with("\n") || rest.starts_with("\r") || rest.starts_with("と") || rest.starts_with("って")) return false;
@@ -787,6 +793,10 @@ DictFlags Registry::Flags(std::string_view s) {
             f.layerSurname = f.layerSurname || attr.starts_with("Wa");
             f.layerGiven = f.layerGiven || attr.starts_with("Wb");
             if (f.layerName.empty() && IsHangulText(rec.target)) f.layerName = std::string(rec.target);
+        }
+        if (const internal::Part* part = f.records == 0 && f.layerName.empty() ? internal::NamePart(s) : nullptr; part != nullptr) {
+            (part->surname ? f.partSurname : f.partGiven) = true;
+            f.partOne = part->one;
         }
     }
     flags_[std::string(s)] = f;
@@ -1468,6 +1478,25 @@ bool Registry::WordThenParticle(std::string_view t) {
             if (w == d) return true;
         }
         if (Flags(w).pronoun) return true;
+    }
+    return false;
+}
+
+bool Registry::PhraseRun(std::string_view t) {
+    if (snap_ == nullptr || !AllRunes(t, IsHiragana) || LayerPerson(t)) return false;
+    for (std::size_t i = RuneAt(t, 0).size; i < t.size(); i += RuneAt(t, i).size) {
+        const std::string_view head = t.substr(0, i);
+        const bool pronoun = dict::InClass(HDTRANS_CLASS("pronoun.listener"), head) || Flags(head).pronoun;
+        if (RuneCount(head) < 2 || !(pronoun || dict::InClass(HDTRANS_CLASS("name.phrase-head"), head))) continue;
+        // The rest: one kana after a pronoun (それだ, あんたら), or a word, after a particle too (いいの|いい).
+        std::string_view tail = t.substr(i);
+        if (RuneCount(tail) == 1) {
+            if (pronoun) return true;
+            continue;
+        }
+        const auto word = [&](std::string_view w) { return RuneCount(w) >= 2 && (Flags(w).records > 0 || LayerPerson(w) || InflectedRun(w)); };
+        const text::Rune first = FirstRune(tail);
+        if (word(tail) || (InRunes(first.cp, "のはがもをにと") && word(tail.substr(first.size)))) return true;
     }
     return false;
 }

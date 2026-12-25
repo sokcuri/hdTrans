@@ -194,6 +194,21 @@ std::vector<Listed> Registry::Proposed() {
     return out;
 }
 
+std::string Registry::RubyReading(std::string_view t) const {
+    const auto r = reading_.find(std::string(t));
+    return r == reading_.end() ? std::string() : r->second;
+}
+
+bool Registry::Guessed(std::string_view t) {
+    const auto it = Accepted().find(std::string(t));
+    const std::vector<std::string> parts = it != Accepted().end() && it->second.hasParts ? it->second.parts : std::vector<std::string>{std::string(t)};
+    return std::any_of(parts.begin(), parts.end(), [&](const std::string& p) {
+        if (!AllRunes(p, IsKanji) || listed_.count(p) > 0 || tables_->fixed.count(p) > 0 || rowParts_.count(p) > 0 || tables_->readings.count(p) > 0) return false;
+        const auto r = reading_.find(p);
+        return (r == reading_.end() || r->second.empty()) && Flags(p).records == 0 && Flags(p).layerName.empty() && (internal::NamePart(p) == nullptr || internal::NamePart(p)->one) && NonPlaceLayerReading(p).empty();
+    });
+}
+
 std::string Registry::RenderName(std::string_view t, const Name& n) {
     if (const auto l = listed_.find(std::string(t)); l != listed_.end()) return l->second.ko;
     if (!n.hasParts) return n.layer.empty() ? RenderPart(t, true) : n.layer;
@@ -345,15 +360,21 @@ std::string Registry::RenderPart(std::string_view t, bool whole, bool chain) {
     if (AllRunes(t, IsHiragana)) {
         if (std::string kr = text::FromKana(t, text::Preset::Fan); IsHangulText(kr)) return kr;
     }
+    // A surname or given name the dictionaries have only inside full names: of two or more it comes before a guess, of
+    // one after it (UnlistedName).
+    const DictFlags pf = Flags(t);
+    const bool part = (pf.partSurname || pf.partGiven) && framedOnly_.count(key) == 0;
+    if (part && !pf.partOne) return internal::NamePart(t)->ko;
+    if (const auto g = guessedGivens_.find(key); g != guessedGivens_.end() && IsHangulText(g->second)) return g->second;
     // A two-kanji name no dictionary reads takes the readings names give its kanji (千莉 치리).
     if (AllRunes(t, IsKanji) && Flags(t).records == 0 && !GuessedNameBlocked(t) && !OldFormWord(t)) {
-        if (std::string kr = internal::GuessedName(t, GuessFallback(t), boxGuess_.count(std::string(t)) != 0); IsHangulText(kr)) {
+        if (std::string kr = UnlistedName(t); IsHangulText(kr)) {
             // The name layer's own reading comes first (龍鳳 류호, 日村 히무라, 日代 히시로).
             if (std::string own = NonPlaceLayerReading(t); IsHangulText(own)) return own;
             return kr;
         }
     }
-    return "";
+    return part ? internal::NamePart(t)->ko : std::string();
 }
 
 // The reading the name layer gives t (龍鳳 류호, 隼鷹 준요: a ship read on its Chinese readings; 日代
@@ -458,6 +479,8 @@ std::string Registry::PrefixForm(std::string_view x) {
         // A numbered name reads its head the way the head reads (RenderPart).
         if (!t.starts_with(x) || t.size() == x.size() || !AllRunes(t, IsKatakana) || numbered_.count(t) > 0) continue;
         const std::string_view y = std::string_view(t).substr(x.size());
+        // A name with a person row keeps it beside a compound of it no dictionary has (アガット beside アガットフォン).
+        if (Flags(t).records == 0 && Flags(t).layerName.empty() && !Flags(x).layerName.empty()) continue;
         // x drawn out (マチルダー) is x, not a longer name.
         if (AllRunes(y, [](char32_t c) { return c == U'ー' || InRunes(c, "ッァィゥェォャュョヮ"); })) continue;
         const std::string h = SyllableHead(RenderPart(t), x, y);

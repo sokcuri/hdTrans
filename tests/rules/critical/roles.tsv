@@ -1,4 +1,4 @@
-# 규칙: MNG-4, GRM-9, GRM-3401, GRM-8112, GRM-10
+# 규칙: MNG-4, GRM-9, GRM-3401, GRM-8112, GRM-10, LEX-8401
 rule	input	expected	kind	layer
 verb:synthetic-causative-potential	私は先生に練習を続けさせられた。	has:선생님 때문에 억지로	keep	analysis
 verb:synthetic-causative-potential	先生に書かされる。	has:선생님 때문에 억지로	keep	analysis
@@ -122,3 +122,5 @@ cx:te-request:1	ここに名前を書いていただいて。	lacks:주셔서	ke
 cx:te-request:1	まず靴を脱いでいただいて。	lacks:주셔서	keep	rewrites
 cx:te-request:1	「すみません、ここに名前を書いていただいて」	lacks:주셔서	keep	rewrites
 cx:te-request:9	「悪いけど、待たせて」	has:기다리게 해」	keep	rewrites
+names:parts	鬼人「殺す」	has:귀인 「	keep	names
+names:parts	【鬼人】「殺す」	has:【귀인】	keep	names

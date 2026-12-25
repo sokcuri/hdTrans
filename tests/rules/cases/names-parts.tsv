@@ -1,0 +1,116 @@
+# 규칙: LEX-8401
+rule	input	expected	kind	layer
+names:parts	涼村さんが来た。	has:스즈무라 씨	fix	fixed
+names:parts	稜平くん、こっちだ。	has:료헤이 군	fix	fixed
+names:parts	幸乃ちゃんは元気だ。	has:유키노짱	keep	fixed
+names:parts	秀斗さんも来る。	has:슈토 씨	fix	fixed
+names:parts	涼村先生だ。	has:스즈무라 선생님	fix	fixed
+names:parts	涼村「おはよう」	has:스즈무라 「	fix	fixed
+names:parts	【涼村】「おはよう」	has:【스즈무라】	fix	fixed
+names:parts	田中稜平が来た。	has:타나카 료헤이가	fix	fixed
+names:parts	田中稜平さんが来た。	has:타나카 료헤이 씨	fix	fixed
+names:parts	涼村稜平です。	has:스즈무라 료헤이입니다	fix	fixed
+names:parts	涼村が振り向いた。	lacks:스즈무라	keep	fixed
+names:parts	稜平は店を閉めた。	lacks:료헤이	keep	fixed
+names:parts	今年９月川崎市が発表した。	has:가와사키시가	keep	fixed
+names:parts	昨日夜宮崎市で雨が降った。	has:미야자키시에서	keep	fixed
+names:parts	川崎重工に勤める。	has:가와사키 중공업	keep	fixed
+names:parts	お母さんは今馬に乗っています。	has:지금 말을	keep	fixed
+names:parts	今鳥が鳴いた。	has:지금 새가	keep	fixed
+names:parts	この道通ってもいい？	has:이 길 지나도	keep	fixed
+names:parts	大狼が吠えた。	has:대늑대가	keep	fixed
+names:parts	冬海が荒れている。	has:겨울바다가	keep	fixed
+names:parts	御先に失礼します。	lacks:미사키	keep	fixed
+names:parts	元夢見る少女。	has:전 꿈꾸는	keep	fixed
+names:parts	元長官が来た。	has:전 장관	keep	fixed
+names:parts	御島の人々。	has:섬의	keep	fixed
+names:parts	花椿の着物。	lacks:하나츠바키	keep	fixed
+names:parts	赤月が昇る夜。	lacks:아카츠키	keep	fixed
+names:parts	大月悠さんが来た。	has:오츠키 유 씨	keep	fixed
+names:parts	林田悠さん。	has:하야시다 유 씨	keep	fixed
+names:parts	青木康之が来た。	has:아오키 야스유키	keep	fixed
+names:parts	夕葉さんが来た。	has:유하 씨	keep	fixed
+names:parts	三姉妹が並んだ。	has:3자매	keep	fixed
+names:parts	丸一日寝ていた。	has:꼬박 하루	keep	fixed
+names:parts	田中武士が来た。	has:타나카 타케시	keep	fixed
+names:parts	由紀乃さんが来た。	has:유키노 씨	fix	fixed
+names:parts	美位子さんだ。	has:미이코 씨	fix	fixed
+names:parts	糸村稜平が来た。	has:이토무라 료헤이	fix	fixed
+names:parts	私は糸村稜雅です。	has:이토무라 료가입니다	fix	fixed
+names:parts	由紀乃は笑った。	lacks:유키노	keep	fixed
+names:parts	糸村が振り向いた。	lacks:이토무라	keep	fixed
+names:parts	兎川さんが来た。	lacks:우사가와	keep	fixed
+names:parts	漆野さん。	lacks:우루시노	keep	fixed
+names:parts	苑原さんが来た。	has:소노하라 씨	fix	fixed
+names:parts	１年生の糸村稜平といいます。	has:실촌릉평이라고	keep	fixed
+names:parts	私は１年生の白鳥稜平と申します。	lacks:시라토리	keep	fixed
+names:parts	川崎重工といいます。	has:가와사키 중공업	keep	fixed
+names:parts	石川重工が発表した。	has:중공	keep	fixed
+names:parts	砂糖菓子といいます。	has:설탕 과자	keep	fixed
+names:parts	黒中心の服。	has:흑중심의	keep	fixed
+names:parts	御月見をする。	has:달구경	keep	fixed
+names:parts	今井渚砂さん。	has:이마이 나기사 씨	fix	fixed
+names:parts	高森繁守さん。	has:타카모리 시게모리 씨	fix	fixed
+names:parts	「大月悠さん、こちらへ」	has:오츠키 유 씨	keep	fixed
+names:parts	加納直盛さんが来た。	has:가노 나오모리 씨	keep	fixed
+names:parts	糸村稜雅(いとむらりょうま)です。	has:이토무라 료마입니다	fix	fixed
+names:parts	田中稜雅《りょうま》が来た。	has:타나카 료마가	fix	fixed
+names:parts	西田優大(にしだゆうた)です。	has:니시다 유타입니다	fix	fixed
+names:parts	田中優大(たなかまさひろ)が来た。	has:타나카 마사히로가	fix	fixed
+names:parts	{rb}糸村稜雅{/rb}{rt}いとむらりょうま{/rt}が来た。	has:이토무라 료마	fix	fixed
+names:parts	涼村《りょうむら》稜平が来た。	has:료무라 료헤이가	fix	fixed
+names:parts	私は加納直盛といいます。	has:가노 나오모리라고	keep	fixed
+names:parts	加納直盛と申します。	has:가노 나오모리라고	keep	fixed
+names:parts	最上義光といいます。	has:모가미 요시아키라고	keep	fixed
+names:parts	この月は赤月といいます。	has:적월이라고	keep	fixed
+names:parts	この花の名前は赤月といいます。	has:적월이라고	keep	fixed
+names:parts	これを赤月と申します。	has:적월이라고	keep	fixed
+names:parts	この酒は純米といいます。	has:순미라고	keep	fixed
+names:parts	私は赤月といいます。	has:적월이라고	keep	fixed
+names:parts	妹の名前は赤月といいます。	has:적월이라고	keep	fixed
+names:parts	私は沙莉といいます。	has:사리라고	keep	fixed
+names:parts	沙莉といいます。	has:사리라고	keep	fixed
+names:parts	この子は沙莉といいます。	has:사리라고	keep	fixed
+names:parts	加藤乙女です。	has:카토 오토메입니다	keep	fixed
+names:parts	牧野夫妻が来た。	has:마키노 부부	keep	fixed
+names:parts	佐藤紗都子《さとし》です。	has:사토 사토시입니다	keep	fixed
+names:parts	佐藤夕空《ゆら》です。	has:사토 유라입니다	fix	fixed
+names:parts	糸村稜雅（イトムラリョウマ）は笑った。	has:이토무라 료마	fix	fixed
+names:parts	糸村稜平(いとむらりょうへ)が来た。	has:이토무라 료헤가	keep	fixed
+names:parts	佐藤花子（ばか）です。	has:사토 하나코입니다	keep	fixed
+names:parts	春の季語で花陰といいます。	has:화음이라고	keep	fixed
+names:parts	この鳥は水薙といいます。	lacks:미즈나기	keep	fixed
+names:parts	{rb}潰{/rb}{rt}つぶ{/rt}さなきゃいけないわね？	lacks:츠부	fix	fixed
+names:parts	{rb}潰{/rb}{rt}つぶ{/rt}さない	lacks:츠부	fix	fixed
+names:parts	{rb}潰{/rb}{rt}つぶ{/rt}した	lacks:츠부	fix	fixed
+names:parts	{rb}陽葵{/rb}{rt}ひまり{/rt}は笑った。	has:{rt}히마리{/rt}는	keep	fixed
+names:parts	{rb}陽葵{/rb}{rt}ひまり{/rt}さんが来た。	has:히마리 씨가	keep	fixed
+names:parts	ツンデレには譲れない。	has:츤데레에게는	fix	fixed
+names:parts	ツンデレキャラだ。	has:츤데레 캐릭터	keep	fixed
+names:parts	ツンデレよ、ツンデレ！	has:츤데레야	keep	fixed
+names:parts	大泉さんってツンデレなのに、食事は無難だ。	has:오오이즈미 씨는 츤데레인데	keep	fixed
+names:parts	ツンデレよ、ツンデレキャラよっ！	has:츤데레야,	keep	fixed
+names:parts	ツンデレに二言はない。	has:츤데레에게	fix	fixed
+names:parts	稜平「はい」	has:료헤이 「	fix	fixed
+names:parts	稜平選手が笑った。	has:료헤이 선수가	fix	fixed
+names:parts	稜平さん、稜平が来たよ。	has:료헤이 씨, 능평이	keep	fixed
+names:parts	私は花陰といいます。	has:화음이라고	keep	fixed
+names:parts	私は佐藤海鳴といいます。	lacks:사토 우미나리	keep	fixed
+names:parts	糸村稜平と笑った。	has:이토무라 료헤이와	fix	fixed
+names:parts	橫田健太が来た。	has:요코타 켄타가	keep	fixed
+names:parts	黑沢悠二が来た。	has:쿠로사와 유우지가	keep	fixed
+names:parts	佐藤太郞が来た。	has:사토 타로가	keep	fixed
+names:parts	佐藤三士郞が来た。	lacks:사랑	keep	fixed
+names:parts	足立姫が来た。	has:아다치 히메가	keep	fixed
+names:parts	熊野姫が来た。	has:구마노 히메가	keep	fixed
+names:parts	上野木王が来た。	has:카미노기왕이	keep	fixed
+names:parts	七星門守が来た。	has:칠성문수가	keep	fixed
+names:parts	松本夫妻が来た。	has:부부가	keep	fixed
+names:parts	鰻屋「へい」	lacks:우나기야	keep	fixed
+names:parts	叶絵さんが来た。	has:카나에 씨	fix	fixed
+names:parts	剣丞さまが来た。	lacks:켄스케	keep	fixed
+names:parts	由紀乃「はい」	lacks:유키노	keep	fixed
+names:parts	由紀乃「はい、由紀乃さん」	has:유키노 씨	fix	fixed
+names:parts	木挽「できた」	lacks:코비키	keep	fixed
+names:parts	直員「はい」	lacks:나오카즈	keep	fixed
+names:parts	店員「はい」	has:점원 「	keep	fixed

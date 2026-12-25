@@ -300,6 +300,11 @@ if(NOT EMSCRIPTEN)
             # tools/shadow-rows.py --alias tells readings from aliases on a small fixture.
             add_test(NAME tools.shadow-rows COMMAND "${HDTRANS_PYTHON}" -I
                 "${CMAKE_CURRENT_SOURCE_DIR}/tools/shadow-rows.py" --self-test)
+            # The name parts table (builtin/extra/name_parts.tsv) is the one the full names of the dictionaries give.
+            add_test(NAME dicts.name-parts COMMAND "${HDTRANS_PYTHON}" -I
+                "${CMAKE_CURRENT_SOURCE_DIR}/tools/name-parts.py" --check "${CMAKE_CURRENT_SOURCE_DIR}/dicts")
+            add_test(NAME tools.name-parts COMMAND "${HDTRANS_PYTHON}" -I
+                "${CMAKE_CURRENT_SOURCE_DIR}/tools/name-parts.py" --self-test)
             # The verb nominals table (builtin/extra/verb_nominals.tsv) is the one the dictionaries give.
             add_test(NAME dicts.verb-nominals COMMAND "${HDTRANS_PYTHON}" -I
                 "${CMAKE_CURRENT_SOURCE_DIR}/tools/verb-nominals.py" --check "${CMAKE_CURRENT_SOURCE_DIR}/dicts")
