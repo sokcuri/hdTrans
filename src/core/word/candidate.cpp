@@ -2398,6 +2398,71 @@ void Worker::BuildSurfaceTransform(int token, std::string_view surface) {
     Item* const mark = chain.tail;
     CoverSurface(token, surface, 0, nullptr);
     if (!settings.text || !settings.improvements.shorterEndings) return;
+    ShortenEndings(token, surface, mark);
+    CoverUnread(token, surface, mark);
+    FoldDrawn(token, surface, mark);
+}
+
+// LEX-8501: where the reading of the token, the items after mark, leaves a character unread and a ー stands before
+// hiragana after a kana of the お row, the token is read again with that ー as う (帰ろーぜ as 帰ろうぜ). The reading stands
+// where it reads every character and each such う is in the ending of a verb. う and ー have the same length in bytes, so
+// the places of the items are those of the source.
+void Worker::FoldDrawn(int token, std::string_view surface, Item* mark) {
+    if (surface.find("ー") == std::string_view::npos) return;
+    auto items = [&] { return mark != nullptr ? mark->next : chain.head; };
+    bool unread = false;
+    for (const Item* it = items(); it != nullptr; it = it->next) unread = unread || Unread(it);
+    if (!unread) return;
+    std::string folded;
+    bool any = false;
+    char32_t before = 0;
+    for (std::string_view rest = surface; !rest.empty();) {
+        const text::Rune r = text::DecodeRune(rest);
+        rest.remove_prefix(r.size);
+        char32_t c = r.cp;
+        if (c == U'ー' && NameClassOf(FirstChar(rest)) == kClassHiragana &&
+            std::u32string_view(U"おこそとのほもよろごぞどぼぽ").find(before) != std::u32string_view::npos) {
+            c = U'う';
+            any = true;
+        }
+        text::AppendRune(folded, c);
+        before = c;
+    }
+    if (!any || folded.size() != surface.size()) return;
+    Item* const firstHead = items();
+    Item* const firstTail = chain.tail;
+    auto cut = [&] {
+        if (mark != nullptr) mark->next = nullptr;
+        else chain.head = nullptr;
+        chain.tail = mark;
+    };
+    cut();
+    const std::string_view text = arena.Keep(std::move(folded));
+    transformSurface = text;
+    resumeCursor = -1;
+    CoverSurface(token, text, 0, nullptr);
+    bool whole = items() != nullptr;
+    for (const Item* it = items(); it != nullptr; it = it->next) {
+        whole = whole && !Unread(it);
+        // The う belongs to the ending of a verb, not to its key.
+        for (int p = it->start; p < it->start + it->length && whole && it->group != nullptr; p++) {
+            if (!surface.substr(static_cast<std::size_t>(p)).starts_with("ー")) continue;
+            whole = text.substr(static_cast<std::size_t>(p)).starts_with("ー") || p >= it->start + it->group->length;
+        }
+    }
+    if (whole) return;
+    cut();
+    transformSurface = surface;
+    if (firstHead == nullptr) return;
+    firstHead->prev = mark;
+    if (mark != nullptr) mark->next = firstHead;
+    else chain.head = firstHead;
+    chain.tail = firstTail;
+}
+
+// Searches the token again with the shorter endings of verbs where the first reading, the items after mark, left a
+// character unread.
+void Worker::ShortenEndings(int token, std::string_view surface, Item* mark) {
     // The items of this token follow the items of the tokens before it.
     auto items = [&] { return mark != nullptr ? mark->next : chain.head; };
     std::vector<const Item*> unread;

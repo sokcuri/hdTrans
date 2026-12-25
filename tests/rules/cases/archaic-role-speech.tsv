@@ -321,6 +321,6 @@ cx:archaic-speech:112	もう十分じゃろう	!rule:cx:archaic-speech:112	keep	
 cx:copula-quote:11	その絵が吾輩であると云う事	그 그림이 나라고 말하는 것	fix	rewrites
 cx:copula-quote:11	猫であると云う事	고양이라고 말하는 것	fix	rewrites
 cx:copula-quote:11	猫であると思う	!rule:cx:copula-quote:11	keep	rewrites
-cx:archaic-speech:80	「ふうむ、明朝明けの鐘と共に鬼王丸めは芳江姫を妾にするというのじゃな」	「낳는, 내일 아침 새벽의 종과 함께 오니오 둥근은 요시에 공주를 첩으로 한다는 것이군」	keep	rewrites
+cx:archaic-speech:80	「ふうむ、明朝明けの鐘と共に鬼王丸めは芳江姫を妾にするというのじゃな」	has:오니오 둥근은	keep	rewrites
 cx:archaic-speech:80	「ほほうのう、お大名というものは、なかなか意気なお妾をお飼いおきなさるものじゃな」	「호호우노우, 사치스러운 사람이라는 것은, 꽤 기개 더 첩을 길러 일어나고 하시는 것이군」	keep	rewrites
 cx:archaic-speech:1	＜わらわって 昔の 高貴な身分の女性の一人称だよな＞	!rule:cx:archaic-speech:1	keep	rewrites

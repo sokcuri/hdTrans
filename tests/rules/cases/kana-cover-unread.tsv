@@ -1,0 +1,38 @@
+# 규칙: LEX-8500, LEX-8501
+rule	input	expected	kind	layer
+cover:unread-kana	考えや行動を支持する。	생각이나 행동을 지지한다.	fix	lookup
+cover:unread-kana	その分析を担う役割も大きくなっています。	그 분석을 담당하는 역할도 커지고 있습니다.	fix	lookup
+cover:unread-kana	「今やるとは言ってない」	「지금 한다고는 말하지 않아」	fix	lookup
+cover:unread-kana	「急いでるので失礼します」	「서두르고 있기 때문에 실례합니다」	fix	lookup
+cover:unread-kana	急いでるから、また今度。	서두르고 있으니, 다음에 또.	fix	lookup
+cover:unread-kana	チームの強化を急ぎたまえ。	팀 강화를 서두르게.	fix	lookup
+cover:unread-kana	みんなのおかげで頑張れたんです。	모두의 덕분에 노력할 수 있었습니다.	fix	lookup
+cover:unread-kana	絵の名前を覚えていらっしゃいますか？	그림의 이름을 기억하고 계십니까?	fix	lookup
+cover:unread-kana	「何くれるの？」	「뭐 주는 거야?」	fix	lookup
+cover:unread-kana	１人となりました。	1명이 되었습니다.	fix	lookup
+cover:unread-kana	今夜はぽるるんの歓迎会だ。	오늘 밤은 포루룬의 환영회다.	fix	lookup
+cover:unread-kana	ぽるるんは元気だ。	포루룬은 건강하다.	fix	lookup
+cover:unread-kana	私のほげらんを返して。	내 호게란을 돌려줘.	fix	lookup
+cover:unread-kana	「ばいばい、またね」	「바이바이, 또 봐」	fix	lookup
+cover:unread-kana	にいくんは、ご飯を盛った。	니이 군은, 밥을 담았다.	fix	lookup
+cover:unread-kana	にいくんが付いていれば安心だ。	니이 군이 붙어 있으면 안심이다.	fix	lookup
+cover:unread-kana	どうやら、にいくんも来たようだ。	아무래도, 니이 군도 온 것 같다.	fix	lookup
+cover:unread-kana	「もう帰ろーぜー」	「이제 돌아가자구―」	fix	lookup
+cover:unread-kana	飲みにいこーぜ。	마시러 가자구.	fix	lookup
+cover:unread-kana	そやつには秘密がある。	그 녀석에게는 비밀이 있다.	fix	lookup
+cover:unread-kana	とっととなんちゃらティーを飲む。	냉큼 어쩌고 티를 마신다.	fix	lookup
+cover:unread-kana	みいちゃんと公園で遊ぶ。	미이짱과 공원에서 논다.	keep	lookup
+cover:unread-kana	今にもすり寄ってきそうな猫。	당장이라도 다가올 것 같은 고양이.	keep	lookup
+cover:unread-kana	誰かにすり寄って笑う。	누군가에게 다가가 웃는다.	keep	lookup
+cover:unread-kana	おまえたちだよ。	너희야.	keep	lookup
+cover:unread-kana	なるなる、なるわけですよ	되는, 되는 것이에요	keep	lookup
+cover:unread-kana	ちゅうことで始める。	일로 시작한다.	keep	lookup
+cover:unread-kana	うことなんですが、まだあります。	일입니다만, 아직 있습니다.	keep	lookup
+cover:unread-kana	あしたからします。	내일부터 합니다.	keep	lookup
+cover:unread-kana	お名前を書いてください。	이름을 써 주세요.	keep	lookup
+cover:unread-kana	ちゅーしてたとか？	츄-하고 있었다든가?	keep	lookup
+cover:unread-kana	はやく食べよーよ。	빨리 먹자.	keep	lookup
+cover:unread-kana	うろ覚えですが、好きです。	어렴풋한 기억입니다만, 좋아합니다.	keep	lookup
+cover:unread-kana	耳をもふもふする。	귀를 모후모후 한다.	keep	lookup
+cover:unread-kana	寝てちゃんと起きる。	자고 제대로 일어난다.	keep	lookup
+cover:unread-kana	普通のシカとは違うこのもふもふ具合	보통 사슴과는 다른 이 모후모후 상태	fix	lookup

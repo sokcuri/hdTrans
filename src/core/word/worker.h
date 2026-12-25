@@ -284,6 +284,8 @@ private:
     // afterMyriad: the text before source ends with 万 or 億.
     Record* ProbeNumericPrefix(int token, std::string_view source, bool afterMyriad = false);
     void BuildSurfaceTransform(int token, std::string_view surface);
+    void ShortenEndings(int token, std::string_view surface, Item* mark);
+    void FoldDrawn(int token, std::string_view surface, Item* mark);
     // The segmentation lattice (segcost.cpp). SegReport reads token again as one best path: with
     // settings.splitWhy it adds the token's split note.
     void SegReport(int token, std::string_view surface, const Item* mark);
@@ -308,6 +310,9 @@ private:
     std::vector<const dict::UserEntry*> KanaTextAt(std::string_view text) const;
     // In a line written in kana (Settings::kanaText): the first word of the cheapest path to the end of the phrase first.
     Record* LatticeKanaText(Record* records, std::string_view full, int cursor, int token, const Item* parent);
+    // Where the search left hiragana or kanji of the token unread: the lattice's words that cover them.
+    void CoverUnread(int token, std::string_view full, const Item* mark);
+    Item* ItemOfEdge(std::string_view full, int token, const SegEdge& e);
     // The spans of the current token whose record LatticeKatakana or LatticeKanji put first; SegReport says
     // "lattice" where the search's path keeps one of them as a word.
     std::vector<std::pair<int, int>> segDecided_;

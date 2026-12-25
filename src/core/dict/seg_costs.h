@@ -29,6 +29,12 @@ enum SegCost : int {
     kSegLongMark,        // a ー standing alone at the start or the end of a katakana run
     kSegKataSpeechCut,   // in the reading of katakana speech (SegmentRun's scale), a word that cuts a katakana word
     kSegTeChain,         // an auxiliary verb after a verb in て, in place of word
+    kSegKanaRun,         // a hiragana run no word reads, read whole by its sound
+    kSegKanaRunChar,     // and per kana of it
+    kSegKanaRunParticle, // a one-kana particle at the end of such a run
+    kSegKanaName,        // such a run before an honorific, in place of kana-run
+    kSegWeakChain,       // a content word of one or two hiragana after another
+    kSegParticleStart,   // a particle at the start of a phrase
     kSegCostCount
 };
 
@@ -40,7 +46,8 @@ inline constexpr int kSegCostMax = 10000;
 inline constexpr std::array<std::string_view, kSegCostCount> kSegCostNames = {
     "word",       "particle",  "lone-kanji",   "lone-kana", "kata-loan",
     "short-kata-piece", "kata-sound", "proper", "name-row", "kana-row", "stem-only",
-    "unknown-char", "sound-run", "sound-char", "latin-run", "long-mark", "kata-speech-cut", "te-chain"};
+    "unknown-char", "sound-run", "sound-char", "latin-run", "long-mark", "kata-speech-cut", "te-chain",
+    "kana-run", "kana-run-char", "kana-run-particle", "kana-name", "weak-chain", "particle-start"};
 
 struct SegCosts {
     bool loaded = false;

@@ -36,3 +36,5 @@ dict:gloss-corrections:15	取り立て為替を送る。	has:추심 어음을	fi
 dict:gloss-corrections:17	単複の区別がない。	has:단수와 복수	fix	defaults
 dict:gloss-corrections:4	印紙を貼る。	has:인지를 붙인다	keep	defaults
 dict:gloss-corrections:17	単体で動く。	has:단독으로	keep	defaults
+dict:gloss-corrections:25	わが党の案に近い。	우리 당의 안에 가깝다.	fix	defaults
+dict:gloss-corrections:25	やけっぱちになって言った。	자포자기가 되어 말했다.	fix	defaults

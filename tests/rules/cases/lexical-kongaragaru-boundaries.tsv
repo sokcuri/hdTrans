@@ -11,6 +11,6 @@ dict:kongaragaru:1	糸がこんがらがった。	실이 얽혔다.	fix	lookup
 dict:kongaragaru:1	配線が絡まった。	배선이 얽혔다.	keep	lookup
 dict:kongaragaru:1	配線が絡まる。	배선이 얽힌다.	keep	lookup
 dict:kongaragaru:1	配線が絡まらない。	배선이 얽히지 않는다.	keep	lookup
-dict:kongaragaru:1	配線をこんがらかす。	배선이들 빌려준다.	keep	lookup
-dict:kongaragaru:1	配線をこんがらかした。	배선이들인가 했다.	keep	lookup
-dict:kongaragaru:1	配線をこんがらかさない。	배선이들이나 없다.	keep	lookup
+dict:kongaragaru:1	配線をこんがらかす。	배선을 엉클어뜨린다.	keep	lookup
+dict:kongaragaru:1	配線をこんがらかした。	배선을 엉클어뜨렸다.	keep	lookup
+dict:kongaragaru:1	配線をこんがらかさない。	배선을 엉클어뜨리지 않는다.	keep	lookup

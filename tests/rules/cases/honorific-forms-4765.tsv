@@ -9,7 +9,7 @@ normalize:honorific-okure	「どうかわたしの庭を守っておくれ、フ
 normalize:honorific-okure	ところで、D区画で働いてる娘には会ってくれたかい、まだなら是非会って行っておくれね。	그런데, D구획에서 일하고 있는 딸에게는 만나 주었니, 아직이라면 부디 만나 가 줘네.	fix	normalize
 normalize:honorific-okure	トそう思うほど、お顔が見たくッて、堪らないから、どうしましょうどうしましょう、どうかしておくれな。	트 그렇게 생각하는 만큼, 얼굴을 보고 싶어서, 견딜 수 없으니까, 어떻게 하죠 어떻게 하죠, 아무쪼록 해 줘.	fix	normalize
 normalize:honorific-okure	助けておくれよ、我が親友ぅ～！	도와 주어라, 우리 절친!	fix	normalize
-normalize:honorific-okure	「そいぢや、お豆をやるから、鳩を出しておくれ、ねえ、ばあや。	「소이지나, 콩을 주니까, 비둘기를 내 줘, 응, 무늬.	fix	normalize
+normalize:honorific-okure	「そいぢや、お豆をやるから、鳩を出しておくれ、ねえ、ばあや。	has:비둘기를 내 줘, 응, 유모	fix	normalize
 normalize:honorific-okure	リキ　　戯談にも薪割りなんぞ手伝はせないでおくれよ、シゲさん。	리키　　농담에도 장작패기 따위 수전은 등 있고로 주어라, 시게 씨.	fix	normalize
 normalize:honorific-okure	さぁ、見ておくれ、この防弾インナーを…キミに似合うと思って買っておいたんだ！	자, 봐 주어, 이 방탄 이너를…너에 어울린다고 생각해 사 둔 거야!	fix	normalize
 normalize:honorific-okure	「親方、早く私に背の刺青を見せておくれ、お前さんの命を貰った代りに、私は嘸美しくなったろうねえ」	「대장, 빨리 나에게 등 문신을 보여 줘, 당신의 생명을 받은 대신에, 나는 틀림없이 아름다워졌지」	fix	normalize
