@@ -1,0 +1,34 @@
+# 규칙: GRM-8263
+rule	input	expected	kind	layer
+cx:ki-ga-suru:12	雨が多い気がしますね。	has:것 같네요.	fix	rewrites
+cx:guess-neyo:10	雨が多い気がしますね。	has:것 같네요.	fix	rewrites
+cx:ki-ga-suru:12	前より明るい気がしますね。	has:것 같네요.	fix	rewrites
+cx:ki-ga-suru:12	ここは寒い気がしますね。	has:것 같네요.	fix	rewrites
+cx:ki-ga-suru:12	少し寒い気がするけど。	has:것 같은데.	fix	rewrites
+cx:ki-ga-suru:14	昨日のほうが静かだった気がする。	has:것 같다.	fix	rewrites
+cx:ki-ga-suru:16	たしかそんな名前だった気がする。	has:것 같다.	fix	rewrites
+cx:ki-ga-suru:16	雨の日だった気がします。	has:것 같습니다.	fix	rewrites
+cx:ki-ga-suru:18	できる気がしない。	has:것 같지 않다.	fix	rewrites
+cx:ki-ga-suru:40	できる気がしない。	has:것 같지 않다.	fix	rewrites
+cx:ki-ga-suru:40	ここへ来た気がしない。	has:않다.	fix	rewrites
+cx:ki-ga-suru:30	もったいない気もするし、捨てられない。	has:것도 같고,	fix	rewrites
+cx:ki-ga-suru:30	少し寂しい気もするが、決めたことだ。	has:것도 같지만,	fix	rewrites
+cx:ki-ga-suru:12	遅い気がしてる。	!rule:cx:ki-ga-suru:12	keep	rewrites
+cx:ki-ga-suru:12	遅い気がしていた。	!rule:cx:ki-ga-suru:12	keep	rewrites
+cx:ki-ga-suru:18	いける気がしてます。	!rule:cx:ki-ga-suru:18	keep	rewrites
+cx:ki-ga-suru:16	夢だった気がしていた。	!rule:cx:ki-ga-suru:16	keep	rewrites
+cx:ki-ga-suru:12	足りなかった気がしている。	!rule:cx:ki-ga-suru:12	keep	rewrites
+cx:ki-ga-suru:12	寒い気がしてたんだ。	!rule:cx:ki-ga-suru:12	keep	rewrites
+cx:ki-ga-suru:16	夢だった気がしてきた。	!rule:cx:ki-ga-suru:16	keep	rewrites
+cx:ki-ga-suru:12	いい気がしない。	!rule:cx:ki-ga-suru:12	keep	rewrites
+cx:ki-ga-suru:14	悪い気がしない。	!rule:cx:ki-ga-suru:14	keep	rewrites
+cx:ki-ga-suru:16	そんな気がする。	!rule:cx:ki-ga-suru:16	keep	rewrites
+cx:ki-ga-suru:18	変な気がする。	!rule:cx:ki-ga-suru:18	keep	rewrites
+cx:ki-ga-suru:40	嫌な気がした。	!rule:cx:ki-ga-suru:40	keep	rewrites
+cx:ki-ga-suru:30	行く気がしない。	!rule:cx:ki-ga-suru:30	keep	rewrites
+cx:guess-neyo:10	何もする気がしない。	!rule:cx:guess-neyo:10	keep	rewrites
+cx:ki-ga-suru:12	食べる気がしない。	!rule:cx:ki-ga-suru:12	keep	rewrites
+cx:ki-ga-suru:14	会いたくない気もわかる。	!rule:cx:ki-ga-suru:14	keep	rewrites
+cx:ki-ga-suru:16	短い気がかりだった。	!rule:cx:ki-ga-suru:16	keep	rewrites
+cx:ki-ga-suru:18	高い気位だ。	!rule:cx:ki-ga-suru:18	keep	rewrites
+cx:ki-ga-suru:40	強い気が流れている。	!rule:cx:ki-ga-suru:40	keep	rewrites

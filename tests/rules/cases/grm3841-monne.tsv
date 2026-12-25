@@ -8,7 +8,7 @@ cx:mono-ne:20	以前は子供だったもんな……。	이전에는 아이였�
 lookup:monne	「けっこうキツかったもんなあ」	「꽤 힘들었잖아」	fix	lookup
 lookup:monne	楽しかったもんね	즐거웠잖아	fix	lookup
 lookup:monne	だってお兄ちゃんが悪いんだもんね	그치만 오빠가 나쁘잖아	fix	lookup
-lookup:monne	子供だもんね	아이이군	keep	lookup
+lookup:monne	子供だもんね	아이잖아	keep	lookup
 lookup:monne	わたしもそのつもりで頭を下げたもの	나도 그럴 생각으로 고개를 숙인 것	keep	lookup
 lookup:monne	油で揚げたもの	기름에 튀긴 것	keep	lookup
 lookup:monne	だって好きなんだもん	그치만 좋아하는걸	keep	lookup

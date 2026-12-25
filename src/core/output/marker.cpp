@@ -707,6 +707,11 @@ void Composer::BuildAdjective(int i) {
                     prevStem = EntryText(items[linked]);
                     prevSuffix = DirectText(items[linked]);
                 }
+                // After a noun or a particle the な is 없다 itself (情報がなさすぎる 정보가 너무 없다).
+                if (settings_.text && prevSuffix.empty()) {
+                    sc.text = kKoNeomu;
+                    return;
+                }
                 const auto [head, marker] = CutLast(prevStem, 4);
                 const auto [cls, rest] = FirstByte(prevSuffix);
                 std::string result(head);

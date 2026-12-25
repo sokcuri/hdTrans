@@ -26,7 +26,7 @@ segment:datte-space	今すぐと言ったって 家内を連れてこなくち�
 segment:datte-space	なあﾃﾂﾔ 魔王竜っつったって 大した防御力ね～んだから ｻｸｯと倒しちまおうぜ｡	저기 테츠야 마왕용이라고 말해도 대단한 방어력이네 니까 싹둑 쓰러뜨려버리자.	fix	segment
 segment:datte-space	なくなったって 警察には届けられねえんだから	없어져도 경찰에게는 도착되지 않을 거니까	fix	segment
 segment:datte-space	何やったって 無駄だもん！ 事実上の敗北ですよ？	뭐 해도 쓸데없는걸! 사실상의 패배예요?	fix	segment
-segment:datte-space	こんな難しい手術 僕に代われって言われたって 無理ですよ｡	이런 어려운 수술 저에 대신하라고 해도 무리예요.	fix	segment
+segment:datte-space	こんな難しい手術 僕に代われって言われたって 無理ですよ｡	has:고 해도 무리예요.	fix	segment
 segment:datte-space	チアだって 全国優勝して 私の欲しいもの全部 かなたが 持ってっちゃった気がしたんだ。	치어도 전국 우승해 내 갖고 싶은 것 전부 저쪽이 가져가버렸다 생각이 든 거야.	fix	segment
 segment:datte-space	安心してください！ 何が出たって 俺が やっつけてやりますよ。 う… うん。	안심해 주세요! 무엇이 나와도 내가 해치워 줘요. 으… 응.	fix	segment
 segment:datte-space	あっしにだって 孫の１人や２人 いても おかしくはねえやなあ｡	저에도 손자의 1명이나 2명 있어도 이상하지는 이구나.	fix	segment
@@ -109,7 +109,7 @@ segment:datte-space	わたしたち だって こんな コソコソ したく �
 segment:datte-space	あんた だって 昨日は 自分の机もロッカーも 忘れたっていって	너도 어제는 자신의 책상도 로커도 잊었다고 해	fix	segment
 segment:datte-space	バカだよ あんた だって こうなるじゃん...	바보야 너도 이렇게 되잖아...	fix	segment
 segment:datte-space	あたし だって ちゃんと しゃべれてないし	나도 제대로 말하지 못하고	fix	segment
-segment:datte-space	大体 あなた だって あれだもんね	애초에 당신도 그것이군	fix	segment
+segment:datte-space	大体 あなた だって あれだもんね	애초에 당신도 그것이잖아	fix	segment
 segment:datte-space	店 ほっといていいんか？ おまえ。 おまえ だって 今… 客少ねえだろ 今。	has:내버려	fix	segment
 segment:datte-space	《これは あなた だって そりゃ もう この香りだよ》	《이것은 당신도 그야 이제 이 향기야》	fix	segment
 segment:datte-space	社長殺されたんですよ あんた だって しょうがないでしょう	사장 살해당한 거예요 너도 어쩔 수 없을 거예요	fix	segment
@@ -138,7 +138,7 @@ dict:jisjk:260890	何度だって言うぜ	몇 번이라도 말한다	fix	local
 dict:jisjk:260890	何度だって言うけど 私は貴方の…。	몇 번이라도 말하는데 나는 당신의….	fix	local
 dict:jisjk:260890	何度だって言うけど 私は あなたの…	몇 번이라도 말하는데 나는 당신의…	fix	local
 dict:jisjk:260890	何遍だって言っちゃうよ	몇 번이라도 말해버릴 거야	fix	local
-cx:datte-quote:15	何度だって 言わせてもらうさ	몇 번이라도 말하게 해 주지	fix	rewrites
+cx:datte-quote:15	何度だって 言わせてもらうさ	몇 번이라도 말하지	fix	rewrites
 dict:jisjk:260890	何度だって言うわよ	몇 번이라도 말할 거야	fix	local
 cx:datte-quote:20	そんなん考えてたって答えは出ないし	그런 생각하고 있어도 대답은 나오지 않고	fix	rewrites
 cx:datte-quote:20	正解なくても なくたって答えは僕らの胸の中に 沸騰した思いて掴むんだ	정답 없어도 않아도 대답은 우리의 가슴속에 비등한 생각이라고 잡는 거야	fix	rewrites

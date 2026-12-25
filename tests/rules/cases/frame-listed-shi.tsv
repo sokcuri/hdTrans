@@ -1,0 +1,23 @@
+# 규칙: GRM-8274
+rule	input	expected	kind	layer
+cx:nanda-shi:10	せっかくなんだし、楽しもう。	has:모처럼이니까,	fix	rewrites
+cx:nanda-shi:10	もう終わったことなんだし。	has:것이니까.	fix	rewrites
+cx:nanda-shi:12	どこに入るかは自由なんだし。	has:자유로우니까.	fix	rewrites
+cx:nanda-shi:12	犬も好きなんだし、連れて行こう。	has:좋아하니까,	fix	rewrites
+cx:nanda-shi:20	忙しいんだろうし、邪魔しないよ。	has:바쁠 테고,	fix	rewrites
+cx:nanda-shi:20	もう泊まることもないんだろうし。	has:없을 테고.	fix	rewrites
+cx:nanda-shi:34	死ぬわけじゃあるまいし。	has:것도 아니고.	fix	rewrites
+cx:nanda-shi:34	あんたじゃあるまいし。	has:너도 아니고.	fix	rewrites
+cx:nanda-shi:34	減るものじゃあるまいし、見せてよ。	has:것도 아니고,	fix	rewrites
+cx:nanda-shi:10	彼は学生だし、若い。	!rule:cx:nanda-shi:10	keep	rewrites
+cx:nanda-shi:12	雨だし、帰ろう。	!rule:cx:nanda-shi:12	keep	rewrites
+cx:nanda-shi:20	もう遅いし寝よう。	!rule:cx:nanda-shi:20	keep	rewrites
+cx:nanda-shi:34	なんだ、しつこいな。	!rule:cx:nanda-shi:34	keep	rewrites
+cx:nanda-shi:10	なんだしっかりしてるな。	!rule:cx:nanda-shi:10	keep	rewrites
+cx:nanda-shi:12	まいった。	!rule:cx:nanda-shi:12	keep	rewrites
+cx:nanda-shi:20	行くまい。	!rule:cx:nanda-shi:20	keep	rewrites
+cx:nanda-shi:34	二度と会うまいと誓った。	!rule:cx:nanda-shi:34	keep	rewrites
+cx:nanda-shi:10	明日は晴れだろう。	!rule:cx:nanda-shi:10	keep	rewrites
+cx:nanda-shi:12	しょうもない。	!rule:cx:nanda-shi:12	keep	rewrites
+cx:nanda-shi:20	だろうしな。	!rule:cx:nanda-shi:20	keep	rewrites
+cx:nanda-shi:34	高いし、まずい。	!rule:cx:nanda-shi:34	keep	rewrites

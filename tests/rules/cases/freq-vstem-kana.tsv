@@ -39,7 +39,7 @@ lookup:kana-second-verb	壁に寄りかかっていた。	벽에 기대고 있�
 lookup:kana-second-verb	俺ひとりじゃ食いきれない。	나 혼자는 먹을 수 없다.	keep	lookup
 lookup:kana-second-verb	雨が降りやんだ。	비가 그쳤다.	keep	lookup
 lookup:kana-second-verb	焼きたてのパンを買った。	갓 구운 빵을 샀다.	keep	lookup
-lookup:kana-second-verb	塗りたてのペンキに触るな。	갓 칠한 페인트에 만지지 마.	keep	lookup
+lookup:kana-second-verb	塗りたてのペンキに触るな。	갓 칠한 페인트를 만지지 마.	keep	lookup
 lookup:kana-second-verb	洗いたてのシャツ。	갓 빤 셔츠.	keep	lookup
 lookup:kana-second-verb	彼は暴れだした。	그는 날뛰기 시작했다.	keep	lookup
 lookup:kana-second-verb	雨が降りだした。	has:시작했다	keep	words

@@ -1,0 +1,77 @@
+# 규칙: GRM-8275, GRM-8276, GRM-8279, GRM-8280
+rule	input	expected	kind	layer
+cx:tabi-ni:10	会う度に背が伸びている。	has:때마다	fix	rewrites
+cx:tabi-ni:10	見る度に、辛い思いをする。	has:때마다,	fix	rewrites
+cx:tabi-ni:12	電話が鳴るたび緊張する。	has:때마다	fix	rewrites
+cx:tabi-ni:12	笑うたび、胸が痛む。	has:때마다,	fix	rewrites
+cx:tabi-ni:20	検査の度に話を聞かされる。	has:검사 때마다	fix	rewrites
+cx:tabi-ni:20	季節の変わり目の度に風邪をひく。	has:환절기 때마다	fix	rewrites
+cx:tabi-ni:30	その度に謝った。	has:그때마다	fix	rewrites
+cx:nari-no:22	親なりの考えがある。	has:부모 나름의	fix	rewrites
+cx:nari-no:10	地方は地方なりの負担がある。	has:지방 나름의	fix	rewrites
+cx:nari-no:20	新人なりに働く。	has:신인 나름대로	fix	rewrites
+cx:nari-no:20	彼なりに考えたんだろう。	has:그 나름대로	fix	rewrites
+cx:nari-no:22	私なりのやり方でやる。	has:나 나름의	fix	rewrites
+cx:nari-no:20	子供なりに頑張った。	has:아이 나름대로	fix	rewrites
+cx:baai-ni-yotte:10	場合によっては中止する。	has:따라서는	fix	rewrites
+cx:baai-ni-yotte:10	場合によっては、延期もある。	has:따라서는,	fix	rewrites
+cx:ji-sugi:10	午後三時過ぎ。	has:지난 시각.	fix	rewrites
+cx:ji-sugi:10	時計を見れば、午前５時過ぎ。	has:지난 시각.	fix	rewrites
+cx:ji-sugi:10	昨日午後８時半過ぎ	has:지난 시각	fix	rewrites
+cx:tabi-ni:12	会うたびごとに驚く。	!rule:cx:tabi-ni:12	keep	rewrites
+cx:tabi-ni:12	会うたびごとに変わる。	!rule:cx:tabi-ni:12	keep	rewrites
+cx:tabi-ni:12	行くたびごとにお土産を買う。	!rule:cx:tabi-ni:12	keep	rewrites
+cx:tabi-ni:30	地震の度に揺れる家。	!rule:cx:tabi-ni:30	keep	rewrites
+cx:tabi-ni:12	友達を探すたびが始まる。	!rule:cx:tabi-ni:12	keep	rewrites
+cx:tabi-ni:12	宝を探すたびを続けよう。	!rule:cx:tabi-ni:12	keep	rewrites
+cx:tabi-ni:12	度を越すたびは疲れる。	!rule:cx:tabi-ni:12	keep	rewrites
+cx:tabi-ni:12	見るたびごとに違う。	!rule:cx:tabi-ni:12	keep	rewrites
+cx:tabi-ni:30	友達を探すたびに出る。	!rule:cx:tabi-ni:30	keep	rewrites
+cx:tabi-ni:10	この度はありがとうございます。	!rule:cx:tabi-ni:10	keep	rewrites
+cx:tabi-ni:12	一度に食べる。	!rule:cx:tabi-ni:12	keep	rewrites
+cx:tabi-ni:20	三度に分けて飲む。	!rule:cx:tabi-ni:20	keep	rewrites
+cx:tabi-ni:30	もう一度会う。	!rule:cx:tabi-ni:30	keep	rewrites
+cx:tabi-ni:10	今度に回す。	!rule:cx:tabi-ni:10	keep	rewrites
+cx:tabi-ni:12	旅に出る。	!rule:cx:tabi-ni:12	keep	rewrites
+cx:tabi-ni:20	二人の旅に付き合う。	!rule:cx:tabi-ni:20	keep	rewrites
+cx:tabi-ni:30	その度胸に驚いた。	!rule:cx:tabi-ni:30	keep	rewrites
+cx:tabi-ni:10	熱の温度に注意する。	!rule:cx:tabi-ni:10	keep	rewrites
+cx:tabi-ni:12	百度に達した。	!rule:cx:tabi-ni:12	keep	rewrites
+cx:tabi-ni:20	湯の温度を測る。	!rule:cx:tabi-ni:20	keep	rewrites
+cx:tabi-ni:30	毎度ありがとう。	!rule:cx:tabi-ni:30	keep	rewrites
+cx:nari-no:10	店なり会社なりに行け。	!rule:cx:nari-no:10	keep	rewrites
+cx:nari-no:20	電話なりメールなりで知らせて。	!rule:cx:nari-no:20	keep	rewrites
+cx:nari-no:22	大きくなりにくい。	!rule:cx:nari-no:22	keep	rewrites
+cx:nari-no:10	病気になりにくい体。	!rule:cx:nari-no:10	keep	rewrites
+cx:nari-no:20	言いなりになる。	!rule:cx:nari-no:20	keep	rewrites
+cx:nari-no:22	言われるなり泣き出した。	!rule:cx:nari-no:22	keep	rewrites
+cx:nari-no:10	山なりのボール。	!rule:cx:nari-no:10	keep	rewrites
+cx:nari-no:20	かなりの数だ。	!rule:cx:nari-no:20	keep	rewrites
+cx:nari-no:22	かなりに疲れた。	!rule:cx:nari-no:22	keep	rewrites
+cx:nari-no:10	友達になりに来た。	!rule:cx:nari-no:10	keep	rewrites
+cx:nari-no:20	弓なりの橋。	!rule:cx:nari-no:20	keep	rewrites
+cx:nari-no:22	お金なり何なり持って行け。	!rule:cx:nari-no:22	keep	rewrites
+cx:baai-ni-yotte:10	場合による。	!rule:cx:baai-ni-yotte:10	keep	rewrites
+cx:baai-ni-yotte:10	場合によります。	!rule:cx:baai-ni-yotte:10	keep	rewrites
+cx:baai-ni-yotte:10	それは場合によるね。	!rule:cx:baai-ni-yotte:10	keep	rewrites
+cx:baai-ni-yotte:10	時と場合による。	!rule:cx:baai-ni-yotte:10	keep	rewrites
+cx:baai-ni-yotte:10	場合によるだろう。	!rule:cx:baai-ni-yotte:10	keep	rewrites
+cx:baai-ni-yotte:10	場合によって違う。	!rule:cx:baai-ni-yotte:10	keep	rewrites
+cx:baai-ni-yotte:10	場合によって変わる。	!rule:cx:baai-ni-yotte:10	keep	rewrites
+cx:baai-ni-yotte:10	場合による判断だ。	!rule:cx:baai-ni-yotte:10	keep	rewrites
+cx:baai-ni-yotte:10	人による。	!rule:cx:baai-ni-yotte:10	keep	rewrites
+cx:baai-ni-yotte:10	時によっては休む。	!rule:cx:baai-ni-yotte:10	keep	rewrites
+cx:baai-ni-yotte:10	人によっては嫌がる。	!rule:cx:baai-ni-yotte:10	keep	rewrites
+cx:baai-ni-yotte:10	場合が場合だ。	!rule:cx:baai-ni-yotte:10	keep	rewrites
+cx:ji-sugi:10	時が過ぎた。	!rule:cx:ji-sugi:10	keep	rewrites
+cx:ji-sugi:10	三時を過ぎた。	!rule:cx:ji-sugi:10	keep	rewrites
+cx:ji-sugi:10	食べ過ぎ。	!rule:cx:ji-sugi:10	keep	rewrites
+cx:ji-sugi:10	言い過ぎ。	!rule:cx:ji-sugi:10	keep	rewrites
+cx:ji-sugi:10	昼過ぎに会う。	!rule:cx:ji-sugi:10	keep	rewrites
+cx:ji-sugi:10	八時過ぎに起きた。	!rule:cx:ji-sugi:10	keep	rewrites
+cx:ji-sugi:10	十時過ぎまで寝た。	!rule:cx:ji-sugi:10	keep	rewrites
+cx:ji-sugi:10	五時過ぎから始まる。	!rule:cx:ji-sugi:10	keep	rewrites
+cx:ji-sugi:10	飲み過ぎ。	!rule:cx:ji-sugi:10	keep	rewrites
+cx:ji-sugi:10	考え過ぎ？	!rule:cx:ji-sugi:10	keep	rewrites
+cx:ji-sugi:10	三時過ぎの電車。	!rule:cx:ji-sugi:10	keep	rewrites
+cx:ji-sugi:10	遅過ぎ。	!rule:cx:ji-sugi:10	keep	rewrites
