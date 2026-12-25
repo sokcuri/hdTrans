@@ -24,7 +24,7 @@ dict:audit-novel-1	敷波、抜錨！心配いらないって！	has:걱정할 �
 dict:audit-novel-1	それなら心配いらないよ。	has:걱정할 필요 없어	fix	lookup
 dict:audit-novel-1	「そうそう、あとは若人たちに任せとけって」	lacks:나한테 맡겨라	fix	lookup
 dict:audit-novel-1	これは一体何なの？	lacks:뭐야 대체	fix	lookup
-dict:audit-novel-1	何なのだろう、この御園の顔は。	has:뭘까, 이 미소노의 얼굴은	fix	lookup
+dict:audit-novel-1	何なのだろう、この水野の顔は。	has:뭘까, 이 미즈노의 얼굴은	fix	lookup
 dict:audit-novel-1	神の域に達する。	has:신의 영역	fix	lookup
 dict:audit-novel-1	国語は得意だけれど、そろそろ頭が煮詰まってくる。	has:자신 있지만	fix	lookup
 dict:audit-novel-1	今日は菜っ葉のお味噌汁と……	has:잎채소	fix	lookup
@@ -38,12 +38,12 @@ dict:audit-novel-1	グー！いいね！	has:굿!	keep	senses
 dict:audit-novel-1	ご飯は大盛りです。	has:곱빼기입니다	fix	lookup
 dict:audit-novel-1	痛っつつつ…まいったな。名誉の負傷だよ…。	has:난감하네	fix	lookup
 dict:audit-novel-1	明石の酒保にようこそ！	has:매점에	fix	lookup
-dict:audit-novel-1	「……物好きだな、筧は……」	has:괴짜	fix	lookup
+dict:audit-novel-1	「……物好きだな、槙は……」	has:괴짜	fix	lookup
 dict:audit-novel-1	重改装高速戦艦「金剛改二丙」、南方突入！	has:개2병	fix	lookup
 dict:audit-novel-1	先の御前試合、感服いたしました。	has:어전 시합	fix	lookup
 dict:audit-novel-1	「威張るなよ……」	has:잘난 체하지 마	fix	lookup
 dict:audit-novel-1	「てめぇ……！」	has:네놈	fix	lookup
-dict:audit-novel-1	佳奈すけは最初から及び腰だった。	has:엉거주춤했다	fix	lookup
+dict:audit-novel-1	由佳すけは最初から及び腰だった。	has:엉거주춤했다	fix	lookup
 dict:audit-novel-1	「両思いなら、もう私のことは関係ないよ」	has:서로 좋아하는 사이라면	fix	lookup
 dict:audit-novel-1	小顔の演劇部員	has:작은 얼굴	fix	lookup
 dict:audit-novel-1	「大王様、統一の暁には、あの約束も、お忘れ無く」	has:통일의 날에는	fix	lookup

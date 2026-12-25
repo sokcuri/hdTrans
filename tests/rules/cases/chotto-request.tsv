@@ -5,7 +5,7 @@ cx:chotto-request:10	「ちょっと見てよ」	「잠깐 봐」	fix	rewrites
 cx:chotto-request:10	ちょっと見せて	잠깐 보여 줘	fix	rewrites
 cx:chotto-request:10	「あせもじゃないか？　ちょっと見せて」	rule:cx:chotto-request:10=잠깐	fix	rewrites
 cx:chotto-request:10	「あー、そうそう、ちょっと聞いてよ」	rule:cx:chotto-request:10=잠깐	fix	rewrites
-cx:chotto-request:10	「白崎、ちょっと耳を貸してくれ」	「시라사키, 잠깐 귀를 기울여 줘」	fix	rewrites
+cx:chotto-request:10	「藤田、ちょっと耳を貸してくれ」	「후지타, 잠깐 귀를 기울여 줘」	fix	rewrites
 cx:chotto-request:10	「ちょっときてくれ」	「잠깐 와 줘」	fix	rewrites
 cx:chotto-request:10	「あ、ちょっと動かないで下さいね」	rule:cx:chotto-request:10=잠깐	fix	rewrites
 cx:chotto-request:10	「ちょっと聞いてもらえるかな」	「잠깐 들어 줄 수 있을까」	fix	rewrites

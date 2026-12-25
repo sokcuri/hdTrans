@@ -37,6 +37,6 @@ sense:kannen	いい加減観念なさいませ。	이제 좀 체념하십시오.
 sense:kannen	固定観念を捨てろ	고정 관념을 버려라	keep	senses
 sense:toritsuke	もう一回 決闘を取り付けておいて	다시 한번 결투를 잡아 두어	fix	senses
 sense:toritsuke	約束を取り付けた	약속을 얻어냈다	keep	senses
-lexical:vel-codes	桜庭が天井の照明をつけた。	사쿠라바가 천장 조명을 켰다.	fix	lookup
+lexical:vel-codes	松田が天井の照明をつけた。	마츠다가 천장 조명을 켰다.	fix	lookup
 lexical:vel-codes	「お風呂、電気付いてなかったよ」	「목욕, 전기 켜지지 않았어」	fix	lookup
 lexical:vel-codes	朝は火の通ったものたーっぷり食べないと	아침은 불이 다닌 것 듬뿍 먹어야 한다	keep	lookup

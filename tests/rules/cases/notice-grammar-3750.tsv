@@ -32,7 +32,7 @@ cx:notice-words-1:16	削除される方のデータはこちらです。	!rule:c
 cx:notice-words-1:17	初めて参加された方のために軽く説明させていただきますね。	has:처음으로 참가하신 분을 위해	fix	rewrites
 cx:notice-words-1:17	鉄道フェスタの運転体験に応募された方へ	has:응모하신 분에게	fix	rewrites
 cx:notice-words-1:17	直接　体験された方のお話をこうやって集めさせて頂いてるんです。	has:직접 체험하신 분의 이야기를	fix	rewrites
-cx:notice-words-1:17	御園のささやくような声に、指で示された方を見た。	!rule:cx:notice-words-1:17	keep	rewrites
+cx:notice-words-1:17	水野のささやくような声に、指で示された方を見た。	!rule:cx:notice-words-1:17	keep	rewrites
 cx:notice-words-1:17	それな、今回はマジで、飛ばされた方が4人で良かったよな	!rule:cx:notice-words-1:17	keep	rewrites
 cx:notice-words-1:18	採用された方の名前を発表します。	has:채용되신 분의 이름	fix	rewrites
 cx:notice-words-1:18	指示された方を見た。	!rule:cx:notice-words-1:18	keep	rewrites
@@ -118,7 +118,7 @@ cx:notice-words-1:40	安全のために、ベルトを締めてください。	�
 cx:notice-words-1:40	帝国のためです。	제국을 위해서입니다.	keep	rewrites
 cx:notice-words-1:40	不健康のため入院した。	!rule:cx:notice-words-1:40	keep	rewrites
 cx:notice-words-1:42	設備メンテナンスのため、運休します。	설비 유지보수 때문에, 운휴합니다.	fix	rewrites
-cx:notice-words-1:42	高峰は空腹のため海の家へ向かった。	has:공복 때문에	fix	rewrites
+cx:notice-words-1:42	高木は空腹のため海の家へ向かった。	has:공복 때문에	fix	rewrites
 cx:notice-words-1:42	現在改装工事の為通行止めです。	has:개장 공사 때문에 통행금지입니다	fix	rewrites
 cx:notice-words-1:42	昼間通行止めのため一部便で遅延が見込まれます。	has:통행금지 때문에	fix	rewrites
 cx:notice-words-1:42	病気のためだ。	병 때문이다.	keep	rewrites

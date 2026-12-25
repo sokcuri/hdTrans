@@ -22,7 +22,7 @@ dict:w:4271	「ゴミ袋、取ってくるね」	「쓰레기봉투, 가져올�
 dict:jisjk:15735	香ばしい風味を持つ最後の尻尾まで、一気に。	고소한 풍미를 가지는 마지막 꼬리까지, 단번에.	keep	defaults
 dict:jisjk:3829	手紙を書いた。	편지를 썼다.	keep	local
 names:kana-target-keep	バスツアー	버스 투어	keep	lookup
-dict:jisjk:41287	「玉藻ちゃん、暇は作るものだよ」	「타마모짱, 시간은 만드는 거야」	keep	fixed
+dict:jisjk:41287	「若葉ちゃん、暇は作るものだよ」	「와카바짱, 시간은 만드는 거야」	keep	fixed
 dict:jisjk:41289	ちゃんぽんを食べた。	짬뽕을 먹었다.	keep	global-stem
 dict:s:5875	津波地震が起きた。	쓰나미 지진이 일어났다.	keep	defaults
 dict:names.555297	張子豪が来た。	장쯔하오가 왔다.	keep	fixed

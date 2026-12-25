@@ -50,7 +50,7 @@ cx:attitude-active:55	ジッと見られると恥ずかしいです	lacks:보면
 cx:attitude-active:70	関係者と思われるテロリストを１名捕縛した	lacks:생각한	keep	rewrites
 cx:attitude-active:20	どんな風に思われても仕方がない	lacks:식이	keep	rewrites
 cx:attitude-active:20	ガラスの瓶の中には赤い液体や、多分塩だと思われる粒	has:생각되는	keep	rewrites
-cx:attitude-active:20	「俺が望月さんに取り引きを持ちかけたと思われてるんですが」	lacks:씨가 거래	keep	rewrites
+cx:attitude-active:20	「俺が岡田さんに取り引きを持ちかけたと思われてるんですが」	lacks:씨가 거래	keep	rewrites
 cx:wo-sareru-passive:25	彼は皆に悪口をされた	has:욕을 먹었다	fix	rewrites
 cx:wo-sareru-passive:25	悪口を言われた	lacks:먹었	keep	rewrites
 cx:attitude-active:20	先生に疑われている	has:의심받고 있다	keep	rewrites

@@ -19,7 +19,7 @@ pack:verb-object-senses:1	兄弟は掴まってしまったんじゃない	has:�
 pack:verb-object-senses:1	「掴まっても、拷問に掛けられずに楽に殺してもらえるわ」	has:잡혀도	keep	packs
 pack:verb-object-senses:1	まあ、運動神経がないわたしはすぐに掴まるから無駄な抵抗なんだけれどね	has:잡히니까	keep	packs
 pack:verb-object-senses:1	無謀にも逃げた上で掴まって制裁にあうくらいなら	has:잡혀	keep	packs
-pack:verb-object-senses:1	「佐伯の親から問い合わせがきた。桐子が掴まらないから」	has:잡히지 않	keep	packs
+pack:verb-object-senses:1	「佐伯の親から問い合わせがきた。明子が掴まらないから」	has:잡히지 않	keep	packs
 pack:verb-object-senses:3	犯人はもう掴まっている。	has:잡히고 있다	keep	packs
 pack:verb-object-senses:14	魔法使いのサルモーが掴まれた腕をふりふり笑う。	has:잡힌 팔	fix	voice
 pack:verb-object-senses:14	腕を掴まれて痛い。	has:잡혀	keep	voice
@@ -74,7 +74,7 @@ dict:verb-object-senses:w8	「あ、すみません。気がきかなくて」	h
 dict:verb-object-senses:w8	「気がきかない」	has:눈치가 없어	fix	defaults
 dict:verb-object-senses:w7	気が利く奴だな	lacks:없	keep	defaults
 pack:verb-object-senses:14	サファイアはエメラルドに掴まれた手首を振りほどいた。	has:잡힌 손목	fix	voice
-pack:verb-object-senses:14	「コヨイ、俺に掴まれるか……？」	has:매달릴 수 있을까	keep	voice
+pack:verb-object-senses:14	「ミサキ、俺に掴まれるか……？」	has:매달릴 수 있을까	keep	voice
 pack:verb-object-senses:14	掴まれていた手は離される。	lacks:잡을 수	keep	voice
 pack:verb-object-senses:14	やっと掴まれた腕が痛い。	has:잡힌 팔	keep	voice
 pack:verb-object-senses:15	ソファに腰を沈めた	has:소파에 깊숙이 앉았다	fix	packs

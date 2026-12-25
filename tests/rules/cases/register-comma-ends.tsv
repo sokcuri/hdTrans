@@ -1,0 +1,48 @@
+# 규칙: REG-61
+rule	input	expected	kind	layer
+register:REG-61	「残念です、本当に残念です」	「유감이에요, 정말 유감이에요」	fix	register
+register:REG-61	「違います、私は見ていません」	「아니에요, 저는 보고 있지 않아요」	fix	register
+register:REG-61	「そうですか、それはよかったです」	「그래요? 그건 좋았어요」	fix	register
+register:REG-61	「やりすぎました、やりすぎました！」	「너무 했어요, 너무 했어요!」	fix	register
+register:REG-61	「開いてて助かりました、もう暗いですし」	「열고 있어 살았어요, 이제 어둡거든요」	fix	register
+register:REG-61	「忙しいんです、道を空けてください」	「바빠요, 길을 비켜 주세요」	fix	register
+register:REG-61	「楽しかったです、また来たいです」	「즐거웠어요, 또 오고 싶어요」	fix	register
+register:REG-61	「知りませんでした、初めて聞きました」	「몰랐어요, 처음으로 들었어요」	fix	register
+register:REG-61	「見えません、暗すぎます」	「보이지 않아요, 너무 어두워요」	fix	register
+register:REG-61	「そうなんですかぁ」	「그래요?」	fix	register
+register:REG-61	「どうですかぁ、似合いますか？」	「어때요? 어울려요?」	fix	register
+register:REG-61	「負けましたぁ――っ」	「졌어요――」	fix	register
+register:REG-61	「負けましたぁ」	「졌어요」	keep	register
+register:REG-61	「好きなんですけど……怖かったんです」	「좋아하는데요……무서웠어요」	keep	register
+register:REG-61	「残念ですが、無理です」	「유감입니다만, 무리입니다」	keep	register
+register:REG-61	「行きますので、待っていてください」	「가기 때문에, 기다리고 있어 주세요」	keep	register
+register:REG-61	「すぐ戻ります、待っていてください」	「바로 돌아옵니다, 기다리고 있어 주세요」	keep	register
+register:REG-61	「ありがとうございます、嬉しいです」	「감사합니다, 기쁩니다」	keep	register
+register:REG-61	「お客様、お席です、どうぞ」	「손님, 자리입니다, 어서」	keep	register
+register:REG-61	「了解です、行きます」	「알겠습니다, 갑니다」	keep	register
+register:REG-61	残念です、本当に残念です。	유감입니다, 정말 유감입니다.	keep	register
+register:REG-61	「残念だ、本当に残念だ」	「유감이다, 정말 유감이다」	keep	register
+register:REG-61	「行きましょう、早く」	「갑시다, 빨리」	keep	register
+register:REG-61	「でしょうね、分かります」	「그렇겠지요, 알아요」	keep	register
+register:REG-61	「いいですか、よく聞いてください」	「좋습니까, 잘 들어 주세요」	keep	register
+register:REG-61	「楽しいです、行きましょう」	「즐겁습니다, 갑시다」	keep	register
+register:REG-61	「行きませんか、一緒に」	「가지 않습니까, 함께」	keep	register
+register:REG-61	「監視しています、ご安心ください」	「감시하고 있습니다, 안심해 주십시오」	keep	register
+register:REG-61	「警備員が見張っています、ご安心ください」	lacks:있어요	keep	register
+register:REG-61	「負けました、と言え」	「졌습니다, 라고 말해라」	keep	register
+register:REG-61	「無理です、とは言えない」	「무리입니다, 라고는 할 수 없다」	keep	register
+register:REG-61	「違います、って言ったでしょ」	「아닙니다, 라고 말했죠」	keep	register
+register:REG-61	「嫌いです、などと言われたら困る」	lacks:싫어요	keep	register
+register:REG-61	「そうですか、では失礼します」	「그렇습니까, 그럼 실례합니다」	keep	register
+register:REG-61	「嬉しいです、とっても」	「기뻐요, 매우」	keep	register
+register:REG-61	「満席です、ご了承ください」	「만석입니다, 양해 바랍니다」	keep	register
+register:REG-61	「すみません……実は、忘れたんです」	「죄송해요……실은, 잊었어요」	keep	register
+register:REG-61	「知りません、ではどうすればいいですか？」	「몰라요, 그럼 어떻게 하면 좋아요?」	fix	register
+register:REG-61	「知りません、じゃどうすればいいですか？」	「몰라요, 그러면 어떻게 하면 좋아요?」	fix	register
+register:REG-61	「無理です、では済まない」	lacks:무리예요	keep	register
+register:REG-61	「好きです、ではない」	lacks:좋아해요	keep	register
+register:REG-61	「美味しいです、これ」	「맛있어요, 이거」	fix	register
+register:REG-61	「食べますか、これ」	「먹어요? 이거」	fix	register
+register:REG-61	「違います、それ」	「아니에요, 그거」	fix	register
+register:REG-61	「誰ですか、あなた」	lacks:예요	keep	register
+register:REG-61	「冗談です。あ、よかったらこれを」	lacks:농담이에요	keep	register

@@ -9,7 +9,7 @@ dict:w:32103	決め手は一番出汁？っぽい？	has:첫 육수?	fix	lookup
 dict:w:32103	関西の居住経験が長い柏木にとって、関西風の出汁の方が好み。	has:칸사이풍의 국물이	keep	lookup
 dict:w:32105	慌てて黒板の上に視線を這わし、なんとかヒントを探そうとする俺。	has:칠판 위에 시선을 훑어,	fix	lookup
 dict:w:32106	視線を這わせる。	시선을 훑는다.	fix	lookup
-dict:w:32106	陰唇をなぞるように舌を這わせ、御園を味わう。	has:혀를 기게 해	keep	lookup
+dict:w:32106	陰唇をなぞるように舌を這わせ、水野を味わう。	has:혀를 기게 해	keep	lookup
 cx:web-fixes-h:6	それにクラスの女子が食い付き、あっという間にアーリャ呼びが定着した。	has:반의 여자가 달려들어,	fix	rewrites
 cx:web-fixes-h:6	……それに、狂犬はもう、新しいおもちゃに食いついているみたいですわ。	has:새로운 장난감에 달려들고 있는	fix	rewrites
 cx:web-fixes-h:6	犬が足に食いついた。	개가 다리에 덥석 물었다.	keep	rewrites

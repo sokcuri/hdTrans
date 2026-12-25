@@ -1,0 +1,24 @@
+# 규칙: LEX-8351
+rule	input	expected	kind	layer
+dict:w:44400	私の前から黙って消えた	내 앞에서 말없이 사라졌다	fix	local
+dict:w:44400	お姉ちゃんの前から、いなくならないでね	has:앞에서	fix	local
+dict:w:44400	彼の前から姿を消した	그의 앞에서 자취를 감추었다	fix	local
+dict:w:44400	君の前から知ってる	네 전부터 알고 있다	keep	local
+dict:w:44400	私の前から好きだった人	내 전부터 좋아했던 사람	keep	local
+dict:w:44400	会議の前から待っていた	회의의 전부터 기다리고 있었다	keep	local
+dict:w:44400	戦争の前からある店	전쟁의 전부터 있는 가게	keep	local
+dict:w:44400	入学前から調べてました	입학 전부터 조사하고 있었습니다	keep	local
+dict:w:44400	前から気になってた	전부터 신경 쓰였다	keep	local
+dict:w:44400	駅前から歩く	역 앞에서 걷는다	keep	local
+dict:w:44400	三日前から雨だ	3일 전부터 비다	keep	local
+dict:w:44400	店員は客の前から急いで立ち去った。	has:앞에서	fix	local
+dict:w:44400	校舎の前から町を見渡す	has:앞에서	fix	local
+dict:w:44400	研究棟前からバスに乗った。	has:앞에서	fix	local
+dict:w:44400	会社の前から知っている	has:전부터	keep	local
+dict:w:44400	学校の前から付き合っている	has:전부터	keep	local
+dict:w:44400	会社の前から続けている趣味	has:전부터	keep	local
+dict:w:44400	店の前からの付き合い	has:전부터	keep	local
+dict:w:44400	病院の前から具合が悪かった	has:전부터	keep	local
+dict:w:44400	寮の前から変わってない	has:전부터	keep	local
+dict:w:44400	学校の前からバスに乗る	has:앞에서	fix	local
+dict:w:44400	門の前から続く通り	has:앞에서	fix	local

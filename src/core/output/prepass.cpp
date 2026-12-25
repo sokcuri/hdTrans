@@ -1436,17 +1436,18 @@ std::string Composer::KeepDropped(int i, std::string translated, std::string_vie
     const bool blank = Blank(translated);
     const bool empty = blank && Unread(item, src.substr(start, end - start));
     const bool unknown = Contains(GAttr(item), "Nm");
-    auto find = [&](int pos) -> const Written* {
-        for (const Written& w : written_) {
-            if (w.token == token && w.start == pos) return &w;
-        }
-        return nullptr;
+    // The place in written_ of the item at pos, its size for none. A token is written from its end, so the item behind
+    // the one at place near is the one written before it: a walk along a run of items does not search for each.
+    auto find = [&](int pos, size_t near) {
+        const auto at = [&](size_t k) { return written_[k].token == token && written_[k].start == pos; };
+        if (near > 0 && at(near - 1)) return near - 1;
+        size_t k = 0;
+        while (k < written_.size() && !at(k)) k++;
+        return k;
     };
-    if (Written* w = const_cast<Written*>(find(start))) {
-        *w = {token, start, end, blank, empty, unknown};
-    } else {
-        written_.push_back({token, start, end, blank, empty, unknown});
-    }
+    size_t place = find(start, 0);
+    if (place == written_.size()) written_.emplace_back();
+    written_[place] = {token, start, end, blank, empty, unknown};
     if (!empty || KanaPrefix(src.substr(start, end - start)) != static_cast<size_t>(end - start)) return translated;
     const TextBefore before_(src.substr(0, start));
     const auto beforeRune = DecodeLastRune(before_, start);
@@ -1476,7 +1477,8 @@ std::string Composer::KeepDropped(int i, std::string translated, std::string_vie
     int pos = end;
     bool particle = false;  // the run ends before a written one-kana particle
     while (pos < runEnd) {
-        const Written* next = find(pos);
+        place = find(pos, place);
+        const Written* next = place < written_.size() ? &written_[place] : nullptr;
         if (next != nullptr && !next->blank && next->end <= runEnd && settings_.text &&
             text::RuneCount(src.substr(start, pos - start)) >= 2 &&
             text::RuneCount(src.substr(pos, next->end - pos)) == 1) {

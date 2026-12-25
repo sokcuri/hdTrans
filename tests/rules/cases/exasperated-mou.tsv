@@ -6,7 +6,7 @@ sound:exasperated	「もう、素直じゃないんだから」	has:이제	curre
 sound:exasperated	「もう、違うんだったら」	has:이제	current	sound
 sound:exasperated	「もう、危ないじゃないですか」	has:이제	current	sound
 sound:exasperated	「もう……」	「정말……」	fix	sound
-sound:exasperated	「もう、高峰君ったら、ぶち殺しますよ」	has:「정말,	fix	sound
+sound:exasperated	「もう、高木君ったら、ぶち殺しますよ」	has:「정말,	fix	sound
 sound:exasperated	「ああもう、だめだめっ」	has:이제	current	sound
 sound:exasperated	「あーもう、駄目だなぁ……」	has:이제	current	sound
 sound:exasperated	「あーもー、ちょこまかと」	lacks:정말	current	sound
@@ -40,4 +40,4 @@ sound:exasperated	「もう、雨じゃない」	has:이제	keep	sound
 sound:exasperated	「もう、来ないんだから」	has:이제	keep	sound
 sound:exasperated	「いやもう、少し」	lacks:정말	keep	sound
 sound:exasperated	「いやもう、一度」	lacks:정말	keep	sound
-sound:exasperated	「もう、高峰君ったら」	has:「정말,	keep	sound
+sound:exasperated	「もう、高木君ったら」	has:「정말,	keep	sound

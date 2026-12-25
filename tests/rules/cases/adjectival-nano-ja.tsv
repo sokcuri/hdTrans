@@ -1,0 +1,18 @@
+# 규칙: LEX-8302
+rule	input	expected	kind	layer
+L9814	静かなのじゃない。	조용한 것이 아니다.	fix	local-ending
+L9814	静かなのじゃなくて、騒がしいの。	has:조용한 것이 아니고	fix	local-ending
+L9814	変なのじゃなくて、普通のがいい。	이상한 것이 아니고, 보통이 좋다.	fix	local-ending
+L9814	変なのじゃない？	이상한 것이 아니야?	fix	local-ending
+L9814	保存食みたいなのじゃないよ。	보존식 같은 것이 아니야.	fix	local-ending
+L9814	「そんな非常食みたいなのじゃなくて、もう少しマシなご飯食べようよ」	has:비상식량 같은 것이 아니고	fix	local-ending
+L9814	好きなのじゃないと嫌だ。	좋아하는 것이 아니면 싫다.	fix	local-ending
+L9814	嫌いなのじゃなかった。	싫은 것이 아니었다.	fix	local-ending
+L9814	必要なのじゃから。	필요한 것이니까.	fix	local-ending
+L9814	子供なのじゃ。	아이인 게야.	keep	local-ending
+L9814	子供なのじゃない。	아이인 것이 아니다.	keep	local-ending
+L9814	静かなのじゃ。	조용한 게야.	keep	local-ending
+L9814	好きなのじゃ！	좋아하는 게야!	keep	local-ending
+L9814	嫌なのじゃが。	싫은데.	keep	local-ending
+L9814	静かなのである。	조용하다.	keep	local-ending
+L9814	好きなのです。	좋아합니다.	keep	local-ending

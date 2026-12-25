@@ -22,6 +22,13 @@ std::vector<std::string_view> Words(std::string_view s) {
     return out;
 }
 
+constexpr std::string_view kSound = "snd", kKorean = "t=", kSurface = "s=", kSurfaceKorean = "st=";
+
+bool Plain(const CgLiteral::Alternative& a) {
+    return a.text.starts_with(kKorean) || a.text.starts_with(kSurface) ||
+           (!a.prefix && (a.text == kSound || a.text.starts_with(kSurfaceKorean)));
+}
+
 CgLiteral ParseLiteral(std::string_view s) {
     CgLiteral lit;
     if (s.starts_with('!')) {
@@ -54,6 +61,7 @@ CgLiteral ParseLiteral(std::string_view s) {
         if (prefix) a.pop_back();
         lit.alternatives.push_back({prefix, std::move(a)});
     }
+    lit.plain = std::ranges::all_of(lit.alternatives, Plain);
     return lit;
 }
 
@@ -69,6 +77,26 @@ bool Holds(const CgLiteral& lit, std::span<const std::string> sorted, bool chose
         }
         if (v) break;
     }
+    return v != lit.negated;
+}
+
+// Holds of a plain literal for the candidate c of d (ItemFeatures, CandidateFeatures).
+bool PlainHolds(const CgLiteral& lit, const MisreadDecision& d, const MisreadCandidate& c) {
+    const auto value = [](const CgLiteral::Alternative& a, std::string_view key, std::string_view v) {
+        const std::string_view want = std::string_view(a.text).substr(key.size());
+        return a.prefix ? v.starts_with(want) : v == want;
+    };
+    const bool v = std::ranges::any_of(lit.alternatives, [&](const CgLiteral::Alternative& a) {
+        if (a.text.starts_with(kKorean)) return value(a, kKorean, c.target);
+        if (a.text.starts_with(kSurface)) return value(a, kSurface, d.item->group->surface);
+        if (a.text == kSound) return MisreadEntry(d, c) == nullptr;
+        std::string_view want = std::string_view(a.text).substr(kSurfaceKorean.size());
+        const std::string_view surface = d.kind == MisreadDecisionKind::Word ? std::string_view(d.item->group->surface)
+                                                                             : d.item->DirectSurface();
+        if (!want.starts_with(surface)) return false;
+        want.remove_prefix(surface.size());
+        return want.starts_with('|') && want.substr(1) == c.target;
+    });
     return v != lit.negated;
 }
 
@@ -184,11 +212,25 @@ int CgReplacement(const MisreadDecision& d, std::span<const CgRule> rules) {
     return -1;
 }
 
+bool CgTouches(const MisreadDecision& d, std::span<const CgRule> rules) {
+    const Selection choice = d.kind == MisreadDecisionKind::Word ? d.item->choice : d.item->directChoice;
+    if (!MisreadReplaceable(choice.layer)) return false;
+    return std::ranges::any_of(rules, [&](const CgRule& r) {
+        return std::ranges::all_of(r.condition, [&](const CgCondition& c) {
+            return c.kind != CgCondition::Kind::Chosen || !c.literal.plain || PlainHolds(c.literal, d, d.candidates[0]);
+        }) && std::ranges::any_of(d.candidates, [&](const MisreadCandidate& c) {
+            return std::ranges::all_of(r.target, [&](const CgLiteral& l) { return !l.plain || PlainHolds(l, d, c); });
+        });
+    });
+}
+
 void FilterCg(Flusher& f) {
     const Improvements& on = f.w.settings.improvements;
     const std::span<const CgRule> rules = BuiltinCgRules(on.cgRules, on.cgLearned);
     if (rules.empty()) return;
-    const std::vector<MisreadDecision> decisions = MisreadDecisions(f.w.chain, BuiltinMisreadModel());
+    std::vector<MisreadDecision> decisions = MisreadChoices(f.w.chain);
+    std::erase_if(decisions, [&](const MisreadDecision& d) { return !CgTouches(d, rules); });
+    DescribeDecisions(decisions);
     struct Change {
         Item* item;
         MisreadDecisionKind kind;

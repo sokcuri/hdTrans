@@ -1,7 +1,7 @@
 # 규칙: LEX-5104
 rule	input	expected	kind	layer
-sound:interjection-rows	「（のわー、千莉いかんって）」	has:노와~	fix	sound
-sound:interjection-rows	「のわっ、小太刀さんの次は白崎さんですかっ！？」	has:노왓,	fix	sound
+sound:interjection-rows	「（のわー、由佳いかんって）」	has:노와~	fix	sound
+sound:interjection-rows	「のわっ、五十嵐さんの次は藤田さんですかっ！？」	has:노왓,	fix	sound
 sound:interjection-rows	「うおぅ」	「우오오」	fix	sound
 sound:interjection-rows	「んもー。気持ちは分かるけど、こんな状態でどうやって帰るつもりよ？」	has:정말~.	fix	sound
 sound:interjection-rows	「何笑ってんのよ……んもうっ」	has:정말	fix	sound

@@ -8,7 +8,7 @@ L14820	「では、我が家はなんなのですか。」	has:우리 집은 뭐
 L14820	「なんなんですか……？」	has:「뭐예요……?」	fix	local
 L14820	「なんなんですか、その奇妙な本は」	has:뭐예요, 그 기묘한 책은	fix	local
 L14820	「一体なんなんですか、これ」	has:도대체 뭐예요	fix	local
-L14820	「アラタ、マジでなんなんですかこの野蛮な生き物……」	has:진짜로 뭐예요 이	fix	local
+L14820	「カズヤ、マジでなんなんですかこの野蛮な生き物……」	has:진짜로 뭐예요 이	fix	local
 L14820	マジなんなんですか	has:진짜 뭐예요	fix	local
 L14820	「これは、なんなんでしょうか？」	has:이건, 뭘까요?	fix	local
 L14820	なんなのでしょうか？	무엇일까요?	fix	local
@@ -62,7 +62,7 @@ normalize:nsu	好きなんっすか	lacks:입니다인가	fix	normalize
 normalize:nsu	ハルカなんっすか	has:하루카	keep	normalize
 cx:lc3h-nanodesuka:05	誰なのですかあなたは	누구입니까 당신은	fix	rewrites
 cx:lc3h-nanodesuka:05	なんなのですかこれは	has:뭐예요 이것은	fix	rewrites
-cx:lc3h-nanodesuka:05	「アラタ、マジでなんなんですかこの野蛮な生き物……」	has:뭐예요 이	keep	rewrites
+cx:lc3h-nanodesuka:05	「カズヤ、マジでなんなんですかこの野蛮な生き物……」	has:뭐예요 이	keep	rewrites
 cx:lc3h-nanodesuka:10	誰なのですか？	누구입니까?	keep	rewrites
 cx:lc3h-nanodesuka:10	なんなのですか、これ	has:뭐예요, 이것	keep	rewrites
 normalize:nsu	何なのっすか	has:뭐예요	fix	normalize

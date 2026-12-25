@@ -4,7 +4,7 @@
 
 namespace hdTrans::text {
 
-Rune DecodeRune(std::string_view s) {
+Rune DecodeRuneSlow(std::string_view s) {
     if (s.empty()) return {kReplacement, 0};
     const auto b0 = static_cast<unsigned char>(s[0]);
     if (b0 < 0x80) return {b0, 1};

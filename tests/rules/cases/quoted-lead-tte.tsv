@@ -4,7 +4,7 @@ sound:quoted-lead	「って、敵！！？」	「아니, 적!!?」	fix	sound
 sound:quoted-lead	「って、おい。いきなりウソつくな」	has:「아니,	fix	sound
 sound:quoted-lead	「って、君じゃなくて図書部員の人ね」	has:「라고,	current	sound
 sound:quoted-lead	「って、ちょっと待て！」	「아니, 잠깐 기다려!」	fix	sound
-sound:quoted-lead	「って！　雄二にも同じこと言った！」	has:「라고!	keep	sound
+sound:quoted-lead	「って！　健二にも同じこと言った！」	has:「라고!	keep	sound
 sound:quoted-lead	『って、何これ』	『아니, 이게 뭐야』	fix	sound
 sound:quoted-lead	「って、ずいぶん大荷物だね」	has:「아니,	fix	sound
 sound:quoted-lead	「ってことは、痴話喧嘩の延長ですか」	has:「그렇다는 건,	fix	sound

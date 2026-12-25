@@ -4209,7 +4209,6 @@ CAリーベル・プレート・プエルトリコ	CA 리버 플레이트 푸에
 CAレンティスタス	CA 렌티스타스	N130	VGt		GN							names.4406
 CB-01チーター	CB-01 치타	N110			GN							names.4407
 CBCテレビ	CBC TV	N130	VGt		GN							names.4408
-CBCテレビ	CBC TV	N130	VGt		GN							names.4409
 CBCテレビジョン	CBC TV	N130	VGt		GN							names.4410
 CBC賞	CBC상	N110			GN							names.4411
 CBRN防衛センター	국방 CBRN센터	N130	QCTVPl		GN							names.4412
@@ -9304,7 +9303,6 @@ S★スパイシー	S★스파이시	N130	VGt		GN							names.9554
 Sっ気	S기질	N110			GN							names.9555
 Sの眷属	S의 권속	N110			GN							names.9556
 Sカップ	S컵	N110			GN							names.9557
-Sガンダム	S건담	N110			GN							names.9558
 Sガンダム	S건담	N110			GN							names.9559
 Sガンダム ディープ・ストライカー	S건담 딥 스트라이커	N110			GN							names.9560
 Sキラーマシン	S킬러머신	N110			GN							names.9561
@@ -10599,7 +10597,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 А・А・ブリャンツェフ名称青年劇場	브랸체프 아동극장	N130	VGt		GN							names.10860
 “ハルチカ”シリーズ	〈하루치카〉 시리즈	N130	QWK		GN							names.10861
 “ブラック”ジョージ・狩崎	“블랙” 조지 카리자키	N130	QPNVHn		GN						ぶらっくじょーじかりさき	names.10862
-“文学少女”	문학소녀 시리즈	N130	QWK		GN							names.10863
+“文学少女”	문학소녀	N130	QWK		GN							names.10863
 “文学少女”シリーズ	문학소녀 시리즈	N130	QWK		GN							names.10864
 “武蔵”	무사시	N130	QPNVHn	Wb	GN						むさし	names.10865
 “穴の男”	구덩이의 남자	N130	QPNVHn		GN							names.10866
@@ -12353,7 +12351,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 いのちとり	이노치토리	N130	QPNVHn	Wb	GN						いのちとり	names.12799
 いのちのおどり	생명의 춤	N130	QWK		GN						いのちのおどり	names.12800
 いのちの停車場	생명의 정거장	N130	QWK		GN							names.12801
-いのちの党	레이와 신센구미	N130	VGt		GN							names.12802
+いのちの党	생명의 당	N130	VGt		GN							names.12802
 いのちの星	생명의 별	N130	QPNVHn		GN						いのちのほし	names.12804
 いのちの未来	생명의 미래	N130	QCTVPl		GN							names.12805
 いのちの遊び場 クラゲ館	생명의 놀이터 해파리관	N130	QCTVPl		GN							names.12807
@@ -12401,7 +12399,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 いもこ	이모코	N110			GN						いもこ	names.12853
 いもすけ	이모스케	N130	QPNVHn	Wb	GN						いもすけ	names.12854
 いもっち	이모치	N130	QPNVHn	Wb	GN						いもっち	names.12855
-いもっち	이모치	N130	QPNVHn	Wb	GN						いもっち	names.12856
 いももち	이모모치	N110			GN						いももち	names.12857
 いもフライ	이모후라이	N110			GN						いもふらい	names.12858
 いやいやえん	이야이야엔	N110			GN						いやいやえん	names.12859
@@ -12567,7 +12564,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 うさぎとくま	토끼와 곰	N130	QWK		GN							names.13026
 うさぎとさめ	토끼와 상어	N130	QWK		GN						うさぎとさめ	names.13027
 うさぎとぼく	우사보쿠 커피	N130	QCTVPl		GN							names.13028
-うさぎと猫と少年の夢	팝픈뮤직 토끼와 고양이와 소년의 꿈	N130	QPNVHn		GN							names.13029
+うさぎと猫と少年の夢	토끼와 고양이와 소년의 꿈	N130	QPNVHn		GN							names.13029
 うさぎになったバリスタ	토끼가 된 바리스타	N130	QWK		GN						うさぎになったばりすた	names.13030
 うさぎのぬいぐるみ	토끼 인형	N130	QPNVHn		GN						うさぎのぬいぐるみ	names.13031
 うさぎのモフィ	토끼의 모피	N130	QWK		GN						うさぎのもふぃ	names.13032
@@ -12765,7 +12762,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 うっかり八兵衛	무심코 하치베에	N130	QPNVHn		GN							names.13233
 うっかり博士の大発明 フラバァ	건망증 선생님	N130	QWK		GN							names.13234
 うっちゃりビッグバンズ	웃챠리 빅뱅즈	N130	VGt		GN						うっちゃりびっぐばんず	names.13235
-うっちー	우치다 아야	N130	QPNVHn		GN						うっちー	names.13236
+うっちー	웃치	N130	QPNVHn		GN						うっちー	names.13236
 うっでいぽこ	우디 포코	N130	QWK		GN						うっでいぽこ	names.13237
 うっひょー	우히요	N110			GN						うっひょー	names.13238
 うついくん	우츠이군	N130	QWK		GN						うついくん	names.13239
@@ -14023,7 +14020,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 お天気キャスター	기상 캐스터	N130	QPNVHn		GN							names.14589
 お天気バンド	날씨 밴드	N130	QPNVHn		GN							names.14590
 お天気ボックス	날씨 박스	N130	QPNVHn		GN							names.14591
-お奈々	미즈키 나나	N130	QPNVHn		GN						おなな	names.14592
+お奈々	나나	N130	QPNVHn		GN						おなな	names.14592
 お好み村	오코노미무라	N130	VGt		GN							names.14593
 お妙	오타에	N130	QPNVHn	Wb	GN						おたえ	names.14594
 お姉さんが行く!	언니가 간다	N130	QWK		GN							names.14595
@@ -14066,7 +14063,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 お星さまのレール	별님의 레일	N130	QWK		GN							names.14636
 お春	오하루	N130	QPNVHn	Wb	GN						おはる	names.14637
 お札「新聞拡張団調伏」	부적「신문 확장단 조복」	N130	QPNVHn		GN							names.14639
-お杉	박씨 할멈	N130	QPNVHn		GN						おすぎ	names.14640
+お杉	오스기	N130	QPNVHn		GN						おすぎ	names.14640
 お松	마츠	N130	QPNVHn	Wb	GN							names.14641
 お染	오소메	N130	QPNVHn	Wb	GN						おそめ	names.14642
 お染ブラザーズ	오소메 브라더스	N110			GN						おそめぶらざーず	names.14643
@@ -14121,7 +14118,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 お茶の水博志	오차노미즈 히로시	N130	QPNVHn		GN						おちゃのみず ひろし	names.14699
 お茶の水蘭	오차노미즈 란	N130	QPNVHn		GN						おちゃのみず らん	names.14700
 お茶女	오차노미즈 여자대학	N130	VGt		GN							names.14701
-お茶子	우라라카 오챠코	N130	QPNVHn		GN							names.14702
+お茶子	오챠코	N130	QPNVHn		GN							names.14702
 お茶漬けの日	오차즈케의 날	N110			GN						おちゃづけのひ	names.14703
 お茶漬け星人	오차즈케 성인	N130	QPNVHn		GN						おちゃづけせいじん	names.14704
 お茶漬の味	오차즈케의 맛	N130	QWK		GN							names.14705
@@ -14130,7 +14127,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 お菓子の国	과자의 나라	N130	QCTVPl		GN							names.14708
 お菓子の国の魔法少女リコ	과자 나라의 마법소녀 리코	N130	QPNVHn		GN						おかしのくにのまほうしょうじょりこ	names.14709
 お菓子の城	과자의 성	N130	QCTVPl		GN							names.14710
-お菓子の香梅	과자의 향매 향매화	N130	VGt		GN							names.14711
+お菓子の香梅	과자의 향매	N130	VGt		GN							names.14711
 お菓子の魔女	과자의 마녀	N130	QPNVHn		GN						おかしのまじょ	names.14712
 お葬式のメンバー	장례식의 멤버	N130	QWK		GN							names.14714
 お藤	오후지	N130	QPNVHn	Wb	GN						おふじ	names.14715
@@ -14396,7 +14393,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 かっこよくなりたい	멋있어지고 싶어	N130	QWK		GN						かっこよくなりたい	names.14995
 かっつー	캇츠	N130	QPNVHn	Wb	GN						かっつー	names.14996
 かってに改蔵	제멋대로 카이조	N130	QWK		GN							names.14997
-かってに桃天使	댄싱 블레이드 제멋대로 복숭아 천사!	N130	QWK		GN							names.14998
+かってに桃天使	제멋대로 복숭아 천사!	N130	QWK		GN							names.14998
 かっとびドリル	캇토비 드릴	N130	QPNVHn		GN						かっとびどりる	names.14999
 かっとビング	캇토빙	N130	QPNVHn	Wb	GN						かっとびんぐ	names.15000
 かっぷ	캇푸	N130	QPNVHn	Wb	GN						かっぷ	names.15001
@@ -17501,7 +17498,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 じゃいあん	만퉁퉁	N130	QPNVHn	Wb	GN							names.18288
 じゃがいぬ	쟈가이누	N130	QPNVHn	Wb	GN						じゃがいぬ	names.18289
 じゃがいぬくん	자가이누 군	N130	QWK		GN						じゃがいぬくん	names.18290
-じゃがいも星	감자별 2013QR3	N130	QWK		GN							names.18291
+じゃがいも星	감자별	N130	QWK		GN							names.18291
 じゃがクラウン	자가 크라운	N130	QPNVHn		GN						じゃがくらうん	names.18292
 じゃが子	자가코	N130	QPNVHn	Wb	GN						じゃがこ	names.18293
 じゃくじゃくあまのじゃく	자쿠자쿠 아마노자쿠	N130	QWK		GN						じゃくじゃくあまのじゃく	names.18294
@@ -18060,7 +18057,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 そのだやすたか	소노다 야스타카	N130	QPNVHn		GN							names.18890
 そのっち	소놋치	N110			GN						そのっち	names.18891
 そのときは彼によろしく	그때는 그에게 안부 전해줘	N130	QWK		GN							names.18892
-そのまんま東	히가시코쿠바루 히데오	N130	QPNVHn		GN							names.18893
+そのまんま東	소노만마 히가시	N130	QPNVHn		GN							names.18893
 そのみ	소노미	N130	QPNVHn	Wb	GN							names.18894
 その他の国	기타 국가	N130	QCTVPl		GN							names.18895
 その冬、私は	그 겨울, 나는	N130	QWK		GN							names.18897
@@ -22456,7 +22453,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ふたごのケットシー	쌍둥이 케트시	N130	QPNVHn		GN						ふたごのけっとしー	names.23493
 ふたごみたいなふたり	쌍둥이 같은 두 사람	N130	QWK		GN						ふたごみたいなふたり	names.23494
 ふたごデビル	쌍둥이 데빌	N130	QPNVHn		GN						ふたごでびる	names.23495
-ふたご姫	신비한 별의 쌍둥이 공주	N130	QWK		GN							names.23496
+ふたご姫	쌍둥이 공주	N130	QWK		GN							names.23496
 ふたせ文緒	후타세 후미오	N110			GN						ふたせふみお	names.23497
 ふたつのねがい	두 개의 소원	N130	QWK		GN						ふたつのねがい	names.23498
 ふたつの勇気	두 개의 용기	N130	QPNVHn		GN						ふたつのゆうき	names.23499
@@ -26981,7 +26978,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 わすれモノ	와스레모노	N130	QWK		GN						わすれもの	names.28219
 わずか1000ウォンの弁護士	천원짜리 변호사	N130	QWK		GN							names.28220
 わたあめひめ	솜사탕 공주	N130	QPNVHn		GN						わたあめひめ	names.28221
-わたあめ大好きチョッパー	토니토니 쵸파	N130	QPNVHn		GN							names.28222
 わたおに	와타오니	N110			GN						わたおに	names.28223
 わたがしうのう	와타가시 우노	N130	QPNVHn		GN						わたがしうのう	names.28224
 わたさんにゃん	와타산냥	N130	QPNVHn	Wb	GN						わたさんにゃん	names.28225
@@ -27142,7 +27138,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アアル地塊	아르대산괴	N130	QCTVPl		GN							names.28402
 アアロン・ジャクベンコ	아론 자쿠벤코	N130	QPNVHn		GN							names.28403
 アアロン・メスフラム・ザルマン・ムンカ・ハレヴィ・ホロヴィッツ	아아론 메수람 잘만 문카 하레비 호로위츠	N130	QPNVHn		GN							names.28404
-アアーナ	아아나 구	N130	QCTVPl		GN							names.28405
+アアーナ	아아나	N130	QCTVPl		GN							names.28405
 アィヌ	타와라 마치	N130	QPNVHn		GN						あぃぬ	names.28406
 アイ	아이	N130	QPNVHn	Wb	GN						アイ	names.28407
 アイ'ム ホーム	아임 홈	N130	QWK		GN							names.28409
@@ -27274,7 +27270,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アイアンモンガー	아이언 몽거	N110			GN						あいあんもんがー	names.28537
 アイアンラッド	아이언 래드	N130	QPNVHn		GN							names.28538
 アイアンラビットンボ	아이언 래빗톤보	N110			GN						あいあんらびっとんぼ	names.28539
-アイアンリーガー	질풍! 아이언리거	N130	QWK		GN						アイアンリーガー	names.28540
+アイアンリーガー	아이언리거	N130	QWK		GN						アイアンリーガー	names.28540
 アイアンロイミュード	아이언 로이뮤드	N130	QPNVHn		GN						あいあんろいみゅーど	names.28541
 アイアンロックス	아이언 록스	N110			GN						あいあんろっくす	names.28542
 アイアンローラー	아이언롤러	N110			GN						あいあんろーらー	names.28543
@@ -27411,7 +27407,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アイガー・ウォールデン	에드가 발덴	N130	QPNVHn		GN						あいがー・うぉーるでん	names.28676
 アイガー・コーディ	이고르 코르데이	N130	QPNVHn		GN							names.28677
 アイガー・サンクション	아이거 빙벽	N130	QWK		GN							names.28678
-アイガー北壁	노스페이스	N130	QWK		GN							names.28679
+アイガー北壁	아이거 북벽	N130	QWK		GN							names.28679
 アイキ	아이키	N130	QPNVHn	Wb	GN							names.28680
 アイキス	아이키스	N110			GN						あいきす	names.28681
 アイキス2	아이키스 2	N110			GN							names.28682
@@ -27427,7 +27423,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アイギナ島	에기나	N130	QCTVPl		GN							names.28692
 アイギパーン	아이기판	N110			GN						あいぎぱーん	names.28693
 アイギ・ルペルシア	아이기 루페르시아	N110			GN						あいぎ・るぺるしあ	names.28694
-アイク	아이크 느왈라	N130	QPNVHn		GN						あいく	names.28695
 アイク	아이크	N130	QPNVHn	Wb	GN						アイク	names.28696
 アイク Ike	아이크	N130	QPNVHn	Wb	GN						あいく	names.28697
 アイク&ティナ・ターナー	아이크 & 티나 터너	N130	VGt		GN							names.28698
@@ -28313,7 +28308,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アイボン	아이본	N110			GN						あいぼん	names.29602
 アイボン	아이봉	N110			GN						アイボン	names.29603
 アイボーラス・ジギアム	아이보라스 지기암	N110			GN						あいぼーらす・じぎあむ	names.29604
-アイボール	아이볼 레코드	N130	VGt		GN						あいぼーる	names.29605
+アイボール	아이볼	N130	VGt		GN						あいぼーる	names.29605
 アイボール・アース	아이볼 어스	N110			GN						あいぼーる・あーす	names.29606
 アイポッパー	아이 포퍼	N110			GN						アイポッパー	names.29607
 アイマイナ	아이마이나	N130	QPNVHn	Wb	GN						あいまいな	names.29608
@@ -28418,7 +28413,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アイランド・ウォーズ	아일랜드 워즈	N110			GN						あいらんど・うぉーず	names.29708
 アイランド・シャングリ・ラ 香港	아일랜드 샹그릴라 호텔	N130	VGt		GN							names.29709
 アイランド・デフ・ジャム・ミュージック・グループ	아일랜드 데프 잼 뮤직 그룹	N130	VGt		GN							names.29710
-アイランド・ハーバー	아일랜드 하버, 앵귈라	N130	QCTVPl		GN							names.29711
+アイランド・ハーバー	아일랜드 하버	N130	QCTVPl		GN							names.29711
 アイランド・レコード	아일랜드 레코드	N130	VGt		GN							names.29712
 アイランド郡	아일랜드군	N130	QCTVPl		GN							names.29713
 アイラン・ジョ	아이란 조	N130	QPNVHn		GN						あいらん・じょ	names.29714
@@ -29675,7 +29670,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アカデミー・デア・シュトゥットガルト芸術大学	슈투트가르트 예술대학교	N130	VGt		GN							names.30983
 アカデミー・ドゥ・ラ・グランド・ショミエール	그랑드 쇼미에르 아카데미	N130	VGt		GN							names.30984
 アカデミー・フランセーズ	아카데미 프랑세즈	N130	VGt		GN							names.30985
-アカデミー室内管弦楽団	세인트 마틴 인 더 필즈 아카데미 실내 관현악단	N130	VGt		GN							names.30986
+アカデミー室内管弦楽団	아카데미 실내 관현악단	N130	VGt		GN							names.30986
 アカデミー科学	아카데미과학	N130	VGt		GN							names.30987
 アカデミー賞	아카데미상	N110			GN							names.30988
 アカデムゴロドク	아카뎀고로도크	N130	QCTVPl		GN							names.30989
@@ -30301,7 +30296,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アクション	액션가면	N110			GN						アクション	names.31615
 アクション52	액션 52	N130	QWK		GN							names.31616
 アクションRPG	액션 RPG	N130	QWK		GN							names.31617
-アクションアドベンチャー	액션 어드벤처 게임	N130	QWK		GN						アクションアドベンチャー	names.31618
+アクションアドベンチャー	액션 어드벤처	N130	QWK		GN						アクションアドベンチャー	names.31618
 アクションクイズ	액션 퀴즈	N130	QPNVHn		GN						あくしょんくいず	names.31619
 アクションクルーズ	액션 크루즈	N110			GN						あくしょんくるーず	names.31620
 アクションゲーマー	액션 게이머	N110			GN						あくしょんげーまー	names.31621
@@ -30582,7 +30577,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アクナムカノン	아크나무카논	N130	QPNVHn	Wb	GN						あくなむかのん	names.31902
 アクニステ	아크니스테	N130	QCTVPl		GN							names.31903
 アクニーステ	아크니스테시	N130	QCTVPl		GN							names.31904
-アクネ	아크네 스튜디오	N130	VGt		GN						アクネ	names.31905
+アクネ	아크네	N130	VGt		GN						アクネ	names.31905
 アクノロギア	아크놀로기아	N130	QPNVHn	Wb	GN						アクノロギア	names.31906
 アクノロブロイ	아쿠노 로브로이	N110			GN						あくのろぶろい	names.31907
 アクババ	아쿠바바	N110			GN						あくばば	names.31908
@@ -32101,7 +32096,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アジー・テスファイ	아지 테스파이	N130	QPNVHn		GN							names.33430
 アジー・ロバートソン	어지 로버트슨	N130	QPNVHn		GN							names.33431
 アジ類	전갱이류	N110			GN						あじるい	names.33432
-アス	아서	N130	QPNVHn	Wb	GN						あす	names.33433
 アスアイ県	아수아이주	N130	QCTVPl		GN							names.33434
 アスア州	아수아주	N130	QCTVPl		GN							names.33435
 アスィール州	아시르주	N130	QCTVPl		GN							names.33436
@@ -32331,7 +32325,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アストラハン州	아스트라한주	N130	QCTVPl		GN							names.33661
 アストラハン県	아스트라한현	N130	QCTVPl		GN							names.33662
 アストラポテリウム	아스트라포테리움	N110			GN						あすとらぽてりうむ	names.33663
-アストラム	펜텔	N130	VGt		GN							names.33664
+アストラム	아스트람	N130	VGt		GN							names.33664
 アストラムライン	아스트럼라인	N110			GN						あすとらむらいん	names.33665
 アストラム株式会社	아스트람 주식회사	N130	VGt		GN							names.33666
 アストラム株式会社	펜텔	N130	VGt		GN							names.33667
@@ -33434,7 +33428,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アダム・ミツキェヴィチ大学	포즈난 대학교	N130	VGt		GN							names.34772
 アダム・ミナロヴィッチ	애덤 미나로비치	N130	QPNVHn		GN							names.34773
 アダム・ミフニク	아담 미흐니크	N130	QPNVHn		GN							names.34774
-アダム・ミュラー	아담 뮐러 폰 니터도르프	N130	QPNVHn		GN							names.34775
+アダム・ミュラー	아담 뮐러	N130	QPNVHn		GN							names.34775
 アダム・ミューアヘッド	아담 뮤어헤드	N130	QPNVHn		GN						あだむ・みゅーあへっど	names.34776
 アダム・ミラー	애덤 밀러	N130	QPNVHn		GN							names.34777
 アダム・ミレルトズ	아담 뮐레르츠	N130	QPNVHn		GN							names.34778
@@ -34726,7 +34720,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アドナン・バドラン	아드난 바드란	N130	QPNVHn		GN							names.36083
 アドナン・マラル	아드난 마랄	N130	QPNVHn		GN							names.36084
 アドナン・メンデレス	아드난 멘데레스	N130	QPNVHn		GN							names.36085
-アドナン・メンデレス空港	이즈미르 아드난 멘데레스 공항	N130	QCTVPl		GN							names.36086
+アドナン・メンデレス空港	아드난 멘데레스 공항	N130	QCTVPl		GN							names.36086
 アドナン・ヤヌザイ	아드난 야누자이	N130	QPNVHn		GN							names.36087
 アドニス	아도니스	N130	QPNVHn	Wb	GN							names.36088
 アドニス	아도니스	N110			GN						アドニス	names.36089
@@ -35249,7 +35243,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アナキスト黒十字	아나키스트 블랙 크로스	N130	VGt		GN							names.36617
 アナキズム	아나키즘	N110			GN						あなきずむ	names.36618
 アナキティ・オータム	아나키티 오탐	N130	QPNVHn		GN						アナキティ・オータム	names.36619
-アナキン	아나킨 스카이워커	N130	QPNVHn		GN							names.36620
+アナキン	아나킨	N130	QPNVHn		GN							names.36620
 アナキンエピソード	아나킨 에피소드	N110			GN						あなきんえぴそーど	names.36621
 アナキン・スカイウォーカー	아나킨 스카이워커	N130	QPNVHn		GN						アナキン・スカイウォーカー	names.36622
 アナキン・ソロ	아나킨 솔로	N130	QPNVHn		GN							names.36623
@@ -36235,7 +36229,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アニー	애니	N130	QPNVHn	Wb	GN						アニー	names.37620
 アニーとクララベル	애니와 클라라벨	N130	QPNVHn		GN						あにーとくららべる	names.37621
 アニーとクララベル	애니	N130	QPNVHn	Wb	GN							names.37622
-アニーのアトリエ	애니의 아틀리에 ~세라섬의 연금술사~	N130	QWK		GN						アニーのアトリエ	names.37623
+アニーのアトリエ	애니의 아틀리에	N130	QWK		GN						アニーのアトリエ	names.37623
 アニーのアトリエ ～セラ島の錬金術士～	애니의 아틀리에 ~세라섬의 연금술사~	N130	QWK		GN							names.37624
 アニーよ銃をとれ	애니여 총을 잡아라	N130	QWK		GN							names.37625
 アニーウェ	아니예	N110			GN						あにーうぇ	names.37626
@@ -36609,7 +36603,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アバウト・タイム～愛おしい時間について～	어바웃 타임	N130	QWK		GN							names.37995
 アバウト・レイ 16歳の決断	어바웃 레이	N130	QWK		GN							names.37997
 アバエテトゥバ	아베테투바	N130	QCTVPl		GN							names.37998
-アバカ	아바카 칸	N130	QPNVHn		GN						あばか	names.37999
+アバカ	아바카	N130	QPNVHn		GN						あばか	names.37999
 アバカム	아바캄	N110			GN						あばかむ	names.38000
 アバカリキ	아바칼리키	N130	QCTVPl		GN							names.38001
 アバカロフ・テブラーシカ	아바카로프 테브라시카	N110			GN						あばかろふ・てぶらーしか	names.38002
@@ -37203,7 +37197,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アフターバーナークライマックス	애프터버너 클라이맥스	N130	QWK		GN						あふたーばーなーくらいまっくす	names.38604
 アフターバーン	WWE 애프터번	N130	QWK		GN							names.38605
 アフターパーツ	애프터파츠	N110			GN						アフターパーツ	names.38606
-アフターパーティー	힙합 애프터 파티	N130	QWK		GN							names.38607
+アフターパーティー	애프터 파티	N130	QWK		GN							names.38607
 アフターピル	사후 피임약	N110			GN						あふたーぴる	names.38608
 アフターペイン	애프터 페인	N110			GN						あふたーぺいん	names.38609
 アフターペイン	페인	N110			GN						アフターペイン	names.38610
@@ -37377,7 +37371,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アフリカ神話	아프리카 신화	N110			GN							names.38778
 アフリカ系	아프리카계	N110			GN							names.38779
 アフリカ系アメリカ人の芸術	아프리카계 미국인 미술	N130	QWK		GN							names.38780
-アフリカ経済委員会	국제 연합 아프리카 경제 위원회	N130	VGt		GN							names.38781
+アフリカ経済委員会	아프리카 경제 위원회	N130	VGt		GN							names.38781
 アフリカ統一機構	아프리카 통일 기구	N130	VGt		GN							names.38782
 アフリカ総督府	아프리카 총독부	N130	QCTVPl		GN							names.38783
 アフリカ装甲軍	아프리카 기갑군	N130	VGt		GN							names.38784
@@ -37844,7 +37838,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アブラーム・バルデロマール	아브라암 발델로마르	N130	QPNVHn		GN							names.39246
 アブラー博士	아브라 박사	N130	QPNVHn		GN						あぶらーはかせ	names.39247
 アブラ怪人ラードロン	기름괴인 라드론	N130	QPNVHn		GN							names.39248
-アブリ	와디 할파	N130	QCTVPl		GN							names.39249
 アブリザル・バクリ	아부리잘 바크리에	N130	QPNVHn		GN							names.39250
 アブリボン	에리본	N130	QPNVHn	Wb	GN						あぶりぼん	names.39251
 アブリル・ブラッドリー	아브릴 브래들리	N130	QPNVHn		GN						あぶりる・ぶらっどりー	names.39252
@@ -39482,14 +39475,14 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アメリカン・タバコ・カンパニー	아메리칸 토바코 컴퍼니	N130	VGt		GN							names.40915
 アメリカン・ダッド	아메리칸 대드!	N130	QWK		GN							names.40916
 アメリカン・デーシー	아메리칸 데시	N130	QWK		GN							names.40918
-アメリカン・ドラゴン	아메리칸 드래곤: 제이크 롱	N130	QWK		GN						アメリカン・ドラゴン	names.40919
+アメリカン・ドラゴン	아메리칸 드래곤	N130	QWK		GN						アメリカン・ドラゴン	names.40919
 アメリカン・ドリームズ	아메리칸 드림즈	N130	QWK		GN							names.40921
 アメリカン・ドリーム・イン・チャイナ	아메리칸 드림 인 차이나	N130	QWK		GN							names.40922
 アメリカン・ナショナル・バイオグラフィー	미국 국민 인명사전	N130	QWK		GN							names.40923
 アメリカン・ニューシネマ	아메리칸 뉴시네마	N110			GN						あめりかん・にゅーしねま	names.40924
 アメリカン・ハウスワイフ	아메리칸 하우스와이프	N130	QWK		GN							names.40925
 アメリカン・ハッスル	아메리칸 허슬	N130	QWK		GN							names.40926
-アメリカン・ハニー	아메리칸 허니: 방황하는 별의 노래	N130	QWK		GN							names.40927
+アメリカン・ハニー	아메리칸 허니	N130	QWK		GN							names.40927
 アメリカン・バスケットボール・アソシエーション	아메리카 농구 협회	N130	VGt		GN							names.40928
 アメリカン・バスケットボール・リーグ	아메리칸 농구 리그	N130	VGt		GN							names.40929
 アメリカン・バレエ・シアター	아메리칸 발레 시어터	N130	VGt		GN							names.40930
@@ -40479,7 +40472,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アラノオ	아라노오	N110			GN						あらのお	names.41944
 アラハゥイ	아라하우이	N110			GN						あらはぅい	names.41945
 アラハバキ	아라하바키	N110			GN						あらはばき	names.41946
-アラハン	아라한 장풍 대작전	N130	QWK		GN							names.41947
+アラハン	아라한	N130	QWK		GN							names.41947
 アラバ	아라바	N110			GN						あらば	names.41948
 アラバの谷	아라바	N130	QCTVPl		GN							names.41949
 アラバキ	아라바키	N110			GN						あらばき	names.41950
@@ -40590,7 +40583,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アラブ航空会社機構	아랍항공기구	N130	VGt		GN							names.42058
 アラブ英語	아랍 영어	N110			GN							names.42059
 アラブ街	아랍 스트리트	N130	QCTVPl		GN							names.42060
-アラブ諸国	아랍 세계	N130	QCTVPl		GN							names.42061
+アラブ諸国	아랍 여러 나라	N130	QCTVPl		GN							names.42061
 アラブ軍団	아랍 군단	N130	VGt		GN							names.42062
 アラブ連合共和国	아랍 연합 공화국	N110			GN						あらぶれんごうきょうわこく	names.42063
 アラブ連盟	아랍 연맹	N130	QCTVPl		GN							names.42064
@@ -42852,7 +42845,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アルグノーフ	아르그노프	N130	QPNVHn	Wb	GN						あるぐのーふ	names.44333
 アルグランジュ	알그랑주	N130	QCTVPl		GN							names.44334
 アルグレア	아르그레아	N110			GN						あるぐれあ	names.44335
-アルグン	아르군 칸	N130	QPNVHn		GN						あるぐん	names.44336
+アルグン	아르군	N130	QPNVHn		GN						あるぐん	names.44336
 アルグン川	아르군강	N130	QCTVPl		GN							names.44337
 アルグン市	어얼구나시	N130	QCTVPl		GN							names.44338
 アルグールマゼラ	아르구르 마젤라	N130	QPNVHn		GN						あるぐーるまぜら	names.44339
@@ -44607,7 +44600,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アルファガン	알파건	N130	QPNVHn	Wb	GN						あるふぁがん	names.46108
 アルファケンタウリ	센타우루스자리 알파	N110			GN						アルファケンタウリ	names.46109
 アルファコール	알파 콜	N110			GN						あるふぁこーる	names.46110
-アルファサファイア	포켓몬스터 알파사파이어	N130	QWK		GN						あるふぁさふぁいあ	names.46111
+アルファサファイア	알파사파이어	N130	QWK		GN						あるふぁさふぁいあ	names.46111
 アルファシステム	알파 시스템	N130	VGt		GN						アルファシステム	names.46112
 アルファスタント	알파 스턴트	N130	VGt		GN						あるふぁすたんと	names.46113
 アルファタウラス	알파타우르스	N130	VGt		GN							names.46114
@@ -45513,7 +45506,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アルマズ・アヤナ	알마즈 아야나	N130	QPNVHn		GN							names.47019
 アルマズ・アンティ	알마즈-안테이	N130	VGt		GN							names.47020
 アルマダ	알마다	N130	QCTVPl		GN							names.47021
-アルマダの海戦	스페인 무적함대	N130	VGt		GN							names.47022
+アルマダの海戦	아르마다 해전	N130	VGt		GN							names.47022
 アルマダコンボイ	아르마다 컨보이	N110			GN						あるまだこんぼい	names.47023
 アルマダスタースクリーム	아르마다 스타스크림	N110			GN						あるまだすたーすくりーむ	names.47024
 アルマダ・ネグレイロス	조제 드 알마다 네그레이루스	N130	QPNVHn		GN							names.47025
@@ -45576,7 +45569,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アルマンフィ	아르망피	N130	QPNVHn	Wb	GN							names.47082
 アルマン・アダミアン	아르만 아다먄	N130	QPNVHn		GN							names.47083
 アルマン・オーギュスタン・ルイ・ド・コランクール	아르망 드 콜랭쿠르	N130	QPNVHn		GN							names.47084
-アルマン・カイヤヴェ夫人	레옹틴 리프만	N130	QPNVHn		GN							names.47085
 アルマン・ガンデスブラッド	아르망 간데스블러드	N130	QPNVHn		GN						あるまん・がんですぶらっど	names.47086
 アルマン・ギヨマン	아르망 기요맹	N130	QPNVHn		GN							names.47087
 アルマン・ギヨン	아르망 기용	N130	QPNVHn		GN							names.47088
@@ -46393,7 +46385,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アレクサンダー・O・スミス	알렉산더 O. 스미스	N130	QPNVHn		GN							names.47901
 アレクサンダー・アイザックス	알렉산더 아이작스	N130	QPNVHn		GN						アレクサンダー・アイザックス	names.47902
 アレクサンダー・アキモフ	알렉산드르 아키모프	N130	QPNVHn		GN							names.47903
-アレクサンダー・アコスタ	르네 알렉산더 아코스타	N130	QPNVHn		GN							names.47904
+アレクサンダー・アコスタ	알렉산더 아코스타	N130	QPNVHn		GN							names.47904
 アレクサンダー・アシュフォード	알렉산더 애쉬포드	N130	QPNVHn		GN						アレクサンダー・アシュフォード	names.47905
 アレクサンダー・アナンチェンコ	알렉산드르 아난첸코	N130	QPNVHn		GN							names.47906
 アレクサンダー・アフィノゲーノフ	알렉산드르 아피노게노프	N130	QPNVHn		GN							names.47907
@@ -46474,7 +46466,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アレクサンダー・スタフォード	알렉산더 스태퍼드	N130	QPNVHn		GN							names.47982
 アレクサンダー・スタフレフ	알렉산다르 스타브레프	N130	QPNVHn		GN							names.47983
 アレクサンダー・ステパノフ	알렉산더 스테파노프	N130	QPNVHn		GN							names.47984
-アレクサンダー・ステュアート	제3대 갤러웨이 백작 알렉산더 스튜어트	N130	QPNVHn		GN							names.47985
+アレクサンダー・ステュアート	알렉산더 스튜어트	N130	QPNVHn		GN							names.47985
 アレクサンダー・スネルマン	아레그산데르 스넬만	N130	QPNVHn		GN							names.47986
 アレクサンダー・スポッツウッド	알렉산더 스포츠우드	N130	QPNVHn		GN							names.47987
 アレクサンダー・ズベレフ	알렉산더 츠베레프	N130	QPNVHn		GN						アレクサンダー・ズベレフ	names.47988
@@ -47274,7 +47266,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アレクシス・モンロー	알렉시스 먼로	N130	QPNVHn		GN							names.48782
 アレクシス・ラブ	알렉시스 러브	N130	QPNVHn		GN							names.48783
 アレクシス・ラーベン	알렉시스 라벤	N130	QPNVHn		GN							names.48784
-アレクシス・ルアーノ	알렉시스 루아노 델가도	N130	QPNVHn		GN							names.48785
+アレクシス・ルアーノ	알렉시스 루아노	N130	QPNVHn		GN							names.48785
 アレクシス・ルブラン	알렉시 르브룅	N130	QPNVHn		GN							names.48786
 アレクシス・レオン・ミッドフォード	알렉시스 레온 미드포드	N130	QPNVHn		GN						あれくしす・れおん・みっどふぉーど	names.48787
 アレクシス・レスキネン	알렉시스 레스키넨	N130	QPNVHn		GN						あれくしす・れすきねん	names.48788
@@ -48143,7 +48135,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アレンデール	아렌델	N130	QPNVHn	Wb	GN						あれんでーる	names.49653
 アレンデール王国	아렌델 왕국	N110			GN							names.49654
 アレンデール郡	앨런데일군	N130	QCTVPl		GN							names.49655
-アレント	한나 아렌트	N130	QPNVHn	Wa	GN						あれんと	names.49656
+アレント	아렌트	N130	QPNVHn	Wa	GN						あれんと	names.49656
 アレント・パーション・シルフヴェルスパレ	아렌트 페르손 실프베르스파르레	N130	QPNVHn		GN							names.49657
 アレント・フグレスタド	아렌트 푸그레스타드	N130	QPNVHn		GN							names.49658
 アレンビー	아렌비	N130	QPNVHn	Wb	GN						あれんびー	names.49659
@@ -48928,7 +48920,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アンザック記念碑	앤잭 기념비	N130	QWK		GN							names.50449
 アンザン	안잔	N130	QPNVHn	Wb	GN						あんざん	names.50450
 アンザン省	안장성	N130	QCTVPl		GN							names.50451
-アンシ	장자크 발츠	N130	QPNVHn		GN						あんし	names.50452
 アンシア・シルバート	앤시아 실버트	N130	QPNVHn		GN							names.50453
 アンシェリ	앙셸리	N130	QPNVHn	Wb	GN						あんしぇり	names.50454
 アンシェリ	안셰리	N130	QPNVHn	Wb	GN						アンシェリ	names.50455
@@ -49866,7 +49857,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アンティコスティ島	앙티코스티섬	N130	QCTVPl		GN							names.51398
 アンティゴニッシュ	앤티거니시	N130	VGt		GN							names.51399
 アンティゴネ	안티고네	N130	QPNVHn	Wb	GN						あんてぃごね	names.51400
-アンティゴノス	안티고노스 2세 마타티아스	N130	QPNVHn		GN						あんてぃごのす	names.51401
+アンティゴノス	안티고노스	N130	QPNVHn		GN						あんてぃごのす	names.51401
 アンティゴノス1世	안티고노스 1세	N130	QPNVHn		GN							names.51402
 アンティゴノス2世	안티고노스 2세	N130	QPNVHn		GN							names.51403
 アンティゴノス3世	안티고노스 3세	N130	QPNVHn		GN							names.51404
@@ -50558,7 +50549,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アントニオ・アベッティ	안토니오 아베티	N130	QPNVHn		GN							names.52092
 アントニオ・アベラル	안토니오 아벨라르	N130	QPNVHn		GN							names.52093
 アントニオ・アルサメンディ	안토니오 알사멘디	N130	QPNVHn		GN							names.52094
-アントニオ・アルバレス	안토니오 알바레스 히랄데스	N130	QPNVHn		GN							names.52095
+アントニオ・アルバレス	안토니오 알바레스	N130	QPNVHn		GN							names.52095
 アントニオ・アルフォンセカ	안토니오 알폰세카	N130	QPNVHn		GN							names.52096
 アントニオ・アルベルト・バストス・ピンパレル	안토니우 알베르투 바스투스 핌파렐	N130	QPNVHn		GN							names.52097
 アントニオ・イサシ=イサスメンディ	안토니오 이사시 이사스멘디	N130	QPNVHn		GN							names.52098
@@ -50754,7 +50745,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アントニオ・ロッセリーノ	안토니오 로셀리노	N130	QPNVHn		GN							names.52288
 アントニオ・ロッタ	안토니오 로타	N130	QPNVHn		GN							names.52289
 アントニオ・ロッツィ	안토니오 로치	N130	QPNVHn		GN							names.52290
-アントニオ・ロペス	안토니오 로페스 게레로	N130	QPNVHn		GN						アントニオ・ロペス	names.52291
+アントニオ・ロペス	안토니오 로페스	N130	QPNVHn		GN						アントニオ・ロペス	names.52291
 アントニオ・ロペス・アバス	안토니오 로페스 아바스	N130	QPNVHn		GN							names.52292
 アントニオ・ロペス・デ・サンタ・アナ	안토니오 로페스 데 산타 안나	N130	QPNVHn		GN							names.52293
 アントニオ・ロボ・アントゥーネス	안토니우 로부 안투느스	N130	QPNVHn		GN							names.52294
@@ -54094,7 +54085,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アンリコ	앙리코	N130	QPNVHn	Wb	GN						あんりこ	names.55634
 アンリズナ	안 리즈나	N130	QPNVHn		GN						あんりずな	names.55635
 アンリマユ	앙그라 마이뉴	N110			GN						アンリマユ	names.55636
-アンリミテッド	트레이서	N130	QPNVHn	Wb	GN						あんりみてっど	names.55637
 アンリミテッド:サガ	언리미티드 사가	N130	QWK		GN							names.55638
 アンリミテッドアドベンチャー	언리미티드 어드벤처	N130	QWK		GN						あんりみてっどあどべんちゃー	names.55639
 アンリミテッドクルーズ	언리미티드 크루즈	N130	QWK		GN						アンリミテッドクルーズ	names.55640
@@ -54821,7 +54811,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 アヴァーズ	아바즈	N130	VGt		GN							names.56361
 アヴァール・ハン国	아바르 칸국	N130	QNNVPl		GN							names.56362
 アヴァ王朝	아바 왕조	N130	QNNVPl		GN							names.56363
-アヴィ	에드워드 워티스	N130	QPNVHn		GN						あゔぃ	names.56364
+アヴィ	아비	N130	QPNVHn		GN						あゔぃ	names.56364
 アヴィ=ルー	아비루	N130	QPNVHn	Wb	GN						あびるー	names.56365
 アヴィアテカ航空	아비아테카 항공	N130	VGt		GN							names.56366
 アヴィアドヴィガーテリ	아비아드비가텔	N130	VGt		GN							names.56367
@@ -58022,7 +58012,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 イオルコス	이올코스	N130	QCTVPl		GN							names.59580
 イオルゴス・カミニス	요르고스 카미니스	N130	QPNVHn		GN							names.59581
 イオルゴス・セフェリス	요르기오스 세페리스	N130	QPNVHn		GN							names.59582
-イオルダン	이오르구 이오르단	N130	QPNVHn		GN						いおるだん	names.59583
+イオルダン	이오르단	N130	QPNVHn		GN						いおるだん	names.59583
 イオルブ	이올브	N130	QPNVHn	Wb	GN						いおるぶ	names.59584
 イオル・アビル	이올루 아빌	N130	QPNVHn		GN							names.59585
 イオワネ・テンバ	이오와네 템바	N130	QPNVHn		GN							names.59586
@@ -58292,7 +58282,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 イギリス情報局秘密情報部	영국 비밀정보청	N130	VGt		GN							names.59854
 イギリス政府	영국 정부	N130	VGt		GN							names.59856
 イギリス映画	영국의 영화	N130	QWK		GN							names.59857
-イギリス暴動	2011년 영국 폭동	N130	VGt		GN							names.59858
+イギリス暴動	영국 폭동	N130	VGt		GN							names.59858
 イギリス書簡	철학서간	N130	QWK		GN							names.59859
 イギリス最高裁判所	영국 대법원	N130	VGt		GN							names.59860
 イギリス東インド会社	영국 동인도 회사	N130	VGt		GN							names.59861
@@ -58938,7 +58928,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 イサーク・レヴィタン	이사크 레비탄	N130	QPNVHn		GN							names.60505
 イサーク・ロハス	이사크 로하스	N130	QPNVHn		GN							names.60506
 イザ	이자	N130	QPNVHn	Wb	GN						いざ	names.60507
-イザイ	외젠 이자이	N130	QPNVHn		GN						いざい	names.60508
+イザイ	이자이	N130	QPNVHn		GN						いざい	names.60508
 イザイアス・マイア・カルネイロ	이자이아스 마이아 카르네이루	N130	QPNVHn		GN							names.60509
 イザイア・ウィットロック・Jr	아이제이아 휘틀록 주니어	N130	QPNVHn		GN							names.60510
 イザイア・コールディニエ	이자야 코르디니에	N130	QPNVHn		GN							names.60511
@@ -59559,13 +59549,13 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 イスラエル機甲軍	기갑대	N130	VGt		GN							names.61130
 イスラエル民政局	이스라엘 민정청	N130	VGt		GN							names.61131
 イスラエル海軍	이스라엘 해군	N130	VGt		GN							names.61132
-イスラエル王国	연합 이스라엘 왕국	N130	QNNVPl		GN							names.61133
+イスラエル王国	이스라엘 왕국	N130	QNNVPl		GN							names.61133
 イスラエル科学・人文アカデミー	이스라엘 인문과학 아카데미	N130	VGt		GN							names.61134
 イスラエル空港庁	이스라엘 공항공사	N130	VGt		GN							names.61135
 イスラエル総保安庁	샤바크	N130	VGt		GN							names.61136
 イスラエル航空宇宙軍	이스라엘 공군	N130	VGt		GN							names.61137
 イスラエル諜報特務庁	모사드	N130	VGt		GN							names.61138
-イスラエル軍	이스라엘 방위군	N130	QCTVPl		GN							names.61139
+イスラエル軍	이스라엘군	N130	QCTVPl		GN							names.61139
 イスラエル造船所	이스라엘 조선소	N130	VGt		GN							names.61140
 イスラエル野球リーグ	이스라엘 야구 리그	N130	VGt		GN							names.61141
 イスラエル野球協会	이스라엘야구협회	N130	VGt		GN							names.61142
@@ -60157,7 +60147,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 イッセンマン	잇센만	N130	QPNVHn	Wb	GN						いっせんまん	names.61734
 イッセン・ハブレ	히센느 하브레	N130	QPNVHn		GN							names.61735
 イッセー尾形	오가타 잇세이	N130	QPNVHn		GN							names.61736
-イッタ	이둘베르가	N130	QPNVHn	Wb	GN							names.61737
 イッタラ	이딸라	N130	VGt		GN							names.61738
 イッタンモメン	일반목면	N110			GN							names.61739
 イッタンモメン	잇탄모멘	N110			GN							names.61740
@@ -61829,7 +61818,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 イラン数学会	이란 수학회	N130	VGt		GN							names.63422
 イラン料理一覧	이란 요리 목록	N110			GN							names.63423
 イラン標準時	이란 표준시	N130	QCTVPl		GN							names.63424
-イラン海軍	이란 이슬람 공화국 해군	N130	VGt		GN							names.63425
+イラン海軍	이란 해군	N130	VGt		GN							names.63425
 イラン百科事典	이란 백과사전	N130	QWK		GN							names.63426
 イラン空軍	이란 공군	N130	VGt		GN							names.63427
 イラン縦貫鉄道	이란 횡단 철도	N130	QCTVPl		GN							names.63428
@@ -62861,7 +62850,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 インクレディブル・ハルク	인크레더블 헐크	N130	QWK		GN						インクレディブル・ハルク	names.64459
 インクレディブル・ファミリー	인크레더블 패밀리	N130	QWK		GN						いんくれでぃぶる・ふぁみりー	names.64460
 インクレディブル・マシーン	요절복통 기계	N130	QWK		GN							names.64461
-インクレディブル夫人	일래스티걸	N130	QPNVHn	Wb	GN							names.64462
 インク・スポッツ	잉크 스팟	N130	VGt		GN							names.64463
 イング	잉	N130	QPNVHn	Wb	GN						いんぐ	names.64464
 イングイェルド・クラウスダッテル・ミルトゾヴ	잉제르드 크라우스다테르 밀초우	N130	QPNVHn		GN							names.64465
@@ -64095,7 +64083,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 インド外務省	인도 외무부	N130	VGt		GN							names.65708
 インド外務省図書館	인도 외무부 도서관	N130	VGt		GN							names.65709
 インド太平洋	인도-태평양	N130	QCTVPl		GN							names.65710
-インド太平洋宇宙軍	미국 인도-태평양 우주군	N130	VGt		GN							names.65711
+インド太平洋宇宙軍	인도-태평양 우주군	N130	VGt		GN							names.65711
 インド宇宙研究機関	인도우주연구기구	N130	VGt		GN							names.65712
 インド工業連盟	인도산업연합	N130	VGt		GN							names.65713
 インド工科大学	인도 공과대학교	N130	VGt		GN							names.65714
@@ -64145,7 +64133,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 インナーアジア	내륙아시아	N130	QCTVPl		GN							names.65758
 インナーウェア	이너웨어	N110			GN						いんなーうぇあ	names.65759
 インナーカラー	이너 컬러	N110			GN						いなーからー	names.65760
-インナーサークル	초기 노르웨이 블랙 메탈 씬	N130	VGt		GN							names.65761
 インナースペース	이너스페이스	N130	QWK		GN						インナースペース	names.65762
 インナースーツ	이너 슈트	N110			GN						いんなーすーつ	names.65763
 インナーダーク	이너 다크	N130	QWK		GN						いんなーだーく	names.65764
@@ -64219,7 +64206,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 インパール作戦	임팔 전투	N110			GN							names.65834
 インパール戦争	임팔 전투	N110			GN							names.65835
 インパール空港	임팔 공항	N130	QCTVPl		GN							names.65836
-インヒビン	액티빈과 인히빈	N130	QWK		GN							names.65837
+インヒビン	인히빈	N130	QWK		GN							names.65837
 インヒューマンズ	인휴먼스	N110			GN						いんひゅーまんず	names.65838
 インビクタス	인빅투스	N130	QWK		GN							names.65839
 インビクタス/負けざる者たち	우리가 꿈꾸는 기적: 인빅터스	N130	QWK		GN							names.65840
@@ -64458,7 +64445,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 インペリアル・ケミカル・インダストリーズ	임페리얼 케미컬 인더스트리스	N130	VGt		GN							names.66079
 インペリアル・サガ	인페리얼 사가	N130	QWK		GN						いんぺりある・さが	names.66080
 インペリアル・ドーター	임페리얼 도터	N130	VGt		GN						いんぺりある・どーたー	names.66081
-インペリアル・パレス	임페리얼 팰리스 호텔 앤 카지노	N130	VGt		GN							names.66082
+インペリアル・パレス	임페리얼 팰리스	N130	VGt		GN							names.66082
 インペリアル・ビーチ	임피리얼비치	N130	QCTVPl		GN							names.66083
 インペリアル・ブランズ	임페리얼 브랜즈	N130	VGt		GN							names.66084
 インペリアル・ワーフ駅	임페리얼 와프	N130	QCTVPl		GN							names.66085
@@ -68066,7 +68053,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ウィリアム・グラッドストン	윌리엄 글래드스턴	N130	QPNVHn		GN							names.69723
 ウィリアム・グラディス	윌리엄 그래디스	N130	QPNVHn		GN						うぃりあむ・ぐらでぃす	names.69724
 ウィリアム・グラント&サンズ	윌리엄 그랜트 앤 선즈	N130	VGt		GN							names.69725
-ウィリアム・グランヴィル	제3대 배스 백작 윌리엄 그랜빌	N130	QPNVHn		GN							names.69726
+ウィリアム・グランヴィル	윌리엄 그랜빌	N130	QPNVHn		GN							names.69726
 ウィリアム・グレアム・サムナー	윌리엄 그레이엄 섬너	N130	QPNVHn		GN							names.69727
 ウィリアム・グレゴリー	윌리엄 G. 그레고리	N130	QPNVHn		GN							names.69728
 ウィリアム・グレゴリー・リー	윌리엄 그레고리 리	N130	QPNVHn		GN							names.69729
@@ -68247,7 +68234,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ウィリアム・デ・ランディ	윌리엄 데 룬디	N130	QPNVHn		GN							names.69904
 ウィリアム・デール・ジェニングス	윌리엄 데일 제닝스	N130	QPNVHn		GN							names.69905
 ウィリアム・トゥイス	윌리엄 트위세	N130	QPNVHn		GN							names.69906
-ウィリアム・トムソン	켈빈 남작 1세 윌리엄 톰슨	N130	QPNVHn		GN							names.69907
+ウィリアム・トムソン	윌리엄 톰슨	N130	QPNVHn		GN							names.69907
 ウィリアム・トラヴィス	윌리엄 트래비스	N130	QPNVHn		GN							names.69908
 ウィリアム・トレヴァー	윌리엄 트레버	N130	QPNVHn		GN							names.69909
 ウィリアム・トロイ	윌리엄 트로이	N130	QPNVHn		GN							names.69910
@@ -69163,7 +69150,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ウィンターズ・ソカロ	윈터스 소카로	N130	QPNVHn		GN						うぃんたーず・そかろ	names.70822
 ウィンターズ・ボーン	윈터스 본	N130	QWK		GN							names.70823
 ウィンターセット	윈터셋	N130	QCTVPl		GN							names.70824
-ウィンターソルジャー	버키	N130	QPNVHn	Wb	GN						ウィンターソルジャー	names.70825
 ウィンターソング	윈터 송	N130	QWK		GN						うぃんたーそんぐ	names.70826
 ウィンターパーク	윈터파크	N130	QCTVPl		GN							names.70827
 ウィンターヘイブン	윈터 헤븐	N130	QCTVPl		GN							names.70828
@@ -69494,11 +69480,10 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ウイルスザーク	바이러스자크	N110			GN						ういるすざーく	names.71164
 ウイルスチェイサー	바이러스 체이서	N130	QWK		GN							names.71165
 ウイルスヅノー	바이러스즈노	N110			GN						ういるすづのー	names.71166
-ウイルスバスター	트렌드 마이크로	N130	VGt		GN							names.71167
 ウイルス親父	바이러스 아저씨	N110			GN							names.71168
 ウイルソン	윌손	N130	QPNVHn	Wb	GN						ういるそん	names.71169
 ウイルソン・スポーティング・グッズ	윌슨 스포츠 용품	N130	VGt		GN							names.71170
-ウイルソン・センター	우드로 윌슨 센터	N130	VGt		GN							names.71171
+ウイルソン・センター	윌슨 센터	N130	VGt		GN							names.71171
 ウイルソン・ロドリゲス・フォンセカ	윌슨 호드리게스 폰세카	N130	QPNVHn		GN							names.71172
 ウイレム・コルフ	빌럼 요한 콜프	N130	QPNVHn		GN							names.71173
 ウイン	윈	N130	VGt		GN							names.71174
@@ -69882,7 +69867,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ウェストエンド	웨스트 엔드	N130	QCTVPl		GN							names.71557
 ウェストグラモーガン州	웨스트글러모건주	N130	QCTVPl		GN							names.71558
 ウェストケロウナ	웨스트 켈로나	N130	QCTVPl		GN							names.71559
-ウェストゲート	웨스트게이트 쇼핑몰	N130	VGt		GN						うぇすとげーと	names.71560
+ウェストゲート	웨스트게이트	N130	VGt		GN						うぇすとげーと	names.71560
 ウェストゲート・オン・シー	웨스트게이트 온 씨	N130	QCTVPl		GN							names.71561
 ウェストコビーナ	웨스트코비나	N130	QCTVPl		GN							names.71562
 ウェストコロンビア	웨스트컬럼비아	N130	QCTVPl		GN							names.71563
@@ -70182,7 +70167,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ウェブスター辞典	웹스터 사전	N130	QWK		GN							names.71866
 ウェブスター郡	웹스터군	N130	QCTVPl		GN							names.71867
 ウェブスピナー	웹 스피너	N110			GN						うぇぶすぴなー	names.71868
-ウェブダイバー	전뇌 모험기 웹 다이버	N130	QWK		GN						ウェブダイバー	names.71869
+ウェブダイバー	웹 다이버	N130	QWK		GN						ウェブダイバー	names.71869
 ウェブデザイナー	웹 디자이너	N110			GN						ウェブデザイナー	names.71870
 ウェブデザイン	웹 디자인	N110			GN						ウェブデザイン	names.71871
 ウェブトゥーン	웹툰	N110			GN						ウェブトゥーン	names.71872
@@ -70248,7 +70233,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ウェリントン・リージョナル・スタジアム	웰링턴 리저널 스타디움	N130	QCTVPl		GN							names.71933
 ウェリントン・ルイス・デ・ソウザ	웰링통	N130	QPNVHn	Wb	GN							names.71934
 ウェリントン・ロシャ・ドス・サントス	웰링통 호샤	N130	QPNVHn		GN							names.71935
-ウェリントン内閣	제1차 웰링턴 내각	N130	VGt		GN							names.71936
+ウェリントン内閣	웰링턴 내각	N130	VGt		GN							names.71936
 ウェリントン国際空港	웰링턴 국제공항	N130	QCTVPl		GN							names.71937
 ウェリントン地方	웰링턴 지방	N130	QCTVPl		GN							names.71938
 ウェリントン山	웰링턴산	N130	QCTVPl		GN							names.71939
@@ -70300,7 +70285,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ウェルズリー駅	웰즐리역	N130	QCTVPl		GN							names.71987
 ウェルズレイ・ロード・トラム駅	웰레즐리 로드 트램역	N130	QCTVPl		GN							names.71988
 ウェルズ・ファーゴ	웰스 파고	N130	VGt		GN							names.71989
-ウェルズ・ファーゴ・センター	웰스 파고 센터 (포틀랜드 (오리건주))	N130	QCTVPl		GN							names.71990
+ウェルズ・ファーゴ・センター	웰스 파고 센터	N130	QCTVPl		GN							names.71990
 ウェルズ・ルート	웰스 루트	N130	QPNVHn		GN							names.71991
 ウェルズ郡	웰스군	N130	QCTVPl		GN							names.71992
 ウェルダン	웰던	N130	QPNVHn	Wb	GN						うぇるだん	names.71993
@@ -70591,7 +70576,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ウエスト・サイド物語	웨스트 사이드 스토리	N110			GN							names.72282
 ウエスト・ヴィレッジ	웨스트빌리지	N130	QCTVPl		GN							names.72283
 ウエスト県	서부주	N130	QCTVPl		GN							names.72284
-ウエスト高校	캘리포니아 토런스 웨스트 고등학교	N130	VGt		GN							names.72285
+ウエスト高校	웨스트 고등학교	N130	VGt		GN							names.72285
 ウエソヨマ	우에소요마	N110			GN						うえそよま	names.72286
 ウエダ	우에다	N130	QPNVHn	Wb	GN						うえだ	names.72287
 ウエダハジメ	우에다 하지메	N130	QPNVHn		GN						ウエダハジメ	names.72288
@@ -70914,7 +70899,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ウォルター・マーチ	월터 머치	N130	QPNVHn		GN							names.72607
 ウォルター・マーティ	월터 마티	N130	QPNVHn		GN							names.72608
 ウォルター・マーフィー	월터 머피	N130	QPNVHn		GN							names.72609
-ウォルター・ミラー	월터 M. 밀러 주니어	N130	QPNVHn		GN							names.72610
+ウォルター・ミラー	월터 M. 밀러	N130	QPNVHn		GN							names.72610
 ウォルター・ミリッシュ	월터 미리슈	N130	QPNVHn		GN							names.72611
 ウォルター・ムゼンビ	월터 음젬비	N130	QPNVHn		GN							names.72612
 ウォルター・ムーア	월터 무어	N130	QPNVHn		GN							names.72613
@@ -71422,7 +71407,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ウォーリア・オブ・ライト	워리어 오브 라이트	N110			GN						うぉーりあ・おぶ・らいと	names.73119
 ウォーリアー	워리어	N110			GN						うぉーりあー	names.73120
 ウォーリアー&ウルフ	낭재기	N130	QWK		GN							names.73121
-ウォーリアーズ	고양이 전사들	N130	QWK		GN						ウォーリアーズ	names.73122
+ウォーリアーズ	워리어스	N130	QWK		GN						ウォーリアーズ	names.73122
 ウォーリス	월리스	N130	QPNVHn	Wb	GN						うぉーりす	names.73123
 ウォーリス・クリー=ウッド	월리스 커리우드	N130	QPNVHn		GN							names.73124
 ウォーリック大学	워릭 대학교	N130	VGt		GN							names.73125
@@ -71472,7 +71457,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ウォール・オブ・アッティカ/史上最大の刑務所暴動	아티카	N130	QWK		GN							names.73169
 ウォール・ガイ	월 가이	N130	QPNVHn		GN						うぉーる・がい	names.73170
 ウォール・シャドウ	월 섀도우	N130	QPNVHn		GN						うぉーる・しゃどう	names.73171
-ウォール・ストリート	월 스트리트: 머니 네버 슬립스	N130	QWK		GN							names.73172
 ウォール・ストリート・ジャーナル	월스트리트 저널	N130	VGt		GN						うぉーるすとりーとじゃーなる	names.73173
 ウォール・レイク	월레이크	N130	QCTVPl		GN							names.73174
 ウォール教	월교	N130	VGt		GN							names.73175
@@ -74078,7 +74062,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ウルフ・アリス	울프 앨리스	N130	VGt		GN							names.75793
 ウルフ・アルバート	울프 알버트	N130	QPNVHn		GN							names.75794
 ウルフ・アロン	울프 알론	N110			GN						うるふ・あろん	names.75795
-ウルフ・アワー	더 울프 아워	N130	QWK		GN							names.75796
+ウルフ・アワー	울프 아워	N130	QWK		GN							names.75796
 ウルフ・エニアクル	울프 에니아크르	N130	QPNVHn		GN						うるふ・えにあくる	names.75797
 ウルフ・オドネル	울프 오도넬	N130	QPNVHn		GN						うるふ・おどねる	names.75798
 ウルフ・オドネル	울프 오도넬	N110			GN						ウルフ・オドネル	names.75799
@@ -74386,7 +74370,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ウンカヤ・プカン	웅그카야 푸칸	N130	QCTVPl		GN							names.76106
 ウンガウンガ	웅가웅가	N110			GN						うんがうんが	names.76107
 ウンガラム中学校	은가람중학교	N130	VGt		GN							names.76108
-ウンガロ	에마뉘엘 웅가로	N130	QPNVHn		GN						うんがろ	names.76109
 ウンガロ	웅가로	N130	QPNVHn	Wb	GN						ウンガロ	names.76110
 ウンガ・ブンガ族	웅가 붕가족	N130	QPNVHn		GN							names.76111
 ウンギ	웅기	N130	QPNVHn	Wb	GN							names.76112
@@ -74768,7 +74751,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ウーマード・コア	우마드 코어	N110			GN						うーまーど・こあ	names.76496
 ウーミントゥオン県	우민트엉현	N130	QCTVPl		GN							names.76497
 ウーミン県	우민현	N130	QCTVPl		GN							names.76498
-ウーム教授	나타샤	N130	QPNVHn	Wb	GN							names.76499
 ウーメン梅田	우멘 우메다	N130	QPNVHn		GN						うーめん うめだ	names.76500
 ウーモフ	우모프	N130	QPNVHn	Wb	GN						うーもふ	names.76501
 ウーヤラ・アマムラ	울라야 아맘라	N130	QPNVHn		GN							names.76502
@@ -74996,10 +74978,10 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エアプレンボンビー	에어플레인 봄비	N110			GN						えあぷれんぼんびー	names.76725
 エアプレーン	에어플레인	N110			GN						えあぷれーん	names.76726
 エアベル	에어벨	N110			GN						えあべる	names.76727
-エアベンダー	라스트 에어벤더	N130	QWK		GN						エアベンダー	names.76728
+エアベンダー	에어벤더	N130	QWK		GN						エアベンダー	names.76728
 エアボーダー	에어 보더	N130	QPNVHn		GN						えあぼーだー	names.76729
 エアボーダー	에어보이	N130	QPNVHn	Wb	GN						エアボーダー	names.76730
-エアボーン	차	N110			GN							names.76731
+エアボーン	에어본	N110			GN							names.76731
 エアポケット	청천난류	N110			GN						エアポケット	names.76732
 エアポート	에어포트	N110			GN						えあぽーと	names.76733
 エアポート'75	에어포트 75	N130	QWK		GN							names.76735
@@ -75197,7 +75179,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エア新刊	에어 신간	N110			GN						えあしんかん	names.76930
 エア水着	에어 수영복	N110			GN						えあみずぎ	names.76931
 エア浦項	에어포항	N130	VGt		GN							names.76932
-エア迫	엔도 겐이치	N130	QPNVHn		GN							names.76933
 エィナ	에이나	N130	QPNVHn	Wb	GN						えぃな	names.76934
 エィハ	에이하	N130	QPNVHn	Wb	GN						えぃは	names.76935
 エイ	에이	N130	QPNVHn	Wb	GN						エイ	names.76936
@@ -75251,7 +75232,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エイザ・ブリッグズ	에이사 브리그스	N130	QPNVHn		GN							names.76984
 エイザ・ラスキン	아자 래스킨	N130	QPNVHn		GN							names.76985
 エイザード	에이자드	N130	QPNVHn	Wb	GN						えいざーど	names.76986
-エイシア	캠벨 에이시아	N130	QPNVHn		GN						えいしあ	names.76987
+エイシア	에이시아	N130	QPNVHn		GN						えいしあ	names.76987
 エイシア・スティルザ	에이시아 스틸자	N130	QPNVHn		GN						えいしあ・すてぃるざ	names.76988
 エイシア・スティルザ	에이시아 스티르자	N130	QPNVHn		GN						エイシア・スティルザ	names.76989
 エイシイスト	에이시이스트	N110			GN						えいしいすと	names.76990
@@ -75326,7 +75307,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エイズ	에이즈	N110			GN						エイズ	names.77060
 エイズウイルス	에이즈 바이러스	N110			GN						えいずういるす	names.77061
 エイズリング・ロフタス	아이슬링 로프투스	N130	QPNVHn		GN							names.77062
-エイズ・メモリアル・キルト	NAMES 프로젝트 에이즈 메모리얼 퀼트	N130	QWK		GN							names.77063
+エイズ・メモリアル・キルト	에이즈 메모리얼 퀼트	N130	QWK		GN							names.77063
 エイセツシティ	에이세츠시티	N110			GN						えいせつしてぃ	names.77064
 エイセルスタイン	이셀스테인	N130	QCTVPl		GN							names.77065
 エイセ・エイシンガ	에이서 에이싱아	N130	QPNVHn		GN							names.77066
@@ -75351,7 +75332,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エイダン・マカードル	에이든 매카들	N130	QPNVHn		GN							names.77085
 エイダン・マクギーディ	아이던 맥기디	N130	QPNVHn		GN							names.77086
 エイダ・ウォン	에이다 웡	N130	QPNVHn		GN						エイダ・ウォン	names.77087
-エイダ・ウォン	에이다 웡	N130	QPNVHn		GN						エイダ・ウォン	names.77088
 エイダ・クロムウェル	에이다 크롬웰	N130	QPNVHn		GN						えいだ・くろむうぇる	names.77089
 エイダ・コンディースク	아다 콘데스쿠	N130	QPNVHn		GN							names.77090
 エイダ・テイラー	에이다 테일러	N130	QPNVHn		GN						えいだ・ていらー	names.77091
@@ -75663,7 +75643,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エイブ・バローズ	에이브 버로스	N130	QPNVHn		GN							names.77398
 エイブ・フォーサイス	아베 포사이드	N130	QPNVHn		GN							names.77399
 エイブ・ライマン・オーケストラ	에이브 라이먼	N130	QPNVHn		GN							names.77400
-エイブ・リンカーン	일리노이의 에이브 링컨	N130	QWK		GN							names.77401
+エイブ・リンカーン	에이브 링컨	N130	QWK		GN							names.77401
 エイブ・ローゼンタール	A. M. 로즌솔	N130	QPNVHn		GN							names.77402
 エイブ・ヴィゴダ	아베 비고다	N130	QPNVHn		GN							names.77403
 エイプ	에이프	N110			GN						えいぷ	names.77404
@@ -76823,7 +76803,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エクレウス翔	에크레우스 쇼	N130	QPNVHn		GN						えくれうす しょう	names.78574
 エクレウス翔子	에쿠레우스 쇼코	N130	QPNVHn		GN						えくれうすしょうこ	names.78575
 エクレウス響子	에쿠레우스 쿄코	N130	QPNVHn		GN						えくれうすきょうこ	names.78576
-エクレシア	민회	N130	QPNVHn	Wb	GN						えくれしあ	names.78577
 エクレシア	에클레시아	N130	QPNVHn	Wb	GN						エクレシア	names.78578
 エクレストン	에클레스턴	N130	QPNVHn	Wb	GN						えくれすとん	names.78579
 エクレム・イマモール	에크렘 이마몰루	N130	QPNVHn		GN							names.78580
@@ -77085,7 +77064,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エシー・ガジット	에시 가짓	N130	QPNVHn		GN							names.78842
 エジウソン・ジョゼ・ダ・シウバ	이지우송 조제 다 시우바	N130	QPNVHn		GN							names.78843
 エジウソン・ダ・シルバ・フェレイラ	이지우송	N130	QPNVHn	Wb	GN							names.78844
-エジェイ	에제이 칸	N130	QPNVHn		GN						えじぇい	names.78845
+エジェイ	에제이	N130	QPNVHn		GN						えじぇい	names.78845
 エジェリー	에제리	N130	QPNVHn	Wb	GN						えじぇりー	names.78846
 エジェ・セチン	에제 세치킨	N130	QPNVHn		GN							names.78847
 エジオ・フリジェリオ	에지오 프리제리오	N130	QPNVHn		GN							names.78848
@@ -77151,7 +77130,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エジプト共和国	이집트 공화국	N130	QNNVPl		GN							names.78910
 エジプト副王領	이집트 케디브국	N130	QNNVPl		GN							names.78911
 エジプト十字架の謎	이집트 십자가 미스터리	N130	QWK		GN							names.78912
-エジプト博物館	베를린 이집트 박물관	N130	VGt		GN							names.78913
+エジプト博物館	이집트 박물관	N130	VGt		GN							names.78913
 エジプト原王朝時代	이집트 원왕조	N130	VGt		GN							names.78914
 エジプト古王国	이집트 고왕국	N130	QNNVPl		GN							names.78915
 エジプト型	이집트형	N110			GN							names.78916
@@ -77682,7 +77661,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エストラーネオファミリー	에스트라네오 패밀리	N130	VGt		GN						えすとらーねおふぁみりー	names.79443
 エストリス	에스트리스	N130	QPNVHn	Wb	GN						えすとりす	names.79444
 エストリッダ	에스트리다	N130	QPNVHn	Wb	GN						えすとりっだ	names.79445
-エストリッド	에스트리드 스벤드스다테르	N130	QPNVHn		GN						えすとりっど	names.79446
+エストリッド	에스트리드	N130	QPNVHn		GN						えすとりっど	names.79446
 エストリッド・ビョルンスドッテル	에스트리드 뵈른스도테르	N130	QPNVHn		GN							names.79447
 エストリデ	에스트리데	N130	QPNVHn	Wb	GN							names.79448
 エストリド・ペデルスドッテル・ポルセ	에스트리드 페데르스도테르 포르세	N130	QPNVHn		GN							names.79449
@@ -78401,7 +78380,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エテル	이더	N130	QPNVHn	Wb	GN						えてる	names.80170
 エテルギト	애텔기트	N130	QPNVHn	Wb	GN							names.80171
 エテルトリト	애텔트리트	N130	QPNVHn	Wb	GN							names.80172
-エテルナウタ	영원한 항해자 에테르나우타	N130	QWK		GN							names.80173
+エテルナウタ	에테르나우타	N130	QWK		GN							names.80173
 エテルナム・ヴォイドヴェルグ・レクイエム	에테르남 보이드베르그 레퀴엠	N110			GN						えてるなむ・ゔぉいどゔぇるぐ・れくいえむ	names.80174
 エテルナム・ヴォイドヴェルグ・レクイエム	에테르넘 보이드베르그 레퀴엠	N110			GN						エテルナム・ヴォイドヴェルグ・レクイエム	names.80175
 エテルナ・ルキナ独立国	영원한 루키나 독립국	N130	VGt		GN							names.80176
@@ -79430,7 +79409,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エドワード・ウォルター・クラーク・ジュニア	에드워드 월터 클라크 주니어	N130	QPNVHn		GN							names.81201
 エドワード・ウォン・ハウ・ペペル・チブルスキー4世	에드워드 웡 하우 페페루 치브루스키 4세	N130	QPNVHn		GN							names.81202
 エドワード・ウォード	에드워드 워드	N130	QPNVHn		GN							names.81203
-エドワード・ウッド	제1대 핼리팩스 백작 에드워드 우드	N130	QPNVHn		GN							names.81204
+エドワード・ウッド	에드워드 우드	N130	QPNVHn		GN							names.81204
 エドワード・ウッドワード	에드워드 우드워드	N130	QPNVHn		GN							names.81205
 エドワード・エマーソン・バーナード	에드워드 에머슨 바너드	N130	QPNVHn		GN							names.81206
 エドワード・エリック	에드워드 엘릭	N110			GN						えどわーど・えりっく	names.81207
@@ -80361,7 +80340,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エフェクトガード	이펙트가드	N110			GN						えふぇくとがーど	names.82135
 エフェクト・ボイス	이펙트 보이스	N110			GN						えふぇくと・ぼいす	names.82136
 エフェクト・ヴェーラー	이펙트 뵐러	N130	QPNVHn		GN						えふぇくと・ゔぇーらー	names.82137
-エフェス	아나돌루 에페스	N130	VGt		GN						えふぇす	names.82138
+エフェス	에페스	N130	VGt		GN						えふぇす	names.82138
 エフェセ	에페세	N130	QPNVHn	Wb	GN						えふぇせ	names.82139
 エフェソの信徒への手紙	에페소 신자들에게 보낸 서간	N130	QWK		GN							names.82140
 エフェソス	에페소스	N130	QCTVPl		GN							names.82141
@@ -81466,7 +81445,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エミール・ヒューブナー	에밀 휘브너	N130	QPNVHn		GN							names.83242
 エミール・ビネメ	에밀 비네메	N130	QPNVHn		GN							names.83243
 エミール・ピカール	에밀 피카르	N130	QPNVHn		GN							names.83244
-エミール・フィッシャー	헤르만 에밀 피셔	N130	QPNVHn		GN							names.83245
+エミール・フィッシャー	에밀 피셔	N130	QPNVHn		GN							names.83245
 エミール・フォン・ザウアー	에밀 폰 자우어	N130	QPNVHn		GN							names.83246
 エミール・フォン・シュトラスブルク	에밀 폰 슈트라스부르크	N130	QPNVHn		GN						えみーる・ふぉん・しゅとらすぶるく	names.83247
 エミール・フォン・ゼッレ	에밀 폰 젤레	N130	QPNVHn		GN						えみーる・ふぉん・ぜっれ	names.83248
@@ -82475,7 +82454,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エリザベス・ライン	엘리자베스선	N130	QCTVPl		GN							names.84256
 エリザベス・ラインハート	엘리자베스 레인하트	N130	QPNVHn		GN							names.84257
 エリザベス・ラッキー	리사 래키	N130	QPNVHn		GN							names.84258
-エリザベス・ラッセル	베드퍼드 공작부인 엘리자베스 러셀	N130	QPNVHn		GN							names.84259
+エリザベス・ラッセル	엘리자베스 러셀	N130	QPNVHn		GN							names.84259
 エリザベス・ラドロー	엘리자베스 러들로	N130	QPNVHn		GN							names.84260
 エリザベス・ラムレ	엘리자베트 라뮈르	N130	QPNVHn		GN							names.84261
 エリザベス・リオネス	엘리자베스 리오네스	N130	QPNVHn		GN						えりざべす・りおねす	names.84262
@@ -84215,7 +84194,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エルダー・シャフィール	엘다 샤퍼	N130	QPNVHn		GN							names.86003
 エルダー・スクロールズ・オンライン	엘더 스크롤 온라인	N110			GN						えるだー・すくろーるず・おんらいん	names.86004
 エルダー・ドラゴン	엘더 드래곤	N110			GN						えるだー・どらごん	names.86005
-エルダー兄弟	서부의 4형제	N130	QWK		GN							names.86006
 エルダー姉妹	큰 언니	N130	QWK		GN							names.86007
 エルダー軍	엘더군	N130	VGt		GN						えるだーぐん	names.86008
 エルダ族	엘다족	N110			GN							names.86009
@@ -84295,7 +84273,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エルトヴァエル	엘트바엘	N110			GN						えるとゔぁえる	names.86085
 エルトール	엘토르	N130	QCTVPl		GN							names.86086
 エルド	엘드	N130	QPNVHn	Wb	GN						えるど	names.86087
-エルドアン	레제프 타이이프 에르도안	N130	QPNVHn		GN						えるどあん	names.86088
+エルドアン	에르도안	N130	QPNVHn		GN						えるどあん	names.86088
 エルドアン・イェシリュルト	에르도안 예실리우르트	N130	QPNVHn		GN							names.86089
 エルドスピーネ	엘도스피네	N110			GN						えるどすぴーね	names.86090
 エルドスピーネ	에르드스피네	N110			GN						エルドスピーネ	names.86091
@@ -85448,7 +85426,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エレキンタ	에레킨타	N130	QPNVHn	Wb	GN						えれきんた	names.87243
 エレキ仮面	일렉 가면	N110			GN						えれきかめん	names.87244
 エレキ伯爵	일렉 백작	N130	QPNVHn		GN						えれき はくしゃく	names.87245
-エレキ夫人	안 에레키텔	N130	QPNVHn		GN							names.87246
 エレギトロン	엘레기트론	N130	QPNVHn	Wb	GN						えれぎとろん	names.87247
 エレギリン	에레기린	N130	QPNVHn	Wb	GN						えれぎりん	names.87248
 エレク	에레크	N130	QPNVHn	Wb	GN						えれく	names.87249
@@ -86157,7 +86134,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エロス・ラマゾッティ	에로스 라마초티	N130	QPNVHn		GN							names.87958
 エロス・ヴラホス	에로스 블라호스	N130	QPNVHn		GN							names.87959
 エロスーツ	에로 슈트	N110			GN						えろすーつ	names.87960
-エロス空港	빈트후크 에로스 공항	N130	QCTVPl		GN							names.87961
+エロス空港	에로스 공항	N130	QCTVPl		GN							names.87961
 エロゼッタ	에로제타	N110			GN						えろぜった	names.87962
 エロソード	에로소드	N110			GN						えろそーど	names.87963
 エロタード	에로타드	N110			GN						えろたーど	names.87964
@@ -86439,7 +86416,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エンジェルサルビア	엔젤 샐비어	N110			GN						えんじぇるさるびあ	names.88249
 エンジェルシスターズ	엔젤 시스터즈	N130	VGt		GN						えんじぇるしすたーず	names.88250
 エンジェルシナモン	엔젤 시나몬	N110			GN						えんじぇるしなもん	names.88251
-エンジェルス	외야의 천사들	N130	QWK		GN							names.88252
+エンジェルス	에인절스	N130	QWK		GN							names.88252
 エンジェルスターズ	엔젤 스타즈	N110			GN						えんじぇるすたーず	names.88253
 エンジェルスナネコ	엔젤 스나네코	N130	QPNVHn		GN						えんじぇるすなねこ	names.88254
 エンジェルスライド	엔젤 슬라이드	N110			GN						えんじぇるすらいど	names.88255
@@ -87490,7 +87467,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エヴェリーナ	에베리나	N130	QPNVHn	Wb	GN						えゔぇりーな	names.89320
 エヴェリーナ・ダーリン	에블리나 달링	N130	QPNVHn		GN							names.89321
 エヴェリーナ・ハンスカ	에벨리나 한스카	N130	QPNVHn		GN							names.89322
-エヴェル	에베르 핀	N130	QPNVHn		GN						えゔぇる	names.89323
+エヴェル	에베르	N130	QPNVHn		GN						えゔぇる	names.89323
 エヴェルソン・リンス・フェレイラ	에베르통손 린스 페헤이라	N130	QPNVHn		GN							names.89324
 エヴェルトン・アウグスト・デ・バロス・リベイロ	에베르통 히베이루	N130	QPNVHn		GN							names.89325
 エヴェルトン・カマルゴ	에베르통 카마르구	N130	QPNVHn		GN							names.89326
@@ -88040,7 +88017,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 エーレンスレーヤー	에렌슬레이어	N130	QPNVHn	Wb	GN						えーれんすれーやー	names.89881
 エーレンフェスト	에렌페스트	N130	QPNVHn	Wb	GN						えーれんふぇすと	names.89882
 エーレンフリート・ヴァルター・フォン・チルンハウス	에렌프리트 발터 폰 치른하우스	N130	QPNVHn		GN							names.89883
-エーレンベルク	크리스티안 고트프리트 에렌베르크	N130	QPNVHn		GN						えーれんべるく	names.89884
 エーレンベルク	에렌베르크	N130	QPNVHn	Wb	GN						エーレンベルク	names.89885
 エーロスケービン	에뢰스쾨빙	N130	QCTVPl		GN							names.89886
 エーロフ・オロフソン	에로프 오로프손	N130	QPNVHn		GN							names.89887
@@ -88704,7 +88680,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 オクタン	대포무노	N130	QPNVHn	Wb	GN						おくたん	names.90551
 オクタンほう	대포무노포	N110			GN						オクタンほう	names.90552
 オクタヴィア	옥타비아	N130	QPNVHn	Wb	GN						おくたゔぃあ	names.90553
-オクタヴィアヌス	아우구스투스	N130	QPNVHn	Wb	GN							names.90554
+オクタヴィアヌス	옥타비아누스	N130	QPNVHn	Wb	GN							names.90554
 オクタヴィアン・ゴガ	옥타비아 고가	N130	QPNVHn		GN							names.90555
 オクタヴィアン・ベル	옥타비안 벨루	N130	QPNVHn		GN							names.90556
 オクタヴィア・スペンサー	옥타비아 스펜서	N130	QPNVHn		GN							names.90557
@@ -90040,7 +90016,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 オットー・ペルツァー	오토 펠처	N130	QPNVHn		GN							names.91899
 オットー・ペレス・モリーナ	오토 페레스 몰리나	N130	QPNVHn		GN							names.91900
 オットー・ホフマン	오토 호프만	N130	QPNVHn		GN							names.91901
-オットー・ポーター	오토 포터 주니어	N130	QPNVHn		GN							names.91902
+オットー・ポーター	오토 포터	N130	QPNVHn		GN							names.91902
 オットー・マイスナー	오토 마이스너	N130	QPNVHn		GN							names.91903
 オットー・マイヤーホフ	오토 프리츠 마이어호프	N130	QPNVHn		GN							names.91904
 オットー・マウリッツ・クリングスポル	오토 마우리츠 크링스포르	N130	QPNVHn		GN							names.91905
@@ -90749,7 +90725,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 オバマ	오바마	N110			GN						オバマ	names.92617
 オバマケア	오바마케어	N110			GN						おばまけあ	names.92618
 オバママ	오바마마	N130	QPNVHn	Wb	GN						おばまま	names.92619
-オバマ大統領	버락 오바마	N130	QPNVHn		GN							names.92620
 オバメ	오바메	N130	QPNVHn	Wb	GN							names.92621
 オバヨ	오바요	N130	QPNVHn	Wb	GN						おばよ	names.92622
 オバラウ島	오발라우섬	N130	QCTVPl		GN							names.92623
@@ -91067,7 +91042,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 オペラ・クランツ	오페라 클란츠	N130	QPNVHn		GN						おぺら・くらんつ	names.92942
 オペラ・ソフトウェア	오페라 소프트웨어	N130	VGt		GN							names.92943
 オペラ・バスティーユ	오페라 바스티유	N130	QCTVPl		GN							names.92944
-オペラ・バレエ劇場	도네츠크 국립 오페라 발레 극장	N130	QCTVPl		GN							names.92945
+オペラ・バレエ劇場	오페라 발레 극장	N130	QCTVPl		GN							names.92945
 オペラ・ブレスト	오페라 브레스트	N130	QPNVHn		GN						おぺら・ぶれすと	names.92946
 オペラ・ベクトラ	오페라 벡트라	N130	QPNVHn		GN						おぺら・べくとら	names.92947
 オペラ・ユニヴェール	오페라 유니베르	N130	QPNVHn		GN						おぺら・ゆにゔぇーる	names.92948
@@ -91174,7 +91149,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 オポレ県	오폴레주	N130	QCTVPl		GN							names.93052
 オポーチカ	오포치카	N130	QCTVPl		GN							names.93053
 オポーレ・ルベルスキェ	오폴레 루벨스키에	N130	QCTVPl		GN							names.93054
-オマイラ	오마이라 모타	N130	QPNVHn		GN						おまいら	names.93055
+オマイラ	오마이라	N130	QPNVHn		GN						おまいら	names.93055
 オマイラ・サンチェス	오마이라 산체스	N130	QPNVHn		GN							names.93056
 オマエモナー	오마에모나	N110			GN						おまえもなー	names.93057
 オマエル	오마엘	N110			GN						おまえる	names.93058
@@ -91186,7 +91161,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 オマック	오마크	N130	QCTVPl		GN							names.93064
 オマツ	곰솔	N130	QPNVHn	Wb	GN						おまつ	names.93065
 オマツリ男爵	오마츠리 남작	N130	QPNVHn		GN						おまつりだんしゃく	names.93066
-オマツリ男爵と秘密の島	원피스 - 오마츠리 남작과 비밀의 섬	N130	QPNVHn		GN							names.93067
+オマツリ男爵と秘密の島	오마츠리 남작과 비밀의 섬	N130	QPNVHn		GN							names.93067
 オマトコイタ	오마토코이타	N110			GN						おまとこいた	names.93068
 オマハ	오마하	N110			GN						おまは	names.93069
 オマハ・シビック・オーディトリアム	오마하 시빅 오디토리엄	N130	QCTVPl		GN							names.93070
@@ -91526,7 +91501,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 オメガラビリンスライフ	오메가 라비린스 라이프	N130	QWK		GN						おめがらびりんすらいふ	names.93404
 オメガリビドークロス	오메가 리비도 크로스	N110			GN						おめがりびどーくろす	names.93405
 オメガルガール	오메가 루가르	N110			GN						おめがるがーる	names.93406
-オメガルビー	포켓몬스터 오메가루비	N130	QWK		GN						おめがるびー	names.93407
+オメガルビー	오메가루비	N130	QWK		GN						おめがるびー	names.93407
 オメガレックス	오메가 렉스	N110			GN						おめがれっくす	names.93408
 オメガレッド	오메가 레드	N130	QPNVHn		GN						オメガレッド	names.93409
 オメガン	오메간	N110			GN						おめがん	names.93410
@@ -91942,7 +91917,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 オリエンタルホテル広島	오리엔탈 호텔 히로시마	N130	VGt		GN							names.93824
 オリエンタルラジオ	오리엔탈 라디오	N130	QPNVHn		GN						おりえんたるらじお	names.93825
 オリエンタルランド	오리엔탈랜드	N130	QCTVPl		GN						おりえんたるらんど	names.93826
-オリエンタル・バンク	오리엔탈 뱅크 코퍼레이션	N130	VGt		GN							names.93827
+オリエンタル・バンク	오리엔탈 뱅크	N130	VGt		GN							names.93827
 オリエンタル山脈	레알산맥	N130	QCTVPl		GN							names.93828
 オリエンテ・ペトロレロ	오리엔테 페트롤레로	N130	VGt		GN							names.93829
 オリエンテーリング	오리엔티어링	N110			GN						オリエンテーリング	names.93830
@@ -92568,7 +92543,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 オリンピックホール	올림픽홀	N130	QCTVPl		GN							names.94455
 オリンピックムーブメント	올림픽 무브먼트	N110			GN						おりんぴっくむーぶめんと	names.94456
 オリンピックメダル	올림픽 메달	N130	QWK		GN							names.94457
-オリンピック・スタジアム	몬트리올 올림픽 스타디움	N130	QCTVPl		GN							names.94458
+オリンピック・スタジアム	올림픽 스타디움	N130	QCTVPl		GN							names.94458
 オリンピック・スタジオ	올림픽 스튜디오	N130	QCTVPl		GN							names.94459
 オリンピック・パーク	올림픽 공원	N130	QCTVPl		GN							names.94460
 オリンピック・ベースボール・センター	헬리니콘 스타디움	N130	QCTVPl		GN							names.94461
@@ -94131,7 +94106,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 オンセ駅	온세역	N130	QCTVPl		GN							names.96030
 オンソク	온소쿠	N110			GN						おんそく	names.96031
 オンタリオ	온타리오	N130	QCTVPl		GN							names.96032
-オンタリオナイフ	온타리오 나이프 컴퍼니	N130	VGt		GN						おんたりおないふ	names.96033
+オンタリオナイフ	온타리오 나이프	N130	VGt		GN						おんたりおないふ	names.96033
 オンタリオ・ハイドロ	온타리오 수력 발전	N130	VGt		GN							names.96034
 オンタリオ勲章	온타리오 훈장	N130	QWK		GN							names.96035
 オンタリオ国際空港	온타리오 국제공항	N130	QCTVPl		GN							names.96036
@@ -94144,7 +94119,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 オンダリビア	온다리비아	N130	QCTVPl		GN							names.96043
 オンダル	온달	N130	QPNVHn	Wb	GN							names.96044
 オンダル王子たち	온달 왕자들	N130	QWK		GN							names.96045
-オンダレタ	에스타디오 데 온다레타	N130	QCTVPl		GN						おんだれた	names.96046
+オンダレタ	온다레타	N130	QCTVPl		GN						おんだれた	names.96046
 オンダ博士	온다 박사	N130	QPNVHn		GN						おんだ	names.96047
 オンデ	왼데	N130	QPNVHn	Wb	GN							names.96048
 オンディーナ	온디나	N110			GN						おんでぃーな	names.96049
@@ -94237,7 +94212,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 オンリーユー	온리 유	N130	QWK		GN							names.96136
 オンリーワン	온리 원	N110			GN						おんりーわん	names.96138
 オンリーワンダー	온리원더	N130	QWK		GN						おんりーわんだー	names.96139
-オンリー・ゴッド	온리 갓 포기브스	N130	QWK		GN							names.96140
+オンリー・ゴッド	온리 갓	N130	QWK		GN							names.96140
 オンリー・ザ・ストロング	온리 더 스트롱	N130	QWK		GN							names.96141
 オンリー・ザ・ブレイブ	온리 더 브레이브	N130	QWK		GN							names.96142
 オンリー・ザ・ロンリー	온리 더 론리	N130	QWK		GN							names.96143
@@ -95406,7 +95381,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 オートジャベリン	오토 재블린	N110			GN						おーとじゃべりん	names.97324
 オートスコアラー	오토스코어러	N110			GN						おーとすこあらー	names.97325
 オートゾーン・パーク	오토존 파크	N130	QCTVPl		GN							names.97326
-オートチェス	도타 오토 체스	N130	QWK		GN							names.97327
+オートチェス	오토 체스	N130	QWK		GN							names.97327
 オートチューン	오토튠	N130	QWK		GN							names.97328
 オートデスク	오토데스크	N130	VGt		GN							names.97329
 オートトルーパー	오토트루퍼	N130	QPNVHn	Wb	GN						おーととるーぱー	names.97330
@@ -96446,7 +96421,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 オールドワン	올드원	N130	QPNVHn	Wb	GN						おーるどわん	names.98378
 オールド・イエロー・トップ	올드 옐로 톱	N130	QPNVHn		GN						おーるど・いえろー・とっぷ	names.98379
 オールド・ウィンザー	올드 윈저	N130	QCTVPl		GN							names.98380
-オールド・オーク	디 올드 오크	N130	QWK		GN							names.98381
+オールド・オーク	올드 오크	N130	QWK		GN							names.98381
 オールド・カットン	올드 캐튼	N130	QCTVPl		GN							names.98382
 オールド・カマー駅	올드커머역	N130	QCTVPl		GN							names.98383
 オールド・ガード	올드 가드	N130	QWK		GN							names.98384
@@ -97500,7 +97475,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 カウンター罠	카운터 함정	N130	QPNVHn		GN							names.99447
 カウンティング・クロウズ	카운팅 크로우즈	N130	VGt		GN							names.99448
 カウンティ・オブ・ロンドン	런던	N130	QCTVPl		GN							names.99449
-カウンティ・スタジアム	밀워키 카운티 스타디움	N130	QCTVPl		GN							names.99450
+カウンティ・スタジアム	카운티 스타디움	N130	QCTVPl		GN							names.99450
 カウンティー・カレン	카운티 컬렌	N130	QPNVHn		GN							names.99451
 カウンティ級	카운티급	N110			GN							names.99452
 カウンテスソープ	카운테스트로프	N130	QCTVPl		GN							names.99453
@@ -98550,7 +98525,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 カスタムロボメイド	커스텀 로보 메이드	N130	QWK		GN						かすたむろぼめいど	names.100510
 カスタム・チャイルド	커스텀 차일드	N130	QWK		GN						かすたむ・ちゃいるど	names.100511
 カスタム・チャイルド-罪と罰-	커스텀 차일드 -죄와 벌-	N130	QWK		GN							names.100512
-カスタム・ハウス	더 커스텀 하우스	N130	QCTVPl		GN							names.100513
+カスタム・ハウス	커스텀 하우스	N130	QCTVPl		GN							names.100513
 カスタモヌ	카스타모누	N130	QCTVPl		GN							names.100514
 カスタモヌ県	카스타모누주	N130	QCTVPl		GN							names.100515
 カスタリア	카스탈리아	N110			GN						かすたりあ	names.100516
@@ -98558,7 +98533,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 カスターの逆襲	커스터의 복수	N130	QWK		GN							names.100518
 カスタード	커스터드	N110			GN						カスタード	names.100519
 カスタードケーキ	커스터드 케이크	N130	QCTVPl		GN						かすたーどけーき	names.100520
-カスター将軍	조지 암스트롱 커스터	N110			GN							names.100521
 カスター郡	커스터군	N130	QCTVPl		GN							names.100522
 カスダン	카스단	N130	QPNVHn	Wb	GN						かすだん	names.100523
 カスチュロ・ゲッラ	카스툴로 게라	N130	QPNVHn		GN							names.100524
@@ -99101,7 +99075,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 カタリナ・ロッシオ	카타리나 로시오	N130	QPNVHn		GN							names.101067
 カタリナ・ヴィット	카타리나 비트	N130	QPNVHn		GN							names.101068
 カタリナ騎士ジークリンデ	지클린	N130	QPNVHn	Wb	GN							names.101069
-カタリヌス	암브로시우스 카타리누스	N130	QPNVHn		GN						かたりぬす	names.101070
+カタリヌス	카타리누스	N130	QPNVHn		GN						かたりぬす	names.101070
 カタリン・カリコ	커털린 커리코	N130	QPNVHn		GN							names.101071
 カタリン・カルプ	커털린 카르프	N130	QPNVHn		GN							names.101072
 カタリン・ノヴァク	노바크 커털린	N130	QPNVHn		GN							names.101073
@@ -99896,7 +99870,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 カトック・アルザミール	카토크 아르자미르	N130	QPNVHn		GN						かとっくあるざみーる	names.101866
 カトナ	콰트나	N130	QCTVPl		GN							names.101867
 カトバロガン	카발로간	N130	QCTVPl		GN							names.101868
-カトパン	카토 아야코	N110			GN						かとぱん	names.101869
+カトパン	카토팡	N110			GN						かとぱん	names.101869
 カトブレパス	카토블레파스	N110			GN						かとぶれぱす	names.101870
 カトペスラ	카토페스라	N130	QPNVHn	Wb	GN						かとぺすら	names.101871
 カトマイ国立公園	카트마이 국립공원	N130	QCTVPl		GN							names.101872
@@ -99946,7 +99920,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 カトリック大学校	가톨릭대학교	N130	VGt		GN							names.101917
 カトリック大学校聖母病院	가톨릭대학교 여의도성모병원	N130	VGt		GN							names.101918
 カトリック大阪大司教区	가톨릭 오사카 대교구	N130	QCTVPl		GN							names.101919
-カトリック宮廷教会	드레스덴 대성당	N130	QCTVPl		GN							names.101920
 カトリック平和放送	가톨릭평화방송	N130	VGt		GN							names.101921
 カトリック広島司教区	가톨릭 히로시마 교구	N130	QCTVPl		GN							names.101922
 カトリック教会	로마 가톨릭교회	N110			GN							names.101923
@@ -100730,7 +100703,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 カビゴン	잠만보	N110			GN						カビゴン	names.102707
 カビザシ	카비자시	N130	QPNVHn	Wb	GN						かびざし	names.102708
 カビチュウ	미싱노	N110			GN						カビチュウ	names.102709
-カビテの反乱	1872년 카비테 반란	N130	VGt		GN							names.102710
+カビテの反乱	카비테 반란	N130	VGt		GN							names.102710
 カビネ・コマラ	카비네 코마라	N130	QPNVHn		GN							names.102711
 カビバンバラ	카비반바라	N130	QPNVHn	Wb	GN						かびばんばら	names.102712
 カビパロ	카비파로	N110			GN						かびぱろ	names.102713
@@ -100963,7 +100936,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 カブラハバチ	카부라하바치	N110			GN						かぶらはばち	names.102944
 カブラペン	카브라펜	N110			GN						かぶらぺん	names.102945
 カブラヤオー	카부라야 오	N110			GN						カブラヤオー	names.102946
-カブラル	페드루 알바르스 카브랄	N130	QPNVHn		GN						かぶらる	names.102947
+カブラル	카브랄	N130	QPNVHn		GN						かぶらる	names.102947
 カブラル・コスタ・ウェリントン	웰링턴 카브랄 코스타	N130	QPNVHn		GN							names.102948
 カブラレス	카브랄레스	N130	QCTVPl		GN							names.102949
 カブリオレドッグ	카브리올레 도그	N110			GN						かぶりおれどっぐ	names.102950
@@ -101848,7 +101821,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 カメレオンファントマ	카멜레온 팡토마	N110			GN						かめれおんふぁんとま	names.103836
 カメレオンベレー	카멜레온 베레	N110			GN						かめれおんべれー	names.103837
 カメレオンボイジャー	카멜레온 보이저	N110			GN						かめれおんぼいじゃー	names.103838
-カメレオンボーイ	리프 대글	N130	QPNVHn		GN						かめれおんぼーい	names.103839
 カメレオンモズー	카멜레온 모즈	N110			GN						かめれおんもずー	names.103841
 カメレオン・ゾディアーツ	카멜레온 조디아츠	N110			GN						かめれおん・ぞでぃあーつ	names.103842
 カメレオン・デッドマン	카멜레온 데드맨	N110			GN						かめれおん・でっどまん	names.103843
@@ -102379,7 +102351,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 カラーひよこ	컬러 병아리	N110			GN						からーひよこ	names.104373
 カラーまつ毛	컬러 속눈썹	N110			GN						からーまつげ	names.104374
 カラーイラスト	컬러 일러스트	N110			GN						からーいらすと	names.104375
-カラーインデックス	컬러 인덱스 인터내셔널	N130	VGt		GN						からーいんでっくす	names.104376
+カラーインデックス	컬러 인덱스	N130	VGt		GN						からーいんでっくす	names.104376
 カラーウーン	알 만수르 칼라운	N130	QPNVHn		GN						からーうーん	names.104377
 カラーキーパー	컬러 키퍼	N110			GN						からーきーぱー	names.104378
 カラーギャング	컬러 갱	N110			GN						からーぎゃんぐ	names.104379
@@ -103341,7 +103313,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 カルナック	카르나크 신전	N130	QCTVPl		GN						かるなっく	names.105346
 カルナック列石	카르나크 열석	N130	QCTVPl		GN							names.105347
 カルナック神殿	카르나크 신전	N130	QCTVPl		GN							names.105348
-カルナップ	루돌프 카르나프	N130	QPNVHn		GN						かるなっぷ	names.105349
 カルナップ	카르나프	N130	QPNVHn	Wb	GN						カルナップ	names.105350
 カルナティア・セリ・アナバルド	카르나티아 세리 아나발도	N130	QPNVHn		GN						かるなてぃあ・せり・あなばるど	names.105351
 カルナプラーヴァラナ	카르나프라바라나	N110			GN						かるなぷらーゔぁらな	names.105352
@@ -103453,7 +103424,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 カルピンスキ山	카르핀스키산	N130	QCTVPl		GN							names.105458
 カルピンチョ	카피바라	N130	QPNVHn	Wb	GN						かるぴんちょ	names.105459
 カルピン県	커핑현	N130	QCTVPl		GN							names.105460
-カルフ	준비태세부대 카르후	N130	VGt		GN						かるふ	names.105461
+カルフ	카르후	N130	VGt		GN						かるふ	names.105461
 カルファ	카르파	N130	QPNVHn	Wb	GN						かるふぁ	names.105462
 カルフィン・ステングス	캘빈 스텡스	N130	QPNVHn		GN							names.105463
 カルフィン・フェルドンク	칼빈 베르동크	N130	QPNVHn		GN							names.105464
@@ -103589,7 +103560,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 カルメン・ヘルナンデス・カリエド	카르멘 에르난데스 카리에도	N130	QPNVHn		GN						かるめん・へるなんです・かりえど	names.105596
 カルメン・ヘレラ	카르멘 에레라	N130	QPNVHn		GN							names.105597
 カルメン・ベセラ	카르멘 베체라	N130	QPNVHn		GN							names.105598
-カルメン・ポロ	카르멘 폴로 프랑코	N130	QPNVHn		GN							names.105599
+カルメン・ポロ	카르멘 폴로	N130	QPNVHn		GN							names.105599
 カルメン・マイナー	카르멘 마이너	N130	QPNVHn		GN							names.105600
 カルメン・マウラ	카르멘 마우라	N130	QPNVHn		GN							names.105601
 カルメン・マキ	카르멘 마키	N130	QPNVHn		GN							names.105602
@@ -103748,7 +103719,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 カルロス・カステル	카를로스 카스텔	N130	QPNVHn		GN							names.105757
 カルロス・カストロ	카를로스 카스트로	N130	QPNVHn		GN							names.105758
 カルロス・カセダ	카를로스 카세다	N130	QPNVHn		GN							names.105759
-カルロス・カメニ	이드리스 카를로스 카메니	N130	QPNVHn		GN							names.105760
+カルロス・カメニ	카를로스 카메니	N130	QPNVHn		GN							names.105760
 カルロス・カラスコ	카를로스 카라스코	N130	QPNVHn		GN							names.105761
 カルロス・カルソリオ	카를로스 카르솔리오	N130	QPNVHn		GN							names.105762
 カルロス・カルボネロ	카를로스 카르보네로	N130	QPNVHn		GN							names.105763
@@ -105301,7 +105272,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 カンフー・パンダ: 龍の戦士たち	쿵푸 팬더: 용의 기사	N130	QWK		GN							names.107331
 カンフー・パンダシリーズ	쿵푸 팬더	N130	QWK		GN							names.107332
 カンフー・ファイティング	쿵푸 파이팅	N110			GN						かんふーふぁいてぃんぐ	names.107333
-カンフー・モンスター	쿵푸몬스터: 무림괴수전	N130	QWK		GN							names.107334
+カンフー・モンスター	쿵푸몬스터	N130	QWK		GN							names.107334
 カンフー・ヨガ	쿵푸 요가	N130	QWK		GN							names.107335
 カンフー・リー	쿵후 리	N110			GN						かんふー・りー	names.107337
 カンフー刑事	쿵후 형사	N110			GN						かんふーけいじ	names.107338
@@ -105350,7 +105321,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 カンボジアの暗黒時代	캄보디아의 암흑기	N130	QNNVPl		GN							names.107382
 カンボジアサッカー連盟	캄보디아 축구 연맹	N130	VGt		GN							names.107383
 カンボジアパビリオン	캄보디아 파빌리온	N130	QCTVPl		GN							names.107384
-カンボジア・デイリー	더 캄보디아 데일리	N130	QWK		GN							names.107385
+カンボジア・デイリー	캄보디아 데일리	N130	QWK		GN							names.107385
 カンボジア・プレミアリーグ	C리그	N130	VGt		GN							names.107386
 カンボジア人民党	캄보디아 인민당	N130	VGt		GN							names.107387
 カンボジア国立銀行	캄보디아 국립은행	N130	VGt		GN							names.107388
@@ -106175,7 +106146,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 カートヒルドン	카트힐돈	N110			GN						かーとひるどん	names.108209
 カートファイター	카트 파이터	N130	QWK		GN							names.108210
 カートマン	카트먼	N130	QPNVHn		GN						かーとまん	names.108211
-カートライダー	크레이지레이싱 카트라이더	N130	QWK		GN						カートライダー	names.108212
+カートライダー	카트라이더	N130	QWK		GN						カートライダー	names.108212
 カートライト	카트라이트	N130	QPNVHn	Wb	GN							names.108213
 カートライト・カーマイケル	카트라이트 카마이클	N130	QPNVHn		GN							names.108214
 カートランド	커틀랜드	N130	QCTVPl		GN							names.108215
@@ -106284,7 +106255,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 カードリーダー	카드 리더	N110			GN						カードリーダー	names.108318
 カードワース	커드워스	N110			GN						かーどわーす	names.108319
 カード・アドバンス	카드 어드밴스	N110			GN						カード・アドバンス	names.108320
-カード・カウンター	더 카드 카운터	N130	QWK		GN							names.108321
+カード・カウンター	카드 카운터	N130	QWK		GN							names.108321
 カード・ブレイカー	카드 브레이커	N110			GN						かーど・ぶれいかー	names.108322
 カード化	카드화	N110			GN						かーどか	names.108323
 カード封印	카드 봉인	N110			GN							names.108324
@@ -107671,7 +107642,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ガイアノーツ	가이아노츠	N130	VGt		GN						がいあのーつ	names.109711
 ガイアフォース	가이아 포스	N110			GN						がいあふぉーす	names.109712
 ガイアボルケーノ	가이아 볼케이노	N130	QWK		GN						がいあぼるけーの	names.109713
-ガイアポリス	가이아폴리스 황금매의 검	N130	QWK		GN						ガイアポリス	names.109714
+ガイアポリス	가이아폴리스	N130	QWK		GN						ガイアポリス	names.109714
 ガイアポロン	가이아 아폴론	N110			GN						がいあぽろん	names.109715
 ガイアメモリ	가이아 메모리	N110			GN						がいあめもり	names.109716
 ガイアモン	가이아몬	N130	QPNVHn	Wb	GN						がいあもん	names.109717
@@ -110023,7 +109994,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ガルシラーソ・デ・ラ・ベーガ	가르실라소 데 라 베가	N130	QPNVHn		GN							names.112078
 ガルシルド	가르실드	N130	QPNVHn	Wb	GN						がるしるど	names.112079
 ガルシルド・ベイハン	가르실드 베이한	N130	QPNVHn		GN						がるしるど・べいはん	names.112080
-ガルシン	프세볼로트 가르신	N110			GN						がるしん	names.112081
+ガルシン	가르신	N110			GN						がるしん	names.112081
 ガルシンデ・デ・カルカッソンネ	가르신데 데 카르카손네	N130	QPNVHn		GN							names.112082
 ガルジュ=レ=ゴネス	가르주레고네스	N130	QCTVPl		GN							names.112083
 ガルス	갈루스	N130	QPNVHn	Wb	GN						ガルス	names.112084
@@ -110683,7 +110654,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ガンダムサンドレオン	건담 샌드레온	N110			GN						がんだむさんどれおん	names.112746
 ガンダムサンドロック	건담 샌드록	N110			GN						ガンダムサンドロック	names.112747
 ガンダムサンドロックEW	건담 샌드록 EW	N110			GN							names.112748
-ガンダムサンドロック改	건담 샌드록 개	N110			GN							names.112749
 ガンダムサンドロック改	건담 샌드록 개	N110			GN							names.112750
 ガンダムザガン	건담 자간	N110			GN						がんだむざがん	names.112751
 ガンダムザラキエル	건담 자라키엘	N110			GN						がんだむざらきえる	names.112752
@@ -110794,7 +110764,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ガンダムヘッド	건담 헤드	N110			GN						がんだむへっど	names.112857
 ガンダムヘビーアームズ	건담 헤비암즈	N110			GN						がんだむへびーあーむず	names.112858
 ガンダムヘビーアームズ改	건담 헤비암즈 개	N110			GN							names.112859
-ガンダムヘビーアームズ改	건담 헤비암즈 개	N110			GN							names.112860
 ガンダムヘブンズソード	건담 헤븐즈 소드	N110			GN						がんだむへぶんずそーど	names.112861
 ガンダムヘリオス	건담 헬리오스	N110			GN						がんだむへりおす	names.112862
 ガンダムベルフェゴール	건담 벨페고르	N110			GN						がんだむべるふぇごーる	names.112863
@@ -110908,7 +110877,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ガンダム揚げ	건담 튀김	N110			GN							names.112972
 ガンダム新体験 -0087- グリーンダイバーズ	건담 신체험 -0087- 그린 다이버즈	N130	QWK		GN							names.112973
 ガンダム族	건담족	N110			GN						がんだむぞく	names.112974
-ガンダム武頼	기동전사 건담 무뢰	N130	QWK		GN							names.112975
+ガンダム武頼	건담 무뢰	N130	QWK		GN							names.112975
 ガンダム無双	건담 무쌍	N130	QWK		GN							names.112976
 ガンダム無双2	건담 무쌍2	N110			GN							names.112977
 ガンダム無双3	건담 무쌍 3	N110			GN							names.112978
@@ -110966,7 +110935,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ガンディ・グース	간디 구스	N130	QPNVHn		GN							names.113031
 ガンディ・ブッシュ	군디 부슈	N130	QPNVHn		GN							names.113032
 ガンディーナガル	간디나가르	N130	QCTVPl		GN							names.113033
-ガンディーニ	마르첼로 간디니	N110			GN						がんでぃーに	names.113034
+ガンディーニ	간디니	N110			GN						がんでぃーに	names.113034
 ガンディーノ	간디노	N130	QCTVPl		GN							names.113035
 ガンディーン	간딘	N110			GN						がんでぃーん	names.113036
 ガンディー高等学校	간디고등학교	N130	VGt		GN							names.113037
@@ -111321,7 +111290,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ガーシュウィン	거슈윈	N110			GN						がーしゅうぃん	names.113394
 ガージ	가지	N130	QPNVHn	Wb	GN							names.113395
 ガージャール朝	카자르 왕조	N130	VGt		GN							names.113396
-ガージー	가지 1세	N130	QPNVHn		GN						がーじー	names.113397
+ガージー	가지	N130	QPNVHn		GN						がーじー	names.113397
 ガース	가스	N130	QPNVHn	Wb	GN						ガース	names.113398
 ガースナー	가스너	N130	QPNVHn	Wb	GN						がーすなー	names.113399
 ガース・ウィリアムズ	가스 윌리엄스	N130	QPNVHn		GN							names.113400
@@ -112662,7 +112631,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 キティ・クライヴ	키티 클라이브	N130	QPNVHn		GN							names.114764
 キティ・ジェノヴィーズ	키티 제노비스 사건	N130	QPNVHn		GN							names.114765
 キティ・ジョーンズ	키티 존스	N130	QPNVHn		GN						きてぃ・じょーんず	names.114766
-キティ・スペンサー	레이디 키티 스펜서	N130	QPNVHn		GN							names.114767
+キティ・スペンサー	키티 스펜서	N130	QPNVHn		GN							names.114767
 キティ・チャン	장위치	N110			GN						きてぃ・ちゃん	names.114768
 キティ・デュカキス	키티 두카키스	N130	QPNVHn		GN							names.114769
 キティ・フィルム	키티필름	N130	VGt		GN						キティ・フィルム	names.114770
@@ -114972,7 +114941,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 キム・ワンソン	김완선	N130	QPNVHn	Wb	GN							names.117083
 キム・ワンチョル	김완철	N130	QPNVHn	Wb	GN						きむ・わんちょる	names.117084
 キム・ワンヨン	김왕용	N130	QPNVHn	Wb	GN							names.117085
-キム兄	기무라 유이치	N130	QPNVHn		GN							names.117086
 キム司令	김 사령관	N130	QPNVHn		GN						きむしれいかん	names.117087
 キム薬局の娘たち	김약국의 딸들	N130	QWK		GN							names.117089
 キム館長 対 キム館長 対 キム館長	김관장 대 김관장 대 김관장	N130	QWK		GN							names.117090
@@ -115218,7 +115186,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 キャサリン・ラ・ナサ	캐서린 라나사	N130	QPNVHn		GN							names.117330
 キャサリン・リッチ	캐서린 리치	N130	QPNVHn		GN						きゃさりん・りっち	names.117331
 キャサリン・リントン	캐서린 린턴	N130	QPNVHn		GN							names.117332
-キャサリン・リー	캐서린 리 리드	N130	QPNVHn		GN							names.117333
+キャサリン・リー	캐서린 리	N130	QPNVHn		GN							names.117333
 キャサリン・リー・スコット	캐서린 리 스콧	N130	QPNVHn		GN							names.117334
 キャサリン・リー・ベイツ	캐서린 리 베이츠	N130	QPNVHn		GN							names.117335
 キャサリン・ルース	캐서린 루스	N130	QPNVHn		GN						きゃさりん・るーす	names.117336
@@ -116339,7 +116307,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 キャロライナ・ヘレラ	카롤리나 에레라	N130	QPNVHn		GN							names.118477
 キャロライナ・ラバッサ	캐롤리나 레바사	N130	QPNVHn		GN							names.118478
 キャロライナ・リーパー	캐롤라이나 리퍼	N130	QPNVHn		GN						きゃろらいな りーぱー	names.118479
-キャロライン	수지	N130	QPNVHn	Wb	GN							names.118480
+キャロライン	캐롤라인	N130	QPNVHn	Wb	GN							names.118480
 キャロライン	캐롤라인	N110			GN						キャロライン	names.118481
 キャロライン・C・フィルモア	캐럴라인 C. 필모어	N130	QPNVHn		GN							names.118482
 キャロライン・アーロン	캐럴라인 에런	N130	QPNVHn		GN							names.118483
@@ -117269,8 +117237,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 キュリロスとメトディオス	치릴로와 메토디오	N130	VGt		GN							names.119412
 キュリ・ティータム	퀼리 테탐	N130	QPNVHn		GN							names.119413
 キュリー	퀴리	N110			GN						キュリー	names.119414
-キュリー博物館	마리아 스크워도프스카 퀴리 박물관	N130	VGt		GN							names.119415
-キュリー夫人	마리 퀴리	N110			GN						まりー きゅりー	names.119416
+キュリー博物館	퀴리 박물관	N130	VGt		GN							names.119415
 キュリー夫妻	퀴리 부부	N130	VGt		GN							names.119417
 キュリー研究所	퀴리 연구소	N130	VGt		GN							names.119418
 キュルウ星人	큐루우 성인	N110			GN						きゅるうせいじん	names.119419
@@ -117454,8 +117421,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 キユーピー	큐피	N110			GN						きゆーぴー	names.119603
 キユーピー3分クッキング	큐피 3분 쿠킹	N110			GN							names.119604
 キョアーオ	쿄아오	N110			GN						きょあーお	names.119605
-キョウ	카미세 쿄우	N130	QPNVHn		GN						きょう	names.119606
-キョウ	독수	N130	QPNVHn	Wb	GN						キョウ	names.119607
+キョウ	쿄	N130	QPNVHn		GN						きょう	names.119606
 キョウ=エスニナ	쿄우 에스니나	N130	QPNVHn		GN						きょう えすにな	names.119608
 キョウエイギア	쿄에이 기어	N130	QPNVHn		GN						きょうえいぎあ	names.119609
 キョウエイプロミス	쿄에이 프로미스	N110			GN						きょうえいぷろみす	names.119610
@@ -118762,7 +118728,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 キングスカースウェル	킹스케즈웰	N130	QCTVPl		GN							names.120933
 キングスクラウン	킹스 크라운	N110			GN						きんぐすくらうん	names.120934
 キングスクロス	킹스크로스	N130	QPNVHn	Wb	GN						きんぐすくろす	names.120935
-キングスクロス駅	런던 킹스 크로스역	N130	QCTVPl		GN							names.120936
+キングスクロス駅	킹스 크로스역	N130	QCTVPl		GN							names.120936
 キングスグレイブ	킹스글레이브	N110			GN						きんぐすぐれいぶ	names.120937
 キングスグレイブ ファイナルファンタジー XV	킹스글레이브 파이널 판타지 XV	N130	QWK		GN							names.120938
 キングスグレイブ ファイナルファンタジーXV	킹스글레이브: 파이널 판타지 XV	N130	QWK		GN							names.120939
@@ -118820,9 +118786,9 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 キングス・カレッジ	킹스 칼리지	N130	QCTVPl		GN							names.120993
 キングス・カレッジ・ロンドン	킹스 칼리지 런던	N130	VGt		GN							names.120994
 キングス・カングワ	킹스 캉과	N130	QPNVHn		GN							names.120995
-キングス・クロス	시드니 킹스 크로스	N130	QCTVPl		GN							names.120996
+キングス・クロス	킹스 크로스	N130	QCTVPl		GN							names.120996
 キングス・クロス・セント・パンクラス駅	킹스크로스 세인트 판크라스	N130	QCTVPl		GN							names.120997
-キングス・クロス駅	런던 킹스 크로스역	N130	QCTVPl		GN							names.120998
+キングス・クロス駅	킹스 크로스역	N130	QCTVPl		GN							names.120998
 キングス・チャペル	킹스 채플	N130	QCTVPl		GN							names.120999
 キングス・チャペル墓地	킹스 채플 묘지	N130	QCTVPl		GN							names.121000
 キングス・ナイト	킹스 나이트	N130	QPNVHn		GN						きんぐす・ないと	names.121001
@@ -121362,7 +121328,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ギリザメス	기리자메스	N110			GN						ぎりざめす	names.123560
 ギリシア	그리스	N110			GN						ぎりしあ	names.123561
 ギリシア史	헬레니카	N130	QWK		GN							names.123562
-ギリシア哲学	고대 그리스 철학	N130	QWK		GN							names.123563
+ギリシア哲学	그리스 철학	N130	QWK		GN							names.123563
 ギリシア国立図書館	그리스 국립도서관	N130	VGt		GN							names.123564
 ギリシア多神教復興運動	그리스교	N130	VGt		GN							names.123565
 ギリシア悲劇	그리스의 세 여신	N130	QWK		GN							names.123566
@@ -122642,7 +122608,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 クウェート国際空港	쿠웨이트 국제공항	N130	QCTVPl		GN							names.124858
 クウェート大学	쿠웨이트 대학교	N130	VGt		GN							names.124859
 クウェート市	쿠웨이트 시	N130	QCTVPl		GN							names.124860
-クウェート石油	쿠웨이트 석유 회사	N130	VGt		GN							names.124861
+クウェート石油	쿠웨이트 석유	N130	VGt		GN							names.124861
 クウェート石油公社	쿠웨이트 국영석유공사	N130	VGt		GN							names.124862
 クウェート航空	쿠웨이트 항공	N130	VGt		GN							names.124863
 クウェート証券取引所	쿠웨이트 증권거래소	N130	VGt		GN							names.124864
@@ -122658,7 +122624,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 クウカ	쿠우카	N130	QPNVHn	Wb	GN						くうか	names.124874
 クウカイ	쿠우카이	N110			GN						くうかい	names.124875
 クウカ・ノワール	쿠우카 느와르	N110			GN						くうか・のわーる	names.124876
-クウガ	가면라이더 쿠우가	N130	QPNVHn		GN						くうが	names.124877
+クウガ	쿠우가	N130	QPNVHn		GN						くうが	names.124877
 クウガ20周年	쿠우가 20주년	N110			GN							names.124878
 クウガの世界	쿠우가의 세계	N110			GN							names.124879
 クウガアーマー	쿠우가 아머	N110			GN						くうがあーまー	names.124880
@@ -123814,7 +123780,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 クノ真季子	쿠노 마키코	N130	QPNVHn		GN							names.126039
 クハ600形電車	쿠하 600형 전동차	N110			GN							names.126040
 クハラカズユキ	쿠하라 카즈유키	N130	QPNVHn		GN						くはらかずゆき	names.126041
-クハルスキー	레셰크 쿠하르스키	N130	QPNVHn		GN						くはるすきー	names.126042
+クハルスキー	쿠하르스키	N130	QPNVHn		GN						くはるすきー	names.126042
 クバタン	쿠바탕	N130	QCTVPl		GN							names.126043
 クバッキ	쿠밧키	N130	QPNVHn	Wb	GN						くばっき	names.126044
 クバトベク・ボロノフ	쿠밧베크 보로노프	N130	QPNVHn		GN							names.126045
@@ -127111,7 +127077,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 クリストファー・ショワーマン	크리스토퍼 쇼 만	N130	QPNVHn		GN							names.129364
 クリストファー・シーバー	크리스토퍼 시버	N130	QPNVHn		GN							names.129365
 クリストファー・シーン	크리스토퍼 숀	N130	QPNVHn		GN							names.129366
-クリストファー・ジェイムズ	제5대 노스본 남작 크리스토퍼 제임스	N130	QPNVHn		GN							names.129367
+クリストファー・ジェイムズ	크리스토퍼 제임스	N130	QPNVHn		GN							names.129367
 クリストファー・ジャコット	크리스토퍼 제이컷	N130	QPNVHn		GN							names.129368
 クリストファー・ジャッジ	크리스토퍼 저지	N130	QPNVHn		GN							names.129369
 クリストファー・ジョージ	크리스토퍼 조지	N130	QPNVHn		GN							names.129370
@@ -128292,7 +128258,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 クリムゾン・ヴァイパー	크림슨 바이퍼	N130	QPNVHn		GN						くりむぞん・ゔぁいぱー	names.130564
 クリムゾン先生	크림슨 선생	N110			GN						くりむぞんせんせい	names.130565
 クリムゾン妖魔大戦	크림슨 요마대전	N130	QWK		GN							names.130566
-クリムト	구스타프 클림트	N130	QPNVHn		GN						くりむと	names.130567
 クリムト	클림트	N130	QPNVHn	Wb	GN						クリムト	names.130568
 クリムトの夜	클림트의 밤	N130	VGt		GN							names.130569
 クリムトゥ山	클리무투산	N130	QCTVPl		GN							names.130570
@@ -128387,7 +128352,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 クリントン・スピルスベリー	클린턴 스필스버리	N130	QPNVHn		GN							names.130659
 クリントン・デイヴィソン	클린턴 조지프 데이비슨	N130	QPNVHn		GN							names.130660
 クリントン・ハート・メリアム	클린턴 하트 메리엄	N130	QPNVHn		GN							names.130661
-クリントン・ボディ・カウント	클린턴 보디 카운트 음모론	N130	QWK		GN							names.130662
+クリントン・ボディ・カウント	클린턴 보디 카운트	N130	QWK		GN							names.130662
 クリントン・ポーティス	클린턴 포티스	N130	QPNVHn		GN							names.130663
 クリントン・マタ	클린통 마타	N130	QPNVHn		GN							names.130664
 クリントン・モリソン	클린턴 모리슨	N130	QPNVHn		GN							names.130665
@@ -128496,7 +128461,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 クリーブ・チャールズ	클라이브 찰스	N130	QPNVHn		GN							names.130768
 クリーブ兄貴	클리브 형님	N110			GN							names.130769
 クリープ	크리프	N110			GN						クリープ	names.130770
-クリープス	나이트 크리프스	N130	QWK		GN							names.130774
+クリープス	크리프스	N130	QWK		GN							names.130774
 クリープハイプ	크리프하이프	N130	VGt		GN						くりーぷはいぷ	names.130775
 クリーマ	크리마	N130	QPNVHn	Wb	GN						くりーま	names.130776
 クリーミー	크리미	N110			GN						くりーみー	names.130777
@@ -128941,7 +128906,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 クルーゼ・ディ・サルーム	크루제 디 사룸	N130	QPNVHn		GN						くるーぜ・でぃ・さるーむ	names.131225
 クルーゼ・ディ・サルーム	크루제 디 살룸	N130	QPNVHn		GN						クルーゼ・ディ・サルーム	names.131226
 クルーソックス	크루 삭스	N110			GN						くるーそっくす	names.131227
-クルーゾー警部	자크 클루조	N110			GN							names.131228
 クルーテオ	클루테오	N130	QPNVHn	Wb	GN						くるーてお	names.131229
 クルーディル	클루디르	N130	QPNVHn	Wb	GN						くるーでぃる	names.131230
 クルート	쿠루트	N130	QPNVHn	Wb	GN						くるーと	names.131231
@@ -130169,7 +130133,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 クロスアーマーモード	크로스 아머 모드	N110			GN						くろすあーまーもーど	names.132462
 クロスウィザード	크로스 위저드	N110			GN						くろすうぃざーど	names.132463
 クロスウェル・ネス・リビュゲート	크로스웰 네스 리뷰게이트	N130	QPNVHn		GN						くろすうぇる・ねす・りびゅげーと	names.132464
-クロスウォーズ	디지몬 크로스워즈	N130	QWK		GN						クロスウォーズ	names.132465
+クロスウォーズ	크로스워즈	N130	QWK		GN						クロスウォーズ	names.132465
 クロスウォーズ デジモンミニ	크로스워즈 디지몬 미니	N130	QWK		GN						くろすうぉーず でじもんみに	names.132466
 クロスウォーリア	크로스 워리어	N110			GN						くろすうぉーりあ	names.132467
 クロスエア	크로스 에어	N130	VGt		GN							names.132468
@@ -130325,7 +130289,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 クロス・スイッチ	크로스 스위치	N130	QPNVHn		GN						くろす・すいっち	names.132621
 クロス・テアトル	크로스 테아트르	N130	QWK		GN						くろす・てあとる	names.132622
 クロス・バーレスク	크로스 버레스크	N110			GN						くろす ばーれすく	names.132623
-クロス・ファイヤー	13구역: 크로스 파이어	N130	QWK		GN							names.132624
+クロス・ファイヤー	크로스 파이어	N130	QWK		GN							names.132624
 クロス・ボンバー	크로스 봄버	N110			GN						くろす・ぼんばー	names.132625
 クロス・ポーター	크로스 포터	N130	QPNVHn		GN						くろす・ぽーたー	names.132626
 クロス・マネジ	크로스 매니지	N130	QWK		GN						くろす・まねじ	names.132627
@@ -130956,7 +130920,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 クローナハ	크로나흐	N130	QCTVPl		GN							names.133266
 クローナハ郡	크로나흐군	N130	QCTVPl		GN							names.133267
 クローニン	크로닌	N130	QPNVHn	Wb	GN							names.133268
-クローネ	크라운	N130	QPNVHn	Wb	GN						くろーね	names.133269
 クローネ	크로네	N130	QPNVHn	Wb	GN						クローネ	names.133270
 クローネン	크로넨	N130	QPNVHn	Wb	GN						くろーねん	names.133271
 クローネンチーム	크로넨 팀	N130	VGt		GN						くろーねんちーむ	names.133272
@@ -132412,7 +132375,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 グッドウィルハンティング	굿 윌 헌팅	N130	QWK		GN							names.134736
 グッドウィル・ツワリチニ・カベクズル	굿윌 즈웰리티니 카베쿠줄루	N130	QPNVHn		GN							names.134737
 グッドウィン	굿윈	N130	QPNVHn	Wb	GN							names.134738
-グッドウッド	굿우드 플랜트	N130	QCTVPl		GN							names.134739
+グッドウッド	굿우드	N130	QCTVPl		GN							names.134739
 グッドウッドカップ	굿우드 컵	N110			GN						ぐっどうっどかっぷ	names.134740
 グッドエンディング	GE 굿 엔딩	N130	QWK		GN						ぐっどえんでぃんぐ	names.134741
 グッドエンド	굿 엔드	N110			GN						グッドエンド	names.134742
@@ -132464,7 +132427,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 グッドラック・サイゴン	머나먼 정글	N130	QWK		GN							names.134790
 グッドラック・ジョナサン	굿럭 조너선	N130	QPNVHn		GN							names.134791
 グッドラック・チャーリー	찰리야 부탁해	N130	QWK		GN						グッドラック・チャーリー	names.134792
-グッドリッチ	굿리치 코퍼레이션	N130	VGt		GN							names.134793
+グッドリッチ	굿리치	N130	VGt		GN							names.134793
 グッドルッキングホース	굿 루킹 호스	N110			GN						ぐっどるっきんぐほーす	names.134794
 グッドルム・シグルツソン	구토름 시구르손	N130	QPNVHn		GN							names.134795
 グッドロイド	굿로이드	N130	VGt		GN						ぐっどろいど	names.134796
@@ -132694,7 +132657,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 グマーウィン	구마르윈	N130	QCTVPl		GN							names.135030
 グマ県	피산현	N130	QCTVPl		GN							names.135031
 グマ鎮	피샨	N130	QCTVPl		GN							names.135032
-グミ	금미	N130	QPNVHn	Wb	GN						グミ	names.135033
 グミとタルト	구미와 타르트	N130	QPNVHn		GN						ぐみとたると	names.135034
 グミザード	구미자드	N130	QPNVHn	Wb	GN						ぐみざーど	names.135035
 グミナ=グラスレッド	구미나 글라스레드	N130	QPNVHn		GN						ぐみな ぐらすれっど	names.135036
@@ -133665,7 +133627,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 グランブルーファンタジー ヴァーサス -ライジング-	그랑블루 판타지 버서스: 라이징	N130	QWK		GN							names.136010
 グランブルーファンタジー・ジ・アニメーション	그랑블루 판타지 디 애니메이션	N130	QWK		GN						ぐらんぶるーふぁんたじー・じ・あにめーしょん	names.136011
 グランプリ	그랑프리	N110			GN						グランプリ	names.136012
-グランプリシリーズ	ISU 피겨스케이팅 그랑프리	N130	QCTVPl		GN						ぐらんぷりしりーず	names.136013
+グランプリシリーズ	그랑프리 시리즈	N130	QCTVPl		GN						ぐらんぷりしりーず	names.136013
 グランプリファイナル	그랑프리 파이널	N130	QCTVPl		GN						ぐらんぷりふぁいなる	names.136014
 グランプリボス	그랑프리 보스	N130	QPNVHn		GN						ぐらんぷりぼす	names.136015
 グランプリンセス	그랑프린세스	N110			GN						ぐらんぷりんせす	names.136016
@@ -133988,7 +133950,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 グリッドマン	그리드맨	N130	QPNVHn	Wb	GN						ぐりっどまん	names.136336
 グリッドマン ユニバース	그리드맨 유니버스	N130	QWK		GN							names.136337
 グリッドマンII	그리드맨 II	N130	QWK		GN							names.136338
-グリッドマンの下半身担当	타카라다 릿카	N130	QPNVHn		GN							names.136339
 グリッドマンキャリバー	그리드맨 캘리버	N110			GN						ぐりっどまんきゃりばー	names.136340
 グリッドマンシグマ	그리드맨 시그마	N110			GN						ぐりっどまんしぐま	names.136341
 グリッドマンシリーズ	그리드맨 시리즈	N130	QWK		GN						ぐりっどまんしりーず	names.136342
@@ -134104,7 +134065,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 グリプスコウ市	그립스코우시	N130	VGt		GN							names.136452
 グリプス戦役	그리프스 전역	N110			GN							names.136453
 グリプトテリウム	글립토테리움	N110			GN						ぐりぷとてりうむ	names.136454
-グリペン	사브 JAS 39 그리펜	N130	QPNVHn		GN						ぐりぺん	names.136455
+グリペン	그리펜	N130	QPNVHn		GN						ぐりぺん	names.136455
 グリホン	그리폰	N110			GN						ぐりほん	names.136456
 グリボエードフ運河	그리보예도프 운하	N130	QCTVPl		GN							names.136457
 グリポサウルス	그리포사우루스	N110			GN						ぐりぽさうるす	names.136458
@@ -134569,7 +134530,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 グリーンフィールド	그린필드	N130	QCTVPl		GN							names.136920
 グリーンフェザー	그린페더	N110			GN						ぐりーんふぇざー	names.136921
 グリーンフレーム	그린 프레임	N110			GN						ぐりーんふれーむ	names.136922
-グリーンブック	흑인 운전자 그린 북	N130	QWK		GN						グリーンブック	names.136923
+グリーンブック	그린 북	N130	QWK		GN						グリーンブック	names.136923
 グリーンブライア郡	그린브리어군	N130	QCTVPl		GN							names.136924
 グリーンブラット	그린블랫	N130	QPNVHn	Wb	GN						ぐりーんぶらっと	names.136925
 グリーンブラッド	그린 블러드	N130	QPNVHn		GN						ぐりーんぶらっど	names.136926
@@ -135072,7 +135033,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 グレイズ・フレーム	그레이즈 프레임	N110			GN						ぐれいず・ふれーむ	names.137428
 グレイズ改	그레이즈 개	N110			GN							names.137429
 グレイズ改弐	그레이즈 개2	N110			GN							names.137430
-グレイセス	테일즈 오브 그레이세스	N130	QWK		GN						グレイセス	names.137431
+グレイセス	그레이세스	N130	QWK		GN						グレイセス	names.137431
 グレイソン	그레이슨	N130	QCTVPl		GN							names.137432
 グレイソン・アレン	그레이슨 앨런	N130	QPNVHn		GN							names.137433
 グレイソン・ガルシア・ジ・オリヴェイラ	글레이송 가르시아 지 올리베이라	N130	QPNVHn		GN							names.137434
@@ -135405,7 +135366,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 グレスフォード	그레스포드	N130	QCTVPl		GN							names.137762
 グレスマン	그레스만	N130	QPNVHn	Wb	GN							names.137763
 グレゼゴルツ・ボジュコビァク	그제고시 보이츠코비아크	N130	QPNVHn		GN							names.137764
-グレタ	마담 싸이코	N130	QPNVHn		GN						ぐれた	names.137765
 グレタ	그레타	N130	QPNVHn	Wb	GN						グレタ	names.137766
 グレタ ひとりぼっちの挑戦	그레타 툰베리	N130	QWK		GN							names.137767
 グレタル・ステインソン	그레타르 스테인손	N130	QPNVHn		GN							names.137768
@@ -136480,7 +136440,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 グローバル・イノベーション・インデックス	세계 혁신 지수	N130	QWK		GN							names.138853
 グローバル・ウィットネス	글로벌 위트니스	N130	VGt		GN							names.138854
 グローバル・グリーン成長研究所	글로벌녹색성장연구소	N130	VGt		GN							names.138855
-グローバル・サウス	국제 남부 성공회 교회 연합	N130	VGt		GN							names.138856
+グローバル・サウス	글로벌 사우스	N130	VGt		GN							names.138856
 グローバル・サプライ・システムズ	글로벌 서플라이 시스템스	N130	VGt		GN							names.138857
 グローバル・ペイメンツ	글로벌페이먼츠	N130	VGt		GN							names.138858
 グローバル・ボイス・オンライン	글로벌 보이스 온라인	N130	VGt		GN							names.138859
@@ -137957,7 +137917,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ケネットスクエア	케넷 스퀘어	N130	QCTVPl		GN							names.140338
 ケネット・アンデション	케네트 안데르손	N130	QPNVHn		GN							names.140339
 ケネディ	케네디	N130	QPNVHn	Wb	GN							names.140340
-ケネディスクール	하버드 케네디 스쿨	N130	VGt		GN						けねでぃすくーる	names.140341
+ケネディスクール	케네디 스쿨	N130	VGt		GN						けねでぃすくーる	names.140341
 ケネディ・ゴス	케네디 고스	N130	QPNVHn		GN							names.140342
 ケネディ・サマーズ	케네디 섬머스	N130	QPNVHn		GN							names.140343
 ケネディ・マッキニー	케네디 매키니	N130	QPNVHn		GN							names.140344
@@ -140080,7 +140040,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ゲオルク・バーゼリッツ	게오르크 바젤리츠	N130	QPNVHn		GN							names.142473
 ゲオルク・パツデルスキー	게오르크 파츠데르스키	N130	QPNVHn		GN							names.142474
 ゲオルク・ビューヒナー	게오르크 뷔흐너	N130	QPNVHn		GN							names.142475
-ゲオルク・ファウスト	요한 게오르크 파우스트	N130	QPNVHn		GN							names.142476
+ゲオルク・ファウスト	게오르크 파우스트	N130	QPNVHn		GN							names.142476
 ゲオルク・フィリップ・テレマン	게오르크 필리프 텔레만	N130	QPNVHn		GN							names.142477
 ゲオルク・フォルスター	게오르크 포르스터	N130	QPNVHn		GN							names.142478
 ゲオルク・フォン・キュヒラー	게오르크 폰 퀴흘러	N130	QPNVHn		GN							names.142479
@@ -140287,7 +140247,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ゲジヒト	게지히트	N130	QPNVHn	Wb	GN						げじひと	names.142680
 ゲジャワイ	게쟈와이	N130	QCTVPl		GN							names.142681
 ゲジーネ・レッチュ	게지네 뢰치	N130	QPNVHn		GN							names.142682
-ゲジ公園	탁심 게지 공원	N130	QCTVPl		GN							names.142683
+ゲジ公園	게지 공원	N130	QCTVPl		GN							names.142683
 ゲスぬい	게스누이	N110			GN						げすぬい	names.142684
 ゲスの極み乙女	게스노키와미오토메	N130	VGt		GN							names.142685
 ゲスゆ	게스유	N110			GN						げすゆ	names.142686
@@ -140378,7 +140338,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ゲッターキリク	게타 키리크	N130	QPNVHn		GN						げったーきりく	names.142772
 ゲッタークイーン	게타 퀸	N130	QPNVHn		GN						げったーくいーん	names.142773
 ゲッターザウルス	게터자우르스	N130	QPNVHn	Wb	GN						げったーざうるす	names.142774
-ゲッターズ飯田	이이다 노부타카	N130	QPNVHn		GN							names.142775
+ゲッターズ飯田	겟타즈 이이다	N130	QPNVHn		GN							names.142775
 ゲッタータラク	게타 타라크	N130	QPNVHn		GN						げったーたらく	names.142776
 ゲッターチェンジ	겟타 체인지	N130	QPNVHn		GN						げったーちぇんじ	names.142777
 ゲッターチーム	겟타 팀	N130	QPNVHn		GN						げったーちーむ	names.142778
@@ -141537,7 +141497,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 コアラプロトバイスタンプ	코알라 프로토 바이스탬프	N110			GN						こあらぷろとばいすたんぷ	names.143943
 コアラボーイコッキィ	코알라 보이 코키	N130	QWK		GN						こあらぼーいこっきぃ	names.143944
 コアランダー	코어 랜더	N130	VGt		GN						こあらんだー	names.143945
-コアランド	반프레스토	N130	VGt		GN						コアランド	names.143946
+コアランド	코아란드	N130	VGt		GN						コアランド	names.143946
 コアラ・デッドマン	코알라 데드맨	N110			GN						こあら・でっどまん	names.143947
 コアラーズ	코아라즈	N130	QCTVPl		GN							names.143948
 コアラ絵日記	코알라 그림일기	N130	QWK		GN							names.143949
@@ -141878,7 +141838,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 コクワモン	코쿠와몬	N110			GN						こくわもん	names.144287
 コクーン	코쿤	N130	QPNVHn	Wb	GN						こくーん	names.144288
 コクーン2/遥かなる地球	코쿤 2	N130	QWK		GN							names.144289
-コクーンタワー	모드 학원 코쿤 타워	N110			GN						こくーんたわー	names.144290
+コクーンタワー	코쿤 타워	N110			GN						こくーんたわー	names.144290
 コクーンメイデン	코쿤 메이든	N110			GN						こくーんめいでん	names.144291
 コクーン・ビートルズ	코쿤 비틀즈	N110			GN						こくーん・びーとるず	names.144292
 コク味	깊은 맛	N110			GN							names.144293
@@ -141886,7 +141846,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 コグ=マウ	코그모	N130	QPNVHn	Wb	GN							names.144295
 コグスワース	콕스워스	N130	QPNVHn	Wb	GN						コグスワース	names.144296
 コグニザント	카그너전트	N130	VGt		GN							names.144297
-コグネックス	코그넥스 코퍼레이션	N130	VGt		GN						こぐねっくす	names.144298
+コグネックス	코그넥스	N130	VGt		GN						こぐねっくす	names.144298
 コグノス	코그노스	N130	VGt		GN							names.144299
 コグマスカイブルー	코구마 스카이블루	N110			GN						こぐますかいぶるー	names.144300
 コグマン	코그맨	N130	QPNVHn	Wb	GN						こぐまん	names.144301
@@ -142288,7 +142248,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 コスティー	코스티	N130	QCTVPl		GN							names.144702
 コステイロ	코스테이로	N110			GN						こすていろ	names.144703
 コステッシー	코스티세이	N130	QCTVPl		GN							names.144704
-コステル	코스텔 지방 자치제	N130	QCTVPl		GN						コステル	names.144705
+コステル	코스텔	N130	QCTVPl		GN						コステル	names.144705
 コステル・パンティリモン	코스텔 판틸리몬	N130	QPNVHn		GN							names.144706
 コステレツキー	코스텔레츠키	N130	QPNVHn	Wb	GN						こすてれつきー	names.144707
 コステロ	코스텔로	N130	QPNVHn	Wb	GN							names.144708
@@ -142698,7 +142658,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 コッコロママ	콧코로	N130	QPNVHn	Wb	GN							names.145114
 コッコ・ルピア	콧코 루피아	N130	QPNVHn		GN						こっこ・るぴあ	names.145115
 コッコ・ルピコ	코코 루피코	N130	QPNVHn		GN						こっこ・るぴこ	names.145116
-コッシー	코시지 후부키	N130	QPNVHn		GN						こっしー	names.145117
+コッシー	콧시	N130	QPNVHn		GN						こっしー	names.145117
 コッシーではない	콧시데하나이	N110			GN						こっしーではない	names.145118
 コッシ県	코시현	N130	QCTVPl		GN							names.145119
 コッセこういち	코세 코이치	N130	QPNVHn		GN						こっせこういち	names.145120
@@ -143301,7 +143261,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 コビー・スマルダーズ	코비 스멀더스	N130	QPNVHn		GN							names.145725
 コビー・ベル	코비 벨	N130	QPNVHn		GN							names.145726
 コビー・メイヌー	코비 메이누	N130	QPNVHn		GN							names.145727
-コビー似の小日山	원피스: 코비 닮은 코비야마	N130	QPNVHn		GN							names.145728
+コビー似の小日山	코비 닮은 코비야마	N130	QPNVHn		GN							names.145728
 コビー大佐	코비	N130	QPNVHn	Wb	GN							names.145729
 コビー曹長	코비	N130	QPNVHn	Wb	GN							names.145730
 コピア	코피아	N130	QPNVHn	Wb	GN						こぴあ	names.145731
@@ -143627,7 +143587,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 コマンドー藤原	코만도 후지와라	N130	QPNVHn		GN						こまんどー ふじわら	names.146054
 コマンド投げ	커맨드 잡기	N110			GN							names.146056
 コマンド表	커맨드 표	N110			GN							names.146057
-コマンド部隊	델타 특공대	N130	VGt		GN							names.146058
 コマンマン	코망만	N110			GN						こまんまん	names.146059
 コマ・ペドローザ	코마 페드로사	N130	QCTVPl		GN							names.146060
 コマーさる	코마사루	N130	QPNVHn	Wb	GN						こまーさる	names.146061
@@ -143887,7 +143846,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 コメディー広場	코메디 광장	N130	QCTVPl		GN							names.146320
 コメディ小説	코미디 소설	N130	QWK		GN							names.146321
 コメディ漫画	코미디 만화	N130	QWK		GN							names.146322
-コメニウス	요한 아모스 코메니우스	N130	QPNVHn		GN						こめにうす	names.146323
+コメニウス	코메니우스	N130	QPNVHn		GN						こめにうす	names.146323
 コメラニアン	코메라니안	N130	QPNVHn	Wb	GN						こめらにあん	names.146324
 コメリ	코메리	N110			GN						こめり	names.146325
 コメリカ・パーク	코메리카 파크	N110			GN						こめりか ぱーく	names.146326
@@ -143966,7 +143925,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 コモンウェルス戦争墓地委員会データベース	연합군인묘지위원회 데이터베이스	N130	QWK		GN							names.146400
 コモンウェルス駅	커먼웰스역	N130	QCTVPl		GN							names.146402
 コモンジャリ県	코몽자리현	N130	QCTVPl		GN							names.146403
-コモンズ	오브 코몬즈	N130	QWK		GN							names.146404
+コモンズ	코몬즈	N130	QWK		GN							names.146404
 コモンズ-A	코먼즈-A	N130	QCTVPl		GN							names.146405
 コモンズ-B	코먼즈-B	N130	QCTVPl		GN							names.146406
 コモンズ-D	코먼즈-D	N130	QCTVPl		GN							names.146407
@@ -146369,7 +146328,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 コーエン兄弟	코엔 형제	N130	QPNVHn		GN							names.148837
 コーエン計画	코헨 계획	N130	QWK		GN							names.148838
 コーエー	코에이	N130	VGt		GN						コーエー	names.148839
-コーエーテクモ	코에이 테크모 게임즈	N130	VGt		GN						こーえーてくも	names.148840
 コーエーテクモ	코에이 테크모	N130	VGt		GN						コーエーテクモ	names.148841
 コーエーテクモウェーブ	코에이 테크모 웨이브	N130	VGt		GN						こーえーてくもうぇーぶ	names.148842
 コーエーテクモゲームス	코에이 테크모 게임즈	N130	VGt		GN						コーエーテクモゲームス	names.148843
@@ -146566,7 +146524,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 コートジボワールの国旗	코트디부아르의 국기	N130	QWK		GN							names.149036
 コートジボワールの国章	코트디부아르의 국장	N130	QWK		GN							names.149037
 コートジボワール・プレミア・ディビジョン	리그 1	N130	VGt		GN							names.149038
-コートジボワール民主党	코트디부아르 민주당 - 아프리카 민주연합	N130	VGt		GN							names.149039
+コートジボワール民主党	코트디부아르 민주당	N130	VGt		GN							names.149039
 コートダジュール	코트다쥐르	N110			GN						コートダジュール	names.149040
 コートダブリス	코트 다브리스	N110			GN						こーとだぶりす	names.149041
 コートチェンジ	코트체인지	N110			GN						こーとちぇんじ	names.149042
@@ -148154,7 +148112,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ゴボウ	우엉	N110			GN						ゴボウ	names.150663
 ゴボファイ	고보파이	N130	QWK		GN						ごぼふぁい	names.150664
 ゴマさま	고마 님	N110			GN						ごまさま	names.150665
-ゴマキ	고토 마키	N110			GN						ごまき	names.150666
+ゴマキ	고마키	N110			GN						ごまき	names.150666
 ゴマス	고마스	N130	QPNVHn	Wb	GN						ごます	names.150667
 ゴマスケ	고마스케	N110			GN						ごますけ	names.150668
 ゴマゾウ	코코리	N130	QPNVHn	Wb	GN						ごまぞう	names.150669
@@ -149213,7 +149171,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ゴーストフォース	고스트포스	N130	QWK		GN						ゴーストフォース	names.151729
 ゴーストフォーム	고스트 폼	N110			GN						ごーすとふぉーむ	names.151730
 ゴーストブーストフォーム	고스트 부스트 폼	N110			GN						ごーすとぶーすとふぉーむ	names.151732
-ゴーストプリンセス	페로나	N130	QPNVHn	Wb	GN							names.151733
 ゴーストホスピタル	고스트 호스피탈	N130	QWK		GN						ごーすとほすぴたる	names.151734
 ゴーストママ捜査線	고스트 마마 수사선	N130	QWK		GN							names.151735
 ゴーストミク	고스트 미쿠	N110			GN						ごーすとみく	names.151736
@@ -149383,7 +149340,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ゴードン・ストラカン	고든 스트라컨	N130	QPNVHn		GN							names.151913
 ゴードン・タロック	고든 털럭	N130	QPNVHn		GN							names.151914
 ゴードン・ダグラス	고든 더글러스	N130	QPNVHn		GN							names.151915
-ゴードン・チャイルド	비어 고든 차일드	N130	QPNVHn		GN							names.151916
+ゴードン・チャイルド	고든 차일드	N130	QPNVHn		GN							names.151916
 ゴードン・チャン	고든 찬	N130	QPNVHn		GN						ごーどん・ちゃん	names.151917
 ゴードン・トゥートゥーシス	고든 투투시스	N130	QPNVHn		GN							names.151918
 ゴードン・トムソン	고든 톰슨	N130	QPNVHn		GN							names.151919
@@ -150386,7 +150343,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 サイバネティック・フュージョン・サポート	사이버네틱 퓨전 서포트	N130	QPNVHn		GN						さいばねてぃっく・ふゅーじょん・さぽーと	names.152934
 サイバネティック・ホライゾン	사이버네틱 호라이즌	N130	QPNVHn		GN						さいばねてぃっく・ほらいぞん	names.152935
 サイバネティック・レボリューション	사이버네틱 레볼루션	N130	QPNVHn		GN						さいばねてぃっく・れぼりゅーしょん	names.152936
-サイババ	사티야 사이 바바	N110			GN						さいばば	names.152937
+サイババ	사이 바바	N110			GN						さいばば	names.152937
 サイバリアン	사이바리안	N110			GN						さいばりあん	names.152938
 サイバリオン	사이바리온	N130	QWK		GN						さいばりおん	names.152939
 サイバロイド	사이바로이드	N130	QPNVHn	Wb	GN						さいばろいど	names.152940
@@ -150455,7 +150412,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 サイバーパンクデッドボーイ	사이버펑크 데드보이	N130	QWK		GN						さいばーぱんくでっどぼーい	names.153006
 サイバーパンク未来騎士	사이버펑크 미래기사	N130	QPNVHn		GN							names.153007
 サイバーフェミニズム	사이버 여성주의	N130	VGt		GN							names.153008
-サイバーフォーミュラ	신세기 사이버 포뮬러	N130	QWK		GN						サイバーフォーミュラ	names.153009
+サイバーフォーミュラ	사이버 포뮬러	N130	QWK		GN						サイバーフォーミュラ	names.153009
 サイバーブルー	사이버 블루	N110			GN						さいばーぶるー	names.153010
 サイバーボッツ	사이버보츠: 풀메탈 매드니스	N130	QWK		GN						サイバーボッツ	names.153011
 サイバーポッド	사이버 포드	N130	QPNVHn		GN						さいばーぽっど	names.153012
@@ -152613,7 +152570,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 サッポロビール株式会社	삿포로 맥주	N130	VGt		GN							names.155201
 サッポロファクトリー	삿포로 팩토리	N130	VGt		GN							names.155202
 サッポロポテト	삿포로 포테이토	N110			GN						さっぽろぽてと	names.155203
-サッポロ一番	산요식품	N130	VGt		GN							names.155204
+サッポロ一番	삿포로 이치방	N130	VGt		GN							names.155204
 サッポー	사포	N130	QPNVHn	Wb	GN							names.155205
 サッラ	살라	N130	QCTVPl		GN							names.155206
 サッルスティアーノ	살루스티아노	N130	QCTVPl		GN							names.155207
@@ -153096,7 +153053,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 サバイバルプロジェクト	서바이벌 프로젝트	N130	QWK		GN							names.155687
 サバイバルホラー	서바이벌 호러	N130	QWK		GN						サバイバルホラー	names.155688
 サバイバルモード	서바이벌 모드	N110			GN						さばいばるもーど	names.155689
-サバイバル・アイランド	쓰리: 서바이벌 아일랜드	N130	QWK		GN							names.155690
+サバイバル・アイランド	서바이벌 아일랜드	N130	QWK		GN							names.155690
 サバイバル・インターナショナル	서바이벌 인터내셔널	N130	VGt		GN							names.155691
 サバイバル・オブ・ザ・デッド	서바이벌 오브 더 데드	N130	QWK		GN							names.155692
 サバイバル・ガンマン	서바이벌 건맨	N110			GN						さばいばる・がんまん	names.155694
@@ -154185,7 +154142,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 サムスングループ	삼성	N130	VGt		GN							names.156804
 サムスンスポル	삼순스포르	N130	VGt		GN							names.156805
 サムスンソウル病院	삼성서울병원	N130	VGt		GN							names.156806
-サムスンタウン	서초 삼성타운	N130	QCTVPl		GN						さむすんたうん	names.156807
+サムスンタウン	삼성타운	N130	QCTVPl		GN						さむすんたうん	names.156807
 サムスンタワーパレス	삼성 타워팰리스	N130	QCTVPl		GN							names.156808
 サムスンディスプレイ	삼성디스플레이	N130	VGt		GN							names.156809
 サムスンバイオロジクス	삼성바이오로직스	N130	VGt		GN							names.156810
@@ -154747,7 +154704,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 サラカ・サンタンジェ	사라카 산탄젤로	N130	QPNVHn		GN						サラカ・サンタンジェ	names.157378
 サラガ	사라가	N130	QCTVPl		GN						さらが	names.157379
 サラキア	살라키아	N110			GN						サラキア	names.157380
-サラキア	살라키아	N110			GN						サラキア	names.157381
 サラキアビス	살라키아비스	N130	QPNVHn	Wb	GN						さらきあびす	names.157382
 サラキチ	사라키치	N130	QPNVHn	Wb	GN						さらきち	names.157383
 サラキチ	깨비깨비	N130	QPNVHn	Wb	GN						サラキチ	names.157384
@@ -156610,7 +156566,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 サンダーガイスト	썬더가이스트	N130	QPNVHn	Wb	GN						さんだーがいすと	names.159262
 サンダーガゼル	썬더 가젤	N110			GN						さんだーがぜる	names.159263
 サンダーガンダム	썬더 건담	N110			GN						さんだーがんだむ	names.159264
-サンダーガー	순더가르	N130	QCTVPl		GN							names.159265
 サンダーキャッツ	썬더캣	N110			GN						さんだーきゃっつ	names.159266
 サンダーキャット	선더캣	N130	QPNVHn	Wb	GN							names.159267
 サンダーキラー	썬더 킬러	N110			GN						さんだーきらー	names.159268
@@ -156734,7 +156689,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 サンダー大王	썬더 대왕	N130	QWK		GN							names.159387
 サンダー杉山	산다스기야마	N130	QPNVHn	Wb	GN						さんだーすぎやま	names.159388
 サンダー龍子	선더 류코	N110			GN						さんだーりゅうこ	names.159389
-サンダ対ガイラ	프랑켄슈타인의 괴물: 산다 대 가이라	N130	QWK		GN							names.159390
+サンダ対ガイラ	산다 대 가이라	N130	QWK		GN							names.159390
 サンチ	산치	N130	QCTVPl		GN							names.159391
 サンチェス	산체스	N130	QPNVHn	Wb	GN							names.159392
 サンチェス	산체스	N110			GN						サンチェス	names.159393
@@ -158160,7 +158115,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 サーカスチャーリー	서커스 찰리	N130	QWK		GN						サーカスチャーリー	names.160823
 サーカスマン	서커스맨	N130	QPNVHn	Wb	GN						さーかすまん	names.160824
 サーカス・オブ・ブックス	서커스 오브 북스	N130	QWK		GN							names.160825
-サーカス・サーカス	서커스 서커스 라스베이거스	N130	VGt		GN							names.160826
+サーカス・サーカス	서커스 서커스	N130	VGt		GN							names.160826
 サーカス・ボーイ	서커스 소년	N130	QWK		GN							names.160827
 サーカス・モンスター	서커스 몬스터	N130	QWK		GN						さーかす・もんすたー	names.160828
 サーカス小屋の芸人たち 処置なし	서커스단의 예술가들	N130	QWK		GN							names.160829
@@ -159987,7 +159942,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ザ・ギーライ	더 기라이	N110			GN						ざ・ぎーらい	names.162676
 ザ・クィブラー	더 퀴블러	N130	QPNVHn		GN						ざ・くぃぶらー	names.162677
 ザ・クイズショウ	더 퀴즈 쇼	N110			GN						ざ・くいずしょう	names.162678
-ザ・クォーター	더 쿼터, 앵귈라	N130	QCTVPl		GN							names.162679
+ザ・クォーター	더 쿼터	N130	QCTVPl		GN							names.162679
 ザ・クライマー	더 클라이머	N110			GN						ざ・くらいまー	names.162680
 ザ・クラウン	더 크라운	N130	QWK		GN							names.162681
 ザ・クラッシュ	더 클래시	N130	VGt		GN							names.162683
@@ -160241,7 +160196,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ザ・テラー	더 테러	N130	QWK		GN							names.162960
 ザ・テラー 極北の恐怖	테러호의 악몽	N130	QWK		GN							names.162961
 ザ・テレビジョン	더 텔레비전	N110			GN						ざ・てれびじょん	names.162962
-ザ・テロリスト	램페이지: 더 테러리스트	N130	QWK		GN							names.162963
+ザ・テロリスト	더 테러리스트	N130	QWK		GN							names.162963
 ザ・テンプターズ	더 템터즈	N130	VGt		GN							names.162964
 ザ・ディザスター・アーティスト	더 디제스터 아티스트	N130	QWK		GN							names.162965
 ザ・ディスカバリー	더 디스커버리	N130	QWK		GN							names.162966
@@ -160696,7 +160651,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ザ・レディオ・デプト	라디오 디파트먼트	N130	VGt		GN							names.163474
 ザ・レノックス・ホテル	더 레녹스 호텔	N130	VGt		GN							names.163475
 ザ・レモン・ツイッグス	더 레몬 트위그스	N130	VGt		GN							names.163476
-ザ・レンタル	더 렌탈: 소리없는 감시자	N130	QWK		GN							names.163477
+ザ・レンタル	더 렌탈	N130	QWK		GN							names.163477
 ザ・レヴ	더 레브	N130	QPNVHn		GN							names.163478
 ザ・レヴォリューション	더 레볼루션	N130	VGt		GN							names.163479
 ザ・レーク	더 레이크	N110			GN						ざ・れーく	names.163480
@@ -161097,7 +161052,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 シェイプシスター	셰이프 시스터	N130	QPNVHn		GN						しぇいぷしすたー	names.163884
 シェイプシフター	셰이프시프터	N110			GN						しぇいぷしふたー	names.163885
 シェイプボクシング	셰이프 복싱	N110			GN						しぇいぷぼくしんぐ	names.163886
-シェイプ・オブ・ウォーター	셰이프 오브 워터: 사랑의 모양	N130	QWK		GN						しぇいぷ・おぶ・うぉーたー	names.163887
+シェイプ・オブ・ウォーター	셰이프 오브 워터	N130	QWK		GN						しぇいぷ・おぶ・うぉーたー	names.163887
 シェイプ・スナッチ	셰이프 스내처	N130	QPNVHn		GN						しぇいぷ・すなっち	names.163888
 シェイボン・テイラー	샤본 테일러	N130	QPNVHn		GN							names.163889
 シェイマス	셰이머스	N130	QPNVHn	Wb	GN							names.163890
@@ -162899,7 +162854,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 シチュエーションCD	시추에이션 CD	N130	QWK		GN							names.165701
 シチュエーションパズル	상황 퍼즐	N130	QWK		GN							names.165702
 シチュエーションボイス	시추에이션 보이스	N110			GN						しちゅえーしょんぼいす	names.165703
-シチュエーションルーム	백악관 상황실	N130	QCTVPl		GN						しちゅえーしょんるーむ	names.165704
 シチュエーション・コメディ	시트콤	N130	QWK		GN							names.165705
 シチュエーション台本	시추에이션 대본	N110			GN							names.165706
 シチュキンスカヤ駅	슈킨스카야역	N130	QCTVPl		GN							names.165707
@@ -163120,7 +163074,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 シティ・オン・ファイア	시티 온 파이어	N130	QWK		GN							names.165932
 シティ・オープン	워싱턴 DC 오픈	N130	VGt		GN							names.165933
 シティ・グラウンド	시티 그라운드	N130	QCTVPl		GN							names.165934
-シティ・サークル	시드니 시티 서클	N130	QCTVPl		GN							names.165935
+シティ・サークル	시티 서클	N130	QCTVPl		GN							names.165935
 シティ・スリッカーズ	굿바이 뉴욕 굿모닝 내 사랑	N130	QWK		GN							names.165936
 シティ・スリッカーズ2/黄金伝説を追え	굿바이 뉴욕 굿모닝 내 사랑 2 - 황금을 찾아라	N130	QWK		GN							names.165937
 シティ・センター	시티센터	N130	QCTVPl		GN							names.165938
@@ -164829,7 +164783,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 シャッフルクイズ	셔플 퀴즈	N110			GN						しゃっふるくいず	names.167658
 シャッフルダンス	셔플 댄스	N110			GN						しゃっふるだんす	names.167659
 シャッフルファイト	셔플 파이트	N130	QWK		GN						しゃっふるふぁいと	names.167660
-シャッフルユニット	헬로! 프로젝트 셔플 유닛	N130	VGt		GN						シャッフルユニット	names.167661
+シャッフルユニット	셔플 유닛	N130	VGt		GN						シャッフルユニット	names.167661
 シャッフルロマンス	셔플 로맨스	N130	QPNVHn		GN						しゃっふるろまんす	names.167662
 シャッフル・キングス	셔플 킹스	N110			GN						しゃっふる・きんぐす	names.167663
 シャッフル・クラブ	셔플 클럽	N110			GN						しゃっふる・くらぶ	names.167664
@@ -165637,7 +165591,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 シャルルマーニュ伝説	샤를마뉴 전설	N110			GN							names.168474
 シャルルロワ	샤를루아	N130	QCTVPl		GN							names.168475
 シャルルロワSC	R. 샤를루아 SC	N130	VGt		GN							names.168476
-シャルルロワ空港	브뤼셀 남 샤를루아 공항	N130	QCTVPl		GN							names.168477
+シャルルロワ空港	샤를루아 공항	N130	QCTVPl		GN							names.168477
 シャルルロワ電気製造工場	아틀리에 드 컨스트럭션 일렉트리크 드 샤를루아	N130	VGt		GN							names.168478
 シャルルヴィル	샤를빌메지에르	N130	QPNVHn	Wb	GN						しゃるるゔぃる	names.168479
 シャルル・アズナヴール	샤를 아즈나부르	N130	QPNVHn		GN							names.168480
@@ -165986,13 +165940,12 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 シャワールーム	샤워룸	N110			GN						しゃわーるーむ	names.168823
 シャワー効果	샤워 효과	N110			GN							names.168824
 シャワー室	샤워실	N110			GN							names.168825
-シャン	해조	N130	QPNVHn	Wb	GN						シャン	names.168826
+シャン	샨	N130	QPNVHn	Wb	GN						シャン	names.168826
 シャン=シュル=マルヌ	샹쉬르마른	N130	QCTVPl		GN							names.168827
 シャンカ	샨카	N130	QPNVHn	Wb	GN						しゃんか	names.168828
 シャンカラ	샹카라	N130	QPNVHn	Wb	GN							names.168829
 シャンカルダヤール・シャルマー	샹카르 다얄 샤르마	N130	QPNVHn		GN							names.168830
 シャンギロンゴ	샹기롱고	N110			GN						しゃんぎろんご	names.168831
-シャンク	패트릭	N130	QPNVHn	Wb	GN						シャンク	names.168832
 シャンクス	샹크스	N130	QPNVHn	Wb	GN						シャンクス	names.168833
 シャンクスべあ	샹크스 베어	N130	QPNVHn		GN						しゃんくすべあ	names.168834
 シャンクスヴィル	섕크스빌	N130	QCTVPl		GN							names.168835
@@ -166192,7 +166145,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 シャークカッター	샤크 커터	N110			GN						しゃーくかったー	names.169033
 シャークキック	샤크 킥	N130	QWK		GN						しゃーくきっく	names.169034
 シャークギル	샤크 길 5-60FB	N110			GN						しゃーくぎる	names.169035
-シャークス	나탈 샤크스	N130	VGt		GN						しゃーくす	names.169036
+シャークス	샤크스	N130	VGt		GN						しゃーくす	names.169036
 シャークセイザー	샤크 세이저	N110			GN						しゃーくせいざー	names.169037
 シャークトパス	샤크토퍼스	N130	QWK		GN						しゃーくとぱす	names.169038
 シャークトロン	샤크티콘	N110			GN						しゃーくとろん	names.169039
@@ -167981,7 +167934,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ショットアバドライザー	쇼트 아바도라이저	N110			GN						しょっとあばどらいざー	names.170835
 ショットウェル	샷웰	N130	QCTVPl		GN							names.170836
 ショットウォーカー	샷 워커	N110			GN						しょっとうぉーかー	names.170837
-ショットオーバー	샷오버 강	N130	QCTVPl		GN							names.170838
+ショットオーバー	샷오버	N130	QCTVPl		GN							names.170838
 ショットガン	산탄총	N110			GN						ショットガン	names.170839
 ショットガンシャッフル	샷건 셔플	N110			GN						しょっとがんしゃっふる	names.170840
 ショットガン・ウェディング	샷건 웨딩	N130	QWK		GN							names.170841
@@ -168700,7 +168653,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 シリンダリ	시린다리	N130	QPNVHn	Wb	GN						しりんだり	names.171563
 シリンダー	실린더	N110			GN						シリンダー	names.171564
 シリンダーブリッジ	실린더브리지	N110			GN						しりんだーぶりっじ	names.171565
-シリントーン	마하 짜끄리 시린톤	N130	QPNVHn		GN						しりんとーん	names.171566
+シリントーン	시린톤	N130	QPNVHn		GN						しりんとーん	names.171566
 シリントーン郡	시린톤군	N130	QCTVPl		GN							names.171567
 シリンドリア	실린드리아	N130	QPNVHn	Wb	GN						しりんどりあ	names.171568
 シリンホト市	시린하오터시	N130	QCTVPl		GN							names.171569
@@ -168874,7 +168827,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 シルクロードステークス	실크로드 스테이크스	N110			GN						しるくろーどすてーくす	names.171738
 シルクロード基金	실크로드 기금	N130	VGt		GN							names.171739
 シルクロード少年ユート	실크로드 소년 유트	N130	QWK		GN							names.171740
-シルクワーム	실크웜 미사일	N130	QWK		GN						しるくわーむ	names.171741
+シルクワーム	실크웜	N130	QWK		GN						しるくわーむ	names.171741
 シルク・アンバーウッド	실크 앰버우드	N130	QPNVHn		GN						しるく・あんばーうっど	names.171742
 シルク・ソニック	실크 소닉	N130	VGt		GN							names.171743
 シルク・ドゥ・ソレイユ	태양의 서커스	N110			GN						しるくどぅそれいゆ	names.171744
@@ -169086,7 +169039,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 シルバー海賊連合	실버 해적연합	N130	QPNVHn		GN							names.171953
 シルバー王女	실버 공주	N130	QPNVHn		GN						しるばーおうじょ	names.171954
 シルバー王妃	실버 왕비	N130	QPNVHn		GN						しるばーおうひ	names.171955
-シルバー船長	롱 존 실버	N130	QPNVHn		GN							names.171956
+シルバー船長	실버 선장	N130	QPNVHn		GN							names.171956
 シルバ島	실바섬	N130	QCTVPl		GN							names.171957
 シルパ・シェティ	실파 셰티	N130	QPNVHn		GN							names.171958
 シルパ・シュクラ	실파 슈클라	N130	QPNVHn		GN							names.171959
@@ -169736,7 +169689,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 シンクロー	신크로	N110			GN						しんくろー	names.172608
 シンクローン・リゾネーター	싱크론 리조네이터	N130	QPNVHn		GN						しんくろーん・りぞねーたー	names.172609
 シンクロ召喚	싱크로 소환	N130	QPNVHn		GN							names.172610
-シンクロ姉妹	수중 발레 3인방	N130	QPNVHn		GN							names.172611
 シンクロ次元	싱크로 차원	N130	QPNVHn		GN						しんくろじげん	names.172612
 シンクロ率400%	싱크로율 400%	N110			GN							names.172613
 シンクロ率∞	싱크로율 ∞	N110			GN							names.172614
@@ -170016,7 +169968,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 シンデレラガールズ劇場	아이돌마스터 신데렐라 걸즈 극장	N110			GN							names.172898
 シンデレラガールズ劇場	신데렐라 걸즈 극장	N110			GN							names.172899
 シンデレラガール総選挙	신데렐라 걸 총선거	N110			GN							names.172900
-シンデレラグレイ	우마무스메 신데렐라 그레이	N130	QWK		GN						シンデレラグレイ	names.172901
+シンデレラグレイ	신데렐라 그레이	N130	QWK		GN						シンデレラグレイ	names.172901
 シンデレラグレイ賞	신데렐라 그레이 상	N110			GN							names.172902
 シンデレラケージ	신데렐라 케이지	N110			GN						しんでれらけーじ	names.172903
 シンデレラゲーム	신데렐라 게임	N130	QWK		GN							names.172904
@@ -170027,7 +169979,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 シンデレラストーリー3:ワンス・アポン・ア・ソング	신데렐라 스토리: 원스 어폰 어 송	N130	QWK		GN							names.172909
 シンデレラデート	신데렐라 데이트	N130	QWK		GN							names.172910
 シンデレラドリーム	신데렐라 드림	N130	VGt		GN						しんでれらどりーむ	names.172911
-シンデレラナイン	8월의 신데렐라 나인	N130	QWK		GN						シンデレラナイン	names.172912
+シンデレラナイン	신데렐라 나인	N130	QWK		GN						シンデレラナイン	names.172912
 シンデレラバスト	신데렐라 버스트	N110			GN						しんでれらばすと	names.172913
 シンデレラバンド	신데렐라 밴드	N130	VGt		GN						しんでれらばんど	names.172914
 シンデレラファンタジー	신데렐라 판타지	N110			GN						しんでれらふぁんたじー	names.172915
@@ -171056,7 +171008,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 シーボルト記念館	시보루토 기념관	N130	VGt		GN							names.173964
 シーボーズ	시보즈	N130	QPNVHn	Wb	GN						しーぼーず	names.173965
 シーボーン	시본	N110			GN						しーぼーん	names.173966
-シーマ	아 시마	N130	QPNVHn		GN						シーマ	names.173967
+シーマ	시마	N130	QPNVHn		GN						シーマ	names.173967
 シーマイクロ	씨마이크로	N130	VGt		GN							names.173968
 シーマス・イーガン	셰이머스 이건	N130	QPNVHn		GN							names.173969
 シーマス・デイヴィー=フィッツパトリック	시머스 데이비 피츠패트릭	N130	QPNVHn		GN							names.173970
@@ -174194,7 +174146,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジェリー・バマン	게리 바만	N130	QPNVHn		GN							names.177125
 ジェリー・パラシオス	헤리 팔라시오스	N130	QPNVHn		GN							names.177126
 ジェリー・パリス	제리 패리스	N130	QPNVHn		GN							names.177127
-ジェリー・パーク	제리 파크 스타디움	N130	QCTVPl		GN							names.177128
+ジェリー・パーク	제리 파크	N130	QCTVPl		GN							names.177128
 ジェリー・パーネル	제리 푸어넬	N130	QPNVHn		GN							names.177129
 ジェリー・ピンクニー	제리 핑크니	N130	QPNVHn		GN							names.177130
 ジェリー・ファルエル	제리 폴웰	N130	QPNVHn		GN							names.177131
@@ -175089,8 +175041,8 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジェームズ・ジーンズ	제임스 호프우드 진스	N130	QPNVHn		GN							names.178023
 ジェームズ・スカリン	제임스 스컬린	N130	QPNVHn		GN							names.178024
 ジェームズ・スキーヴリング・スミス	제임스 스키브링 스미스	N130	QPNVHn		GN							names.178025
-ジェームズ・スコット	제1대 몬머스 공작 제임스 스콧	N130	QPNVHn		GN							names.178026
-ジェームズ・スタンリー	제7대 더비 백작 제임스 스탠리	N130	QPNVHn		GN							names.178027
+ジェームズ・スコット	제임스 스콧	N130	QPNVHn		GN							names.178026
+ジェームズ・スタンリー	제임스 스탠리	N130	QPNVHn		GN							names.178027
 ジェームズ・スタークス	제임스 스타크스	N130	QPNVHn		GN							names.178028
 ジェームズ・スターリング	제임스 스털링	N130	QPNVHn		GN							names.178029
 ジェームズ・スチュアート	제임스 스튜어트	N130	QPNVHn		GN						ジェームズ・スチュアート	names.178030
@@ -175491,7 +175443,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジェーン・クラコウスキー	제인 크러카우스키	N130	QPNVHn		GN							names.178425
 ジェーン・クレイマー	제인 크레이머	N130	QPNVHn		GN							names.178426
 ジェーン・グドール	제인 구달	N130	QPNVHn		GN							names.178427
-ジェーン・グランヴィル	배스 백작부인 제인 그랜빌	N130	QPNVHn		GN							names.178428
+ジェーン・グランヴィル	제인 그랜빌	N130	QPNVHn		GN							names.178428
 ジェーン・グリア	제인 그리어	N130	QPNVHn		GN							names.178429
 ジェーン・グレイ	레이디 제인 그레이	N110			GN						じぇーん・ぐれい	names.178430
 ジェーン・ケネディ	제인 케네디	N130	QPNVHn		GN							names.178431
@@ -175504,7 +175456,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジェーン・シーモア	제인 시모어	N130	QPNVHn		GN							names.178438
 ジェーン・ジュディス・ジョスリン	제인 주디스 조슬린	N130	QPNVHn		GN						じぇーん・じゅでぃす・じょすりん	names.178439
 ジェーン・スタンフォード	제인 스탠퍼드	N130	QPNVHn		GN							names.178440
-ジェーン・ステュアート	갤러웨이 백작부인 제인 스튜어트	N130	QPNVHn		GN							names.178441
+ジェーン・ステュアート	제인 스튜어트	N130	QPNVHn		GN							names.178441
 ジェーン・ストライクス	제인 스트라이크스	N130	QPNVHn		GN						じぇーん・すとらいくす	names.178442
 ジェーン・スマイリー	제인 스마일리	N130	QPNVHn		GN							names.178443
 ジェーン・ダーウェル	제인 다웰	N130	QPNVHn		GN							names.178444
@@ -176663,7 +176615,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジモダ	지모다	N130	QPNVHn	Wb	GN						じもだ	names.179604
 ジモチ	지모치	N130	QPNVHn	Wb	GN						じもち	names.179605
 ジモトがジャパン	지모토가 재팬	N130	QWK		GN						じもとがじゃぱん	names.179606
-ジモン	사이먼	N130	VGt		GN						じもん	names.179607
+ジモン	지몬	N130	QPNVHn		GN						じもん	names.179607
 ジモン・ロルフェス	지몬 롤페스	N130	QPNVHn		GN							names.179608
 ジモーネ・ラウデール	지모네 라우더	N130	QPNVHn		GN							names.179609
 ジャずにゃん	쟈즈냥	N130	QPNVHn	Wb	GN						じゃずにゃん	names.179610
@@ -176742,7 +176694,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジャイアント・メサイア	자이언트 메시아	N130	QPNVHn		GN						じゃいあんと・めさいあ	names.179685
 ジャイアント・レックス	자이언트 렉스	N130	QPNVHn		GN						じゃいあんと・れっくす	names.179686
 ジャイアント・ロボ	자이언트 로보	N130	QWK		GN						じゃいあんと・ろぼ	names.179687
-ジャイアント白田	시로타 노부유키	N130	QPNVHn		GN							names.179688
+ジャイアント白田	자이언트 시로타	N130	QPNVHn		GN							names.179688
 ジャイアント芹沢博士	자이언트 세리자와 박사	N110			GN							names.179689
 ジャイアント馬場	자이언트 바바	N130	QPNVHn		GN							names.179690
 ジャイアンパンチ	자이언 펀치	N130	QPNVHn		GN						じゃいあんぱんち	names.179691
@@ -177841,7 +177793,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジャック・グリーソン	잭 글리슨	N130	QPNVHn		GN							names.180796
 ジャック・グリーリッシュ	잭 그릴리쉬	N130	QPNVHn		GN							names.180797
 ジャック・グリーンウェル	잭 그린웰	N130	QPNVHn		GN							names.180798
-ジャック・ケイド	잭 케이드 반란	N130	QPNVHn		GN							names.180799
+ジャック・ケイド	잭 케이드	N130	QPNVHn		GN							names.180799
 ジャック・ケシー	잭 케시	N130	QPNVHn		GN							names.180800
 ジャック・ケッチャム	잭 케첨	N130	QPNVHn		GN						ジャック・ケッチャム	names.180801
 ジャック・ケリー	잭 켈리	N130	QPNVHn		GN							names.180802
@@ -179624,7 +179576,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジャングル・シャッフル	정글히어로	N130	QWK		GN							names.182587
 ジャングル・ジョージ	조지 오브 정글	N130	QWK		GN							names.182589
 ジャングル・ジョージ2	조지 오브 정글 2	N130	QWK		GN							names.182590
-ジャングル・バンチ	정글 번치: 더 무비	N130	QWK		GN							names.182591
+ジャングル・バンチ	정글 번치	N130	QWK		GN							names.182591
 ジャングル・フィーバー	정글 피버	N130	QWK		GN							names.182592
 ジャングル・ブック	정글북	N130	QWK		GN						ジャングル・ブック	names.182593
 ジャングル・ブック2	정글북 2	N130	QWK		GN							names.182594
@@ -179765,7 +179717,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジャンヌ・ダーク	잔 다르크	N130	QWK		GN							names.182731
 ジャンヌ・デュ・バリー 国王最期の愛人	잔 뒤 바리	N130	QWK		GN							names.182732
 ジャンヌ・デヴルー	잔 데브뢰	N130	QPNVHn		GN							names.182733
-ジャンヌ・デヴルーの時祷書	프랑스 여왕 잔 데브뢰의 시도서	N130	QWK		GN							names.182734
+ジャンヌ・デヴルーの時祷書	잔 데브뢰의 시도서	N130	QWK		GN							names.182734
 ジャンヌ・デ・ハヴェスケルケ	제안네 데 하베스케르케	N130	QPNVHn		GN							names.182735
 ジャンヌ・デ・パシ	제안네 데 파키	N130	QPNVHn		GN							names.182736
 ジャンヌ・ドアルドレス	제안네 다르드레스	N130	QPNVHn		GN							names.182737
@@ -179812,7 +179764,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジャンバード	점버드	N110			GN						じゃんばーど	names.182778
 ジャンバール	장바르	N130	QPNVHn	Wb	GN						じゃんばーる	names.182779
 ジャンバール	잠발	N130	QPNVHn	Wb	GN						ジャンバール	names.182780
-ジャンバ博士	잠바 쥬키 바바	N130	QPNVHn		GN							names.182781
 ジャンパイア	잔파이어	N110			GN						じゃんぱいあ	names.182782
 ジャンパオロ・カルーゾ	잠파올로 카루소	N130	QPNVHn		GN							names.182783
 ジャンパオロ・ダラーラ	잠파올로 달라라	N130	QPNVHn		GN							names.182784
@@ -184048,7 +183999,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジョブケミー	잡 케미	N110			GN						じょぶけみー	names.187034
 ジョブコリア	잡코리아	N130	VGt		GN							names.187035
 ジョブス	조브스	N130	QPNVHn	Wb	GN						じょぶす	names.187036
-ジョブズ	스티브 잡스	N130	QPNVHn		GN						じょぶず	names.187037
+ジョブズ	잡스	N130	QPNVHn		GN						じょぶず	names.187037
 ジョブチューン	잡툰	N110			GN						じょぶちゅーん	names.187038
 ジョブチューン アノ職業のヒミツぶっちゃけます!	잡툰 ～그 직업의 비밀을 털어놓습니다!	N130	QWK		GN							names.187039
 ジョブネル・モイーズ	조브넬 모이즈	N130	QPNVHn		GN							names.187040
@@ -184807,7 +184758,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジョン・ウィリアムズ・ウォーカー	존 윌리엄스 워커	N130	QPNVHn		GN							names.187796
 ジョン・ウィリアム・ウォーターハウス	존 윌리엄 워터하우스	N130	QPNVHn		GN							names.187797
 ジョン・ウィリアム・ゴッドワード	존 윌리엄 고드워드	N130	QPNVHn		GN							names.187798
-ジョン・ウィリアム・ストラット	존 윌리엄 스트럿 레일리	N130	QPNVHn		GN							names.187799
+ジョン・ウィリアム・ストラット	존 윌리엄 스트럿	N130	QPNVHn		GN							names.187799
 ジョン・ウィリアム・バージェス	존 버지스	N130	QPNVHn		GN							names.187800
 ジョン・ウィリアム・マーシャル	존 W. 마셜	N130	QPNVHn		GN							names.187801
 ジョン・ウィリス・エリス	존 윌리스 엘리스	N130	QPNVHn		GN							names.187802
@@ -185254,7 +185205,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジョン・シュワルツウェルダー	존 스워츠웰더	N130	QPNVHn		GN							names.188243
 ジョン・シュワルツマン	존 슈워츠먼	N130	QPNVHn		GN							names.188244
 ジョン・シュースター	존 슈스터	N130	QPNVHn		GN							names.188245
-ジョン・シルバー	롱 존 실버	N130	QPNVHn		GN						ジョン・シルバー	names.188246
+ジョン・シルバー	존 실버	N130	QPNVHn		GN						ジョン・シルバー	names.188246
 ジョン・シンガー・サージェント	존 싱어 사전트	N130	QPNVHn		GN							names.188247
 ジョン・シングルトン	존 싱글턴	N130	QPNVHn		GN							names.188248
 ジョン・シングルトン・コプリー	존 싱글턴 코플리	N130	QPNVHn		GN							names.188249
@@ -185417,7 +185368,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジョン・チャドウィック	존 채드윅	N130	QPNVHn		GN							names.188406
 ジョン・チャンソン	정찬성	N130	QPNVHn	Wb	GN							names.188407
 ジョン・チャーチ	존 H. 처치	N130	QPNVHn		GN							names.188408
-ジョン・チャーチル	제1대 말버러 공작 존 처칠	N130	QPNVHn		GN							names.188409
+ジョン・チャーチル	존 처칠	N130	QPNVHn		GN							names.188409
 ジョン・チャールズ	존 찰스	N130	QPNVHn		GN							names.188410
 ジョン・チャールズ・フィールズ	존 찰스 필즈	N130	QPNVHn		GN							names.188411
 ジョン・チュー	존 추	N130	QPNVHn		GN							names.188412
@@ -185570,7 +185521,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジョン・ニルソン・ブラウト	존 닐손 브라우트	N130	QPNVHn		GN							names.188559
 ジョン・ニルソン・ホールド・エルスヴァエル	존 닐손 하아르드 에르스배르	N130	QPNVHn		GN							names.188560
 ジョン・ニーリー・ケネディ	존 케네디	N130	QPNVHn		GN							names.188561
-ジョン・ニール	에드워드 존 닐	N130	QPNVHn		GN							names.188562
+ジョン・ニール	존 닐	N130	QPNVHn		GN							names.188562
 ジョン・ヌグギ	존 응구기	N130	QPNVHn		GN							names.188563
 ジョン・ネイスン	존 네이던	N130	QPNVHn		GN							names.188564
 ジョン・ネイピア	존 네이피어	N130	QPNVHn		GN							names.188565
@@ -185975,7 +185926,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジョン・ペンドルトン・ケネディ	존 P. 케네디	N130	QPNVHn		GN							names.188964
 ジョン・ペンバートン	존 펨버턴	N130	QPNVHn		GN							names.188965
 ジョン・ペンローズ	존 펜로즈	N130	QPNVHn		GN							names.188966
-ジョン・ホ	허찬수	N130	QPNVHn	Wb	GN							names.188967
 ジョン・ホイットギフト	존 휘트기프트	N130	QPNVHn		GN							names.188968
 ジョン・ホイットマン	존 휘트먼	N130	QPNVHn		GN							names.188969
 ジョン・ホイト	존 호이트	N130	QPNVHn		GN							names.188970
@@ -186122,7 +186072,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジョン・マーシャル・ストーン	존 마셜 스톤	N130	QPNVHn		GN							names.189112
 ジョン・マーシャル・スレイトン	존 M. 슬레이턴	N130	QPNVHn		GN							names.189113
 ジョン・マーシャル・ハーラン2世	존 마셜 할런 2세	N130	QPNVHn		GN							names.189114
-ジョン・マーシャル高等学校	로스 앤젤레스 존 마셜 고등학교	N130	VGt		GN							names.189115
+ジョン・マーシャル高等学校	존 마셜 고등학교	N130	VGt		GN							names.189115
 ジョン・マーストン	존 마스턴	N130	QPNVHn		GN							names.189116
 ジョン・マーティン	존 마틴	N130	QPNVHn		GN						じょん まーてぃん	names.189117
 ジョン・マーティン・ポイヤー	존 마틴 포이어	N130	QPNVHn		GN							names.189118
@@ -186904,7 +186854,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジョージ・カービー	조지 커비	N110			GN						じょーじ・かーびー	names.189897
 ジョージ・カーリン	조지 칼린	N130	QPNVHn		GN							names.189898
 ジョージ・カール	조지 칼	N130	QPNVHn		GN							names.189899
-ジョージ・ガブリエル・ストークス	제1대 스토크스 준남작 조지 가브리엘 스토크스	N130	QPNVHn		GN							names.189900
+ジョージ・ガブリエル・ストークス	조지 가브리엘 스토크스	N130	QPNVHn		GN							names.189900
 ジョージ・ガモフ	조지 가모프	N130	QPNVHn		GN							names.189901
 ジョージ・ガーシュウィン	조지 거슈윈	N130	QPNVHn		GN							names.189902
 ジョージ・ガービン	조지 거빈	N130	QPNVHn		GN							names.189903
@@ -186967,7 +186917,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジョージ・コールマン	조지 콜먼	N130	QPNVHn		GN							names.189961
 ジョージ・ゴス	조지 고스	N130	QPNVHn		GN							names.189962
 ジョージ・ゴドフレー	조지 고드프리	N130	QPNVHn		GN							names.189963
-ジョージ・ゴードン	제5대 고든 공작 조지 고든	N130	QPNVHn		GN							names.189964
+ジョージ・ゴードン	조지 고든	N130	QPNVHn		GN							names.189964
 ジョージ・ゴードン・バイロン	바이런 경	N130	QPNVHn		GN							names.189965
 ジョージ・ゴールズウェイト	조지 골드스웨이트	N130	QPNVHn		GN							names.189966
 ジョージ・サイクス	조지 사이크스	N130	QPNVHn		GN							names.189967
@@ -187030,7 +186980,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジョージ・スネル	조지 데이비스 스넬	N130	QPNVHn		GN							names.190024
 ジョージ・スピルバートン	조지 스필버튼	N110			GN						じょーじ・すぴるばーとん	names.190025
 ジョージ・スプリンガー	조지 스프링어	N130	QPNVHn		GN							names.190026
-ジョージ・スペンサー	제4대 말버러 공작 조지 스펜서	N130	QPNVHn		GN							names.190027
+ジョージ・スペンサー	조지 스펜서	N130	QPNVHn		GN							names.190027
 ジョージ・スペンサー=チャーチル	제5대 말버러 공작 조지 스펜서처칠	N130	QPNVHn		GN							names.190028
 ジョージ・スマイリー	조지 스마일리	N130	QPNVHn		GN							names.190029
 ジョージ・スマイルズ	조지 스마일스	N130	QPNVHn		GN						じょーじ・すまいるず	names.190030
@@ -187340,7 +187290,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジョージ・ロドニー	조지 브리지스 로드니	N130	QPNVHn		GN							names.190335
 ジョージ・ロバートソン	조지 로버트슨	N130	QPNVHn		GN							names.190336
 ジョージ・ロバート・グレイ	조지 로버트 그레이	N130	QPNVHn		GN							names.190337
-ジョージ・ロビンソン	제1대 리펀 후작 조지 로빈슨	N130	QPNVHn		GN							names.190338
+ジョージ・ロビンソン	조지 로빈슨	N130	QPNVHn		GN							names.190338
 ジョージ・ロペス	조지 로페즈	N130	QPNVHn		GN							names.190339
 ジョージ・ロボサム	조지 로보담	N130	QPNVHn		GN							names.190340
 ジョージ・ロムニー	조지 롬니	N130	QPNVHn		GN							names.190341
@@ -187844,7 +187794,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジョー・フリーマン	조 프리먼	N130	QPNVHn		GN							names.190844
 ジョー・フレイジャー	조 프레이저	N130	QPNVHn		GN							names.190845
 ジョー・フレージャー	조 프레이저	N130	QPNVHn		GN							names.190846
-ジョー・ブッシュ	불릿 조 부시	N130	QPNVHn		GN							names.190847
+ジョー・ブッシュ	조 부시	N130	QPNVHn		GN							names.190847
 ジョー・ブライアント	조 브라이언트	N130	QPNVHn		GN							names.190848
 ジョー・ブラウン	조 브라운	N130	QPNVHn		GN							names.190849
 ジョー・ブラック	조 블랙	N130	QPNVHn		GN							names.190850
@@ -188805,7 +188755,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ジージャー・ヤーニン	야닌 윗미따난	N130	QPNVHn		GN							names.191813
 ジージョン	지전	N130	QPNVHn	Wb	GN						じーじょん	names.191814
 ジージョ・モッラ	지지오 모라	N130	QPNVHn		GN							names.191815
-ジージー	영 지지	N130	QPNVHn		GN						じーじー	names.191816
+ジージー	지지	N130	QPNVHn		GN						じーじー	names.191816
 ジース	지스	N130	QPNVHn	Wb	GN						じーす	names.191817
 ジースタッグ	지스태그	N110			GN						じーすたっぐ	names.191818
 ジースター・プロ	지스타 프로	N130	VGt		GN						じーすたー ぷろ	names.191819
@@ -189255,7 +189205,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スイス証券取引所	스위스 증권거래소	N130	VGt		GN							names.192265
 スイス軍	스위스군	N130	VGt		GN							names.192266
 スイス農民戦争	스위스 농민 전쟁	N130	VGt		GN							names.192267
-スイス連邦	스위스 연방 행정부	N130	VGt		GN							names.192268
+スイス連邦	스위스 연방	N130	VGt		GN							names.192268
 スイス連邦民主連合	연방민주연합	N130	VGt		GN							names.192269
 スイス連邦鉄道	스위스 연방 철도	N130	VGt		GN							names.192270
 スイス開発協力機構	스위스 개발협력청	N130	VGt		GN							names.192271
@@ -189631,7 +189581,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スカイウエスト	스카이웨스트	N130	VGt		GN							names.192658
 スカイウォーカー・サウンド	스카이워커 사운드	N130	VGt		GN							names.192659
 スカイウォーク	구름다리	N110			GN						スカイウォーク	names.192660
-スカイウォードソード	젤다의 전설 스카이워드 소드	N130	QWK		GN						スカイウォードソード	names.192661
+スカイウォードソード	스카이워드 소드	N130	QWK		GN						スカイウォードソード	names.192661
 スカイウォール	스카이 월	N110			GN						すかいうぉーる	names.192662
 スカイエマ	스카이 에마	N130	QPNVHn		GN							names.192663
 スカイエンジェル	스카이 엔젤	N130	QPNVHn		GN						すかいえんじぇる	names.192664
@@ -189664,7 +189614,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スカイコード	스카이 코드	N130	QWK		GN							names.192691
 スカイゴルドラン	스카이 골드란	N110			GN						すかいごるどらん	names.192692
 スカイサイクロン	스카이 사이클론	N110			GN						すかいさいくろん	names.192693
-スカイサーファー	하늘의 용사 스카이서퍼	N130	QWK		GN							names.192694
+スカイサーファー	스카이서퍼	N130	QWK		GN							names.192694
 スカイサーペント	스카이 서펜트	N110			GN						すかいさーぺんと	names.192695
 スカイシティー1000	스카이 시티 1000	N130	QWK		GN							names.192696
 スカイシャリマン	스카이샤리맨	N130	QPNVHn	Wb	GN						すかいしゃりまん	names.192697
@@ -189704,7 +189654,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スカイックソード	스카이크 소드	N110			GN						すかいっくそーど	names.192731
 スカイックブラザー	스카이크 브라더	N110			GN						すかいっくぶらざー	names.192732
 スカイック族	스카이크족	N110			GN						すかいっくぞく	names.192733
-スカイツリー	도쿄 스카이트리	N110			GN						すかいつりー	names.192734
+スカイツリー	스카이트리	N110			GN						すかいつりー	names.192734
 スカイツリートレイン	스카이트리 트레인	N110			GN						すかいつりーとれいん	names.192735
 スカイツリーボール	스카이트리 볼	N110			GN						すかいつりーぼーる	names.192736
 スカイツリーライナー	스카이트리 라이너	N110			GN						すかいつりーらいなー	names.192737
@@ -189812,7 +189762,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スカイルーイン	스카이 루인	N110			GN						すかいるーいん	names.192840
 スカイレオンカイザー	스카이 레온 카이저	N110			GN						すかいれおんかいざー	names.192841
 スカイレルム	스카이렐름	N130	QCTVPl		GN						すかいれるむ	names.192842
-スカイレール	스카이레일 우림삭도	N130	QCTVPl		GN						スカイレール	names.192843
+スカイレール	스카이레일	N130	QCTVPl		GN						スカイレール	names.192843
 スカイレールみどり坂線	스카이레일 미도리자카선	N110			GN							names.192844
 スカイレールサービス	스카이레일 서비스	N110			GN						すかいれーるさーびす	names.192845
 スカイロッド	스카이 로드	N110			GN						すかいろっど	names.192846
@@ -189847,7 +189797,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スカウォ	스카워	N110			GN						すかうぉ	names.192877
 スカウス	스카우스	N110			GN						スカウス	names.192878
 スカウター	스카우터	N130	QPNVHn	Wb	GN						すかうたー	names.192879
-スカウティング	스카우트 운동	N130	QPNVHn		GN						すかうてぃんぐ	names.192880
 スカウティングパンダ	스카우팅 판다	N110			GN						すかうてぃんぐぱんだ	names.192881
 スカウティング・フォー・ガールズ	스카우팅 포 걸스	N130	VGt		GN							names.192882
 スカウト	스카우트	N110			GN						すかうと	names.192883
@@ -190142,7 +190091,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スカーポリ	스카폴리	N130	QCTVPl		GN							names.193173
 スカーラ	스칼라	N130	QCTVPl		GN							names.193174
 スカーラIF	스칼라 IF	N130	VGt		GN							names.193175
-スカーラ家	델라 스칼라가	N130	VGt		GN							names.193176
+スカーラ家	스칼라가	N130	VGt		GN							names.193176
 スカーラ広場	스칼라 광장	N130	QCTVPl		GN							names.193177
 スカーラ自治体	스카라시	N130	QCTVPl		GN							names.193178
 スカール	스카르	N130	QPNVHn	Wb	GN						すかーる	names.193179
@@ -190293,7 +190242,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スキップ・シューマッカー	스킵 슈마커	N130	QPNVHn		GN							names.193327
 スキップ・ジェイムズ	스킵 제임스	N130	QPNVHn		GN							names.193328
 スキップ・ステルレクト	스킵 스텔렉트	N130	QPNVHn		GN							names.193329
-スキップ・トレース	스킵트레이스: 합동수사	N130	QWK		GN							names.193330
+スキップ・トレース	스킵트레이스	N130	QWK		GN							names.193330
 スキップ・ビート	스킵 비트	N130	QWK		GN							names.193331
 スキップ・ビート!	스킵 비트	N130	QWK		GN							names.193332
 スキップ・マーリー	스킵 말리	N130	QPNVHn		GN							names.193333
@@ -192319,7 +192268,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スタンレー・ブラック&デッカー	스탠리 블랙앤데커	N130	VGt		GN							names.195370
 スタンレー・ブルース	스탠리 브루스	N130	QPNVHn		GN							names.195371
 スタンレー・ホー	스탠리 호	N130	QPNVHn		GN							names.195372
-スタンレー・ホール	그랜빌 스탠리 홀	N130	QPNVHn		GN							names.195373
+スタンレー・ホール	스탠리 홀	N130	QPNVHn		GN							names.195373
 スタンレー・ミルグラム	스탠리 밀그램	N130	QPNVHn		GN							names.195374
 スタンレー軍人墓地	스탠리 군사묘지	N130	QCTVPl		GN							names.195375
 スタン・アルベック	찰스 스탠리 앨벡	N130	QPNVHn		GN							names.195376
@@ -192492,7 +192441,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スターシップ・トゥルーパーズ インベイジョン	스타쉽트루퍼스 : 침공	N130	QWK		GN							names.195546
 スターシップ・トゥルーパーズ2	스타쉽 트루퍼스 2	N130	QWK		GN							names.195547
 スターシップ・トゥルーパーズ3	스타쉽 트루퍼스 3	N130	QWK		GN							names.195548
-スターシティ	즈뵤즈드니고로도크	N130	QCTVPl		GN							names.195549
 スターシャ	스타샤	N130	QPNVHn	Wb	GN						すたーしゃ	names.195550
 スターシャイン星野	스타샤인 호시노	N130	QPNVHn		GN						すたーしゃいんほしの	names.195551
 スターシャ・イスカンダル	스타샤 이스칸다르	N130	QPNVHn		GN						すたーしゃ・いすかんだる	names.195552
@@ -192651,7 +192599,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スターヒル・ギャラリー	스타힐 갤러리	N130	VGt		GN							names.195713
 スタービー	스타비	N130	VGt		GN							names.195714
 スタービースト	스타 비스트	N130	QPNVHn		GN						すたーびーすと	names.195715
-スタービーム	별빛 히어로 스타빔	N130	QWK		GN							names.195716
+スタービーム	스타빔	N130	QWK		GN							names.195716
 スターピース	스타피스	N110			GN						すたーぴーす	names.195717
 スターピースカンパニー	스타피스 컴퍼니	N130	VGt		GN						すたーぴーすかんぱにー	names.195718
 スターピースメモリーズ	스타 피스 메모리즈	N110			GN						すたーぴーすめもりーず	names.195719
@@ -192817,7 +192765,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スターリーテイルズ	스타리 테일즈	N110			GN						すたーりーているず	names.195882
 スターリー・フューチャーズ	스타리 퓨처즈	N110			GN						すたーりー・ふゅーちゃーず	names.195883
 スタールイ・オスコル	스타리오스콜	N130	QCTVPl		GN							names.195884
-スターレイル	붕괴: 스타레일	N130	QWK		GN						スターレイル	names.195885
+スターレイル	스타레일	N130	QWK		GN						スターレイル	names.195885
 スターレス	스타레스	N110			GN						すたーれす	names.195886
 スターレゾナンス	스타 레조넌스	N130	QWK		GN						すたーれぞなんす	names.195887
 スターレッケリア	스타레케리아	N110			GN						すたーれっけりあ	names.195888
@@ -194791,7 +194739,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ステートファーム保険	스테이트팜	N130	VGt		GN							names.197887
 ステートボロ	스테이츠버러	N130	QCTVPl		GN							names.197888
 ステート・オブ・プレイ～陰謀の構図～	스테이트 오브 플레이	N130	QWK		GN							names.197890
-ステート・ストリート	스테이트 스트리트 코퍼레이션	N130	VGt		GN							names.197891
+ステート・ストリート	스테이트 스트리트	N130	VGt		GN							names.197891
 ステート・スポーツ・センター	스테이트 스포츠 센터	N130	QCTVPl		GN							names.197892
 ステート・ファーム・アリーナ	스테이트팜 아레나	N130	QCTVPl		GN							names.197893
 ステード	스테이드	N110			GN						すてーど	names.197895
@@ -195466,7 +195414,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ストロンボリ島	스트롬볼리섬	N130	QCTVPl		GN							names.198580
 ストロー	빨대	N110			GN						すとろー	names.198581
 ストローザー・マーティン	스트로더 마틴	N130	QPNVHn		GN							names.198582
-ストロース夫人	준비에브 알레비	N130	QPNVHn		GN							names.198583
 ストローズ	스트로즈	N130	QPNVHn	Wb	GN						すとろーず	names.198584
 ストローハット	스트로 햇	N110			GN						すとろーはっと	names.198585
 ストローバンキ	스트로 반키	N110			GN						すとろーばんき	names.198586
@@ -195824,7 +195771,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スネイクマン	스네이크맨	N130	QPNVHn	Wb	GN						すねいくまん	names.198945
 スネイクマン・ドラグーン	스네이크맨 드라군	N110			GN						すねいくまん・どらぐーん	names.198946
 スネイフリズル・ヨウルンナルドッティル	스나이프리뒤르 요륀나도티르	N130	QPNVHn		GN							names.198947
-スネイプ	세베루스 스네이프	N130	QPNVHn		GN						すねいぷ	names.198948
+スネイプ	스네이프	N130	QPNVHn		GN						すねいぷ	names.198948
 スネイプ家	스네이프 가문	N130	QPNVHn		GN							names.198949
 スネイル	스네일	N110			GN						すねいる	names.198950
 スネイルオルフェノク	스네일 오르페노크	N110			GN						すねいるおるふぇのく	names.198951
@@ -197044,7 +196991,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スプリンターキャット	스프린터 캣	N130	QCTVPl		GN						すぷりんたーきゃっと	names.200205
 スプリンターズ	스프린터즈	N130	QPNVHn	Wb	GN						すぷりんたーず	names.200206
 スプリンターズステークス	스프린터즈 스테이크스	N110			GN						スプリンターズステークス	names.200207
-スプリンターセル	톰 클랜시의 스프린터 셀	N130	QWK		GN						スプリンターセル	names.200208
+スプリンターセル	스프린터 셀	N130	QWK		GN						スプリンターセル	names.200208
 スプリンターセル パンドラトゥモロー	톰 클랜시의 스플린터 셀: 판도라 투머로	N130	QWK		GN							names.200210
 スプリンターセル ブラックリスト	톰 클랜시의 스플린터 셀: 블랙리스트	N130	QWK		GN							names.200211
 スプリンターセルコンビクション	톰 클랜시의 스플린터 셀: 컨빅션	N130	QWK		GN							names.200213
@@ -197397,7 +197344,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スペンサー・シェイ	스펜서 셰이	N130	QPNVHn		GN						すぺんさー・しぇい	names.200568
 スペンサー・ジョンソン	스펜서 존슨	N130	QPNVHn		GN							names.200569
 スペンサー・ダニエルズ	스펜서 다니엘스	N130	QPNVHn		GN							names.200570
-スペンサー・デイヴィス・グループ	더 스펜서 데이비스 그룹	N130	VGt		GN							names.200571
+スペンサー・デイヴィス・グループ	스펜서 데이비스 그룹	N130	VGt		GN							names.200571
 スペンサー・トリート・クラーク	스펜서 트리트 클라크	N130	QPNVHn		GN							names.200572
 スペンサー・トレイシー	스펜서 트레이시	N130	QPNVHn		GN							names.200573
 スペンサー・ドレヴァー	스펜서 드리버	N130	QPNVHn		GN							names.200574
@@ -197842,7 +197789,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スマッシュ・マウス	스매시 마우스	N130	VGt		GN							names.201027
 スマッシュ文庫	스매시 문고	N110			GN							names.201028
 スマッシング・パンプキンズ	스매싱 펌킨스	N130	VGt		GN						スマッシング・パンプキンズ	names.201029
-スマッシング・マシーン	더 스매싱 머신	N130	QWK		GN							names.201030
+スマッシング・マシーン	스매싱 머신	N130	QWK		GN							names.201030
 スマット	스마트	N110			GN						すまっと	names.201031
 スマップ	스맙	N110			GN						すまっぷ	names.201032
 スマデラ	대난투 스매시브라더스 DX	N110			GN						すまでら	names.201033
@@ -197912,7 +197859,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スマートクイーン	스마트 퀸	N110			GN						すまーとくいーん	names.201098
 スマートクリーナー	스마트 클리너	N110			GN						すまーとくりーなー	names.201099
 スマートコントラクト	스마트 컨트랙트	N130	QWK		GN							names.201100
-スマートスタディ	더핑크퐁컴퍼니	N130	VGt		GN							names.201101
+スマートスタディ	스마트 스터디	N130	VGt		GN							names.201101
 スマートスピーカー	스마트 스피커	N110			GN						スマートスピーカー	names.201102
 スマートテレビ	스마트 TV	N110			GN						スマートテレビ	names.201103
 スマートトイ	스마트 토이	N130	QWK		GN							names.201104
@@ -198626,7 +198573,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スリープオーバー -夜の大冒険-	슬립오버	N130	QWK		GN							names.201823
 スリープカービィ	슬립 커비	N110			GN						すりーぷかーびぃ	names.201824
 スリープモン	슬리프몬	N110			GN						すりーぷもん	names.201825
-スリープレス	슬립리스: 크리미널 나이트	N130	QWK		GN							names.201826
+スリープレス	슬립리스	N130	QWK		GN							names.201826
 スリープレスナイト	슬리플리스 나이트	N110			GN						すりーぷれすないと	names.201827
 スリープレスナイト	슬립리스 나이트	N110			GN						スリープレスナイト	names.201828
 スリープ・アーマゲドン	슬립 아마겟돈	N110			GN						すりーぷ・あーまげどん	names.201829
@@ -198702,7 +198649,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スルタン・ナガ・ディマポロ	술탄 나가 디마포로	N130	QCTVPl		GN							names.201903
 スルタン・フサイン	후세인 이븐 만수르 이븐 바이카라	N130	QPNVHn		GN							names.201904
 スルタン・マストゥーラ	술탄 마스투라	N130	QCTVPl		GN							names.201905
-スルタン家	욕야카르타 술탄국	N130	QNNVPl		GN							names.201906
+スルタン家	술탄가	N130	QNNVPl		GN							names.201906
 スルターン	술탄	N130	QWK		GN							names.201907
 スルターンプル駅	술탄풀 역	N130	QCTVPl		GN							names.201908
 スルターン・オマール・アリ・サイフディーン・モスク	오마르 알리 사이푸딘 모스크	N130	VGt		GN							names.201909
@@ -199733,7 +199680,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 スーダン人民解放軍	수단 인민해방군	N130	VGt		GN							names.202943
 スーダン人民解放運動・北	수단 인민해방운동-북부	N130	VGt		GN							names.202944
 スーダン共産党	수단 공산당	N130	VGt		GN							names.202945
-スーダン内戦	2023년 수단군-신속 지원군 대치	N130	VGt		GN							names.202946
 スーダン武装軍	수단군	N130	VGt		GN							names.202947
 スーダン科学記述大学	수단 과학 기술 대학교	N130	QCTVPl		GN							names.202948
 スーダン航空	수단 항공	N130	VGt		GN							names.202949
@@ -200800,7 +200746,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ズブライトール	즈블라이토르	N110			GN						ずぶらいとーる	names.204036
 ズブロッカ	즈브로카	N130	QPNVHn	Wb	GN						ずぶろっか	names.204037
 ズベレフ	즈베레프	N130	QPNVHn	Wb	GN						ずべれふ	names.204038
-ズベン	즈벤 L 게누비	N130	QPNVHn		GN						ずべん	names.204039
+ズベン	즈벤	N130	QPNVHn		GN						ずべん	names.204039
 ズベン・L・ゲヌビ	주벤 L 게누비	N130	QPNVHn		GN						ずべん える げぬび	names.204040
 ズボシメシ	즈보시메시	N110			GN						ずぼしめし	names.204041
 ズボニミール・ボバン	즈보니미르 보반	N130	QPNVHn		GN							names.204042
@@ -201008,7 +200954,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ズームレイザー	줌레이저	N110			GN						ずーむれいざー	names.204246
 ズーメモリ	주 메모리	N110			GN						ずーめもり	names.204247
 ズーラ	즈라	N130	QPNVHn	Wb	GN						ずーら	names.204248
-ズーラシア	요코하마 동물원 주라시아	N110			GN						ずーらしあ	names.204249
+ズーラシア	주라시아	N130	QCTVPl		GN						ずーらしあ	names.204249
 ズーランダー	쥬랜더	N130	QWK		GN							names.204250
 ズーランダー2	쥬랜더 리턴즈	N130	QWK		GN							names.204251
 ズーラーノーン	줄라논	N130	VGt		GN						ずーらーのーん	names.204252
@@ -201105,7 +201051,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 セイコマ	세이코마트	N110			GN						せいこま	names.204345
 セイコー	세이코홀딩스	N130	VGt		GN						セイコー	names.204346
 セイコーエプソン	엡손	N130	VGt		GN						セイコーエプソン	names.204347
-セイコーグループ	세이코홀딩스	N130	VGt		GN							names.204348
 セイコーマート	세이코마트	N110			GN						せいこーまーと	names.204349
 セイザブラスター	세이자 블래스터	N110			GN						せいざぶらすたー	names.204350
 セイザーX	초성함대 세이저X	N110			GN							names.204351
@@ -201286,7 +201231,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 セイロス	세이로스	N130	QPNVHn	Wb	GN						せいろす	names.204531
 セイロス聖教会	세이로스 성교회	N130	VGt		GN							names.204532
 セイロン	실론	N130	QPNVHn	Wb	GN						せいろん	names.204533
-セイロン島	스리랑카섬	N130	QCTVPl		GN							names.204534
 セイロン沖海戦	실론 해전	N110			GN							names.204535
 セイローム	세이롬	N130	QPNVHn	Wb	GN						せいろーむ	names.204536
 セイン	세인	N130	QPNVHn	Wb	GN						せいん	names.204537
@@ -201309,7 +201253,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 セイントジェード・ヒーラー	세인트 제이드 힐러	N110			GN						せいんとじぇーど・ひーらー	names.204554
 セイントスノー	세인트 스노우	N110			GN						せいんとすのー	names.204555
 セイントセイヤ	세인트 세이야	N130	QPNVHn		GN						せいんとせいや	names.204556
-セイントテール	괴도 세인트 테일	N130	QPNVHn		GN						せいんとてーる	names.204557
+セイントテール	세인트 테일	N130	QPNVHn		GN						せいんとてーる	names.204557
 セイントドラゴン	세인트 드래곤	N110			GN						せいんとどらごん	names.204558
 セイントビースト	세인트 비스트	N130	QWK		GN						セイントビースト	names.204559
 セイントフォー	세인트 포	N110			GN						せいんとふぉー	names.204560
@@ -201552,7 +201496,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 セガゲームス	세가	N110			GN						セガゲームス	names.204800
 セガコラボカフェ	세가 콜라보 카페	N110			GN						せがこらぼかふぇ	names.204801
 セガサターン	세가 새턴	N110			GN						セガサターン	names.204802
-セガサミー	세가 사미 홀딩스	N130	VGt		GN						せがさみー	names.204803
+セガサミー	세가 사미	N130	VGt		GN						せがさみー	names.204803
 セガサミーフェニックス	세가 사미 피닉스	N130	VGt		GN						せがさみーふぇにっくす	names.204804
 セガサミー・ルーター	세가사미 루터	N110			GN						せがさみー・るーたー	names.204805
 セガサミー硬式野球部	세가 사미 경식야구부	N130	VGt		GN							names.204806
@@ -201571,7 +201515,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 セガマークV	세가 마크 V	N110			GN							names.204819
 セガライセンス部	세가 라이선스부	N110			GN							names.204820
 セガラッキーくじ	세가 럭키 제비뽑기	N130	QPNVHn		GN						せがらっきーくじ	names.204821
-セガラリー	세가 랠리 챔피언십	N130	QWK		GN						セガラリー	names.204822
+セガラリー	세가 랠리	N130	QWK		GN						セガラリー	names.204822
 セガラリーチャンピオンシップ	세가 랠리 챔피언십	N130	QWK		GN						セガラリーチャンピオンシップ	names.204823
 セガリーウ	세가리우	N130	QCTVPl		GN							names.204824
 セガ・インタラクティブ	세가 인터랙티브	N130	VGt		GN							names.204825
@@ -201619,7 +201563,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 セキンガル	세킨갈	N130	QPNVHn	Wb	GN						せきんがる	names.204870
 セキ・レイ・シロエ	세키 레이 시로에	N130	QPNVHn		GN						せき・れい・しろえ	names.204871
 セギノール	세기뇰	N110			GN						せぎのーる	names.204872
-セギュール夫人	소피 로스토프친	N130	QPNVHn		GN							names.204873
 セクエンツィア	부속가	N130	QWK		GN							names.204874
 セクキャバ	섹시 캬바쿠라	N110			GN						せくきゃば	names.204875
 セクサリス	섹사리스	N130	QPNVHn	Wb	GN						せくさりす	names.204876
@@ -204155,7 +204098,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 センゲリンチン	셍게린첸	N130	QPNVHn		GN						せんげりんちん	names.207441
 センゲージラーニング	센게이지 그룹	N130	VGt		GN							names.207442
 センコロ	선광의 윤무	N110			GN						せんころ	names.207443
-センコロール	센코롤: 괴물을 키우는 소년	N130	QPNVHn		GN						せんころーる	names.207444
 センコロール	센코롤	N130	QPNVHn	Wb	GN						センコロール	names.207445
 センコロール コネクト	센코롤 커넥트	N130	QWK		GN						せんころーる こねくと	names.207446
 センコークーラ	센코 쿠라	N130	QPNVHn		GN						せんこーくーら	names.207447
@@ -204455,7 +204397,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 セントルシアの国章	세인트루시아의 국장	N130	QWK		GN							names.207747
 セントルシアの息子と娘	세인트루시아의 국가	N130	QWK		GN							names.207748
 セントルーシー・メッツ	세인트루시 메츠	N130	VGt		GN							names.207749
-セントレア	중부국제공항 센트레어	N110			GN						せんとれあ	names.207750
+セントレア	센트레어	N110			GN						せんとれあ	names.207750
 セントレア・シアヌス	센트레아 시아누스	N130	QPNVHn		GN						せんとれあ しあぬす	names.207751
 セントレア・シアヌス	센토레아 시아누스	N130	QPNVHn		GN						セントレア・シアヌス	names.207752
 セントレシ	센트레시	N130	VGt		GN						せんとれし	names.207753
@@ -204783,7 +204725,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 セーム・シュルト	세미 쉴트	N110			GN						せーむ・しゅると	names.208078
 セーメ	세메	N130	QPNVHn	Wb	GN						せーめ	names.208079
 セーヤ	세야시	N130	QCTVPl		GN							names.208080
-セーラ	사라	N130	QPNVHn	Wb	GN						せーら	names.208081
+セーラ	세라	N130	QPNVHn	Wb	GN						せーら	names.208081
 セーラ	세라	N110			GN						セーラ	names.208082
 セーラ 少女のめざめ	오디션	N130	QWK		GN							names.208083
 セーラ☆ムン太郎	세라☆문타로	N130	QWK		GN							names.208084
@@ -205027,7 +204969,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ゼウス・マーキュリー	제우스 머큐리	N110			GN						ぜうす・まーきゅりー	names.208324
 ゼウス・ヴァルカン	제우스 불칸	N110			GN						ぜうす ゔぁるかん	names.208325
 ゼウス博士	제우스 박사	N130	QPNVHn		GN						ぜうすはかせ	names.208326
-ゼウス神殿	올림피아 제우스 신전	N130	QCTVPl		GN							names.208327
+ゼウス神殿	제우스 신전	N130	QCTVPl		GN							names.208327
 ゼウディ・アラヤ	리나 로메이	N130	QPNVHn		GN							names.208328
 ゼウ大将軍	제우 대장군	N130	QPNVHn		GN						ぜうだいしょうぐん	names.208329
 ゼエウン	제에운	N130	QPNVHn	Wb	GN						ぜえうん	names.208330
@@ -205649,7 +205591,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ゼレフ・ドラグニル	제레프	N130	QPNVHn	Wb	GN						ゼレフ・ドラグニル	names.208949
 ゼレフ書の悪魔	에테리아스	N130	QPNVHn	Wb	GN							names.208950
 ゼレンスキー	젤렌스키	N110			GN						ぜれんすきー	names.208951
-ゼレンスキー大統領	볼로디미르 젤렌스키	N130	QPNVHn		GN							names.208952
 ゼレーニン	젤레닌	N130	QPNVHn	Wb	GN						ぜれーにん	names.208953
 ゼロ	제로	N130	QPNVHn	Wb	GN						ぜろ	names.208954
 ゼロ Niles	닐스	N130	QPNVHn	Wb	GN							names.208955
@@ -205668,7 +205609,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ゼロの使い魔	제로의 사역마	N130	QWK		GN							names.208968
 ゼロの使い魔F	제로의 사역마 F	N130	QWK		GN							names.208969
 ゼロの使い魔~双月の騎士~	제로의 사역마 ~쌍월의 기사~	N130	QWK		GN							names.208970
-ゼロの執行人	명탐정 코난: 제로의 집행인	N130	QPNVHn		GN							names.208971
+ゼロの執行人	제로의 집행인	N130	QPNVHn		GN							names.208971
 ゼロの大空洞	제로의 대공동	N110			GN						ぜろのだいくうどう	names.208972
 ゼロの日常	명탐정 코난 제로의 일상	N130	QPNVHn		GN							names.208973
 ゼロの書	제로의 서	N110			GN							names.208974
@@ -205775,7 +205716,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ゼロワン号	제로원호	N110			GN							names.209077
 ゼロン	제론	N130	QPNVHn	Wb	GN						ぜろん	names.209078
 ゼロヴィル	제로빌	N130	QWK		GN							names.209079
-ゼロ・アワー	제로 아워 킬러	N130	QWK		GN							names.209080
+ゼロ・アワー	제로 아워	N130	QWK		GN							names.209080
 ゼロ・ウェイスト	제로 웨이스트	N130	VGt		GN							names.209081
 ゼロ・エクストラリンク	제로 엑스트라 링크	N110			GN						ぜろ・えくすとらりんく	names.209082
 ゼロ・エンナ	제로 엔나	N130	QPNVHn		GN						ぜろ えんな	names.209083
@@ -206554,7 +206495,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ソウル聖ニコラス大聖堂	정교회 성 니콜라스 대성당	N130	QCTVPl		GN							names.209863
 ソウル聖元初等学校	서울성원초등학교	N130	VGt		GN							names.209864
 ソウル聖公会聖堂	성공회 서울주교좌대성당	N130	QCTVPl		GN							names.209865
-ソウル聖母病院	가톨릭대학교 서울성모병원	N130	VGt		GN							names.209866
+ソウル聖母病院	서울성모병원	N130	VGt		GN							names.209866
 ソウル聖水初等学校	서울성수초등학교	N130	VGt		GN							names.209867
 ソウル興仁初等学校	서울흥인초등학교	N130	VGt		GN							names.209868
 ソウル舎堂初等学校	서울사당초등학교	N130	VGt		GN							names.209869
@@ -210592,7 +210533,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 タイムダイバー	타임 다이버	N110			GN						たいむだいばー	names.213945
 タイムダイン一味	타임 다인 일당	N110			GN							names.213946
 タイムダイン教授	타임다인 교수	N110			GN							names.213947
-タイムツイスト	타임 트위스트 역사의 한구석에서	N130	QWK		GN						タイムツイスト	names.213948
+タイムツイスト	타임 트위스트	N130	QWK		GN						タイムツイスト	names.213948
 タイムツイスト 歴史のかたすみで...	타임 트위스트 역사의 한구석에서	N130	QWK		GN							names.213949
 タイムツェッペリン	타임 체펠린	N130	QPNVHn		GN						たいむつぇっぺりん	names.213950
 タイムヅノー	타임즈노	N110			GN						たいむづのー	names.213951
@@ -210908,7 +210849,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 タイ・シュルツ	정언라이	N130	QPNVHn	Wb	GN							names.214275
 タイ・シンプキンス	타이 심프킨스	N130	QPNVHn		GN							names.214276
 タイ・スカイ・エアウェイズ	타이 스카이 항공	N130	VGt		GN							names.214277
-タイ・スマイル	타이 스마일 항공	N130	VGt		GN							names.214278
+タイ・スマイル	타이 스마일	N130	VGt		GN							names.214278
 タイ・タイガー・エアウェイズ	타이 타이거 항공	N130	VGt		GN							names.214279
 タイ・ダラー・サイン	타이 달라 사인	N130	QPNVHn		GN							names.214280
 タイ・チ・ユアン	태지원	N130	QPNVHn	Wb	GN							names.214281
@@ -210963,12 +210904,12 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 タイ王国水上警察	태국 왕립 수사경찰	N130	VGt		GN							names.214330
 タイ王国海兵隊	태국 해병대	N130	VGt		GN							names.214331
 タイ王国海軍	태국 왕립 해군	N130	VGt		GN							names.214332
-タイ王国空軍	태국 타이 공군	N130	VGt		GN							names.214333
+タイ王国空軍	타이 공군	N130	VGt		GN							names.214333
 タイ王国空軍博物館	태국 왕립 공군 박물관	N130	VGt		GN							names.214334
 タイ王国警察本部	태국 왕립경찰 본부	N130	VGt		GN							names.214335
 タイ王国軍	태국 왕실 군대	N130	QCTVPl		GN							names.214336
 タイ王国陸軍	태국 왕립 육군	N130	VGt		GN							names.214337
-タイ王室	짜끄리 왕조	N130	QCTVPl		GN							names.214338
+タイ王室	태국 왕실	N130	QCTVPl		GN							names.214338
 タイ科	도미과	N110			GN							names.214339
 タイ空港公社	태국 신공항 공사	N130	VGt		GN							names.214340
 タイ航空	태국항공	N130	VGt		GN							names.214341
@@ -211217,7 +211158,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 タカラギコ	타카라기코	N130	QPNVHn	Wb	GN						たからぎこ	names.214585
 タカラコガネ	타카라코가네	N110			GN						たからこがね	names.214586
 タカラサンショウ	보물산초	N110			GN						たからさんしょう	names.214587
-タカラジェンヌ	다카라즈카 가극단	N130	VGt		GN							names.214588
+タカラジェンヌ	다카라젠느	N130	VGt		GN							names.214588
 タカラヅカ・スカイ・ステージ	다카라즈카 스카이 스테이지	N110			GN						タカラヅカ・スカイ・ステージ	names.214589
 タカラトミー	다카라토미	N130	VGt		GN						タカラトミー	names.214590
 タカラトミーアーツ	타카라토미 아츠	N130	VGt		GN						たからとみーあーつ	names.214591
@@ -211270,7 +211211,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 タキシードバニー	턱시도 바니	N110			GN						たきしーどばにー	names.214639
 タキシードミー	턱시도 미	N130	QPNVHn		GN						たきしーどみー	names.214640
 タキシード・ペンギン	터키시도 펭귄	N130	QPNVHn		GN						たきしーど・ぺんぎん	names.214641
-タキシード仮面	치바 마모루	N130	QPNVHn		GN							names.214642
+タキシード仮面	턱시도 가면	N130	QPNVHn		GN							names.214642
 タキス	타키스	N130	QPNVHn	Wb	GN							names.214643
 タキス・コロネオス	타키스 코로네오스	N130	QPNVHn		GN							names.214644
 タキス・フィサス	타키스 피사스	N130	QPNVHn		GN							names.214645
@@ -211846,7 +211787,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 タッカー・フレッドリックス	터커 프레드릭스	N130	QPNVHn		GN							names.215220
 タッカー・マックス	터커 맥스	N130	QPNVHn		GN							names.215221
 タッカー郡	터커군	N130	QCTVPl		GN							names.215222
-タッキー	타키자와 히데아키	N130	QPNVHn		GN							names.215223
+タッキー	타키	N130	QPNVHn		GN							names.215223
 タッキー&翼	타키 앤 츠바사	N110			GN						たっきーあんどつばさ	names.215224
 タック	택	N110			GN						たっく	names.215225
 タックアロー	탁 애로	N110			GN						たっくあろー	names.215226
@@ -212012,7 +211953,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 タテボーシ	타테보시	N110			GN						たてぼーし	names.215389
 タテモッティ	타테못티	N110			GN						たてもってぃ	names.215390
 タテモノめぐり	타테모노 메구리	N130	QWK		GN						たてものめぐり	names.215391
-タテヴ	타테브 수도원	N130	QCTVPl		GN						たてゔ	names.215392
+タテヴ	타테브	N130	QCTVPl		GN						たてゔ	names.215392
 タデアス・ルイス	새디어스 루이스	N130	QPNVHn		GN							names.215393
 タデイ・ポガチャル	타데이 포가차르	N130	QPNVHn		GN						タデイ・ポガチャル	names.215394
 タデイ・ヴァリャヴェツ	타데이 발랴베츠	N130	QPNVHn		GN							names.215395
@@ -213263,7 +213204,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 タワラヤレフト	타와라야 레프트	N110			GN						たわらやれふと	names.216651
 タワレコ	타워 레코드	N110			GN						たわれこ	names.216652
 タワン	타왕	N130	QCTVPl		GN							names.216653
-タワング	타왕 지구	N130	QCTVPl		GN						たわんぐ	names.216654
+タワング	타왕	N130	QCTVPl		GN						たわんぐ	names.216654
 タワン・コタラスポー	따완 코트르수포	N130	QPNVHn		GN							names.216655
 タワン・タムロンナーワーサワット	타완 탐롱나와사왓	N130	QPNVHn		GN							names.216656
 タワン・ボグド山	타반보그드산	N130	QCTVPl		GN							names.216657
@@ -213279,7 +213220,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 タワーオブロンドン	타워 오브 런던	N110			GN						たわーおぶろんどん	names.216669
 タワークオリティ	타워 퀄리티	N110			GN						タワークオリティ	names.216670
 タワークリボー	타워쿠리보	N110			GN						たわーくりぼー	names.216671
-タワーズ	JR 센트럴 타워즈	N130	QPNVHn		GN						たわーず	names.216672
+タワーズ	타워즈	N130	QPNVHn		GN						たわーず	names.216672
 タワーセミコンダクター	타워 세미컨덕터	N130	VGt		GN							names.216673
 タワータイクーン	타워 타이쿤	N110			GN						たわーたいくーん	names.216674
 タワーダンジョン	타워 던전	N130	QWK		GN						たわーだんじょん	names.216675
@@ -213693,7 +213634,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ターケーク郡	타켁	N130	QCTVPl		GN							names.217089
 ターゲイ・ドーガン	투 가이 도간	N130	QPNVHn		GN							names.217090
 ターゲザン	타게잔	N130	QPNVHn	Wb	GN						たーげざん	names.217091
-ターゲスシュピーゲル	데르 타게스슈피겔	N130	QWK		GN							names.217092
+ターゲスシュピーゲル	타게스슈피겔	N130	QWK		GN							names.217092
 ターゲット	타깃	N110			GN						たーげっと	names.217093
 ターゲットをこわせ	타깃을 부숴라	N110			GN						たーげっとをこわせ	names.217096
 ターゲットマスター	타깃마스터	N110			GN						たーげっとますたー	names.217097
@@ -214022,7 +213963,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ター・ハン	타 한	N110			GN						たー・はん	names.217425
 ター・ハー	따하	N130	QWK		GN							names.217426
 ター・ロー	타로	N110			GN						たー・ろー	names.217427
-ター坊	오오누키 타에코	N130	QPNVHn		GN							names.217428
+ター坊	타보	N130	QPNVHn		GN							names.217428
 ター子	타코	N130	QPNVHn	Wb	GN						たーこ	names.217429
 タ号試作特殊攻撃機	타호 시작특수공격기	N110			GN							names.217430
 ダ―リー	달라이	N130	QCTVPl		GN							names.217431
@@ -214037,7 +213978,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ダイ	다이	N130	QPNVHn	Wb	GN						だい	names.217440
 ダイSDワルド	다이 SD 왈드	N110			GN							names.217441
 ダイの剣	다이의 검	N130	QPNVHn		GN						だいのけん	names.217442
-ダイの大冒険	드래곤 퀘스트 다이의 대모험	N130	QWK		GN							names.217443
+ダイの大冒険	다이의 대모험	N130	QWK		GN							names.217443
 ダイア	다이아	N130	QPNVHn	Wb	GN						だいあ	names.217444
 ダイアイス	다이아이스	N110			GN						だいあいす	names.217445
 ダイアウルフ	다이어울프	N130	QPNVHn	Wb	GN						だいあうるふ	names.217446
@@ -214339,7 +214280,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ダイサファイアワルド	다이사파이어왈드	N110			GN						だいさふぁいあわるど	names.217746
 ダイサンゲン	다이산겐	N130	QPNVHn	Wb	GN						だいさんげん	names.217747
 ダイサンダー	다이썬더	N110			GN						だいさんだー	names.217748
-ダイシャン	아이신기오로 다이샨	N130	QPNVHn		GN						だいしゃん	names.217749
+ダイシャン	다이샨	N130	QPNVHn		GN						だいしゃん	names.217749
 ダイシュン	다이슌	N130	QPNVHn	Wb	GN						だいしゅん	names.217750
 ダイショウガツワルド	다이쇼가츠왈드	N110			GN						だいしょうがつわるど	names.217751
 ダイシ・ダンス	다이시 댄스	N130	QPNVHn		GN							names.217752
@@ -214852,7 +214793,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ダイワエルシエーロ	다이와 엘 시엘로	N130	QPNVHn		GN						だいわえるしえーろ	names.218268
 ダイワスカーレット	다이와 스칼렛	N130	QPNVHn		GN						ダイワスカーレット	names.218269
 ダイワテキサス	다이와 텍사스	N110			GN						だいわてきさす	names.218270
-ダイワハウス	다이와 하우스 공업	N130	VGt		GN						だいわはうす	names.218271
+ダイワハウス	다이와 하우스	N130	VGt		GN						だいわはうす	names.218271
 ダイワメジャー	다이와 메이저	N110			GN						ダイワメジャー	names.218272
 ダイワルド	다이와루드	N110			GN						だいわるど	names.218273
 ダイワロイネットホテルズ	다이와 로이넷 호텔즈	N130	VGt		GN							names.218274
@@ -218126,7 +218067,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ダンジョンズ&ドラゴンズ タワーオブドゥーム	던전 앤 드래곤: 타워 오브 둠	N130	QWK		GN							names.221570
 ダンジョンズ&ドラゴンズ/アウトローたちの誇り	던전 앤 드래곤: 도적들의 명예	N130	QWK		GN							names.221571
 ダンジョンタウン	던전 타운	N130	QWK		GN						だんじょんたうん	names.221572
-ダンジョンダイブ	동방 던전 다이브	N130	QWK		GN						だんじょんだいぶ	names.221573
+ダンジョンダイブ	던전 다이브	N130	QWK		GN						だんじょんだいぶ	names.221573
 ダンジョントラベラーズ	던전 트래블러즈	N130	QWK		GN						だんじょんとらべらーず	names.221574
 ダンジョントラベラーズ2	던전 트래블러즈 2	N130	QWK		GN							names.221575
 ダンジョントラベラーズ2 王立図書館とマモノの封印	던전 트래블러즈 2 왕립도서관과 마물의 봉인	N130	QWK		GN							names.221576
@@ -218382,7 +218323,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ダンプマル	덤프마루	N110			GN						だんぷまる	names.221833
 ダンプリ	댄프리	N110			GN						だんぷり	names.221834
 ダンプ・リグソン・フィクティティオウスリ	단프 릭손 피크티티우스리	N130	QPNVHn		GN							names.221836
-ダンプ松本	마츠모토 카오루	N130	QPNVHn		GN							names.221837
+ダンプ松本	덤프 마츠모토	N130	QPNVHn		GN							names.221837
 ダンベリー	댄버리	N130	QCTVPl		GN							names.221838
 ダンベル	아령	N110			GN						ダンベル	names.221839
 ダンベルゾード	덤벨조드	N110			GN						だんべるぞーど	names.221840
@@ -219561,7 +219502,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ダービー・カウンティFC	더비 카운티 FC	N130	VGt		GN							names.223027
 ダービー・スタンチフィールド	다비 스탠치필드	N130	QPNVHn		GN							names.223028
 ダービー・ロイド・レインズ	다비 로이드 레인즈	N130	QPNVHn		GN							names.223029
-ダービー兄	다니엘 J. 다비	N130	QPNVHn		GN							names.223030
 ダービー兄弟	다비 형제	N130	QPNVHn		GN							names.223031
 ダービー博物館・美術館	더비 박물관과 미술관	N130	QCTVPl		GN							names.223032
 ダービー弟	다비 동생	N130	QPNVHn		GN							names.223033
@@ -219618,7 +219558,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ダーラ・フッド	달라 후드	N130	QPNVHn		GN							names.223084
 ダーラ・ブバマラ	다라 부바마라	N130	QPNVHn		GN							names.223085
 ダーラーブギルド	다라브	N130	QCTVPl		GN							names.223086
-ダーラ提督	나타시 다알라	N130	QPNVHn		GN							names.223087
 ダーリ	다리	N130	QCTVPl		GN							names.223088
 ダーリィ・ダガー	달리 대거	N130	QPNVHn		GN						だーりぃ・だがー	names.223089
 ダーリウ県	달리주	N130	QCTVPl		GN							names.223090
@@ -220504,7 +220443,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 チェンナイ県	첸나이구	N130	QCTVPl		GN							names.223988
 チェンナナ	쉔 나나	N130	QPNVHn		GN							names.223989
 チェンバレン	체임벌린	N130	QPNVHn	Wb	GN							names.223990
-チェンバレン内閣	제1차 체임벌린 내각	N130	VGt		GN							names.223991
+チェンバレン内閣	체임벌린 내각	N130	VGt		GN							names.223991
 チェンバレン戦時内閣	제2차 체임벌린 내각	N130	VGt		GN							names.223992
 チェンバロ	하프시코드	N110			GN						チェンバロ	names.223993
 チェンバース	체임버스	N130	QPNVHn	Wb	GN						ちぇんばーす	names.223995
@@ -221691,7 +221630,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 チベットの死の修行	티베트, 죽음의 수행	N110			GN							names.225183
 チベットスナギツネ	티베트모래여우	N130	QPNVHn	Wb	GN						ちべっとすなぎつね	names.225184
 チベット仏教	티베트 불교	N110			GN							names.225185
-チベット侵攻	창두 전투	N130	VGt		GN							names.225186
 チベット医学	티베트 의학	N130	VGt		GN							names.225187
 チベット博物館	시짱 박물관	N130	VGt		GN							names.225188
 チベット国歌	티베트의 국가	N130	QWK		GN							names.225189
@@ -222297,7 +222235,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 チャナパット・ブァパン	차나파치 부아판	N130	QPNVHn		GN							names.225841
 チャナ・コンサワット	차나 콘사왓	N130	QPNVHn		GN						ちゃな・こんさわっと	names.225842
 チャナ郡	짜나군	N130	QCTVPl		GN							names.225843
-チャニ	강찬희	N130	QPNVHn	Wb	GN						ちゃに	names.225844
+チャニ	찬희	N130	QPNVHn	Wb	GN						ちゃに	names.225844
 チャニャラル	차냐랄	N130	QCTVPl		GN							names.225845
 チャニャラル県	차냐랄현	N130	QCTVPl		GN							names.225846
 チャニング・H・コックス	채닝 H. 콕스	N130	QPNVHn		GN							names.225847
@@ -223345,7 +223283,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 チャーリー・ニール	찰리 닐	N130	QPNVHn		GN							names.226905
 チャーリー・ハナム	찰리 허냄	N130	QPNVHn		GN							names.226906
 チャーリー・ハフ	찰리 허프	N130	QPNVHn		GN							names.226907
-チャーリー・ハワード	찰리 하워드 사건	N130	QPNVHn		GN							names.226908
+チャーリー・ハワード	찰리 하워드	N130	QPNVHn		GN							names.226908
 チャーリー・ハース	찰리 하스	N130	QPNVHn		GN							names.226909
 チャーリー・バケット	찰리 버킷	N130	QPNVHn		GN						ちゃーりー・ばけっと	names.226910
 チャーリー・バートレットの男子トイレ相談室	찰리 바틀렛	N130	QWK		GN							names.226911
@@ -224032,7 +223970,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 チュニジアサッカー連盟	튀니지 축구 연맹	N130	VGt		GN							names.227596
 チュニジアパビリオン	튀니지 파빌리온	N130	QCTVPl		GN							names.227597
 チュニジア・ディナール	튀니지 디나르	N130	QWK		GN							names.227598
-チュニジア・リーグ	튀니지 리그 프로페시오넬 1	N130	VGt		GN							names.227599
+チュニジア・リーグ	튀니지 리그	N130	VGt		GN							names.227599
 チュニジア戦役	튀니지 전역	N130	VGt		GN							names.227601
 チュニジア王国	튀니지 왕국	N130	QNNVPl		GN							names.227602
 チュニス	튀니스	N130	QCTVPl		GN							names.227603
@@ -225960,7 +225898,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 チリ共産党	칠레 공산당	N130	VGt		GN							names.229539
 チリ国家社会主義運動	칠레 민족사회주의 운동	N130	VGt		GN							names.229540
 チリ国立動物園	칠레 국립동물원	N130	QCTVPl		GN							names.229541
-チリ国立博物館	순수 예술 칠레 국립 박물관	N130	QCTVPl		GN							names.229542
+チリ国立博物館	칠레 국립 박물관	N130	QCTVPl		GN							names.229542
 チリ国立図書館	칠레 국립도서관	N130	VGt		GN							names.229543
 チリ地震	칠레 지진	N110			GN							names.229544
 チリ大学	칠레 대학교	N130	VGt		GN							names.229545
@@ -225971,7 +225909,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 チリ社会党	사회당	N130	VGt		GN							names.229550
 チリ空軍	칠레 공군	N130	VGt		GN							names.229551
 チリ軍	칠레군	N130	VGt		GN							names.229552
-チリ領南極	칠레령 남극 지역	N130	QCTVPl		GN							names.229553
+チリ領南極	칠레령 남극	N130	QCTVPl		GN							names.229553
 チルい	칠하다	N110			GN						ちるい	names.229554
 チルする	칠하다	N110			GN						チルする	names.229555
 チルアウト	칠아웃	N110			GN						ちるあうと	names.229556
@@ -226843,7 +226781,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ツイン・アトランティック	트윈 애틀랜틱	N130	VGt		GN							names.230431
 ツイン・アース	트윈 어스	N130	QWK		GN						ついん・あーす	names.230432
 ツイン・オーダー	트윈 오더	N130	VGt		GN						ついん・おーだー	names.230433
-ツイン・シスター	미스터 트윈 시스터	N130	VGt		GN							names.230434
+ツイン・シスター	트윈 시스터	N130	VGt		GN							names.230434
 ツイン・シャドウ	트윈 섀도	N130	QPNVHn		GN							names.230435
 ツイン・トライアングル・ドラゴン	트윈 트라이앵글 드래곤	N110			GN						ついん・とらいあんぐる・どらごん	names.230436
 ツイン・ハイドライブ・ナイト	트윈 하이드라이브 나이트	N130	QPNVHn		GN						ついん・はいどらいぶ・ないと	names.230438
@@ -227062,7 +227000,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ツタンカーメン王の墓	투탕카멘의 무덤	N130	QCTVPl		GN							names.230651
 ツタンカーメン魂	투탕카멘 혼	N110			GN						つたんかーめんだましい	names.230652
 ツタージャ	주리비얀	N130	QPNVHn	Wb	GN						つたーじゃ	names.230653
-ツダケン	츠다 켄지로	N130	QPNVHn		GN							names.230654
+ツダケン	츠다켄	N130	QPNVHn		GN							names.230654
 ツダ・エマ	츠다 에마	N130	QPNVHn		GN						つだ・えま	names.230655
 ツダール	츠다르	N130	QPNVHn	Wb	GN						つだーる	names.230656
 ツチカメムシ科	땅노린재과	N110			GN							names.230657
@@ -228179,7 +228117,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ティベイ	테바이	N130	QCTVPl		GN							names.231778
 ティベスティ山地	티베스티산맥	N130	QCTVPl		GN							names.231779
 ティベスティ州	티베스티주	N130	QCTVPl		GN							names.231780
-ティベッツ	폴 티베츠	N130	QPNVHn		GN						てぃべっつ	names.231781
+ティベッツ	티베츠	N130	QPNVHn		GN						てぃべっつ	names.231781
 ティベット	티베트	N130	QPNVHn	Wb	GN						てぃべっと	names.231782
 ティベリア	티베리아스	N130	QCTVPl		GN							names.231783
 ティベリウス	티베리우스	N130	QPNVHn	Wb	GN						ティベリウス	names.231784
@@ -230226,7 +230164,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 テニスの王子様 OVA 全国大会篇	테니스의 왕자 OVA 전국대회편	N130	QWK		GN							names.233840
 テニスウェア	테니스웨어	N110			GN						てにすうぇあ	names.233841
 テニスコート	테니스 코트	N110			GN						テニスコート	names.233842
-テニステ	타이조 테니스테	N130	QPNVHn		GN						てにすて	names.233843
+テニステ	테니스테	N130	QPNVHn		GN						てにすて	names.233843
 テニスプレイヤー	테니스 플레이어	N130	QPNVHn		GN						てにすぷれいやー	names.233844
 テニスボール	테니스공	N110			GN						テニスボール	names.233845
 テニスラケット	테니스 라켓	N110			GN						テニスラケット	names.233846
@@ -231120,13 +231058,11 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 テレビ愛媛	TV에히메	N110			GN							names.234744
 テレビ愛知	TV아이치	N110			GN							names.234745
 テレビ愛知株式会社	TV아이치	N130	VGt		GN							names.234746
-テレビ愛知株式会社	TV아이치	N130	VGt		GN							names.234747
 テレビ探偵団	텔레비전 탐정단	N110			GN							names.234748
 テレビ新広島	TV신히로시마	N110			GN						てれびしんひろしま	names.234749
 テレビ新潟	TV니가타	N110			GN							names.234750
 テレビ新潟放送網	TV니가타 방송망	N130	VGt		GN							names.234751
 テレビ朝日	TV아사히	N110			GN						てれびあさひ	names.234752
-テレビ朝日	TV아사히	N110			GN						てれびあさひ	names.234753
 テレビ朝日・ABC金曜9時枠の連続ドラマ	TV아사히 ABC 금요일 9시 연속 드라마	N130	QWK		GN							names.234754
 テレビ朝日土曜時代劇	TV아사히 토요일 밤 8시 시대극	N130	QWK		GN							names.234755
 テレビ朝日日曜8時連続ドラマ	TV아사히 일요일 밤 8시 드라마	N130	QWK		GN							names.234756
@@ -232541,7 +232477,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ディズニーキャッスル	디즈니 캐슬	N130	QPNVHn		GN						でぃずにーきゃっする	names.236185
 ディズニーキャラ	디즈니 캐릭터	N130	QPNVHn		GN						でぃずにーきゃら	names.236186
 ディズニークルーズ	디즈니 크루즈	N110			GN						でぃずにーくるーず	names.236187
-ディズニーシー	도쿄 디즈니시	N110			GN						でぃずにーしー	names.236188
+ディズニーシー	디즈니시	N110			GN						でぃずにーしー	names.236188
 ディズニーシー	디즈니씨	N110			GN							names.236189
 ディズニーシー・シンフォニー	디즈니씨 심포니	N110			GN						でぃずにーしー・しんふぉにー	names.236190
 ディズニージュニア	디즈니 주니어	N130	VGt		GN							names.236191
@@ -233660,7 +233596,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ディーパ・ミートラ	디파 미트라	N130	QPNVHn		GN						でぃーぱ・みーとら	names.237313
 ディーピカー・アミン	디피카 아민	N130	QPNVHn		GN							names.237314
 ディーピカー・パードゥコーン	디피카 파두콘	N130	QPNVHn		GN							names.237315
-ディーブ	디브, 사막의 소년	N130	QWK		GN							names.237316
+ディーブ	디브	N130	QWK		GN							names.237316
 ディーブラスター	디 블래스터	N110			GN						でぃーぶらすたー	names.237317
 ディープ	딥	N130	QPNVHn	Wb	GN						でぃーぷ	names.237318
 ディープアイズ・ホワイト・ドラゴン	딥아이즈 화이트 드래곤	N130	QPNVHn		GN						でぃーぷあいず・ほわいと・どらごん	names.237319
@@ -234199,7 +234135,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 デイリー・トンプソン	데일리 톰슨	N130	QPNVHn		GN							names.237861
 デイリー・ドット	더 데일리 닷	N130	QWK		GN							names.237862
 デイリー・ビューグル	데일리 뷰글	N110			GN						でいりー・びゅーぐる	names.237863
-デイリー・ビースト	더 데일리 비스트	N130	QWK		GN							names.237864
+デイリー・ビースト	데일리 비스트	N130	QWK		GN							names.237864
 デイリー・プラネット	데일리 플래닛	N110			GN						デイリー・プラネット	names.237865
 デイリー・ミラー	데일리 미러	N130	QWK		GN							names.237866
 デイリー・メール	데일리 메일	N130	QWK		GN							names.237867
@@ -235711,7 +235647,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 デスレ星雲人ダイロ	데스레 성운인 다이로	N110			GN						ですれせいうんじんだいろ	names.239381
 デスレ星雲人デフレイム	데스레 성운인 데프레임	N110			GN							names.239382
 デスロイ	데스로이	N130	QPNVHn	Wb	GN						ですろい	names.239383
-デスロウ	데스 로우 레코드	N130	QPNVHn		GN						ですろう	names.239384
+デスロウ	데스 로우	N130	QPNVHn		GN						ですろう	names.239384
 デスロック	데스록	N130	QPNVHn	Wb	GN							names.239385
 デスロック/戦略ガス兵器を追え!	살인 개스	N130	QWK		GN							names.239386
 デスロール	데스롤	N110			GN						ですろーる	names.239387
@@ -236758,7 +236694,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 デビルコっち	데빌코치	N130	QPNVHn	Wb	GN						でびるこっち	names.240449
 デビルゴースター	데빌고스타	N110			GN						でびるごーすたー	names.240450
 デビルサターン6	데빌 새턴 6	N130	QPNVHn		GN							names.240451
-デビルサバイバー	여신이문록 데빌 서바이버	N130	QWK		GN						デビルサバイバー	names.240452
+デビルサバイバー	데빌 서바이버	N130	QWK		GN						デビルサバイバー	names.240452
 デビルサバイバー 2	데빌 서바이버 2	N130	QWK		GN							names.240453
 デビルサバイバー2	데빌 서바이버 2	N130	QWK		GN							names.240454
 デビルサバイバー主人公	데빌 서바이버 주인공	N130	QPNVHn		GN							names.240455
@@ -236882,7 +236818,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 デビルロードラン	데빌 로드 런	N130	QPNVHn		GN						でびるろーどらん	names.240573
 デビルローラ	데빌 로라	N110			GN						でびるろーら	names.240574
 デビルワールド	데빌 월드	N130	QWK		GN						デビルワールド	names.240575
-デビル・インサイド	더 데빌 인사이드	N130	QWK		GN							names.240576
+デビル・インサイド	데빌 인사이드	N130	QWK		GN							names.240576
 デビル・イン・シャドー	데빌 인 섀도	N110			GN						でびる・いん・しゃどー	names.240577
 デビル・クラーケン	데빌 크라켄	N130	QPNVHn		GN						でびる・くらーけん	names.240578
 デビル・コマンド・ドラゴン	데빌 커맨드 드래곤	N110			GN						でびる・こまんど・どらごん	names.240579
@@ -237866,7 +237802,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 デリック・ウィブリー	데릭 위블리	N130	QPNVHn		GN							names.241578
 デリック・ウィリアムス	데릭 윌리엄스	N130	QPNVHn		GN							names.241579
 デリック・ウィリアムズ	데릭 윌리엄스	N130	QPNVHn		GN							names.241580
-デリック・エティエンヌ	데릭 에티엔 주니어	N130	QPNVHn		GN							names.241581
+デリック・エティエンヌ	데릭 에티엔	N130	QPNVHn		GN							names.241581
 デリック・オコナー	데릭 오코너	N130	QPNVHn		GN							names.241582
 デリック・コールマン	데릭 콜먼	N130	QPNVHn		GN							names.241583
 デリック・シクア	데릭 시쿠아	N130	QPNVHn		GN							names.241584
@@ -241015,7 +240951,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 トニー・ソラローニ	토니 솔라로니	N130	QPNVHn		GN						とにー・そらろーに	names.244755
 トニー・タッブス	토니 터브스	N130	QPNVHn		GN							names.244756
 トニー・タランティーノ	토니 타란티노	N130	QPNVHn		GN							names.244757
-トニー・タン	토니 탄 켕 얌	N130	QPNVHn		GN							names.244758
+トニー・タン	토니 탄	N130	QPNVHn		GN							names.244758
 トニー・ダクラス	토니 더글러스	N130	QPNVHn		GN							names.244759
 トニー・ダニエル	토니 대니얼	N130	QPNVHn		GN							names.244760
 トニー・ダニエルズ	토니 대니얼스	N130	QPNVHn		GN							names.244761
@@ -241042,7 +240978,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 トニー・ナッポ	토니 내포	N130	QPNVHn		GN							names.244782
 トニー・ナルディ	토니 나르디	N130	QPNVHn		GN							names.244783
 トニー・ニコラコプロス	토니 니콜라코풀로스	N130	QPNVHn		GN							names.244784
-トニー・ニュートン	브레인트리의 뉴턴 남작 토니 뉴턴	N130	QPNVHn		GN							names.244785
+トニー・ニュートン	토니 뉴턴	N130	QPNVHn		GN							names.244785
 トニー・ノウルズ	토니 놀스	N130	QPNVHn		GN							names.244786
 トニー・ハドリー	토니 해들리	N130	QPNVHn		GN							names.244787
 トニー・ハンター	앤서니 R. 헌터	N130	QPNVHn		GN							names.244788
@@ -242140,7 +242076,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 トム・パパ	톰 파파	N130	QPNVHn		GN							names.245884
 トム・パリス	톰 패리스	N110			GN						とむ ぱりす	names.245885
 トム・パワーズ	톰 파워스	N130	QPNVHn		GN							names.245886
-トム・パーカー	톰 파커 대령	N130	QPNVHn		GN							names.245887
+トム・パーカー	톰 파커	N130	QPNVHn		GN							names.245887
 トム・パーカー・ボウルズ	톰 파커 볼스	N130	QPNVHn		GN							names.245888
 トム・ヒックス	톰 힉스	N130	QPNVHn		GN							names.245889
 トム・ヒドルストン	톰 히들스턴	N130	QPNVHn		GN						トム・ヒドルストン	names.245890
@@ -242576,7 +242512,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 トライフォーカサー	트라이포커서	N110			GN						とらいふぉーかさー	names.246323
 トライフォース	트라이포스	N110			GN						トライフォース	names.246324
 トライフォースラッシュ	트라이포스 러시	N110			GN						とらいふぉーすらっしゅ	names.246326
-トライフォース三銃士	젤다의 전설 트라이포스 삼총사	N130	QWK		GN							names.246327
+トライフォース三銃士	트라이포스 삼총사	N130	QWK		GN							names.246327
 トライフォース農法	트라이포스 농법	N110			GN							names.246328
 トライフル	트라이플	N110			GN						トライフル	names.246329
 トライブ	트라이브	N130	VGt		GN							names.246330
@@ -242787,7 +242723,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 トラップ・ファミリー・ロッジ	트랩 패밀리 롯지	N130	QCTVPl		GN							names.246539
 トラップ・マスター	트랩 마스터	N130	QPNVHn		GN						とらっぷ・ますたー	names.246540
 トラップ一家物語	알프스의 메아리	N130	QWK		GN							names.246541
-トラップ艦長	게오르크 루트비히 폰 트라프	N130	QPNVHn		GN							names.246542
 トラップ～最も残酷な愛~	트랩	N130	QWK		GN							names.246543
 トラテロルコ	틀라텔롤코	N130	QCTVPl		GN							names.246544
 トラテロルコ事件	틀라텔로코 참사	N130	VGt		GN							names.246545
@@ -243116,7 +243051,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 トランプマン	트럼프먼	N110			GN						とらんぷまん	names.246882
 トランプラブレター	트럼프 러브레터	N110			GN						とらんぷらぶれたー	names.246883
 トランプルド・バイ・タートルズ	트램플드 바이 터틀스	N130	VGt		GN							names.246884
-トランプ・インターナショナル	트럼프 인터내셔널 호텔 라스베이거스	N130	VGt		GN							names.246885
+トランプ・インターナショナル	트럼프 인터내셔널	N130	VGt		GN							names.246885
 トランプ・インターナショナル・ホテル・アンド・タワー	트럼프 인터내셔널 호텔 앤드 타워	N130	VGt		GN							names.246886
 トランプ・オーガナイゼイション	트럼프 기업	N130	VGt		GN							names.246887
 トランプ・シャトル	트럼프 셔틀	N130	VGt		GN							names.246888
@@ -244231,7 +244166,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 トルネイドン	토르네이돈	N130	QPNVHn	Wb	GN						とるねいどん	names.248014
 トルネコ	토르네코	N110			GN						とるねこ	names.248015
 トルネコ3	토르네코의 대모험: 불가사의 던전	N130	QWK		GN							names.248016
-トルネコの大冒険	토르네코의 대모험: 불가사의 던전	N130	QWK		GN							names.248017
+トルネコの大冒険	토르네코의 대모험	N130	QWK		GN							names.248017
 トルネコの大冒険 不思議のダンジョン	토르네코의 대모험: 불가사의 던전	N130	QWK		GN							names.248018
 トルネコの大冒険2	드래곤 퀘스트 캐릭터즈 토르네코의 대모험 2: 불가사의 던전	N130	QWK		GN							names.248019
 トルネコの大冒険3	토르네코의 대모험: 불가사의 던전	N130	QWK		GN							names.248020
@@ -244434,7 +244369,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 トルーパー・モデル	트루퍼 모델	N110			GN						とるーぱー もでる	names.248217
 トループモン	트루프몬	N110			GN						とるーぷもん	names.248218
 トループ郡	트루프군	N130	QCTVPl		GN							names.248219
-トルーマン	해리 S. 트루먼	N130	QPNVHn		GN						とるーまん	names.248220
+トルーマン	트루먼	N130	QPNVHn		GN						とるーまん	names.248220
 トルーマン・カポーティ	트루먼 커포티	N130	QPNVHn		GN							names.248221
 トルーマン・スミス	트루먼 스미스	N130	QPNVHn		GN							names.248222
 トルーマン委員会	트루먼 위원회	N130	VGt		GN							names.248223
@@ -244601,7 +244536,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 トレジャーベース	트레저 베이스	N110			GN						とれじゃーべーす	names.248385
 トレジャーマーク	트레저 마크	N130	QPNVHn		GN						とれじゃーまーく	names.248386
 トレジャーモルカー	트레저 몰카	N130	QPNVHn		GN						とれじゃーもるかー	names.248387
-トレジャー・アイランド	트레저 아일랜드 호텔 앤 카지노	N130	VGt		GN							names.248388
+トレジャー・アイランド	트레저 아일랜드	N130	VGt		GN							names.248388
 トレジャー・アイランド・メディア	트레저 아일랜드 미디어	N130	VGt		GN							names.248389
 トレジャー・ハンターズ/進め!笑撃冒険王	위드아웃 어 패들	N130	QWK		GN							names.248391
 トレジャー・パンダー	트레저 팬더	N130	QPNVHn		GN						とれじゃー・ぱんだー	names.248392
@@ -245511,7 +245446,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 トンモト	톰모트	N130	QCTVPl		GN							names.249308
 トンヤレ節	미야상 미야상	N110			GN							names.249309
 トンラリアーノ三世	톤라리아노 3세	N130	QPNVHn		GN						とんらりあーの	names.249310
-トンレサップ	톤레사프호	N130	QCTVPl		GN							names.249311
+トンレサップ	톤레사프	N130	QCTVPl		GN							names.249311
 トンレサップ航空	톤레사프 항공	N130	VGt		GN							names.249312
 トンロー	통로	N130	QCTVPl		GN						とんろー	names.249313
 トン・コープマン	톤 쿠프만	N130	QPNVHn		GN							names.249314
@@ -246591,7 +246526,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ドイツ労働総同盟	독일노동조합동맹	N130	VGt		GN							names.250396
 ドイツ労働者党	독일 노동자당	N130	VGt		GN							names.250397
 ドイツ十字章	독일십자장	N130	QWK		GN							names.250398
-ドイツ博物館	국립 독일 박물관	N130	VGt		GN							names.250399
+ドイツ博物館	독일 박물관	N130	VGt		GN							names.250399
 ドイツ占領下のポーランド	독일의 폴란드 점령기	N130	QCTVPl		GN							names.250400
 ドイツ取引所	도이치 뵈르제	N130	VGt		GN							names.250401
 ドイツ史	독일의 역사	N110			GN							names.250402
@@ -246676,11 +246611,11 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ドイツ艦	독일 함선	N110			GN						どいつかん	names.250481
 ドイツ艦娘	독일 칸무스	N110			GN							names.250482
 ドイツ表現主義	독일 표현주의	N130	VGt		GN							names.250483
-ドイツ西部	구연방주	N130	QCTVPl		GN							names.250484
+ドイツ西部	독일 서부	N130	QCTVPl		GN							names.250484
 ドイツ規格協会	독일 공업 규격 위원회	N130	VGt		GN							names.250485
 ドイツ観念論	독일의 이상주의	N130	VGt		GN							names.250486
 ドイツ語	독일어	N110			GN							names.250487
-ドイツ語共同体	벨기에 독일어 공동체	N130	QCTVPl		GN							names.250488
+ドイツ語共同体	독일어 공동체	N130	QCTVPl		GN							names.250488
 ドイツ語圏議会	독일어 공동체 의회	N130	VGt		GN							names.250489
 ドイツ語版ウィキペディア	독일어 위키백과	N130	QWK		GN							names.250490
 ドイツ貯蓄銀行協会	독일 저축은행협회	N130	VGt		GN							names.250491
@@ -247264,7 +247199,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ドクスト	닥스톤	N130	QWK		GN						どくすと	names.251073
 ドクスパリンスキー地区	도쿠스파린스키군	N130	QCTVPl		GN							names.251074
 ドクタケ	도쿠타케	N130	QPNVHn	Wb	GN						どくたけ	names.251075
-ドクタケ忍者隊最強の軍師	극장판 닌자보이 란타로: 도쿠타케 닌자대 최강의 군사	N130	QWK		GN							names.251076
+ドクタケ忍者隊最強の軍師	도쿠타케 닌자대 최강의 군사	N130	QWK		GN							names.251076
 ドクター	닥터	N130	QPNVHn	Wb	GN						ドクター	names.251077
 ドクター=ファンクビート	닥터=펑크비트	N130	QWK		GN						どくたーふぁんくびーと	names.251078
 ドクターD	닥터 D	N130	QPNVHn		GN						どくたーでぃー	names.251079
@@ -247738,7 +247673,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ドッキング	단미	N110			GN						ドッキング	names.251553
 ドッキー	도키	N130	QPNVHn	Wb	GN						どっきー	names.251554
 ドック	독	N110			GN						どっく	names.251555
-ドックランズ	런던 도클랜즈	N130	QCTVPl		GN						どっくらんず	names.251557
+ドックランズ	도클랜즈	N130	QCTVPl		GN						どっくらんず	names.251557
 ドックランズ・スタジアム	도클랜즈 스타디움	N130	QCTVPl		GN							names.251558
 ドックランズ・ライト・レイルウェイ	도크랜드 경전철	N130	QCTVPl		GN							names.251559
 ドックン	독쿤	N110			GN						どっくん	names.251560
@@ -248384,7 +248319,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ドボイ	도보이	N130	QCTVPl		GN							names.252205
 ドボイ地方	도보이 지방	N130	QCTVPl		GN							names.252206
 ドボォ	도보오	N110			GN						どぼぉ	names.252207
-ドボルザーク	안토닌 드보르자크	N110			GN						どぼるざーく	names.252208
+ドボルザーク	드보르자크	N110			GN						どぼるざーく	names.252208
 ドボルヘアー	도볼 헤어	N110			GN						どぼるへあー	names.252209
 ドボルベルク	도볼베르크	N110			GN						どぼるべるく	names.252210
 ドボルベルク亜種	도볼베르크 아종	N110			GN							names.252211
@@ -249050,7 +248985,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ドラキュラ・ヴラド・ツェペシュ	드라큘라 블라드 체페슈	N130	QPNVHn		GN						どらきゅら・ゔらど・つぇぺしゅ	names.252878
 ドラキュラ三世	드라큘라 3세	N130	QPNVHn		GN							names.252879
 ドラキュラ二世	드라큘라 2세	N130	QPNVHn		GN						どらきゅらにせい	names.252880
-ドラキュラ伝説	캐슬바니아: 디 어드벤처	N130	QPNVHn		GN							names.252881
 ドラキュラ伝説II	캐슬바니아 II: 벨몬트의 복수	N110			GN							names.252882
 ドラキュラ伯爵	드라큘라 백작	N130	QPNVHn		GN							names.252883
 ドラキュラ四世	드라큘라 4세	N130	QPNVHn		GN						どらきゅらよんせい	names.252884
@@ -249762,7 +249696,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ドラマスペシャル	드라마 스페셜	N130	QWK		GN						どらますぺしゃる	names.253620
 ドラマダ	드라마다	N110			GN						どらまだ	names.253621
 ドラマチック	드라마틱	N110			GN						どらまちっく	names.253622
-ドラマチックステージ	아이돌마스터 SideM 드라마틱 스테이지	N130	QWK		GN						どらまちっくすてーじ	names.253623
+ドラマチックステージ	드라마틱 스테이지	N130	QWK		GN						どらまちっくすてーじ	names.253623
 ドラマチック・サンデー	드라마틱 선데이	N110			GN						どらまちっくさんでー	names.253624
 ドラマツルギー	드라마투르기	N130	QPNVHn	Wb	GN						どらまつるぎー	names.253625
 ドラマティカ	드라마티카	N130	VGt		GN						どらまてぃか	names.253626
@@ -249773,7 +249707,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ドラマト	드라마토	N130	QWK		GN						どらまと	names.253631
 ドラマヌ・クリバリー	드라만 쿨리발리	N130	QPNVHn		GN							names.253632
 ドラマネ・トラオレ	드라만 트라오레	N130	QPNVHn		GN							names.253633
-ドラマハウス	드라마하우스 스튜디오	N130	VGt		GN						どらまはうす	names.253634
+ドラマハウス	드라마하우스	N130	VGt		GN						どらまはうす	names.253634
 ドラマパロ	드라마 패러디	N110			GN						どらまぱろ	names.253635
 ドラマフィーバー	드라마피버	N130	VGt		GN							names.253636
 ドラマプレミア10	드라마 프리미어 10	N130	QWK		GN							names.253637
@@ -250235,7 +250169,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ドリームアカデミー	드림 아카데미	N130	VGt		GN						どりーむあかでみー	names.254098
 ドリームアス・カンパニー	드림어스컴퍼니	N130	VGt		GN							names.254099
 ドリームイーター	드림 이터	N110			GN						どりーむいーたー	names.254100
-ドリームウィーバー	어도비 드림위버	N130	QWK		GN							names.254101
+ドリームウィーバー	드림위버	N130	QWK		GN							names.254101
 ドリームウイルス	드림 바이러스	N110			GN						どりーむういるす	names.254102
 ドリームウォーカー	드림워커	N130	QWK		GN						どりーむうぉーかー	names.254103
 ドリームエイジカップ	드림 에이지 컵	N110			GN						どりーむえいじかっぷ	names.254104
@@ -250636,7 +250570,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ドレイモンド・グリーン	드레이먼드 그린	N130	QPNVHn		GN							names.254506
 ドレイン	드레인	N110			GN						どれいん	names.254507
 ドレインキッス	드레인키스	N110			GN						ドレインキッス	names.254508
-ドレインキッス	드레인키스	N110			GN						ドレインキッス	names.254509
 ドレインディモス	드레인디모스	N110			GN						どれいんでぃもす	names.254510
 ドレインパンチ	드레인펀치	N110			GN						ドレインパンチ	names.254511
 ドレイヴン	드레이븐	N130	QPNVHn	Wb	GN							names.254512
@@ -252374,7 +252307,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ナイト・ドラゴリッチ	나이트 드래골리치	N130	QPNVHn		GN						ないと・どらごりっち	names.256271
 ナイト・ドラゴリッチ	나이트 드라고리치	N130	QPNVHn		GN						ナイト・ドラゴリッチ	names.256272
 ナイト・ナイン	나이트 나인	N130	QPNVHn		GN						ないと・ないん	names.256273
-ナイト・ハウス	더 나이트 하우스	N130	QWK		GN							names.256274
+ナイト・ハウス	나이트 하우스	N130	QWK		GN							names.256274
 ナイト・ビフォア 俺たちのメリーハングオーバー	더 나이트 비포	N130	QWK		GN							names.256276
 ナイト・ラヴェル	나이트 로벨	N130	QPNVHn		GN							names.256277
 ナイト・ロアー	나이트 로어	N130	QWK		GN							names.256278
@@ -252477,7 +252410,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ナインハルト・ズィーガー	나인할트 지거	N130	QPNVHn		GN						ないんはると ずぃーがー	names.256378
 ナインハート	나인하트	N110			GN						ないんはーと	names.256379
 ナインハート・フォン・ルビスタイン	나인하트 폰 루비스타인	N130	QPNVHn		GN						ないんはーと・ふぉん・るびすたいん	names.256380
-ナインハーフ	나인 하프 위크	N130	QWK		GN							names.256381
+ナインハーフ	나인 하프	N130	QWK		GN							names.256381
 ナインハーフ2	나인 하프 위크 2	N130	QWK		GN							names.256382
 ナインバー	나인바	N110			GN						ないんばー	names.256383
 ナインパズル	나인 퍼즐	N130	QWK		GN							names.256384
@@ -253829,7 +253762,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ナティ・ペルソ	나티 펠루소	N130	QPNVHn		GN							names.257746
 ナティ・ムテワ	나티 음테트와	N130	QPNVHn		GN							names.257747
 ナディ	나디	N130	QPNVHn	Wb	GN						なでぃ	names.257749
-ナディア	폭시 디	N130	QPNVHn		GN						なでぃあ	names.257750
 ナディア	나디아	N130	QPNVHn	Wb	GN						ナディア	names.257751
 ナディアッド	나디다	N130	QCTVPl		GN							names.257752
 ナディア・アリ	나디아 알리	N130	QPNVHn		GN							names.257753
@@ -254274,7 +254206,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ナフトガス・ウクライナ	나프토가즈	N130	VGt		GN							names.258194
 ナフト・アル・ジャヌーブSC	나프트 알주눕 SC	N130	VGt		GN							names.258195
 ナフト・テヘランFC	나프트 테헤란 FC	N130	VGt		GN							names.258196
-ナフド	엔 나후드	N130	QCTVPl		GN						なふど	names.258197
+ナフド	나후드	N130	QCTVPl		GN						なふど	names.258197
 ナフパクトス	나프파크토스	N130	QCTVPl		GN							names.258198
 ナフプリオ	나플리오	N130	QCTVPl		GN							names.258199
 ナフマン・アロンシャイン	나흐만 아론샤인	N130	QPNVHn		GN							names.258200
@@ -255621,7 +255553,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ニイガング	니이강구	N130	QPNVHn	Wb	GN						にいがんぐ	names.259552
 ニイギョ	니교	N110			GN						にぎょ	names.259553
 ニイタカ	니이타카	N110			GN						にいたか	names.259554
-ニイナ	하세가와 니이나	N130	QPNVHn		GN						にいな	names.259555
 ニイナ	니이나	N130	QPNVHn	Wb	GN						ニイナ	names.259556
 ニイナ・チュール	니이나 츄르	N130	QPNVHn		GN						にいな・ちゅーる	names.259557
 ニイナ・チュール	니이나 튤	N130	QPNVHn		GN						ニイナ・チュール	names.259558
@@ -258104,7 +258035,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ニューグレンジ	뉴그레인지	N130	QCTVPl		GN							names.262048
 ニューケンジントン	뉴켄징턴	N130	QCTVPl		GN							names.262049
 ニューゲン	뉴겐	N130	QPNVHn	Wb	GN						にゅーげん	names.262050
-ニューゲート	에드워드 뉴게이트	N130	QPNVHn		GN							names.262051
+ニューゲート	뉴게이트	N130	QPNVHn		GN							names.262051
 ニューゲート監獄	뉴게이트 감옥	N130	VGt		GN							names.262052
 ニューゲーム	뉴 게임	N110			GN						にゅーげーむ	names.262053
 ニューコア	누코	N130	VGt		GN							names.262054
@@ -258214,7 +258145,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ニューズデイ	뉴스데이	N130	QWK		GN							names.262161
 ニューズボーイズ	뉴스보이스	N130	VGt		GN							names.262162
 ニューズ・コーポレーション	뉴스 코퍼레이션	N130	VGt		GN						にゅーず・こーぽれーしょん	names.262163
-ニューズ・ビルディング	데일리 뉴스 빌딩	N130	QCTVPl		GN							names.262164
+ニューズ・ビルディング	뉴스 빌딩	N130	QCTVPl		GN							names.262164
 ニューセラム	뉴세일럼	N130	QCTVPl		GN							names.262165
 ニューソン	뉴손	N130	QPNVHn	Wb	GN						にゅーそん	names.262166
 ニューソート	신사상 운동	N130	VGt		GN							names.262167
@@ -260560,7 +260491,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ネオ生命体	네오 생명체	N130	QPNVHn		GN							names.264526
 ネオ皇帝	네오 황제	N130	QPNVHn		GN						ねおこうてい	names.264527
 ネオ童実野シティ	네오 도미노 시티	N110			GN							names.264528
-ネカサ	클럽 네카사	N130	VGt		GN						ねかさ	names.264529
+ネカサ	네카사	N130	VGt		GN						ねかさ	names.264529
 ネカネ・スウィート	네카네 스위트	N130	QPNVHn		GN							names.264530
 ネカネ・スプリングフィールド	네카네 스프링필드	N130	QPNVHn		GN						ねかね・すぷりんぐふぃーるど	names.264531
 ネカピン	네카핀	N110			GN						ねかぴん	names.264532
@@ -261211,7 +261142,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ネットギア	넷기어	N130	VGt		GN							names.265182
 ネットケイバ	넷케이바	N130	QWK		GN						ねっとけいば	names.265183
 ネットゲーム	온라인 게임	N130	QWK		GN						ねっとげーむ	names.265184
-ネットゴースト	넷 고스트 피포파	N130	QWK		GN						ねっとごーすと	names.265185
+ネットゴースト	넷 고스트	N130	QWK		GN						ねっとごーすと	names.265185
 ネットサル	넷살	N130	QWK		GN						ねっとさる	names.265186
 ネットサーフィン	네트서핑	N110			GN						ねっとさーふぃん	names.265187
 ネットストーカー	사이버 스토킹	N110			GN						ねっとすとーかー	names.265188
@@ -261383,7 +261314,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ネバプール	나바푸르	N130	QCTVPl		GN							names.265355
 ネバル	네발	N130	QPNVHn	Wb	GN						ねばる	names.265356
 ネバル	네바루	N130	QPNVHn	Wb	GN						ネバル	names.265357
-ネバンリンナ	롤프 네반린나	N110			GN						ねばんりんな	names.265358
+ネバンリンナ	네반린나	N110			GN						ねばんりんな	names.265358
 ネバー	네버	N110			GN						ねばー	names.265359
 ネバーアフター～逆転メルヘン～	네버 애프터 ~역전 메르헨~	N130	QWK		GN							names.265360
 ネバーウェア	네버웨어	N130	QWK		GN							names.265361
@@ -263009,7 +262940,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ノリス・パッカード	노리스 패커드	N130	QPNVHn		GN						のりす・ぱっかーど	names.266993
 ノリス・ブラッドベリー	노리스 브래드버리	N130	QPNVHn		GN							names.266994
 ノリス・ボーデン	노리스 보든	N130	QPNVHn		GN							names.266995
-ノリタケ	노리타케 컴퍼니 리미티드	N130	VGt		GN						のりたけ	names.266996
+ノリタケ	노리타케	N130	VGt		GN						のりたけ	names.266996
 ノリタケの森	노리타케의 숲	N130	VGt		GN							names.266997
 ノリダー	노리다	N110			GN						のりだー	names.266998
 ノリッジ	노리치	N130	QCTVPl		GN						ノリッジ	names.266999
@@ -264260,7 +264191,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ノーヴァ・シントラ	노바신트라	N130	QCTVPl		GN							names.268258
 ノーヴァ・フリブルゴ	노바 프리부르구	N130	QCTVPl		GN							names.268259
 ノーヴァ神聖国	노바 신성국	N110			GN							names.268260
-ノーヴィス	더 노비스	N130	QWK		GN							names.268261
+ノーヴィス	노비스	N130	QWK		GN							names.268261
 ノーヴィダス・フィーデッム	노비다스 피데뭄	N130	QPNVHn		GN						のーゔぃだす・ふぃーでっむ	names.268262
 ノーヴィ・リーグレ	노비리구레	N130	QCTVPl		GN							names.268263
 ノーヴィ・ヴェーリア	노비벨리아	N130	QCTVPl		GN							names.268264
@@ -264683,7 +264614,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ハイドラ・ベル	하이드라 벨	N130	QPNVHn		GN						はいどら・べる	names.268691
 ハイドラー	하이드라	N130	QPNVHn	Wb	GN						はいどらー	names.268692
 ハイドリッヒ・ラング	하이드리히 랑	N130	QPNVHn		GN						はいどりっひ・らんぐ	names.268693
-ハイドリヒ	라인하르트 하이드리히	N110			GN						はいどりひ	names.268694
+ハイドリヒ	하이드리히	N110			GN						はいどりひ	names.268694
 ハイドルン・バーソロム	하이드룬 바르톨로메오	N130	QPNVHn		GN							names.268696
 ハイドレンジア	수국	N110			GN						はいどれんじあ	names.268697
 ハイドレンジア	하이드렌지아	N110			GN						ハイドレンジア	names.268698
@@ -265952,7 +265883,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ハスキール	하스키르	N130	QPNVHn	Wb	GN						はすきーる	names.269982
 ハスキー・エナジー	허스키에너지	N130	VGt		GN							names.269983
 ハスキー・スタジアム	허스키 스타디움	N130	QCTVPl		GN							names.269984
-ハスキー作戦	연합군의 시칠리아 침공	N130	VGt		GN							names.269985
 ハスク	허스크	N130	QPNVHn	Wb	GN						ハスク	names.269986
 ハスクバーナ	허스크바나	N110			GN						はすくばーな	names.269987
 ハスケル	해스컬	N130	QCTVPl		GN							names.269988
@@ -266590,7 +266520,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ハドソン夫人	허드슨 부인	N130	QPNVHn		GN							names.270638
 ハドソン山	허드슨 화산	N130	QCTVPl		GN							names.270639
 ハドソン川	허드슨강	N110			GN						はどそんがわ	names.270640
-ハドソン川の奇跡	설리: 허드슨강의 기적	N130	QWK		GN							names.270641
+ハドソン川の奇跡	허드슨강의 기적	N130	QWK		GN							names.270641
 ハドソン海峡	허드슨 해협	N130	QCTVPl		GN							names.270643
 ハドソン湾	허드슨만	N130	QCTVPl		GN							names.270644
 ハドソン湾会社	허드슨 베이 회사	N130	VGt		GN							names.270645
@@ -267073,7 +267003,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ハビブ・ヌルマゴメドフ	하비프 누르마고메도프	N130	QPNVHn		GN						ハビブ・ヌルマゴメドフ	names.271134
 ハビブ・ハビブ	하비브 하비부	N130	QPNVHn		GN							names.271135
 ハビブ銀行広場	하비브 뱅크 플라자	N130	QCTVPl		GN							names.271136
-ハビマー	하비마 극장	N130	VGt		GN						はびまー	names.271137
+ハビマー	하비마	N130	VGt		GN						はびまー	names.271137
 ハビン	하빈	N130	QPNVHn	Wb	GN						はびん	names.271138
 ハビ・ガラン	하비 갈란	N130	QPNVHn		GN							names.271139
 ハビ・グラシア	하비 그라시아	N130	QPNVHn		GN							names.271140
@@ -267755,7 +267685,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ハリウッド・ヒルズ	할리우드힐스	N130	QCTVPl		GN							names.271827
 ハリウッド・ピクチャーズ	할리우드 픽처스	N130	VGt		GN							names.271828
 ハリウッド・ボウル	할리우드 볼	N130	QCTVPl		GN							names.271829
-ハリウッド・リポーター	더 할리우드 리포터	N130	QWK		GN							names.271830
+ハリウッド・リポーター	할리우드 리포터	N130	QWK		GN							names.271830
 ハリウッド・ルーズベルト・ホテル	할리우드 루즈벨트 호텔	N130	VGt		GN							names.271831
 ハリウッド・レコード	할리우드 레코드	N130	VGt		GN							names.271832
 ハリウッド・レヴィユー	할리우드 리뷰 오브 1929	N130	QWK		GN							names.271833
@@ -271254,7 +271184,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ハート・クレーン	하트 크레인	N130	QPNVHn		GN							names.275374
 ハート・ステイン	하트 스테인	N130	QWK		GN							names.275375
 ハート・デントン	하트 데튼	N130	QPNVHn		GN							names.275376
-ハート・ファウンデーション	더 하트 파운데이션	N130	VGt		GN							names.275377
+ハート・ファウンデーション	하트 파운데이션	N130	VGt		GN							names.275377
 ハート・ファミリー	하트 가문	N130	VGt		GN							names.275378
 ハート・ヘルス・パーク	보니 필드	N130	QCTVPl		GN							names.275379
 ハート・ボックナー	하트 보크너	N130	QPNVHn		GN							names.275380
@@ -271474,7 +271404,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ハーバード神学校	하바드 대학교 신학부	N130	VGt		GN							names.275612
 ハーバード美術館群	하버드 미술관	N130	QCTVPl		GN							names.275613
 ハーバーハイウェイ	하버 하이웨이	N130	QCTVPl		GN							names.275614
-ハーバーブリッジ	시드니 하버 브리지	N130	QCTVPl		GN						はーばーぶりっじ	names.275615
+ハーバーブリッジ	하버 브리지	N130	QCTVPl		GN						はーばーぶりっじ	names.275615
 ハーバー・ド・エクレール	하버 드 에클레르	N130	QPNVHn		GN						はーばー・ど・えくれーる	names.275616
 ハーバー・ビューFC	하보우어 뷰 FC	N130	VGt		GN							names.275617
 ハーバー・フロント駅	하버 프런트 역	N130	QCTVPl		GN							names.275618
@@ -272378,7 +272308,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 バイテレク	바이테렉	N130	QWK		GN							names.276529
 バイディン寺	바이딘사	N130	VGt		GN							names.276530
 バイデン	바이든	N130	QPNVHn	Wb	GN							names.276531
-バイデン大統領	조 바이든	N130	QPNVHn		GN							names.276532
 バイデン家	바이든가	N130	VGt		GN							names.276533
 バイト	바이트	N110			GN						バイト	names.276534
 バイト&バーク	바이트 & 바크	N130	QPNVHn		GN						ばいと&ばーく	names.276535
@@ -272453,7 +272382,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 バイブルト	바이부르트	N130	QCTVPl		GN							names.276606
 バイブルト県	바이부르트주	N130	QCTVPl		GN							names.276607
 バイブルハンターアドベント	바이블 헌터 어드벤트	N130	QWK		GN						ばいぶるはんたーあどべんと	names.276608
-バイブルブラック	바이블 블랙 -라 노체 드 발푸르기스-	N130	QWK		GN						バイブルブラック	names.276609
+バイブルブラック	바이블 블랙	N130	QWK		GN						バイブルブラック	names.276609
 バイブル・ベルト	바이블 벨트	N130	QCTVPl		GN							names.276610
 バイブレーション	바이브레이션	N110			GN						バイブレーション	names.276611
 バイブレーター	바이브레이터	N110			GN						ばいぶれーたー	names.276612
@@ -274245,7 +274174,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 バッハアルプゼー	바흐알프호	N130	QCTVPl		GN							names.278457
 バッハハウス・アイゼナハ	바흐하우스	N130	VGt		GN							names.278458
 バッハマン	바흐만	N130	QWK		GN							names.278459
-バッハ会長	토마스 바흐	N130	QPNVHn		GN							names.278460
 バッハ家	바흐 가문	N130	VGt		GN							names.278461
 バッバ・クロスビー	버바 크로즈비	N130	QPNVHn		GN							names.278462
 バッバ・スターリング	버바 스탈링	N130	QPNVHn		GN							names.278463
@@ -275450,7 +275378,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 バホス・デ・アイナ	바호스데아이나	N130	QCTVPl		GN							names.279684
 バホディリオ・ソールトノフ	바호디르존 술토노프	N130	QPNVHn		GN							names.279685
 バホディル・ジャロロフ	바호디르 잘롤로프	N130	QPNVHn		GN							names.279686
-バホヌエボ	바호 누에보 뱅크	N130	QCTVPl		GN						ばほぬえぼ	names.279687
+バホヌエボ	바호 누에보	N130	QCTVPl		GN						ばほぬえぼ	names.279687
 バボラ	바보라	N130	QPNVHn	Wb	GN						ばぼら	names.279688
 バボロキ・テベ	바볼로키 테베	N130	QPNVHn		GN							names.279689
 バボージャブ	바보자부	N130	QPNVHn	Wb	GN							names.279690
@@ -277331,7 +277259,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 バンジョーとカズーイシリーズ	반조 카주이	N130	QWK		GN							names.281594
 バンジョーパイロット	밴조 파일럿	N110			GN						ばんじょーぱいろっと	names.281595
 バンジョー・ウエキ・タイラー	반조 우에키 타일러	N130	QPNVHn		GN						ばんじょー うえき たいらー	names.281596
-バンジー	밴시	N110			GN						ばんじー	names.281597
 バンジーきゅうす	번지주전자	N130	QPNVHn	Wb	GN						ばんじーきゅうす	names.281598
 バンジーガム	번지검	N130	QPNVHn	Wb	GN						ばんじーがむ	names.281599
 バンジーキング	뱅지킹	N110			GN						ばんじーきんぐ	names.281600
@@ -278318,7 +278245,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 バード・クーパー	버트 쿠퍼	N130	QPNVHn		GN							names.282594
 バード・スウェイル	브래드 스웨일	N130	QPNVHn		GN							names.282595
 バード・ドーパント	버드 도펀트	N110			GN						バード・ドーパント	names.282597
-バード・ドーパント	버드 도펀트	N110			GN						バード・ドーパント	names.282598
 バード・フェイス	버드 페이스	N130	QPNVHn		GN						ばーど ふぇいす	names.282599
 バード・ボックス	버드 박스	N130	QWK		GN							names.282600
 バード大学	바드 칼리지	N130	VGt		GN							names.282601
@@ -278380,7 +278306,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 バーナード・サムナー	버나드 섬너	N130	QPNVHn		GN							names.282658
 バーナード・シモンズ	버나드 시몬즈	N130	QPNVHn		GN						ばーなーど・しもんず	names.282659
 バーナード・シャンドン・ロディ	버나드 섄던 로디	N130	QPNVHn		GN							names.282660
-バーナード・ショー	조지 버나드 쇼	N130	QPNVHn		GN						ばーなーど しょー	names.282661
+バーナード・ショー	버나드 쇼	N130	QPNVHn		GN						ばーなーど しょー	names.282661
 バーナード・ジェンキン	버나드 젱킨	N130	QPNVHn		GN							names.282662
 バーナード・スレード	버나드 슬래이드	N130	QPNVHn		GN							names.282663
 バーナード・スーツ	버나드 슈츠	N130	QPNVHn		GN							names.282664
@@ -279357,7 +279283,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 パイル・アームド・ドラゴン	파일 암드 드래곤	N130	QPNVHn		GN						ぱいる・あーむど・どらごん	names.283644
 パイレイト	파이레이트	N130	QPNVHn	Wb	GN						ぱいれいと	names.283645
 パイレッツ	파이레츠	N110			GN						ぱいれっつ	names.283646
-パイレーツ	해적	N130	QPNVHn	Wb	GN						ぱいれーつ	names.283647
 パイレーツ: 失われた王家の秘宝	해적 Part Ⅱ: 도깨비 깃발	N130	QWK		GN							names.283648
 パイレーツインハワイ	파이럿츠 인 하와이	N110			GN						ぱいれーついんはわい	names.283649
 パイレーツオブエトワリア	파이레이츠 오브 에토왈리아	N110			GN						ぱいれーつおぶえとわりあ	names.283650
@@ -279596,7 +279521,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 パウル・フォン・ヒンデンブルク	파울 폰 힌덴부르크	N130	QPNVHn		GN							names.283885
 パウル・フォン・レットウ=フォルベック	파울 폰 레토프포어베크	N130	QPNVHn		GN							names.283886
 パウル・フランクル	파울 프랑클	N130	QPNVHn		GN							names.283887
-パウル・フリードリヒ	메클렌부르크슈베린 대공 파울 프리드리히	N130	QPNVHn		GN							names.283888
+パウル・フリードリヒ	파울 프리드리히	N130	QPNVHn		GN							names.283888
 パウル・フロム	폴 프롬	N130	QPNVHn		GN							names.283889
 パウル・フンク	파울 풍크	N130	QPNVHn		GN							names.283890
 パウル・ブライトナー	파울 브라이트너	N130	QPNVHn		GN							names.283891
@@ -280860,7 +280785,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 パシフィック・パリセイズ	퍼시픽팰리세이즈	N130	QCTVPl		GN							names.285151
 パシフィック・パーク	퍼시픽 파크	N130	VGt		GN							names.285152
 パシフィック・ブイ	퍼시픽 부이	N130	QPNVHn		GN						ぱしふぃっく・ぶい	names.285153
-パシフィック・ブルー	퍼시픽 블루 항공	N130	VGt		GN							names.285154
+パシフィック・ブルー	퍼시픽 블루	N130	VGt		GN							names.285154
 パシフィック・リム	퍼시픽 림	N130	QWK		GN						パシフィック・リム	names.285155
 パシフィック・リム:アップライジング	퍼시픽 림: 업라이징	N110			GN							names.285158
 パシフィック・リム:暗黒の大陸	퍼시픽 림: 어둠의 대륙	N130	QWK		GN							names.285159
@@ -280870,7 +280795,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 パシフィック・リーグ	퍼시픽 리그	N110			GN						ぱしふぃっく・りーぐ	names.285163
 パシフィック大学	퍼시픽 대학교	N130	VGt		GN							names.285164
 パシフィック級哨戒巡洋艦	퍼시픽급 초계순양함	N110			GN							names.285165
-パシフィック航空	제트스타 퍼시픽 항공	N130	VGt		GN							names.285166
+パシフィック航空	퍼시픽 항공	N130	VGt		GN							names.285166
 パシフィック郡	퍼시픽군	N130	QCTVPl		GN							names.285167
 パシフィック電鉄	퍼시픽 전기철도	N130	VGt		GN							names.285168
 パシャリ	파샤리	N130	QPNVHn	Wb	GN						ぱしゃり	names.285169
@@ -280885,7 +280810,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 パシュトゥーニスタン	파슈투니스탄	N130	QCTVPl		GN							names.285178
 パシュトー語版ウィキペディア	파슈토어 위키백과	N130	QWK		GN							names.285179
 パシュパティの印章	파슈파티 인장	N130	QWK		GN							names.285180
-パシュパティナート	파슈파티나트 사원	N130	QCTVPl		GN						ぱしゅぱてぃなーと	names.285181
+パシュパティナート	파슈파티나트	N130	QCTVPl		GN						ぱしゅぱてぃなーと	names.285181
 パシュマン島	파슈만섬	N130	QCTVPl		GN							names.285182
 パシュー県	바쑤현	N130	QCTVPl		GN							names.285183
 パション	파숑	N110			GN						ぱしょん	names.285184
@@ -281516,7 +281441,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 パット・ヴィラーニ	팻 빌라니	N130	QPNVHn		GN							names.285817
 パッド	패드	N110			GN						ぱっど	names.285818
 パッドストー	패드스토	N130	QCTVPl		GN							names.285819
-パッドフット	시리우스 블랙	N110			GN						ぱっどふっと	names.285820
 パッドマプール	파드마푸르	N130	QCTVPl		GN							names.285821
 パッドン	팟돈	N130	QPNVHn	Wb	GN						ぱっどん	names.285823
 パッド・ガルヴィン	퍼드 갤빈	N130	QPNVHn		GN							names.285824
@@ -282119,7 +282043,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 パトリック・ホイル	패트릭 호일	N130	QPNVHn		GN						ぱとりっく・ほいる	names.286422
 パトリック・ホワイト	패트릭 화이트	N130	QPNVHn		GN							names.286423
 パトリック・ホー	호지핑	N130	QPNVHn	Wb	GN							names.286424
-パトリック・ボイル	제10대 글래스고 백작 패트릭 보일	N130	QPNVHn		GN							names.286425
+パトリック・ボイル	패트릭 보일	N130	QPNVHn		GN							names.286425
 パトリック・ボジオ	패트릭 보지오	N130	QPNVHn		GN						ぱとりっく・ぼじお	names.286426
 パトリック・ボーショー	파트리크 보쇼	N130	QPNVHn		GN							names.286427
 パトリック・ボーデ	파트리크 부르데	N130	QPNVHn		GN							names.286428
@@ -282508,7 +282432,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 パビリオン山椒魚	파빌리온 살라만더	N130	QWK		GN							names.286833
 パビルサグ	파빌사그	N110			GN						パビルサグ	names.286834
 パピ	파피	N130	QPNVHn	Wb	GN						パピ	names.286835
-パピアス	히에라폴리스의 파피아스	N130	QPNVHn		GN						ぱぴあす	names.286836
+パピアス	파피아스	N130	QPNVHn		GN						ぱぴあす	names.286836
 パピアメント語版ウィキペディア	파피아멘토어 위키백과	N130	QWK		GN							names.286837
 パピア・ポッペエ・ポッパ・デ・エンヴェル・コンクビネ	파피아 포페에 포파 데 엔베르 콘쿠비네	N130	QPNVHn		GN							names.286838
 パピィ	파피	N130	QPNVHn	Wb	GN						ぱぴぃ	names.286839
@@ -284028,7 +283952,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 パワースポット	파워 스폿	N110			GN						ぱわーすぽっと	names.288384
 パワースラム	파워슬램	N110			GN						ぱわーすらむ	names.288386
 パワースワップ	파워스왑	N110			GN						パワースワップ	names.288387
-パワースワップ	파워스왑	N110			GN						パワースワップ	names.288388
 パワーズ	파워즈	N130	QPNVHn	Wb	GN						ぱわーず	names.288389
 パワーズ・ブース	파워스 부스	N130	QPNVHn		GN							names.288390
 パワーズ・モデル	파워즈 모델	N110			GN						ぱわーず・もでる	names.288391
@@ -284079,7 +284002,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 パワードレッドキング	파워드 레드킹	N110			GN						ぱわーどれっどきんぐ	names.288437
 パワード・アープ	파워드 어프	N110			GN						ぱわーど・あーぷ	names.288438
 パワード・ジム	파워드 짐	N110			GN						パワード・ジム	names.288439
-パワード・ジム	파워드 짐	N110			GN						パワード・ジム	names.288440
 パワード・バターカップ	파워드 버터컵	N130	QPNVHn		GN						ぱわーど・ばたーかっぷ	names.288441
 パワードール	파워돌	N110			GN						ぱわーどーる	names.288442
 パワード夏美	파워드 나츠미	N130	QPNVHn		GN							names.288443
@@ -284111,7 +284033,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 パワーボム	파워밤	N110			GN						ぱわーぼむ	names.288469
 パワーボール	파워볼	N130	VGt		GN							names.288470
 パワーポイント	파워포인트	N110			GN						ぱわーぽいんと	names.288471
-パワーマン	루크 케이지	N130	QPNVHn		GN						ぱわーまん	names.288472
 パワーマン&アイアンフィスト	파워맨과 아이언 피스트	N130	QWK		GN							names.288473
 パワーマン5000	파워맨 파이브 사우전드	N130	VGt		GN							names.288474
 パワームーン	파워문	N110			GN						ぱわーむーん	names.288475
@@ -284158,7 +284079,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 パワー・オブ・ザ・ドッグ	파워 오브 도그	N130	QWK		GN							names.288518
 パワー・オブ・ワン	파워 오브 원	N130	QWK		GN							names.288520
 パワー・ジャイアント	파워 자이언트	N130	QPNVHn		GN						ぱわー・じゃいあんと	names.288522
-パワー・ステーション	더 파워 스테이션	N130	VGt		GN							names.288523
+パワー・ステーション	파워 스테이션	N130	VGt		GN							names.288523
 パワー・ストーン	파워 스톤	N130	QPNVHn		GN						ぱわー・すとーん	names.288524
 パワー・チャージャー	파워 차저	N110			GN						ぱわー ちゃーじゃー	names.288525
 パワー・ツール	파워 툴	N130	QPNVHn		GN						ぱわー・つーる	names.288526
@@ -284333,7 +284254,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 パンセラ	팬세라	N130	QPNVHn	Wb	GN						ぱんせら	names.288699
 パンセライコス	판세라이코스 FC	N130	VGt		GN						ぱんせらいこす	names.288700
 パンゼーの乱	두문수의 난	N130	VGt		GN							names.288701
-パンタ	나카무라 하루오	N130	QPNVHn		GN						ぱんた	names.288702
+パンタ	판타	N130	QPNVHn		GN						ぱんた	names.288702
 パンタグラフ	집전장치	N110			GN						パンタグラフ	names.288703
 パンタグラフジャッキ	팬터그래프 잭	N130	QPNVHn		GN						ぱんたぐらふじゃっき	names.288704
 パンタグリュエル	팡타그뤼엘	N130	QPNVHn	Wb	GN						ぱんたぐりゅえる	names.288705
@@ -284354,7 +284275,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 パンター・フラクロス	팬터 플라클로스	N130	QPNVHn		GN						パンター・フラクロス	names.288720
 パンダ	판다	N130	QPNVHn	Wb	GN							names.288721
 パンダ	판다	N110			GN						パンダ	names.288722
-パンダ	판다	N110			GN						パンダ	names.288723
 パンダさんとハリネズミ	판다양과 고슴도치	N130	QWK		GN							names.288724
 パンダの子供たち	판다의 아이들	N130	QPNVHn		GN							names.288725
 パンダの穴	판다의 구멍	N130	VGt		GN							names.288726
@@ -284394,7 +284314,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 パンダ家族の日常	판다 가족의 일상	N130	QWK		GN							names.288761
 パンダ師匠	판다 사부	N130	QPNVHn		GN							names.288762
 パンダ春香	판다 하루카	N110			GN						ぱんだはるか	names.288763
-パンダ李	이웅묘: 판다 이	N130	QWK		GN							names.288764
+パンダ李	판다 이	N130	QWK		GN							names.288764
 パンダ発見の日	판다 발견의 날	N110			GN							names.288765
 パンダ目	판다 눈	N110			GN						ぱんだめ	names.288766
 パンチ	판치	N130	QPNVHn	Wb	GN						パンチ	names.288767
@@ -285078,7 +284998,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 パート・ケルトン	퍼트 켈튼	N130	QPNVHn		GN							names.289454
 パート・コ・パーン	파트 코 파안	N130	QPNVHn		GN						ぱーと・こ・ぱーん	names.289455
 パーナルー	파나루	N130	QPNVHn	Wb	GN						ぱーなるー	names.289456
-パーニナ	소피야 파니나	N130	QPNVHn		GN						ぱーにな	names.289457
+パーニナ	파니나	N130	QPNVHn		GN						ぱーにな	names.289457
 パーニニ	파니니	N130	QPNVHn	Wb	GN							names.289458
 パーニャ	파냐	N130	QPNVHn	Wb	GN						ぱーにゃ	names.289459
 パーニョ	파뇨	N130	QPNVHn	Wb	GN						ぱーにょ	names.289460
@@ -285519,7 +285439,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ヒカリアンX	히카리안 X	N110			GN							names.289914
 ヒカリアンキラー	히카리안 킬러	N110			GN						ひかりあんきらー	names.289915
 ヒカリアンビッグワンダー	히카리안 빅 원더	N110			GN						ひかりあんびっぐわんだー	names.289916
-ヒカリエ	시부야 히카리에	N110			GN						ひかりえ	names.289917
+ヒカリエ	히카리에	N110			GN						ひかりえ	names.289917
 ヒカリオロチ	히카리오로치	N130	QPNVHn	Wb	GN						ひかりおろち	names.289918
 ヒカリカナタ	히카리카나타	N110			GN						ひかりかなた	names.289919
 ヒカリキノコ	빛버섯	N110			GN						ひかりきのこ	names.289920
@@ -285622,7 +285542,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ヒゲメン	수염남	N110			GN						ひげめん	names.290019
 ヒゲ坊	히게보	N130	QPNVHn	Wb	GN						ひげぼう	names.290020
 ヒゲ部	수염부	N130	QPNVHn	Wb	GN						ひげぶ	names.290021
-ヒコ	하이코	N130	QCTVPl		GN							names.290022
+ヒコ	히코	N130	QPNVHn		GN							names.290022
 ヒコザル	불꽃숭이	N130	QPNVHn	Wb	GN						ひこざる	names.290023
 ヒコックス	힉콕스	N130	QPNVHn	Wb	GN							names.290024
 ヒコボシ	히코보시	N110			GN						ひこぼし	names.290025
@@ -285984,7 +285904,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ヒトラーの遺産	히틀러의 유산	N130	QPNVHn		GN							names.290390
 ヒトラーは正しかった	히틀러는 옳았다	N130	QWK		GN							names.290391
 ヒトラーユーゲント	히틀러 유겐트	N130	VGt		GN						ヒトラーユーゲント	names.290392
-ヒトラー内閣	히틀러 내각 구성원	N130	VGt		GN							names.290393
+ヒトラー内閣	히틀러 내각	N130	VGt		GN							names.290393
 ヒトラー家	히틀러가	N130	VGt		GN							names.290394
 ヒトラー暗殺計画	히틀러 암살 미수 사건	N130	VGt		GN							names.290396
 ヒトリ	히토리	N130	QPNVHn	Wb	GN						ひとり	names.290398
@@ -287836,7 +287756,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ビクター	빅터	N130	VGt		GN						びくたー	names.292264
 ビクター&バレンティノ	빅터와 발렌티노	N130	QWK		GN							names.292265
 ビクター/ビクトリア	빅터 빅토리아	N130	QWK		GN							names.292266
-ビクタートーキングマシン	빅터 토킹 머신 컴퍼니	N130	VGt		GN							names.292267
+ビクタートーキングマシン	빅터 토킹 머신	N130	VGt		GN							names.292267
 ビクター・J・グローバー	빅터 글로버	N130	QPNVHn		GN							names.292268
 ビクター・アリス	빅토르 알리스	N130	QPNVHn		GN							names.292269
 ビクター・アンドレス・ベラウンデ	빅토르 안드레스 벨라운데	N130	QPNVHn		GN							names.292270
@@ -287968,7 +287888,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ビクトリーロボ	빅토리 로보	N110			GN						びくとりーろぼ	names.292396
 ビクトリーヴァルキリー	빅토리 발키리	N110			GN						びくとりーゔぁるきりー	names.292397
 ビクトリー・インムロリス	빅토리 인무로리스	N110			GN						びくとりー・いんむろりす	names.292398
-ビクトリー・シアター	뉴 빅토리 극장	N130	VGt		GN							names.292399
+ビクトリー・シアター	빅토리 극장	N130	VGt		GN							names.292399
 ビクトリー・バイパーXX03	빅토리 바이퍼 XX03	N110			GN							names.292400
 ビクトリー・バン・タイル	빅토리 반 툴	N130	QPNVHn		GN							names.292401
 ビクトル	빅토르	N110			GN						びくとる	names.292402
@@ -288016,7 +287936,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ビクトル・ラシチュプキン	빅토르 라시추프킨	N130	QPNVHn		GN							names.292444
 ビクトル・ラバナレス	빅토르 라바날레스	N130	QPNVHn		GN							names.292445
 ビクトル・ラミレス	빅토르 라미레스	N130	QPNVHn		GN							names.292446
-ビクトル・ルイス	빅토르 루이스 토레	N130	QPNVHn		GN							names.292447
+ビクトル・ルイス	빅토르 루이스	N130	QPNVHn		GN							names.292447
 ビクトル・レベデフ	빅토르 레베데프	N130	QPNVHn		GN							names.292448
 ビクトレーラー	빅토레일러	N110			GN						びくとれーらー	names.292449
 ビクトレーラー	빅 트레일러	N110			GN						ビクトレーラー	names.292450
@@ -288162,7 +288082,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ビジナ・イヴァニシヴィリ	비지나 이바니슈빌리	N130	QPNVHn		GN							names.292593
 ビジネス	사업	N110			GN						びじねす	names.292594
 ビジネスインサイダー	비즈니스 인사이더	N130	VGt		GN							names.292595
-ビジネスウィーク	블룸버그 비즈니스위크	N130	QWK		GN							names.292596
+ビジネスウィーク	비즈니스위크	N130	QWK		GN							names.292596
 ビジネスオネエ	비즈니스 오네에	N110			GN						びじねすおねえ	names.292597
 ビジネスクラス	비즈니스 클래스	N110			GN						ビジネスクラス	names.292598
 ビジネスジェット	비즈니스 제트기	N110			GN						ビジネスジェット	names.292599
@@ -288575,7 +288495,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ビッグコンボイ	빅 콘보이	N130	QPNVHn		GN						びっぐこんぼい	names.293009
 ビッグゴリラ	빅 고릴라	N130	QPNVHn		GN						びっぐごりら	names.293010
 ビッグゴルドバーン	빅 골드번	N110			GN						びっぐごるどばーん	names.293011
-ビッグサイト	도쿄 빅사이트	N110			GN						びっぐさいと	names.293012
+ビッグサイト	빅사이트	N110			GN						びっぐさいと	names.293012
 ビッグサム	닛산 디젤 빅썸	N110			GN						びっぐさむ	names.293013
 ビッグサンダー・マウンテン	빅 선더 마운틴	N110			GN						びっぐさんだー・まうんてん	names.293014
 ビッグサー	빅서	N130	QCTVPl		GN							names.293015
@@ -289045,7 +288965,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ビビアナ・シュタインハウス	비비아나 슈타인하우스웹	N130	QPNVHn		GN							names.293497
 ビビアナ・フェルナンデス	비비아나 페르난데스	N130	QPNVHn		GN							names.293498
 ビビアナ・ベグラウ	비비아나 베글라우	N130	QPNVHn		GN							names.293499
-ビビアン	비비안 밴시	N130	QPNVHn		GN							names.293500
 ビビアン	비비안	N130	QPNVHn	Wb	GN						ビビアン	names.293501
 ビビアンスー	비비언 수	N130	QPNVHn		GN						ビビアンスー	names.293502
 ビビアン・ウッドワード	비비언 우드워드	N130	QPNVHn		GN							names.293503
@@ -289127,7 +289046,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ビビ・フォックス	비비 폭스	N130	QPNVHn		GN							names.293582
 ビビ・ベッシュ	비비 베쉬	N130	QPNVHn		GN							names.293583
 ビビーQ	비비Q	N130	QPNVHn	Wb	GN						びびきゅー	names.293584
-ビビ王女	네펠타리 비비	N130	QPNVHn		GN							names.293585
 ビフ	비후	N130	QPNVHn	Wb	GN						ビフ	names.293586
 ビフィズス菌	비피더스균	N110			GN							names.293587
 ビフォア クライシス ファイナルファンタジーVII	비포어 크라이시스: 파이널 판타지 VII	N130	QWK		GN							names.293588
@@ -289607,7 +289525,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ビリニュス ゲディミナス工科大学	빌뉴스 게디미나스 공과대학교	N110			GN							names.294069
 ビリノ・ポリェ	빌리노 폴레	N130	QCTVPl		GN							names.294070
 ビリビリ	비리비리	N110			GN						びりびり	names.294071
-ビリビリ中学生	미사카 미코토	N130	QPNVHn		GN							names.294072
 ビリビリ動画	빌리빌리	N110			GN							names.294073
 ビリペイ	빌리페이	N130	VGt		GN							names.294074
 ビリミスク	비리미스크	N130	QPNVHn	Wb	GN						びりみすく	names.294075
@@ -290386,7 +290303,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ビワ姉	비와 누나	N130	QPNVHn		GN						びわねえ	names.294852
 ビン	빈	N110			GN						びん	names.294853
 ビンカ	빈카	N130	QPNVHn	Wb	GN						びんか	names.294854
-ビンガ	바인가	N130	QCTVPl		GN							names.294855
 ビンガム	빙엄	N130	QCTVPl		GN							names.294856
 ビンガムキャニオン鉱山	빙엄 캐니언 광산	N130	QCTVPl		GN							names.294857
 ビンガムトン	빙엄턴	N130	QCTVPl		GN							names.294858
@@ -290454,7 +290370,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ビンティ―調和師の旅立ち―	빈티: 오치제를 바른 소녀	N130	QWK		GN							names.294920
 ビンテル・カナリアス	빈테르 카나리아스	N130	VGt		GN							names.294921
 ビンテージ	빈티지	N130	QWK		GN						びんてーじ	names.294922
-ビンディン	토펜랜드 빈딘 FC	N130	VGt		GN						びんでぃん	names.294923
+ビンディン	빈딘	N130	VGt		GN						びんでぃん	names.294923
 ビンディン省	빈딘성	N130	QCTVPl		GN							names.294924
 ビンディ・アーウィン	빈디 어윈	N130	QPNVHn		GN							names.294925
 ビンディ・ベルガーラ	빈디 벨가라	N130	QPNVHn		GN						びんでぃ・べるがーら	names.294926
@@ -290757,7 +290673,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ビートルジュース	비틀쥬스	N130	QWK		GN						ビートルジュース	names.295230
 ビートルズ	비틀즈	N130	VGt		GN						ビートルズ	names.295232
 ビートルズがやって来るヤァ!ヤァ!ヤァ!	하드 데이즈 나이트	N130	QWK		GN							names.295233
-ビートルズ・ストーリー	더 비틀즈 스토리	N130	VGt		GN							names.295234
+ビートルズ・ストーリー	비틀즈 스토리	N130	VGt		GN							names.295234
 ビートルセイザー	비틀 세이자	N110			GN						びーとるせいざー	names.295235
 ビートルファンガイア	비틀 판가이어	N110			GN						びーとるふぁんがいあ	names.295236
 ビートルファンガイア	비틀 팡가이아	N110			GN						ビートルファンガイア	names.295237
@@ -290777,7 +290693,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ビートレイズバックル	비트 레이즈 버클	N110			GN						びーとれいずばっくる	names.295251
 ビートロン	비트론	N130	QWK		GN						びーとろん	names.295252
 ビートン	비톤	N130	QPNVHn	Wb	GN						びーとん	names.295253
-ビートン夫人	이저벨라 비턴	N130	QPNVHn		GN							names.295254
 ビート・J・スタッグ	비트 J 스태그	N110			GN						びーと・じぇい・すたっぐ	names.295255
 ビート・J・スタッグ	비트 J. 스태그	N110			GN							names.295256
 ビート・アロン	비트 아론	N130	QPNVHn		GN						びーと・あろん	names.295257
@@ -291742,7 +291657,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ピオ・マルマイ	피오 마르마이	N130	QPNVHn		GN							names.296234
 ピオーネ	피오네	N110			GN						ピオーネ	names.296235
 ピオーネ・シスト	피오네 시스토	N130	QPNVHn		GN							names.296236
-ピオ神父	피에트렐치나의 비오	N130	QPNVHn		GN							names.296237
+ピオ神父	피오 신부	N130	QPNVHn		GN							names.296237
 ピカ	피카	N110			GN						ぴか	names.296238
 ピカ☆イチ	피카☆이치	N130	QWK		GN							names.296239
 ピカちんキット	피카친 키트	N130	QWK		GN						ぴかちんきっと	names.296240
@@ -292560,7 +292475,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ピュール	퓨르	N130	QPNVHn	Wb	GN						ぴゅーる	names.297063
 ピュール	이노	N130	QPNVHn	Wb	GN						ピュール	names.297064
 ピューロマジック	퓨로 매직	N130	QPNVHn		GN						ぴゅーろまじっく	names.297065
-ピューロランド	산리오 퓨로랜드	N110			GN						ぴゅーろらんど	names.297066
+ピューロランド	퓨로랜드	N110			GN						ぴゅーろらんど	names.297066
 ピュー研究所	퓨 연구센터	N130	VGt		GN							names.297067
 ピユシュティ	피유스티	N130	QPNVHn	Wb	GN							names.297068
 ピユシュ・ゴーヤル	피유시 고얄	N130	QPNVHn		GN							names.297069
@@ -293035,7 +292950,7 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ピンク・パンサー	핑크 팬더	N130	QPNVHn		GN						ぴんくぱんさー	names.297544
 ピンク・パンサー2	핑크 팬더 3 - 돌아온 핑크 팬더	N130	QWK		GN							names.297545
 ピンク・パンサー3	핑크 팬더 4 - 핑크 팬더의 역습	N130	QWK		GN							names.297546
-ピンク・パンサーの息子	핑크 팬더 8 - 핑크 팬더의 아들	N130	QWK		GN							names.297548
+ピンク・パンサーの息子	핑크 팬더의 아들	N130	QWK		GN							names.297548
 ピンク・フラミンゴ	핑크 플라밍고	N130	QWK		GN						ピンク・フラミンゴ	names.297549
 ピンク・フロイド	핑크 플로이드	N110			GN						ぴんく ふろいど	names.297550
 ピンク・フロイド ザ・ウォール	핑크 플로이드의 더 월	N130	QWK		GN							names.297551
@@ -293046,7 +292961,6 @@ zh:張亦馳	장이츠	N130	QPNVHn	Wb	GN							names.10813
 ピンク仮面	핑크 가면	N110			GN							names.297557
 ピンク先輩	핑크 선배	N130	QWK		GN							names.297558
 ピンク師弟	핑크 사제	N130	QPNVHn		GN						ぴんくしてい	names.297559
-ピンク玉	커비	N110			GN							names.297561
 ピンク色	분홍	N110			GN							names.297562
 ピンク色	핑크	N110			GN							names.297563
 ピンク色の愛	핑크색 사랑	N130	QPNVHn		GN							names.297564

@@ -99,6 +99,6 @@ cx:web-fixes-k:342	そんなこともあるだろう。	!rule:cx:web-fixes-k:342
 cx:web-fixes-k:344	別邸は宿舎として使われていることもあり、軍中央部からほど近い場所に位置している。	has:사용되고 있는 것도 있어서,	fix	rewrites
 cx:web-fixes-k:344	使われていることもある。	!rule:cx:web-fixes-k:344	keep	rewrites
 phrase:nara-madashimo	マズイだけならまだしも、数日間、お腹が痛くなるのは、なんとかしてほしかった。	has:것뿐이라면 몰라도,	fix	phrases
-phrase:nara-madashimo	真帆にならまだしも、なんで多岐川さんの世話にならなきゃいけないんだ。	has:마호에게라면 몰라도,	fix	phrases
+phrase:nara-madashimo	真帆にならまだしも、なんで五十嵐さんの世話にならなきゃいけないんだ。	has:마호에게라면 몰라도,	fix	phrases
 phrase:nara-madashimo	子供ならまだしも	아이라면 몰라도	fix	phrases
 phrase:nara-madashimo	子供ならともかく	아이라면 몰라도	keep	phrases

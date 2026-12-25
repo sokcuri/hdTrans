@@ -368,7 +368,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 猫の額のような	고양이 이마만 한	A9D0			GN				llm			i:363
 年功加俸	근속 수당	N110			GN				llm			i:364
 波打つ髪	웨이브진 머리	N110			GN				llm			i:365
-馬の合	죽이 &FB@	M420			GN				llm			i:366
+馬の合	죽이 &FB@	M420		Sv	GN				llm			i:366
 背中の痛み	등의 통증	N110			GN				llm			i:367
 博学多才	박학다재	N110			GN				llm			i:368
 肌身離さず	항상 몸에 지니고	E300			GN				llm			i:369
@@ -645,7 +645,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 寝に就	잠자리에 &L4@	M421			GN				llm			i:640
 深窓に育	곱게 자&A9@	M424			GN				llm			i:641
 食が進	먹&AW@	M425			GN							i:642
-性に合	성미에 &FB@	M420			GN				llm			i:643
+性に合	성미에 &FB@	M420		Sv	GN				llm			i:643
 所構わず	장소를 가리지 않고	E300			GN				llm			i:644
 罠にかか	옭&AW@	M428			GN							i:645
 罠に掛か	덫에 걸&AA@	M428			GN				llm			i:646
@@ -888,8 +888,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 紙を破	종이를 &HW@	M428		Pn	GN				llm			i:883
 辛口の酒	드라이한 술	N110			GN				llm			i:884
 体が休ま	몸이 쉬어&AL@	M428			GN				llm			i:885
-体によく合	몸에 잘 &FB@	M420			GN				llm			i:886
-体に良く合	몸에 잘 &FB@	M420			GN				llm			i:887
+体によく合	몸에 잘 &FB@	M420		Sv	GN				llm			i:886
+体に良く合	몸에 잘 &FB@	M420		Sv	GN				llm			i:887
 体を反ら	몸을 뒤로 젖&AW@	M423		Pn	GN				llm			i:888
 体を伸ば	몸을 &Ho@	M423		Pn	GN				llm			i:889
 狩りに行	사냥하러 &A1@	M42?			GN				llm			i:890
@@ -2607,7 +2607,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 帯に短したすきに長し	이도 저도 아니다	A9D0			GN				llm			i:2596
 先入れ先出し	선입선출	A9D0			GN				llm			i:2597
 身に覚えのある	짚이는 데가 있는	A9D0			GN				llm			i:2598
-性が合	성격이 &FB@	M420			GN				llm			i:2599
+性が合	성격이 &FB@	M420		Sv	GN				llm			i:2599
 満たない	채 안 되는	A9D0			GN				llm			i:2600
 満たざる	채 안 되는	A9D0			GN				llm			i:2601
 逆鱗に触れ	역린을 건드&AA@	M427			GN				llm			i:2602
@@ -2835,8 +2835,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 足が遠退	발길이 뜸해&AL@	M421			GN				llm			i:2824
 ハナから	처음부터	A9D0			GN				llm			i:2825
 ある事ない事	없는 말 있는 말	N110			GN				llm			i:2826
-割に合	수지&FB@	M420			GN							i:2827
-割りに合	수지가 &FB@	M420			GN				llm			i:2828
+割に合	수지&FB@	M420		Sv	GN							i:2827
+割りに合	수지가 &FB@	M420		Sv	GN				llm			i:2828
 割を食	손해를 &AY@	M420		Pn	GN				llm			i:2829
 その割りには	그에 비해서는	A9D0			GN				llm			i:2830
 意気天を衝	기세가 하늘을 &E9@	M421		Pn	GN				llm			i:2831
@@ -3021,8 +3021,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 実を言うと	사실을 말하자면	E300			GN				llm			i:3011
 実をいうと	사실을 말하자면	E300			GN				llm			i:3012
 肩で息をする	어깨를 들썩이며 숨을 쉬어요	A9D0			GN				llm			i:3013
-肌が合	성격이 &FB@	M420			GN				llm			i:3014
-膚が合	성격이 &FB@	M420			GN				llm			i:3015
+肌が合	성격이 &FB@	M420		Sv	GN				llm			i:3014
+膚が合	성격이 &FB@	M420		Sv	GN				llm			i:3015
 カッと来る	울컥해요	A9D0			GN				llm			i:3016
 かっと来る	울컥해요	A9D0			GN				llm			i:3017
 頼りにする	의지해요	A9D0			GN				llm			i:3018
@@ -3138,7 +3138,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 いいとこ取り	좋은 점만 취하기	N110			GN				llm			i:3130
 梯子を外され	믿던 사람에게 버림&FD@	M427		Pn	GN				llm			i:3131
 ハシゴを外され	믿던 사람에게 버림&FD@	M427		Pn	GN				llm			i:3132
-つじつまが合	앞뒤가 &FB@	M420			GN				llm			i:3133
+つじつまが合	앞뒤가 &FB@	M420		Sv	GN				llm			i:3133
 辻褄が合	문맥이 &F9@	M420			GN							i:3134
 針ほどのことを棒ほどに言う	침소봉대	A9D0			GN				llm			i:3135
 渋皮のむけた女	세련된 미녀	N110			GN				llm			i:3136
@@ -5214,7 +5214,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 上体を起こ	상체를 일으&AQ@	M423		Pn	GN				llm			i:5209
 上体をおこ	상체를 일으&AQ@	M423		Pn	GN				llm			i:5210
 幕にな	막을 내&AA@	M428			GN				llm			i:5211
-理屈に合	이치에 &FB@	M420			GN				llm			i:5212
+理屈に合	이치에 &FB@	M420		Sv	GN				llm			i:5212
 かと思うと	그런가 싶더니	A9D0			GN				llm			i:5213
 青木まりこ現象	아오키 마리코 현상	N110			GN							i:5214
 青木まり子現象	아오키 마리코 현상	N110			GN				llm			i:5215
@@ -5263,7 +5263,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 撫でつけ髪	빗어 넘긴 머리	N110			GN				llm			i:5258
 核心に触れ	핵심을 건드&AA@	M427			GN				llm			i:5259
 気が進	마음이 내&AQ@	M425			GN				llm			i:5260
-焦点が合	초점이 &FB@	M420			GN				llm			i:5261
+焦点が合	초점이 &FB@	M420		Sv	GN				llm			i:5261
 焦点があ	초점이 &FB@	M420			GN				llm			i:5262
 汚い手を使	더러운 수를 &AF@	M420		Pn	GN				llm			i:5263
 例えて言うと	예를 들어 말하자면	A9D0			GN				llm			i:5264
@@ -5387,7 +5387,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 度々すみません	자꾸 죄송합니다	A9D0			GN				llm			i:5382
 頭が回	머리가 돌아&A1@	M428			GN				llm			i:5383
 頭がまわ	머리가 돌아&A1@	M428			GN				llm			i:5384
-波長が合	파장이 &FB@	M420			GN				llm			i:5385
+波長が合	파장이 &FB@	M420		Sv	GN				llm			i:5385
 死中に活を求め	사지에서 활로를 &FN@	M427		Pn	GN				llm			i:5386
 数分以内	몇 분 이내	E300			GN				llm			i:5387
 アクセス集中	접속 폭주	N110			GN				llm			i:5388
@@ -6281,7 +6281,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 新しいページを開	새로운 장을 &LB@	M421		Pn	GN				llm			i:6276
 失敗を恐れ	실패를 두려워&AV@	M427		Pn	GN				llm			i:6277
 服を着	옷을 &HM@	M427		Pn	GN				llm			i:6278
-肌に合	피부에 &FB@	M420			GN				llm			i:6279
+肌に合	피부에 &FB@	M420		Sv	GN				llm			i:6279
 名を轟かせ	이름을 떨&AO@	M427		Pn	GN				llm			i:6280
 名をとどろかせ	이름을 떨&AO@	M427		Pn	GN				llm			i:6281
 食卓を囲	식탁에 둘러&FI@	M425		Pn	GN				llm			i:6282
@@ -6670,7 +6670,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 結論から言うと	결론부터 말하자면	A9D0			GN				llm			i:6666
 そんな馬鹿な	말도 안 돼	A9D0			GN				llm			i:6667
 決死の覚悟	결사의 각오	N110			GN				llm			i:6668
-ピントが合	초점이 &FB@	M420			GN				llm			i:6669
+ピントが合	초점이 &FB@	M420		Sv	GN				llm			i:6669
 身を躍らせ	몸을 날&AA@	M427		Pn	GN				llm			i:6670
 身をおどらせ	몸을 날&AA@	M427		Pn	GN				llm			i:6671
 如何なもの	탐탁지 않은 것	N110			GN				llm			i:6672
@@ -6979,7 +6979,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 困ったときはお互い様	어려울 때는 서로 돕는 법이야	A9D0			GN				llm			i:6978
 ふさぎの虫	우울한 기분	N110			GN				llm			i:6979
 塞ぎの虫	우울한 기분	N110			GN				llm			i:6980
-帳尻が合	수지가 &FB@	M420			GN				llm			i:6981
+帳尻が合	수지가 &FB@	M420		Sv	GN				llm			i:6981
 申し訳ないくらい	미안할 정도	N110			GN				llm			i:6982
 申し訳ないぐらい	미안할 정도	N110			GN				llm			i:6983
 顔に出	얼굴에 드러&A5@	M427		Dx	GN				llm			i:6984
@@ -7638,7 +7638,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 呉下の阿蒙	오하의 아몽	N110			GN				llm			i:7637
 イタリアの踵	이탈리아의 뒤꿈치	A9D0			GN				llm			i:7638
 イタリアのかかと	이탈리아의 뒤꿈치	A9D0			GN				llm			i:7639
-身の丈に合	분수에 &FB@	M420			GN				llm			i:7640
+身の丈に合	분수에 &FB@	M420		Sv	GN				llm			i:7640
 感銘を受け	감명을 &FD@	M427		Pn	GN				llm			i:7641
 吠え面をか	울상을 &JA@	M421		Pn	GN				llm			i:7642
 ほえ面をか	울상을 &JA@	M421		Pn	GN				llm			i:7643

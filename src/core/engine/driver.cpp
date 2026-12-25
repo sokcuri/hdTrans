@@ -1288,6 +1288,8 @@ std::string TranslateBody(const dict::Snapshot& snap, pipeline::DocumentContext&
     pipeline::LineContext ctx = pipeline::ContextOf(doc, lookup);
     if (narrated) ctx.narrated = *narrated;
     if (options.filters) ctx.lookup.user = options.filters->User();
+    const auto memo = std::make_unique<dict::LookupMemo>();
+    ctx.lookup.memo = memo.get();
     ctx.exclamationNa = !options.reference && options.wordImprovements.exclamationNa;
     ctx.dialectForms = !options.reference && options.wordImprovements.dialectForms;
 
@@ -1354,7 +1356,7 @@ std::string TranslateBody(const dict::Snapshot& snap, pipeline::DocumentContext&
     if (observer.pieces) observer.pieces(observer.context, "P", -1, marked);
 
     std::vector<std::string> gaps;
-    const std::vector<pipeline::Chunk> chunks = pipeline::Segment(marked, &gaps);
+    const std::vector<pipeline::Chunk> chunks = pipeline::Segment(marked, &gaps, options.reference ? nullptr : &snap);
     LineSpeech speech;
     std::vector<bool> casual;
     if (!options.reference) {
@@ -1373,6 +1375,13 @@ std::string TranslateBody(const dict::Snapshot& snap, pipeline::DocumentContext&
         speech.narrated = ctx.narrated;
         speech.quotes = {carry.depth, carry.depth > 0 ? 1 : 0};
         speech.styles = pipeline::QuoteStyles(output::String(marked), carry.depth);
+        // A ます drawn out before its す (行きま～す！) ends its own sentence politely and no other one (SND-40).
+        if (text::Contains(facts.text, "ま～") || text::Contains(facts.text, "ま〜")) {
+            const std::vector<std::uint8_t> written = pipeline::QuoteStyles(facts.text, carry.depth);
+            for (std::size_t k = 0; k < speech.styles.size() && written.size() == speech.styles.size(); k++) {
+                speech.styles[k] &= written[k] | static_cast<std::uint8_t>(~(pipeline::kPoliteSpeech | pipeline::kPoliteForm));
+            }
+        }
         speech.casual = options.speech == Speech::Soft;
         const std::string collapsed = pipeline::internal::CollapseTsuRuns(facts.text, {WordHoldsRun, nullptr, &respell});
         const FusedLookup fusedLookup{ctx, snap};

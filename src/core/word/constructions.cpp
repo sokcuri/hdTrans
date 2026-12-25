@@ -1432,8 +1432,27 @@ struct TrieBuilder {
         if (probe != CxProbe::Exact && probe != CxProbe::Within) list(part[node]);
     }
 
-    CxTrie Build() {
+    // The keys' first three bytes into heads (CxTrie::heads), below node, reached by the bytes of path.
+    void Heads(uint32_t node, std::string& path, bool reversed, std::vector<uint64_t>& heads) const {
+        if (path.size() == 3) {
+            const auto at = [&](std::size_t k) { return static_cast<uint8_t>(path[reversed ? 2 - k : k]); };
+            const std::size_t bit = CxTrie::HeadBit(at(0), at(1), at(2));
+            heads[bit / 64] |= uint64_t{1} << (bit % 64);
+            return;
+        }
+        if (!whole[node].empty() || !part[node].empty()) std::ranges::fill(heads, ~uint64_t{0});
+        for (const auto& [byte, child] : children[node]) {
+            path.push_back(static_cast<char>(byte));
+            Heads(child, path, reversed, heads);
+            path.pop_back();
+        }
+    }
+
+    CxTrie Build(bool reversed) {
         CxTrie t;
+        t.heads.assign(CxTrie::kHeadBits / 64, 0);
+        std::string path;
+        Heads(0, path, reversed, t.heads);
         for (std::size_t n = 0; n < children.size(); n++) {
             CxTrie::Node node;
             std::ranges::sort(children[n]);
@@ -1504,9 +1523,9 @@ void IndexPasses(ConstructionTable& t) {
             }
         }
         for (std::size_t k = 0; k < index.values.size(); k++) {
-            index.values[k].forward = std::get<0>(builders[k]).Build();
-            index.values[k].backward = std::get<1>(builders[k]).Build();
-            index.values[k].inner = std::get<2>(builders[k]).Build();
+            index.values[k].forward = std::get<0>(builders[k]).Build(false);
+            index.values[k].backward = std::get<1>(builders[k]).Build(true);
+            index.values[k].inner = std::get<2>(builders[k]).Build(false);
         }
         std::ranges::sort(index.slots);
         std::ranges::sort(index.changing);
@@ -2064,13 +2083,14 @@ void Visit(IO& io, T& c) {
 
 template <class IO, CxOf<CxTrie> T>
 void Visit(IO& io, T& trie) {
-    auto& [nodes, edges, families] = trie;
+    auto& [nodes, edges, families, heads] = trie;
     io.Vec(nodes, [&](auto& n) {
         auto& [edgeStart, edgeCount, whole, wholeCount, part, partCount, within, withinCount] = n;
         for (auto* x : {&edgeStart, &edgeCount, &whole, &wholeCount, &part, &partCount, &within, &withinCount}) io.Num(*x);
     });
     VisitPairs(io, edges);
     VisitNums(io, families);
+    VisitNums(io, heads);
 }
 
 template <class IO, CxOf<CxPassIndex> T>
@@ -2751,6 +2771,11 @@ void internal::RunConstructions(Flusher& f, const ConstructionTable& t, std::siz
             // From the start: the keys v starts with, then those it equals or starts; from the end:
             // those it ends with; from each byte: those it holds.
             const auto walk = [&](const internal::CxTrie& trie, std::size_t start, bool reversed) {
+                if (v.size() - start >= 3) {
+                    const std::size_t head = reversed ? v.size() - start - 3 : start;
+                    const auto byte = [&](std::size_t k) { return static_cast<uint8_t>(v[head + k]); };
+                    if (!trie.Head(byte(0), byte(1), byte(2))) return;
+                }
                 uint32_t node = 0;
                 for (std::size_t k = start;; k++) {
                     const internal::CxTrie::Node& n = trie.nodes[node];

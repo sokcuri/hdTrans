@@ -1,0 +1,26 @@
+# 규칙: REG-35
+rule	input	expected	kind	layer
+register:REG-35	「まだ始まりません」	「아직 시작되지 않아요」	fix	register
+register:REG-35	「これでは終わりません」	「이것으로는 끝나지 않아요」	fix	register
+register:REG-35	「もう変わりません」	「이제 바뀌지 않아요」	fix	register
+register:REG-35	「それは助かりません」	「그것은 도움이 되지 않아요」	keep	register
+register:REG-35	「何も発生しません」	「아무것도 발생하지 않아요」	fix	register
+register:REG-35	「記録は存在しません」	「기록은 존재하지 않아요」	fix	register
+register:REG-35	「契約が成立します」	「계약이 성립해요」	keep	register
+register:REG-35	「問題が発生します」	「문제가 발생해요」	keep	register
+register:REG-35	「電車が届きません」	「전철이 닿지 않아요」	keep	register
+register:REG-35	「絶対に負けません」	「절대로 지지 않습니다」	keep	register
+register:REG-35	「二度と触りません」	「두 번 다시 만지지 않아요」	keep	register
+register:REG-35	「今日は泊まりません」	「오늘은 묵지 않습니다」	keep	register
+register:REG-35	「もう頑張りません」	「이제 노력하지 않습니다」	keep	register
+register:REG-35	「荷物は預かりません」	「짐은 맡지 않습니다」	keep	register
+register:REG-35	「誰にも譲りません」	「누구에게도 양보하지 않습니다」	keep	register
+register:REG-35	「絶対に許しません」	「절대로 용서하지 않습니다」	keep	register
+register:REG-35	「窓が開きません」	「창이 열리지 않아요」	keep	register
+register:REG-35	「すぐ戻ります」	「바로 돌아옵니다」	keep	register
+register:REG-35	「会議を始めます」	「회의를 시작합니다」	keep	register
+register:REG-35	「会議を始めません」	「회의를 시작하지 않습니다」	keep	register
+register:REG-35	「壊れちゃいます」	「망가져버립니다」	keep	register
+register:REG-35	「壊れてしまいます」	「망가져버립니다」	keep	register
+register:REG-35	「食べちゃいます」	「먹어버립니다」	keep	register
+register:REG-35	「終わらせます」	「끝냅니다」	keep	register

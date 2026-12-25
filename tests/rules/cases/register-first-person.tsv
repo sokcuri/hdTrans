@@ -1,0 +1,64 @@
+# 규칙: REG-64
+rule	input	expected	kind	layer
+register:REG-64	「わたしに任せてください」	「저에게 맡겨 주세요」	fix	register
+register:REG-64	「わたしと行きませんか？」	「저와 가지 않을래요?」	fix	register
+register:REG-64	「わたしが行きます」	「제가 갑니다」	fix	register
+register:REG-64	「私自身が決めました」	「저 자신이 결정했어요」	fix	register
+register:REG-64	「私自身の問題です」	「저 자신의 문제예요」	fix	register
+register:REG-64	「ボクが片付けます」	「제가 정리합니다」	fix	register
+register:REG-64	「ボクは知りません」	「저는 몰라요」	fix	register
+register:REG-64	「変ですね、私」	「이상하네요, 저」	fix	register
+register:REG-64	「私がついててもできることなんて、ほとんどないんですよね」	「제가 붙어도 할 수 있는 건, 거의 없죠」	keep	register
+register:REG-64	「楽しかったです、わたしも」	「즐거웠어요, 저도」	fix	register
+register:REG-64	「そう言ってもらえると、わたしもうれしいです……あ、そうだ」	「그렇게 말해 주면, 저도 기쁩니다……아, 맞다」	fix	register
+register:REG-64	「私も受け取る気はありませんでしたし」	「저도 받을 생각은 없었거든요」	fix	register
+register:REG-64	「わたしを信じてください」	「저를 믿어 주세요」	keep	register
+register:REG-64	「わたしは大丈夫です」	「저는 괜찮아요」	keep	register
+register:REG-64	「わたしの家です」	「제 집이에요」	keep	register
+register:REG-64	「わたしにも見せてください」	「저에게도 보여 주세요」	keep	register
+register:REG-64	「わたしは知らない」	「나는 몰라」	keep	register
+register:REG-64	「わたしが行く」	「내가 갈 거야」	keep	register
+register:REG-64	「ボクが行く」	「내가 갈게」	keep	register
+register:REG-64	「ボクは知らない」	「나는 몰라」	keep	register
+register:REG-64	「私自身が決めた」	「나 자신이 결정했어」	keep	register
+register:REG-64	「変だね、私」	「이상하다, 나」	keep	register
+register:REG-64	「俺が行きます」	「내가 갑니다」	keep	register
+register:REG-64	「オレも嬉しいです」	「나도 기뻐요」	keep	register
+register:REG-64	「私はもう帰る。あの人は来ません」	「나는 이제 돌아갈 거야. 그 사람은 오지 않습니다」	keep	register
+register:REG-64	「『私が行く』と言いました」	「『내가 간다』라고 했어요」	keep	register
+register:REG-64	私が行きます。	제가 갑니다.	keep	register
+register:REG-64	私が行く。	내가 간다.	keep	register
+register:REG-64	私自身が決めたことだ。	나 자신이 결정한 것이다.	keep	register
+register:REG-64	わたしがお持ちしましょう。	제가 가져다 드릴게요.	fix	register
+register:REG-64	「私が行くよ。大丈夫です」	has:내가 갈게.	keep	register
+register:REG-64	「違います、私は学生だ」	「아닙니다, 나는 학생이다」	keep	register
+register:REG-64	「分かりました、私の負けだ」	「알겠습니다, 내 패배다」	keep	register
+register:REG-64	「そうですね、私は賛成だ」	「그렇네요, 나는 찬성이다」	keep	register
+register:REG-64	「悔しいですね、わたしたちの責任じゃないのに」	「분하네요, 우리의 책임도 아니면서」	keep	register
+register:REG-64	「変ですね、私。もう帰るよ」	「이상하네요, 저. 이제 돌아갈게」	fix	register
+register:REG-64	そうでしたね、私は賛成だ。	그랬죠, 나는 찬성이다.	keep	register
+register:REG-64	「僕の名前は太郎です」	「제 이름은 타로예요」	fix	register
+register:REG-64	「僕の名前は太郎だ」	「나의 이름은 타로야」	keep	register
+register:REG-64	「聞こえますか、私の声が」	「들려요? 제 목소리가」	fix	register
+register:REG-64	「見えますか、僕の姿が」	「보여요? 제 모습이」	fix	register
+register:REG-64	「違いますね、私の話」	「아니네요, 제 이야기」	fix	register
+register:REG-64	「聞こえるか、俺の声が」	lacks:제	keep	register
+register:REG-64	「違います、私のほうが上だ」	lacks:제	keep	register
+register:REG-64	「分かりました、僕の負けか」	「알겠습니다, 내 패배인가」	keep	register
+register:REG-64	「分かりました、私の負けかも」	「알겠습니다, 내 패배일지도」	keep	register
+register:REG-64	「困りました、私のせいよ」	「곤란했습니다, 내 탓이야」	keep	register
+register:REG-64	「困りました、私のせいじゃん」	「곤란했습니다, 내 탓이잖아」	keep	register
+register:REG-64	「変ですね、私ね」	lacks:저	keep	register
+register:REG-64	「違います、僕の番だぜ」	lacks:제	keep	register
+register:REG-64	「分かりました、私の負けだったか」	lacks:제	keep	register
+register:REG-64	「そうですか、私の番だもん」	lacks:제	keep	register
+register:REG-64	「違います、僕の番じゃないか」	lacks:제	keep	register
+register:REG-64	「分かりました、僕の番だっけ」	lacks:제	keep	register
+register:REG-64	「違います、私の番だろうか」	lacks:제	keep	register
+register:REG-64	「そうですね、僕の負けだって」	lacks:제	keep	register
+register:REG-64	「分かりました、私の負けだわ」	lacks:제	keep	register
+register:REG-64	「違います、私の番なのね」	lacks:제	keep	register
+register:REG-64	「分かりました、私が悪い」	lacks:제	keep	register
+register:REG-64	「違います、僕がやる」	lacks:제	keep	register
+register:REG-64	「違います、私は行く」	lacks:저	keep	register
+register:REG-64	「知っていますか、僕の名前を」	「알고 있어요? 제 이름을」	fix	register

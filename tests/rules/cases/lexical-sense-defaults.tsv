@@ -18,7 +18,7 @@ dict:jisjk:374181	「待たせて悪い」	「기다리게 해 미안하다」	f
 dict:jisjk:374181	「引き留めて悪かった」	「만류해 미안했어」	fix	local
 dict:jisjk:374181	知りすぎて悪い情報なんかない	!rule:dict:jisjk:374181	keep	local
 dict:jisjk:5143	「ずるいぞ」	「치사해」	fix	lookup
-dict:jisjk:5143	「御園、その質問はずるいだろ」	「미소노, 그 질문은 치사하지」	fix	lookup
+dict:jisjk:5143	「水野、その質問はずるいだろ」	「미즈노, 그 질문은 치사하지」	fix	lookup
 dict:jisjk:349562	「まぁ……そうだろうね？」	「뭐……그렇겠지?」	fix	lookup
 dict:jisjk:349562	「まぁ……一応」	「뭐……일단」	fix	lookup
 dict:lex:maamaa:da	まぁまぁだ	그저 그렇다	fix	lookup
@@ -55,11 +55,11 @@ dict:jisjk:26143	夕飯も食べてないし	저녁도 먹지 않고	fix	lookup
 dict:jisjk:153518	足を組んだまま通知表を眺めていた	다리를 꼰 채로 성적표를 바라보고 있었다	fix	lookup
 dict:jisjk:79589	家族の首を入れて遊園地を訪れた	가족의 목을 넣어 놀이공원을 방문했다	fix	lookup
 dict:jisjk:50594	いつものようにチョコを食べて	여느 때처럼 초콜릿을 먹어	fix	lookup
-dict:jisjk:7576	ナナイさんが微かに微笑んだように見えた	나나이 씨가 희미하게 미소 지은 것처럼 보였다	fix	lookup
+dict:jisjk:7576	カオリさんが微かに微笑んだように見えた	카오리 씨가 희미하게 미소 지은 것처럼 보였다	fix	lookup
 dict:jisjk:96056	ふたりの声に慌てて顔をあげると	rule:dict:jisjk:96056=황급&AW@	fix	local
 dict:jisjk:96056	慌てて手を伸ばすが	황급히 손을 뻗지만	fix	local
 dict:jisjk:96056	全然慌ててるじゃないっ	!rule:dict:jisjk:96056	keep	local
-dict:jisjk:5128	弾力もすごいよね……なんか	탄력도 대단하지……무슨	fix	local
+dict:jisjk:5128	弾力もすごいよね……なんか	탄력도 대단하지……뭔가	fix	local
 dict:jisjk:5128	たしかにミナはすごいけど	확실히 미나는 대단한데	fix	local
 dict:jisjk:5128	すごい見てる	rule:dict:jisjk:5128=대단$KA@	fix	local
 dict:jisjk:268079	きーんと冷えててすっごくおいしいですよ～	끼잉 차가워져 있어 엄청 맛있어요~	fix	lookup

@@ -216,6 +216,11 @@ NegativeTail KansaiNegativeTail(std::string_view rest);
 // written (output::kSilentComma: じゃあどっち じゃあ、どっち 그럼 어느 쪽).
 std::string RewriteInterjections(std::string_view text);
 
+// A small katakana vowel that draws out the hiragana before it, not before more katakana, in hiragana (なんでもねェよ
+// なんでもねぇよ, 夢のようじゃねェか; not スゲェ) (spec SND-44). Not after the な that may
+// forbid a verb (泣くなァ); with runs.holds, dropped inside a word that has the long vowel already (じいィさん じいさん).
+std::string SmallVowelsInHiragana(std::string text, const RunLookup& runs = {});
+
 // Words said with an emphatic っ or ん inside written plain (さっすが さすが, しっかたない
 // しかたない, すんごい すごい, あったりまえ あたりまえ, くっさい くさい, バッカ バカ, ばっかじゃ
 // バカじゃ where a clause starts, 大っ嫌い 大嫌い).
@@ -232,7 +237,8 @@ std::string RewriteEmphaticSpellings(std::string_view text);
 // contractions (どぉーせ どうせ, ましぇん ません, ちったぁ ちっとは, 行かなきゃだし 行かなきゃいけないし,
 // かかってこねー かかってこない, 喋んじゃねえ 喋るんじゃねえ).
 std::string RewriteSlurred(std::string_view text, const RunLookup& runs = {});
-std::string RewriteCasual(std::string_view text, const RunLookup& runs = {}, bool contracted = true);
+// With every, each pattern is tried, also where the text it needs does not occur: the same result (for the tests).
+std::string RewriteCasual(std::string_view text, const RunLookup& runs = {}, bool contracted = true, bool every = false);
 
 // Four words of the military time in digits (マルフタマルマル 0200, ヒトヨン、マルマル
 // 1400, ヒトハチ～マルマル 1800, マルサン…マルマル 0300) when no kana follows, or when

@@ -2,7 +2,7 @@
 rule	input	expected	kind	layer
 cx:toshite-state:50	きょとんとしている。	어리둥절하다.	fix	rewrites
 cx:toshite-state:50	しょんぼりしていた。	시무룩했다.	fix	rewrites
-cx:toshite-state:50	芹沢の肌はしっとりとしていた。	세리자와의 피부는 촉촉했다.	fix	rewrites
+cx:toshite-state:50	黒沢の肌はしっとりとしていた。	쿠로사와의 피부는 촉촉했다.	fix	rewrites
 cx:toshite-state:50	言いながらも彼女の目はとろんとしている。	말하면서도 그녀의 눈은 몽롱하다.	fix	rewrites
 cx:toshite-state:50	今日は足取りもシャキッとしている。	오늘은 발걸음도 꼿꼿하다.	fix	rewrites
 cx:toshite-state:50	ぼーっとしていると危ない。	멍하면 위험하다.	fix	rewrites

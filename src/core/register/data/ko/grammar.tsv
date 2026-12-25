@@ -52,9 +52,15 @@ source.address-call	マスター|師匠|陛下|閣下|殿下|王様	REG-38: a ma
 source.address-any	お客様|お客さま	REG-26: the customer of service speech: holds the quote wherever it stands (お客様は何名様ですか)
 source.address-notbefore	しすさせ	REG-26: kana after an address term that make it the stem of a verb (マスターした)
 source.address-title	王|殿|様|さま	REG-26: a title right after a name used as a call, before 、！？… or the quote's end (ロウリア王、, 穂積殿。): not 魔王は, 王国, 神殿に
+copula.host	말|동안	REG-62: Korean nouns an ending writes, which a copula apart from them takes (私……ですか 저 말……이에요?, 近いうち……です)
+copula.not-host	네|예|아니|아니요|어|응|음|아|오|안 돼|돼|안 됨	REG-62: the Korean of source nouns that a copula apart from them does not take (はい、です, ダメ、ですか)
 lower.not-will	모르다|생각하다|알다|되다|이르다|보이다|들리다|생기다|남다|걸리다|어울리다|맞다|틀리다|모자라다|믿다|느끼다|바라다|원하다|들다|긴장하다|좋아하다|싫어하다	REG-27: verbs of state, feeling or cognition: their present 합쇼체 statement states no will and is lowered (모릅니다 → 몰라요, 됩니다 → 돼요, 믿습니다 → 믿어요, 생각이 듭니다 → 들어요)
 lower.not-will-shape	지다	REG-27: the end of a lemma that makes it a passive or a change the subject does not do (정해지다, 만들어지다): lowered
-lower.event	届き|起こり|沸騰し|間に合い	REG-27: source verbs (before ます) of an event its subject does not do, outside the -aru pairs of lower.event-okuri (届きます 닿아요)
+lower.event	届き|起こり|沸騰し|間に合い|成立し|発生し|存在し|により	REG-27: source verbs (before ます) of an event its subject does not do, outside the -aru pairs of lower.event-okuri (届きます 닿아요)
+lower.comma-not	いいですか|よろしいですか|良いですか|ませんか	REG-61: before 、 a call for attention, or an invitation the word stage reads only at a sentence end (行きませんか、一緒に)
+lower.comma-goes-on	と|って|など|なんて|ではな|ではあり|ではござ|ではいけ|ではだめ|ではダメ|では駄目|では済|ではすま|では足|では困|では分か|ではわか|では伝わ|じゃな|じゃあり|じゃいけ|じゃだめ|じゃダメ|じゃ駄目|じゃ済|じゃすま|じゃ足|じゃ困|じゃ分か|じゃわか|じゃ伝わ	REG-61: after です、 a quotative or a clause that goes on (無理です、とは言えない, 無理です、では済まない): 、 ends no sentence. A では or じゃ that opens a sentence of its own does end one (知りません、ではどうすれば)
+lower.comma-word	とても|とっても|とにかく|とりあえず|ところ|とうとう|とき|とくに|とっくに|とって|となり|ともだち	REG-61: words that only begin like lower.comma-goes-on (嬉しいです、とても)
+lower.comma-held	십시오|바랍니다	REG-61: a request in -십시오 or 바랍니다 (ご安心ください, ご了承ください): its quote is not lowered at 、
 lower.event-okuri	まり|わり|かり|がり	REG-27: the kana of an -aru intransitive after its kanji before ます (始まります, 変わります, 助かります, 上がります): an event, lowered
 lower.event-not	泊まり|加わり|預かり|掴まり|捕まり|当たり|頑張り	REG-27: verbs of that shape the speaker does do (泊まります, 預かります): they keep the hold
 lower.obligation	-어야|-아야|-여야	REG-27: the connective of an obligation (본받아야 합니다 → 해야 해요): the 하다 after it states no will

@@ -18,11 +18,11 @@ lexical:verb-class	なんとかとまれたけど	어떻게든 멈출 수 있었
 lexical:verb-class	事実を偽って	사실을 속여	keep	lookup
 lexical:verb-class	敵を脅かす	적을 위협한다	keep	lookup
 lexical:verb-class	もう止まれない	이제 멈출 수 없다	keep	lookup
-lexical:verb-stems	佳奈すけはそっと手を伸ばし、御園のほっぺたを突っつく。	카나스케는 살며시 손을 뻗어, 미소노의 뺨을 쿡쿡 찌른다.	fix	lookup
-lexical:verb-stems	前に寝てた時は、佳奈すけが突っついていたっけか。	전에 자고 있었을 때는, 카나스케가 쿡쿡 찌르고 있었던가.	fix	lookup
+lexical:verb-stems	由佳すけはそっと手を伸ばし、水野のほっぺたを突っつく。	유카스케는 살며시 손을 뻗어, 미즈노의 뺨을 쿡쿡 찌른다.	fix	lookup
+lexical:verb-stems	前に寝てた時は、由佳すけが突っついていたっけか。	전에 자고 있었을 때는, 유카스케가 쿡쿡 찌르고 있었던가.	fix	lookup
 lexical:verb-stems	苛つくことは滅多にない性格なのだが。	has:짜증나는	fix	lookup
 lexical:verb-stems	鈴木は自然の情景を詠んだものが多い。	스즈키는 자연의 정경을 읊은 것이 많다.	fix	lookup
-lexical:verb-stems	白崎がしょげた。	시라사키가 풀이 죽었다.	fix	lookup
+lexical:verb-stems	藤田がしょげた。	후지타가 풀이 죽었다.	fix	lookup
 lexical:verb-stems	しょげた顔でぺこりとお辞儀する。	풀이 죽은 얼굴로 움푹 인사한다.	fix	lookup
 lexical:verb-stems	ちゃっちゃと終わらすから	후딱 끝내니까	fix	lookup
 lexical:verb-stems	背中を震わす	등을 떤다	fix	lookup
@@ -57,7 +57,7 @@ constraint:teru-after-stem	倒されてるとこよ	lacks:비치	keep	lookup
 constraint:teru-after-stem	早朝だし過疎ってるかと思ったら皆待ってたんだね	has:나 했더니	keep	lookup
 constraint:teru-after-stem	マッテテネ	has:기다리	keep	lookup
 constraint:teru-after-stem	普段着てる服で	has:옷으로	keep	lookup
-lexical:past-ka-adjective	御園は動物などを詠んだかわいい系。	has:읊은 귀여운	fix	lookup
+lexical:past-ka-adjective	水野は動物などを詠んだかわいい系。	has:읊은 귀여운	fix	lookup
 lexical:past-ka-adjective	読んだかわいい本	has:읽은 귀여운	fix	lookup
 lexical:past-ka-adjective	誰が読んだか分からない	누가 읽었는지 모른다	keep	lookup
 lexical:past-ka-adjective	見たかな	has:보았	keep	lookup

@@ -126,7 +126,7 @@ std::size_t CodeTable::MemoryBytes() const {
     return n;
 }
 
-bool Dict::ReadUvarint(std::size_t& i, std::size_t end, uint64_t& value) const {
+bool Dict::ReadLongUvarint(std::size_t& i, std::size_t end, uint64_t& value) const {
     value = 0;
     if (i >= end || end > blob_.size()) return guard_.Fail();
     for (unsigned byte = 0; byte < 10; byte++) {

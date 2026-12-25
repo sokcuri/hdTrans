@@ -28,6 +28,7 @@ void OnResolved(void* context, int, int, const word::Chain& chain) {
     auto& p = *static_cast<Picked*>(context);
     for (const word::MisreadDecision& d : word::MisreadDecisions(chain, word::BuiltinMisreadModel())) {
         const int k = word::CgReplacement(d, *p.rules);
+        HD_CHECK(k < 0 || word::CgTouches(d, *p.rules));
         p.targets.push_back(k < 0 ? std::string("-") : d.candidates[static_cast<std::size_t>(k)].target);
     }
 }

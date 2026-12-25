@@ -7,7 +7,7 @@ sound:domo-alone	「はあ、まあ、どうも」	「하아, 뭐, 네」	fix	so
 sound:domo-alone	「え、はあ……どうも」	has:……네」	fix	sound
 sound:domo-alone	「あ……どうも……」	「아……안녕하세요……」	fix	sound
 sound:domo-alone	「どうも。もう一人の方です」	has:「네.	fix	sound
-sound:domo-alone	「どうも、望月さん」	「안녕하세요, 모치즈키 씨」	fix	sound
+sound:domo-alone	「どうも、岡田さん」	「안녕하세요, 오카다 씨」	fix	sound
 sound:domo-alone	「どうも、みなさん。現生徒会長です」	has:「안녕하세요, 여러분.	fix	sound
 sound:domo-alone	「そりゃどうも」	「그거 고마워」	fix	sound
 sound:domo-alone	「お、おう……そりゃどうも」	has:그거 고마워」	fix	sound
@@ -18,7 +18,7 @@ sound:domo-alone	「どうもです」	「네」	fix	sound
 sound:domo-alone	「ど、どもです」	has:안녕하세요」	fix	sound
 sound:domo-alone	「それはどうも」	「그거 고마워」	keep	sound
 sound:domo-alone	「どうも、図書部は人を丸くしてしまうみたいですね」	has:「아무래도,	keep	sound
-sound:domo-alone	「どうも、望月さんが来たみたい」	has:「아무래도,	keep	sound
+sound:domo-alone	「どうも、岡田さんが来たみたい」	has:「아무래도,	keep	sound
 sound:domo-alone	「どうもありがとう」	「정말 고마워」	keep	sound
 sound:domo-alone	「どうもありがとうございます」	「대단히 고맙습니다」	keep	sound
 sound:domo-alone	どうも、何か裏にあるようだ。	has:아무래도,	keep	sound
@@ -42,3 +42,4 @@ sound:domo-alone	「どうも、どうも」	「네, 네」	fix	sound
 sound:domo-alone	「どうも、お疲れさん」	「네, 수고했어」	fix	sound
 sound:domo-alone	「どうも、ご苦労さん」	lacks:안녕하세요	keep	sound
 sound:domo-alone	「どうも、ありがとう」	has:고마워	keep	sound
+sound:domo-alone	「どうも失礼します」	「정말 실례합니다」	fix	sound

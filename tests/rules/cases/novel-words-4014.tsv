@@ -14,7 +14,7 @@ cx:become-not:5	私は任務中に眠くならない。	has:졸려지지 않는�
 cx:become-not:6	瘴気が濃くならないとの報告もあった。	has:진해지지 않는다는 보고	fix	rewrites
 cx:become-not:7	強くならないと思う。	강해지지 않는다고 생각한다.	fix	rewrites
 cx:become-not:10	あまり遅くならないようにね。	has:늦어지지 않도록	fix	rewrites
-cx:become-not:10	美冬の容体はよくならないんだから	has:좋아지지 않으니까	fix	rewrites
+cx:become-not:10	美春の容体はよくならないんだから	has:좋아지지 않으니까	fix	rewrites
 cx:become-not:10	この季節は、なんか胸が痛くならない？	has:아파지지 않아?	fix	rewrites
 cx:become-not:10	イジメはなくならないだろう。	has:없어지지 않을	keep	rewrites
 cx:become-not:10	そんなことじゃなくならないから	!rule:cx:become-not:10	keep	rewrites

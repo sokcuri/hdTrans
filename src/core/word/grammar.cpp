@@ -2596,8 +2596,9 @@ bool AdjectiveTarget(std::string_view target, bool* verbFamily = nullptr) {
     return adjective;
 }
 
-Aspect SimpleAspectOf(std::string_view stem, std::string_view target) {
-    if (dict::InClass(HDTRANS_CLASS("verb.state-teiru"), stem) || stem.ends_with("思") || AdjectiveTarget(target)) return Aspect::State;
+// state: the row has the code Sv, a verb that says how things are (合う 맞다, 似合う 어울리다; spec LEX-8315).
+Aspect SimpleAspectOf(std::string_view stem, std::string_view target, bool state) {
+    if (state || target.ends_with("&Ml@") || dict::InClass(HDTRANS_CLASS("verb.state-teiru"), stem) || stem.ends_with("思") || AdjectiveTarget(target)) return Aspect::State;
     if (dict::InClass(HDTRANS_CLASS("verb.say-teiru"), stem) ||
         std::any_of(std::begin(kSayEnds), std::end(kSayEnds), [&](std::string_view e) { return stem.ends_with(e); })) {
         return Aspect::Say;
@@ -2630,12 +2631,24 @@ std::string ExistentialToVerb(Flusher& f, std::string_view rest) {
 
 }  // namespace
 
+namespace {
+
+// Whether it is the second verb of a compound: it runs on from a verb with no て (送り合っている 서로 보내고 있다).
+bool SecondOfCompound(const Item* it) {
+    const Item* p = it->prev;
+    if (p == nullptr || p->detail == nullptr || !p->detail->Yougo() || p->start + p->length != it->start) return false;
+    const std::string_view te = p->DirectIndex() >= 0 ? p->DirectSurface() : std::string_view();
+    return !te.ends_with("て") && !te.ends_with("で");
+}
+
+}  // namespace
+
 void SimpleAspect(Flusher& f) {
     for (Item* it = f.w.chain.head; it != nullptr; it = it->next) {
         if (!it->detail->Yougo() || it->DirectIndex() < 0 || it->detail->cls != kDetailVerb || it->detail->record != 0) {
             continue;
         }
-        const Aspect aspect = SimpleAspectOf(it->group->surface, it->EntryText(it->selected));
+        const Aspect aspect = SimpleAspectOf(it->group->surface, it->EntryText(it->selected), GrammarCode(it->GAttr(it->selected), "Sv") && !SecondOfCompound(it));
         Entry* e = it->DirectEntry(it->DirectIndex());
         if (aspect == Aspect::None || e == nullptr) continue;
         const std::string_view te = it->DirectSurface();
@@ -4610,12 +4623,72 @@ bool PoliteSurface(std::string_view s) {
     return false;
 }
 
+// Whether s ends in です or ます or a finite form of them, with only よ, ね, わ, か after it (ですよね, ましたか; not
+// ですけど, まして).
+bool PoliteFinite(std::string_view s) {
+    const auto cut = [&](std::initializer_list<std::string_view> tails) {
+        for (bool again = true; again;) {
+            again = false;
+            for (const std::string_view t : tails)
+                if (s.size() > t.size() && s.ends_with(t)) {
+                    s.remove_suffix(t.size());
+                    again = true;
+                }
+        }
+    };
+    cut({"ー", "～", "〜", "っ", "ぁ", "ぇ", "よ", "ね", "わ"});
+    cut({"か"});
+    return s.ends_with("です") || s.ends_with("ます") || s.ends_with("でした") || s.ends_with("ました") || s.ends_with("ません");
+}
+
+bool PoliteFiniteItem(const Item* q) {
+    const std::string_view d = q->DirectSurface();
+    return PoliteFinite(d.empty() ? std::string_view(q->group->surface) : d);
+}
+
+// Whether the item is a mark that pauses after a clause: 、 or an ellipsis.
+bool PauseItem(const Item* q) {
+    const std::string_view s = q->group->surface;
+    return s == "、" || s.starts_with("…") || s.starts_with("‥");
+}
+
+// Whether the item is a mark, no word: punctuation, an ellipsis, a bracket, a stretch.
+bool MarkItem(const Item* q) {
+    const char32_t c = text::DecodeRune(q->group->surface).cp;
+    return RuneIn(c, "、,。.…‥！!？?」』）)♪♡♥☆★～〜~ーｰ―");
+}
+
+// Whether the item is the し that lists reasons after a polite end (嬉しかったですし), read as する: it is no predicate.
+bool ListingShi(const Item* q) {
+    return From(q->text, q->start).starts_with("し") && q->group->surface == "する" && q->prev != nullptr && PoliteFiniteItem(q->prev);
+}
+
+// Whether a run of …, ‥ stands between the words p and q, in tokens no word took.
+bool EllipsisBetween(const Flusher& f, const Item* p, const Item* q) {
+    for (int t = p->tokenIndex + 1; t < q->tokenIndex; t++) {
+        const std::string_view s = f.w.Tok(t).text;
+        if (s.starts_with("…") || s.starts_with("‥")) return true;
+    }
+    return false;
+}
+
+// The word that ends the clause before q: the last one before the pauses and the final よ, ね there.
+const Item* EndBefore(const Item* q) {
+    const Item* p = q->prev;
+    while (p != nullptr && (PauseItem(p) || p->group->surface == "ね" || p->group->surface == "よ" || p->group->surface == "よね")) p = p->prev;
+    return p;
+}
+
 // Whether the last predicate after it in its sentence is polite, looking past the quotes that
 // open after it and stopping at the end of the quote it stands in (私が許してくださいと頼む
-// ことはない is not).
-bool PoliteAfter(const Item* it) {
+// ことはない is not) and at a pause after a finite polite end (わたしも嬉しいです……と、そうだ). Where nothing
+// but particles and marks follows it, also after a noun it owns (私の声が), the polite end right before it counts
+// (変ですね、私 / 楽しかったです、わたしも; not 違います、私は学生だ, a plain sentence of its own; spec REG-64).
+bool PoliteAfter(const Flusher& f, const Item* it) {
     int depth = 0;
     const Item* last = nullptr;
+    bool alone = true;  // nothing but particles and marks after it and the nouns it owns
+    bool owns = false;  // the word before q is の after it, or a noun after that の
     for (const Item* q = it->After(); q != nullptr; q = q->next) {
         const std::string_view s = q->group->surface;
         // The text of q up to the next word, which holds the brackets no word took.
@@ -4631,7 +4704,22 @@ bool PoliteAfter(const Item* it) {
             i += r.size == 0 ? 1 : r.size;
         }
         if (depth < 0) break;
-        if (depth == 0 && (q->detail->Yougo() || PoliteSurface(s) || !q->DirectSurface().empty())) last = q;
+        // a particle, not the copula of a clause of its own (私なのに, 私の負けだ)
+        const char32_t code = q->selected < 0 ? 0 : At(q->Code(q->selected), 0);
+        if (code == '1' && owns) {
+        } else if (!MarkItem(q) && (code != '2' || dict::InClass(HDTRANS_CLASS("copula.plain-clause"), s))) {
+            alone = false;
+        } else {
+            owns = s == "の";
+        }
+        if (depth == 0 && last != nullptr && (PauseItem(q) || EllipsisBetween(f, q->prev, q)) && EndBefore(q) == last && PoliteFiniteItem(last))
+            return true;
+        if (depth == 0 && !ListingShi(q) && (q->detail->Yougo() || PoliteSurface(s) || !q->DirectSurface().empty())) last = q;
+    }
+    if (last == nullptr) {
+        if (!alone || it->prev == nullptr || (!PauseItem(it->prev) && !EllipsisBetween(f, it->prev, it))) return false;
+        const Item* p = EndBefore(it);
+        return p != nullptr && PoliteFiniteItem(p);
     }
     return last != nullptr && (PoliteSurface(last->group->surface) || PoliteSurface(last->DirectSurface()));
 }
@@ -4874,19 +4962,31 @@ void HumbleFirstPerson(Flusher& f) {
             continue;
         }
         const std::string lemma = ItemLemma(f, it, it->selected);
-        std::string_view target;
+        std::string target;
         if (lemma == "나") target = "저";
         else if (lemma == "내") target = "제";
         else if (lemma == "내 ") target = "제 ";
         else if (lemma == "우리") target = "저희";
         else if (lemma == "우리들") target = "저희들";
+        else if (lemma == "내가") target = "제가";
+        else if (lemma == "나 자신") target = "저 자신";
+        else if (lemma.starts_with("나의 ")) target = "제 " + lemma.substr(std::string_view("나의 ").size());
         else continue;
         // a word whose 우리 is a group or a home (うちの学園 우리 학원) is humbled only where it reads the speaker
         if (target.starts_with("저희") && dict::InClass(HDTRANS_CLASS("pronoun.humble-singular"), it->group->surface)) continue;
-        if (!PoliteAfter(it)) continue;
+        if (!PoliteAfter(f, it)) continue;
         if (target == "저" && it->After() != nullptr && it->After()->selected >= 0 &&
             ItemLemma(f, it->After(), it->After()->selected).starts_with("(이)가")) {
             target = "제";
+        }
+        // before another particle than が and の it is 저 (わたしに 저에게, わたしと 저와)
+        if (const Item* n = it->After(); target == "제" && n != nullptr && n->selected >= 0 && At(n->Code(n->selected), 0) == '2' &&
+                                         n->tokenIndex == it->tokenIndex) {
+            const std::string particle = ItemLemma(f, n, n->selected);
+            if (particle.starts_with("에게") || particle.starts_with("한테") || particle.starts_with("(와)과") ||
+                particle.starts_with("(을)를") || particle.starts_with("(은)는") || particle == "도") {
+                target = "저";
+            }
         }
         TakeTarget(it, At(it->Code(it->selected), 0), target);
     }

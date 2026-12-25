@@ -1,10 +1,10 @@
 # 규칙: LEX-5014
 rule	input	expected	kind	layer
-analysis:su-causative-te	白崎が、少し唇を尖らせて考える。	has:입술을 삐죽 내밀고 생각한다	fix	analysis
+analysis:su-causative-te	藤田が、少し唇を尖らせて考える。	has:입술을 삐죽 내밀고 생각한다	fix	analysis
 analysis:su-causative-te	と、杉は急に顔を曇らせて、不安らしい眼付をした。	has:얼굴을 흐려,	fix	analysis
 analysis:su-causative-te	和服の生地をじわじわと湿らせていく。	has:서서히 적셔 간다	fix	analysis
 analysis:su-causative-te	呪いは触れた人の願いも腐らせてしまう	has:소원도 썩여버린다	fix	analysis
-analysis:su-causative-te	未散がキスの雨を降らせてきた。	has:세례를 퍼부어 왔다	fix	analysis
+analysis:su-causative-te	美穂がキスの雨を降らせてきた。	has:세례를 퍼부어 왔다	fix	analysis
 analysis:su-causative-te	息を切らせて必死な横でゆとり伐採荷物持ちでさくさくいくおにいちゃんの姿が	has:숨을 헐떡여 필사적인	fix	analysis
 analysis:su-causative-te	服を切らせて、骨を断つのよ！	has:다 써버리고, 뼈를	fix	analysis
 analysis:su-causative-te	顔が沸騰したかのように熱くなった。恥ずかしくて思わず視線を逸らせてしまう。	has:시선을 돌려버린다	fix	analysis
@@ -20,7 +20,7 @@ analysis:ichidan-partner-teori	「じゃ、その……私はこれで。噂の�
 analysis:ichidan-partner-teori	携帯から書き込めてるんだろ？	has:적을 수 있는	keep	analysis
 dict:jisjk:94559	ホントに 砂糖とかをちょっとだけ入れて	has:조금 넣어	fix	local
 dict:jisjk:94559	女性が１人でも気軽に入れて １人でも くつろげるお店が いいかなって。	has:부담없이 들어갈 수 있어	keep	local
-dict:jisjk:94559	「どうにかして、裕樹も一緒に入れないかな……？」	has:함께 들어갈 수 없을까	keep	local
+dict:jisjk:94559	「どうにかして、和樹も一緒に入れないかな……？」	has:함께 들어갈 수 없을까	keep	local
 dict:jisjk:95888	謎も解けたことだし、開店の準備をしましょうか	has:수수께끼도 풀렸으니	fix	local
 dict:jisjk:95888	「罪を克服するんです、そうすれば洗脳は解ける……」	has:세뇌는 풀린다	fix	local
 dict:jisjk:95888	問題を解けた	lacks:풀렸	keep	local
@@ -57,7 +57,7 @@ analysis:su-causative-te	量を減らせていく。	has:줄여 간다	fix	analy
 analysis:su-causative-te	唇を尖らせてる。	has:입술을 삐죽 내밀고 있다	fix	analysis
 analysis:su-causative-te	可愛らしく唇を尖らせる。	has:입술을 삐죽 내민다	fix	analysis
 analysis:su-causative-te	お望み通り脇の下に触れ、指を滑らせる。	has:손가락을 헛디딘다	fix	analysis
-analysis:su-causative-te	呼び止められ、顔を曇らせる御園。	has:얼굴을 흐리는 미소노	fix	analysis
+analysis:su-causative-te	呼び止められ、顔を曇らせる水野。	has:얼굴을 흐리는 미즈노	fix	analysis
 analysis:su-causative-te	大陸で武名を轟かせる、異国の剣豪。	has:명성을 울리는	fix	analysis
 analysis:su-causative-te	困難な強行輸送をやり遂げるには、正しい情報は欠かせません。	has:빠뜨릴 수 없습니다	keep	analysis
 analysis:su-causative-te	量を減らせてた。	has:줄일 수 있었다	keep	analysis

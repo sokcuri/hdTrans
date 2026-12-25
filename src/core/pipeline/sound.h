@@ -309,6 +309,11 @@ std::string SpellDrawnUtterances(std::string_view text, const LineContext& ctx, 
 // LEX-8071).
 std::string JoinPauseCommas(std::string_view text, const dict::Snapshot& snap);
 
+// Words cut by a stretch or a pause written whole: the last syllable drawn out (りょうかーい りょうかい～, いるじゃーん
+// いるじゃん～), a clause drawn out before a quoting と (いいですかーと いいですかと), an adjective with an emphatic っ
+// (さっむ！ さむっ！, いったーい いたい～) and a kana word with a pause inside (ごめ……ん ごめん……) (spec SND-40 to SND-43).
+std::string RewriteStretchedWords(std::string_view text, const LineContext& ctx, const dict::Snapshot& snap);
+
 // The fused and clipped adjective endings written in full (spec SPC-19): an adjective stem of the
 // dictionary said with its last syllable and い fused (うるせぇ うるさい, すげーな すごいな, 若え！ 若い！,
 // 汚ねえ 汚い, さみい さむい, 分からねえ 分からない) before the end of a clause, a sentence particle or the
@@ -462,7 +467,13 @@ struct SoundRow {
     // The Korean is in 해요 speech (fourth column haeyo: そうですそうです 맞아요 맞아요), which copies said
     // apart do not take, as said on their own (그렇습니다).
     bool haeyo = false;
+    // What the key and the Korean say of the row's repeats (NoteRepeats).
+    bool abab = false;      // an ono row of a key ABAB with a Korean of two equal blocks (うずうず 근질근질)
+    bool twice = false;     // the key is one unit said twice (UnitKey)
+    size_t repeated = 0;    // the characters of the syllable the key repeats at its end (RepeatedUnit), 0 for none
 };
+// Fills in abab, twice and repeated of a row read from the tables.
+void NoteRepeats(SoundRow& row);
 
 // The rows of the sound lexicon whose key starts with the katakana c, longer keys
 // first, rows of equal length in file order (sound.tsv, then phrases.tsv).

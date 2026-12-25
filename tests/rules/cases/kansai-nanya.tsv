@@ -3,7 +3,7 @@ rule	input	expected	kind	layer
 normalize:kansai-nanya	なんや。	뭐야.	fix	normalize
 normalize:kansai-nanya	なんや、お前か。	뭐야, 너인가.	fix	normalize
 normalize:kansai-nanya	「ん？　なんや、知り合いか？」	「응? 뭐야, 아는 사람이야?」	fix	normalize
-normalize:kansai-nanya	「おう、アラタ先生。なんや、下が騒がしいんやけど」	has:뭐야, 아래가	fix	normalize
+normalize:kansai-nanya	「おう、カズヤ先生。なんや、下が騒がしいんやけど」	has:뭐야, 아래가	fix	normalize
 normalize:kansai-nanya	なんやねん！	뭐야!	fix	normalize
 normalize:kansai-nanya	なんやなんや？	뭐야 뭐야?	fix	normalize
 normalize:kansai-nanya	何や、これ、お返し？	뭐냐, 이것, 답례?	fix	normalize

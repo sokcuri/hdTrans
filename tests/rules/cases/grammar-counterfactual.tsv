@@ -19,7 +19,7 @@ cx:counterfactual-past:20	外に出て、がむしゃらに走っていたら頭
 cx:counterfactual-past:20	調べ物をしていたら、思わず占いにはまってしまった	!rule:cx:counterfactual-past:20	keep	rewrites
 cx:counterfactual-past:20	気がつけば、引き返せない一線を越えていた。	!rule:cx:counterfactual-past:20	keep	rewrites
 cx:counterfactual-past:20	窓を開ければ海が見えた。	!rule:cx:counterfactual-past:20	keep	rewrites
-cx:counterfactual-past:20	直ったら、未散になにか吹いてもらおうと思ってたのに……	!rule:cx:counterfactual-past:20	keep	rewrites
+cx:counterfactual-past:20	直ったら、真由になにか吹いてもらおうと思ってたのに……	!rule:cx:counterfactual-past:20	keep	rewrites
 cx:counterfactual-past:10	雨が降っていなければ、試合は中止になる。	!rule:cx:counterfactual-past:10	keep	rewrites
 cx:counterfactual-past:30	行かなければならなかった。	!rule:cx:counterfactual-past:30	keep	rewrites
 cx:counterfactual-past:10	夢でなければ、未来は俺の机の前に座っていた。	!rule:cx:counterfactual-past:10	keep	rewrites

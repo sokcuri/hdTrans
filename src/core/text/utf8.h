@@ -15,7 +15,30 @@ struct Rune {
     size_t size;  // bytes consumed, 1..4; 0 only when s is empty
 };
 
-Rune DecodeRune(std::string_view s);
+// DecodeRune of any input; DecodeRune decodes the well-formed one- and three-byte characters itself.
+Rune DecodeRuneSlow(std::string_view s);
+
+inline Rune DecodeRune(std::string_view s) {
+    if (s.empty()) return {kReplacement, 0};
+    const auto b0 = static_cast<unsigned char>(s[0]);
+    if (b0 < 0x80) return {b0, 1};
+    if ((b0 & 0xF0) == 0xE0 && s.size() >= 3) {
+        const auto b1 = static_cast<unsigned char>(s[1]), b2 = static_cast<unsigned char>(s[2]);
+        const char32_t cp = static_cast<char32_t>(b0 & 0x0F) << 12 | static_cast<char32_t>(b1 & 0x3F) << 6 |
+                            static_cast<char32_t>(b2 & 0x3F);
+        if ((b1 & 0xC0) == 0x80 && (b2 & 0xC0) == 0x80 && cp >= 0x800 && (cp < 0xD800 || cp > 0xDFFF)) return {cp, 3};
+    }
+    return DecodeRuneSlow(s);
+}
+
+// Whether c is one of the characters of set, which holds few (a loop, as the class sets are written in place).
+constexpr bool OneOf(char32_t c, std::u32string_view set) {
+    for (const char32_t x : set) {
+        if (x == c) return true;
+    }
+    return false;
+}
+
 void AppendRune(std::string& out, char32_t cp);
 size_t RuneCount(std::string_view s);
 

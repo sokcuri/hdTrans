@@ -114,19 +114,26 @@ public:
     std::vector<const UserEntry*> Search(std::string_view text, LookupMode mode) const;
     // Whether an entry of any mode whose key prefixes text (Search) is longer than past bytes.
     bool KeyPast(std::string_view text, std::size_t past) const;
+    // The byte length of the longest key, 0 for none.
+    std::size_t LongestKey() const { return maxKey_; }
 
 private:
     const UserText* base_ = nullptr;
     std::vector<UserEntry> entries_;
     std::unordered_map<std::string, std::vector<const UserEntry*>, StringHash, std::equal_to<>> byKey_;
     std::size_t maxKey_ = 0;
-    // The bytes of the longest key that starts with a character (Search reads no longer prefix): by code point in the
-    // BMP, UINT16_MAX for maxKey_, empty for no key; past it the longest of all such keys.
-    static constexpr char32_t kBmp = 0x10000;
-    std::vector<uint16_t> bmpLongest_;
-    std::size_t otherMax_ = 0;
+    // The lengths in bytes of the keys that start with a character (Search looks up no other prefix), as bits: bit n for
+    // a key of n bytes, kLongBit for one of kLongBit bytes or more. By code point in the BMP, in pages of kPage
+    // characters: pages_ holds one more than the page of each high byte, 0 for none. Characters past the BMP share
+    // otherLengths_.
+    static constexpr char32_t kBmp = 0x10000, kPage = 256;
+    static constexpr std::size_t kLongBit = 31;
+    static uint32_t LengthBit(std::size_t bytes) { return uint32_t{1} << (bytes < kLongBit ? bytes : kLongBit); }
+    std::vector<uint16_t> pages_;
+    std::vector<uint32_t> lengths_;
+    uint32_t otherLengths_ = 0;
     void NoteKey(std::string_view key);
-    std::size_t LongestFrom(char32_t first) const;
+    uint32_t LengthsFrom(char32_t first) const;
     std::vector<const UserEntry*> honorifics_;
 };
 

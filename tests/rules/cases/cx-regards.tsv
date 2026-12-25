@@ -9,7 +9,7 @@ cx:regards:10	長谷川さんによろしく｡ はい｡	하세가와 씨에게
 cx:regards:10	｢邦子さんに よろしく｣か…	has:쿠니코 씨에게 안부 전해 줘	fix	rewrites
 cx:regards:10	お母さんに よろしくね	엄마에게 안부 전해 줘	fix	rewrites
 cx:regards:10	親御さんによろしくな	rule:cx:regards:10=안부 전해 줘	fix	rewrites
-cx:regards:10	「じゃあね、また連絡するからね。タナトスちゃんにもよろしくね」	has:타나토스짱에게도 안부 전해 줘」	fix	rewrites
+cx:regards:10	「じゃあね、また連絡するからね。ポセイドンちゃんにもよろしくね」	has:포세이돈짱에게도 안부 전해 줘」	fix	rewrites
 cx:regards:10	──じゃ、ジュリちゃんたちにもよろしくね！	has:쥬리짱들에게도 안부 전해 줘!	fix	rewrites
 cx:regards:10	「絵本研究会の皆さんにもよろしく」	has:여러분에게도 안부 전해 줘」	fix	rewrites
 cx:regards:10	奥さんによろしく	부인에게 안부 전해 줘	fix	rewrites
@@ -21,7 +21,7 @@ cx:regards:10	今日もよろしくね！	오늘도 잘 부탁해!	keep	lookup
 cx:regards:10	先生によろしくお願いします。	!rule:cx:regards:10	keep	local
 cx:regards:20	彼によろしくと伝えて	그에게 안부 전해	fix	rewrites
 cx:regards:20	母によろしくと伝えてください。	어머니에게 안부 전해 주세요.	fix	rewrites
-cx:regards:20	宇川にもよろしく言っておいて	!rule:cx:regards:20	keep	local
+cx:regards:20	石川にもよろしく言っておいて	!rule:cx:regards:20	keep	local
 cx:regards:30	西川先生によろしく伝えてください。	has:니시카와 선생님에게 안부 전해 주세요.	fix	rewrites
 cx:regards:30	"群れのボスによろしく伝えてくださいね	has:보스에게 안부 전해 주세요	fix	rewrites
 cx:regards:30	お母さんによろしく言ってね｡	엄마에게 잘 말해.	keep	local

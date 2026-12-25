@@ -1760,16 +1760,44 @@ bool Worker::WordAfterAdnominal(std::string_view after) const {
 
 bool OwnedGroup(const Group* g) { return g != nullptr && !g->entries.empty() && g->entries[0]->user != nullptr; }
 
+namespace {
+
+// The validity rules by source, in table order for each source, and those of a source XX, which apply to every word
+// of their class.
+struct ValidityIndex {
+    std::vector<std::pair<std::string_view, const ValidityRule*>> bySource;
+    std::vector<const ValidityRule*> every;
+};
+
+const ValidityIndex& Validity() {
+    static const ValidityIndex index = [] {
+        ValidityIndex x;
+        for (const ValidityRule& r : ValidityRules()) {
+            const std::string_view source = r.source;
+            if (source.starts_with("XX")) x.every.push_back(&r);
+            else x.bySource.emplace_back(source, &r);
+        }
+        std::ranges::stable_sort(x.bySource, {}, [](const auto& e) { return e.first; });
+        return x;
+    }();
+    return index;
+}
+
+}  // namespace
+
 // Whether no validity rule rejects the text that follows source (a word of class first,
 // followed by class second).
 bool Worker::MatchDictionary(std::string_view following, std::string_view source, char first, char second) {
     std::string query;
-    for (const ValidityRule& r : ValidityRules()) {
-        if (r.sourceClass != first) continue;
-        // A source of XX applies to every word of its class.
-        if ((r.source[0] != 'X' || r.source[1] != 'X') && (second != r.followClass || std::string_view(r.source) != source)) {
-            continue;
-        }
+    const ValidityIndex& index = Validity();
+    const auto own = std::ranges::equal_range(index.bySource, source, {}, [](const auto& e) { return e.first; });
+    auto next = own.begin();
+    auto every = index.every.begin();
+    while (next != own.end() || every != index.every.end()) {
+        // Both lists in table order.
+        const bool wide = next == own.end() || (every != index.every.end() && *every < next->second);
+        const ValidityRule& r = wide ? **every++ : *(next++)->second;
+        if (r.sourceClass != first || (!wide && second != r.followClass)) continue;
         std::string_view list = r.first;
         while (!list.empty()) {
             const std::size_t sep = list.find_first_of("; ");

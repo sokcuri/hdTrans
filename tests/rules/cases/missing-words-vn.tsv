@@ -37,7 +37,7 @@ lexical:karakkishi	銃の腕はからっきしで、逃げたり隠れたり	has
 lexical:karakkishi	格闘戦以外、からっきしなボクにできる事	has:젬병인 내가	fix	fixed
 lexical:karakkishi	俺は、そういうのはからっきしだから	has:젬병이니까	fix	fixed
 lexical:karakkishi	からっきしダメだ。	전혀 안 된다.	fix	fixed
-lexical:stem-nouns	千莉から小さな喘ぎが漏れる。	has:작은 신음이	fix	lookup
+lexical:stem-nouns	由佳から小さな喘ぎが漏れる。	has:작은 신음이	fix	lookup
 lexical:stem-nouns	声にならない喘ぎ。	has:신음	fix	lookup
 lexical:stem-nouns	甘いあえぎを漏らす。	has:신음을	fix	lookup
 lexical:stem-nouns	喘ぎながら走る。	허덕이면서 달린다.	keep	lookup
@@ -60,7 +60,7 @@ lexical:missing-verbs	彼らの過去が紡ぎ出す時間。	has:자아내는	f
 lexical:missing-verbs	私たちは分かり合えない。	has:서로 이해할 수 없다	fix	fixed
 lexical:missing-verbs	何でもわかり合ってると思ってた	has:서로 이해하고 있다고	fix	fixed
 lexical:missing-verbs	ガムテープごと引き剥がした。	has:떼어 냈다	fix	fixed
-lexical:missing-verbs	笑いながらじゃれついてくる佳奈。	has:장난치며 달라붙어 오는	fix	fixed
+lexical:missing-verbs	笑いながらじゃれついてくる由佳。	has:장난치며 달라붙어 오는	fix	fixed
 lexical:missing-verbs	無条件に受け容れてくれる	has:받아들여 준다	fix	fixed
 lexical:missing-verbs	現実を受け容れられてないのか？	has:받아들이지 못한	fix	fixed
 lexical:missing-verbs	胸を寄せ上げるように	has:모아 올리	fix	fixed

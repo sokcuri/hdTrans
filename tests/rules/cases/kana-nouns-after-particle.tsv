@@ -3,7 +3,7 @@ rule	input	expected	kind	layer
 lookup:particle-kana-word	空にくもが浮かぶ	has:하늘에 구름이	fix	lookup
 lookup:particle-kana-word	空にもくもが浮かぶ	has:하늘에도 구름이	fix	lookup
 lookup:particle-kana-word	山にくもがかかる。	has:산에 구름이	fix	lookup
-lookup:particle-kana-word	白崎もうなずく。	has:도 끄덕인다	fix	lookup
+lookup:particle-kana-word	藤田もうなずく。	has:도 끄덕인다	fix	lookup
 lookup:particle-kana-word	他の面子もうなずいた。	has:도 끄덕였다	fix	lookup
 lookup:particle-kana-word	母もうなずきました。	has:어머니도 끄덕였	fix	lookup
 lookup:particle-kana-word	彼女もうたった。	has:그녀도	fix	lookup

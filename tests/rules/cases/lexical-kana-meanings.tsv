@@ -1,7 +1,7 @@
 # 규칙: LEX-3, LEX-13
 rule	input	expected	kind	layer
 dict:jisjk:169575	からかぜが吹く。	건조한 바람이 분다.	fix	defaults
-dict:jisjk:169576	冬のからかぜ。	겨울의 건조한 바람.	fix	defaults
+dict:jisjk:169575	冬のからかぜ。	겨울의 건조한 바람.	fix	defaults
 dict:jisjk:169575	からかぜ。	건조한 바람.	fix	defaults
 dict:jisjk:169575	かわかぜが吹く。	강바람이 분다.	keep	defaults
 dict:jisjk:169585	これはからくじだ。	이것은 꽝이다.	fix	defaults

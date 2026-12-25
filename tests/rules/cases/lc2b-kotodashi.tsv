@@ -29,7 +29,7 @@ cx:lc2b-kotodashi:10	さて、放課後になったことだし……	has:되었
 cx:lc2b-kotodashi:20	慣れていることだし別に構わないか。	has:있으니	fix	rewrites
 cx:lc2b-kotodashi:10	クラスメイトのものだし。	!rule:cx:lc2b-kotodashi:10	keep	rewrites
 cx:lc2b-kotodashi:10	本来お店のものだし……。」	!rule:cx:lc2b-kotodashi:10	keep	rewrites
-cx:lc2b-kotodashi:10	「や、だってあれは由美子が頼んだものだし、もらうのは悪いじゃない」	!rule:cx:lc2b-kotodashi:10	keep	rewrites
+cx:lc2b-kotodashi:10	「や、だってあれは恵美子が頼んだものだし、もらうのは悪いじゃない」	!rule:cx:lc2b-kotodashi:10	keep	rewrites
 cx:lc2b-kotodashi:10	いつものことだしね。	!rule:cx:lc2b-kotodashi:10	keep	rewrites
 cx:lc2b-kotodashi:10	「いつものことだし……」	!rule:cx:lc2b-kotodashi:10	keep	rewrites
 cx:lc2b-kotodashi:20	「いつものことだし……」	!rule:cx:lc2b-kotodashi:20	keep	rewrites

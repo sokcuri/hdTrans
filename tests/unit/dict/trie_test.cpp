@@ -201,9 +201,11 @@ HD_TEST(trie_empty) {
     HD_CHECK_EQ(none.Find(""), -1);
     HD_CHECK_EQ(none.LongestPrefix("abc").key, -1);
     HD_CHECK_EQ(none.KeyCount(), size_t{0});
+    HD_CHECK_EQ(none.Depth(), size_t{0});
     const Trie built = Trie::Build(std::span<const std::string_view>(), nullptr);
     HD_CHECK_EQ(built.Find(""), -1);
     HD_CHECK_EQ(built.NodeCount(), size_t{1});
+    HD_CHECK_EQ(built.Depth(), size_t{0});
     int calls = 0;
     built.Each([&](std::string_view, int) { calls++; });
     built.Prefixes("a", [&](int, size_t) { calls++; });
@@ -232,6 +234,17 @@ HD_TEST(trie_random) {
         std::vector<int32_t> order;
         const Trie t = Trie::Build(views, &order);
         HD_CHECK_EQ(t.KeyCount(), keys.size());
+        size_t longest = 0;
+        for (const std::string& k : keys) {
+            size_t units = 0;
+            for (size_t at = 0; at < k.size();) {
+                const auto r = hdTrans::text::DecodeRune(std::string_view(k).substr(at));
+                units += r.cp >= 0x10000 ? 2 : 1;
+                at += r.size;
+            }
+            longest = std::max(longest, units);
+        }
+        HD_CHECK_EQ(t.Depth(), longest);
         HD_REQUIRE(order.size() == keys.size());
         std::vector<int32_t> seen = order;
         std::sort(seen.begin(), seen.end());

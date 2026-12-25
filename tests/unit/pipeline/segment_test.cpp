@@ -57,6 +57,15 @@ HD_TEST(pipeline_segment_caption_labels) {
     } cases[] = {
         // A speaker label or an aside in round brackets that opens the line, after caption marks only.
         {"（島田）では皆さん", "（島田）|では皆さん"},
+        // The mark of a label that ≫ or 》 closes is the separator of its two chunks.
+        {"島田≫では皆さん", "島田|では皆さん"},
+        {"⚟島田》で、次は", "⚟島田|で、次は"},
+        {"島田≫　では", "島田|では"},
+        {"最高だ》", "最高だ》"},
+        {"最高だ》と言う", "最高だ》と言う"},
+        {"≪島田≫では", "≪島田≫では"},
+        {"《島田》では", "《島田》では"},
+        {"≫372では", "≫372では"},
         {"(男性) はい", "(男性)|はい"},
         {"⚟（明）さい～！", "⚟（明）|さい～！"},
         {"[無線](武)了解", "[無線](武)|了解"},

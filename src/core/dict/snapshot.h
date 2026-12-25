@@ -47,6 +47,7 @@
 //     after the sense table, so a folder without them numbers the marker families as before.
 //   - The plain file of the layer seg-costs holds the edge costs of the segmentation
 //     lattice (seg_costs.h); without it the lattice is off.
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -150,6 +151,8 @@ struct SkipFunc {
     bool operator()(const UserEntry& e) const { return fn && fn(context, e); }
 };
 
+struct LookupMemo;
+
 // What a lookup depends on besides the snapshot.
 struct LookupContext {
     const UserText* plain = nullptr;  // plain-dictionary entries; null for none
@@ -176,6 +179,9 @@ struct LookupContext {
     // The text of the looked-up text's token before it, where the lookup starts inside a token; empty for none.
     std::string_view before;
     SkipFunc skip;
+    // Remembers the base and user records of lookups; null for none. The lookups that share it run on one thread,
+    // over one snapshot, with the same user, priorDict and persons.
+    LookupMemo* memo = nullptr;
 };
 
 // One result of a lookup. The views point into the looked-up text, the snapshot or
@@ -189,6 +195,23 @@ struct Candidate {
     // The plain or name-layer entry the candidate was built from; null for base and
     // user-dictionary records.
     const UserEntry* user = nullptr;
+};
+
+// The base and user records of the texts looked up last, by the bytes of the text: the stages of a line and the word
+// search look the same rest of a token up again and again.
+struct LookupMemo {
+    static constexpr std::size_t kLongest = 96;  // bytes of the longest text kept
+    struct Slot {
+        bool set = false;
+        LookupMode mode = LookupMode::General;
+        int count = 0;
+        std::string text;
+        std::vector<Candidate> list;  // of each source only whether it is null and its size hold
+    };
+    std::array<Slot, 64> slots;
+    Slot& At(std::string_view text, LookupMode mode) {
+        return slots[(std::hash<std::string_view>{}(text) + static_cast<std::size_t>(mode)) % slots.size()];
+    }
 };
 
 struct Candidates {
@@ -330,6 +353,8 @@ public:
     // Whether GetWordInfo of text may give a candidate whose source is longer than past bytes: a
     // key of the base, user or name dictionaries or of the plain entries of ctx that starts text is.
     bool KeyPast(std::string_view text, std::size_t past, const LookupContext& ctx) const;
+    // No source of a candidate of GetWordInfo with ctx and no key of NameRecords has more characters than this.
+    std::size_t LongestKey(const LookupContext& ctx) const;
     // Whether key is a key of the base or user dictionary.
     bool DictionaryWord(std::string_view key) const { return BaseWord(key); }
     // The byte length of the longest name-layer work title (QWK) that starts text and takes part
@@ -362,6 +387,9 @@ private:
 
     Snapshot() = default;
 
+    // The base and user records that prefix text, in order, and how many were found.
+    void BaseCandidates(std::string_view text, LookupMode mode, const LookupContext& ctx, std::vector<Candidate>& list,
+                        int& found) const;
     Candidates GetWordInfoImpl(std::string_view text HDTRANS_LIFETIMEBOUND, LookupMode mode, const LookupContext& ctx) const;
     std::vector<Candidate> RetrieveRecordsImpl(std::string_view key HDTRANS_LIFETIMEBOUND, LookupMode mode) const;
     const Respelling* Place(std::string_view key) const;

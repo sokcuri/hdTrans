@@ -13,7 +13,7 @@ cx:promise-kara:10	お金は返すから、少しだけ貸して	돈은 갚을 �
 cx:promise-kara:10	わたしが良い感じの場所を探しますから、玖星さんは機材を手渡して下さい	!rule:cx:promise-kara:10	keep	rewrites
 cx:promise-kara:10	本気で宣戦布告してるんですから、覚悟を決めてください！	!rule:cx:promise-kara:10	keep	rewrites
 cx:promise-kara:10	頼むから歸つてくれ。	!rule:cx:promise-kara:10	keep	rewrites
-cx:promise-kara:10	「美冬の家が留守だったら、病院にはあたしがひとりで行くから、裕樹はそのまま学校に行きなさい。	!rule:cx:promise-kara:10	keep	rewrites
+cx:promise-kara:10	「美春の家が留守だったら、病院にはあたしがひとりで行くから、和樹はそのまま学校に行きなさい。	!rule:cx:promise-kara:10	keep	rewrites
 cx:promise-kara:10	「あ、場所は知ってるから、部屋の鍵だけ貸してくれれば」	!rule:cx:promise-kara:10	keep	rewrites
 cx:promise-kara:10	「彼らのことですから、何か面白いものを見せてくれるのではないでしょうか」	!rule:cx:promise-kara:10	keep	rewrites
 cx:promise-kara:10	夕御飯 冷蔵庫の中あるから チンして食べてね。	!rule:cx:promise-kara:10	keep	rewrites
@@ -28,7 +28,7 @@ normalize:kansai-ee	こうしてワイらしかおらん時くらい、堂々と
 normalize:kansai-ee	真理紗は悪うない 謝らなくてええんや	진리사는 나쁘지 않다 사과하지 않아도 되는 거야	keep	normalize
 normalize:kansai-ee	めっちゃおもろい 仲ええやん	엄청 재미있는 사이 좋잖아	keep	normalize
 normalize:kansai-ee	１つはテツ用にしたらええんや	1개는 테츠용으로 하면 되는 거야	keep	normalize
-normalize:kansai-ee	「お、アラタ、ええやんアンタんとこの新人。	「오, 아라타, 좋아 너의 곳의 신인.	keep	normalize
+normalize:kansai-ee	「お、タクヤ、ええやんアンタんとこの新人。	「오, 타쿠야, 좋아 너의 곳의 신인.	keep	normalize
 normalize:kansai-ee	おねえちゃん その時計 ええやろ？	언니 그 시계 좋지?	keep	normalize
 normalize:kansai-ee	ゆうくんも我慢するより、ずっと気持ちええ方がええやろ？	유 군도 참는 것보다, 훨씬 기분 좋은 것이 좋지?	keep	normalize
 normalize:kansai-ee	その調子で ココーンと 点も 取ってくれて ええんやで。	그 상태로 코콘과 점도 집어 주어도 되는 이야.	keep	normalize
@@ -59,12 +59,12 @@ grammar:result-suru-past	そ、そうだね…結婚してたくさん、経っ�
 grammar:result-suru-past	ただ、部屋中が破損してるから、怪我に気をつけてね」	다만, 방 전체가 파손되어 있으니, 상처를 조심해」	keep	conjugation
 grammar:result-suru-past	｢結婚してますか｣だって	｢결혼합니까｣래	keep	conjugation
 grammar:result-suru-past	準備してた頃は、香々祭をしてくれるなんて思ってもいませんでしたから	준비하고 있었을 무렵은, 야채 절임제를 해 준다고 생각하지도 않았으니까	keep	conjugation
-grammar:result-suru-past	筧がいなかったら失敗してた」	카케이가 없었으면 실패했다」	keep	conjugation
+grammar:result-suru-past	槙がいなかったら失敗してた」	마키가 없었으면 실패했다」	keep	conjugation
 grammar:result-suru-past	俺は結婚してた ３年間	나는 결혼 했던 3년간	keep	conjugation
 grammar:result-suru-past	警察は到着してるけど、避難誘導で手いっぱいみたい。	경찰은 도착하고 있지만, 피난 유도로 힘껏 같다.	keep	conjugation
 cx:vocative-ya:10	「政夫や、聞いてくれ。	「마사오야, 들어 줘.	fix	rewrites
 cx:vocative-ya:10	民や、だまっておくれ、もう泣いてくれるな。	백성아, 가만히 있어 줘, 이제 울지 말아 줘.	fix	rewrites
-cx:vocative-ya:10	「いや、聞いてくれるな筧。	「아니, 듣지 말아 줘 카케이.	fix	rewrites
+cx:vocative-ya:10	「いや、聞いてくれるな槙。	「아니, 듣지 말아 줘 마키.	fix	rewrites
 cx:vocative-ya:10	民や、だまっておくれ、もう泣いてくれるな。	백성아, 가만히 있어 줘, 이제 울지 말아 줘.	fix	rewrites
 cx:vocative-ya:10	民や、だまっておくれ、もう泣いてくれるな。	백성아, 가만히 있어 줘, 이제 울지 말아 줘.	fix	rewrites
 cx:vocative-ya:10	「これ、お前や、早くしておくれ」	!rule:cx:vocative-ya:10	keep	rewrites
@@ -73,8 +73,8 @@ cx:vocative-ya:10	「いや、もう遅いし」	!rule:cx:vocative-ya:10	keep	re
 cx:vocative-ya:10	「よしよし坊や、我慢せずにネンネしちゃいましょうね～～～」	!rule:cx:vocative-ya:10	keep	rewrites
 cx:vocative-ya:10	妙源　や、女の姿が上って来る――	!rule:cx:vocative-ya:10	keep	rewrites
 cx:vocative-ya:10	「いや、だって山本さんっておじさんだと思ったから」	!rule:cx:vocative-ya:10	keep	rewrites
-cx:vocative-ya:10	「あーいや、千莉はかわいいから、色々やってもらいたくなるんだ」	!rule:cx:vocative-ya:10	keep	rewrites
-cx:vocative-ya:10	いや、うつむいて小さな嗚咽を漏らす、皐月のそばにいてやりたくなった。	!rule:cx:vocative-ya:10	keep	rewrites
+cx:vocative-ya:10	「あーいや、由佳はかわいいから、色々やってもらいたくなるんだ」	!rule:cx:vocative-ya:10	keep	rewrites
+cx:vocative-ya:10	いや、うつむいて小さな嗚咽を漏らす、美月のそばにいてやりたくなった。	!rule:cx:vocative-ya:10	keep	rewrites
 cx:vocative-ya:10	「ぢや、もう死なないの」	!rule:cx:vocative-ya:10	keep	rewrites
 cx:kure-request:15	「明日な、映畫でも見て夕方喜右衞門橋の下で待つてゐてくれ、おら、迎へに行く。	「내일인, 영화라도 봐 저녁 키에몬 다리 아래 나오고 기다리는이라고 라고 줘, 등, 영에에 갈 거야.	keep	rewrites
 cx:kure-request:15	我慢してくれ、な、我慢してくれ。	has:참아 줘,	fix	rewrites
@@ -138,7 +138,7 @@ cx:yo-intent:17	「じゃあ、あたしも一緒に行く」	!rule:cx:yo-intent
 cx:yo-intent:17	「ああ、最初はゆっくりで行く」	!rule:cx:yo-intent:17	keep	rewrites
 cx:yo-intent:17	「疲れたから寝る」	!rule:cx:yo-intent:17	keep	rewrites
 cx:yo-intent:17	Lv.83 部長様「行く」HP:6876/9999 MP:108	!rule:cx:yo-intent:17	keep	rewrites
-cx:yo-intent:17	「いや、御園は本選に行く」	!rule:cx:yo-intent:17	keep	rewrites
+cx:yo-intent:17	「いや、水野は本選に行く」	!rule:cx:yo-intent:17	keep	rewrites
 cx:yo-intent:17	「どこへ行く」	!rule:cx:yo-intent:17	keep	rewrites
 cx:yo-intent:17	Lv.45 さくらくん「行く」HP:9025/9999 MP:680	!rule:cx:yo-intent:17	keep	rewrites
 cx:yo-intent:17	Lv.90 美咲様「行く」HP:1749/9999 MP:352	!rule:cx:yo-intent:17	keep	rewrites
@@ -149,10 +149,10 @@ cx:yo-intent:17	「大晦日には帰る」という言葉と、小隊長をオ�
 cx:yo-intent:17	Lv.94 先生さん「行く」HP:7805/9999 MP:539	!rule:cx:yo-intent:17	keep	rewrites
 cx:yo-intent:17	「剣を抱いて寝る」	!rule:cx:yo-intent:17	keep	rewrites
 cx:yo-intent:17	「父帰る」の幕が開いた。	!rule:cx:yo-intent:17	keep	rewrites
-cx:kure-request:10	「信じてくれ、白崎」	!rule:cx:kure-request:10	keep	rewrites
+cx:kure-request:10	「信じてくれ、藤田」	!rule:cx:kure-request:10	keep	rewrites
 cx:kure-request:10	「んんっ、や、やめてくれ、これ以上こすられたら、我慢できないっ……」	!rule:cx:kure-request:10	keep	rewrites
 cx:kure-request:10	「死刑にしてくれ、死刑にしてくれ」	!rule:cx:kure-request:10	keep	rewrites
-cx:kure-request:10	「これからも白崎の力になってやってくれ、というだけのことだ」	!rule:cx:kure-request:10	keep	rewrites
+cx:kure-request:10	「これからも藤田の力になってやってくれ、というだけのことだ」	!rule:cx:kure-request:10	keep	rewrites
 cx:kure-request:10	安心させてくれ、この愛が本物だって	!rule:cx:kure-request:10	keep	rewrites
 cx:kure-request:10	「一寸電話をかけてくれ、あそこに男の子が倒れている……」	!rule:cx:kure-request:10	keep	rewrites
 cx:kure-request:10	おい教えてくれ、そもそも事の起こりは何だ。	!rule:cx:kure-request:10	keep	rewrites
@@ -168,9 +168,9 @@ cx:kure-request:10	「許してくれ、もう酒は飲まない。	!rule:cx:kur
 cx:kure-request:10	「主人の源左衞門を呼んでくれ、此處で訊き度いことがある」	!rule:cx:kure-request:10	keep	rewrites
 cx:kure-request:10	「八、お前は役者衆の落つく先を突き留めてくれ、ことに二枚目の小磯扇次に目を離すな」	!rule:cx:kure-request:10	keep	rewrites
 cx:kure-request:10	自分を信じてくれ、という言葉は、相手に対して誠実であろうとしなければ口にしてはいけない言葉だ。	!rule:cx:kure-request:10	keep	rewrites
-cx:kure-request:10	「続けてくれ、千莉」	!rule:cx:kure-request:10	keep	rewrites
+cx:kure-request:10	「続けてくれ、由佳」	!rule:cx:kure-request:10	keep	rewrites
 cx:kure-request:10	何でも言ってくれ、船長	!rule:cx:kure-request:10	keep	rewrites
-cx:kure-request:10	「やめてくれ、白崎や高峰の支えあっての私だ」	!rule:cx:kure-request:10	keep	rewrites
+cx:kure-request:10	「やめてくれ、藤田や高木の支えあっての私だ」	!rule:cx:kure-request:10	keep	rewrites
 cx:kure-request:10	気にしないでくれ、先生。	!rule:cx:kure-request:10	keep	rewrites
 cx:kure-request:22	私のことを可愛いとかやんちゃとか、好きなように言ってくれるな	!rule:cx:kure-request:22	keep	rewrites
 cx:kure-request:22	ここまで来て つれないことを言ってくれるなよ	!rule:cx:kure-request:22	keep	rewrites
@@ -180,7 +180,7 @@ cx:kure-request:22	お礼を言ってくれるなら、お願いがあるんだ�
 cx:kure-request:22	それでもあなたがしたいって言ってくれるなら	!rule:cx:kure-request:22	keep	rewrites
 cx:kure-request:22	うれしいこと言ってくれるな かんぱーい	!rule:cx:kure-request:22	keep	rewrites
 cx:kure-request:22	それでも 俺みたいなハンターに なりたいって言ってくれるなら 俺にできる限りなんでも教える。	!rule:cx:kure-request:22	keep	rewrites
-cx:kure-request:22	「京太郎くんから、家族が欲しいって言ってくれるなんて、今までなかったから、嬉しくてっ」	!rule:cx:kure-request:22	keep	rewrites
+cx:kure-request:22	「健太郎くんから、家族が欲しいって言ってくれるなんて、今までなかったから、嬉しくてっ」	!rule:cx:kure-request:22	keep	rewrites
 cx:kure-request:22	七瀬ママが直接言ってくれるなら大丈夫かな……。	!rule:cx:kure-request:22	keep	rewrites
 cx:kure-request:22	創君がそう言ってくれるなら、留年してでも残りたくなっちゃうなぁ。	!rule:cx:kure-request:22	keep	rewrites
 cx:promise-kara:10	「今から読んじゃいますから、ちょこっとだけ時間をくださいね」	!rule:cx:promise-kara:10	keep	rewrites

@@ -5,7 +5,8 @@
 //   2. character forms: half-width katakana, CP932 mapping differences, kanji forms
 //      (NormalizeForms);
 //   3. runs of っ inside a word as one (CollapseTsuRuns);
-//   4. an apology or greeting cut before なさい joined (JoinNasai);
+//   4. small katakana vowels that draw out a hiragana in hiragana (SmallVowelsInHiragana), then an apology
+//      or greeting cut before なさい joined (JoinNasai);
 //   5. words said with an emphatic っ or ん written plain (RewriteEmphaticSpellings);
 //   6. a polite ending cut off or inside joined (JoinMasu);
 //   7. slurred spellings (RewriteSlurred), the forms of regional and old speech (DialectForms), then
@@ -86,7 +87,7 @@ std::string Normalize(std::string_view line, const LineContext& ctx, const RunLo
     }
     std::string text = EscapePrivateUse(line);
     if (ctx.document) text = StripRuby(WriteKinTerms(text, ctx.female, runs.holds, runs.context));
-    text = RewriteEmphaticSpellings(JoinNasai(CollapseTsuRuns(NormalizeForms(text, runs), runs)));
+    text = RewriteEmphaticSpellings(JoinNasai(SmallVowelsInHiragana(CollapseTsuRuns(NormalizeForms(text, runs), runs), runs)));
     text = JoinMasu(RewriteSlurred(text, runs));
     if (ctx.dialectForms) text = DialectForms(text, runs);
     text = RewriteCasual(RewriteInterjections(SpokenForms(text, ctx.exclamationNa, ctx.dialectForms, runs)), runs, ctx.dialectForms);
@@ -94,6 +95,59 @@ std::string Normalize(std::string_view line, const LineContext& ctx, const RunLo
 }
 
 namespace internal {
+
+namespace {
+
+// Whether the hiragana c ends in the vowel that the small katakana vowel draws out (ね ェ, だ ァ).
+bool DrawnBy(char32_t c, char32_t vowel) {
+    switch (vowel) {
+        case U'ァ': return In(c, U"ぁあかがさざただなはばぱまゃやらゎわ");
+        case U'ィ': return In(c, U"ぃいきぎしじちぢにひびぴみり");
+        case U'ゥ': return In(c, U"ぅうくぐすずつづぬふぶぷむゅゆる");
+        case U'ェ': return In(c, U"ぇえけげせぜてでねへべぺめれ");
+        case U'ォ': return In(c, U"ぉおこごそぞとどのほぼぽもょよろを");
+        default: return false;
+    }
+}
+
+}  // namespace
+
+std::string SmallVowelsInHiragana(std::string text, const RunLookup& runs) {
+    char32_t before = 0, second = 0;  // the character before p and the one before that
+    size_t start = 0;                 // where before starts
+    for (size_t p = 0; p < text.size();) {
+        const text::Rune r = text::DecodeRune(std::string_view(text).substr(p));
+        if (r.size == 0) break;
+        char32_t c = r.cp;
+        if (In(c, U"ァィゥェォ") && DrawnBy(before, c)) {
+            const text::Rune next = At(text, p + r.size);
+            // After a long vowel that is written already the small one adds nothing inside a word of the dictionary
+            // (じいィさん じいさん).
+            if (In(before, U"あいうえお") && DrawnBy(second, c) && IsHiraganaRune(next.cp) && runs.holds != nullptr) {
+                const std::string plain = std::string(text).erase(p, r.size);
+                if (runs.holds(runs.context, plain, start, p + next.size)) {
+                    text = plain;
+                    continue;
+                }
+            }
+            // One before ～ stays, which draws the word out itself (やかましいぜェ～), and so does a ァ before a
+            // kanji, which parts the words (さァ行くぞ), and one after the な of a verb, which may forbid (泣くなァ;
+            // なぁ would be the musing one).
+            const bool forbids = before == U'な' && In(second, U"うくぐすつぬぶむる");
+            if ((!IsKatakanaRune(next.cp) || In(next.cp, U"ーッァィゥェォ")) && next.cp != U'～' &&
+                !(c == U'ァ' && IsKanjiRune(next.cp)) && !forbids) {
+                c -= 0x60;
+                text[p + 1] = '\x81';
+                text[p + 2] = static_cast<char>(0x80 | (c & 0x3F));
+            }
+        }
+        second = before;
+        before = c;
+        start = p;
+        p += r.size;
+    }
+    return text;
+}
 
 namespace {
 

@@ -1,6 +1,6 @@
 # 규칙: LEX-8085
 rule	input	expected	kind	layer
-dict:w:42415	２年Ｒ組、白崎さん	has:2학년 R반	fix	local
+dict:w:42415	２年Ｒ組、藤田さん	has:2학년 R반	fix	local
 dict:w:42415	２年３組の生徒	has:2학년 3반의	fix	local
 dict:w:42415	３年の先輩に聞いた	has:3학년의 선배	fix	local
 dict:w:42415	１年の後輩	has:1학년의 후배	fix	local

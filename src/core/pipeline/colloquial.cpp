@@ -21,7 +21,7 @@ namespace {
 // The small tsu in hiragana and katakana.
 constexpr std::u32string_view kTsu = U"っッ";
 
-bool In(char32_t r, std::u32string_view set) { return set.find(r) != std::u32string_view::npos; }
+bool In(char32_t r, std::u32string_view set) { return text::OneOf(r, set); }
 
 bool IsSmallVowel(char32_t r) { return In(r, U"ぁぃぅぇぉ"); }
 
@@ -285,24 +285,47 @@ public:
     // ending or followed by a particle (どんなかんじ, あげる, ふざけないで, いいけど); a
     // lengthening at the end is left out (しゅつげきぃ).
     bool ReadsAll(std::u32string_view w) const {
-        while (!w.empty() && In(w.back(), U"ぁぃぅぇぉっーッ～")) w.remove_suffix(1);  // しゅつげきぃ, おはよ～
+        w = Undrawn(w);
         for (size_t p = 0; p < w.size();) {
-            bool stem = false;
-            const size_t n = WordAt(w, p, stem);
-            if (n >= 2 || (n == 1 && IsKanjiRune(w[p]))) {
-                if (stem) return true;
-                p += n;
-                continue;
-            }
-            if (n == 1 && stem) return true;  // し + てたら, し + よっか
-            if (In(w[p], U"にをがはもでとのへや")) {  // a particle: 誰にしよっか
-                p++;
-                continue;
-            }
-            return SpelledTail(w.substr(p)) || In(w.substr(p), {U"けど", U"な", U"わ", U"ぞ", U"さ"});
+            if (const Reading r = ReadWord(w, p); r != Reading::On) return r == Reading::Whole;
         }
         return true;
     }
+
+    // w without the lengthening at its end (しゅつげきぃ, おはよ～), which ReadsAll leaves out.
+    static std::u32string_view Undrawn(std::u32string_view w) {
+        while (!w.empty() && In(w.back(), U"ぁぃぅぇぉっーッ～")) w.remove_suffix(1);
+        return w;
+    }
+
+    // One step of ReadsAll at character p < w.size() of w, which has no lengthening at its end: On past a word
+    // (p moves behind it), or whether the rest of w is read. Reads at most kMaxKeyRunes characters from p and
+    // whether w ends there.
+    enum class Reading : uint8_t { On, Whole, Not };
+    Reading ReadWord(std::u32string_view w, size_t& p) const {
+        bool stem = false;
+        const size_t n = WordAt(w, p, stem);
+        if (n >= 2 || (n == 1 && IsKanjiRune(w[p]))) {
+            if (stem) return Reading::Whole;
+            p += n;
+            return Reading::On;
+        }
+        if (n == 1 && stem) return Reading::Whole;  // し + てたら, し + よっか
+        if (In(w[p], U"にをがはもでとのへや")) {  // a particle: 誰にしよっか
+            p++;
+            return Reading::On;
+        }
+        return SpelledTail(w.substr(p)) || In(w.substr(p), {U"けど", U"な", U"わ", U"ぞ", U"さ"}) ? Reading::Whole : Reading::Not;
+    }
+
+    // Whether a key of a dictionary or of the name layer that starts text is longer than past characters of
+    // kana (three bytes each); true also where a lookup may find one by other means.
+    bool MayPass(std::string_view text, size_t past) const {
+        return !ctx_.lookup.after.empty() || snap_.KeyPast(text, 3 * past, ctx_.lookup);
+    }
+
+    // No key has more characters than this.
+    size_t LongestKeyRunes() const { return std::max(kMaxKeyRunes, snap_.LongestKey(ctx_.lookup)); }
 
     // Whether keys other than names read the run of kana and kanji before character at of
     // rs (ReadsFrom), from its start or, when the run is longer than twelve characters, from
@@ -428,6 +451,11 @@ public:
             }
         }
         return to[w.size()];
+    }
+
+    // Whether s is an interjection: a key of the sound lexicon (ほら) or one the dictionary has as a noun (はい).
+    static bool Interjection(std::u32string_view s, bool extra) {
+        return LexiconKey(ToKatakana(s), extra) || dict::InClass(HDTRANS_CLASS("wrap.sentence-start"), EncodeText(s));
     }
 
     // Whether s, kana spellings included, is an adjective stem of the dictionary (class 7 or tag H) and no
@@ -1012,12 +1040,14 @@ bool FusedAdjectiveAt(const Emphasis& e, std::u32string_view rs, std::u32string_
                         full = key;
                         break;
                     }
-                    // An emphatic っ before the fused kana (ひっでえ ひどい, いってえ 痛い), read without it; not where the
-                    // stem and the fused kana without it are a pronoun or a word whose long vowel is い (あっれー あれ,
-                    // きっれー きれい).
-                    if (key.size() >= 3 && key[key.size() - 2] == U'っ') {
-                        key.erase(key.size() - 2, 1);
-                        std::u32string plain(stem.substr(0, stem.size() - 1));
+                    // An emphatic っ before the fused kana (ひっでえ ひどい, いってえ 痛い) or after the first kana (あっぶねえ
+                    // 危ない, くっだらねえ くだらない), read without it; not where the stem and the fused kana without it are
+                    // a pronoun or a word whose long vowel is い (あっれー あれ, きっれー きれい).
+                    const size_t tsu = key.size() >= 3 && key[key.size() - 2] == U'っ' ? key.size() - 2 : key.size() >= 4 && key[1] == U'っ' ? 1 : 0;
+                    if (tsu > 0) {
+                        key.erase(tsu, 1);
+                        std::u32string plain(stem);
+                        plain.erase(tsu, 1);
                         plain.push_back(fused);
                         const bool word = dict::InClass(HDTRANS_CLASS("pronoun.hiragana-end"), EncodeText(plain)) ||
                                           !e.Tags(plain + U"い").empty();
@@ -2698,6 +2728,251 @@ bool MidWordStretch(std::u32string& rs, const Emphasis& e, const LineContext& ct
 
 }  // namespace
 
+namespace {
+
+// The start of the run of kana and kanji that ends at character i of rs, at most twelve characters back.
+size_t RunStart(std::u32string_view rs, size_t i) {
+    size_t st = i;
+    while (st > 0 && i - st < kMaxKeyRunes && (IsHiraganaRune(rs[st - 1]) || IsKanjiRune(rs[st - 1]))) st--;
+    return st;
+}
+
+// Whether the run of ー or ～ at [i, j) of rs draws out the last syllable of a word, or of the question かい or the
+// copula じゃん after words, that ends a phrase (りょうかーい, ないんかーい, いるじゃーん, ございま～す): the text without
+// the run, the lengthening after the word.
+bool DrawnLastSyllable(const Emphasis& e, std::u32string& rs, size_t i, size_t j, bool extra) {
+    const char32_t prev = rs[i - 1], next = rs[j];
+    const size_t st = RunStart(rs, i);
+    const bool jan = prev == U'ゃ' && next == U'ん' && i >= 2 && rs[i - 2] == U'じ';
+    if (jan) {
+        // Not the clang after a particle, a て form, a polite end or an interjection (見てじゃーん, ほらじゃーん), or
+        // before its と (鐘がじゃーんと).
+        const std::u32string_view before = std::u32string_view(rs).substr(st, i - 2 - st);
+        if (st + 2 >= i || In(rs[i - 3], U"ゃがをではにもとて") || !e.ReadsTo(rs, i - 2)) return false;
+        const size_t half = before.size() / 2;
+        const bool twice = half > 1 && before.substr(0, half) == before.substr(half);
+        // Not a word that is said with じゃん as a predicate (そうじゃん, いやじゃん).
+        bool ended = Emphasis::Interjection(twice ? before.substr(half) : before, extra) &&
+                     !dict::InClass(HDTRANS_CLASS("sound.jan-predicate"), EncodeText(before));
+        for (const std::u32string_view end : {U"ください", U"下さい", U"です", U"ます", U"から"}) ended = ended || before.ends_with(end);
+        if (ended) {
+            rs.insert(i - 2, 1, U' ');  // the clang is a word of its own
+            return true;
+        }
+        // Nor a phrase the sound lexicon draws out (すごいじゃーん).
+        if (Emphasis::LexiconKey(ToKatakana(std::u32string(before) + U"じゃん"), extra)) return false;
+        if (!ShoutEnd(rs, j + 1) && !IsKanjiRune(rs[j + 1])) return false;
+    } else if (!ShoutEnd(rs, j + 1)) {
+        return false;
+    } else if (prev == U'か' && next == U'い') {
+        const std::u32string whole = rs.substr(st, i - st) + U"い";
+        const bool asks = st + 1 < i && (IsKanjiRune(rs[i - 2]) || (st + 2 < i && rs[i - 2] == U'ん' && In(rs[i - 3], U"いうるたなさ"))) && e.ReadsTo(rs, i - 1) && !e.StemTagged(rs, st, i, "H");
+        if (!asks && (whole.size() < 4 || !e.WordKey(whole))) return false;
+    } else if (next == U'す' && rs[i] == U'～' && j == i + 1 && prev == U'ま') {
+        // Not a phrase the sound lexicon has as written (いただきま～す), nor the greeting ただいま.
+        const std::u32string_view before = std::u32string_view(rs).substr(st, i - st);
+        if (st + 2 >= i || !e.ReadsTo(rs, i - 1) || Emphasis::LexiconKey(ToKatakana(rs.substr(st, j + 1 - st)), extra)) return false;
+        if (before.ends_with(U"ただいま")) return false;
+        // The favour of a て form keeps its reading (拭いて頂きま～す).
+        for (const std::u32string_view favour : {U"いただきま", U"頂きま", U"戴きま", U"いただけま", U"頂けま", U"戴けま"}) {
+            if (before.ends_with(favour) && before.size() > favour.size() && In(before[before.size() - favour.size() - 1], U"てで")) return false;
+        }
+    } else {
+        return false;
+    }
+    const bool ends = ShoutEnd(rs, j + 1);
+    size_t to = j + 1;
+    while (ends && to < rs.size() && In(rs[to], kTsu)) to++;
+    rs = Spliced(rs, i, ends ? std::u32string{next, U'～'} : std::u32string{next}, to);
+    return true;
+}
+
+// Whether the run of ー or ～ at [i, j) of rs draws out a clause before the quoting と or って that takes it
+// (いいですかーと声が, 引っかかったーとか, きたーーーって感じ), with fill what stands for the run: none, or あ after
+// な, which would forbid without it (するなーと思って するなあと). Not a sound and its と (ぎゅーと, えーと).
+bool DrawnBeforeQuote(const Emphasis& e, std::u32string_view rs, size_t i, size_t j, bool extra, std::u32string_view& fill) {
+    const char32_t prev = rs[i - 1];
+    const std::u32string_view rest = rs.substr(j);
+    const bool te = prev == U'た' && (rest.starts_with(U"って感じ") || rest.starts_with(U"っていう"));
+    // The idiom とかなんとか is read as written.
+    if (rest.starts_with(U"とかなんとか")) return false;
+    if (!te && (rest[0] != U'と' || (rest.size() > 1 && IsHiraganaRune(rest[1]) && !rest.starts_with(U"とか") && !rest.starts_with(U"という")))) return false;
+    if (i - RunStart(rs, i) < 3 || SoundRun(rs, i, j, extra) || SoundRun(rs, i, i, extra)) return false;
+    const bool particle = In(prev, U"かなよねぞわ");
+    if (rs[i - 2] == U'う' && prev == U'わ') return false;  // うわーと
+    if (particle ? !e.ReadsTo(rs, i - 1) : !In(prev, U"ただすどいる") || !e.ReadsTo(rs, i)) return false;
+    // The second ～ of a pair closes a title that the first, before a word and drawing out no hiragana, opens
+    // (～あの日みた～という歌).
+    for (size_t k = i, n = 0; rs[i] == U'～' && k > 0 && n < 2 * kMaxKeyRunes; k--, n++) {
+        if (rs[k - 1] == U'～') {
+            if (!IsPause(rs[k]) && (k == 1 || !IsHiraganaRune(rs[k - 2]))) return false;
+            break;
+        }
+    }
+    fill = U"";
+    const bool thought = rest.size() > 1 && In(rest[1], U"思考感");
+    // A か after other than a polite or volitional form or ん reads と as a particle (だめかーと諦めた).
+    if (prev == U'か' && !In(rs[i - 2], U"すうん") && !thought) return false;
+    // A plain form before と alone is a condition without the mark (かわいい～と…).
+    if (In(prev, U"いる") && rs[i - 2] != U'か' && !thought && !rest.starts_with(U"とか")) return false;
+    if (prev == U'な' && !In(rs[i - 2], U"かだいた")) {
+        // After a predicate that な cannot forbid (好きだなーと, 見たいなーと) the mark only goes; する is forbidden or mused about (行くなーと叫んだ, するなーと思って): only a word of thought tells.
+        if (!thought) return false;
+        fill = U"あ";
+    }
+    return true;
+}
+
+// Whether the sentence that goes on at q of rs has a question word, which 一体 drawn out asks with (いったーい、何者だ？,
+// いったーい、これは何だ).
+bool AsksAfter(std::u32string_view rs, size_t q) {
+    for (size_t k = q; k < std::min(rs.size(), q + 2 * kMaxKeyRunes) && !In(rs[k], U"。！？!?」』"); k++) {
+        if (k > q && IsHiraganaRune(rs[k - 1]) && !In(rs[k - 1], U"はがをのにでも")) continue;
+        if (dict::StartsWithMember(HDTRANS_CLASS("word.wh-ask"), EncodeText(rs.substr(k, 8))) > 0) return true;
+    }
+    return false;
+}
+
+// The end of an adjective with an emphatic っ after its first kana that starts at p of rs, clipped after its stem
+// (さっむ！, うっざ), with its い drawn out (うっま～い) or as いったーい, and what it is read as into plain; 0 for none.
+size_t EmphaticAdjective(const Emphasis& e, std::u32string_view rs, size_t p, bool extra, std::u32string& plain) {
+    if (p + 2 >= rs.size() || rs[p + 1] != U'っ' || !IsHiraganaRune(rs[p]) || !IsHiraganaRune(rs[p + 2])) return 0;
+    if (p > 0 && (LetterAt(rs, p - 1) || IsDash(rs[p - 1]))) return 0;
+    size_t z = p + 2;
+    while (z < rs.size() && z - p < kMaxKeyRunes && IsHiraganaRune(rs[z]) && !In(rs[z], kTsu) && !IsSmallVowel(rs[z])) z++;
+    const std::u32string_view written = rs.substr(p, z - p);
+    std::u32string stem(1, rs[p]);
+    stem += written.substr(2);
+    size_t q = z;
+    while (q < rs.size() && (IsDash(rs[q]) || IsSmallVowel(rs[q]))) q++;
+    const bool drawn = q > z && q < rs.size() && rs[q] == U'い' && ShoutEnd(rs, q + 1);
+    if (!e.AdjectiveKey(stem)) return 0;
+    // Vowels alone are a sound (おっおっ, not 多い).
+    if (std::all_of(stem.begin(), stem.end(), [](char32_t c) { return In(c, U"あいうえお"); })) return 0;
+    if (drawn && (written == U"いった" || !e.WordKey(written))) {
+        for (q++; q < rs.size() && In(rs[q], kTsu);) q++;
+        if (written == U"いった" && AsksAfter(rs, q)) return 0;
+        // Before a comma the clause goes on, and the stretch is not written (やばーい、少し寝ないと 큰일이다,).
+        plain = stem + (q < rs.size() && rs[q] == U'、' ? U"い" : U"い～");
+        return q;
+    }
+    q = z;
+    while (q < rs.size() && In(rs[q], kTsu)) q++;
+    size_t after = q;
+    while (after < rs.size() && IsDash(rs[after])) after++;  // うっと～りした goes on
+    if ((after < rs.size() && !IsPause(rs[after])) || e.WordKey(written) || e.NameKey(written, true) ||
+        Emphasis::LexiconKey(ToKatakana(written), extra)) {
+        return 0;
+    }
+    // A form in った or って is a verb (いった！ 言った), and the clipped stem may be a sound of its own (ちかっ).
+    if (written.size() == 3 && In(written[2], U"たて")) return 0;
+    // Nor a word and the particle かな (いっかな～).
+    if (written.ends_with(U"かな")) return 0;
+    // Drawn out at its end, the adjective in full (さっびしー！ 외로워~), unless the word is an interjection
+    // without its っ (あっらー).
+    if (after > q) {
+        if (Emphasis::Interjection(stem, extra)) return 0;
+        plain = stem + U"い～";
+        return after;
+    }
+    // Before an ellipsis or a space the adjective in full, which the clipped one is not read as (あっぶな…).
+    plain = stem + (q < rs.size() && In(rs[q], U"…‥ 　") ? U"い" : U"っ");
+    return Emphasis::LexiconKey(ToKatakana(plain), extra) ? 0 : q;
+}
+
+// The end of a sound of two kana with its closing っ written between them (むっか！ むかっ) that starts at p of rs and
+// stands alone, and the sound as the lexicon has it into plain; 0 for none.
+size_t MisplacedTsu(const Emphasis& e, std::u32string_view rs, size_t p, bool extra, std::u32string& plain) {
+    if (p + 2 >= rs.size() || rs[p + 1] != U'っ' || !IsHiraganaRune(rs[p]) || !IsHiraganaRune(rs[p + 2])) return 0;
+    if (p > 0 && (LetterAt(rs, p - 1) || IsDash(rs[p - 1]))) return 0;
+    size_t end = p + 3;
+    while (end < rs.size() && IsDash(rs[end])) end++;
+    if (end < rs.size() && !IsPause(rs[end])) return 0;
+    const std::u32string_view written = rs.substr(p, 3);
+    // Only a last kana that is read as a particle or an ending there (む, か), not one of a sound written so (わっふ).
+    if (!In(written[2], U"かがなねのはもわやれ")) return 0;
+    plain = {rs[p], rs[p + 2], U'っ'};
+    if (!Emphasis::LexiconKey(ToKatakana(plain), extra) || Emphasis::LexiconKey(ToKatakana(written), extra)) return 0;
+    if (e.WordKey(written)) return 0;
+    if (end > p + 3) plain.insert(2, 1, U'ー');  // むっかー！ as むかーっ！
+    return end;
+}
+
+// The end of a word that a pause at i of rs cuts (ごめ……ん, なん……で, ありが……とう, ありがとう、ございます), its marks
+// ending at j, or 0: hiragana that opens a phrase and hiragana that ends it, which one key of three kana or more reads
+// together. Not two words of their own (もう……いい), but a tail that no phrase starts with, nor a particle after a
+// pause (うん、と, あの、ね).
+size_t PausedWordEnd(const Emphasis& e, std::u32string_view rs, size_t i, size_t j) {
+    size_t a = i, z = j;
+    while (a > 0 && IsHiraganaRune(rs[a - 1])) a--;
+    while (z < rs.size() && IsHiraganaRune(rs[z])) z++;
+    if (a == i || z == j || i - a > 6 || z - j > 6 || (a > 0 && (LetterAt(rs, a - 1) || IsDash(rs[a - 1])))) return 0;
+    if (z < rs.size() && !IsPause(rs[z])) return 0;
+    const std::u32string_view left = rs.substr(a, i - a), right = rs.substr(j, z - j);
+    const std::u32string whole = std::u32string(left) + std::u32string(right);
+    if (whole.size() < 3 || right[0] == left[0]) return 0;
+    if (right == U"い" ? e.Tags(left).find('H') == std::string::npos : !e.WordKey(whole) || e.NameKey(whole, true)) return 0;
+    if (right.size() == 1 && In(right[0], U"よねなさわぞとかもがはにをへや")) return 0;
+    if (left.size() == 1 || (left.size() == 2 && In(left[1], U"ゃゅょ"))) return whole.size() >= 4 && !e.WordKey(right) ? z : 0;
+    if (whole.size() == 3 && !In(right[0], U"んてでいした")) return 0;
+    if (right == U"さん" && a > 0 && rs[a - 1] == U'、') return 0;  // counting: いち、にい、さん
+    bool tail = right == U"い" || (right == U"しい" && e.Tags(std::u32string_view(whole).substr(0, whole.size() - 1)).find('H') != std::string::npos);
+    for (const std::string_view member : dict::ClassMembers(HDTRANS_CLASS("spelling.paused-word"))) {
+        const size_t eq = member.find('=');
+        tail = tail || (EncodeText(right) == member.substr(eq + 1) && EncodeText(left).ends_with(member.substr(0, eq)));
+    }
+    if (whole.size() == 3 && In(right[0], U"した") && !tail) return 0;
+    return tail || !e.WordKey(right) || (rs[i] != U'、' && !e.WordKey(left) && !e.ReadsAsWords(left)) ? z : 0;
+}
+
+}  // namespace
+
+std::string RewriteStretchedWords(std::string_view text, const LineContext& ctx, const dict::Snapshot& snap) {
+    const auto has = [&](std::string_view s) { return text.find(s) != std::string_view::npos; };
+    const bool dash = has("ー") || has("～"), tsu = has("っ"), pause = has("、") || has("…") || has("‥");
+    if (!dash && !tsu && !pause) return std::string(text);
+    std::u32string rs = DecodeText(text);
+    const Emphasis e(ctx, snap);
+    bool changed = false;
+    for (size_t i = 0; i + 1 < rs.size(); i++) {
+        if (tsu && rs[i + 1] == U'っ') {
+            std::u32string plain;
+            size_t end = EmphaticAdjective(e, rs, i, ctx.extraBuiltin, plain);
+            if (end == 0) end = MisplacedTsu(e, rs, i, ctx.extraBuiltin, plain);
+            if (end > 0) {
+                rs = Spliced(rs, i, plain, end);
+                changed = true;
+                i += plain.size() - 1;
+                continue;
+            }
+        }
+        if (i == 0 || !IsHiraganaRune(rs[i - 1])) continue;
+        if (dash && IsDash(rs[i])) {
+            size_t j = i;
+            while (j < rs.size() && IsDash(rs[j])) j++;
+            if (j >= rs.size() || !IsHiraganaRune(rs[j])) continue;
+            std::u32string_view fill;
+            if (DrawnLastSyllable(e, rs, i, j, ctx.extraBuiltin)) {
+                changed = true;
+            } else if (DrawnBeforeQuote(e, rs, i, j, ctx.extraBuiltin, fill)) {
+                rs = Spliced(rs, i, fill, j);
+                changed = true;
+            }
+        } else if (pause && In(rs[i], U"、…‥")) {
+            size_t j = i;
+            while (j < rs.size() && In(rs[j], rs[i] == U'、' ? U"、" : U"…‥")) j++;
+            const size_t z = PausedWordEnd(e, rs, i, j);
+            if (z == 0) continue;
+            // The pause of an ellipsis goes after the word, which one there already keeps.
+            std::u32string word = rs.substr(j, z - j);
+            if (rs[i] != U'、' && (z >= rs.size() || !In(rs[z], U"…‥"))) word += rs.substr(i, j - i);
+            rs = Spliced(rs, i, word, z);
+            changed = true;
+        }
+    }
+    return changed ? EncodeText(rs) : std::string(text);
+}
+
 std::string RewriteEmphasis(std::string_view text, const LineContext& ctx, const dict::Snapshot& snap) {
     std::u32string rs = DecodeText(text);
     const Emphasis e(ctx, snap);
@@ -3537,63 +3812,168 @@ std::string JoinSpelledOut(std::string_view text, const LineContext& ctx, const 
     return EncodeText(out);
 }
 
+// Emphasis::ReadsAll of the starts of one run of text that only grows at its end, each asked for with an end at
+// most window characters before the end of the run: the words that no later question reads otherwise are walked once.
+class RunStartReader {
+public:
+    RunStartReader(const Emphasis& e, size_t window) : e_(e), window_(window) {}
+
+    // ReadsAll(text[from, to)); text[from, now) is the run so far.
+    bool Reads(std::u32string_view text, size_t from, size_t now, size_t to) {
+        if (from != from_) {
+            from_ = at_ = from;
+            settled_ = Emphasis::Reading::On;
+        }
+        // Every later question ends here or behind it.
+        const size_t first = End(text, std::max(from, now - std::min(now, window_)));
+        while (settled_ == Emphasis::Reading::On && at_ + kMaxKeyRunes < first) settled_ = e_.ReadWord(text.substr(0, first), at_);
+        // Its rest, read as no word, is told from its end alone where that is short, so no later question changes it.
+        if (settled_ != Emphasis::Reading::On) return settled_ == Emphasis::Reading::Whole;
+        const std::u32string_view w = text.substr(0, End(text, to));
+        for (size_t p = at_; p < w.size();) {
+            if (const Emphasis::Reading r = e_.ReadWord(w, p); r != Emphasis::Reading::On) return r == Emphasis::Reading::Whole;
+        }
+        return true;
+    }
+
+private:
+    size_t End(std::u32string_view text, size_t to) const { return from_ + Emphasis::Undrawn(text.substr(from_, to - from_)).size(); }
+
+    const Emphasis& e_;
+    size_t window_;
+    size_t from_ = std::u32string_view::npos;
+    size_t at_ = 0;  // the words of text[from_, at_) are read
+    Emphasis::Reading settled_ = Emphasis::Reading::On;
+};
+
+// Emphasis::ReadsAll of the ends of the runs of one text: what is read from each character to the end of its run
+// is remembered.
+class RunEndReader {
+public:
+    RunEndReader(const Emphasis& e, std::u32string_view text) : e_(e), text_(text) {}
+
+    // The end of the run of hiragana and ー at from; from never goes back.
+    size_t RunEnd(size_t from) {
+        if (from > end_ || !found_) {
+            found_ = true;
+            for (end_ = from; end_ < text_.size() && (IsHiraganaRune(text_[end_]) || text_[end_] == U'ー');) end_++;
+            undrawn_ = from + Emphasis::Undrawn(text_.substr(from, end_ - from)).size();
+        }
+        return end_;
+    }
+
+    // ReadsAll(text[from, end of its run)).
+    bool Reads(size_t from) {
+        if (read_.empty()) read_.assign(text_.size(), Emphasis::Reading::On);
+        std::vector<size_t> steps;
+        Emphasis::Reading r = Emphasis::Reading::Whole;
+        for (size_t p = from; p < undrawn_;) {
+            if (r = read_[p]; r != Emphasis::Reading::On) break;
+            steps.push_back(p);
+            if (r = e_.ReadWord(text_.substr(0, undrawn_), p); r != Emphasis::Reading::On) break;
+            r = Emphasis::Reading::Whole;
+        }
+        for (const size_t p : steps) read_[p] = r;
+        return r == Emphasis::Reading::Whole;
+    }
+
+private:
+    const Emphasis& e_;
+    std::u32string_view text_;
+    bool found_ = false;
+    size_t end_ = 0, undrawn_ = 0;
+    std::vector<Emphasis::Reading> read_;  // On: not read yet
+};
+
+// Reads the text once, into out: only the keys that cover a ゔ are looked for, from the characters that the
+// longest key reaches it from, so a run of many ゔ costs no more for each of them.
 std::string ReadUnheldVu(std::string_view text, const LineContext& ctx, const dict::Snapshot& snap) {
     if (text.find("ゔ") == std::string_view::npos && text.find("う゛") == std::string_view::npos &&
         text.find("う\u3099") == std::string_view::npos) {
         return std::string(text);
     }
-    std::u32string rs = DecodeText(text);
+    const std::u32string rs = DecodeText(text);
     const Emphasis e(ctx, snap);
-    bool changed = false;
-    for (size_t i = 0; i < rs.size(); i++) {
-        // The mark that the normalize stage left apart (しう゛ぁるみゃー) is the same ゔ.
-        if (rs[i] == U'う' && i + 1 < rs.size() && In(rs[i + 1], U"゛\u3099")) {
-            rs = Spliced(rs, i, U"ゔ", i + 2);
-            changed = true;
+    const size_t longest = e.LongestKeyRunes();
+    RunStartReader starts(e, longest);
+    RunEndReader ends(e, rs);
+    std::u32string out;
+    out.reserve(rs.size());
+    size_t a = 0;  // where the run of hiragana and ー at the end of out starts
+    const auto write = [&](std::u32string_view s) {
+        for (const char32_t c : s) {
+            out.push_back(c);
+            if (!IsHiraganaRune(c) && c != U'ー') a = out.size();
         }
-        if (rs[i] != U'ゔ') continue;
-        size_t a = i, z = i + 1;
+    };
+    bool changed = false;
+    for (size_t at = 0; at < rs.size();) {
+        // The mark that the normalize stage left apart (しう゛ぁるみゃー) is the same ゔ.
+        const bool apart = rs[at] == U'う' && at + 1 < rs.size() && In(rs[at + 1], U"゛\u3099");
+        if (rs[at] != U'ゔ' && !apart) {
+            write(std::u32string_view(rs).substr(at++, 1));
+            continue;
+        }
+        changed = changed || apart;
+        const size_t after = at + (apart ? 2 : 1);
         // The run counts its lengthening marks (ゔぃーな ヴィーナ).
-        while (a > 0 && (IsHiraganaRune(rs[a - 1]) || rs[a - 1] == U'ー')) a--;
-        while (z < rs.size() && (IsHiraganaRune(rs[z]) || rs[z] == U'ー')) z++;
-        const std::u32string kata = ToKatakana(rs.substr(a, z - a));
+        const size_t i = out.size(), z = ends.RunEnd(after);
+        const size_t from = std::max(a, i - std::min(i, longest - 1));
+        std::u32string near = out.substr(from);
+        near.push_back(U'ゔ');
+        near.append(rs, after, std::min(z - after, longest - 1));
+        const std::u32string kata = ToKatakana(near);
+        // The character of rs that character k > i of the text is.
+        const auto source = [&](size_t k) { return after + (k - i - 1); };
+        std::vector<size_t> passing;  // where a key that covers the ゔ may start
+        for (size_t j = from; j <= i; j++) {
+            if (e.MayPass(EncodeText(std::u32string_view(kata).substr(j - from, longest)), i - j)) passing.push_back(j);
+        }
         bool held = false;
-        for (size_t j = a; j <= i && !held; j++) held = j + e.LongestKey(std::u32string_view(kata).substr(j - a)) > i;
-        if (held) continue;
+        for (const size_t j : passing) held = held || j + e.LongestKey(std::u32string_view(kata).substr(j - from)) > i;
+        if (held) {
+            write(U"ゔ");
+            at = after;
+            continue;
+        }
         // A name that only the name layer spells in katakana is written so (ゔぃーな ヴィーナ 비나), where
         // the kana after it read as words (ゔぃーなちゃん) and so do the kana before it, two at least
         // (あのゔぃーな; not the シヴァ or ヴァル of しゔぁるみゃー).
         size_t nameFrom = 0, nameTo = 0;
-        for (size_t j = a; j <= i && nameTo == 0; j++) {
-            if (j > a && (j - a < 2 || !e.ReadsAll(std::u32string_view(rs).substr(a, j - a)))) continue;
-            for (size_t k = z; k > i && nameTo == 0; k--) {
-                if (e.NameKey(std::u32string_view(kata).substr(j - a, k - j)) && (k == z || e.ReadsAll(std::u32string_view(rs).substr(k, z - k)))) nameFrom = j, nameTo = k;
+        for (const size_t j : passing) {
+            if (j > a && j - a < 2) continue;
+            for (size_t k = std::min(from + kata.size(), j + longest); k > i && nameTo == 0; k--) {
+                const std::u32string_view key = std::u32string_view(kata).substr(j - from, k - j);
+                if (!e.MayPass(EncodeText(key), k - j - 1) || !e.NameKey(key) || !(source(k) == z || ends.Reads(source(k)))) continue;
+                if (j > a && !starts.Reads(out, a, i, j)) break;
+                nameFrom = j;
+                nameTo = k;
             }
+            if (nameTo > 0) break;
         }
+        changed = true;
         if (nameTo > 0) {
-            rs = Spliced(rs, nameFrom, std::u32string_view(kata).substr(nameFrom - a, nameTo - nameFrom), nameTo);
-            changed = true;
+            out.resize(nameFrom);
+            write(std::u32string_view(kata).substr(nameFrom - from, nameTo - nameFrom));
+            at = source(nameTo);
             continue;
         }
-        const char32_t next = i + 1 < rs.size() ? rs[i + 1] : 0;
-        std::u32string heard;
-        size_t end = i + 1;
+        at = after;
+        const char32_t next = at < rs.size() ? rs[at] : 0;
         switch (next) {
-            case U'ぁ': heard = U"ば"; end++; break;
-            case U'ぃ': heard = U"び"; end++; break;
-            case U'ぇ': heard = U"べ"; end++; break;
-            case U'ぉ': heard = U"ぼ"; end++; break;
-            case U'ゃ': heard = U"びゃ"; end++; break;
-            case U'ゅ': heard = U"びゅ"; end++; break;
-            case U'ょ': heard = U"びょ"; end++; break;
+            case U'ぁ': write(U"ば"); at++; break;
+            case U'ぃ': write(U"び"); at++; break;
+            case U'ぇ': write(U"べ"); at++; break;
+            case U'ぉ': write(U"ぼ"); at++; break;
+            case U'ゃ': write(U"びゃ"); at++; break;
+            case U'ゅ': write(U"びゅ"); at++; break;
+            case U'ょ': write(U"びょ"); at++; break;
             default:
                 // Before a lengthening, っ, ん or another u (ゔゔゔ), or alone, it is a groan in u (ゔー 으~).
-                heard = next == 0 || !IsJapaneseRune(next) || In(next, U"ーっんぅうゔ～") ? U"う" : U"ぶ";
+                write(next == 0 || !IsJapaneseRune(next) || In(next, U"ーっんぅうゔ～") ? U"う" : U"ぶ");
         }
-        rs = Spliced(rs, i, heard, end);
-        changed = true;
     }
-    return changed ? EncodeText(rs) : std::string(text);
+    return changed ? EncodeText(out) : std::string(text);
 }
 
 std::string ReadCommaSpelled(std::string_view text, const LineContext& ctx, const dict::Snapshot& snap) {

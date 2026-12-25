@@ -567,6 +567,33 @@ std::optional<std::pair<std::pair<std::string, std::string>, std::string>> Space
 
 }  // namespace
 
+namespace {
+
+// Whether a round bracket that before opens is still open at its end and after closes it.
+bool InsideParens(std::string_view before, std::string_view after) {
+    if (after.find(')') == std::string_view::npos && after.find("）") == std::string_view::npos) return false;
+    int depth = 0;
+    for (std::size_t i = 0; i < before.size();) {
+        const text::Rune r = RuneAt(before, i);
+        if (r.cp == U'(' || r.cp == U'（') depth++;
+        if ((r.cp == U')' || r.cp == U'）') && depth > 0) depth--;
+        i += r.size;
+    }
+    return depth > 0;
+}
+
+// Whether base of three kanji or more names a sound by its end and is read so (操作音 そうさおん), no person.
+bool SoundWord(std::string_view base, std::string_view reading) {
+    if (RuneCount(base) < 3) return false;
+    for (const std::string_view pair : dict::ClassMembers(HDTRANS_CLASS("suffix.label-sound"))) {
+        const std::size_t eq = pair.find('=');
+        if (eq != std::string_view::npos && base.ends_with(pair.substr(0, eq)) && reading.ends_with(pair.substr(eq + 1))) return true;
+    }
+    return false;
+}
+
+}  // namespace
+
 std::string Registry::DropReadings(std::string_view line, std::string* cueText, std::vector<std::string>* captionNames) {
     if (cueText != nullptr) cueText->clear();
     if (captionNames != nullptr) captionNames->clear();
@@ -602,7 +629,11 @@ std::string Registry::DropReadings(std::string_view line, std::string* cueText, 
         const char32_t close = RuneBefore(line, x.m.end).cp;
         const bool paired = (open == U'(' && close == U')') || (open == U'（' && close == U'）');
         const bool person = b.person || !b.layerName.empty() || (b.records == 0 && !b.city);
-        const bool captionAt = !x.m.spaced && paired && person && !RoleLike(x.m.base) && !LabelRole(x.m.base) &&
+        // Inside a label or an aside in round brackets the brackets after one kanji hold its reading (転(ころ)がる音(おと);
+        // spec LAY-47); after a word they may be a remark ((結果(まあまあ))) and a name
+        // may stand over a noun ((姉(ゆき))).
+        const bool nested = paired && !x.m.spaced && InsideParens(line.substr(0, x.m.begin), line.substr(x.m.end));
+        const bool captionAt = !x.m.spaced && paired && person && !(nested && SoundWord(x.m.base, x.hiragana)) && !RoleLike(x.m.base) && !LabelRole(x.m.base) &&
                                !dict::InClass(HDTRANS_CLASS("noun.bracket-note"), x.m.base) &&
                                BracketLabelAt(std::string_view(bare).substr(0, x.bareBegin),
                                               std::string_view(bare).substr(x.bareBegin + x.m.base.size()));
@@ -625,7 +656,7 @@ std::string Registry::DropReadings(std::string_view line, std::string* cueText, 
             // Written apart from the base, only a reading the dictionaries confirm is one (山田 (やまだ),
             // not 条件 (つよい) or 選択肢 (はい・いいえ)).
             if (x.m.spaced ? !(SameWord(x.m.base, x.hiragana, line.substr(x.m.end)) || NamedWithSound(x.m.base, x.hiragana))
-                           : !BaseReading(x.m.base, x.hiragana, line.substr(x.m.end), x.bracket, styled)) {
+                           : !(nested && RuneCount(x.m.base) == 1 && !f.person && !f.layerGiven && !f.layerSurname) && !BaseReading(x.m.base, x.hiragana, line.substr(x.m.end), x.bracket, styled)) {
                 continue;
             }
         }
@@ -1069,7 +1100,7 @@ void Registry::Add(std::string_view rawLine) {
         // A reading inside a speaker label in round brackets names the speaker ((黒羽(こくう))).
         const bool inLabel = m.begin > 0 && (std::string_view(line).substr(0, m.begin).ends_with("（") || std::string_view(line).substr(0, m.begin).ends_with("(")) &&
                            (std::string_view(line).substr(m.end).starts_with("）") || std::string_view(line).substr(m.end).starts_with(")"));
-        if (Gikun(base, m.reading) || (!inLabel && OrdinaryReading(base, m.reading)) ||
+        if (Gikun(base, m.reading) || (!inLabel && OrdinaryReading(base, m.reading)) || (inLabel && SoundWord(base, ToHiragana(m.reading))) ||
             (WordAloud(base, m.reading) && KanaHonorificAt(std::string_view(line).substr(m.end)).empty())) {
             from = m.end;
             continue;

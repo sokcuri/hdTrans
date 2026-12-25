@@ -1,0 +1,36 @@
+# 규칙: LEX-8310
+rule	input	expected	kind	layer
+cx:freq-nanka:52	なんか 増えてる！ なんか現れた。	lacks:무슨	fix	rewrites
+cx:freq-nanka:52	しかも なんかサイズもいい。	has:게다가 뭔가 사이즈	fix	rewrites
+cx:freq-nanka:44	そうです そうです。 なんか…。	has:뭔가…	fix	rewrites
+cx:freq-nanka:52	もう なんか こう…。	has:이제 뭔가 이렇게	fix	rewrites
+cx:freq-nanka:52	人が言うからなんかムカつく。	has: 뭔가 화난다	fix	rewrites
+cx:freq-nanka:52	一緒にいるとなんか落ち着く	has:있으면 뭔가	fix	rewrites
+cx:freq-nanka:52	他になんかあった？	has:그 밖에 뭔가 있었	fix	rewrites
+cx:freq-nanka:44	うん……なんか、意外と平気かもしれない。	has:……뭔가, 의외로	fix	rewrites
+cx:freq-nanka:44	あん？　なんかついてんな。	has:뭔가 붙어	fix	rewrites
+cx:freq-nanka:54	いや なんか もう	아니 뭔가 이제	fix	rewrites
+cx:freq-nanka:42	またなんかのテスト？	또 무슨 테스트?	fix	rewrites
+cx:freq-nanka:42	いやちょっと。なんかの勧誘みたいだった	has:무슨 권유	fix	rewrites
+cx:freq-nanka:40	助け出すのなんか無理だし	has:것 따위 무리	fix	rewrites
+cx:freq-nanka:40	聞かされたことなんか一度もない	has:것 따위 한 번도	fix	rewrites
+cx:freq-nanka:40	ため息なんかついちゃって	has:한숨 따위	fix	rewrites
+dict:w:44101	なんか用事あるの？	무슨 볼일 있는 거야?	fix	lookup
+cx:freq-nanka:50	さて なんか文句あるの？	has: 무슨 불만	fix	rewrites
+cx:freq-nanka:38	それなんか面白そう	has:그것 뭔가	fix	rewrites
+cx:freq-nanka:39	食べるのなんかある？	has:뭔가 있어	fix	rewrites
+cx:freq-nanka:39	寝るのなんか後でいい	has:것 따위	keep	rewrites
+cx:freq-nanka:38	それなんかの話	lacks:무슨	keep	rewrites
+cx:freq-nanka:44	え？　なんか用？	has:무슨 용건	keep	rewrites
+cx:freq-nanka:44	なんか用？	무슨 용건이야?	keep	rewrites
+cx:freq-nanka:44	俺なんか無理だよ	has:나 같은 것	keep	rewrites
+cx:freq-nanka:52	お金 なんか いらない	has:돈 같은 건	keep	rewrites
+cx:freq-nanka:40	嘘なんかじゃない	has:거짓말 같은 것이 아니	keep	rewrites
+cx:freq-nanka:52	行ってなんかいない	가고 있지 않다	keep	rewrites
+cx:freq-nanka:52	お前なんかに負けるか	has:너같은 것에	keep	rewrites
+cx:freq-nanka:42	猫なんかの動物	lacks:무슨	keep	rewrites
+cx:freq-nanka:52	食べたくなんかない	먹고 싶지도 않다	keep	rewrites
+cx:freq-nanka:44	なんかいい匂いがする	has:왠지 좋은	keep	rewrites
+cx:freq-nanka:52	根拠になんか……	lacks:뭔가	keep	rewrites
+cx:freq-nanka:54	俺 なんか だめだ	has:나 같은 것	keep	rewrites
+cx:freq-nanka:50	それはなんか理由があるの？	has: 무슨 이유	keep	rewrites

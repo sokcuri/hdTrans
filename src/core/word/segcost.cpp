@@ -696,6 +696,56 @@ bool ReadsBySound(std::string_view span, std::string_view gloss) {
 
 }  // namespace
 
+// The records with a surname of one kanji first, where a title of two kanji (a common noun of a person) follows it in
+// run (関|大臣, 関|大臣就任); else as they stand. A kanji the dictionary has as a prefix is no surname there (名|大臣).
+// Two kanji that are a surname stay one (北原|被告, not 北|原被|告), and so do two kanji before a noun that ends after
+// the title (牧野|夫妻, 中大|兄弟).
+Record* Worker::SurnameBeforeTitle(Record* records, std::string_view run) {
+    const std::size_t one = static_cast<std::size_t>(CharLen(run, 0));
+    std::size_t two = one;
+    for (int k = 0; k < 2 && two < run.size(); k++) two += static_cast<std::size_t>(CharLen(run, static_cast<int>(two)));
+    const std::string_view title = run.substr(one, two - one);
+    if (Chars(title) != 2) return records;
+    bool person = false;
+    for (const dict::Candidate& c : WordInfo(title, kModeGeneral).list) {
+        if (c.source != title || c.codes == nullptr) continue;
+        person = c.codes->sem.HasCode("VHn") && !c.codes->sem.HasPrefix("QPN") && c.codes->partText.starts_with("N11");
+        break;
+    }
+    if (!person) return records;
+    // The end in run of the longest common noun of kanji from at.
+    const auto reach = [&](std::size_t at) {
+        std::size_t far = at;
+        for (const dict::Candidate& c : WordInfo(run.substr(at), kModeGeneral).list) {
+            if (c.codes == nullptr || Chars(c.source) < 2 || !AllOf(c.source, KanjiRune)) continue;
+            if (c.codes->partText.starts_with("N11") || c.codes->partText.starts_with("I11")) far = std::max(far, at + c.source.size());
+        }
+        return far;
+    };
+    const std::size_t pair = one + static_cast<std::size_t>(CharLen(run, static_cast<int>(one)));
+    if (reach(pair) > reach(one)) return records;
+    const auto has = [](const Record& r, std::string_view code) {
+        for (std::size_t i = 0; i + 2 <= r.attr.size(); i += 2) {
+            if (std::string_view(r.attr).substr(i, 2) == code) return true;
+        }
+        return false;
+    };
+    Record** at = nullptr;
+    for (const Record* r = records; r != nullptr; r = r->child) {
+        if (r->source.size() == pair && r->partCode == "N130" && has(*r, "Wa")) return records;
+    }
+    for (Record** r = &records; *r != nullptr; r = &(*r)->child) {
+        if ((*r)->source.size() != one) continue;
+        if (has(**r, "Z6")) return records;
+        if (at == nullptr && (*r)->partCode == "N130" && has(**r, "Wa")) at = r;
+    }
+    if (at == nullptr) return records;
+    Record* name = *at;
+    *at = name->child;
+    name->child = records;
+    return name;
+}
+
 // LEX-6725: inside a run of 3 to 16 kanji, where the first record is a noun of two kanji
 // that ends inside the run and reads them otherwise than by their sounds (全店 가게 전체, 学研
 // 가켄, 明大 메이지대학), the first word of the lattice's path goes first where that path is cheaper
@@ -751,9 +801,12 @@ Record* Worker::LatticeKanji(Record* records, std::string_view full, int cursor,
     for (const dict::Candidate& c : WordInfo(full.substr(static_cast<std::size_t>(cursor + key)), kModeGeneral).list) {
         if (c.source == after && c.codes != nullptr && c.codes->gram.HasCode("Z7")) return records;
     }
-    // A proper noun that starts the run stands at its own boundary (津地|検); inside the run it may overlap the
-    // next word by chance (李在|明大|統領).
-    if (lead->partCode == "N130" && (cursor == 0 || !KanjiRune(RuneAt(full, RuneBefore(full, cursor))))) return records;
+    // A proper noun that starts the run stands at its own boundary (津地|検), unless it cuts the title of a person
+    // named by a surname of one kanji (関大|臣 for 関|大臣; spec LEX-8311); inside the run it may overlap the next
+    // word by chance (李在|明|大統領).
+    if (lead->partCode == "N130" && (cursor == 0 || !KanjiRune(RuneAt(full, RuneBefore(full, cursor))))) {
+        return SurnameBeforeTitle(records, full.substr(static_cast<std::size_t>(cursor), static_cast<std::size_t>(end - cursor)));
+    }
     int first = kInf;
     for (const SegEdge& e : w.edges[0]) {
         if (e.word && e.end == cursor + key && e.key == key && e.part == lead->partCode && e.user == lead->user && rest(e.end) < kInf) {

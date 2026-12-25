@@ -4,7 +4,7 @@ cx:meaning-flips-1:170	二人きりだから…コウくんが好きなことす
 cx:meaning-flips-1:170	あたしが好きなタイプは優人以外よ。	내가 좋아하는 타입은 유토 이외.	fix	rewrites
 cx:meaning-flips-1:170	猫が好きな人	고양이를 좋아하는 사람	keep	rewrites
 cx:meaning-flips-1:170	私は猫が好きだ	나는 고양이를 좋아한다	keep	rewrites
-cx:meaning-flips-1:170	「筧さんが私のことが好きなことぐらい知ってますから」	「카케이 씨가 저를 좋아하는 일 정도 알고 있으니까요」	keep	rewrites
+cx:meaning-flips-1:170	「槙さんが私のことが好きなことぐらい知ってますから」	「마키 씨가 저를 좋아하는 일 정도 알고 있으니까요」	keep	rewrites
 cx:meaning-flips-1:172	ふむ。君が欲しい下着は、こっちの白の下着かい？	흠. 네가 갖고 싶은 속옷은, 이쪽의 흰색 속옷이야?	fix	rewrites
 cx:meaning-flips-1:172	お前が欲しいものは何だ	네가 갖고 싶은 것은 뭐냐	fix	rewrites
 cx:meaning-flips-1:172	君が欲しい	너를 갖고 싶다	keep	rewrites
@@ -30,5 +30,5 @@ sense:arau-check	犯人の身元を洗う	범인의 신원을 조사한다	fix	s
 sense:arau-check	ホースの水で父を洗い 父の髪をとかした	호스의 물로 아버지를 씻어 아버지의 머리를 빗었다	fix	senses
 sense:arau-check	顔を洗う	얼굴을 씻는다	keep	senses
 sense:arau-check	シャツを洗う	셔츠를 빤다	keep	senses
-global:G260	床を震わせ、桜庭が段ボールを机の脇に下ろした。	바닥을 진동시켜, 사쿠라바가 골판지를 책상의 옆에 내렸다.	fix	global-stem
+global:G260	床を震わせ、松田が段ボールを机の脇に下ろした。	바닥을 진동시켜, 마츠다가 골판지를 책상의 옆에 내렸다.	fix	global-stem
 global:G260	荷物を下ろす	짐을 내린다	keep	global-stem

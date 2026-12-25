@@ -1,0 +1,10 @@
+# Rule cases whose expected output rightly holds Japanese or Chinese characters (tools/case-expect.py).
+file	input	reason
+tests/rules/cases/chinese-runs.tsv	*	Chinese text is copied
+tests/rules/cases/lexical-iteration-marks.tsv	これは々です	the mark 々 itself is named
+tests/rules/cases/lexical-iteration-marks.tsv	「々」という記号	the mark 々 itself is named
+tests/rules/cases/class3-parenthesized-reading.tsv	々 (う々(う)	a 々 that repeats nothing is copied
+tests/rules/cases/lexical-iteration-marks.tsv	これはゝです	the mark ゝ itself is named
+tests/rules/cases/lexical-iteration-marks.tsv	答えは「ゝ」だ	the mark ゝ itself is named
+tests/rules/cases/symbol-as-written.tsv	答えは「ゝ」だ	the mark ゝ itself is named
+tests/rules/cases/symbol-runs.tsv	∧_∧　／ヽ	ヽ is part of a drawing

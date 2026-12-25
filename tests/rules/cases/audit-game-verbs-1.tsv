@@ -52,7 +52,7 @@ cx:audit-game-1:10	炎に撃たれた	has:불길에 맞았다	fix	rewrites
 cx:audit-game-1:10	雷に撃たれたような衝撃	has:번개에 맞은	fix	rewrites
 cx:audit-game-1:10	ミサイルに撃たれて墜落した	lacks:총에	fix	rewrites
 cx:audit-game-1:10	彼女に撃たれた	has:총에 맞았다	keep	rewrites
-cx:audit-game-1:10	ラピスに撃たれた	has:총에 맞았다	keep	rewrites
+cx:audit-game-1:10	アリスに撃たれた	has:총에 맞았다	keep	rewrites
 cx:audit-game-1:10	彼は撃たれた。	has:총에 맞았다	keep	rewrites
 cx:audit-game-1:10	撃たれる前に撃て	has:총에 맞기 전에	keep	rewrites
 cx:audit-game-1:12	魔法で撃たれる	has:마법에 맞는다	fix	rewrites

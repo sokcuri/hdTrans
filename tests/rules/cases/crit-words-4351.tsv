@@ -34,7 +34,7 @@ dict:w:31848	どうということのない話。	별것 아닌 이야기.	fix	l
 dict:w:31849	支えを失った豊臣などもはや 恐るるに足らぬ。	has:두려워할 만하지 않다	fix	lookup
 dict:w:31849	恐るるに足らない相手だ。	두려워할 만하지 않은 상대다.	fix	lookup
 dict:w:31849	取るに足らない。	하찮다.	keep	lookup
-dict:w:31861	白崎の笑顔を見ていると本当に癒やされる。	has:정말 치유된다	fix	lookup
+dict:w:31861	藤田の笑顔を見ていると本当に癒やされる。	has:정말 치유된다	fix	lookup
 dict:w:31861	「（ああ、今日は猫を見て癒やされなくては）」	has:치유돼야 한다	fix	lookup
 dict:w:31850	「アップルシナモンティー。疲れを癒やしてくれるみたい」	has:피로를 치유해 주는	fix	lookup
 dict:w:31850	疲れを癒す。	피로를 푼다.	keep	lookup
@@ -53,7 +53,7 @@ dict:jisjk:258514	もうすぐ家につく。	이제 곧 집에 도착한다.	ke
 dict:jisjk:258514	艦隊が、無事港につきました。よかったです。	has:항에 도착했습니다	keep	local
 dict:jisjk:346453	駅についたら電話して。	역에 도착하면 전화해.	keep	local
 dict:jisjk:341799	親父の後について、階段を登り店内に入る。	아버지 뒤를 따라, 계단을 올라 가게 안에 들어간다.	fix	local
-dict:jisjk:341799	上機嫌で部屋を出ていくセリカたちの後について、エルも部屋を出る。	has:세리카들 뒤를 따라,	fix	local
+dict:jisjk:341799	上機嫌で部屋を出ていくユリカたちの後について、エルも部屋を出る。	has:유리카들 뒤를 따라,	fix	local
 dict:jisjk:341799	さて、そろそろこの俺、佐藤孝弘という男のことについて語っておこう。	has:에 대해 말해 두자	fix	local
 dict:jisjk:341799	個人情報の取扱いについて	개인정보 취급에 대해	fix	local
 dict:jisjk:341799	「微笑ましいやりとりをしているところ悪いのだけど、今後について、そろそろ話をしてもいいかしら」	has:향후에 대해,	fix	local

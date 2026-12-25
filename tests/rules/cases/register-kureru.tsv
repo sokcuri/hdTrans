@@ -18,7 +18,7 @@ register:REG-16	「待ってくれますか？」	「기다려 주시겠어요?�
 register:REG-16	「教えてくれませんか？」	「가르쳐 주지 않으시겠어요?」	keep	register
 register:REG-16	「来てくれたんですか？」	「와 주셨어요?」	keep	register
 register:REG-16	「先輩、来てくれたんですか？」	「선배, 와 주셨어요?」	keep	register
-register:REG-16	「御園さん、この歌を歌ってくれませんか？」	has:불러 주지 않으시겠어요?」	keep	register
+register:REG-16	「小野さん、この歌を歌ってくれませんか？」	has:불러 주지 않으시겠어요?」	keep	register
 register:REG-16	「本当に来てくれたんですか？　嬉しいです」	「정말 와 주셨어요? 기뻐요」	keep	register
 register:REG-16	「なんか手伝ってくれますか？」	has:도와 주시겠어요?」	keep	register
 register:REG-16	「寮母さんなんかを呼んでくれますか？」	has:불러 주시겠어요?」	keep	register
@@ -27,3 +27,26 @@ register:REG-16	「僕なんかが行ってもいいんですか？」	has:가�
 register:REG-16	「手伝ってくださいますか？」	「도와 주시겠습니까?」	keep	register
 register:REG-16	「来てくださったんですか？」	「와 주셨습니까?」	keep	register
 register:REG-16	「先生はいらっしゃいますか？」	「선생님은 계십니까?」	keep	register
+register:REG-16	「お菓子をくれますか？」	「과자를 줘요?」	fix	register
+register:REG-16	「見てくれますか？」	「봐 주시겠어요?」	keep	register
+register:REG-16	「見てくれていますか？」	「봐 주고 있어요?」	keep	register
+register:REG-16	「見てくれましたか？」	「봐 주셨어요?」	keep	register
+register:REG-16	「見てくれませんか？」	「봐 주지 않으시겠어요?」	keep	register
+register:REG-16	「見てくれるんですか？」	「봐 주는 거예요?」	fix	register
+register:REG-16	「見てください」	「봐 주세요」	keep	register
+register:REG-16	「貸してくれますか？」	「빌려 주시겠어요?」	fix	register
+register:REG-16	「納得してくれますか？」	「납득해 주시겠어요?」	fix	register
+register:REG-16	「先生が貸してくれますか？」	「선생님이 빌려 주겠어요?」	fix	register
+register:REG-16	「水をくれますか？」	「물을 줘요?」	fix	register
+register:REG-16	「見てくれるんですか」	「봐 주는 거예요?」	fix	register
+register:REG-16	「貸してくれるんですか？」	「빌려 주는 거예요?」	fix	register
+register:REG-16	「教えてくれるのですか？」	「가르쳐 주는 거예요?」	fix	register
+register:REG-16	「これをくれるんですか？」	「이걸 줘요?」	fix	register
+register:REG-16	見てくれるんですか？	봐 주는 겁니까?	fix	register
+register:REG-16	見てくれるの？	봐 줄래?	keep	register
+register:REG-16	「戻って来てくれるでしょうか？」	「돌아와 줄까요?」	fix	register
+register:REG-16	「来てくれるんでしょうか？」	「와 주는 걸까요?」	fix	register
+register:REG-16	「来てくれるんですよね？」	「와 주는 거죠?」	fix	register
+register:REG-16	貸してくれますか？	빌려 주겠습니까?	fix	register
+register:REG-16	見てくれますか？	봐 주겠습니까?	keep	register
+register:REG-16	「先輩が見てくれるでしょうか？」	「선배가 봐 줄까요?」	fix	register

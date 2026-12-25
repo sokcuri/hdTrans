@@ -1,6 +1,6 @@
 # 규칙: GRM-3839
 rule	input	expected	kind	layer
-normalize:yagaru	小太刀が完全に遊んでいやがる。	작은 칼이 완전히 놀고 있다.	fix	normalize
+normalize:yagaru	長谷川が完全に遊んでいやがる。	하세가와가 완전히 놀고 있다.	fix	normalize
 normalize:yagaru	あいつ、笑っていやがる	저 녀석, 웃고 있다	fix	normalize
 normalize:yagaru	「覚えていやがりましたか」	「기억했어요?」	fix	normalize
 normalize:yagaru	本当で勝てるつもりでいやがるッ！！！	has:이길 수 있을 생각으로	keep	normalize

@@ -420,6 +420,31 @@ std::size_t CaptionLabelEnd(std::string_view line) {
     return SpeechAfterLabel(line.substr(end)) ? end : 0;
 }
 
+MarkedLabel MarkedLabelOf(std::string_view line) {
+    // The caption marks before the label, then the label: a run without white space, brackets or marks of a sentence.
+    constexpr int kMaxMarkedLabel = 12;
+    std::size_t i = 0, begin = 0;
+    int n = 0;
+    while (i < line.size() && n <= kMaxMarkedLabel) {
+        const text::Rune r = RuneAt(line, i);
+        if (r.cp == U'≫' || r.cp == U'》') {
+            std::size_t end = i + r.size;
+            while (end < line.size() && InRunes(RuneAt(line, end).cp, " 　")) end += RuneAt(line, end).size;
+            if (n > 0) return SpeechAfterMark(line.substr(end)) ? MarkedLabel{begin, i, end} : MarkedLabel{};
+        } else if (text::IsLetter(r.cp) || (n > 0 && InRunes(r.cp, "・･＆&ー々〓"))) {
+            if (n++ == 0) begin = i;
+        } else if (n > 0 || r.cp == U'\n' || text::IsDigit(r.cp) || InRunes(r.cp, "「」『』【】〈〉《≪｢｣()（）[]［］、。，,")) {
+            return {};
+        }
+        i += r.size == 0 ? 1 : r.size;
+    }
+    return {};
+}
+
+bool SpeechAfterMark(std::string_view rest) {
+    return SpeechAfterLabel(rest) || rest.starts_with("で、") || rest.starts_with("が、");
+}
+
 namespace {
 
 // BracketLabelAt for the brackets of opens (( and （, or [ and ［), each closed by its pair.
@@ -481,6 +506,11 @@ bool LabelInBracketsAt(std::string_view before, std::string_view after, bool squ
 }  // namespace
 
 bool BracketLabelAt(std::string_view before, std::string_view after) { return LabelInBracketsAt(before, after, false); }
+
+bool VoiceLabelAt(std::string_view before, std::string_view after) {
+    const std::size_t n = dict::StartsWithMember(HDTRANS_CLASS("suffix.label-voice"), after);
+    return n > 0 && BracketLabelAt(before, after.substr(n));
+}
 
 bool SquareLabelAt(std::string_view before, std::string_view after) { return LabelInBracketsAt(before, after, true); }
 
@@ -1215,6 +1245,79 @@ bool Registry::KanaLabelName(std::string_view t, bool bracketed) {
     return true;
 }
 
+namespace {
+
+// Whether an honorific of honorific.name starts rest and ends a word there: before a mark, a particle, the copula
+// or another script (さんは, ちゃん、; not さんざん, くんれん, 様子).
+bool WholeHonorificAt(std::string_view rest) {
+    const std::size_t n = dict::StartsWithMember(HDTRANS_CLASS("honorific.name"), rest);
+    if (n == 0) return false;
+    const std::string_view after = rest.substr(n);
+    if (after.empty()) return true;
+    const char32_t next = FirstRune(after).cp;
+    if (IsKanji(next) || next == U'々') return IsHiragana(RuneBefore(rest, n).cp);
+    if (!IsHiragana(next)) return true;
+    return IsParticleRune(next) || after.starts_with("だ") || after.starts_with("です") || after.starts_with("でし") ||
+           after.starts_with("って") || after.starts_with("から") || after.starts_with("まで") || after.starts_with("たち");
+}
+
+}  // namespace
+
+namespace {
+
+// Whether before ends in an honorific and a particle that lists names (なつ美さんと, なつ美さんも).
+bool AfterCalledName(std::string_view before) {
+    if (!(before.ends_with("と") || before.ends_with("も") || before.ends_with("や"))) return false;
+    return dict::EndsWithMember(HDTRANS_CLASS("honorific.name"), before.substr(0, before.size() - std::string_view("と").size())) > 0;
+}
+
+}  // namespace
+
+std::string Registry::ReadKanaGivens(std::string_view line) {
+    if (snap_ == nullptr) return std::string(line);
+    constexpr std::size_t kKana = std::string_view("あ").size();
+    std::string text(line);
+    for (const std::string_view pair : dict::ClassMembers(HDTRANS_CLASS("name.kana-given-tail-reading"))) {
+        const std::size_t eq = pair.find('=');
+        if (eq == std::string_view::npos) continue;
+        const std::string_view tail = pair.substr(0, eq), kana = pair.substr(eq + 1);
+        std::string out;
+        std::size_t copied = 0;
+        const std::string_view s = text;
+        for (std::size_t t = s.find(tail); t != std::string_view::npos; t = s.find(tail, t + tail.size())) {
+            const std::size_t end = t + tail.size();
+            if (t < 2 * kKana || !WholeHonorificAt(s.substr(end))) continue;
+            const std::size_t start = t - 2 * kKana;
+            const std::string_view stem = s.substr(start, 2 * kKana);
+            if (RuneCount(stem) != 2 || !AllRunes(stem, IsHiragana)) continue;
+            // The name starts its run of kana and kanji (男のみ子さん is none).
+            if (const char32_t before = start == 0 ? 0 : RuneBefore(s, start).cp;
+                !AfterCalledName(s.substr(0, start)) && (IsHiragana(before) || IsKatakana(before) || IsKanji(before) || before == U'ー')) {
+                continue;
+            }
+            const std::string_view word = s.substr(start, end - start);
+            if (snap_->DictionaryWord(word) || !snap_->NameRecords(word).empty() || Adnominal(stem)) continue;
+            const std::string whole = std::string(stem) + std::string(kana);
+            if (!Flags(whole).layerGiven) continue;
+            out.append(s.substr(copied, start - copied));
+            out.append(Written(whole));
+            copied = end;
+        }
+        if (copied == 0) continue;
+        out.append(s.substr(copied));
+        text = std::move(out);
+    }
+    return text;
+}
+
+// Whether the dictionaries read t as an adnominal (その, この, あの), which describes the word after it.
+bool Registry::Adnominal(std::string_view t) const {
+    for (const dict::Candidate& c : snap_->RetrieveRecords(t, dict::LookupMode::General)) {
+        if (c.codes != nullptr && c.source == t && c.codes->partText.size() == 4 && c.codes->partText[1] == '0') return true;
+    }
+    return false;
+}
+
 std::string Registry::ReadKanaLabels(std::string_view line) {
     if (snap_ == nullptr) return std::string(line);
     // The label stands in the first characters of the line, after caption marks (⚟, ≫) and asides.
@@ -1235,7 +1338,14 @@ std::string Registry::ReadKanaLabels(std::string_view line) {
             if (!IsHiragana(c.cp) && !(end > i && InRunes(c.cp, "ー～〜"))) break;
             end += c.size;
         }
-        if (end < line.size() && (IsKatakana(RuneAt(line, end).cp) || IsKanji(RuneAt(line, end).cp))) {
+        // The name of a voice stops before its の (からしの声; spec LAY-46).
+        bool voice = false;
+        if (end > i && RuneBefore(line, end).cp == U'の') {
+            const std::size_t no = end - RuneBefore(line, end).size;
+            voice = no > i && VoiceLabelAt(line.substr(0, i), line.substr(no));
+            if (voice) end = no;
+        }
+        if (!voice && end < line.size() && (IsKatakana(RuneAt(line, end).cp) || IsKanji(RuneAt(line, end).cp))) {
             i = end;
             continue;
         }
@@ -1272,8 +1382,8 @@ std::string Registry::ReadKanaLabels(std::string_view line) {
                 copula = rest.starts_with("だ") || rest.starts_with("です") || rest.starts_with("でし") || rest.starts_with("じゃ");
             }
         }
-        const bool bracketed = BracketLabelAt(before, after) || SquareLabelAt(before, after);
-        if (credit || (!field && !copula && SpeakerLabelAt(*snap_, before, after) && KanaLabelName(run, bracketed))) {
+        const bool bracketed = voice || BracketLabelAt(before, after) || SquareLabelAt(before, after);
+        if (credit || (!field && !copula && (voice ? !snap_->DictionaryWord(run) && KanaLabelName(run, bracketed) : SpeakerLabelAt(*snap_, before, after) && KanaLabelName(run, bracketed)))) {
             // A person row's reading (ゆうこ 유우코), else the kana as the names of the document are read, one long
             // vowel pair dropped (ゆう 유, しどう 시도).
             const DictFlags f = Flags(run);
