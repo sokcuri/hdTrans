@@ -196,7 +196,7 @@ for (const draft of [true, false]) {
 }
 test('a draft or wrong-tag final API result cannot authorize npm publication', async t => {
   for (const published of [{ draft: true }, { prerelease: true }, { tag_name: 'v9.9.9' }]) {
-    await assert.rejects(releaseHarness(t, { published }).run(), /not published as requested/);
+    await assert.rejects(releaseHarness(t, { published }).run(), /not published as configured/);
   }
 });
 test('draft lookup fails closed on duplicate releases and non-404 API errors', async () => {

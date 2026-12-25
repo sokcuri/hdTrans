@@ -32,7 +32,7 @@ lookup:ro-given-name	三太郎だ。	멍청이다.	keep	lookup
 lookup:ro-given-name	桃太郎が鬼退治に行った。	모모타로가 오니 퇴치에 갔다.	keep	lookup
 lookup:ro-given-name	金太郎飴を買った。	킨타로 엿을 샀다.	keep	lookup
 lookup:ro-given-name	一郎が来た。	이치로가 왔다.	keep	lookup
-lookup:ro-given-name	京太郎が来た。	교타로가 왔다.	keep	lookup
+lookup:ro-given-name	耕太郎が来た。	고타로가 왔다.	keep	lookup
 lookup:ro-given-name	下鴨矢三郎	시모가모 야사부로	keep	lookup
 lookup:ro-given-name	冠 二郎	lacks:칸지로	keep	lookup
 lookup:ro-given-name	塩二郎さんは　塩の味そのものにもこだわっています。	has:시오지로 씨는	fix	lookup

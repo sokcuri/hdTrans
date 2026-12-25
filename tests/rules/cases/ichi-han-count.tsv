@@ -1,7 +1,7 @@
 # 규칙: LEX-8169, NUM-5
 rule	input	expected	kind	layer
-cx:ichi-han:10	桜庭さんは一呼吸置いてから俺を見つめた。	사쿠라바 씨는 한 호흡 두고 나서 나를 바라보았다.	fix	rewrites
-cx:ichi-han:10	そう言って、黒山羊は一呼吸置いた。	그렇게 말해, 흑염소는 한 호흡 두었다.	fix	rewrites
+cx:ichi-han:10	岡本さんは一呼吸置いてから俺を見つめた。	오카모토 씨는 한 호흡 두고 나서 나를 바라보았다.	fix	rewrites
+cx:ichi-han:10	そう言って、子山羊は一呼吸置いた。	그렇게 말해, 새끼 염소는 한 호흡 두었다.	fix	rewrites
 cx:ichi-han:10	最後の一突きを入れた	마지막 한 찌르기를 넣었다	fix	rewrites
 cx:ichi-han:10	この先、一悶着あるかもしれん	has:한 말썽	fix	rewrites
 cx:ichi-han:10	一位になった	1위가 되었다	keep	rewrites

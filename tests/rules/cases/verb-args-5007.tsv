@@ -22,7 +22,7 @@ cx:notice-words-1:110	のりかかった船だ。最後までつきあうよ。	
 cx:notice-words-1:110	朝までつきあってよね	has:아침까지 함께해	fix	rewrites
 pack:argument-senses:5042	危険な任務に付き合ってもらって、すまない。	has:임무에 함께해 주어	keep	packs
 sense:付き合う	「好きです！付き合ってください！」	has:사귀어 주세요	keep	senses
-sense:付き合う	「紀伊国屋くんと付き合ってるって……本当？」	has:군과 사귀고 있다니	keep	senses
+sense:付き合う	「長谷川くんと付き合ってるって……本当？」	has:군과 사귀고 있다니	keep	senses
 dict:jisjk:267680	警戒しなくても済むのは有り難い	has:경계하지 않아도 되는 것은	fix	local
 dict:jisjk:267680	「好きだと言えば済むと思ってるだろう」	has:말하면 된다고	fix	local
 dict:jisjk:267680	謝れば済む問題じゃない	has:사과하면 되는 문제가	fix	local

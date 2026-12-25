@@ -13,7 +13,7 @@ dict:freq-vstem	こう見えても十戦隊で結構頑張って来たし！	lac
 dict:freq-vstem	さっきもいたし	has:있었고	fix	lookup
 dict:freq-vstem	でも、昨日も一昨日もいたしなぁ……	has:있었고	fix	lookup
 dict:freq-vstem	彼もいたし、私もいた。	has:그도 있었고	fix	lookup
-dict:freq-vstem	小太刀は半分合格したような気でいたし、なかなか言いにくいだろう。	has:기분으로 있었고	fix	lookup
+dict:freq-vstem	長谷川は半分合格したような気でいたし、なかなか言いにくいだろう。	has:기분으로 있었고	fix	lookup
 dict:freq-vstem	映画をみたそうだ。	has:보았다고 한다	fix	lookup
 dict:freq-vstem	業務に支障を来たす。	has:지장을 초래한다	keep	lookup
 dict:freq-vstem	混乱を来たした。	has:혼란을 초래했다	keep	lookup
@@ -53,7 +53,7 @@ dict:freq-vstem	涙がながれた。	has:흘렀다	keep	lookup
 dict:freq-vstem	道をおしえて。	has:가르쳐	keep	lookup
 dict:freq-vstem	答えをおしえない。	has:가르치지 않는다	keep	lookup
 dict:freq-vstem	ながれさん、こんにちは。	has:나가레 씨	keep	lookup
-dict:freq-vstem	俺と佳奈すけの間の距離が詰まり、３０センチの距離で見つめ合う。	has:거리가 좁혀져	fix	pack
+dict:freq-vstem	俺と由佳すけの間の距離が詰まり、３０センチの距離で見つめ合う。	has:거리가 좁혀져	fix	pack
 dict:freq-vstem	柵の間隔は詰まっているが、見えないこともない。	has:간격은 좁혀져	fix	pack
 dict:freq-vstem	排水管の詰まりを直した。	has:배수관의 막힘을	fix	lookup
 dict:freq-vstem	鼻の詰まりがひどい。	has:막힘이	fix	lookup

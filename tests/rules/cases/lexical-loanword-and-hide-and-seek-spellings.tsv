@@ -26,8 +26,8 @@ dict:jisjk:109902	「愛知中央三菱自動車販売を見たよ」	「아이�
 dict:jisjk:239659	線量当量	선량당량	keep	defaults
 dict:jisjk:239659	線量当量を見た。	선량당량을 보았다.	keep	defaults
 dict:jisjk:239659	「線量当量を見たよ」	「선량당량을 봤어」	keep	defaults
-dict:jisjk:260731	聞く耳持たなかった。	들으려고도 하지 않았다.	fix	defaults
-dict:jisjk:260731	「聞く耳持たないよ」	「들으려고도 하지 않아」	fix	defaults
+dict:jisjk:260730	聞く耳持たなかった。	들으려고도 하지 않았다.	fix	defaults
+dict:jisjk:260730	「聞く耳持たないよ」	「들으려고도 하지 않아」	fix	defaults
 dict:jisjk:355764	限界利益率	한계 이익률	fix	defaults
 dict:jisjk:355764	限界利益率を見た。	한계 이익률을 보았다.	fix	defaults
 dict:jisjk:355764	「限界利益率を見たよ」	「한계 이익률을 봤어」	fix	defaults

@@ -35,7 +35,7 @@ dict:freq-gloss-d	今度は私が聞く番だ。	has:이번에는	keep	pack
 dict:freq-gloss-d	今度こそ勝つ。	has:이번에야말로	keep	pack
 dict:freq-gloss-d	また今度。	has:다음에 또	keep	pack
 dict:freq-gloss-d	真剣な調子で言った。	has:진지한 어조로	fix	pack
-dict:freq-gloss-d	白崎が強い調子で言う。	has:강한 어조로	fix	pack
+dict:freq-gloss-d	藤田が強い調子で言う。	has:강한 어조로	fix	pack
 dict:freq-gloss-d	軽い調子で答える。	has:가벼운 어조로	fix	pack
 dict:freq-gloss-d	この調子で、いけば……俺は勝てる！	has:이 상태로	keep	pack
 dict:freq-gloss-d	いい調子で乗っていけたらいい。	has:좋은 상태로	keep	pack

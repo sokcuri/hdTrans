@@ -57,7 +57,7 @@ dict:w:35028	きいろの髪	has:노란색 머리카락	fix	defaults
 dict:w:35028	むらさきの花	has:보라색 꽃	fix	defaults
 dict:w:35028	ちゃいろの犬	has:갈색 개	fix	defaults
 dict:jisjk:116736	あかの他人	lacks:빨간	keep	defaults
-dict:i:676	千莉の頬がさらに朱に染まる。	has:붉게 물든다	fix	defaults
+dict:i:676	由佳の頬がさらに朱に染まる。	has:붉게 물든다	fix	defaults
 dict:jisjk:115943	「赤と青だけじゃないでしょ、	has:빨강과 파랑	keep	defaults
 cx:color-no:50	空が赤に染まる。	has:빨간색으로 물든다	fix	rewrites
 cx:color-no:50	春の残雪が銀色に輝く。	has:은색으로 빛난다	fix	rewrites

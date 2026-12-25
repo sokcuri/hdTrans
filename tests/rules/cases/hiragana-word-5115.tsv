@@ -13,7 +13,7 @@ segment:kana-word-first	ちょっと、ちょっと、いいとこに来たわ�
 segment:kana-word-first	なら、わがままを言っていいですか？	그렇다면, 떼를 써도 됩니까?	fix	segment
 segment:kana-word-first	ごちそうを たいらげた	맛좋은 음식을 먹어치웠다	fix	segment
 sound:small-kana-after	」するりょうりは こちら。	has:하는 요리는 이쪽	fix	sound
-segment:kana-word-first	「あ、それいい。さすが佳奈、いいこと言うね」	has:좋은 말 하네	keep	segment
+segment:kana-word-first	「あ、それいい。さすが由佳、いいこと言うね」	has:좋은 말 하네	keep	segment
 segment:kana-word-first	クソ 東からだ	lacks:몸	keep	segment
 segment:kana-word-first	「？　メールか。誰からだ……」	lacks:몸	keep	segment
 segment:kana-word-first	「そうなんか」	lacks:조난	keep	segment

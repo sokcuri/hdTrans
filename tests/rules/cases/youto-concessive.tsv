@@ -23,7 +23,7 @@ cx:youto-concessive:10	かすかに聞こえる音声を聞き取ろうと、ベ
 cx:youto-concessive:10	俺にチョコを受け取らせようと、さらにこちらへ手を伸ばす	!rule:cx:youto-concessive:10	keep	rewrites
 cx:youto-concessive:10	アヤメを安心させようと、グランツが微笑みかけた	!rule:cx:youto-concessive:10	keep	rewrites
 cx:youto-concessive:10	ゆうくんが必死に私のスペースを確保しようと、 頑張ってくれた	!rule:cx:youto-concessive:10	keep	rewrites
-cx:youto-concessive:10	なにはどうあれ、下の人が皐月を当選させようと、一生懸命動いている	has:당선시키려고,	keep	rewrites
+cx:youto-concessive:10	なにはどうあれ、下の人が美月を当選させようと、一生懸命動いている	has:당선시키려고,	keep	rewrites
 cx:youto-concessive:10	会おうと思った。	has:만나려고 했다.	keep	rewrites
 cx:youto-concessive:5	だが、記録をいくら消そうとも、記憶を消すことはできない	!rule:cx:youto-concessive:5	keep	rewrites
 cx:youto-concessive:5	部室に戻ろうと、踵を返した	!rule:cx:youto-concessive:5	keep	rewrites

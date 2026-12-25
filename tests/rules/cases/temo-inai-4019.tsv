@@ -7,7 +7,7 @@ cx:temo-inai:10	押しても引いても扉は開かない。	눌러도 당겨�
 cx:temo-inai:10	「勝っても負けても恨みっこなしなのよ？」	!rule:cx:temo-inai:10	keep	rewrites
 cx:temo-inai:20	ついに、やってもいないことをズルいと言われてしまった……。	마침내, 하지도 않은 것을 치사하다는 말을 들어버렸다…….	fix	rewrites
 cx:temo-inai:20	聞いてもいないのに喋りだした。	has:듣지도 않았는데	fix	rewrites
-cx:temo-inai:20	千莉の息は乱れてもいない。	has:흐트러지지도 않았다	fix	rewrites
+cx:temo-inai:20	由佳の息は乱れてもいない。	has:흐트러지지도 않았다	fix	rewrites
 cx:temo-inai:20	なぜ諦めるんですか？試してもいないのに	왜 포기합니까? 시험하지도 않았는데	fix	rewrites
 cx:temo-inai:20	泣き喚きもしないし、怯えてもいない。	울며 아우성치지도 않고, 무서워하지도 않았다.	fix	rewrites
 cx:temo-inai:20	信じてもいない事を言わないで下さい。	믿지도 않은 말을 말하지 마세요.	fix	rewrites

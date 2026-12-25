@@ -73696,7 +73696,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 モビルフォース・ガンガル	모빌 포스 간가르	N110			GN						もびるふぉーす・がんがる	names.372470
 モビルフラット	모빌 플랫	N110			GN						もびるふらっと	names.372471
 モビルラゴゥ	라고우	N110			GN							names.372472
-モビルラゴゥ	라고우	N110			GN							names.372473
 モビルワーカー	모빌 워커	N110			GN						もびるわーかー	names.372474
 モビ・オパラク	모비 오파라쿠	N130	QPNVHn		GN							names.372475
 モビーディック	모비 딕	N110			GN						もびーでぃっく	names.372476
@@ -175648,7 +175647,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 北海道テレビ	홋카이도TV	N110			GN							names.475815
 北海道テレビ放送	홋카이도TV 방송	N110			GN						ほっかいどうてれびほうそう	names.475816
 北海道テレビ放送株式会社	홋카이도TV 방송	N130	VGt		GN							names.475817
-北海道テレビ放送株式会社	홋카이도TV 방송	N130	VGt		GN							names.475818
 北海道中央バス	홋카이도 중앙 버스	N110			GN							names.475819
 北海道中央電鉄	홋카이도 중앙전철	N110			GN							names.475820
 北海道公安委員会	홋카이도 공안위원회	N130	VGt		GN							names.475821
@@ -177681,7 +177679,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 千葉テレビ	지바TV	N110			GN							names.477866
 千葉テレビ放送	지바TV 방송	N110			GN							names.477867
 千葉テレビ放送株式会社	지바TV 방송	N130	VGt		GN							names.477868
-千葉テレビ放送株式会社	지바TV 방송	N130	VGt		GN							names.477869
 千葉トロン	치바 트론	N110			GN						ちば とろん	names.477870
 千葉ニュータウン鉄道	지바 뉴타운 철도	N130	VGt		GN							names.477871
 千葉ニュータウン鉄道 9100形 電車	치바 뉴타운 철도 9100형 전동차	N110			GN							names.477872
@@ -187398,7 +187395,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 名古屋テレビ塔	나고야TV 타워	N110			GN							names.487744
 名古屋テレビ放送	나고야TV 방송	N130	VGt		GN							names.487745
 名古屋テレビ放送株式会社	나고야TV 방송	N130	VGt		GN							names.487746
-名古屋テレビ放送株式会社	나고야TV 방송	N130	VGt		GN							names.487747
 名古屋ドラゴンズ	나고야 드래건스	N110			GN						なごやどらごんず	names.487748
 名古屋三吉	나고야 산키치	N130	QPNVHn		GN							names.487749
 名古屋南IC	나고야미나미 IC	N110			GN						なごやみなみ	names.487750
@@ -195186,7 +195182,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 園咲 冴子	소노자키 사에코	N130	QPNVHn		GN						そのざきさえこ	names.495714
 園咲 琉兵衛	소노자키 류우베	N130	QPNVHn		GN						そのざきりゅうべえ	names.495715
 園咲 若菜	소노자키 와카나	N130	QPNVHn		GN						そのざき わかな	names.495716
-園咲 若菜	소노자키 와카나	N130	QPNVHn		GN						そのざき わかな	names.495717
 園咲 霧彦	소노자키 키리히코	N130	QPNVHn		GN						そのざき きりひこ	names.495718
 園咲冴子	소노자키 사에코	N130	QPNVHn		GN						そのざきさえこ	names.495719
 園咲家	소노자키 가	N110			GN						そのざきけ	names.495720
@@ -207409,7 +207404,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 大沢一起	오사와 잇키	N130	QPNVHn		GN							names.508165
 大沢事務所	오사와 사무소	N130	VGt		GN							names.508166
 大沢伸一	오오사와 신이치	N130	QPNVHn		GN							names.508167
-大沢伸一	오오사와 신이치	N130	QPNVHn		GN							names.508168
 大沢信号場	오사와 신호장	N130	QCTVPl		GN							names.508169
 大沢健	오사와 켄	N130	QPNVHn		GN							names.508170
 大沢千恵子	오사와 치에코	N130	QPNVHn		GN							names.508171
@@ -229026,7 +229020,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 小宮隆太郎	고미야 류타로	N130	QPNVHn		GN							names.530232
 小宵	코요이	N130	QPNVHn	Wb	GN						こよい	names.530233
 小宵 こなん	코요이 코난	N130	QPNVHn		GN						こよい こなん	names.530234
-小宵 こなん	코요이 코난	N130	QPNVHn		GN						こよい こなん	names.530235
 小宵こなん	고요이 고난	N130	QPNVHn		GN							names.530236
 小家山	코이에야마	N130	QPNVHn	Wa	GN							names.530237
 小家山晃	코이에야마 아키라	N130	QPNVHn		GN							names.530238
@@ -251241,7 +251234,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 広島テレビ	히로시마TV	N110			GN							names.552644
 広島テレビ放送	히로시마TV 방송	N130	VGt		GN							names.552645
 広島テレビ放送株式会社	히로시마TV 방송	N130	VGt		GN							names.552646
-広島テレビ放送株式会社	히로시마TV 방송	N130	VGt		GN							names.552647
 広島ドラゴンフライズ	히로시마 드래곤플라이즈	N130	VGt		GN							names.552648
 広島バス	히로시마 버스	N130	VGt		GN							names.552649
 広島ホームテレビ	히로시마 홈TV	N110			GN						ひろしまほーむてれび	names.552650
@@ -273302,7 +273294,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 日本テレビ	니혼TV	N110			GN						にほんてれび	names.575587
 日本テレビ放送網	니혼TV 방송망	N110			GN						にっぽんてれびほうそうもう	names.575588
 日本テレビ放送網株式会社	니혼TV 방송망	N130	VGt		GN							names.575589
-日本テレビ放送網株式会社	니혼TV 방송망	N130	VGt		GN							names.575590
 日本テレビ日曜10時30分枠連続ドラマ	니혼TV 일요일 밤 10시 30분 드라마	N130	QWK		GN							names.575591
 日本テレビ火曜8時枠時代劇	니혼TV 화요일 8시 시대극	N130	QWK		GN							names.575592
 日本テレビ盃	니혼TV배	N110			GN						にほんてれびはい	names.575593
@@ -283527,7 +283518,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 朝日放送	아사히 방송	N110			GN						あさひほうそう	names.586098
 朝日放送テレビ	아사히방송TV	N110			GN							names.586099
 朝日放送テレビ株式会社	아사히방송TV	N130	VGt		GN							names.586100
-朝日放送テレビ株式会社	아사히방송TV	N130	VGt		GN							names.586101
 朝日放送ラジオ	아사히 방송 라디오	N130	VGt		GN							names.586102
 朝日放送ラジオ株式会社	아사히 방송 라디오	N130	VGt		GN							names.586103
 朝日新聞	아사히 신문	N110			GN						あさひしんぶん	names.586104
@@ -288185,7 +288175,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 朴珠賢	박주현	N130	QPNVHn	Wb	GN							names.590796
 朴珪寿	박규수	N130	QPNVHn	Wb	GN							names.590797
 朴珪鶴	박규학	N130	QPNVHn	Wb	GN							names.590798
-朴珪鶴	박규학	N130	QPNVHn	Wb	GN							names.590799
 朴琦緖	박기서	N130	QPNVHn	Wb	GN							names.590800
 朴瑞生	박서생	N130	QPNVHn	Wb	GN							names.590801
 朴瑞陽	박서양	N130	QPNVHn	Wb	GN							names.590802
@@ -301414,7 +301403,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 柳生望	야규 노조무	N130	QPNVHn		GN							names.604064
 柳生村	야규촌	N130	QCTVPl		GN							names.604065
 柳生比呂士	야규 히로시	N130	QPNVHn		GN						やぎゅうひろし	names.604067
-柳生比呂士	야규 히로시	N130	QPNVHn		GN						やぎゅうひろし	names.604068
 柳生直行	야규 나오유키	N130	QPNVHn		GN							names.604069
 柳生真吾	야규 신고	N130	QPNVHn		GN							names.604070
 柳生石舟斎	야규 세키슈사이	N110			GN						やぎゅうせきしゅうさい	names.604071
@@ -302757,7 +302745,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 株式会社 JR東日本ウォータービジネス	주식회사 JR동일본 워터비즈니스	N130	VGt		GN							names.605417
 株式会社 JR東日本ウォータービジネス	JR 동일본 워터 비즈니스	N130	VGt		GN							names.605418
 株式会社 TBS テレビ	TBS	N130	VGt		GN							names.605419
-株式会社 TBS テレビ	TBS	N130	VGt		GN							names.605420
 株式会社 TBS ラジオ	TBS 라디오	N130	VGt		GN							names.605421
 株式会社 アクロス エンタテインメント	아크로스 엔터테인먼트	N130	QPNVHn		GN							names.605422
 株式会社 エイジアプロモーション	에이지아 프로모션	N130	VGt		GN							names.605423
@@ -302887,20 +302874,15 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 株式会社チーム国光	팀 쿠니미츠	N130	VGt		GN							names.605547
 株式会社テレビBS東京	BS TV도쿄	N130	VGt		GN							names.605548
 株式会社テレビ埼玉	TV사이타마	N130	VGt		GN							names.605549
-株式会社テレビ埼玉	TV사이타마	N130	VGt		GN							names.605550
 株式会社テレビ大分	TV오이타	N130	VGt		GN							names.605551
-株式会社テレビ大分	TV오이타	N130	VGt		GN							names.605552
 株式会社テレビ山梨	TV야마나시	N130	VGt		GN							names.605553
 株式会社テレビ新潟放送網	TV니가타 방송망	N130	VGt		GN							names.605554
 株式会社テレビ朝日	TV아사히	N130	VGt		GN							names.605555
-株式会社テレビ朝日	TV아사히	N130	VGt		GN							names.605556
 株式会社テレビ東京	TV도쿄	N130	VGt		GN							names.605557
 株式会社テレビ神奈川	TV가나가와	N130	VGt		GN							names.605558
-株式会社テレビ神奈川	TV가나가와	N130	VGt		GN							names.605559
 株式会社テレビ西日本	TV니시닛폰	N130	VGt		GN							names.605560
 株式会社テレビ金沢	TV가나자와	N130	VGt		GN							names.605561
 株式会社テレビ長崎	TV나가사키	N130	VGt		GN							names.605562
-株式会社テレビ長崎	TV나가사키	N130	VGt		GN							names.605563
 株式会社ディオメディア	디오미디어	N130	VGt		GN							names.605564
 株式会社ディンプス	딤프스	N130	VGt		GN							names.605565
 株式会社デンソー	덴소	N130	VGt		GN							names.605566

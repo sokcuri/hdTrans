@@ -51,7 +51,7 @@ normalize:casual-negative-nee	見てねえもん	has:보지 않은걸	fix	normal
 normalize:casual-negative-nee	ノーマルENDでも救いがねぇ！	has:구원이 없	fix	normalize
 normalize:casual-negative-nee	時間がねぇし	has:시간이 없고	fix	normalize
 normalize:casual-negative-nee	ここには何もねえぞ	has:없어	keep	normalize
-normalize:casual-negative-nee	あの望月さんがねえ」	lacks:없	keep	normalize
+normalize:casual-negative-nee	あの岡田さんがねえ」	lacks:없	keep	normalize
 normalize:casual-negative-nee	大きなお世話だっつの	has:참견이라니까	fix	normalize
 normalize:casual-negative-nee	違うっつの！	has:아니라니까	fix	normalize
 normalize:casual-negative-nee	「見てねっつの！」	has:보지 않다니까	fix	normalize

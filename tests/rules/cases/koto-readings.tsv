@@ -1,7 +1,7 @@
 # 규칙: GRM-3526, LEX-4154
 rule	input	expected	kind	layer
 cx:novel-fixes-4:47	やっぱり私は　伝えることなんて…	has:일 같은 건	fix	rewrites
-cx:novel-fixes-4:47	「筧にされて嫌なことなんてない」	!rule:cx:novel-fixes-4:47	keep	rewrites
+cx:novel-fixes-4:47	「辻にされて嫌なことなんてない」	!rule:cx:novel-fixes-4:47	keep	rewrites
 cx:novel-fixes-4:47	俺のことなんて放っといてください	!rule:cx:novel-fixes-4:47	keep	rewrites
 cx:novel-fixes-4:220	謙遜することない」	has:겸손하는 일	fix	rewrites
 cx:novel-fixes-4:220	私、何もすることないの？	has:하는 일	fix	rewrites
@@ -56,6 +56,6 @@ cx:novel-fixes-4:236	そんなことになったら大惨事です。	!rule:cx:n
 cx:novel-fixes-4:236	爆発して中が大変なことになって、	!rule:cx:novel-fixes-4:236	keep	rewrites
 cx:novel-fixes-4:237	急なことに戸惑う。	has:갑작스러운 일에	fix	rewrites
 cx:novel-fixes-4:237	突然のことに驚いて、動きを止めていると……	has:갑작스러운 일에	fix	rewrites
-cx:novel-fixes-4:237	まず、白崎が諦めていなかったことに驚いた。	has:않았던 것에	fix	rewrites
+cx:novel-fixes-4:237	まず、藤田が諦めていなかったことに驚いた。	has:않았던 것에	fix	rewrites
 cx:novel-fixes-4:237	出ていないことに驚かされます！	!rule:cx:novel-fixes-4:237	keep	rewrites
 cx:novel-fixes-4:237	彼女がまだこの夢にいてくれることに安心した。	!rule:cx:novel-fixes-4:237	keep	rewrites

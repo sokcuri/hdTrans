@@ -29,7 +29,7 @@ sound:mii-final	うん、みー…	응, 미~…	fix	sound
 sound:mii-final	みーっ！	미~!	fix	sound
 sound:mii-final	なあ、みーちゃん。	has:미짱	keep	sound
 sound:mii-final	自然的に出た笑みーーーー。	has:미소	keep	sound
-dict:freq-gloss	筧は小太刀に甘いな。	has:무르네	fix	pack
+dict:freq-gloss	槙は大山に甘いな。	has:무르네	fix	pack
 dict:freq-gloss	わしは甘くないぞ。	has:무르지 않아	fix	pack
 dict:freq-gloss	私が甘かった。	has:물렀다	fix	pack
 dict:freq-gloss	彼は甘いから、すぐ許す。	has:무르니까	fix	pack
@@ -95,7 +95,7 @@ dict:freq-gloss	俺も甘くなったものだ。	has:물러진	fix	pack
 dict:freq-gloss	彼は甘くなる。	has:물러진다	fix	pack
 dict:freq-gloss	「お前は甘い」と言った。	has:무르다」	fix	pack
 dict:freq-gloss	「お前は甘い」って言われた。	has:무르다」	fix	pack
-dict:freq-gloss	「筧は、小太刀に甘いな」	has:무르네	fix	pack
+dict:freq-gloss	「槙は、大山に甘いな」	has:무르네	fix	pack
 dict:freq-gloss	「私が甘かったんですよ」	has:물렀어요	fix	pack
 dict:freq-gloss	私は甘くないコーヒーが好きだ。	has:달지 않은 커피	keep	pack
 dict:freq-gloss	彼は甘すぎるケーキを食べた。	has:너무 단 케이크	keep	pack

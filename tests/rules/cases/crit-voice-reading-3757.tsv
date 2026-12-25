@@ -1,8 +1,8 @@
 # 규칙: GRM-3757, LEX-4713
 rule	input	expected	kind	layer
-cx:notice-words-1:132	「京太郎、京太郎……っ、また、来そう……っ、来る、来ちゃう……っ」	「교타로, 교타로……, 또, 올 것 같아……, 오는, 와버린다……」	fix	rewrites
+cx:notice-words-1:132	「健太郎、健太郎……っ、また、来そう……っ、来る、来ちゃう……っ」	「켄타로, 켄타로……, 또, 올 것 같아……, 오는, 와버린다……」	fix	rewrites
 cx:notice-words-1:132	支障を来す	지장을 초래한다	keep	rewrites
-cx:notice-words-1:134	京太郎さんに、あっさり留学しろって言われるのが」	교타로 씨에게, 간단히 유학하라고 말을 듣는 것이」	fix	rewrites
+cx:notice-words-1:134	健太郎さんに、あっさり留学しろって言われるのが」	켄타로 씨에게, 간단히 유학하라고 말을 듣는 것이」	fix	rewrites
 cx:notice-words-1:134	天才だと言われている。	천재라고들 하고 있다.	keep	rewrites
 cx:notice-words-1:135	と言われたくはない。	그런 말을 듣고 싶지는 않다.	fix	rewrites
 cx:notice-words-1:135	と言われた。	이렇게 말했다.	keep	rewrites

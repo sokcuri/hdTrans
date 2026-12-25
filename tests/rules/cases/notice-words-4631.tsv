@@ -91,7 +91,7 @@ cx:notice-words-1:60	王の家に行く。	왕의 집에 간다.	fix	rewrites
 cx:notice-words-1:60	子爵の家に婿入りする。	has:자작의 집에	fix	rewrites
 cx:notice-words-1:90	来月結婚すると言っていたのを思い出した。	has:결혼한다고 한 것을	fix	rewrites
 cx:notice-words-1:90	あれから、会長の言っていたことを考えていた。	has:회장이 말한 것을 생각하고	fix	rewrites
-cx:notice-words-1:90	御園が、お守りだと言っていたものだ。	미소노가, 부적이라고 말한 것이다.	fix	rewrites
+cx:notice-words-1:90	水野が、お守りだと言っていたものだ。	미즈노가, 부적이라고 말한 것이다.	fix	rewrites
 cx:notice-words-1:90	言っていることがわからない。	!rule:cx:notice-words-1:90	keep	rewrites
 dict:jisjk:138807	許可は必要とされていない。	허가는 필요하지 않다.	fix	defaults
 dict:jisjk:138807	署名が必要とされていない書類。	서명이 필요하지 않은 서류.	fix	defaults

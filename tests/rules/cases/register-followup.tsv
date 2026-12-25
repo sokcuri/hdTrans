@@ -89,7 +89,7 @@ dict:w:36100	「うちが近い」	「집이 가깝다」	keep	local
 dict:w:36100	「うちに帰ります」	「집에 돌아갑니다」	keep	local
 dict:w:36100	「うちの猫です」	「우리 고양이예요」	keep	local
 dict:w:36100	「ほら、うちの学園って夏祭りが有名じゃないですか」	「자, 우리 학원은 여름축제가 유명하잖아요」	keep	local
-dict:w:36100	「うちの千莉をそういう目で見ないで下さいよっ」	「우리 천리를 그런 눈으로 보지 말아 주세요」	keep	local
+dict:w:36100	「うちの恵子をそういう目で見ないで下さいよっ」	「우리 케이코를 그런 눈으로 보지 말아 주세요」	keep	local
 cx:know-unless:10	「行ってみないと分かりません」	「가 보지 않으면 몰라요」	fix	rewrites
 cx:know-unless:10	「聞いてみないと分かりません」	「물어 보지 않으면 몰라요」	fix	rewrites
 cx:know-unless:10	「行かないと分かりません」	「가지 않으면 몰라요」	fix	rewrites

@@ -1,7 +1,7 @@
 # 규칙: GRM-72
 rule	input	expected	kind	layer
 cx:darou-concessive:20	大変だろうけど 頑張ってね	has:힘들 테지만 힘내	fix	rewrites
-cx:darou-concessive:20	佳奈はそうだろうけど。	has:그럴 테지만.	fix	rewrites
+cx:darou-concessive:20	由佳はそうだろうけど。	has:그럴 테지만.	fix	rewrites
 cx:darou-concessive:20	追い抜いてったんでしょうけど	has:앞질러 갔겠지만	fix	rewrites
 cx:darou-concessive:30	まぁ……だからこそ夢なんだろうけど	has:꿈이겠지만	fix	rewrites
 cx:darou-concessive:30	その原因は、昨日のアレなんだろうけど……	has:그것이겠지만……	fix	rewrites
@@ -14,7 +14,7 @@ cx:darou-concessive:30	彼等としては不服でしょうけど。	has:불만�
 cx:darou-concessive:40	あなた方には靴しか見えないだろうが、あれには中身が入っている。	has:안 보일 테지만,	fix	rewrites
 cx:darou-concessive:40	池の中から言っても説得力はないだろうが、野生動物はむしろ神経質だ	has:설득력은 없을 테지만,	fix	rewrites
 cx:darou-concessive:20	それはそれで幸せなんでしょうけど……、でもね	has:행복한 것이겠지만……,	fix	rewrites
-cx:darou-concessive:11	一姫のことだから何か考えがあるんだろうけど、それは流石に危なくない？	has:생각이 있을 테지만,	fix	rewrites
+cx:darou-concessive:11	和子のことだから何か考えがあるんだろうけど、それは流石に危なくない？	has:생각이 있을 테지만,	fix	rewrites
 cx:darou-concessive:11	たぶん真面目な話をしようとしてるんだろうけど、何を言ってるかサッパリだよ	has:하려고 하고 있을 테지만,	fix	rewrites
 cx:darou-concessive:11	財務に精通してる人ばっかだから、いろいろ考える手立てがあるんだろうけど、俺たちは所詮素人だからなぁ……	has:수단이 있을 테지만,	fix	rewrites
 cx:darou-concessive:34	もっと本能的な衝動だったのでしょうけど……	has:충동이었을 테지만……	fix	rewrites
@@ -52,6 +52,6 @@ cx:darou-concessive:10	俺が触りやすいように、脱ごうとしている
 cx:darou-concessive:10	痛みを感じているんだろうけど……でも、それだけじゃない。	has:느끼고 있을 테지만……	fix	rewrites
 cx:darou-concessive:31	病気の影響なんだろうけど、線が細くて、触ったら壊れてしまいそうな感じ……	has:영향이겠지만, 선이	fix	rewrites
 cx:darou-concessive:20	うまくはやってるだろうが……何か連絡は？	has:있을 테지만……	fix	rewrites
-cx:darou-concessive:20	精鋭部隊を罠にはめ、性能テストを行ったんだろうが……唯一の生き残りがアラタ先生なのは偶然なのか……？	has:실시했을 테지만……	fix	rewrites
+cx:darou-concessive:20	精鋭部隊を罠にはめ、性能テストを行ったんだろうが……唯一の生き残りがカズヤ先生なのは偶然なのか……？	has:실시했을 테지만……	fix	rewrites
 cx:darou-concessive:20	美人だから今まで通用したんだろうが……	!rule:cx:darou-concessive:20	keep	rewrites
 cx:darou-concessive:40	それじゃ気合いはいンねーだろうがッッ！	!rule:cx:darou-concessive:40	keep	rewrites

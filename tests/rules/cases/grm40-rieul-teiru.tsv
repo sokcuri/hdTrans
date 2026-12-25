@@ -11,11 +11,11 @@ rewrite:past-sequence	小説のページを繰っていると、ドアがノッ�
 rewrite:past-sequence	歩いていると、校門の前に誰か立っていた。	has:있는데,	fix	rewrites
 rewrite:past-sequence	夢の空を眺めていると、架子が覗き込んできた。	has:있는데,	fix	rewrites
 rewrite:past-sequence	半年も両親の会話を聞いていると、言語もそれなりに理解できるようになってきた。	has:있으니,	keep	rewrites
-rewrite:past-sequence	衣更の笑顔を見ていると、なんだか、胸がドキドキしてきた。	has:있으니,	keep	rewrites
-rewrite:past-sequence	ケラケラと笑う小太刀を見ていると、何かが気に掛かった。	has:있으니,	keep	rewrites
+rewrite:past-sequence	美咲の笑顔を見ていると、なんだか、胸がドキドキしてきた。	has:있으니,	keep	rewrites
+rewrite:past-sequence	ケラケラと笑う長谷川を見ていると、何かが気に掛かった。	has:있으니,	keep	rewrites
 rewrite:past-sequence	でも、こうして絡み合っていると、彼女は十分に大人だった。	has:있으니,	keep	rewrites
 rewrite:past-sequence	荷物を片付けてしまうと、部屋を出た。	has:버리자,	fix	rewrites
-rewrite:past-sequence	そう言うと、朔夜は嬉しそうに微笑んだ。	has:말하자,	fix	rewrites
+rewrite:past-sequence	そう言うと、和也は嬉しそうに微笑んだ。	has:말하자,	fix	rewrites
 rewrite:past-sequence	エナはチョコレートを受けると、そのまま服のポケットにしまい込んだ。	has:받고는,	fix	rewrites
 rewrite:past-sequence	手を伸ばすと、それを掴んだ。	has:뻗자,	fix	rewrites
 rewrite:past-sequence	子供の頃は雨が降ると外で遊んだ。	has:오면	keep	rewrites
@@ -30,7 +30,7 @@ rewrite:past-sequence	少しすると、ページをめくる音が聞こえて�
 rewrite:past-sequence	霎時すると、彼は戻ってきた。	has:잠시 후,	fix	rewrites
 rewrite:past-sequence	頭を撫でると、彼女は嬉しそうに目を細めた。	has:쓰다듬자,	keep	rewrites
 rewrite:past-sequence	ドアを開けると、そこには誰もいなかった。	has:여니,	keep	rewrites
-rewrite:past-sequence	衣更の笑顔を見ていると、なんだか、胸がドキドキしてきた。	has:있으니,	keep	rewrites
+rewrite:past-sequence	美咲の笑顔を見ていると、なんだか、胸がドキドキしてきた。	has:있으니,	keep	rewrites
 rewrite:past-sequence	お茶をすすっていると、緊急記者会見が始まった。	has:있는데,	keep	rewrites
-rewrite:past-sequence	千莉は小さく笑うと、キッチンへと向かった。	has:웃고는,	keep	rewrites
+rewrite:past-sequence	由佳は小さく笑うと、キッチンへと向かった。	has:웃고는,	keep	rewrites
 rewrite:past-sequence	少し休むと、元気が出た。	has:조금 쉬니,	keep	rewrites

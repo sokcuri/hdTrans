@@ -20,9 +20,9 @@ cx:toha:15	この僕を、ここまで追い詰めるとはね。	has:몰아넣�
 cx:toha:15	まさか負けるとは思わなかった。	lacks:지다니	keep	rewrites
 cx:toha:20	それとは違う。	has:그것과는	fix	rewrites
 cx:toha:20	まぁ司令官とは長い仲だし？	has:사령관과는 긴	fix	rewrites
-cx:toha:20	「別に御園とはなんでもない」	has:미소노와는	fix	rewrites
+cx:toha:20	「別に水野とはなんでもない」	has:미즈노와는	fix	rewrites
 cx:toha:20	「それとこれとは話が別だなぁ」	has:이것과는	fix	rewrites
-cx:toha:20	小太刀の家とは左右対称の造りになっているはずだ。	has:집과는	fix	rewrites
+cx:toha:20	長谷川の家とは左右対称の造りになっているはずだ。	has:집과는	fix	rewrites
 cx:toha:20	兄貴は他の囚人とはなんか雰囲気が違うんすよね。	has:죄수와는	fix	rewrites
 cx:toha:20	これは危機管理組織とはまた別のものなのでしょうか？	has:조직과는	fix	rewrites
 cx:toha:20	部活メンバーには一般参加者とは別に罰ゲームが付くからね。	has:참가자와는	fix	rewrites
@@ -31,7 +31,7 @@ cx:toha:20	大森社長とは彼の別の姿であり、	has:사장이란	keep	r
 cx:toha:20	提督とは、艦隊を指揮する人だ。	lacks:제독이라니	keep	rewrites
 cx:toha:25	「で、その子とはどこまでいったんですか？」	has:아이와는	fix	rewrites
 cx:toha:25	その後七瀬未来とはどうなりました？	has:미래와는	fix	rewrites
-cx:toha:25	通信妨害が続いていて、アラタとは連絡が取れないでいる。	has:아라타와는	fix	rewrites
+cx:toha:25	通信妨害が続いていて、タクヤとは連絡が取れないでいる。	has:타쿠야와는	fix	rewrites
 cx:toha:25	合宿の間、ふたりとはいろいろありすぎた。	has:사람과는	fix	rewrites
 cx:toha:25	相方とはどなたですか!?	has:파트너란	keep	rewrites
 cx:toha:25	サメ好きのメイドとは一体何なのか	has:메이드란	keep	rewrites

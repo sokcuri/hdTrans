@@ -125,7 +125,7 @@ export async function publishRelease({ github, repo, ref, sha, packageDir, notes
     draft: false, prerelease: false, make_latest: String(makeLatest),
   })).data;
   if (published.tag_name !== tag || published.draft !== false || published.prerelease !== false) {
-    throw new Error('The release was not published as requested.');
+    throw new Error('The release was not published as configured.');
   }
   return true;
 }

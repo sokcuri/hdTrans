@@ -23,14 +23,14 @@ pack:verb-object-senses:814-102	杭を叩き込んで固定した。	has:박아 
 pack:verb-object-senses:814-101	パンチを叩き込む。	has:펀치를 꽂아 넣는다	fix	packs
 pack:verb-object-senses:814-101	ヒット確認と同時に続けて連続攻撃を叩き込むッ！	has:연속 공격을 꽂아 넣	fix	packs
 pack:verb-object-senses:814-101	と同時に、カウンターを叩き込む。	has:카운터를 꽂아 넣는다	fix	packs
-pack:verb-object-senses:814-101	頷いたコヨイは、そのまま打撃を叩き込んできた。	has:타격을 꽂아 넣어	fix	packs
+pack:verb-object-senses:814-101	頷いたミサキは、そのまま打撃を叩き込んできた。	has:타격을 꽂아 넣어	fix	packs
 pack:verb-object-senses:814-104	翻って大太刀の柄頭で大魔神の腹に叩き込む。	has:배에 꽂아 넣는다	fix	packs
 pack:verb-object-senses:814-103	ボールをゴールに叩き込んだ！	has:골에 꽂아 넣었다	fix	packs
 pack:verb-object-senses:814-105	奴を牢屋に叩き込め。	has:감옥에 처넣어라	fix	packs
 pack:verb-object-senses:814-101	新人に基本を叩き込む。	신인에게 기본을 주입한다.	keep	lookup
 pack:verb-object-senses:814-101	頭に叩き込んでおけ。	머리에 주입해 두어라.	keep	lookup
 pack:verb-object-senses:814-106	釘を壁に打ち込んだ。	has:못을 벽에 박았다	fix	packs
-pack:verb-object-senses:814-107	イスカは我を忘れたように斬撃を打ち込む。	has:참격을 꽂아 넣는다	fix	packs
+pack:verb-object-senses:814-107	ミサキは我を忘れたように斬撃を打ち込む。	has:참격을 꽂아 넣는다	fix	packs
 pack:verb-object-senses:814-107	次こそ、必殺の一撃を俺に打ち込むつもりなのだろう。	has:일격을 나에게 꽂아 넣을	fix	packs
 pack:verb-object-senses:814-107	罵るアールに、エルが打撃を打ち込む。	has:타격을 꽂아 넣는다	fix	packs
 pack:verb-object-senses:814-108	弾丸を打ち込んだ。	has:탄환을 박아 넣었다	fix	packs
@@ -125,7 +125,7 @@ pack:verb-object-senses:814-125	兄がかぶっていた。	has:쓰고 있었다
 pack:verb-object-senses:814-126	三発叩き込む。	has:세 발 꽂아 넣는다	fix	packs
 pack:verb-object-senses:814-127	拳を叩き込まれた。	has:주먹을 맞았다	fix	packs
 pack:verb-object-senses:814-127	腹にパンチを叩き込まれた。	has:펀치를 맞았다	fix	packs
-pack:verb-object-senses:814-128	桜庭の痛烈なアタックがこちらの陣地に叩き込まれる。	has:어택이 이쪽의 진지에 꽂힌다	fix	packs
+pack:verb-object-senses:814-128	松田の痛烈なアタックがこちらの陣地に叩き込まれる。	has:어택이 이쪽의 진지에 꽂힌다	fix	packs
 pack:verb-object-senses:814-130	牢に叩き込まれた。	has:감옥에 갇혔다	fix	packs
 pack:verb-object-senses:814-130	牢屋に叩き込まれて三年が過ぎた。	has:감옥에 갇혀	fix	packs
 pack:verb-object-senses:814-131	地獄に叩き込まれた。	has:지옥에 처박혔다	fix	packs

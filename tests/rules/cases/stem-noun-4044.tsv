@@ -3,7 +3,7 @@ rule	input	expected	kind	layer
 cx:stem-noun:10	正はその場から立ち上がると、文句一つ言わずに用具入れからモップを取り出す。	has:용구 넣기로부터	fix	rewrites
 cx:stem-noun:10	原島さんは今から掃除用具入れを整理して、自分のスペースを作るといいのです！	has:청소 용구 넣기를	fix	rewrites
 cx:stem-noun:10	明日明後日は、自分で最後の煮詰めをするように。わかった？	has:졸이기를	fix	rewrites
-cx:stem-noun:10	芹沢さんの態度には、照れや冗談の入る余地などない。	has:쑥스러워하기나	fix	rewrites
+cx:stem-noun:10	黒沢さんの態度には、照れや冗談の入る余地などない。	has:쑥스러워하기나	fix	rewrites
 cx:stem-noun:10	「慶ちゃん、待ち受けの写真、わたしにしてくれたんだ」	lacks:기다리고의	fix	rewrites
 cx:stem-noun:10	ステージの進行を妨げないよう、なるべく最小限で声かけをしていく。	has:말을 걸기를	fix	rewrites
 cx:stem-noun:10	父ちゃんの残してくれた本や 書きつけが いっぱいあって―	lacks:두고가	fix	rewrites

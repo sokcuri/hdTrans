@@ -113,7 +113,7 @@ dict:freq-lex	受け手に、当たっていると思わせるためのテクニ
 dict:freq-lex	猫が獲物をいたぶっている様子を思わせる。	has:모습을 연상시킨다	fix	lookup
 dict:freq-lex	臨時の折り返し設備の撤去作業が行われた。	lacks:반환점	keep	lookup
 dict:freq-lex	選挙戦の折り返し地点として、重要な意味を持つ。	has:선거전의 반환점	fix	lookup
-dict:freq-lex	せっかく筧くんのうちに招待してもらったのに。	has:군의 집에 초대	fix	lookup
+dict:freq-lex	せっかく槙くんのうちに招待してもらったのに。	has:군의 집에 초대	fix	lookup
 dict:freq-lex	ほとんど無意識のうちに、言葉となって出ていた。	lacks:집	keep	lookup
 dict:freq-lex	しぶとく押し返してはたき込んだ。	has:쳐내렸다	fix	lookup
 dict:freq-lex	新潟の米農家を訪ねた。	has:쌀농가	keep	lookup

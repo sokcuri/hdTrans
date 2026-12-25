@@ -49,7 +49,7 @@ dict:dialogue-senses:1	うぅ…翔太ちゃん、メールはやめてよ★	ha
 dict:dialogue-senses:1	やめてよ、私はJ-class Javelinよ。	has:그만해, 나는	fix	local
 dict:dialogue-senses:1	ああもう、じいちゃんやめてくれよ恥ずかしい！	has:그만해 주	fix	local
 dict:dialogue-senses:1	「いいです、やめて下さい」	has:그만해 주세요	fix	local
-dict:dialogue-senses:1	「やめて、佳奈」	has:그만해, 카나	fix	local
+dict:dialogue-senses:1	「やめて、由佳」	has:그만해, 유카	fix	local
 dict:dialogue-senses:1	けんかをやめて	싸움을 그만해	fix	local
 dict:dialogue-senses:1	提督、多摩をちゃん付けで呼ぶのはやめてほしいにゃ。	has:그만해 줬으면	fix	local
 dict:dialogue-senses:1	と笑い飛ばそうとしたがやめておくことにした。	has:그만두기로	keep	local

@@ -1,7 +1,7 @@
 # 규칙: LEX-4831
 rule	input	expected	kind	layer
 names:layer-rows	………………私はあの少女の言葉を思い出していた。	………………나는 그 소녀의 말을 떠올리고 있었다.	fix	names
-names:layer-rows	千莉も赤い目をしていた。	천리도 붉은 눈을 하고 있었다.	fix	names
+names:layer-rows	由佳も赤い目をしていた。	유카도 붉은 눈을 하고 있었다.	fix	names
 names:layer-rows	「スポーツゲームとか格闘ゲームだな」	「스포츠 게임이라든지 격투 게임이네」	fix	names
 names:layer-rows	それとも、内部調査が動いてることに気付いて、内通者が連絡を絶ったのだろうか？	아니면, 내부 조사가 움직이고 있는 일을 알아차려, 내통자가 연락을 끊은 걸까?	fix	names
 names:layer-rows	大斧は鉄平の頭の天辺と額の角に当る部分に、ばっくりとめり込んだ。	대도끼는 텟페이 머리 꼭대기와 이마의 모퉁이에 해당되는 부분에, 밧쿠리와 처박혔다.	fix	names
@@ -25,7 +25,7 @@ names:layer-rows	だが個人的な野次馬根性としては、彼女の研究
 names:layer-rows	「沙都子、こっちだよ！」	「사토코, 이쪽이야!」	keep	names
 names:layer-rows	梨花ちゃんは笑った。	리카짱은 웃었다.	keep	names
 names:layer-rows	「魅音、待って！」	「미온, 기다려!」	keep	names
-names:layer-rows	佳奈すけが突っ込んでくる。	카나스케가 돌진해 온다.	keep	names
+names:layer-rows	由佳すけが突っ込んでくる。	유카스케가 돌진해 온다.	keep	names
 names:layer-rows	開け 処女宮のトビラ。 バルゴ。	열고 처녀궁의 트비라. 바르고.	fix	names
 names:layer-rows	猫又 百鬼とは そんなに恐ろしい妖怪なのか？	늙은 고양이 백귀란 그렇게 무서운 요괴인가?	fix	names
 names:layer-rows	ﾎﾟｯﾎﾟさん｡	폽포 씨.	fix	names

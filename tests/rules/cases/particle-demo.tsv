@@ -1,7 +1,7 @@
 # 규칙: LEX-41
 rule	input	expected	kind	layer
 dict:jisjk:4344	「お世辞でも嬉しいよ……」	has:「빈말이라도 기뻐	fix	defaults
-dict:jisjk:4344	さて、ナナイさんに電話してアポでも取っておくか。	has:약속이라도 잡아	fix	defaults
+dict:jisjk:4344	さて、カオリさんに電話してアポでも取っておくか。	has:약속이라도 잡아	fix	defaults
 dict:jisjk:4344	「そこで本でも読んでてください」	has:책이라도 읽고	fix	defaults
 dict:jisjk:4344	まさか幻でも見てたのか？	has:환상이라도 보고	fix	defaults
 dict:jisjk:4344	「今度、物語でも書いてみれば？」	has:이야기라도 써	fix	defaults
@@ -24,7 +24,7 @@ cx:even-before-passive:30	王立学園の創立記念パーティーは、王都
 cx:even-before-passive:30	婚約破棄って、現実でも起きるような事なの？	has:현실에서도	fix	rewrites
 cx:even-before-passive:30	アッツ沖やキスカ作戦でも働きました。	has:작전에서도	fix	rewrites
 cx:even-before-passive:30	（ああそうか。この街でもそれを知ってるのは数人だけ……。	has:거리에서도	fix	rewrites
-cx:even-before-passive:30	セリカやフランの前でも、普通に振る舞ってみるといい。	has:앞에서도	fix	rewrites
+cx:even-before-passive:30	ユリカやフランの前でも、普通に振る舞ってみるといい。	has:앞에서도	fix	rewrites
 cx:even-before-passive:30	温泉地でも錆（さ）びないように木製だった。	has:온천지에서도	fix	rewrites
 cx:even-before-passive:30	「フム……今度、ウチでも試してみようか」	has:우리에서도	fix	rewrites
 cx:even-before-passive:30	ここでもいい？	lacks:여기라도	keep	rewrites

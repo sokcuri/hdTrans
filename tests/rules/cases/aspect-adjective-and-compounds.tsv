@@ -1,7 +1,7 @@
 # 규칙: GRM-21
 rule	input	expected	kind	layer
 rewrite:simple-aspect	「飯を作ってたとこなんだ。腹減ってるだろうと思ってな」	「밥을 만들고 있던 참이야. 배고플 것이라고 생각해서 말이야」	fix	rewrites
-rewrite:simple-aspect	「アラタもお腹が空いているのか？」	「아라타도 배가 고픈 건가?」	fix	rewrites
+rewrite:simple-aspect	「タクヤもお腹が空いているのか？」	「타쿠야도 배가 고픈 건가?」	fix	rewrites
 rewrite:simple-aspect	腹が減ってたところだ。	배가 고팠던 참이다.	fix	rewrites
 rewrite:simple-aspect	ちょうど腹が減ってたところなんだ。	마침 배가 고팠던 참이다.	fix	rewrites
 rewrite:simple-aspect	腹が減っている。	배가 고프다.	fix	rewrites

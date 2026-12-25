@@ -16,7 +16,7 @@ normalize:fused-adjective	なんか、すげえことをいろいろ聞かされ
 normalize:fused-adjective	俺すげーことに気がついたんだけど	has:대단한	fix	normalize
 normalize:fused-adjective	「おっせーよっ！！」	has:늦어	fix	normalize
 normalize:fused-adjective	やっべーだろ、おい、みんなこっちだ	has:위험하	fix	normalize
-normalize:fused-adjective	「あっれー、千莉もいたんだ？」	lacks:거칠	keep	normalize
+normalize:fused-adjective	「あっれー、由佳もいたんだ？」	lacks:거칠	keep	normalize
 normalize:fused-adjective	うわっ、足きっれー	lacks:싫	keep	normalize
 normalize:fused-adjective	するでー	lacks:예리	keep	normalize
 normalize:fused-adjective	もういいから、入ってきてぇ！	lacks:싶	keep	normalize
@@ -129,7 +129,7 @@ normalize:slurred-spelling	「おう、そん時はたくさん買ってって�
 normalize:slurred-spelling	「んじゃ、そん時はよろしくな」	has:그 때는	fix	normalize
 normalize:slurred-spelling	あん子は肯づいてみせた。	has:그 아이는	fix	normalize
 normalize:slurred-spelling	「…そーすっとアレかな。	has:그렇다면	fix	normalize
-normalize:slurred-spelling	「そうすっと、多岐川は、さっき写真を買ってたってことね」	has:그렇다면	fix	normalize
+normalize:slurred-spelling	「そうすっと、長谷川は、さっき写真を買ってたってことね」	has:그렇다면	fix	normalize
 normalize:slurred-spelling	「へへ、そうこなくっちゃな」	has:그래야지	fix	normalize
 normalize:slurred-spelling	そう来なくっちゃなぁ、抜錨だっ！	has:그래야지	keep	normalize
 normalize:slurred-spelling	そうこなくっちゃ♪	has:그래야지	fix	normalize

@@ -9,13 +9,15 @@
 | `unit.<묶음>` | 단위 테스트 `hdtrans_tests`를 `tests/unit/shards.txt`의 묶음별로 나눠 병렬 실행 ([아래](#단위-테스트)) |
 | `unit.shards` | 모든 단위 테스트가 한 묶음에 들고, 묶음의 항목마다 테스트가 있는지 확인 |
 | `tools.selfbase` | `tools/snapshot.sh`와 `compare.sh`를 작은 사전으로 두 번 실행해 결과가 같은지 확인 (Unix) |
-| `dicts.ids` | `dicts/`의 열 파일마다 키가 다른 두 행이 같은 `id`를 갖지 않는지 확인. 다른 표기를 모은 `words-variants.tsv`는 제외 (Unix) |
+| `dicts.ids` | `dicts/`와 내장 표에서 id 하나가 행 하나만 가리키고 같은 행이 두 번 없는지 확인 (`tools/row-ids.py --check`, [아래](#행-id와-겹친-행-row-idspy), Unix, Python 3) |
 | `dicts.nn-rows` | `base`, `words` 층의 명사 행 가운데 맨 명사로 읽지 않는 꼴(조사로 끝나는 구, 부사로 옮기는 행)에 문법 코드 `Nn`이 있거나 `tools/nn-allowance.tsv`에 올라 있는지, 허용 목록에 필요 없거나 두 번 적힌 줄이 없는지 확인 (`tools/nn-rows.py --check`, Unix, Python 3) |
 | `dicts.classes` | `src/core`가 부르는 낱말 부류마다 `classes.tsv`에 설명 줄과 행이 있고, 표의 부류마다 부르는 코드가 있는지 확인 |
 | `tools.<이름>` | `tools/`의 Python 작업 도구의 `--self-test`, `tools/pick.sh`와 `tools/check-fix.sh`를 작은 저장소에서 돌리는 `tests/pick.sh`, `tests/check-fix.sh` (Unix, Python 3) |
 | `examples` | `examples/` 번역 확인. `HDTRANS_DICTS`가 없으면 건너뜀 |
 | `rules.critical` | 뜻이 뒤집히는 오역의 사례 `tests/rules/critical/<갈래>.tsv`. 한 행도 실패하지 않아야 하고 `current` 행을 받지 않음 ([번역 규칙 MNG](../spec/meaning.md)) |
 | `rules.cases.themes` | `tests/rules/cases/<주제>.tsv`의 규칙 사례를 `dicts/`로 번역해 확인 ([아래](#규칙-사례-testsrulescases)) |
+| `rules.expectations` | 규칙 사례의 `fix`, `keep` 행이 일본어 글자, 사전 코드(`&AB@`), 겹친 공백, 빈 글을 기대하지 않는지 확인 ([아래](#규칙-사례-testsrulescases)) |
+| `spec.ids` | `spec/`의 규칙 id마다 절이 하나이고 규칙 사례의 `# 규칙:` 줄이 있는 id만 적는지 확인 (`tools/spec-ids.py --check`, Unix, Python 3) |
 | `rules.cases.speech-<단계>` | `tests/rules/speech-soft/`, `speech-strict/`의 사례를 그 말투 단계로 확인 |
 | `rules.cases.documents` | `tests/rules/documents/`의 입력을 하나씩 문서로 번역해 확인. 줄은 입력과 기대값에 `\n`으로 씀 |
 | `rules.drops` | 규칙 사례와 `tests/rules/drops/`의 입력에서 낱말이 번역에서 사라지지 않는지 확인 ([아래](#낱말-빠짐-dropspy)). `tools.drops`는 도구 자체 시험 |
@@ -80,6 +82,24 @@ tools/rule-cases.sh build/mac/hdtrans dicts tests/rules/cases/<주제>.tsv --acc
 ```
 
 규칙을 고칠 때는 `fix` 행과 `keep` 행을 하나 이상씩 더하고, 커밋 전에 표 전체와 `examples/`를 돌립니다.
+
+`tools/case-expect.py --check`(ctest `rules.expectations`)는 `fix`, `keep` 행의 번역 전체와 `has:` 글에 가나, 한자, 사전
+코드(`&AB@`, `%E3@`), 입력에 없는 겹친 공백이 있거나 기대값이 비어 있으면 실패합니다. 문장의 다른 자리가 틀리게 번역되면
+번역 전체를 적지 말고 고친 부분만 `has:`, `lacks:`로 적습니다. 글자가 그대로 남는 것이 맞는 행은
+`tools/case-expect-allowance.tsv`에 `파일<TAB>입력<TAB>이유`로 올리고, 입력 `*`는 그 파일의 모든 행입니다.
+
+## 행 id와 겹친 행 (row-ids.py)
+
+`tools/row-ids.py --check`(ctest `dicts.ids`)는 다음을 실패로 봅니다.
+
+- 한 id가 두 행을 가리킴. id 공간은 열 파일의 행(`jisjk:`, `w:`, `s:`, `names.` 등), 팩 행, `kana-equivalents.tsv`의
+  행(`kanaeq:`), 구문 표의 행(`cx:가족:prio`)으로 나뉘고, 공간끼리는 같은 id를 써도 됩니다. `words-variants.tsv`의 행은 원래
+  단어의 id를 그대로 씁니다.
+- 한 계층에 엔진이 읽는 칸이 모두 같은 행이 둘 있음(id, 설명, 출처만 다름). `base.tsv`의 행을 다른 `base` 파일이 다시 적은
+  것은 그 키의 다른 뜻을 가리는 행이라 해당하지 않습니다. 내장 표는 한 표에 같은 줄이 둘이면 실패합니다.
+- 가나 표기 하나가 `kana` 계층의 두 파일에 있음.
+
+한 id가 두 행을 가리키는 것이 맞으면 `tools/row-ids-allowance.tsv`에 `id<TAB>행 수<TAB>이유`로 올립니다.
 
 ## 구문 변형 (tests/variants/)
 

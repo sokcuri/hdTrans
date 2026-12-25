@@ -1,6 +1,6 @@
 # 규칙: GRM-170
 rule	input	expected	kind	layer
-cx:lc2e-toitta:5	射撃はセリカよりマシという程度……といったところか	has:정도……인가	fix	rewrites
+cx:lc2e-toitta:5	射撃はユリカよりマシという程度……といったところか	has:정도……인가	fix	rewrites
 cx:lc2e-toitta:5	その辺は流石魔女といったところか。	!rule:cx:lc2e-toitta:5	keep	rewrites
 cx:lc2e-toitta:5	さすがといったところか。	!rule:cx:lc2e-toitta:5	keep	rewrites
 cx:lc2e-toitta:10	二十人といったところか。	has:20명 정도인가.	fix	rewrites

@@ -33,7 +33,7 @@ cx:nan-copula-pause:10	好き……なんでしょう	lacks:무엇	keep	rewrites
 cx:nan-copula-pause:20	彼が犯人――なんでしょうか	lacks:무엇	keep	rewrites
 cx:nan-copula-pause:10	先生……なんでしょう？	lacks:무엇	keep	rewrites
 cx:nan-copula-pause:20	あなた……なんでしょうか	lacks:무엇	keep	rewrites
-compose:stutter-spoken	「何でも謙遜すりゃいいってもんじゃない。お前が一番なんだ、玉藻」	lacks:게 게	keep	compose
+compose:stutter-spoken	「何でも謙遜すりゃいいってもんじゃない。お前が一番なんだ、美咲」	lacks:게 게	keep	compose
 cx:nan-copula-pause:10	そう……なんでしょうね	lacks:무엇	keep	rewrites
 cx:nan-copula-pause:10	そう……なんでしょうけど	lacks:무엇	keep	rewrites
 cx:nan-copula-pause:10	好き……なんでしょう、たぶん	lacks:무엇	keep	rewrites

@@ -2,7 +2,7 @@
 rule	input	expected	kind	layer
 cx:cue-sense:105	彼女の首筋をなめる。	그녀의 목덜미를 핥는다.	fix	rewrites
 cx:cue-sense:105	なんで……胸なめる、の……？	왜……가슴 핥는 거야……?	fix	rewrites
-cx:cue-sense:105	芹沢さんが飴をなめる。	세리자와 씨가 사탕을 핥는다.	fix	rewrites
+cx:cue-sense:105	黒沢さんが飴をなめる。	쿠로사와 씨가 사탕을 핥는다.	fix	rewrites
 cx:cue-sense:105	ペニスをなめて、気持ちよくする。	페니스를 핥고, 기분 좋게 한다.	fix	rewrites
 cx:cue-sense:105	乳首をなめられて声が出る。	유두를 핥여 목소리가 나온다.	fix	rewrites
 rewrite:passive	犬に舐められた。	개에게 핥였다.	fix	rewrites

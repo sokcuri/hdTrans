@@ -10,7 +10,7 @@ G90	その頃を越える	has:그 무렵을	fix	global-stem
 G90	その戦で取る	has:그 싸움에서	fix	global-stem
 G90	その軒を取る	has:그 처마를	fix	global-stem
 G90	自分たちの目で確認してください	자신들의 눈으로 확인해 주세요	keep	global-stem
-G90	その背を目で追いながら、小太刀が口を開く。	has:그 등을 눈으로 쫓으면서	keep	global-stem
+G90	その背を目で追いながら、長谷川が口を開く。	has:그 등을 눈으로 쫓으면서	keep	global-stem
 G90	そんな目で見るな。	그런 눈으로 보지 마.	keep	global-stem
 G90	兄３人が戦死しー ４人目が助け出される	has:4번째가	keep	global-stem
 G90	そういえば三人は倒したな。四人目で力尽きちまったが……	has:네 번째에	keep	global-stem
