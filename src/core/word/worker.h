@@ -243,6 +243,10 @@ public:
     // start of an ending is not read; its stem ends at stemEnd.
     enum class LineCut : uint8_t { Word, Verb, ParticleVerb, Ending };
     bool CutsLineWord(std::size_t start, std::size_t end, LineCut cut, std::size_t stemEnd = 0) const;
+    // Whether the stem of a verb, from byte start to stemEnd, is the と of a quotation that ends a line before a break
+    // of joined lines (違いますよと / こういう話: no 溶こう), not one before a form of する (と / して) or before a っ
+    // (対策をと / っています: 取って).
+    bool QuotationStem(std::size_t start, std::size_t stemEnd) const;
     // The bytes of the word that the line after a break of joined lines starts with, read alone, where text starts
     // at that break; 0 elsewhere, and with content for a word that is no BreakWord::content. A validity rule rejects
     // no ending before the break for a text no longer than that word (燃えていると / この: と before こ; 面白くて /
