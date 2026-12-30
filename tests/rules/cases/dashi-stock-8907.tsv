@@ -1,0 +1,26 @@
+# 규칙: LEX-8907
+rule	input	expected	kind	layer
+cx:noun-dashi:10	でも 白だしだけでしたよね？	has:시로다시 뿐	fix	rewrites
+cx:noun-dashi:10	この白だしを入れる。	이 시로다시를 넣는다.	fix	rewrites
+cx:noun-dashi:10	白だしで煮る。	시로다시로 익힌다.	fix	rewrites
+cx:noun-dashi:12	今は買いだしの途中です。	지금은 장보기의 도중입니다.	fix	rewrites
+cx:noun-dashi:12	問題なく買いだしは続けられる	has:장보기는	fix	rewrites
+cx:noun-dashi:15	おだしは大丈夫ですか？	국물은 괜찮습니까?	fix	rewrites
+cx:noun-dashi:15	これを おだしで炊いていきます。	has:국물로	fix	rewrites
+cx:noun-dashi:15	京都のおだしについて。	교토의 국물에 대해.	fix	rewrites
+cx:noun-dashi:20	昆布だしを利かせた生地	has:다시마 국물을	fix	rewrites
+cx:noun-dashi:20	昆布だしに、薄口しょうゆ	has:다시마 국물에	fix	rewrites
+cx:noun-dashi:20	濃いめのしょうゆだしが冷え切った体を温めます。	has:간장 국물이	fix	rewrites
+cx:noun-dashi:20	鯛だしの味噌汁	has:도미 국물의	fix	rewrites
+cx:noun-dashi:20	関西風だしを使う。	has:국물을	fix	rewrites
+cx:noun-dashi:30	特製だしで楽しんでもらうため。	has:특제 국물로	fix	rewrites
+cx:noun-dashi:30	和風だしで煮る。	일본식 국물로 익힌다.	fix	rewrites
+cx:noun-dashi:10	壁が白だし、床も白だ。	벽이 흰색이고, 바닥도 흰색이다.	keep	rewrites
+cx:noun-dashi:12	この株は買いだし、あれもだ。	has:구매이고	keep	rewrites
+cx:noun-dashi:15	おだしを取る。	국물을 낸다.	keep	rewrites
+cx:noun-dashi:20	これが昆布だし、あれがわかめだ。	lacks:국물	keep	rewrites
+cx:noun-dashi:20	明日は雨だし、家にいよう。	내일은 비이고, 집에 있자.	keep	rewrites
+cx:noun-dashi:20	これは水だし、冷たいし。	이것은 물이고, 차갑고.	keep	rewrites
+cx:noun-dashi:20	書きだしが良い。	서두가 좋다.	keep	rewrites
+cx:noun-dashi:30	まだ若い鶏だし、卵は産まない。	lacks:국물	keep	rewrites
+cx:noun-dashi:30	好きなのは野菜だし、肉は食べない。	lacks:국물	keep	rewrites

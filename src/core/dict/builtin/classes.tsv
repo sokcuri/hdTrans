@@ -57,6 +57,9 @@
 //= noun.celestial	Bodies in the sky that come out by themselves (月, 太陽, 星): one with no particle before 出る is its subject, so 出ますね observes, 나오네요, not a promise (月出ますね 달 나오네요; spec SPC-5).
 //= noun.weather-come	Weather that comes or falls (雨, 雪, 嵐, 台風): its だって before an act is the condition the act holds through, (이)가 와도 (雨だって行く 비가 와도 간다; spec GRM-3923).
 //= noun.time-ni	Times of day, week and year that take 에 in Korean (夜, 朝, 週末, 冬): its だって before a predicate is 에도 (夜だって働く 밤에도 일한다; spec GRM-3923).
+//= noun.recovered-from	Injuries, illnesses and faults: 明け after one is the time right after getting over it, 회복 직후 (ケガ明け 부상 회복 직후) (spec LEX-8906).
+//= noun.stock-kind	Nouns that name a kind of soup stock before だし: before で, と or a mark their だし is the stock 국물 too (和風だしで 일본식 국물로), not the copula and し (雨だしで; spec LEX-8907).
+//= noun.comes-in-cooking	Nouns of what food gains as it cooks: their ついてくる is 생기다 (とろみがついてきた 걸쭉함이 생겼다), not 따라오다 (spec LEX-8909).
 //= verb.warning-act	Stems of acts one threatens or announces before a line-final よ (怒る, 殴る, 撃つ, 燃やす): their dictionary form with よ is a warning aimed at the listener, -ㄹ 거야 (怒るよ 화낼 거야; spec GRM-3940).
 //= verb.announce-move	Stems of the speaker's own move announced to the listener before a line-final よ (帰る, 戻る, 寝る, 行く): -ㄹ게 (先に帰るよ 먼저 돌아갈게, もう寝るよ 이제 잘게; spec GRM-3940).
 //= ending.voice-shimau	What follows the られ of an ichidan verb when しまう comes next (てしまう, ちゃう, ちまった): the passive of what befell someone, not the potential (食べられちゃった 먹혀 버렸다; spec GRM-3939).
@@ -12395,6 +12398,7 @@ word.kana-before-word	みな
 word.kana-before-word	ねんど
 word.kana-before-word	ぱんつ
 word.kana-before-word	あやとり
+word.kana-before-word	がん
 word.adnominal-before-noun	この
 word.adnominal-before-noun	その
 word.adnominal-before-noun	あの
@@ -18303,3 +18307,72 @@ segment.reply-opener	ほら
 segment.reply-opener	おい
 segment.reply-opener	ごめん
 segment.reply-opener	ありがとう
+noun.stock-kind	和風
+noun.stock-kind	洋風
+noun.stock-kind	特製
+noun.stock-kind	自家製
+noun.stock-kind	合わせ
+noun.stock-kind	昆布
+noun.stock-kind	カツオ
+noun.stock-kind	かつお
+noun.stock-kind	鰹
+noun.stock-kind	煮干し
+noun.stock-kind	煮干
+noun.stock-kind	お
+noun.stock-kind	いりこ
+noun.stock-kind	さば
+noun.stock-kind	しじみ
+noun.stock-kind	あさり
+noun.stock-kind	はまぐり
+noun.stock-kind	とり
+noun.stock-kind	鶏がら
+noun.stock-kind	鶏ガラ
+noun.stock-kind	がら
+noun.stock-kind	ガラ
+noun.stock-kind	すっぽん
+noun.stock-kind	あご
+noun.stock-kind	アゴ
+noun.stock-kind	鶏
+noun.stock-kind	魚介
+noun.stock-kind	豚骨
+noun.stock-kind	海老
+noun.stock-kind	エビ
+noun.stock-kind	しいたけ
+noun.stock-kind	椎茸
+noun.stock-kind	野菜
+noun.stock-kind	しょう油
+noun.stock-kind	しょうゆ
+noun.stock-kind	醤油
+noun.stock-kind	八方
+noun.stock-kind	ダブル
+noun.stock-kind	濃厚
+noun.stock-kind	顆粒
+noun.stock-kind	粉末
+noun.stock-kind	液体
+noun.stock-kind	市販
+noun.stock-kind	無添加
+noun.stock-kind	天然
+noun.stock-kind	秘伝
+noun.stock-kind	京風
+noun.stock-kind	関西風
+noun.stock-kind	関東風
+noun.stock-kind	飛び魚
+noun.stock-kind	海鮮
+noun.comes-in-cooking	色
+noun.comes-in-cooking	とろみ
+noun.comes-in-cooking	焼き色
+noun.comes-in-cooking	焼色
+noun.comes-in-cooking	焼き目
+noun.comes-in-cooking	焦げ目
+noun.comes-in-cooking	照り
+noun.comes-in-cooking	粘り
+noun.comes-in-cooking	香り
+noun.recovered-from	ケガ
+noun.recovered-from	けが
+noun.recovered-from	怪我
+noun.recovered-from	故障
+noun.recovered-from	病気
+noun.recovered-from	風邪
+noun.recovered-from	インフルエンザ
+noun.recovered-from	インフル
+noun.recovered-from	骨折

@@ -1,0 +1,122 @@
+# 규칙: LEX-8900, LEX-8901
+rule	input	expected	kind	layer
+dict:crit-compounds	うなぎの焼き色がつくまで焼く。	has:노릇한 색	fix	lookup
+dict:crit-compounds	皮目に焼き色をつけます。	껍질 쪽에 노릇한 색을 냅니다.	fix	lookup
+sense:つく	焼き色がついたら裏返す。	노릇한 색이 나면 뒤집는다.	fix	senses
+dict:crit-compounds	「もつ煮込み定食のもつ抜きにするわ！」	「곱창 조림 정식의 곱창 빼기로 할게!」	fix	lookup
+dict:crit-compounds	せっかくなので人気のもつ煮込みを	has:곱창 조림을	fix	lookup
+dict:crit-compounds	塩もつ鍋を出して	has:곱창전골	fix	lookup
+dict:crit-compounds	卵かけご飯を食べる。	날달걀밥을 먹는다.	fix	lookup
+dict:crit-compounds	らーめんをすする。	라면을 훌쩍거린다.	fix	lookup
+dict:crit-compounds	鶏もも肉を焼く。	닭다리살을 굽는다.	fix	lookup
+dict:crit-compounds	具材には牛もも肉に滑らかな蒸し卵	has:소 허벅지살에	fix	lookup
+dict:crit-compounds	豚バラ肉を炒める。	삼겹살을 볶는다.	fix	lookup
+dict:crit-compounds	はかた地どりの もも肉。	하카타 토종닭의 허벅지살.	fix	lookup
+dict:crit-compounds	豆腐を下茹でする。	두부를 초벌로 삶는다.	fix	lookup
+dict:crit-compounds	下茹でした大根	초벌로 삶은 무	fix	lookup
+dict:crit-compounds	大根を下ゆでしておく。	무를 초벌로 삶아 둔다.	fix	lookup
+dict:crit-compounds	さっと湯通しします。	휙 데칩니다.	fix	lookup
+dict:crit-compounds	湯通ししたタコ	데친 문어	fix	lookup
+dict:crit-compounds	少ない油で調理できるという揚げ焼きにも注意が必要	has:튀김구이에도	fix	lookup
+dict:crit-compounds	多めの油で揚げ焼きします。	has:튀기듯 굽습니다	fix	lookup
+dict:crit-compounds	みんなで芋煮を食べた。	모두 토란국을 먹었다.	fix	lookup
+dict:crit-compounds	冬に食べたい作り置き料理	has:미리 만들어 둔 요리	fix	lookup
+dict:crit-compounds	おかずを作り置いてくれた。	반찬을 미리 만들어 두어 주었다.	fix	lookup
+dict:crit-compounds	ケンカも恩も１０倍返し。	has:10배로 갚기	fix	lookup
+dict:crit-compounds	３倍返しされた。	3배로 되돌려받았다.	fix	lookup
+dict:crit-compounds	明日もすっきり冬晴れというのが	has:맑은 겨울 날씨	fix	lookup
+dict:crit-compounds	空は冬晴れて気持ちいい。	하늘은 맑게 개어 기분 좋다.	fix	lookup
+dict:crit-compounds	妙な胸騒ぎがする。	이상한 불길한 예감이 든다.	fix	lookup
+dict:crit-compounds	胸騒ぎがおさまらない。	불길한 예감이 안정되지 않는다.	fix	lookup
+dict:crit-compounds	覗き見しているつもりはない。	훔쳐보고 있을 생각은 없다.	fix	lookup
+dict:crit-compounds	虚無の闇を覗き見る。	허무의 어둠을 들여다본다.	fix	lookup
+dict:crit-compounds	傷を覗き見されたことは	상처를 들여다보였던 것은	fix	lookup
+dict:crit-compounds	動物を刺激しないで こっそりのぞき見。	has:몰래 훔쳐보기	fix	lookup
+dict:crit-compounds	子ヤギが生まれました。	새끼 염소가 태어났습니다.	fix	lookup
+dict:crit-compounds	迷子の子ゾウ	미아의 새끼 코끼리	fix	lookup
+dict:crit-compounds	巻き爪が痛い。	내향성 발톱이 아프다.	fix	lookup
+dict:crit-compounds	癒し手を探す。	치유사를 찾는다.	fix	lookup
+dict:crit-compounds	来園者が増えています。	방문객이 늘어나고 있습니다.	fix	lookup
+dict:w:48145	来院した患者	내원한 환자	fix	lookup
+dict:w:48145	予約せずに車で突然来院。	has:갑자기 내원	fix	lookup
+dict:w:48146	ご来館の皆様へ	방문하신 여러분에게	fix	lookup
+dict:w:48147	去年も来校しました。	작년도 학교 방문했습니다.	fix	lookup
+dict:w:48152	来秋に公開される。	내년 가을에 공개된다.	fix	lookup
+dict:crit-compounds	隣駅まで歩く。	옆 역까지 걷는다.	fix	lookup
+dict:crit-compounds	隣駅で降りる。	옆 역에서 내린다.	fix	lookup
+dict:crit-compounds	突き指しました。	손가락을 삐었습니다.	fix	lookup
+dict:crit-compounds	左前方に敵がいる。	왼쪽 앞에 적이 있다.	fix	lookup
+dict:crit-compounds	左前方で爆発した。	왼쪽 앞에서 폭발했다.	fix	lookup
+dict:crit-compounds	右前方向に進め。	오른쪽 앞 방향으로 나아가라.	fix	lookup
+dict:crit-compounds	史上最高齢で優勝した。	사상 최고령으로 우승했다.	fix	lookup
+dict:crit-compounds	陸曹長が来た。	육조장이 왔다.	fix	lookup
+dict:crit-compounds	海佐が来た。	해좌가 왔다.	fix	lookup
+dict:crit-compounds	公開手配されました。	공개 수배되었습니다.	fix	lookup
+dict:crit-compounds	手配写真に似ている。	수배 사진을 닮아 있다.	fix	lookup
+dict:crit-compounds	人魚姫の物語	인어공주의 이야기	fix	lookup
+dict:crit-compounds	腸内環境を整える。	장내 환경을 정돈한다.	fix	lookup
+dict:crit-compounds	同じ日本人として	같은 일본인으로서	fix	lookup
+dict:crit-compounds	同じ日本当に驚いた。	같은 날 정말로 놀랐다.	fix	lookup
+dict:crit-compounds	置き配を頼む。	문 앞 배송을 부탁한다.	fix	lookup
+dict:crit-compounds	置き配達をお願いします。	문 앞 배송을 부탁드립니다.	fix	lookup
+dict:crit-compounds	子宮頸がんの検査	자궁경부암의 검사	fix	lookup
+dict:crit-compounds	抗がん剤治療を受ける。	항암 치료를 받는다.	fix	lookup
+sense:まずい	この鶏もも肉はまずい。	이 닭다리살은 맛이 없다.	fix	senses
+dict:crit-compounds	肉がまずい。	고기가 맛이 없다.	keep	lookup
+dict:crit-compounds	お湯を通して温める。	뜨거운 물을 통해 데운다.	keep	lookup
+dict:crit-compounds	話し合いで決める。	대화로 결정한다.	keep	lookup
+dict:crit-compounds	本を貸し出した。	책을 대출했다.	keep	lookup
+dict:crit-compounds	駅前で待つ。	역 앞에서 기다린다.	keep	lookup
+dict:crit-compounds	前方に敵がいる。	전방으로 적이 있다.	keep	lookup
+dict:crit-compounds	日本人として	일본인으로서	keep	lookup
+dict:crit-compounds	中を覗いて見た。	안을 들여다 보았다.	keep	lookup
+dict:crit-compounds	倍にして返す。	두 배로 갚는다.	keep	lookup
+dict:crit-compounds	隣駅前で待つ。	has:역 앞에서	keep	lookup
+dict:crit-compounds	店側で用意する。	has:측에서	keep	lookup
+dict:w:48145	将来院長になる。	장래 원장이 된다.	keep	lookup
+dict:w:48144	来て園に入る。	와 원에 들어간다.	keep	lookup
+dict:w:48149	未来館に行く。	미래관에 간다.	keep	lookup
+dict:w:48150	以来韓国に住む。	이래 한국에 산다.	keep	lookup
+dict:jisjk:92322	車の前方が当たった。	차의 전방이 맞았다.	fix	lookup
+dict:jisjk:92322	この部屋が控室に当たる。	이 방이 대기실에 해당된다.	keep	lookup
+dict:jisjk:92322	京都は昔の都に当たる。	교토는 옛 도에 해당된다.	keep	lookup
+dict:kanaeq:48910	がんは人生を変えます。	암은 인생을 바꿉니다.	fix	lookup
+dict:kanaeq:48910	血液のがんで闘病を続けていた	has:혈액의 암으로	fix	lookup
+dict:kanaeq:48910	数か月でがんが小さくなりました。	수개월에 암이 작아졌습니다.	fix	lookup
+dict:kanaeq:48910	薬でがんの進行を抑える。	약으로 암 진행을 억제한다.	fix	lookup
+dict:kanaeq:48910	多くのがんを完治できる	has:많은 암을	fix	lookup
+dict:kanaeq:48910	がんになって以降 全国を飛び回る	has:암이 된 이후	fix	lookup
+dict:kanaeq:48910	２人に１人が、がんにかかる。	has:암에 걸린다	fix	lookup
+dict:kanaeq:48910	国王はがんです。	국왕은 암입니다.	fix	lookup
+dict:kanaeq:48910	そして、ＡＩはがんを治せるかも	has:암을 고칠	fix	lookup
+dict:kanaeq:48910	形質細胞ががん化して異常に増える	has:암화	fix	lookup
+dict:crit-compounds	最後にがん教育について触れたい	has:암 교육에	fix	lookup
+dict:crit-compounds	「全国がん登録」が始まりました。	has:전국 암 등록	fix	lookup
+dict:crit-compounds	医師やがん経験者を招く。	의사나 암 경험자를 부른다.	fix	lookup
+dict:crit-compounds	がん死亡率が下がる。	암 사망률이 내려간다.	fix	lookup
+dict:crit-compounds	がんかどうかは診断できない。	암인지 아닌지는 진단할 수 없다.	fix	lookup
+dict:kanaeq:48900	この色みは狭山茶だけ	has:이 색감은	fix	lookup
+dict:kanaeq:48901	鶏ももを漬ける。	닭다리살을 담근다.	fix	lookup
+dict:kanaeq:48906	牛ももが柔らかい。	소 허벅지살이 부드럽다.	fix	lookup
+dict:kanaeq:48911	見だしを読む。	제목을 읽는다.	fix	lookup
+dict:kanaeq:48912	炊きだしが始まる。	식사 공급이 시작된다.	fix	lookup
+dict:kanaeq:48913	がん固な人だ。	완고한 사람이다.	fix	lookup
+dict:kanaeq:48914	がん丈な箱。	튼튼한 상자.	fix	lookup
+dict:w:48142	卵、がんもなど	has:간모도키	fix	lookup
+dict:crit-compounds	がんもを煮る。	간모도키를 익힌다.	fix	lookup
+dict:crit-compounds	がんを飛ばされた。	노려봐졌다.	fix	lookup
+dict:crit-compounds	がん無視された。	철저히 무시당했다.	fix	lookup
+dict:crit-compounds	がん泣きした。	엉엉 울었다.	fix	lookup
+dict:kanaeq:48910	がんがんやろう。	땅땅 하자.	keep	lookup
+dict:kanaeq:48910	がんばって！	힘내!	keep	lookup
+dict:kanaeq:48910	今日もがんばるぞ。	오늘도 열심히 하겠어.	keep	lookup
+dict:kanaeq:48910	がんとして譲らない。	완강히 양보하지 않는다.	keep	lookup
+dict:kanaeq:48910	彼をがん見していた。	그를 뚫어져라 쳐다보고 있었다.	keep	lookup
+dict:kanaeq:48910	がん患者が増える。	암 환자가 늘어난다.	keep	lookup
+dict:kanaeq:48910	早くしなければならんがんす。	lacks:암	keep	lookup
+dict:kanaeq:48909	早期がんばって。	lacks:암	keep	lookup
+dict:kanaeq:48900	すごい色みたいだ。	has:색 같	keep	lookup
+dict:kanaeq:48901	鶏ももう食べた。	lacks:다리살	keep	lookup
+dict:kanaeq:48910	目がかすんだ。	눈이 침침해졌다.	keep	lookup
+dict:kanaeq:48910	顔がゆがんで見えた。	얼굴이 뒤틀려 보였다.	keep	lookup
+dict:kanaeq:48910	そこにしゃがんで待つ。	거기에 주저앉아 기다린다.	keep	lookup

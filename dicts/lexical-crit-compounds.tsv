@@ -1,0 +1,173 @@
+#! layer=base
+# 둘째 조각이 다른 말로 읽히던 합성 명사 (LEX-8900)
+焼き色	노릇한 색	// LEX-8900
+焼色	노릇한 색	// LEX-8900
+焼き目	구운 자국	// LEX-8900
+焦げ目	탄 자국	// LEX-8900
+皮目	껍질 쪽	// LEX-8900
+もつ抜き	곱창 빼기	// LEX-8900
+もつ煮込み	곱창 조림	n	attr=VFd	// LEX-8900
+もつ煮	곱창 조림	n	attr=VFd	// LEX-8900
+もつ鍋	곱창전골	n	attr=VFd	// LEX-8900
+鍋焼きうどん	냄비우동	n	attr=VFd	// LEX-8900
+袋麺	봉지 라면	n	attr=VFd	// LEX-8900
+海老芋	에비이모	n	attr=VFd	// LEX-8900
+揚げ焼きする	튀기듯 굽다	v	prio=1	// LEX-8900
+揚げ焼きにする	튀기듯 굽다	v	// LEX-8900
+油で揚げ焼きする	기름에 튀기듯 굽다	v	prio=1	// LEX-8900
+油で揚げ焼きにする	기름에 튀기듯 굽다	v	// LEX-8900
+卵かけご飯	날달걀밥	n	attr=VFd	// LEX-8900
+卵かけごはん	날달걀밥	n	attr=VFd	// LEX-8900
+たまごかけご飯	날달걀밥	n	attr=VFd	// LEX-8900
+たまごかけごはん	날달걀밥	n	attr=VFd	// LEX-8900
+玉子かけご飯	날달걀밥	n	attr=VFd	// LEX-8900
+塩むすび	소금 주먹밥	n	attr=VFd	// LEX-8900
+もも肉	허벅지살	n	attr=VFd	// LEX-8900
+牛肩ロース	소 목심	n	attr=VFd	// LEX-8900
+豚肩ロース	돼지 목살	n	attr=VFd	// LEX-8900
+湯通しする	데치다	v	prio=1	// LEX-8900
+豚バラ肉	삼겹살	n	attr=VFd	// LEX-8900
+豚バラ肉巻き	삼겹살 말이	n	attr=VFd	// LEX-8900
+点心	딤섬	n	attr=VFd	// LEX-8900
+はかた地どり	하카타 토종닭	n	attr=VFd	// LEX-8900
+笹だんご	사사당고	n	attr=VFd	// LEX-8900
+らーめん	라면	n	attr=VFd	// LEX-8900
+らあめん	라면	n	attr=VFd	// LEX-8900
+のど飴	목캔디	n	attr=VFd	// LEX-8900
+エビ天丼	새우튀김 덮밥	n	attr=VFd	// LEX-8900
+海老天丼	새우튀김 덮밥	n	attr=VFd	// LEX-8900
+だし巻き卵	계란말이	n	attr=VFd	// LEX-8900
+だし巻き玉子	계란말이	n	attr=VFd	// LEX-8900
+だし巻きたまご	계란말이	n	attr=VFd	// LEX-8900
+出汁巻き	계란말이	n	attr=VFd	// LEX-8900
+出汁巻き卵	계란말이	n	attr=VFd	// LEX-8900
+店側	가게 측	n	attr=VPl	// LEX-8900
+子ヤギ	새끼 염소	n	attr=QAAVAm	// LEX-8900
+子ジカ	새끼 사슴	n	attr=QAAVAm	// LEX-8900
+子ザメ	새끼 상어	n	attr=QAAVAm	// LEX-8900
+子ゾウ	새끼 코끼리	n	attr=QAAVAm	// LEX-8900
+子ウサギ	새끼 토끼	n	attr=QAAVAm	// LEX-8900
+子ギツネ	새끼 여우	n	attr=QAAVAm	// LEX-8900
+子ダヌキ	새끼 너구리	n	attr=QAAVAm	// LEX-8900
+子ガモ	새끼 오리	n	attr=QAAVAm	// LEX-8900
+子ライオン	새끼 사자	n	attr=QAAVAm	// LEX-8900
+子ペンギン	새끼 펭귄	n	attr=QAAVAm	// LEX-8900
+子パンダ	새끼 판다	n	attr=QAAVAm	// LEX-8900
+倍返しする	배로 갚다	v	prio=1	// LEX-8900
+倍返しされる	배로 되돌려받다	v1	prio=2	// LEX-8900
+胸騒ぎする	불길한 예감이 들다	v	prio=1	// LEX-8900
+胸騒ぎがする	불길한 예감이 들다	v	// LEX-8900
+巻き爪	내향성 발톱	n	attr=QHP	// LEX-8900
+癒し手	치유사	n	attr=VHn	// LEX-8900
+癒やし手	치유사	n	attr=VHn	// LEX-8900
+導き手	인도자	n	attr=VHn	// LEX-8900
+答え合わせする	정답 확인하다	v	prio=1	// LEX-8900
+作り置きする	미리 만들다	v	prio=1	// LEX-8900
+作り置き料理	미리 만들어 둔 요리	n	attr=VFd	// LEX-8900
+上振れ分	예상 초과분	// LEX-8900
+来園者	방문객	n	attr=VHn	// LEX-8900
+来院者	내원객	n	attr=VHn	// LEX-8900
+来館者	방문객	n	attr=VHn	// LEX-8900
+来園者数	방문객 수	// LEX-8900
+来館者数	방문객 수	// LEX-8900
+来院者数	내원객 수	// LEX-8900
+来校者	방문객	n	attr=VHn	// LEX-8900
+犬鍋	개 냄비	n	attr=VFd	// LEX-8900
+猫鍋	고양이 냄비	n	attr=VFd	// LEX-8900
+隣駅	옆 역	n	attr=VPl	// LEX-8900
+隣駅前	옆 역 앞	n	attr=VPl	// LEX-8900
+突き指	손가락 염좌	n	attr=QHP	// LEX-8900
+突き指する	손가락을 삐다	v	prio=1	// LEX-8900
+鍋つかみ	냄비 장갑	// LEX-8900
+頭位めまい症	두위 현훈증	n	attr=QHP	// LEX-8900
+左前方	왼쪽 앞	n	attr=VPl	// LEX-8900
+右前方	오른쪽 앞	n	attr=VPl	// LEX-8900
+左後方	왼쪽 뒤	n	attr=VPl	// LEX-8900
+右後方	오른쪽 뒤	n	attr=VPl	// LEX-8900
+左前方向	왼쪽 앞 방향	// LEX-8900
+右前方向	오른쪽 앞 방향	// LEX-8900
+左後方向	왼쪽 뒤 방향	// LEX-8900
+右後方向	오른쪽 뒤 방향	// LEX-8900
+最高齢	최고령	// LEX-8900
+代将軍	대 쇼군	// LEX-8900
+腸内環境	장내 환경	// LEX-8900
+同じ日本	같은 일본	n	attr=VPl	// LEX-8900
+同じ日本人	같은 일본인	// LEX-8900
+同じ日本語	같은 일본어	// LEX-8900
+同じ日本当に	같은 날 정말로	adv	// LEX-8900
+同じ日本番	같은 날 실전	// LEX-8900
+同じ日本田	같은 날 혼다	// LEX-8900
+置き配	문 앞 배송	// LEX-8900
+置き配達	문 앞 배송	// LEX-8900
+陸曹	육조	n	attr=VHn	// LEX-8900
+陸曹長	육조장	n	attr=VHn	// LEX-8900
+陸士長	육사장	n	attr=VHn	// LEX-8900
+陸佐	육좌	n	attr=VHn	// LEX-8900
+陸将補	육장보	n	attr=VHn	// LEX-8900
+海曹	해조	n	attr=VHn	// LEX-8900
+海佐	해좌	n	attr=VHn	// LEX-8900
+海尉	해위	n	attr=VHn	// LEX-8900
+空曹	공조	n	attr=VHn	// LEX-8900
+空佐	공좌	n	attr=VHn	// LEX-8900
+空尉	공위	n	attr=VHn	// LEX-8900
+空将補	공장보	n	attr=VHn	// LEX-8900
+陸幕長	육상막료장	n	attr=VHn	// LEX-8900
+海幕長	해상막료장	n	attr=VHn	// LEX-8900
+空幕長	항공막료장	n	attr=VHn	// LEX-8900
+統幕長	통합막료장	n	attr=VHn	// LEX-8900
+公開手配	공개 수배	// LEX-8900
+全国手配	전국 수배	// LEX-8900
+特別手配	특별 수배	// LEX-8900
+手配写真	수배 사진	// LEX-8900
+手配者	수배자	n	attr=VHn	// LEX-8900
+人魚姫	인어공주	// LEX-8900
+子宮体がん	자궁체부암	n	attr=QHP	// LEX-8900
+子宮頸がん	자궁경부암	n	attr=QHP	// LEX-8900
+卵巣がん	난소암	n	attr=QHP	// LEX-8900
+腎臓がん	신장암	n	attr=QHP	// LEX-8900
+腎がん	신장암	n	attr=QHP	// LEX-8900
+甲状腺がん	갑상선암	n	attr=QHP	// LEX-8900
+咽頭がん	인두암	n	attr=QHP	// LEX-8900
+胆のうがん	담낭암	n	attr=QHP	// LEX-8900
+希少がん	희귀암	n	attr=QHP	// LEX-8900
+抗がん剤治療	항암 치료	// LEX-8900
+覗き見される	들여다보이다	v1:규칙	prio=3	// LEX-8900
+のぞき見される	들여다보이다	v1:규칙	prio=3	// LEX-8900
+連休明けに	연휴 직후에	adv	// LEX-8906
+明けってこと	직후라는 것	// LEX-8906
+明け直後	직후	// LEX-8906
+連休明け直後	연휴 직후	// LEX-8906
+休み明け直後	휴일 직후	// LEX-8906
+梅雨明け直後	장마가 끝난 직후	// LEX-8906
+がんを飛ばす	노려보다	v	// LEX-8901
+がん飛ばす	노려보다	v	// LEX-8901
+ガンを飛ばす	노려보다	v	// LEX-8901
+ガン飛ばす	노려보다	v	// LEX-8901
+がんもを	간모도키를	adv	// LEX-8901
+がんもが	간모도키가	adv	// LEX-8901
+がんもの煮物	간모도키 조림	// LEX-8901
+がんもの煮付け	간모도키 조림	// LEX-8901
+がんもなど	간모도키 등	// LEX-8901
+がん登録	암 등록	// LEX-8901
+がん経験者	암 경험자	// LEX-8901
+がん対策	암 대책	// LEX-8901
+がん教育	암 교육	// LEX-8901
+がん闘病	암 투병	// LEX-8901
+がん幹細胞	암 줄기세포	// LEX-8901
+がん遺伝子	암 유전자	// LEX-8901
+がん診療	암 진료	// LEX-8901
+がん大国	암 대국	// LEX-8901
+がん家系	암 집안	// LEX-8901
+がん死亡	암 사망	// LEX-8901
+がん死亡率	암 사망률	// LEX-8901
+がん死亡者	암 사망자	// LEX-8901
+がん宣告	암 선고	// LEX-8901
+がん発見	암 발견	// LEX-8901
+がん末期	암 말기	// LEX-8901
+がん克服	암 극복	// LEX-8901
+がんかどうか	암인지 아닌지	adv	// LEX-8901
+がん無視	철저한 무시	n	// LEX-8901
+がん無視する	철저히 무시하다	v	prio=1	// LEX-8901
+がん無視される	철저히 무시당하다	v1	prio=3	// LEX-8901
+がん泣き	엉엉 울기	// LEX-8901
+がん泣きする	엉엉 울다	v	prio=1	// LEX-8901
