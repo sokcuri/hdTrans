@@ -86,3 +86,15 @@ normalize:kansai-nen	そうやねんな。	has:그렇구나	keep	normalize
 normalize:contracted-teru	惜しんでんだろ？	has:아끼는	keep	normalize
 normalize:contracted-teru	食べちゃってんなら仕方ない。	has:먹어버렸	keep	normalize
 normalize:quote-tten	入ってんなら出ろ。	has:들어가 있다면	fix	normalize
+normalize:contracted-teru	せってんなら。	has:접점이라면	fix	normalize
+normalize:contracted-teru	けってんなら直せばいい。	has:결점이라면	fix	normalize
+normalize:contracted-teru	あさってんなら空いてる。	has:모레라면	fix	normalize
+normalize:contracted-teru	しあさってんなら空いてる。	has:글피라면	fix	normalize
+normalize:contracted-teru	このかしてんなら知っている。	has:과자점이라면	fix	normalize
+normalize:contracted-teru	がいでんです。	has:외신	fix	normalize
+normalize:quote-tten	くれってんならやるよ。	has:라고 한다면	fix	normalize
+normalize:contracted-teru	もうおきてんなら来い。	has:일어나고 있다면	keep	normalize
+normalize:contracted-teru	ボールをけってんなら止めろ。	has:차고 있다면	keep	normalize
+normalize:contracted-teru	けってんだろ。	lacks:결점	keep	normalize
+normalize:contracted-teru	そそのかしてんなら許さない。	has:부추기고 있다면	keep	normalize
+normalize:contracted-teru	このへんでんなら帰る。	has:쯤에서라면	fix	normalize

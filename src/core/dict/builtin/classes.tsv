@@ -18312,3 +18312,25 @@ segment.reply-opener	ほら
 segment.reply-opener	おい
 segment.reply-opener	ごめん
 segment.reply-opener	ありがとう
+//= noun.te-spelled	Nouns in kana, with the ん they end in or before one, that are spelled like the て form of a verb and are the likelier word (けってん 欠点, not 蹴ってる; あさって 明後日, not 漁って), and the words それって, あれって and このへんで (not しんでん 死んでる; spec LEX-8470).
+noun.te-spelled	かいてん
+noun.te-spelled	かんでん
+noun.te-spelled	けってん
+noun.te-spelled	こういってん
+noun.te-spelled	こんでん
+noun.te-spelled	さいてん
+noun.te-spelled	しょうじてん
+noun.te-spelled	せいてん
+noun.te-spelled	せってん
+noun.te-spelled	あさって
+noun.te-spelled	あれって
+noun.te-spelled	それって
+noun.te-spelled	ついで
+noun.te-spelled	このへんで
+noun.te-spelled	そのへんで
+noun.te-spelled	あのへんで
+//= follower.contracted-teru-verb	The words of follower.contracted-teru before which the て form is the reading of a noun of noun.te-spelled too (けってんだろ 蹴ってるだろ; spec LEX-8470).
+follower.contracted-teru-verb	じゃ
+follower.contracted-teru-verb	だろ
+follower.contracted-teru-verb	です
+follower.contracted-teru-verb	でしょ

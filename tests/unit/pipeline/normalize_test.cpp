@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <atomic>
 #include <cstdlib>
+#include <initializer_list>
 #include <set>
 #include <string>
 #include <string_view>
@@ -32,6 +33,9 @@ template <size_t N>
 void Check(std::string (*rewrite)(std::string_view), const Case (&cases)[N]) {
     for (const Case& c : cases) HD_CHECK_EQ(rewrite(c.in), std::string(c.want));
 }
+
+// Whether text is one of words, for the dictionary lookups of a test.
+bool OneOfWords(std::string_view text, std::initializer_list<std::string_view> words) { return std::find(words.begin(), words.end(), text) != words.end(); }
 
 }  // namespace
 
@@ -526,6 +530,28 @@ HD_TEST(pipeline_spoken_forms_rebuke_verb) {
     HD_CHECK_EQ(SpokenForms("あら、おーしまくんじゃない。", false, false, runs), std::string("あら、おーしまくんじゃない。"));
     HD_CHECK_EQ(SpokenForms("気を抜くんじゃないぞ！", false, false, runs), std::string("気を抜くなよ！"));
     HD_CHECK_EQ(SpokenForms("邪魔すんじゃねえ！", false, false, runs), std::string("邪魔するなよ！"));  // する, no lookup
+}
+
+// Kana before ん are a noun of the dictionary where they spell no て form, and where a noun stands for the few that spell one too.
+HD_TEST(pipeline_spoken_forms_noun_before_n) {
+    RunLookup runs;
+    runs.verbForm = [](const void*, std::string_view form) { return OneOfWords(form, {"さく", "ける", "かす", "あさる", "いう", "入る"}); };
+    runs.ichidanVerb = [](const void*, std::string_view form) { return form == "おきる"; };
+    runs.plainNoun = [](const void*, std::string_view key) { return OneOfWords(key, {"がいでん", "けってん", "さいてん", "かしてん", "しあさって", "あさって", "おきて"}); };
+    const auto spoken = [&](std::string_view text) { return SpokenForms(text, false, false, runs); };
+    HD_CHECK_EQ(spoken("がいでんなら読む。"), std::string("がいでんなら読む。"));
+    HD_CHECK_EQ(spoken("しあさってんなら空いてる。"), std::string("しあさってんなら空いてる。"));
+    HD_CHECK_EQ(spoken("おきてんなら言え。"), std::string("おきてるなら言え。"));
+    HD_CHECK_EQ(spoken("けってんなら直す。"), std::string("けってんなら直す。"));
+    HD_CHECK_EQ(spoken("ボールをけってんなら止めろ。"), std::string("ボールをけってるなら止めろ。"));
+    HD_CHECK_EQ(spoken("けってんだろ。"), std::string("けってるんだろ。"));
+    HD_CHECK_EQ(spoken("花がさいてんなら見る。"), std::string("花がさいてるなら見る。"));
+    HD_CHECK_EQ(spoken("かしてんなら使う。"), std::string("かしてるなら使う。"));
+    HD_CHECK_EQ(spoken("このかしてんなら知ってる。"), std::string("このかしてんなら知ってる。"));
+    HD_CHECK_EQ(spoken("そそのかしてんなら許さない。"), std::string("そそのかしてるなら許さない。"));
+    HD_CHECK_EQ(spoken("それはけってんなら直す。"), std::string("それはけってんなら直す。"));
+    HD_CHECK_EQ(spoken("おれはけってんなら止めろ。"), std::string("おれはけってるなら止めろ。"));
+    HD_CHECK_EQ(spoken("入れってんなら入る。"), std::string("入れっていうなら入る。"));
 }
 
 HD_TEST(pipeline_rewrite_interjections) {
