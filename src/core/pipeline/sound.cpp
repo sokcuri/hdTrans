@@ -4820,9 +4820,22 @@ std::string RewriteContractedOru(std::string_view text, const LineContext& ctx, 
                        std::string_view(s).substr(byte[from]).starts_with(c.source);
             });
         };
+        // Whether what の makes a noun lies between it and a とか (お菓子の差し入れとかな, 店の売り上げとかない);
+        // before what one must do the と may be ておく (明日の仕入れとかなきゃ, 次の決めとかないと).
+        const auto listed = [&](size_t from) {
+            if (from == 0 || rs[from - 1] != U'の' || rs[i + 1] != U'か' ||
+                dict::StartsWithMember(HDTRANS_CLASS("contraction.te-oku-must"), std::string_view(s).substr(byte[i + 1])) > 0) {
+                return false;
+            }
+            const std::string_view word = std::string_view(s).substr(byte[from], byte[i] - byte[from]);
+            const dict::Candidates rd = snap.GetWordInfo(word, dict::LookupMode::General, ctx.lookup);
+            return std::any_of(rd.list.begin(), rd.list.end(), [&](const dict::Candidate& c) {
+                return c.codes != nullptr && c.source == word && c.codes->part.ClassDigit() == '1';
+            });
+        };
         bool found = false;
         for (size_t from = start; from < i && !found; from++) {
-            if (spans(from)) break;
+            if (spans(from) || listed(from)) break;
             if (from > 0 && IsKanjiRune(rs[from - 1]) && InsideWord(s, byte, start, from, ctx, snap)) continue;
             const std::string form = EncodeText(std::u32string_view(spoken).substr(from, i + 1 - from));
             // A stem without kanji is no verb but し, the て form of する (でとれた is で and とれた,

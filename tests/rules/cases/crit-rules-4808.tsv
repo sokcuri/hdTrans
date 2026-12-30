@@ -6,7 +6,18 @@ cx:neg-clause-nanka:10	弥生は…秋は…苦手。怒ってなんか…ない
 cx:neg-clause-nanka:10	なんか変だ	왠지 이상하다	keep	rewrites
 cx:meaning-flips-1:182	あたいは、戦いが終わっても……やることが、あんのによ……。	나는, 싸움이 끝나도……하는 것이, 있는 것에…….	fix	rewrites
 cx:meaning-flips-1:182	猫に餌をやる	고양이에게 먹이를 준다	keep	rewrites
+cx:meaning-flips-1:182	話を聞いてからやります。	이야기를 듣고 나서 합니다.	fix	rewrites
+cx:meaning-flips-1:182	手を洗ってからやってください。	손을 씻고 나서 해 주세요.	fix	rewrites
+cx:meaning-flips-1:182	宿題を終えてからやった。	숙제를 끝내고 나서 했다.	fix	rewrites
+cx:meaning-flips-1:182	もう来てるけどやります。	벌써 왔지만 합니다.	fix	rewrites
+cx:meaning-flips-1:182	見てたらやりたくなった。	has:하고 싶어졌다	fix	rewrites
+cx:meaning-flips-1:182	笑ってやった。	웃어 주었다.	keep	rewrites
+cx:meaning-flips-1:182	終わったのでやります。	끝났으므로 합니다.	keep	rewrites
 cx:meaning-flips-1:184	奥の間で、武田の衆と次の戦について談合している。	안쪽 방에서, 타케다의 사람들과 다음 싸움에 대해 담합하고 있다.	fix	rewrites
 cx:meaning-flips-1:184	駅について休む	역에 도착해 쉰다	keep	rewrites
 dict:jisjk:120307	「あなたでは……ちょっと厳しいですねー」	「당신으로는……조금 어렵네요~」	fix	local
 dict:jisjk:120307	彼は私にちょっと厳しい	그는 나에게 조금 엄격하다	keep	local
+cx:leave-ending:3	食べてからやって。	먹고 나서 해.	fix	rewrites
+cx:leave-ending:3	覚悟をもってやって。	각오를 가지고 해.	fix	rewrites
+cx:leave-ending:3	子供に食べさせてやって。	아이에게 먹여 줘.	keep	rewrites
+cx:leave-ending:3	宿題をやって。	숙제를 해.	keep	rewrites

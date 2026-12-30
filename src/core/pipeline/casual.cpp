@@ -1962,6 +1962,7 @@ constexpr Respelling kRespellings[] = {
 };
 
 bool SpokenSpelling(std::string_view s, size_t pos, Match& m) {
+    static constexpr std::size_t kTwoCharacters = std::string_view("とい").size();
     // The pairs of spelling.slurred where no hiragana but a particle stands before, and of spelling.slurred-inner anywhere.
     // Where the characters at pos start no pair of any of the three, the lists are not read.
     static const dict::PairFilter kFirst = [] {
@@ -1970,6 +1971,15 @@ bool SpokenSpelling(std::string_view s, size_t pos, Match& m) {
             for (const std::string_view pair : dict::ClassMembers(set)) first.Add(pair.substr(0, pair.find('=')));
         }
         return first;
+    }();
+    // The third and the fourth character of the pairs of spelling.slurred-inner, which start with common kana (とい, ては, こと).
+    static const dict::PairFilter kInnerThen = [] {
+        dict::PairFilter then;
+        for (const std::string_view pair : dict::ClassMembers(HDTRANS_CLASS("spelling.slurred-inner"))) {
+            const std::string_view from = pair.substr(0, pair.find('='));
+            then.Add(from.substr(std::min(from.size(), kTwoCharacters)));
+        }
+        return then;
     }();
     const bool starts = kFirst.May(s.substr(pos));
     const auto pairAt = [&](std::span<const std::string_view> pairs) {
@@ -1983,7 +1993,10 @@ bool SpokenSpelling(std::string_view s, size_t pos, Match& m) {
         return false;
     };
     if (starts && (pos == 0 || !IsHiraganaClass(Before(s, pos)) || In(Before(s, pos), U"はがをにでともへや")) && pairAt(dict::ClassMembers(HDTRANS_CLASS("spelling.slurred")))) return true;
-    if (starts && pairAt(dict::ClassMembers(HDTRANS_CLASS("spelling.slurred-inner")))) return true;
+    if (starts && kInnerThen.May(s.substr(std::min(s.size(), pos + kTwoCharacters))) &&
+        pairAt(dict::ClassMembers(HDTRANS_CLASS("spelling.slurred-inner")))) {
+        return true;
+    }
     // The pairs of spelling.slurred-initial where a clause starts.
     if (starts && (pos == 0 || In(Before(s, pos), U" 　「『（(、。，．！？!?…‥")) && pairAt(dict::ClassMembers(HDTRANS_CLASS("spelling.slurred-initial")))) return true;
     for (const Respelling& r : kRespellings) {

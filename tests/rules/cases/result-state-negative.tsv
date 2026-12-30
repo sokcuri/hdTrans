@@ -1,7 +1,28 @@
-# 규칙: GRM-8201
+# 규칙: GRM-8201, GRM-8202
 rule	input	expected	kind	layer
 cx:neg-done:28	まだ自宅に戻ってない	아직 자택으로 돌아가지 않았다	fix	rewrites
 cx:neg-done:28	もう何も残ってない。	이제 아무것도 남지 않았다.	fix	rewrites
 cx:neg-done:28	鍵が見つかってないんだけど	열쇠가 발견되지 않았는데	fix	rewrites
 cx:neg-done:28	まだ残ってない？	아직 남지 않았어?	keep	rewrites
 cx:neg-done:28	ここには誰も住んでない	여기에는 아무도 살지 않는다	keep	rewrites
+cx:neg-done:28	今のところ荷物は届いてない。	지금으로선 짐은 도착하지 않았다.	fix	rewrites
+cx:neg-done:28	今のところ誰も来てない。	지금으로선 아무도 오지 않았다.	fix	rewrites
+cx:neg-done:28	今月は一度も戻ってないけど。	이번달은 한 번도 돌아가지 않았는데.	keep	rewrites
+cx:neg-done:28	今は部屋の鍵が掛かってない。	지금은 방이 잠기지 않았다.	fix	rewrites
+cx:neg-done:28	今まで犯人は見つかってない。	지금까지 범인은 발견되지 않았다.	fix	rewrites
+cx:neg-done:28	今年は雪が残ってないね。	올해는 눈이 남지 않았네.	fix	rewrites
+cx:neg-done:28	今日は手紙が届いてないから。	오늘은 편지가 도착하지 않았으니까.	fix	rewrites
+cx:neg-done:28	「今のところ届いてない」と言った。	「지금으로선 닿지 않았다」라고 말했다.	fix	rewrites
+cx:neg-done:28	最近は誰も来てない。	최근에는 아무도 오지 않았다.	keep	rewrites
+cx:neg-done:28	今のところ届いてない荷物。	has:지 않은 짐.	keep	rewrites
+cx:neg-done:28	今はこの部屋を使ってない。	지금은 이 방을 쓰지 않는다.	keep	rewrites
+cx:neg-done:28	今だったら誰も来てないから行ける。	지금이라면 아무도 오지 않으니까 갈 수 있다.	keep	rewrites
+cx:neg-done:80	普段は誰も来てない。	평소에는 아무도 오지 않는다.	fix	rewrites
+cx:neg-done:80	いつも手紙は届いてないけど。	언제나 편지는 도착하지 않는데.	fix	rewrites
+cx:neg-done:80	毎日その席には誰も座ってない。	매일 그 자리에는 아무도 앉지 않는다.	fix	rewrites
+cx:neg-done:80	普通はそんなに残ってない。	보통은 그렇게 남지 않는다.	fix	rewrites
+cx:neg-done:80	普段は誰も使ってない。	평소에는 아무도 쓰지 않는다.	keep	rewrites
+cx:neg-done:80	今は気にしてない。	지금은 신경 쓰지 않는다.	keep	rewrites
+cx:neg-done:80	今だったら誰も来てない。	지금이라면 아무도 오지 않는다.	fix	rewrites
+cx:neg-done:80	今なら荷物は届いてない。	지금이라면 짐은 도착하지 않는다.	fix	rewrites
+cx:neg-done:80	今ならまだ届いてない。	지금이라면 아직 닿지 않았다.	keep	rewrites

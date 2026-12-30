@@ -2792,7 +2792,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 傷を縫	상처를 꿰&CC@	M420		Pn	GN				llm			i:2782
 目を合わせ	눈을 맞&CL@	M427		Pn	GN				llm			i:2783
 健康そのもの	건강 그 자체	N110			GN				llm			i:2784
-やらざるを得ない	하지 않을 수 없어	A9D0			GN				llm			i:2785
 家族同然	가족 같은 사이	N110			GN				llm			i:2786
 合理的疑い	합리적 의심	N110			GN				llm			i:2787
 気を持た	기대하게 만&L4@	M423		Pn	GN				llm			i:2788
@@ -4163,9 +4162,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 ケア付き住宅	돌봄 서비스가 있는 주택	A9D0			GN				llm			i:4157
 根性が曲が	심보가 비뚤어&AL@	M428			GN				llm			i:4158
 持たざる	가지지 못한	A9D0			GN				llm			i:4159
-持たざるを得ない	가지지 않을 수 없다	A9D0			GN				llm			lex:8472:持たざるを得ない
-持たざるを得なかった	가지지 않을 수 없었다	A9D0			GN				llm			lex:8472:持たざるを得なかった
-持たざるを得ません	가지지 않을 수 없습니다	A9D0			GN				llm			lex:8472:持たざるを得ません
 持てる者と持たざる者	가진 자와 못 가진 자	A9D0			GN				llm			i:4160
 持てるものと持たざるもの	가진 자와 못 가진 자	C0D1			GN				llm			i:4161
 あまりと言えば	지나치게	A9D0			GN				llm			i:4162
