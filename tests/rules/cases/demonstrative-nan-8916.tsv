@@ -1,0 +1,32 @@
+# 규칙: LEX-8916
+rule	input	expected	kind	layer
+dict:crit-function-words:32	そんなん言わんといて。	그런 것 말하지 마.	fix	lookup
+dict:crit-function-words:32	そんなん無理に決まってる。	has:그런 것 무리	fix	lookup
+dict:crit-function-words:32	そんなん 絶対危ないよ。	그런 것 절대 위험해.	fix	lookup
+dict:crit-function-words:32	そんなんならいらない。	has:그런 것이라면	fix	lookup
+dict:crit-function-words:32	そんなんなの？	그런 거야?	fix	lookup
+dict:crit-function-words:32	そんなんされても困るんすけど！	has:그런 것	fix	lookup
+dict:crit-function-words:32	そんなんとは違う。	그런 것과는 다르다.	fix	lookup
+dict:crit-function-words:32	そんなん、いいって。	has:그런 것,	fix	lookup
+dict:crit-function-words:33	最近こんなんばっかりだ。	최근 이런 것뿐이다.	fix	lookup
+dict:crit-function-words:33	こんなん食べたことない。	이런 것 먹은 적 없다.	fix	lookup
+dict:crit-function-words:33	こんなん持ってんのおかしいやないか。	has:이런 것 가지고	fix	lookup
+dict:crit-function-words:33	こんなん聞いてない！	이런 것 듣지 않았다!	fix	lookup
+dict:crit-function-words:33	こんなん… さすがに。	has:이런 것…	fix	lookup
+dict:crit-function-words:34	あんなん見たことある？	그런 것 본 적 있어?	fix	lookup
+dict:crit-function-words:35	そんなんだから負けるんだ。	그런 식이니까 지는 거야.	fix	lookup
+dict:crit-function-words:36	あんなんだからモテない。	그런 식이니까 인기 없다.	fix	lookup
+dict:w:48187	こんなんなっちゃったの？	이렇게 되어버렸어?	fix	lookup
+dict:w:48187	こんなんならないよ。	이렇게 되지 않아.	fix	lookup
+dict:w:48188	そんなんなってしまった。	그렇게 되어버렸다.	fix	lookup
+dict:w:48189	あんなんなってるってことだ。	has:그렇게 되어 있다	fix	lookup
+dict:w:48190	どんなんなってる？	어떻게 되어 있어?	fix	lookup
+dict:crit-function-words:32	そんなんでいいのか。	has:그런 것으로	keep	lookup
+dict:crit-function-words:32	そんなんは知らん。	그런 것은 모른다.	keep	lookup
+dict:crit-function-words:32	そんなんじゃだめだ。	그런 것은 안 된다.	keep	lookup
+dict:crit-function-words:33	こんなんでました。	has:나왔습니다	keep	lookup
+dict:crit-function-words:33	こんなに食べたのか。	has:이렇게	keep	lookup
+dict:crit-function-words:33	こんな何もない所だ。	has:이런	keep	lookup
+dict:crit-function-words:2	どんなんなの？	has:어떤	keep	lookup
+dict:crit-function-words:32	そんな何年も前の話だ。	has:그런 몇 년	keep	lookup
+dict:crit-function-words:32	そんな難問は解けない。	has:그런 난문	keep	lookup

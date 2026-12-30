@@ -116,7 +116,7 @@ normalize:dialect-senba	あんさん 何してますのや？ 男になりなは
 normalize:dialect-senba	これでんがな	이것이에요	fix	normalize
 normalize:dialect-senba	献金と思いなはれ	헌금이라고 생각해	fix	normalize
 normalize:dialect-senba	見なはれ！ 私が言うたとおりやろ。	봐! 내가 말했던 대로지.	fix	normalize
-normalize:dialect-senba	そんなん言われるんも オヤジあっての わしでっせ	그런 듣는 도 아버지 있던 나예요	fix	normalize
+normalize:dialect-senba	そんなん言われるんも オヤジあっての わしでっせ	그런 것 듣는 도 아버지 있던 나예요	fix	normalize
 normalize:dialect-senba	さあ 人けのないうちに 出立しまひょ｡ へぇ｡	자 인기척이 없는 동안에 출발합시다. 헤에.	fix	normalize
 normalize:dialect-senba	分かりました。 お出ししまひょ。	알겠습니다. 내 드릴게요.	fix	normalize
 normalize:dialect-senba	よう１晩で…｡ 待ちなはれ！	요우 1밤에…. 기다려!	fix	normalize
