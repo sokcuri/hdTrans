@@ -2801,7 +2801,11 @@ void internal::RunConstructions(Flusher& f, const ConstructionTable& t, std::siz
             if (!values.forward.families.empty()) walk(values.forward, 0, false);
             if (!values.backward.families.empty()) walk(values.backward, 0, true);
             if (!values.inner.families.empty()) {
-                for (std::size_t start = 0; start <= v.size(); start++) walk(values.inner, start, false);
+                for (std::size_t start = 0; start <= v.size(); start++) {
+                    // A key starts at a character, not inside one.
+                    if (start < v.size() && (static_cast<uint8_t>(v[start]) & 0xC0) == 0x80) continue;
+                    walk(values.inner, start, false);
+                }
             }
         }
     };
