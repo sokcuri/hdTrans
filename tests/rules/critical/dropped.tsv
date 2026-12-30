@@ -1,4 +1,4 @@
-# 규칙: MNG-5, LEX-29, GRM-8230, GRM-8231, GRM-8232, GRM-8233, GRM-8236, LEX-8327, LAY-74, LEX-8374, GRM-8292
+# 규칙: MNG-5, LEX-29, GRM-8230, GRM-8231, GRM-8232, GRM-8233, GRM-8236, LEX-8327, LAY-74, LEX-8374, GRM-8292, LEX-8470
 rule	input	expected	kind	layer
 normalize:caption-inline-reading	（安田美沙子(みさこ)）毎年 見てます	has:야스다 미사코	fix	normalize
 normalize:caption-inline-reading	（丸山和也(かずや)）これは… やらせは ないんですね？	has:마루야마 카즈야	fix	normalize
@@ -66,3 +66,9 @@ cx:leave-ending:10	行かしてもらって。	has:가서	fix	rewrites
 cx:leave-ending:10	使わしてもらって。	has:써서	fix	rewrites
 cx:leave-ending:10	働かしてもろて。	has:일해서	fix	rewrites
 cx:leave-ending:10	ここで休ましていただいて。	has:쉬	fix	rewrites
+normalize:contracted-teru	それはわたしかしら。	has:나일까	keep	normalize
+normalize:contracted-teru	だいこんなら買う。	has:무라면	keep	normalize
+normalize:contracted-teru	テストはまんてんだ。	has:만점이다	keep	normalize
+normalize:contracted-teru	物語は続いていきます。	has:계속되어 갑니다	keep	normalize
+sound:contracted-n	かいじけんだ。	has:괴사건	keep	sound
+sound:contracted-n	これはじけんだ！	has:사건	keep	sound

@@ -4446,6 +4446,26 @@ bool IzaBefore(std::string_view s, size_t pos) {
     return false;
 }
 
+// Whether the ん at i ends a noun of the dictionary of three kana or more, which the kana stem at from only cuts: one that starts before the
+// stem (かいじけん 怪事件, no いじける) or, before だ, after the は of これは or それは that the stem takes (これは|じけんだ 事件だ, no はじける).
+// There a row of dicts/kana.tsv does not count, for the word stage reads the verb (これはじめんだよ 始めるんだよ, no 地面).
+bool NounOverStem(const std::string& s, const std::u32string& rs, const std::vector<size_t>& byte, size_t from, size_t i, bool beforeDa,
+                  const LineContext& ctx, const dict::Snapshot& snap) {
+    constexpr size_t kLongestNoun = 12, kShortestNoun = 3;  // runes
+    const auto nounFrom = [&](size_t at, bool kanaRows) {
+        const dict::Candidates rd = snap.GetWordInfo(std::string_view(s).substr(byte[at]), dict::LookupMode::General, ctx.lookup);
+        return std::any_of(rd.list.begin(), rd.list.end(), [&](const dict::Candidate& c) {
+            return c.codes != nullptr && c.codes->part.TagIn("NI") && (kanaRows || c.user == nullptr || !c.user->kana) &&
+                   c.source.size() == byte[i + 1] - byte[at] && std::string_view(s).substr(byte[at]).starts_with(c.source);
+        });
+    };
+    for (size_t at = from; at > 0 && i - at < kLongestNoun && IsHiraganaRune(rs[at - 1]);) {
+        if (nounFrom(--at, true)) return true;
+    }
+    return beforeDa && rs[from] == U'は' && i - from >= kShortestNoun && nounFrom(from + 1, false) &&
+           dict::EndsWithMember(HDTRANS_CLASS("pronoun.demonstrative"), std::string_view(s).substr(0, byte[from])) > 0;
+}
+
 // Whether the せ before the ん or ぬ at i of rs (s, with the byte offsets byte) is the old negative stem of する:
 // after は, も or を that follow a word (許しはせん, 何もせん, 支度をせん), after こと or そう (そんなことせん, そうせん), or after a
 // verb of する of the dictionary (気にせん) or a noun of an act (Hd: 勉強せん, 容赦せぬ) of two characters or more,
@@ -4765,11 +4785,16 @@ std::string RewriteContractedN(std::string_view text, const LineContext& ctx, co
             // ん (練習になんない is no なん; かかるとみんないい人 is みんな).
             if (spanned && !afterTe && !(nai && i - from == 1 && !spannedPast)) continue;
             kana = ContractedKana(says, stem, rs, from, i, ctx, snap);
+            const bool kanaOnly = i - from > 1 && std::none_of(rs.begin() + static_cast<std::ptrdiff_t>(from),
+                                                               rs.begin() + static_cast<std::ptrdiff_t>(i), IsKanjiRune);
+            if (kanaOnly && !kana.empty() && (says == Says::RuNoda || says == Says::RuNo || says == Says::RuNoAbility) &&
+                NounOverStem(s, rs, byte, from, i, says == Says::RuNoda, ctx, snap)) {
+                kana = {};
+                break;
+            }
             // A verb's stem that takes none of these readings ends the search: the kana inside it
             // start no stem (でき of 想像できんな is no き). A stem of kana only, which is read only as a
             // て form, does not (になる of 練習になんない leaves the な after に).
-            const bool kanaOnly = i - from > 1 && std::none_of(rs.begin() + static_cast<std::ptrdiff_t>(from),
-                                                               rs.begin() + static_cast<std::ptrdiff_t>(i), IsKanjiRune);
             if (kana.empty() && !kanaOnly && (VerbFormIs(std::string(stem) + "る", kDictionaryForm, AnyKind, ctx, snap) ||
                                  VerbFormIs(stem, kNegativeStem, AnyKind, ctx, snap))) {
                 break;

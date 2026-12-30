@@ -4283,6 +4283,7 @@ ko-adjective.stem-end	점잖
 ko-adjective.stem-end	고프
 ko-adjective.stem-end	뻔하
 ko-adjective.stem-end	필요하
+ko-adjective.stem-end	멋지
 
 ko-verb.negated-stem-end	어울리
 
@@ -10494,6 +10495,9 @@ verb.no-command	似る
 verb.no-command	映える
 verb.no-command	モテる
 verb.no-command	もてる
+verb.no-command	恐れ入る
+verb.no-command	おそれいる
+verb.no-command	恐れいる
 
 verb.finding-out	分かる
 verb.finding-out	わかる
@@ -18435,6 +18439,7 @@ segment.function-word-not	これそ
 segment.function-word-not	これな
 segment.function-word-not	これま
 segment.function-word-not	これた
+segment.function-word-not	こんなら
 segment.function-word-not	できるだけの
 follower.quoting-verb	思
 follower.quoting-verb	感じる
@@ -18762,3 +18767,133 @@ sense-line.word	バカなこと聞
 sense-line.word	バカなことを聞
 sense-line.word	馬鹿なこと聞
 sense-line.word	馬鹿なことを聞
+//= word.na-remark	Starts of what follows a quoted な that is a remark: a thought, a feeling, or the time one notices it (誰かいるなと思った, 似ているなという印象, ぼんやりしてるなってときは; not ときどき; spec GRM-8331).
+word.na-remark	思
+word.na-remark	おもっ
+word.na-remark	おもう
+word.na-remark	おもい
+word.na-remark	おもわ
+word.na-remark	感
+word.na-remark	考え
+word.na-remark	信じ
+word.na-remark	確信
+word.na-remark	気
+word.na-remark	印象
+word.na-remark	実感
+word.na-remark	自信
+word.na-remark	予感
+word.na-remark	手応え
+word.na-remark	雰囲気
+word.na-remark	ときは
+word.na-remark	ときが
+word.na-remark	ときに
+word.na-remark	ときも
+word.na-remark	ときの
+word.na-remark	ときで
+word.na-remark	時は
+word.na-remark	時が
+word.na-remark	時に
+word.na-remark	時も
+word.na-remark	時の
+word.na-remark	時で
+word.na-remark	ときある
+word.na-remark	時ある
+word.na-remark	ときって
+word.na-remark	時って
+word.na-remark	瞬間
+word.na-remark	想
+word.na-remark	意識
+word.na-remark	認識
+word.na-remark	自覚
+word.na-remark	感想
+word.na-remark	イメージ
+word.na-remark	様子
+//= verb.na-order	Starts of the verbs of ordering, asking, forbidding and warning, before which a quoted な forbids after ている too (寝ているなと命じられた). Not those of scolding, admonishing and stopping (怒る, 叱る, 注意する, 諭す, 止める): 자고 있다고 혼났다 gives the reason, whichever was said (spec GRM-8331).
+verb.na-order	命じ
+verb.na-order	命令
+verb.na-order	厳命
+verb.na-order	指示
+verb.na-order	言いつけ
+verb.na-order	言い付け
+verb.na-order	言い渡
+verb.na-order	言い聞か
+verb.na-order	頼ま
+verb.na-order	頼ん
+verb.na-order	頼む
+verb.na-order	頼み
+verb.na-order	お願い
+verb.na-order	禁じ
+verb.na-order	禁止
+verb.na-order	警告
+verb.na-order	忠告
+verb.na-order	釘を刺
+verb.na-order	釘をさ
+//= noun.na-order	Nouns of an order or a rule that という joins to a quoted prohibition (寝ているなという命令, 座っているなというルール; spec GRM-8331).
+noun.na-order	命令
+noun.na-order	指示
+noun.na-order	忠告
+noun.na-order	警告
+noun.na-order	注意
+noun.na-order	言いつけ
+noun.na-order	言い付け
+noun.na-order	約束
+noun.na-order	掟
+noun.na-order	決まり
+noun.na-order	規則
+noun.na-order	ルール
+noun.na-order	張り紙
+noun.na-order	貼り紙
+noun.na-order	看板
+noun.na-order	指令
+noun.na-order	要請
+noun.na-order	要求
+noun.na-order	お願い
+noun.na-order	お達し
+noun.na-order	通達
+noun.na-order	号令
+noun.na-order	脅し
+noun.na-order	戒め
+noun.na-order	立て札
+noun.na-order	標識
+//= noun.te-spelled	Nouns in kana, with the ん they end in or before one, that are spelled like the て form of a verb and are the likelier word (けってん 欠点, not 蹴ってる; あさって 明後日, not 漁って; すべて 全て, not 統べて), and the words それって, あれって and このへんで (not しんでん 死んでる; spec LEX-8470).
+noun.te-spelled	かいてん
+noun.te-spelled	かんでん
+noun.te-spelled	けってん
+noun.te-spelled	さいてん
+noun.te-spelled	しょうじてん
+noun.te-spelled	せいてん
+noun.te-spelled	せってん
+noun.te-spelled	めいてん
+noun.te-spelled	あさって
+noun.te-spelled	すべて
+noun.te-spelled	あれって
+noun.te-spelled	それって
+noun.te-spelled	ついで
+noun.te-spelled	このへんで
+noun.te-spelled	そのへんで
+noun.te-spelled	あのへんで
+//= follower.contracted-teru-verb	The words of follower.contracted-teru before which kana that spell a て form or the stem of a verb in てる are the verb, not a noun or a negative (はいてんだろ 履いてるだろ, あわてんだろ 慌てるんだろ; spec LEX-8470).
+follower.contracted-teru-verb	じゃ
+follower.contracted-teru-verb	だろ
+follower.contracted-teru-verb	です
+follower.contracted-teru-verb	でしょ
+//= ko-adjective.one-stops	Korean of verbs written as an adjective or with its endings though one can be told to stop: a mood or a manner (いらいらする 초조하다), or an act (除く 제외하다, 金に目がくらむ 돈에 눈이 멀다; spec GRM-8331).
+ko-adjective.one-stops	초조하다
+ko-adjective.one-stops	어수선하다
+ko-adjective.one-stops	너저분하다
+ko-adjective.one-stops	제외하다
+ko-adjective.one-stops	달성하다
+ko-adjective.one-stops	친하다
+ko-adjective.one-stops	눈이 멀다
+ko-adjective.one-stops	돈에 눈이 멀다
+ko-adjective.one-stops	욕심에 눈이 멀다
+ko-adjective.one-stops	입을 다물고 열지 않다
+ko-adjective.one-stops	달라붙어서 놓지 않다
+ko-adjective.one-stops	거들떠 보지 않다
+ko-adjective.one-stops	뾰족뾰족하다
+ko-adjective.one-stops	팽팽하다
+ko-adjective.one-stops	팽배하다
+ko-adjective.one-stops	신파조이다
+ko-adjective.one-stops	외설적이다
+ko-adjective.one-stops	송구하다
+ko-adjective.one-stops	송구스럽다

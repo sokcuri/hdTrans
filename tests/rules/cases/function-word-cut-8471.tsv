@@ -51,3 +51,5 @@ constraint:de-before-nanda	誰もでなんだ。	has:나오지 않았다	keep	lo
 dict:jisjk:264174	できないと言うなら考えがある。	has:말한다면 생각이	fix	local
 dict:jisjk:264174	彼が言う考えはいい。	has:말하는 생각	keep	local
 constraint:function-word-cut	どんなとこのまま	has:어떤 곳	keep	lookup
+constraint:function-word-cut	あるとこんなら使う。	있는 곳이라면 쓴다.	keep	lookup
+constraint:function-word-cut	みちこんなら来ない。	미치코라면 오지 않는다.	fix	lookup

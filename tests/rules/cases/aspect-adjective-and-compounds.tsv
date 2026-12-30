@@ -23,3 +23,4 @@ dict:jisjk:264549	寝ていたり起きていたりする。	자고 있거나 �
 dict:jisjk:264549	座っていたりする。	앉아 있거나 한다.	fix	rewrites
 rewrite:simple-aspect	…ふん。腹が減っておる。冗談は後にせよ！	…흥. 배가 고프다. 농담은 뒤로 해라!	fix	rewrites
 rewrite:simple-aspect	腹が減ってる人	배가 고픈 사람	fix	rewrites
+compose:state-iru	似ているなと言われた。	비슷하다는 말을 들었다.	keep	compose
