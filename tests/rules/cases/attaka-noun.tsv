@@ -1,0 +1,8 @@
+# 규칙: LEX-8541
+rule	input	expected	kind	layer
+cx:attaka-noun:10	あったか毛布を買った。	따뜻한 담요를 샀다.	fix	rewrites
+cx:attaka-noun:10	あったかスープを飲む。	따뜻한 스프를 먹는다.	fix	rewrites
+cx:attaka-noun:10	あったか確認する。	있었는지 확인한다.	keep	rewrites
+cx:attaka-noun:10	何があったか知らない。	무슨 일이 있었는지 모른다.	keep	rewrites
+cx:attaka-noun:20	冬のあったか料理を作る。	겨울의 따뜻한 요리를 만든다.	fix	rewrites
+cx:attaka-noun:20	違いのあったか否かを調べる。	차이가 있던지 아닌지를 조사한다.	keep	rewrites

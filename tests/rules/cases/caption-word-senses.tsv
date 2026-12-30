@@ -37,7 +37,7 @@ lookup:傷む	体が傷んでしまっては何にもならない。	몸이 상�
 lookup:傷む	ﾎｺﾘでも髪って傷むんだよ｡	먼지라도 머리카락은 상해.	fix	defaults
 lookup:取り組む	竹内教授が取り組んだのは…。	타케우치 교수가 몰두한 것은….	fix	defaults
 lookup:取り組み	欠かせない取り組みなのです。	빠뜨릴 수 없는 노력인 것입니다.	fix	defaults
-lookup:ちくわ	ちくわにしか見えませんけど。	어묵밖에 보이지 않지만.	fix	defaults
+lookup:ちくわ	ちくわにしか見えませんけど。	어묵밖에 보이지 않지만요.	fix	defaults
 lookup:バレー	春の高校バレー福島県代表決定戦。	봄의 고등학교 배구 후쿠시마현 대표 결정전.	fix	defaults
 dict:lexical-caption-senses	一方の列車に、もう一方の列車の接近を	한편의 열차에, 다른 한쪽 열차 접근을	fix	lookup
 dict:lexical-caption-senses	空いているもう片方の手で	비어 있는 다른 한쪽 손으로	fix	lookup

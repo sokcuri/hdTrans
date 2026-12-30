@@ -66,7 +66,7 @@ cx:nandesuka-style:39	「失礼いたします。何なのか分かりません�
 cx:nandesuka-style:40	「失礼いたします。それは何なのですか？」	has:그건 뭡니까?	fix	rewrites
 cx:nandesuka-style:40	「失礼いたします。何なのですね」	lacks:뭡니까	keep	rewrites
 cx:nandesuka-style:41	「それ何なの？」	「그거 뭐야?」	keep	rewrites
-cx:nandesuka-style:42	「何なのですから」	「뭐니까요」	keep	rewrites
+cx:nandesuka-style:42	「何なのですから」	「무엇이니까요」	keep	rewrites
 cx:nandesuka-style:43	「なんっすか、先輩」	「뭐예요, 선배」	fix	rewrites
 cx:nandesuka-style:43	「なんっすか？」	「뭐예요?」	fix	rewrites
 cx:nandesuka-style:43	「そうなんっすか？」	lacks:뭐예요	keep	rewrites

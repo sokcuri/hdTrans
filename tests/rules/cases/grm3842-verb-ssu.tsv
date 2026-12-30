@@ -1,7 +1,7 @@
 # 규칙: GRM-3842
 rule	input	expected	kind	layer
 normalize:verb-ssu	「ナオの姐御なら、駐車場の方に行きましたッスよ」	「나오의 누님이라면, 주차장에 갔어요」	fix	normalize
-normalize:verb-ssu	後からどんな罰でも受けるッスから	나중에 어떤 벌이라도 받으니까	fix	normalize
+normalize:verb-ssu	後からどんな罰でも受けるッスから	나중에 어떤 벌이라도 받으니까요	fix	normalize
 normalize:verb-ssu	「なんかラジコンみたいなのが並んでるッスね」	「뭔가 무선조종 같은 게 늘어서 있네요」	fix	normalize
 normalize:verb-ssu	「……わかりましたッス」	「……알았어요」	fix	normalize
 normalize:verb-ssu	首を洗って待ってるっすよー！	목을 씻고 기다리고 있어요~!	fix	normalize

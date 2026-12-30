@@ -73,7 +73,7 @@ normalize:honorific-rashi	けい　それじゃ、あなたが向うでなすっ
 normalize:honorific-rashi	何の工場を やってらしたんですか？	무슨 공장을 하고 계셨습니까?	fix	normalize
 normalize:honorific-rashi	伯爵家のご令嬢は寄宿学校に入ってらしてマーリブル伯爵家が落ち着くまではそちらで保護してもらっているから安心してね、と。	백작가의 영애는 기숙 학교에 들어가 계셔 마리블 백작가가 침착할 때까지는 그쪽에서 보호받고 있으니까 안심해, 라고.	fix	normalize
 normalize:honorific-rashi	桜乃さんとご一緒に、お買い物はしてらしたんですよね？	사쿠라노 씨와 함께, 쇼핑은 하고 계신 거죠?	fix	normalize
-normalize:honorific-rashi	はい、随分長い間、１人でこの神社に引きこもってらしたようですので	네, 상당히 오랫동안, 혼자서 이 신사에 틀어박혀 계신 것 같므로	fix	normalize
+normalize:honorific-rashi	はい、随分長い間、１人でこの神社に引きこもってらしたようですので	네, 상당히 오랫동안, 혼자서 이 신사에 틀어박혀 계신 것 같으므로	fix	normalize
 normalize:honorific-rashi	それが…嫌ってらしたんですか？	그것이…싫어하고 계셨습니까?	fix	normalize
 normalize:honorific-rashi	真剣なお顔で こう ﾒﾆｭｰを 隅々まで見てらしたので てっきり ｸﾞﾙﾒ雑誌の調査員かと…｡	진지한 표정으로 이렇게 메뉴를 구석구석까지 보고 계셨으므로 틀림없이 미식 잡지의 조사원일까 하고….	fix	normalize
 normalize:honorific-rashi	で ホッとしてらした。	그리고 마음이 놓이고 계셨다.	fix	normalize

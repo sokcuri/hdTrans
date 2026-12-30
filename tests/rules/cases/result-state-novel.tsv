@@ -30,7 +30,7 @@ rewrite:result-state	それを調べるのが、お前たちの課題だ。	그�
 rewrite:result-state	「そんな事まで調べてるんですか！？」	「그런 일까지 조사해요!?」	keep	rewrites
 rewrite:result-state	「ね、とけてなくなっちゃうでしょ？」	「저기, 녹아 없어져버리잖아?」	keep	rewrites
 rewrite:result-state	よくいなくなるミサキに困ってるのと、	has:미사키 때문에	keep	rewrites
-rewrite:result-state	「部室がなくなったら困りますしねえ」	「동아리방이 없어지면 곤란하고」	keep	rewrites
+rewrite:result-state	「部室がなくなったら困りますしねえ」	「동아리방이 없어지면 곤란하고요」	keep	rewrites
 rewrite:result-state	あれから自分でも調べまくったんです！	그때부터 스스로도 마구 조사했습니다!	keep	rewrites
 rewrite:result-state	しかもゲブラー部隊がいなくなった今、	게다가 게브라 부대가 없어진 지금,	keep	rewrites
 rewrite:result-state	しょうもなくなって視線を前に戻すと、	시시하게 되어 시선을 앞에 두고 되돌리면,	keep	rewrites
@@ -40,7 +40,7 @@ rewrite:result-state	抱き上げても不快感を憶えなくなった。	안�
 rewrite:result-state	でも、段々暇に耐えられなくなってね。	하지만, 점점 한가하게 견딜 수 없게 돼.	keep	rewrites
 rewrite:result-state	ダチがひとりいなくなっちまったんだよ	친구가 혼자 없어져버렸어	keep	rewrites
 rewrite:result-state	使うと自分がいなくなってしまうから。	쓰면 자신이 없어져버리니까.	keep	rewrites
-rewrite:result-state	勝てば今日の借りもなくなりますしね」	이기면 오늘의 빚도 없어지고」	keep	rewrites
+rewrite:result-state	勝てば今日の借りもなくなりますしね」	이기면 오늘의 빚도 없어지고요」	keep	rewrites
 rewrite:result-state	取り返しがつかなくなる前に助けてやれ	돌이킬 수 없게 되기 전에 살려 주어라	keep	rewrites
 rewrite:result-state	同じ人間とは思えなくなってきた・・・	같은 인간이라고는 생각되지 않게 되었다···	keep	rewrites
 rewrite:result-state	時々、突然いなくなる人がいるだろう？	가끔, 갑자기 없어지는 사람이 있겠지?	keep	rewrites

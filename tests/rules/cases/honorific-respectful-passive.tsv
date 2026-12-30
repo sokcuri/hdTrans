@@ -11,7 +11,7 @@ rewrite:respectful-passive	やっと来られた。	드디어 올 수 있었다.
 rewrite:respectful-passive	お姉様が参加を許されるのは王宮主催の舞踏会で	누님이 참가가 허락되는 것은 왕궁 주최의 무도회에서	keep	rewrites
 rewrite:respectful-passive	教母様がシャーカーンに捕えられてしまってからは	has:교모님이	keep	rewrites
 rewrite:respectful-passive	王子様が召使さんたちによって庭にご案内されてきた。	왕자님이 하인 씨들에 의해 뜰에 안내되어 왔다.	keep	rewrites
-rewrite:respectful-passive	先輩方が卒業したら、私たちだけ残されるわけですから	선배님이 졸업하면, 저희만 남겨지는 것이니까	keep	rewrites
+rewrite:respectful-passive	先輩方が卒業したら、私たちだけ残されるわけですから	선배님이 졸업하면, 저희만 남겨지는 것이니까요	keep	rewrites
 rewrite:respectful-passive	陛下は手紙を書かれている。	폐하는 편지를 쓰고 계신다.	fix	rewrites
 rewrite:respectful-passive	先生は本を置かれている。	선생님은 책을 두고 계신다.	fix	rewrites
 rewrite:respectful-passive	陛下は座られている。	폐하는 앉아 계신다.	fix	rewrites

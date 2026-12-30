@@ -33,7 +33,7 @@ cx:s4k-yoroshikunai:50	「無理してお話されないでください。顔色
 cx:s4k-yoroshikunai:50	「閣下。それはよろしくありませぬ。	has:그것은 좋지 않사옵니다.	fix	rewrites
 cx:s4k-yoroshikunai:50	「陰口はよろしくありませんわね。	has:험담은 좋지 않아요.	fix	rewrites
 cx:s4k-yoroshikunai:50	「あらあこんばんは、おヒナちゃん。よろしくねえ」	!rule:cx:s4k-yoroshikunai:50	keep	rewrites
-cx:s4k-yoroshikunai:55	イザークの性格は……その、あまりよろしくありませんし。	has:좋지 않고.	fix	rewrites
+cx:s4k-yoroshikunai:55	イザークの性格は……その、あまりよろしくありませんし。	has:좋지 않고요.	fix	rewrites
 cx:s4k-yoroshikunai:55	「それじゃあ５００ロト。うん、毎度あり。またよろしくねぇ」	!rule:cx:s4k-yoroshikunai:55	keep	rewrites
 cx:s4k-yoroshikunai:50	無理強いはよろしくありませんでしたわ…」	has:좋지 않았어요…」	fix	rewrites
 cx:s4k-yoroshikunai:30	そういえばベッドもあまりよろしくありませんでした。	has:좋지 않았습니다.	fix	rewrites

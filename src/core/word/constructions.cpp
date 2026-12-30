@@ -783,8 +783,9 @@ constexpr NamedFeature kFeatures[] = {
          // sentence of the same speech follows (気にしてないし。全然…, spec GRM-3770).
          bool stopped = false;
          const auto trailing = [&](std::string_view t, std::size_t at) {
-             // A trailing ellipsis leaves the list open (待ってられないし……」), so it goes on.
-             const std::size_t end = MarksEnd(f.w, t, at, "。．！!.ーねさなよっ〜~ 　");
+             // A trailing ellipsis leaves the list open (待ってられないし……」), so it goes on. The tokens
+             // write the ー or ～ of a drawn-out end as ∼ (行くしー」).
+             const std::size_t end = MarksEnd(f.w, t, at, "。．！!.ーねさなよっ〜~∼ 　");
              const std::string_view run = t.substr(std::min(at, t.size()), std::min(end, t.size()) - std::min(at, std::min(end, t.size())));
              // (the token text writes 。 as .)
              for (const std::string_view stop : {"。", "．", "！", "!", "."}) {

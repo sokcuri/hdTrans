@@ -43,7 +43,7 @@ cx:kanenakatta:10	言いかねて黙った。	has:말하기 곤란해	keep	rewri
 cx:kanenakatta:10	お金がなかったので。	has:돈이 없었기 때문에	keep	rewrites
 dict:w:39369	誤解を招きかねませんでした。	has:부를 수도 있었습니다.	fix	lookup
 dict:w:39371	誤解を招きかねませんでしたので、	has:부를 수도 있었으므로,	fix	lookup
-dict:w:39373	誤解を招きかねませんので。	has:부를 수도 있으므로	fix	lookup
+dict:w:39373	誤解を招きかねませんので。	has:부를 수도 있으니까요	fix	lookup
 dict:w:39374	誤解を招きかねませんが、	has:부를 수도 있습니다만,	fix	lookup
 dict:w:39375	あいつならやりかねん。	has:할 수도 있다	fix	lookup
 dict:w:39378	やりかねんぞ。	has:할 수도 있어	fix	lookup

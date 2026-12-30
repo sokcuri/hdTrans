@@ -1,0 +1,118 @@
+# 규칙: GRM-8475, GRM-23, GRM-76, GRM-8206, GRM-8212, GRM-8270
+rule	input	expected	kind	layer
+cx:kara-cause:6	もう待ってるでしょうから。	벌써 기다리고 있을 테니까요.	fix	rewrites
+cx:kara-cause:6	母が捜してるでしょうから、帰ります。	어머니가 찾고 있을 테니까요, 돌아갑니다.	fix	rewrites
+cx:kara-cause:6	もう待ってるでしょう。	벌써 기다리고 있겠죠.	keep	rewrites
+cx:kara-cause:6	もう待ってるだろうから。	벌써 기다리고 있을 테니까.	keep	rewrites
+cx:kara-cause:24	もう行ったんですからな。	벌써 갔으니까요.	fix	rewrites
+cx:kara-cause:24	もう行ったんだからな。	벌써 갔으니까.	keep	rewrites
+cx:kara-cause:26	今日が初めてですからね。	오늘이 처음이니까요.	fix	rewrites
+cx:kara-cause:26	今日が初めてだからね。	오늘이 처음이니까.	keep	rewrites
+cx:kara-cause:40	今日が初めてですから。	오늘이 처음이니까요.	fix	rewrites
+cx:kara-cause:40	今日が初めてですか。	오늘이 처음입니까.	keep	rewrites
+cx:polite-link:10	ずっと待ってましたので、少し疲れました。	계속 기다리고 있었으므로, 조금 지쳤습니다.	fix	rewrites
+cx:polite-link:10	ずっと待っていたので、少し疲れました。	계속 기다리고 있었으므로, 조금 지쳤습니다.	keep	rewrites
+cx:polite-link:12	今日が初めてなんですんで。	오늘이 처음이니까요.	fix	rewrites
+cx:polite-link:12	今日が初めてなので。	오늘이 처음이므로.	keep	rewrites
+cx:polite-link:14	今日は暑いですので、窓を開けます。	오늘은 더우므로, 창을 엽니다.	fix	rewrites
+cx:polite-link:14	今日は暑いので、窓を開けます。	오늘은 덥기 때문에, 창을 엽니다.	keep	rewrites
+cx:polite-link:16	まだ学生なんですので。	아직 학생이니까요.	fix	rewrites
+cx:polite-link:16	まだ学生なので。	아직 학생이므로.	keep	rewrites
+cx:polite-link:20	こんなに暑いのですのに。	이렇게 더운데요.	fix	rewrites
+cx:polite-link:20	こんなに暑いのに。	이렇게 더운데.	keep	rewrites
+cx:polite-link:22	ずっと待ってましたのに。	계속 기다리고 있었는데요.	fix	rewrites
+cx:polite-link:22	ずっと待ってたのに。	계속 기다렸었는데.	keep	rewrites
+cx:polite-link:24	あの頃はまだ学生でしたのに。	그 무렵은 아직 학생이었는데요.	fix	rewrites
+cx:polite-link:24	あの頃はまだ学生だったのに。	그 무렵은 아직 학생이었는데.	keep	rewrites
+cx:polite-link:26	今日は暑いですのにね。	오늘은 더운데요.	fix	rewrites
+cx:polite-link:26	今日は暑いのにね。	오늘은 더운데.	keep	rewrites
+cx:polite-link:28	もう行ったんですのに。	벌써 갔는데요.	fix	rewrites
+cx:polite-link:28	もう行ったのに。	벌써 갔는데.	keep	rewrites
+cx:polite-link:30	まだ学生ですのにね。	아직 학생인데요.	fix	rewrites
+cx:polite-link:30	まだ学生なのにね。	아직 학생인데.	keep	rewrites
+cx:polite-link:40	ずっと待ってましたけれどもねぇ。	계속 기다리고 있었습니다만.	fix	rewrites
+cx:polite-link:40	ずっと待ってましたけれどもね。	계속 기다리고 있었습니다만.	keep	rewrites
+cx:polite-link:40	どこも探しましたけれどもないです。	어디도 찾았는데요 없습니다.	keep	rewrites
+cx:masu-kedo:5	私は待ってませんけれど。	저는 기다리지 않았습니다만.	fix	rewrites
+cx:masu-kedo:5	私は待ってないけれど。	나는 기다리지 않지만.	keep	rewrites
+cx:masu-kedo:7	すみませんけれど、もう閉店です。	죄송합니다만, 이제 폐점입니다.	fix	rewrites
+cx:masu-kedo:7	すみません、もう閉店です。	죄송합니다, 이제 폐점입니다.	keep	rewrites
+cx:masu-kedo:30	私は待ってませんが。	저는 기다리지 않았습니다만.	fix	rewrites
+cx:masu-kedo:30	私は待ってないが。	나는 기다리지 않지만.	keep	rewrites
+cx:masu-kedo:40	別に構いませんが。	딱히 상관없습니다만.	fix	rewrites
+cx:masu-kedo:40	別に構わないが。	딱히 상관없지만.	keep	rewrites
+cx:mono-ne:8	昨日は一緒に行きましたものね。	어제는 함께 갔잖아요.	fix	rewrites
+cx:mono-ne:8	昨日は一緒に行ったものね。	어제는 함께 간 것.	keep	rewrites
+cx:nda-mono:40	誰も待ってませんもんね。	아무도 기다리지 않았잖아요.	fix	rewrites
+cx:nda-mono:40	誰も待ってないもんね。	아무도 기다리지 않은 걸.	keep	rewrites
+cx:nda-mono:42	あの頃は学生でしたもんね。	그 무렵은 학생이었잖아요.	fix	rewrites
+cx:nda-mono:42	あの頃は学生だったもんね。	그 무렵은 학생이었잖아.	keep	rewrites
+cx:nda-mono:50	今日は暑くありませんもの。	오늘은 덥지는 않은걸요.	fix	rewrites
+cx:nda-mono:50	今日は暑くないもの。	오늘은 덥지 않은 것.	keep	rewrites
+cx:nda-mono:52	ずっと待ってましたもん。	계속 기다리고 있었는걸요.	fix	rewrites
+cx:nda-mono:52	ずっと待ってたもん。	계속 기다리고 있었는걸.	keep	rewrites
+cx:nda-mono:54	あの頃は学生でしたもの。	그 무렵은 학생이었는걸요.	fix	rewrites
+cx:nda-mono:54	あの頃は学生だったもの。	그 무렵은 학생이었던 것.	keep	rewrites
+cx:nda-mono:56	毎朝行きますものな。	매일 아침 가잖아요.	fix	rewrites
+cx:nda-mono:56	毎朝行くものな。	매일 아침 가는 것.	keep	rewrites
+cx:nda-mono:57	毎朝行きますものよ。	매일 아침 가는걸요.	fix	rewrites
+cx:nda-mono:57	毎朝行きますよ。	매일 아침 가요.	keep	rewrites
+cx:nda-mono:58	毎朝行きますものよ。	매일 아침 가는걸요.	fix	rewrites
+cx:nda-mono:58	毎朝行くものよ。	매일 아침 가는 것.	keep	rewrites
+cx:polite-trail:10	「今日は暑いですけど？」	「오늘은 더운데요?」	fix	rewrites
+cx:polite-trail:10	「今日は暑いけど？」	「오늘은 덥지만?」	keep	rewrites
+cx:polite-trail:12	「中には誰もいませんけど？」	「안에는 아무도 없는데요?」	fix	rewrites
+cx:polite-trail:12	「中には誰もいないけど？」	「안에는 아무도 없지만?」	keep	rewrites
+cx:polite-trail:14	「返事はまだですけど？」	「대답은 아직인데요?」	fix	rewrites
+cx:polite-trail:14	「返事はまだだけど？」	「대답은 아직이지만?」	keep	rewrites
+cx:polite-trail:16	それが知りたかったんですが。	그것을 알고 싶었습니다만.	fix	rewrites
+cx:polite-trail:16	それが知りたかったが。	그것을 알고 싶었지만.	keep	rewrites
+cx:polite-trail:18	雨の予定でしたが。	비의 예정이었습니다만.	fix	rewrites
+cx:polite-trail:18	雨の予定だったが。	비 예정이었지만.	keep	rewrites
+cx:polite-trail:20	朝から仕事がありますので。	아침부터 일이 있으니까요.	fix	rewrites
+cx:polite-trail:20	朝から仕事がありますので、失礼します。	아침부터 일이 있기 때문에, 실례합니다.	keep	rewrites
+cx:polite-trail:22	まだ時間がありますし	아직 시간이 있고요	fix	rewrites
+cx:polite-trail:22	まだ時間があるし	아직 시간이 있고	keep	rewrites
+cx:polite-trail:30	まだ子供ですものね。	아직 아이잖아요.	fix	rewrites
+cx:polite-trail:30	まだ子供だものね。	아직 아이인걸.	keep	rewrites
+cx:polite-trail:32	まだ子供ですもんよ。	아직 아이인걸요.	fix	rewrites
+cx:polite-trail:32	まだ子供だもの。	아직 아이인걸.	keep	rewrites
+cx:polite-trail:40	まだ一年生ですけど。	아직 1학년이지만요.	fix	rewrites
+cx:polite-trail:40	まだ一年生ですけど、頑張ります。	아직 1학년이지만, 노력하겠습니다.	keep	rewrites
+cx:polite-trail:41	それは私物ですのでね。	그것은 개인 물건이니까요.	fix	rewrites
+cx:polite-trail:41	それは私物なのでね。	그것은 개인 물건이므로.	keep	rewrites
+cx:polite-trail:42	それは私物ですので。	그것은 개인 물건이니까요.	fix	rewrites
+cx:polite-trail:42	それは私物なので。	그것은 개인 물건이므로.	keep	rewrites
+cx:polite-trail:43	もう何もないしな	이제 아무것도 없고	keep	rewrites
+cx:polite-trail:44	これは遊びじゃないんだから	이것은 놀이가 아니니까	keep	rewrites
+cx:polite-trail:46	ずっと待ってましたしねぇ。	계속 기다리고 있었고요.	fix	rewrites
+cx:polite-trail:46	ずっと待ってたしねぇ。	계속 기다리고 있었고.	keep	rewrites
+cx:polite-trail:48	まだ学生なんですしねぇ。	아직 학생이고요.	fix	rewrites
+cx:polite-trail:48	まだ学生なんだしねぇ。	아직 학생이니까.	keep	rewrites
+cx:polite-trail:50	ずっと待ってましたので。	계속 기다리고 있었으니까요.	fix	rewrites
+cx:polite-trail:50	ずっと待ってましたので、少し疲れました。	계속 기다리고 있었으므로, 조금 지쳤습니다.	keep	rewrites
+cx:polite-trail:52	お客様もいらっしゃいますので。	손님도 계시니까요.	fix	rewrites
+cx:polite-trail:52	お客様もいらっしゃいますので、静かにします。	손님도 계시므로, 조용하게 합니다.	keep	rewrites
+cx:polite-trail:54	今日は暑いですので。	오늘은 더우니까요.	fix	rewrites
+cx:polite-trail:54	今日は暑いですので、窓を開けます。	오늘은 더우므로, 창을 엽니다.	keep	rewrites
+cx:polite-trail:56	まだ学生なんですので。	아직 학생이니까요.	fix	rewrites
+cx:polite-trail:56	まだ学生なので。	아직 학생이므로.	keep	rewrites
+cx:lone-connective:11	ですけど、面白い話です。	하지만, 재미있는 이야기입니다.	fix	rewrites
+cx:lone-connective:11	本当の話ですけど、面白いです。	진정한 이야기이지만, 재미있습니다.	keep	rewrites
+cx:polite-trail:43	これはただの紙ですしね	이것은 그냥 종이이고요	fix	rewrites
+cx:polite-trail:44	これはただの紙ですし	이것은 그냥 종이이고요	fix	rewrites
+cx:polite-trail:10	「今日は暑いですけども？」	「오늘은 더운데요?」	fix	rewrites
+cx:polite-trail:40	「まだ一年生ですけどー」	「아직 1학년이지만요~」	fix	rewrites
+cx:polite-trail:40	「まだ一年生ですけどぉ……」	「아직 1학년이지만요……」	fix	rewrites
+cx:polite-trail:40	まだ一年生ですけどもね。	아직 1학년이지만요.	fix	rewrites
+cx:polite-trail:20	どこにも行きませんけども。	어디에도 가지 않지만요.	fix	rewrites
+cx:polite-trail:20	「恥ずかしいですけど……聞いてください」	「부끄럽지만……들어 주세요」	keep	rewrites
+cx:polite-trail:20	「まだ時間がありますしー」	「아직 시간이 있고요~」	fix	rewrites
+cx:polite-trail:22	「せっかくですから……着てみます」	「모처럼이니까……입어 보겠습니다」	keep	rewrites
+cx:polite-trail:20	「誰も待ってませんからね……でも行きます」	「아무도 기다리지 않으니까요……하지만 갑니다」	fix	rewrites
+cx:polite-trail:42	「ですから、もう帰ります」	「그러니까, 이제 돌아갑니다」	keep	rewrites
+cx:polite-trail:16	雨が降りますが、出かけます。	비가 옵니다만, 나갑니다.	keep	rewrites
+cx:polite-trail:18	雨の予定でしたが、晴れました。	비의 예정이었지만, 개었습니다.	keep	rewrites
+cx:lone-connective:11	「知らない……ですけど」	「모른다……하지만」	fix	rewrites
+cx:lone-connective:11	今日の題は「待って！」ですけど。	오늘의 제목은 「기다려!」이지만요.	keep	rewrites
+cx:polite-link:40	あちこち探したけれどもない。	여기저기 찾았지만 않는다.	keep	rewrites
