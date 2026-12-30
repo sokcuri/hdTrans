@@ -163,6 +163,7 @@ aux.stem-only	たい
 //= ending.taunt-not-after	The kana after which よーだ of ending.taunt is ようだ spelled long, not a sulky tag (夢のよーだ, 静かなよーだ).
 //= ending.voice-condition	Conditions and concessions after (ら)れ: when the main clause is a trouble of stem.adverse-outcome the (ら)れ is the passive (見られたら困る), and a word of word.ability-scope before one makes no potential (誰だってそう言われたら).
 //= ending.voice-desire	Forms of wanting after (ら)れ, which only the passive takes (褒められたい, 見られたくない).
+//= ending.te-iru-bare	Ends of a contracted ている (てますか, てるんですか, てるの, てませんか) whose ending rows write the plain present with no 고 있 (spec REG-16).
 //= ending.voice-readily	Words on the stem form after (ら)れ that say how readily, how much or how long it happens, which only the passive takes (忘れられやすい, 見られにくい, 忘れられがち, 見られすぎる, 言われ続ける; the potential of one is 言い続けられる), and かね of what may well happen after (ら)れ or せ (誤解されかねない, 狂わせかねない -게 할 수도 있다; LEX-7507).
 //= ending.voice-polite	Polite forms after (ら)れ; in a question with no subject they ask the listener, whose act the (ら)れ honours (何を読まれているんですか 무엇을 읽고 계십니까).
 //= ending.concession	Ends of a conjugated word that concede, even if: the past in たって or だって and the volitional before と or が (考えたって, 言ったって, 読んだって, 頑張ろうと, 泣こうが, 高かろうが, 何だろうと). A いくら before them is 아무리 (いくら考えたって 아무리 생각해도), not a question of how much.
@@ -2161,6 +2162,23 @@ ending.voice-desire	たかっ
 ending.voice-desire	たが
 ending.voice-desire	たけれ
 ending.voice-desire	たき
+
+ending.te-iru-bare	てますか
+ending.te-iru-bare	てるんですか
+ending.te-iru-bare	てるのですか
+ending.te-iru-bare	てるのです
+ending.te-iru-bare	てるの
+ending.te-iru-bare	てるのっ
+ending.te-iru-bare	てるわね
+ending.te-iru-bare	てませんか
+ending.te-iru-bare	でますか
+ending.te-iru-bare	でるんですか
+ending.te-iru-bare	でるのですか
+ending.te-iru-bare	でるのです
+ending.te-iru-bare	でるの
+ending.te-iru-bare	でるのっ
+ending.te-iru-bare	でるわね
+ending.te-iru-bare	でませんか
 
 ending.voice-readily	やす
 ending.voice-readily	にく
