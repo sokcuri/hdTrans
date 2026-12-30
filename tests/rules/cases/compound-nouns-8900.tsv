@@ -1,0 +1,327 @@
+# 규칙: LEX-8900, LEX-8901
+rule	input	expected	kind	layer
+dict:crit-compounds	うなぎの焼き色がつくまで焼く。	has:노릇한 색	fix	lookup
+dict:crit-compounds	皮目に焼き色をつけます。	껍질 쪽에 노릇한 색을 냅니다.	fix	lookup
+sense:つく	焼き色がついたら裏返す。	노릇한 색이 나면 뒤집는다.	fix	senses
+dict:crit-compounds	「もつ煮込み定食のもつ抜きにするわ！」	「곱창 조림 정식의 곱창 빼기로 할게!」	fix	lookup
+dict:crit-compounds	せっかくなので人気のもつ煮込みを	has:곱창 조림을	fix	lookup
+dict:crit-compounds	塩もつ鍋を出して	has:곱창전골	fix	lookup
+dict:crit-compounds	卵かけご飯を食べる。	날달걀밥을 먹는다.	fix	lookup
+dict:crit-compounds	らーめんをすする。	has:라면을	fix	lookup
+dict:crit-compounds	鶏もも肉を焼く。	닭다리살을 굽는다.	fix	lookup
+dict:crit-compounds	具材には牛もも肉に滑らかな蒸し卵	has:소 허벅지살에	fix	lookup
+dict:crit-compounds	豚バラ肉を炒める。	삼겹살을 볶는다.	fix	lookup
+dict:kanaeq:48907	地どりを焼く。	토종닭을 굽는다.	fix	lookup
+dict:crit-compounds	豆腐を下茹でする。	두부를 초벌로 삶는다.	fix	lookup
+dict:crit-compounds	下茹でした大根	초벌로 삶은 무	fix	lookup
+dict:crit-compounds	大根を下ゆでしておく。	무를 초벌로 삶아 둔다.	fix	lookup
+dict:crit-compounds	さっと湯通しします。	has:데칩니다	fix	lookup
+dict:crit-compounds	湯通ししたタコ	데친 문어	fix	lookup
+dict:crit-compounds	少ない油で調理できるという揚げ焼きにも注意が必要	has:튀김구이에도	fix	lookup
+dict:crit-compounds	多めの油で揚げ焼きします。	has:튀기듯 굽습니다	fix	lookup
+dict:crit-compounds	みんなで芋煮を食べた。	모두 토란국을 먹었다.	fix	lookup
+cx:made-ahead:10	冬に食べたい作り置き料理	has:미리 만들어 둔 요리	fix	rewrites
+dict:crit-compounds	ケンカも恩も１０倍返し。	has:10배로 갚기	fix	lookup
+dict:crit-compounds	３倍返しされた。	3배로 되돌려받았다.	fix	lookup
+dict:crit-compounds	明日もすっきり冬晴れというのが	has:맑은 겨울 날씨	fix	lookup
+dict:crit-compounds	空は冬晴れて気持ちいい。	하늘은 맑게 개어 기분 좋다.	fix	lookup
+dict:crit-compounds	胸騒ぎがする。	불길한 예감이 든다.	fix	lookup
+sense:おさまる	胸騒ぎがおさまらない。	불길한 예감이 가라앉지 않는다.	fix	senses
+dict:crit-compounds	覗き見しているつもりはない。	has:훔쳐보고	fix	lookup
+dict:crit-compounds	虚無の闇を覗き見る。	허무의 어둠을 들여다본다.	fix	lookup
+dict:crit-compounds	傷を覗き見されたことは	has:들여다보였	fix	lookup
+dict:crit-compounds	動物を刺激しないで こっそりのぞき見。	has:몰래 훔쳐보기	fix	lookup
+dict:crit-compounds	子ヤギが生まれました。	새끼 염소가 태어났습니다.	fix	lookup
+dict:crit-compounds	迷子の子ゾウ	has:새끼 코끼리	fix	lookup
+dict:crit-compounds	巻き爪が痛い。	내향성 발톱이 아프다.	fix	lookup
+dict:crit-compounds	癒し手を探す。	치유사를 찾는다.	fix	lookup
+dict:crit-compounds	来園者が増えています。	방문객이 늘어나고 있습니다.	fix	lookup
+dict:w:48145	来院した患者	내원한 환자	fix	lookup
+dict:w:48145	予約せずに車で突然来院。	has:갑자기 내원	fix	lookup
+dict:w:48146	ご来館の皆様へ	방문하신 여러분에게	fix	lookup
+dict:w:48147	去年も来校しました。	has:학교 방문했습니다	fix	lookup
+dict:w:48152	来秋に公開される。	내년 가을에 공개된다.	fix	lookup
+dict:crit-compounds	隣駅まで歩く。	옆 역까지 걷는다.	fix	lookup
+dict:crit-compounds	隣駅で降りる。	옆 역에서 내린다.	fix	lookup
+dict:crit-compounds	突き指しました。	손가락을 삐었습니다.	fix	lookup
+dict:crit-compounds	左前方に敵がいる。	왼쪽 전방에 적이 있다.	fix	lookup
+dict:crit-compounds	左前方で爆発した。	왼쪽 전방에서 폭발했다.	fix	lookup
+dict:crit-compounds	右前方向に進め。	오른쪽 앞 방향으로 나아가라.	fix	lookup
+dict:crit-compounds	史上最高齢で優勝した。	사상 최고령으로 우승했다.	fix	lookup
+dict:crit-compounds	陸曹長が来た。	육조장이 왔다.	fix	lookup
+dict:crit-compounds	海佐が来た。	해좌가 왔다.	fix	lookup
+dict:crit-compounds	公開手配されました。	공개 수배되었습니다.	fix	lookup
+dict:crit-compounds	手配写真に似ている。	has:수배 사진을	fix	lookup
+dict:crit-compounds	人魚姫の物語	인어공주의 이야기	fix	lookup
+dict:crit-compounds	腸内環境を整える。	has:장내 환경을	fix	lookup
+dict:crit-compounds	同じ日本人として	같은 일본인으로서	fix	lookup
+dict:crit-compounds	同じ日本当に驚いた。	같은 날 정말로 놀랐다.	fix	lookup
+dict:crit-compounds	置き配を頼む。	문 앞 배송을 부탁한다.	fix	lookup
+dict:crit-compounds	置き配達をお願いします。	문 앞 배송을 부탁드립니다.	fix	lookup
+dict:crit-compounds	子宮頸がんの検査	자궁경부암의 검사	fix	lookup
+dict:crit-compounds	抗がん作用がある。	항암 작용이 있다.	fix	lookup
+sense:まずい	この鶏もも肉はまずい。	이 닭다리살은 맛이 없다.	fix	senses
+dict:crit-compounds	肉がまずい。	고기가 맛이 없다.	keep	lookup
+dict:crit-compounds	お湯を通して温める。	lacks:데치	keep	lookup
+dict:crit-compounds	話し合いで決める。	대화로 결정한다.	keep	lookup
+dict:crit-compounds	本を貸し出した。	책을 대출했다.	keep	lookup
+dict:crit-compounds	駅前で待つ。	역 앞에서 기다린다.	keep	lookup
+dict:crit-compounds	前方を見る。	전방을 본다.	keep	lookup
+dict:crit-compounds	日本人として	일본인으로서	keep	lookup
+dict:crit-compounds	中を覗いて見た。	안을 들여다 보았다.	keep	lookup
+dict:crit-compounds	倍にして返す。	두 배로 갚는다.	keep	lookup
+dict:crit-compounds	隣駅前で待つ。	has:역 앞에서	keep	lookup
+dict:crit-compounds	店側で用意する。	has:측에서	keep	lookup
+dict:w:48145	将来院長になる。	장래 원장이 된다.	keep	lookup
+dict:w:48144	来て園に入る。	lacks:방문	keep	lookup
+dict:w:48149	未来館に行く。	미래관에 간다.	keep	lookup
+dict:w:48151	以来韓国に住む。	has:한국에 산다	keep	lookup
+dict:jisjk:92322	車の前方が当たった。	lacks:해당	fix	lookup
+dict:jisjk:92322	この部屋が控室に当たる。	이 방이 대기실에 해당된다.	keep	lookup
+dict:jisjk:92322	京都は昔の都に当たる。	has:에 해당된다	keep	lookup
+dict:kanaeq:48910	がんは人生を変えます。	암은 인생을 바꿉니다.	fix	lookup
+dict:kanaeq:48910	血液のがんで闘病を続けていた	has:혈액의 암으로	fix	lookup
+dict:kanaeq:48910	数か月でがんが小さくなりました。	has:암이 작아졌습니다	fix	lookup
+dict:kanaeq:48910	薬でがんの進行を抑える。	약으로 암 진행을 억제한다.	fix	lookup
+dict:kanaeq:48910	多くのがんを完治できる	has:많은 암을	fix	lookup
+dict:kanaeq:48910	がんになって以降 全国を飛び回る	has:암이	fix	lookup
+dict:kanaeq:48910	２人に１人が、がんにかかる。	has:암에 걸린다	fix	lookup
+dict:kanaeq:48910	父はがんです。	has:암입니다	fix	lookup
+dict:kanaeq:48910	そして、ＡＩはがんを治せるかも	has:암을 고칠	fix	lookup
+dict:kanaeq:48910	形質細胞ががん化して異常に増える	has:암화	fix	lookup
+dict:crit-compounds	最後にがん教育について触れたい	has:암 교육에	fix	lookup
+dict:crit-compounds	「全国がん登録」が始まりました。	has:전국 암 등록	fix	lookup
+dict:crit-compounds	医師やがん経験者を招く。	의사나 암 경험자를 부른다.	fix	lookup
+dict:crit-compounds	がん死亡率が下がる。	암 사망률이 내려간다.	fix	lookup
+dict:crit-compounds	がんかどうかは診断できない。	암인지 아닌지는 진단할 수 없다.	fix	lookup
+dict:kanaeq:48900	この色みは春だけ	has:이 색감은	fix	lookup
+dict:kanaeq:48901	鶏ももを漬ける。	닭다리살을 담근다.	fix	lookup
+dict:kanaeq:48906	牛ももが柔らかい。	소 허벅지살이 부드럽다.	fix	lookup
+dict:kanaeq:48912	炊きだしが始まる。	식사 공급이 시작된다.	fix	lookup
+dict:kanaeq:48913	がん固な人だ。	완고한 사람이다.	fix	lookup
+dict:kanaeq:48914	がん丈な箱。	튼튼한 상자.	fix	lookup
+dict:crit-compounds	卵、がんもなど	has:간모도키	fix	lookup
+dict:crit-compounds	がんもを煮る。	간모도키를 익힌다.	fix	lookup
+dict:crit-compounds	がんを飛ばすな。	노려보지 마.	fix	lookup
+dict:crit-compounds	がん無視された。	철저히 무시당했다.	fix	lookup
+dict:crit-compounds	がん泣きした。	엉엉 울었다.	fix	lookup
+dict:kanaeq:48910	がんがんやろう。	lacks:암	keep	lookup
+dict:kanaeq:48910	がんばって！	힘내!	keep	lookup
+dict:kanaeq:48910	今日もがんばるぞ。	오늘도 열심히 하겠어.	keep	lookup
+dict:kanaeq:48910	がんとして譲らない。	완강히 양보하지 않는다.	keep	lookup
+dict:kanaeq:48910	彼をがん見していた。	그를 뚫어져라 쳐다보고 있었다.	keep	lookup
+dict:kanaeq:48910	がん患者が増える。	암 환자가 늘어난다.	keep	lookup
+dict:kanaeq:48910	早くしなければならんがんす。	lacks:암	keep	lookup
+dict:kanaeq:48909	早期がんばって。	lacks:암	keep	lookup
+dict:kanaeq:48900	すごい色みたいだ。	has:색 같	keep	lookup
+dict:kanaeq:48901	鶏ももう食べた。	lacks:다리살	keep	lookup
+dict:kanaeq:48910	目がかすんだ。	눈이 침침해졌다.	keep	lookup
+dict:kanaeq:48910	顔がゆがんで見えた。	얼굴이 뒤틀려 보였다.	keep	lookup
+dict:kanaeq:48910	そこにしゃがんで待つ。	거기에 주저앉아 기다린다.	keep	lookup
+dict:crit-compounds	かじると焼き色がきれいだ。	has:노릇한 색이	fix	lookup
+sense:つきる	焼き色がつきました。	노릇한 색이 났습니다.	fix	senses
+dict:crit-compounds	生姜焼き目当ての客	has:목적의	keep	lookup
+dict:crit-compounds	毛皮目当ての密猟	모피 목적의 밀렵	keep	lookup
+dict:crit-compounds	皮目当ての狩り	가죽 목적의 사냥	keep	lookup
+dict:crit-compounds	揚げ焼きそばを食べる。	튀김 야키소바를 먹는다.	keep	lookup
+dict:crit-compounds	芋煮物を食べる。	감자 조림을 먹는다.	keep	lookup
+dict:crit-compounds	芋煮えた？	감자가 익었어?	keep	lookup
+dict:crit-compounds	らーめん屋に行く。	라면집에 간다.	fix	lookup
+dict:kanaeq:48919	らーめんやが並ぶ通り	has:라면집이	fix	lookup
+dict:kanaeq:48919	らーめんやうどんを食べる。	라면이나 우동을 먹는다.	keep	lookup
+dict:crit-compounds	男の子パンダが生まれました。	남자아이 판다가 태어났습니다.	keep	lookup
+dict:crit-compounds	女の子ゾウが来た。	여자아이 코끼리가 왔다.	fix	lookup
+dict:w:48159	答え合わせをしよう。	정답 확인을 하자.	fix	lookup
+dict:w:48195	答え合わせてみよう。	답을 맞추어 보자.	fix	lookup
+dict:w:48191	一緒に答え合わせした。	함께 정답 확인했다.	fix	lookup
+dict:crit-compounds	隙間から覗き見える肌	틈새에서 들여다보이는 피부	fix	lookup
+dict:crit-compounds	癒し手段を探す。	치유 수단을 찾는다.	fix	lookup
+dict:crit-compounds	置き配送を頼む。	문 앞 배송을 부탁한다.	fix	lookup
+dict:crit-compounds	冬晴れの日が続く。	맑은 겨울날이 계속된다.	fix	lookup
+dict:w:48134	３等陸曹の男性	3등 육조의 남성	fix	lookup
+dict:w:48134	陸曹から教えてもらう。	육조가 가르쳐 준다.	keep	lookup
+dict:w:48137	東海佐藤さんです。	lacks:해좌	keep	lookup
+dict:crit-compounds	右前方に走る。	오른쪽 전방으로 달린다.	keep	lookup
+dict:jisjk:6344	それは鶏むね肉でやることが多い。	has:닭가슴살로 하는	fix	lookup
+dict:jisjk:6344	犬に鶏むね肉をやる。	개에게 닭가슴살을 준다.	keep	lookup
+dict:kanaeq:48910	ほかのがんも小さくなった。	다른 암도 작아졌다.	fix	lookup
+dict:crit-compounds	がんもに味が染みる。	간모도키에 맛이 스며든다.	fix	lookup
+dict:crit-compounds	気温ががんと上がる。	기온이 확 오른다.	fix	lookup
+dict:crit-compounds	がんと音がした。	쾅 소리가 났다.	fix	lookup
+dict:crit-compounds	がんをつけるな。	노려보지 마.	fix	lookup
+dict:crit-compounds	がん首をそろえて何をしている。	has:얼굴을 모아	fix	lookup
+dict:kanaeq:48917	みんなでがん張ろう。	모두 분발하자.	fix	lookup
+dict:crit-compounds	彼はがん張り屋だ。	그는 노력가다.	fix	lookup
+dict:crit-compounds	その鳥ももがいていた。	그 새도 발버둥 치고 있었다.	keep	lookup
+dict:jisjk:6344	ラーメンじゃん マジでやってるよ。	has:진짜로 하고	fix	local
+dict:jisjk:4904	塩でやるとうまい。	소금으로 하면 맛있다.	fix	local
+dict:jisjk:4904	肉を焼くのがうまい。	고기를 굽는 것이 능숙하다.	keep	local
+dict:jisjk:4904	うまいですね、この焼き目。	맛있네요, 이 구운 자국.	fix	local
+dict:crit-compounds	両面に焼き色をつけ、煮込む。	has:양면에 노릇한 색을 내,	fix	lookup
+dict:crit-compounds	表面だけ焼き色をつけ。	표면만 노릇한 색을 내고.	fix	lookup
+dict:jisjk:265356	皮に焦げ目をつける。	껍질에 탄 자국을 낸다.	fix	local
+dict:jisjk:265356	皮のジャケットを着る。	has:가죽	keep	local
+dict:crit-compounds	まず皮目のほうを焼く。	우선 껍질 쪽을 굽는다.	fix	lookup
+dict:crit-compounds	作り置きは用意したよ。	미리 만들어 둔 것은 준비했어.	fix	lookup
+dict:crit-compounds	鶏モモ肉を焼く。	닭다리살을 굽는다.	fix	lookup
+dict:crit-compounds	次はモモ肉のステーキです。	다음은 허벅지살의 스테이크입니다.	fix	lookup
+dict:crit-compounds	鶏ムネ肉はしっとりしている。	has:닭가슴살은	fix	lookup
+dict:crit-compounds	朝は卵掛けご飯を食べる。	아침은 날달걀밥을 먹는다.	fix	lookup
+dict:crit-compounds	だし巻卵を焼く。	계란말이를 굽는다.	fix	lookup
+dict:crit-compounds	同じ日本社で会議があった。	같은 날 본사에서 회의가 있었다.	keep	lookup
+dict:crit-compounds	同じ日本社会で生きる。	같은 일본 사회에서 산다.	fix	lookup
+dict:jisjk:6344	それは鶏むねとかでやることが多い。	has:하는 것이 많다	fix	local
+dict:crit-compounds	作り置きしておくと便利だ。	미리 만들어 두면 편리하다.	fix	lookup
+dict:crit-compounds	料理は作り置きしません。	요리는 미리 만들어 두지 않습니다.	fix	lookup
+dict:crit-compounds	週末に作り置きをする。	주말에 미리 만들어 둔다.	fix	lookup
+dict:crit-compounds	作り置きをしっかり保存する。	has:것을 제대로	keep	lookup
+dict:crit-compounds	下茹でされた野菜	초벌로 삶아진 야채	fix	lookup
+dict:crit-compounds	湯通しされたタコ	데쳐진 문어	fix	lookup
+dict:crit-compounds	がんと落ち着いて向き合う。	암과 차분하게 마주본다.	keep	lookup
+sense:まずい	この鶏モモ肉はまずい。	이 닭다리살은 맛이 없다.	fix	senses
+sense:うまい	この揚げ焼きはうまい。	이 튀김구이는 맛있다.	fix	senses
+sense:辛い	辛い作り置き料理	매운 미리 만들어 둔 요리	fix	senses
+dict:crit-compounds	揚げ焼きをいただきます。	튀김구이를 먹습니다.	fix	lookup
+cx:made-ahead:10	作り置き料理ができる。	미리 만들어 둔 요리를 할 수 있다.	fix	rewrites
+sense:乗せる	卵かけご飯に乗せて食べる。	날달걀밥에 얹어 먹는다.	fix	senses
+sense:お供	卵かけご飯のお供	날달걀밥의 반찬	fix	senses
+sense:潰す	海老芋を潰す。	에비이모를 으깬다.	fix	senses
+sense:魚	魚の揚げ焼き	생선의 튀김구이	fix	senses
+sense:魚	魚に焼き色をつける。	생선에 노릇한 색을 낸다.	fix	senses
+sense:魚	魚が泳いでいる。	물고기가 헤엄치고 있다.	keep	senses
+sense:卵	卵に焦げ目をつける。	계란에 탄 자국을 낸다.	fix	senses
+sense:生地	生地に焼き色をつける。	반죽에 노릇한 색을 낸다.	fix	senses
+sense:生地	この生地は綺麗な色だ。	이 옷감은 예쁜 색이다.	keep	senses
+sense:薄い	薄い焼き色	연한 노릇한 색	fix	senses
+sense:濃い	濃い焼き色がついた。	짙은 노릇한 색이 났다.	fix	senses
+sense:落ち着く	胸騒ぎが落ち着いた。	불길한 예감이 진정되었다.	fix	senses
+sense:切る	巻き爪を切る。	내향성 발톱을 깎는다.	fix	senses
+sense:飲む	抗がん薬を飲む。	항암제를 먹는다.	fix	senses
+sense:激しい	激しい頭位めまい症	심한 두위 현훈증	fix	senses
+sense:伸びる	左前方向に伸びる。	왼쪽 앞 방향으로 뻗는다.	fix	senses
+sense:古い	古い手配写真	오래된 수배 사진	fix	senses
+sense:求める	公開手配を求める。	공개 수배를 요구한다.	fix	senses
+sense:やさしい	やさしい子ゾウ	상냥한 새끼 코끼리	fix	senses
+sense:グー	グーでがんと殴る。	주먹으로 쾅 때린다.	fix	senses
+sense:お盆	お盆をがんと叩く。	쟁반을 쾅 두드린다.	fix	senses
+sense:コシ	コシのあるらーめん	쫄깃한 라면	fix	senses
+sense:シメる	らーめんでシメる。	라면으로 마무리한다.	keep	senses
+dict:crit-compounds	らーめんを試してみて。	라면을 먹어 봐.	keep	lookup
+dict:jisjk:116138	らーめんを二杯食べた。	라면을 두 그릇 먹었다.	keep	local
+dict:crit-compounds	冬晴れの日差し	맑은 겨울 햇살	fix	lookup
+sense:差し込む	冬晴れの日が差し込む。	맑은 겨울날이 비춘다.	keep	senses
+cx:made-ahead:10	新たな作り置き料理です。	새로운 미리 만들어 둔 요리입니다.	fix	rewrites
+cx:made-ahead:17	作り置きレシピを見る。	미리 만들어 두는 요리 레시피를 본다.	fix	rewrites
+cx:made-ahead:20	作り置きのカレーを温める。	미리 만들어 둔 카레를 데운다.	fix	rewrites
+cx:made-ahead:30	作り置きはせずに毎日作る。	미리 만들어 두는 것은 하지 않고 매일 만든다.	keep	rewrites
+cx:made-ahead:30	作り置きを始めた。	미리 만들어 두는 것을 시작했다.	fix	rewrites
+dict:crit-compounds	作り置きを食べる。	미리 만들어 둔 것을 먹는다.	fix	lookup
+cx:dish-yaru:10	もつ煮込みをやってます。	곱창 조림을 하고 있습니다.	fix	rewrites
+cx:dish-ready:10	料理ができました。	요리가 다 되었습니다.	fix	rewrites
+cx:dish-ready:10	揚げ焼きができました。	튀김구이가 다 되었습니다.	fix	rewrites
+cx:dish-ready:10	料理ができる人が好き。	요리를 할 수 있는 사람을 좋아해.	keep	rewrites
+cx:dish-ready:10	料理ができたほうがいい。	요리를 할 수 있는 편이 좋다.	keep	rewrites
+cx:noun-not-stem:10	野菜は湯通し時間が大事です。	야채는 데치기 시간이 중요합니다.	fix	rewrites
+cx:noun-not-stem:20	今日も倍返し宣言。	오늘도 배로 갚기 선언.	fix	rewrites
+dict:jisjk:27215	全国手配された男	전국 수배된 남자	fix	local
+dict:jisjk:27215	車の手配をする。	차 준비를 한다.	keep	local
+dict:crit-compounds	手配写真を撮っている。	수배 사진을 찍고 있다.	fix	lookup
+sense:とる	手配写真をとりに行く。	수배 사진을 찍으러 간다.	keep	senses
+sense:高い	抗がん薬が高い。	항암제가 비싸다.	fix	senses
+sense:高い	抗がん剤の効果が高い。	항암제의 효과가 높다.	keep	senses
+sense:打つ	抗がん薬を打つ。	항암제를 놓는다.	fix	senses
+sense:打つ	がん対策を打つ。	암 대책을 강구한다.	fix	senses
+sense:取る	がん対策を取る。	암 대책을 세운다.	fix	senses
+sense:取る	白出汁を取る。	시로다시를 낸다.	fix	senses
+sense:薄い	薄い豚バラ肉	얇은 삼겹살	fix	senses
+dict:crit-compounds	頭位めまい症になった。	두위 현훈증에 걸렸다.	fix	lookup
+dict:crit-compounds	置き配ができる。	문 앞 배송을 할 수 있다.	fix	lookup
+dict:crit-compounds	同じ日本人に聞く。	같은 일본인에게 묻는다.	fix	lookup
+dict:crit-compounds	同じ日本人にもらった。	같은 일본인에게 받았다.	fix	lookup
+dict:w:48157	がん経験者の中に	암 경험자 중에	fix	lookup
+dict:crit-compounds	むね肉が焼けた。	가슴살이 구워졌다.	fix	lookup
+dict:crit-compounds	もも肉を刻む。	허벅지살을 잘게 썬다.	fix	lookup
+pack:cue-chosen-senses:14	芋煮を振る舞う。	토란국을 대접한다.	fix	packs
+pack:sense-defaults:agaru:2	鶏もも肉が揚がった。	닭다리살이 튀겨졌다.	fix	packs
+pack:sense-defaults:ochikomu:1	来園者数が落ち込んだ。	방문객 수가 줄어들었다.	fix	packs
+sense:うまい	うまいらーめん屋	맛있는 라면집	fix	senses
+dict:crit-compounds	作り置きしとけばいい。	미리 만들어 두면 된다.	fix	lookup
+dict:crit-compounds	同じ日本語学校に通う。	같은 일본어 학교에 다닌다.	fix	lookup
+cx:dish-yaru:10	猫に鶏もも肉をやる。	고양이에게 닭다리살을 준다.	keep	rewrites
+cx:dish-yaru:20	朝食の時に卵かけご飯をやったんですよ。	아침 식사 때에 날달걀밥을 한 거예요.	fix	rewrites
+cx:dish-yaru:20	夕方に鶏もも肉をやる。	저녁에 닭다리살을 한다.	fix	rewrites
+cx:dish-yaru:20	夕方に犬に鶏むね肉をやる。	저녁에 개에게 닭가슴살을 준다.	keep	rewrites
+cx:dish-yaru:20	犬が来た時に鶏もも肉をやる。	개가 왔을 때 닭다리살을 준다.	keep	rewrites
+cx:made-ahead:10	作り置きが多い。	미리 만들어 둔 것이 많다.	keep	rewrites
+cx:made-ahead:15	作り置き惣菜を買う。	미리 만들어 둔 반찬을 산다.	fix	rewrites
+cx:made-ahead:15	惣菜を作り置きした。	반찬을 미리 만들어 두었다.	keep	rewrites
+cx:made-ahead:17	作り置きを食べた。	미리 만들어 둔 것을 먹었다.	keep	rewrites
+cx:made-ahead:20	作り置きは便利だ。	미리 만들어 둔 것은 편리하다.	keep	rewrites
+cx:made-ahead:40	作り置きがちだ。	미리 만들어 두기 십상이다.	fix	rewrites
+cx:made-ahead:40	作り置きが並ぶ。	미리 만들어 둔 것이 늘어선다.	keep	rewrites
+cx:noun-not-stem:10	野菜を湯通しした。	야채를 데쳤다.	keep	rewrites
+cx:noun-not-stem:20	今日も倍返しした。	오늘도 배로 갚았다.	keep	rewrites
+cx:noun-not-stem:20	今度は倍返しにしてやる。	lacks:갚으러	fix	rewrites
+cx:noun-not-stem:20	倍返しに行く。	배로 갚으러 간다.	keep	rewrites
+dict:jisjk:4012	これは倍返しと思え。	이것은 배로 갚기라고 생각해라.	fix	local
+dict:jisjk:4012	定員は10人とする。	정원은 10명으로 한다.	keep	local
+dict:jisjk:259946	敵は右前方向にいる。	적은 오른쪽 앞 방향에 있다.	fix	local
+dict:jisjk:259946	塀の向こう側にいる犬	담의 저쪽 편에 있는 개	fix	local
+dict:jisjk:259946	私の後ろにいろ。	내 뒤에 있어라.	fix	local
+dict:jisjk:259946	今どちらにいますか？	지금 어느 쪽에 있습니까?	fix	local
+dict:jisjk:259946	もう後ろにいないでしょ。	이제 뒤에 없지.	fix	local
+dict:jisjk:259946	船は同じ方向にいった。	배는 같은 방향으로 갔다.	keep	local
+dict:crit-compounds	何ガン飛ばしてんだよ。	has:노려보는	fix	lookup
+cx:act-after-object:10	おかずを作り置き、冷やす。	반찬을 미리 만들어 두고, 차게 한다.	fix	rewrites
+cx:act-after-object:10	作り置き、便利です。	미리 만들어 둔 것, 편리합니다.	keep	rewrites
+cx:act-after-object:20	鶏肉を揚げ焼き、皿に盛る。	닭고기를 튀기듯 굽고, 접시에 담는다.	fix	rewrites
+cx:act-after-object:20	揚げ焼き、おいしいですね。	튀김구이, 맛있네요.	keep	rewrites
+cx:act-after-object:30	おかずをたくさん作り置き！	반찬을 많이 미리 만들어 두기!	fix	rewrites
+cx:act-after-object:30	今日は作り置き。	오늘은 미리 만들어 둔 것.	keep	rewrites
+cx:act-after-object:40	鶏肉を揚げ焼き。	닭고기를 튀기듯 굽기.	fix	rewrites
+cx:act-after-object:40	今日は揚げ焼き。	오늘은 튀김구이.	keep	rewrites
+cx:act-after-object:50	作り置きに行く。	미리 만들어 두러 간다.	fix	rewrites
+cx:act-after-object:50	昨日も作り置きにきた。	어제도 미리 만들어 두러 왔다.	fix	rewrites
+cx:act-after-object:50	明日は作り置きにいきます。	내일은 미리 만들어 두러 갑니다.	fix	rewrites
+cx:act-after-object:50	作り置きに合う。	미리 만들어 둔 것에 맞는다.	keep	rewrites
+cx:act-after-object:50	作り置きにいいおかずです。	lacks:두러	keep	rewrites
+dict:w:48113	おかずを作り置きました。	반찬을 미리 만들어 두었습니다.	fix	lookup
+dict:w:48109	鶏肉を揚げ焼きました。	닭고기를 튀기듯 구웠습니다.	fix	lookup
+dict:w:48142	作り置かれた料理だ。	미리 만들어 놓인 요리다.	fix	lookup
+dict:crit-compounds	おかずを作り置きながら話す。	반찬을 미리 만들어 두면서 이야기한다.	fix	lookup
+dict:crit-compounds	鶏肉を揚げ焼きたい。	닭고기를 튀기듯 굽고 싶다.	fix	lookup
+dict:crit-compounds	おかずを作り置きすぎた。	반찬을 미리 너무 많이 만들어 두었다.	fix	lookup
+dict:crit-compounds	作り置き方を教える。	미리 만들어 두는 방법을 가르친다.	fix	lookup
+cx:made-ahead:17	作り置き用に分ける。	has:요리용으로	fix	rewrites
+sense:衣	揚げ焼きは衣が大事。	튀김구이는 튀김옷이 중요.	keep	senses
+sense:衣	衣をつけたら、油で揚げ焼きにします。	튀김옷을 묻히면, 기름에 튀기듯 굽습니다.	keep	senses
+cx:act-after-object:60	肉を揚げ焼きに行く。	고기를 튀기듯 구우러 간다.	fix	rewrites
+cx:act-after-object:60	揚げ焼きに合う。	튀김구이에 맞는다.	keep	rewrites
+cx:act-after-object:70	作り置きができて便利です。	미리 만들어 두는 것을 할 수 있어 편리합니다.	fix	rewrites
+cx:act-after-object:70	揚げ焼きができるフライパン	튀김구이를 할 수 있는 프라이팬	fix	rewrites
+cx:act-after-object:70	作り置きができました。	미리 만들어 둔 것이 다 되었습니다.	keep	rewrites
+dict:crit-compounds	揚げ焼きの上にのせる。	튀김구이 위에 올린다.	keep	lookup
+dict:crit-compounds	これは作り置きらしい。	이것은 미리 만들어 둔 것인 것 같다.	fix	lookup
+dict:jisjk:265221	子宮頸がんから回復した。	자궁경부암으로부터 회복했다.	fix	local
+dict:jisjk:265221	ブドウを病気から守る。	포도를 병으로부터 지킨다.	fix	local
+dict:jisjk:265221	発症から３か月たった。	발병으로부터 3개월 지났다.	fix	local
+dict:jisjk:265221	症状からみて間違いない。	증상으로 봐 틀림없다.	keep	local
+dict:jisjk:265221	貧血から倒れた。	빈혈로 쓰러졌다.	fix	local
+dict:jisjk:265221	症状から判断する。	증상으로 판단한다.	keep	local
+dict:jisjk:374867	子宮頸がんの疑いがある。	자궁경부암의 의심이 있다.	fix	local
+dict:jisjk:374867	過失運転致死傷の疑いで逮捕された。	has:의 혐의로 체포되었다	fix	local
+dict:jisjk:374867	窃盗の疑いで逮捕された。	절도의 혐의로 체포되었다.	keep	local
+dict:jisjk:374867	不適切な処方の疑いがある。	부적절한 처방의 의혹이 있다.	keep	local
+dict:jisjk:374867	肺がんの疑いがある。	폐암의 의심이 있다.	fix	local
+dict:jisjk:374867	癌の疑いで入院した。	암의 의심으로 입원했다.	fix	local
+dict:jisjk:4346	がんでも子供を産めるんですか？	암이라도 자식을 낳을 수 있습니까?	fix	local
+dict:jisjk:4346	小さながんでも見つかる。	작은 암이라도 발견된다.	fix	local
+dict:jisjk:4346	病院でも見つかる。	병원에서도 발견된다.	keep	local
+dict:w:48193	がん患者さんの話を聞く。	암 환자분의 이야기를 듣는다.	fix	lookup
+dict:w:48193	がん患者さんの中には元気な人もいる。	암 환자분 중에는 건강한 사람도 있다.	fix	lookup
+dict:crit-compounds	がんとばしてんじゃねえよ。	has:노려보고	fix	lookup
+dict:crit-compounds	ガンとばすな。	노려보지 마.	fix	lookup
+dict:crit-compounds	がんとばい菌は違う。	암과 세균은 다르다.	keep	lookup
+dict:jisjk:355821	来園者数にも影響が出ています。	방문객 수에도 영향이 나와 있습니다.	fix	local
+dict:jisjk:355821	来年にも発売する。	내년에라도 발매한다.	keep	local
+dict:jisjk:355821	来季にも戻る。	다음 시즌에라도 돌아온다.	keep	local

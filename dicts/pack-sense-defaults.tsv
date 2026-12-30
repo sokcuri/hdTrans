@@ -25,7 +25,7 @@ sense-defaults:takakukau:2	買う	v5	sense	colloc	腕を高く買う	솜씨를 �
 sense-defaults:takakukau:3	買う	v5	sense	colloc	才能を高く買う	재능을 높이 사다	60	LEX-8609	audit	才能を高く買う 재능을 높이 사다	
 sense-defaults:takakukau:6	買う	v5	sense	colloc	政策を高く買う	정책을 높이 사다	60	LEX-8609	audit	政策を高く買ってくれた 정책을 높이 사 주었다	
 sense-defaults:takakukau:7	買う	v5	sense	colloc	奴隷を高く買う	노예를 비싸게 사다	90	LEX-8609	audit	奴隷を高く買う 노예를 비싸게 사다	
-sense-defaults:todoku:1	届く	v5	sense	frame	subj=荷物|宅配便|商品|品|品物|カニ|料理|弁当|お弁当|ピザ|ケーキ|花|ラブレター|手紙|お手紙|はがき|ハガキ|葉書|メッセージ|メール|便り|お便り|通知|書類|資料|請求書|請求|知らせ|報せ|ニュース|情報|報告|連絡|プレゼント|もの|物|やつ|写真|動画|映像|データ|注文|封筒|小包|本|服|チケット|招待状|爆弾|支援物資|物資|声明|苦情|依頼|レシピ|返事|返信|クール便|宅急便	도착하다	50	LEX-8609	audit	メッセージが届く 메시지가 도착하다	
+sense-defaults:todoku:1	届く	v5	sense	frame	subj=荷物|宅配便|商品|品|品物|カニ|料理|弁当|お弁当|ピザ|ケーキ|花|ラブレター|手紙|お手紙|はがき|ハガキ|葉書|メッセージ|メール|便り|お便り|通知|書類|資料|請求書|請求|知らせ|報せ|ニュース|情報|報告|連絡|プレゼント|もの|物|やつ|写真|動画|映像|データ|注文|封筒|小包|本|服|チケット|招待状|爆弾|支援物資|物資|声明|苦情|依頼|レシピ|返事|返信|クール便|宅急便|手配写真	도착하다	50	LEX-8609	audit	メッセージが届く 메시지가 도착하다	
 sense-defaults:todoku:2	届く	v5	sense	frame	dat=自宅|家|家庭|会社|番組|手元|編集部|事務所|うち|学校|職場	도착하다	50	LEX-8609	audit	自宅に届く 자택에 도착하다	
 sense-defaults:todoku:3	届く	v5	sense	frame	head=荷物|商品|手紙|メッセージ|カニ|ケーキ|メール|通知|写真|品|プレゼント|料理|映像|動画	도착하다	50	LEX-8609	audit	届いた荷物 도착한 짐	
 sense-defaults:todoku:5	届く	v5	sense	frame	dat=自宅|家|家庭|会社|番組|手元|編集部|事務所|うち|学校|職場 subj=声|音|光|電波|電気|匂い|におい|香り|煙|火|水|歌|歌声|悲鳴|笑い声|思い|気持ち|願い|手|風|熱	-	60	LEX-8609	audit	家に声が届く 집에 목소리가 닿는다	
@@ -46,8 +46,8 @@ sense-defaults:tsukkomu:3	突っ込む	v5	sense	frame	head=話|議論|質問|内
 sense-defaults:majiwaru:1	交わる	v5	sense	frame	subj=線|直線|道|道路|川|海流|2本|二本|視線|点|平行線|ライン|航路|運命|人生|前線|風|気圧	만나다	50	LEX-8609	audit	線が交わる 선이 만나다	
 sense-defaults:majiwaru:2	交わる	v5	sense	frame	head=場所|地点|点|ところ|交差点|角度	만나다	50	LEX-8609	audit		
 sense-defaults:tsumeru:1	詰める	v1	sense	frame	obj=距離|間合い|間隔|差|間|隙間|秒|点差|席|時間差|タイム差	좁히다	50	LEX-8609	audit	距離を詰める 거리를 좁히다	
-sense-defaults:naosu:1	治る|なおる|直る	v5	sense	frame	subj=傷|病気|風邪|怪我|ケガ|けが|病|火傷|やけど|熱|頭痛|腰痛|体|身体|肉体|目|足|腰|喉	낫다	50	LEX-8609	audit		
-sense-defaults:nakusu:1	なくす|無くす|失くす	v5	sense	frame	obj=玩具|おもちゃ|財布|鍵|カギ|かぎ|携帯|スマホ|指輪|切符|チケット|傘|眼鏡|メガネ|パスポート|カード|手帳|帽子|ペン|消しゴム|荷物|書類|お財布|リップクリーム|レンズ|コンタクト|写真|イヤリング|ピアス|宝物|免許証|手紙|地図|本|靴|ボール|リモコン|定期|大切なもの	잃어버리다	50	LEX-8609	audit	鍵をなくす 열쇠를 잃어버리다	
+sense-defaults:naosu:1	治る|なおる|直る	v5	sense	frame	subj=傷|病気|風邪|怪我|ケガ|けが|病|火傷|やけど|熱|頭痛|腰痛|体|身体|肉体|目|足|腰|喉|@illness	낫다	50	LEX-8609	audit		
+sense-defaults:nakusu:1	なくす|無くす|失くす	v5	sense	frame	obj=玩具|おもちゃ|財布|鍵|カギ|かぎ|携帯|スマホ|指輪|切符|チケット|傘|眼鏡|メガネ|パスポート|カード|手帳|帽子|ペン|消しゴム|荷物|書類|お財布|リップクリーム|レンズ|コンタクト|写真|イヤリング|ピアス|宝物|免許証|手紙|地図|本|靴|ボール|リモコン|定期|大切なもの|手配写真	잃어버리다	50	LEX-8609	audit	鍵をなくす 열쇠를 잃어버리다	
 sense-defaults:nakusu:5	なくす|無くす|失くす	v5	sense	frame	obj=玩具|おもちゃ|財布|鍵|カギ|かぎ|携帯|スマホ|指輪|切符|チケット|傘|眼鏡|メガネ|パスポート|カード|手帳|帽子|ペン|消しゴム|荷物|書類|お財布|リップクリーム|レンズ|コンタクト|写真|イヤリング|ピアス|宝物|免許証|手紙|地図|本|靴|ボール|リモコン|定期|大切なもの next=しまう|しまい|しまっ	잃다	60	LEX-8609	audit	鍵をなくしてしまう 열쇠를 잃어버리다	
 sense-defaults:nakusu:6	なくす|無くす|失くす	v5	sense	frame	obj=玩具|おもちゃ|財布|鍵|カギ|かぎ|携帯|スマホ|指輪|切符|チケット|傘|眼鏡|メガネ|パスポート|カード|手帳|帽子|ペン|消しゴム|荷物|書類|お財布|リップクリーム|レンズ|コンタクト|写真|イヤリング|ピアス|宝物|免許証|手紙|地図|本|靴|ボール|リモコン|定期|大切なもの ending=った	잃다	60	LEX-8609	audit	鍵をなくしちゃった 열쇠를 잃어버렸다	
 sense-defaults:nakusu:3	なくす|無くす|失くす	v5	sense	frame	obj=自信|やる気|食欲|気力|意識|居場所|職|家族|友達|信用|信頼|言葉|表情|興味|元気|戦意|理性|余裕	잃다	50	LEX-8609	audit	自信をなくす 자신감을 잃다	
@@ -85,11 +85,11 @@ sense-defaults:fureru0:17	触れる	v1	sense	frame	obj=イベント|展示|コ�
 sense-defaults:fureru0:18	触れる	v1	sense	frame	next=きっかけになる|きっかけとなる|きっかけに|きっかけにする dat=-	접하다	70	LEX-8609	audit	触れるきっかけになれば 접하는 계기가 되면	
 sense-defaults:shiboru:1	絞る	v5	sense	frame	obj=ボリューム|音量|出力|光量|明かり|照明	낮추다	50	LEX-8609	audit	音量を絞る 음량을 낮추다	
 sense-defaults:shiboru:2	絞る	v5	sense	frame	obj=トリガー|引き金|引金	당기다	50	LEX-8609	audit	引き金を絞る 방아쇠를 당기다	
-sense-defaults:shiboru:3	絞る	v5	sense	frame	obj=テーマ|対象|話題|人数|数|ポイント|地域|内容|目標|狙い|目的|期間|時間|項目|品目|種類|メニュー|一つ|１つ|1つ	좁히다	50	LEX-8609	audit	テーマを絞る 테마를 좁히다	
+sense-defaults:shiboru:3	絞る	v5	sense	frame	obj=テーマ|対象|話題|人数|数|ポイント|地域|内容|目標|狙い|目的|期間|時間|項目|品目|種類|メニュー|一つ|１つ|1つ|来園者数|来館者数|来院者数	좁히다	50	LEX-8609	audit	テーマを絞る 테마를 좁히다	
 sense-defaults:sasu:1	差す|射す|さす	v5	sense	frame	subj=日|陽|光|朝日|西日|陽光|日差し|月明かり|月光|夕日|薄日|日の光|太陽	비치다	50	LEX-8609	audit	日が差す 햇빛이 비치다	
 sense-defaults:kakeru:1	かける|掛ける	v1	sense	frame	obj=黒糖|きな粉|青のり|かつお節|ごま|ゴマ|黒蜜|メープルシロップ|マヨ|ポン酢|ぽん酢|オリーブオイル|ごま油|ラー油|レモン汁|パウダー|香水|除草剤|殺虫剤|消毒液|スプレー|ソーダ|調味料|塩こしょう|生クリーム|ジャム|練乳|酢醤油|特製ソース|デミグラスソース|チョコソース|トマトソース|粉チーズ|追いソース|グレービー|薬味	뿌리다	50	LEX-8609	audit	きな粉をかける 콩가루를 뿌리다	
 sense-defaults:agaru:1	揚がる	v5:규칙	sense	frame	subj=- loc=-	튀겨지다	50	LEX-8609	audit	カラッと揚がる 바삭하게 튀겨지다	
-sense-defaults:agaru:2	揚がる	v5:규칙	sense	frame	subj=唐揚げ|から揚げ|天ぷら|コロッケ|カツ|とんかつ|フライ|ポテト|衣|エビ|海老|えび|揚げ物|肉|ドーナツ|かき揚げ|串カツ|豆腐|野菜|パン|芋|いも	튀겨지다	50	LEX-8609	audit		
+sense-defaults:agaru:2	揚がる	v5:규칙	sense	frame	subj=唐揚げ|から揚げ|天ぷら|コロッケ|カツ|とんかつ|フライ|ポテト|衣|エビ|海老|えび|揚げ物|肉|ドーナツ|かき揚げ|串カツ|豆腐|野菜|パン|芋|いも|@dish|@ingredient	튀겨지다	50	LEX-8609	audit		
 sense-defaults:agaru:3	揚がる	v5	sense	frame	dat=港|漁港|市場|浜|岸|船	-	70	LEX-8609	audit	港に揚がる 항구에 오르다	
 sense-defaults:agaru:4	揚がる	v5	sense	frame	head=魚|カツオ|マグロ|サバ|カニ|エビ|イカ|タコ|ブリ|タイ|サンマ|イワシ after=今朝|けさ|今日|きょう|朝|昨日|きのう	-	70	LEX-8609	audit	今朝揚がった魚 오늘 아침 오른 물고기	
 sense-defaults:kikuyowaru:1	弾む	v5	sense	frame	subj=息|呼吸	가빠지다	50	LEX-8609	audit		
@@ -106,7 +106,7 @@ sense-defaults:toru:1	取る|とる	v5	sense	frame	obj=サビ|油汚れ	없애�
 sense-defaults:toru:2	取る|とる	v5	sense	frame	obj=五つ星|三つ星|二つ星|一つ星	따다	50	LEX-8609	audit	三つ星を取る 별 세 개를 따다	
 sense-defaults:tomeru:1	止める|とめる	v1	sense	frame	obj=火|コンロ|ガスコンロ|エアコン|暖房|冷房|テレビ|アラーム|目覚まし|目覚まし時計|スイッチ|音楽|換気扇|エンジン	끄다	50	LEX-8609	audit	火を止める 불을 끄다	
 sense-defaults:furu:1	振る|ふる	v5	sense	frame	obj=話|話題|ネタ|質問	던지다	50	LEX-8609	audit	質問を振る 질문을 던지다	
-sense-defaults:ochikomu:1	落ち込む	v5:규칙	sense	frame	subj=売り上げ|売上|消費|数|客|客足|収入|需要|生産|輸出|利益|人口|出荷|出荷量|販売|収穫量|漁獲量|受注	줄어들다	50	LEX-8609	audit	売り上げが落ち込む 매출이 줄어들다	
+sense-defaults:ochikomu:1	落ち込む	v5:규칙	sense	frame	subj=売り上げ|売上|消費|数|客|客足|収入|需要|生産|輸出|利益|人口|出荷|出荷量|販売|収穫量|漁獲量|受注|来園者数|来館者数|来院者数	줄어들다	50	LEX-8609	audit	売り上げが落ち込む 매출이 줄어들다	
 sense-defaults:ochikomu:2	落ち込む	v5:규칙	sense	frame	subj=業績|視聴率|株価|成績|気温|支持率|価格|相場	떨어지다	50	LEX-8609	audit	成績が落ち込む 성적이 떨어지다	
 sense-defaults:ochikomu:3	落ち込む	v5:규칙	sense	frame	subj=景気|経済|業界|市場|映画界|相場環境	침체되다	50	LEX-8609	audit	景気が落ち込む 경기가 침체되다	
 sense-defaults:nobiru:1	伸びる|のびる	v1:ㄹ	sense	frame	subj=票|店舗数|税金|距離|需要|消費|視聴者数|利用者|人口|輸出|生産|販売|販売数|シェア|伸び率|受注|消費支出|支出|客数|動員数|登録者|登録者数|再生回数|閲覧|飛距離|タイム|力|能力|英語力|平均寿命|利益|売れ行き|ダウンロード数	늘다	50	LEX-8609	audit	票が伸びる 표가 늘다	
@@ -129,7 +129,7 @@ sense-defaults:agaru2:1	揚がる	v5	sense	frame	subj=- loc=- after=遺体|死�
 sense-defaults:agaru2:2	揚がる	v5	sense	frame	subj=- loc=- after=結構|けっこう|よく|たくさん|いっぱい|大量に|毎日|年中	-	70	LEX-8609	audit	結構揚がる 상당히 오르다	
 sense-defaults:samakata:1	方	n	sense	frame	after=奥様|お奥様|医者様|お医者様|子様|お子様|客様|お客様|母様|お母様|父様|お父様|嬢様|お嬢様|殿様|お殿様|神様|お神様|姫様|お姫様|嫁様|お嫁様|坊様|お坊様|偉方|お偉方|皆様|先生|奥さま|お客さま|お子さま|お母さま|お嬢さま next=が|も|は|って|で|しか|の|、|とか|など pred=いる|いらっしゃる|おる|来る|いらす|お越し|住む|亡くなる|お見え|多い|集まる|参加する|増える	-	70	LEX-8612	audit	奥様方が来た 사모님들이 왔다	
 sense-defaults:samakata:2	方	n	sense	frame	after=奥様|お奥様|医者様|お医者様|子様|お子様|客様|お客様|母様|お母様|父様|お父様|嬢様|お嬢様|殿様|お殿様|神様|お神様|姫様|お姫様|嫁様|お嫁様|坊様|お坊様|偉方|お偉方|皆様|先生|奥さま|お客さま|お子さま|お母さま|お嬢さま	-	70	LEX-8612	audit	奥様方が来た 사모님들이 왔다	
-sense-defaults:ikiume:1	方	n	sense	frame	next=が|も|は|って|で|しか|の|、|とか|など pred=いる|いらっしゃる|おる|来る|いらす|お越し|住む|亡くなる|お見え|多い|集まる|参加する|増える	분	50	LEX-8612	audit	そういう方もいる 그런 분도 있다	
+sense-defaults:ikiume:1	方	n	sense	frame	next=が|も|は|って|で|しか|の|、|とか|など pred=いる|いらっしゃる|おる|来る|いらす|お越し|住む|亡くなる|お見え|多い|集まる|参加する|増える|来院|来店|来場|来館|来園|来校|来訪	분	50	LEX-8612	audit	そういう方もいる 그런 분도 있다	
 sense-defaults:ikiume:3	方	n	sense	frame	after=最後の|最初の|前の|後の|後ろの|奥の|上の|下の|右の|左の|真ん中の|手前の|先の|端の|隅の|途中の|始めの|初めの|終わりの next=* pred=*	-	60	LEX-8612	audit	最後の方は 마지막 무렵은	
 sense-defaults:ikiume:4	方	n	sense	frame	mod=もらう|貰う|得る|失う|学ぶ|教わる|背負う next=が|は|も pred=多い|少ない	-	70	LEX-8612	audit	得るものの方が多い 얻는 것의 편이 많다	
 sense-defaults:ikiume:2	方	n	sense	frame	pred=呼ぶ|紹介|紹介する|聞く|会う|出会う|語る|話す|話しかける	분	50	LEX-8612	audit	そういう方に会う 그런 분을 만나다	

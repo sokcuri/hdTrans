@@ -21,3 +21,8 @@ cx:leave-ending:3	食べてからやって。	먹고 나서 해.	fix	rewrites
 cx:leave-ending:3	覚悟をもってやって。	각오를 가지고 해.	fix	rewrites
 cx:leave-ending:3	子供に食べさせてやって。	아이에게 먹여 줘.	keep	rewrites
 cx:leave-ending:3	宿題をやって。	숙제를 해.	keep	rewrites
+cx:meaning-flips-1:185	焼き色について話す。	노릇한 색에 대해 이야기한다.	fix	rewrites
+cx:meaning-flips-1:185	傷について詳しく聞いた。	상처에 대해 자세하게 들었다.	fix	rewrites
+cx:meaning-flips-1:185	染みについて考えないようにしている。	얼룩에 대해 생각하지 않도록 하고 있다.	fix	rewrites
+cx:meaning-flips-1:185	傷がついて困る。	상처가 나 곤란하다.	keep	rewrites
+cx:meaning-flips-1:185	泥がついて汚れた。	has:진흙이 묻어	keep	rewrites

@@ -29,3 +29,11 @@ constraint:nimoi-before-iru	もうどこにもいない。	이제 어디에도 �
 constraint:nimoi-before-iru	散々病院内を探したけどどこにもいねえし、	실컷 병원내를 찾았지만 어디에도 없고,	fix	lookup
 constraint:nimoi-before-iru	それにもいいところがある	거기에도 좋은 곳이 있다	keep	lookup
 constraint:nadode-before-dekiru	電車などできました	전철 등으로 왔습니다	keep	lookup
+constraint:gaiya-before-copula	鶏ももがいやだ。	닭다리살이 싫다.	fix	lookup
+constraint:gaiya-before-copula	鶏ももがいやなら残していいよ。	닭다리살이 싫으면 남겨도 돼.	fix	lookup
+constraint:gaiya-before-copula	この下ゆでがいやだ。	이 초벌 삶기가 싫다.	fix	lookup
+constraint:gaiya-before-copula	打球はがいやに飛んだ。	타구는 외야로 날았다.	keep	lookup
+constraint:gaiya-before-copula	子供がいやがる。	아이가 싫어한다.	keep	lookup
+constraint:gan-before-gan	がんがんがんばって働く。	lacks:하지만	fix	lookup
+constraint:gan-before-gan	がんがんがん検診を受ける。	has:암 검진을 받는다.	fix	lookup
+constraint:gan-before-gan	がんセンターでがんを治す。	암센터에서 암을 고친다.	keep	lookup

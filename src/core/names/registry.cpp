@@ -1477,8 +1477,15 @@ const std::map<std::string, Name>& Registry::Accepted() {
         n.score = std::max(n.score, kThreshold);
         n.person = true;
     }
+    // The kana spelling of a common word (がん 癌) that the document repeats is that word, a name only where an honorific,
+    // a label, a gloss or the list of names shows one.
+    kanaWords_.clear();
     for (const std::string& t : free) {
-        if (Flags(t).records > 0 || WordThenParticle(t)) continue;
+        if (all.count(t) > 0 || gloss_.count(t) > 0 || listed_.count(t) > 0 || kanaWordCalled_.count(t) > 0) continue;
+        if (std::string row = KanaWordRow(t); !row.empty()) kanaWords_.emplace(t, std::move(row));
+    }
+    for (const std::string& t : free) {
+        if (Flags(t).records > 0 || WordThenParticle(t) || kanaWords_.count(t) > 0) continue;
         Name& n = all[t];
         n.score += kThreshold;
         n.person = true;

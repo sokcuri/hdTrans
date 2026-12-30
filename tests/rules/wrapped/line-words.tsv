@@ -78,3 +78,6 @@ wrapped:line-words	少し安全策をと\nっていますが	has:취하고	keep	
 wrapped:line-words	今日のためにと\nっておいた。	has:위해 취해	keep	driver
 wrapped:line-words	被害の状況\nに応じて判断する。	피해의 상황\n에 따라 판단한다.	keep	driver
 wrapped:line-words	お金を出すということ\nになると困る。	has:것\n이 되면	keep	driver
+wrapped:line-words	敗北から一夜明け\nようやく報道陣の前に姿を現した。	패배로부터 하룻밤 지나 드디어\n보도진 앞에 모습을 드러냈다.	fix	driver
+wrapped:line-words	苦しんでいる方が\nたくさん来院してきます。	has:분이	keep	driver
+wrapped:line-words	鶏肉をこんがりと焼いたら\n下ゆでした根菜を加えます。	has:구우면\n초벌로 삶은	keep	driver

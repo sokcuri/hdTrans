@@ -1459,7 +1459,8 @@ bool Registry::AdjectiveKanji(std::string_view k) {
 }
 
 // A particle of two kana or more ends any word (どこまで, これだけ, それから); one of one kana only a
-// pronoun or a demonstrative (どこで, それに), as names end in か, で, の or と (まどか, かなで).
+// pronoun, a demonstrative (どこで, それに) or a kana word the document repeats (がんと 癌と), as names end in か, で, の or
+// と (まどか, かなで).
 bool Registry::WordThenParticle(std::string_view t) {
     static constexpr std::string_view kLong[] = {"まで", "から", "より", "だけ", "しか", "ほど", "くらい", "ぐらい", "など",
                                                  "でも", "には", "とか", "って", "ばかり", "なんて", "こそ", "さえ"};
@@ -1477,9 +1478,19 @@ bool Registry::WordThenParticle(std::string_view t) {
         for (const std::string_view d : kDeictic) {
             if (w == d) return true;
         }
-        if (Flags(w).pronoun) return true;
+        if (Flags(w).pronoun || kanaWords_.count(std::string(w)) > 0) return true;
     }
     return false;
+}
+
+std::string Registry::KanaWordRow(std::string_view t) {
+    if (snap_ == nullptr || !dict::InClass(HDTRANS_CLASS("word.kana-before-word"), t) || Flags(t).records > 0) return "";
+    for (const dict::UserEntry* e : snap_->TextPlain().Search(t, dict::LookupMode::General)) {
+        if (!e->kana || e->key != t || e->codes == nullptr || !IsHangulText(e->target)) continue;
+        const std::string_view sem = e->codes->sem.Text();
+        return e->target + "\tn" + (sem.empty() ? "" : "\tattr=" + std::string(sem));
+    }
+    return "";
 }
 
 bool Registry::PhraseRun(std::string_view t) {
@@ -1894,6 +1905,8 @@ std::vector<std::string> Registry::KanaHonorificNames(std::string_view line) {
         std::string_view run = line.substr(start, pos - start);
         const std::string_view whole = run;
         const bool afterWord = start > 0 && (IsKanji(RuneBefore(line, start).cp) || IsKatakana(RuneBefore(line, start).cp));
+        // The kana of a common word called by an honorific is a person of the document (がんちゃん; kanaWords_).
+        if (!afterWord && dict::InClass(HDTRANS_CLASS("word.kana-before-word"), run)) kanaWordCalled_.emplace(run);
         auto name = [&](std::string_view t) {
             const char32_t first = FirstRune(t).cp;
             if (first == U'お' || first == U'ご' || !AllRunes(t, IsHiragana) || RoleLike(t)) return false;

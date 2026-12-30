@@ -1,0 +1,34 @@
+# 규칙: LEX-8908, LEX-8909
+rule	input	expected	kind	layer
+sense:卵	高値が続く卵。	has:계란	fix	senses
+sense:卵	しかし、卵高騰の波は食べ放題の料金にも及んでいました。	has:계란 급등	fix	senses
+sense:卵	卵が高騰している。	계란이 급등하고 있다.	fix	senses
+sense:卵	鶏肉と卵の仕入れ値が上がり続けている	has:닭고기와 계란	fix	senses
+sense:卵	豚肉に卵を絡める。	has:계란을	fix	senses
+sense:卵	チョウザメの卵が高値で取引される。	철갑상어의 알이 고가로 거래된다.	keep	senses
+sense:卵	サケの卵が高騰している。	연어의 알이 급등하고 있다.	keep	senses
+sense:卵	ドラゴンの卵が高値で売れる。	드래곤의 알이 고가로 팔린다.	keep	senses
+sense:卵	魚の卵が高値だ。	물고기의 알이 고가다.	keep	senses
+sense:卵	卵が孵化した。	알이 부화했다.	keep	senses
+sense:卵	カエルの卵を見つけた。	개구리의 알을 찾아냈다.	keep	senses
+sense:卵	卵の値段が過去最高値だ。	계란의 가격이 과거 최고치다.	keep	senses
+cx:colloc-verb-partner:319	ごぼうに軽く色がついてくるまで炒めていきます	has:색이 생길 때까지	fix	rewrites
+cx:colloc-verb-partner:319	このようにとろみがついてきましたね。	has:걸쭉함이 생겼	fix	rewrites
+cx:colloc-verb-partner:319	焼き色がついてきたら裏返す。	노릇한 색이 생기면 뒤집는다.	fix	rewrites
+cx:colloc-verb-partner:319	ちょっと焦げ目がついてきた感じ	has:자국이 생긴	fix	rewrites
+cx:colloc-verb-partner:319	こんがり焼き色が付いてきた。	has:색이 생겼다	fix	rewrites
+sense:つける	焼き色をつける。	노릇한 색을 낸다.	fix	senses
+sense:つける	焦げ目をつけます。	탄 자국을 냅니다.	fix	senses
+sense:付く	美味しそうな焼き色が付いている。	has:색이 나 있다	fix	senses
+sense:つく	焼き目がつくまで焼く。	구운 자국이 날 때까지 굽는다.	fix	senses
+cx:colloc-verb-partner:319	犬がついてくる。	개가 따라온다.	keep	rewrites
+cx:colloc-verb-partner:319	影がついてくる。	그림자가 따라온다.	keep	rewrites
+cx:colloc-verb-partner:319	子供がついてきたら困る。	아이가 따라오면 곤란하다.	keep	rewrites
+sense:つける	決着をつける。	결판을 낸다.	keep	senses
+sense:つく	傷がついた。	상처가 났다.	keep	senses
+sense:卵	エビと卵を炒める。	새우와 계란을 볶는다.	keep	senses
+sense:卵	カニの卵を食べる。	게의 알을 먹는다.	fix	senses
+sense:卵	牛肉の卵とじを作る。	has:계란	fix	senses
+sense:卵	漁師の卵が集まる。	lacks:계란	keep	senses
+sense:卵	ブランド卵を使った卵かけごはん	has:계란을	keep	senses
+cx:colloc-verb-partner:319	とろみついてきたら火を止める。	has:걸쭉함 생기면	fix	rewrites
