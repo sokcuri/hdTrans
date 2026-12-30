@@ -6,3 +6,14 @@ cx:sore-dake:10	それだけ とは言えない	그것만이라고는 할 수 �
 cx:ndarou-na:10	何か言うんだろうな	뭔가 말하겠지	keep	rewrites
 cx:ndarou-na:10	いつまでもそう言うんだろうな	언제까지나 그렇게 말하겠지	keep	rewrites
 cx:ndarou-na:10	どんな味がするんだろうな	어떤 맛이 나는 걸까	keep	rewrites
+cx:sore-dake:10	それだけ…ですか？	그것뿐…입니까?	fix	rewrites
+cx:sore-dake:10	ただそれだけ…なんです。	단지 그것뿐…입니다.	fix	rewrites
+cx:sore-dake:10	言いたいことはそれだけ… 本当に？	말하고 싶은 것은 그것뿐… 정말?	fix	rewrites
+cx:sore-dake:10	言えるのはそれだけ… さようなら。	말할 수 있는 것은 그것뿐… 안녕히 가세요.	fix	rewrites
+cx:sore-dake:10	言いたいのはそれだけ 帰るぞ。	말하고 싶은 것은 그것뿐 돌아가겠어.	fix	rewrites
+cx:sore-dake:10	欲しいものはそれだけ… 本当です。	갖고 싶은 것은 그것만… 사실입니다.	keep	rewrites
+cx:sore-dake:10	それだけだ。	그것뿐이다.	keep	rewrites
+cx:sore-dake:10	それだけでいい。	그것만으로 된다.	keep	rewrites
+cx:sore-dake:10	それだけ 食べたのか。	그것만 먹은 건가.	keep	rewrites
+cx:sore-dake:10	私はそれだけ…知りたいんです。	저는 그것만…알고 싶습니다.	keep	rewrites
+cx:sore-dake:10	欲しいのはそれだけでいい。	갖고 싶은 것은 그것만으로 된다.	keep	rewrites

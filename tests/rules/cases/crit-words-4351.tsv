@@ -1,4 +1,4 @@
-# 규칙: LEX-4351~LEX-4362
+# 규칙: LEX-4351~LEX-4362, GRM-8209
 rule	input	expected	kind	layer
 dict:w:31800	死なれると面倒なのでさっさと回復魔法をかけ、ついでに眠りの魔法もかけておきます。	has:죽으면 귀찮아서	fix	lookup
 dict:w:31800	ここで死なれては困る。	여기서 죽어서는 곤란하다.	fix	lookup
@@ -107,3 +107,16 @@ dict:w:31850	傷を癒やす。	상처를 치유한다.	fix	lookup
 dict:w:31861	あの身体は癒やされない、今も体の中が魔改造されて錬成され続けてる。	has:치유되지 않는	fix	lookup
 dict:w:31861	さらっと癒やされていたが、癒やされるってことはストレスがあったってことだ。	has:슬쩍 치유되고	fix	lookup
 dict:w:31850	疲れを癒す。	피로를 푼다.	keep	lookup
+cx:supposed-iga:30	急ぐなら、電話でもいいが。	서두른다면, 전화라도 좋지만.	fix	rewrites
+cx:supposed-iga:30	どうしてもと言うなら、一人でもいいが。	아무래도라고 말한다면, 혼자라도 좋지만.	fix	rewrites
+cx:supposed-iga:30	足りないなら、半分でもいいが。	부족하면, 반이라도 좋지만.	fix	rewrites
+cx:supposed-iga:30	嫌だったら、やめてもいいが。	싫으면, 그만두어도 괜찮지만.	fix	rewrites
+cx:supposed-iga:30	もし雨なら、明日でもいいが。	만약 비라면, 내일이라도 좋지만.	fix	rewrites
+cx:supposed-iga:30	行きたければ、行ってもいいが。	가고 싶으면, 가도 괜찮지만.	fix	rewrites
+cx:supposed-iga:30	「急ぐなら、電話でもいいが」	「서두른다면, 전화라도 좋지만」	fix	rewrites
+cx:supposed-iga:30	もう少し安ければいいが。	좀 더 싸면 좋겠지만.	keep	rewrites
+cx:supposed-iga:30	間に合えばいいが。	늦지 않으면 좋겠지만.	keep	rewrites
+cx:supposed-iga:30	たぶん明日でもいいが。	아마 내일이라도 좋겠지만.	keep	rewrites
+cx:supposed-iga:30	多分誰も来ないが。	아마 아무도 오지 않겠지만.	keep	rewrites
+cx:supposed-iga:30	きっと無理かもしれないが。	분명 무리일지도 모르겠지만.	keep	rewrites
+cx:supposed-iga:30	少し高いが、いい店だ。	조금 높지만, 좋은 가게다.	keep	rewrites
