@@ -1098,22 +1098,47 @@ std::string_view Registry::KanaHonorificAt(std::string_view s) {
 // animal noun (うさぎさん) or as a creature, fruit or food noun or an adverb (ひよこさん,
 // いちごちゃん, いつか), that starts with no お or ご and that joins the honorific into no
 // dictionary word (みなさん, たくさん).
-bool Registry::InflectedRun(std::string_view t) {
+bool Registry::InflectedRun(std::string_view t, int only) {
     if (snap_ == nullptr) return false;
+    // The forms of する, くる and 来る, which no row spells.
+    for (int verb = 1; only >= 0 && verb < 4; verb++) {
+        if (t == word::PrefixForm(50 * verb + only)) return true;
+    }
+    // The negative (やらない).
+    if (only < 0 && t.ends_with("ない") && InflectedRun(t.substr(0, t.size() - std::string_view("ない").size()), word::kBranchNegative)) return true;
     dict::LookupContext ctx;
     ctx.plain = &snap_->Plain();
     for (const dict::Candidate& c : snap_->GetWordInfo(t, dict::LookupMode::General, ctx).list) {
         if (c.user != nullptr || c.codes == nullptr || c.codes->partText.size() != 4 || c.source.size() > t.size()) continue;
         const char tag = c.codes->partText[0];
         const std::string_view tail = t.substr(c.source.size());
-        if (tag == 'H' && (tail == "い" || tail == "く" || tail.empty())) return true;
-        if (tag != 'M') continue;
+        if (tag == 'H' && only < 0 && (tail == "い" || tail == "く" || tail.empty())) return true;
+        if (c.codes->part.Class() != dict::WordClass::Verb) continue;
         for (int branch = 0; branch < word::kConjugationBranches; branch++) {
+            if (only >= 0 && branch != only) continue;
             const std::string_view conj = word::Conjugation(c.codes->partText[3] - '0', branch);
             if (!conj.empty() && conj.find_first_of("(X") == std::string_view::npos && tail == conj) return true;
         }
     }
     return false;
+}
+
+bool Registry::ClauseRun(std::string_view t, bool object, bool person) {
+    const text::Rune last = RuneBefore(t, t.size());
+    if (last.size >= t.size() || !dict::InClassRune(HDTRANS_CLASS("name.layer-slot-final"), last.cp)) return false;
+    if (object && last.cp != U'の' && last.cp != U'か') return false;
+    const std::string_view head = t.substr(0, t.size() - last.size);
+    if (person && last.cp == U'か' && !dict::InClass(HDTRANS_CLASS("name.function-predicate"), head)) return false;
+    return PredicateForm(head) || InflectedRun(head, word::kBranchPast);
+}
+
+bool Registry::KanaSpelling(std::string_view t) {
+    if (snap_ == nullptr) return false;
+    const std::vector<const dict::UserEntry*> rows = snap_->TextPlain().Search(t, dict::LookupMode::General);
+    return std::any_of(rows.begin(), rows.end(), [&](const dict::UserEntry* e) {
+        return e->kana && e->key == t &&
+               (e->codes == nullptr || !(e->codes->partText.starts_with("M4") || e->codes->partText.starts_with("H7")));
+    });
 }
 
 namespace {
@@ -1495,17 +1520,19 @@ std::string Registry::KanaWordRow(std::string_view t) {
 
 bool Registry::PhraseRun(std::string_view t) {
     if (snap_ == nullptr || !AllRunes(t, IsHiragana) || LayerPerson(t)) return false;
+    const auto word = [&](std::string_view w) { return RuneCount(w) >= 2 && (Flags(w).records > 0 || LayerPerson(w) || InflectedRun(w)); };
     for (std::size_t i = RuneAt(t, 0).size; i < t.size(); i += RuneAt(t, i).size) {
-        const std::string_view head = t.substr(0, i);
+        const std::string_view head = t.substr(0, i), tail = t.substr(i);
+        if (RuneCount(head) < 2) continue;
+        // A verb form and the noun that names its clause, or a word and a pronoun (やる|こと, もし|これ).
+        if (InflectedRun(head) ? dict::InClass(HDTRANS_CLASS("noun.clause"), tail) && RuneCount(tail) >= 2 : Flags(tail).pronoun && word(head)) return true;
         const bool pronoun = dict::InClass(HDTRANS_CLASS("pronoun.listener"), head) || Flags(head).pronoun;
-        if (RuneCount(head) < 2 || !(pronoun || dict::InClass(HDTRANS_CLASS("name.phrase-head"), head))) continue;
+        if (!pronoun && !dict::InClass(HDTRANS_CLASS("name.phrase-head"), head)) continue;
         // The rest: one kana after a pronoun (それだ, あんたら), or a word, after a particle too (いいの|いい).
-        std::string_view tail = t.substr(i);
         if (RuneCount(tail) == 1) {
             if (pronoun) return true;
             continue;
         }
-        const auto word = [&](std::string_view w) { return RuneCount(w) >= 2 && (Flags(w).records > 0 || LayerPerson(w) || InflectedRun(w)); };
         const text::Rune first = FirstRune(tail);
         if (word(tail) || (InRunes(first.cp, "のはがもをにと") && word(tail.substr(first.size)))) return true;
     }
@@ -1627,6 +1654,26 @@ std::vector<Registry::Coordination> Registry::CoordinatedKana(std::string_view l
     return out;
 }
 
+bool Registry::ParticleInWord(std::string_view line, std::size_t a, std::size_t b) {
+    if (snap_ == nullptr) return false;
+    const text::Rune particle = RuneAt(line, b);
+    if (QuotedToAt(line, a, b) || RuneBefore(line, b).cp == particle.cp || Flags(line.substr(a, b + particle.size - a)).records > 0) return true;
+    const auto word = [&](std::string_view t, dict::WordClass one, dict::WordClass other) {
+        const std::vector<dict::Candidate> rows = snap_->RetrieveRecords(t, dict::LookupMode::General);
+        return std::any_of(rows.begin(), rows.end(), [&](const dict::Candidate& c) {
+            return c.codes != nullptr && c.source == t && (c.codes->part.Class() == one || c.codes->part.Class() == other);
+        });
+    };
+    for (std::size_t p = a + RuneAt(line, a).size; p < b; p += RuneAt(line, p).size) {
+        bool over = false;
+        snap_->Base().Prefixes(line.substr(p), [&](int, std::size_t n) {
+            over = over || (p + n > b && word(line.substr(p, n), dict::WordClass::Adnominal, dict::WordClass::Adverb));
+        });
+        if (over && word(line.substr(a, p - a), dict::WordClass::Particle, dict::WordClass::Adverb)) return true;
+    }
+    return false;
+}
+
 std::vector<Registry::LooseUse> Registry::FreeKanaNames(std::string_view line) {
     std::vector<LooseUse> out;
     for (std::size_t start = 0; start < line.size();) {
@@ -1662,7 +1709,7 @@ std::vector<Registry::LooseUse> Registry::FreeKanaNames(std::string_view line) {
                     if (RuneCount(t.substr(0, e)) >= 2 && Flags(t.substr(0, e)).records > 0) ok = false;
                     if (RuneCount(t.substr(e)) >= 2 && Flags(t.substr(e)).records > 0) ok = false;
                 }
-                if (ok) out.push_back({std::string(t), true, last.cp});
+                if (ok && !ParticleInWord(line, start, start + t.size())) out.push_back({std::string(t), true, last.cp, start});
             }
         }
         start = end;
@@ -1679,6 +1726,11 @@ bool Registry::QuotedToAt(std::string_view line, std::size_t a, std::size_t b) {
         if (before.ends_with(m)) return true;
     }
     return false;
+}
+
+std::string_view Registry::PastPause(std::string_view s) {
+    while (!s.empty() && dict::InClassRune(HDTRANS_CLASS("mark.pause"), FirstRune(s).cp)) s.remove_prefix(FirstRune(s).size);
+    return s;
 }
 
 bool Registry::LayerWordAt(std::string_view line, std::size_t a, std::size_t b, std::size_t end) {
@@ -1754,14 +1806,7 @@ std::vector<std::string> Registry::LayerKanaNames(std::string_view line, std::ve
             dict::InClass(HDTRANS_CLASS("honorific.name"), t) || dict::InClass(HDTRANS_CLASS("honorific.kana-name"), t)) {
             return false;
         }
-        // Nor the kana spelling of a kanji word that is no stem (はな 花).
-        for (const dict::UserEntry* e : snap_->TextPlain().Search(t, dict::LookupMode::General)) {
-            if (e->kana && e->key == t &&
-                (e->codes == nullptr || !(e->codes->partText.starts_with("M4") || e->codes->partText.starts_with("H7")))) {
-                return false;
-            }
-        }
-        return true;
+        return !KanaSpelling(t);
     };
     // The place after the run: the end, a mark or a particle of name.layer-slot-particle, or with joined, a kana of
     // name.kana-coordinator before the next name. A run that is a word or predicate form and a kana of
@@ -1813,6 +1858,12 @@ std::vector<std::string> Registry::LayerKanaNames(std::string_view line, std::ve
             const std::string t(line.substr(a, b - a));
             // The と after a closing bracket quotes it (」とし、, 』として): no name starts there.
             if (QuotedToAt(line, a, b) || !layerOnly(t) || !BareNameSlot(line, a, b, t)) continue;
+            // Nor does a name with the start of an honorific that a pause cuts from its ん (ゆうく――ん).
+            const std::string_view after = PastPause(line.substr(b));
+            if (after.size() < line.size() - b && after.starts_with("ん") &&
+                dict::EndsWithMember(HDTRANS_CLASS("honorific.kana-name"), t + "ん") > 0) {
+                continue;
+            }
             // No dictionary word goes on past the name (かなえる, はるなつ).
             bool longer = false;
             for (std::size_t e = b, m = n; !longer && e < end && m < 10; m++) {
@@ -1884,7 +1935,7 @@ std::vector<Registry::LooseUse> Registry::LooseKanaUses(std::string_view line) {
         if (!start && !inner) continue;
         for (std::size_t n = 3; n <= 4; n++) {
             const std::string t = candidate(i, n);
-            if (!t.empty()) out.push_back({t, start && !hiragana(i + n + 1), runes[i + n].cp});
+            if (!t.empty() && !ParticleInWord(line, at[i], at[i + n])) out.push_back({t, start && !hiragana(i + n + 1), runes[i + n].cp, at[i]});
         }
     }
     return out;

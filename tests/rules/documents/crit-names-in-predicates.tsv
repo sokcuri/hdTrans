@@ -1,0 +1,223 @@
+# 규칙: LEX-8490
+rule	input	expected	kind	layer
+names:doc-name-in-predicate	『しま』\n「鎧を着ちゃうんです」	has:입어버려	fix	fixed
+names:doc-name-in-predicate	『ぱい』\nしんぱいするな。	has:걱정하지 마	fix	fixed
+names:doc-name-in-predicate	『のあ』\n君のあとに続く。	has:네 뒤에	fix	fixed
+names:doc-name-in-predicate	『しあ』\n互いにけん制しあっている。	lacks:시아는	fix	fixed
+names:doc-name-in-predicate	にい「おはよう」\nにい「はい」\nにい「うん」\n「ここにいてね」	has:여기에 있어	fix	fixed
+names:doc-name-in-predicate	にい「おはよう」\nにい「はい」\nにい「うん」\n一緒に見にいこうか。	has:보러 갈까	fix	fixed
+names:doc-name-in-predicate	にい「おはよう」\nにい「はい」\nにい「うん」\nどちらにいかれますか。	has:어느 쪽으로	fix	fixed
+names:doc-name-in-predicate	にい「おはよう」\nにい「はい」\nにい「うん」\n高いところにいたんだろう。	has:에 있었을	fix	fixed
+names:doc-name-in-predicate	れんは笑った。\nれんが来た。\nれんを見た。\nれんを呼んだ。\nゆでたほうれん草を食べた。	has:시금치	fix	fixed
+names:doc-name-in-predicate	れんは笑った。\nれんが来た。\nれんを見た。\nれんを呼んだ。\n家でれんを見た。	has:집에서 렌을	fix	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\nわたしがいく。	has:내가 간다	fix	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n黙って待っていく。	has:기다려 간다	fix	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n「いくよ、準備はいい？」	lacks:이쿠야	fix	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n一緒にいくからね。	has:함께 가니까	fix	fixed
+names:doc-name-in-predicate	みる「おはよう」\nみる「はい」\nみる「うん」\n夢をみる。	has:꿈을 본다	fix	fixed
+names:doc-name-in-predicate	みる「おはよう」\nみる「はい」\nみる「うん」\n一口飲んでみる。	has:마셔 본다	fix	fixed
+names:doc-name-in-predicate	みる「おはよう」\nみる「はい」\nみる「うん」\n頑張ってみるが、無理だ。	lacks:미루가	fix	fixed
+names:doc-name-in-predicate	いる「おはよう」\nいる「はい」\nいる「うん」\n誰かいる？	has:누군가 있어	fix	fixed
+names:doc-name-in-predicate	いる「おはよう」\nいる「はい」\nいる「うん」\nずっと考えているだけだ。	has:생각하고 있을 뿐	fix	fixed
+names:doc-name-in-predicate	いい「おはよう」\nいい「はい」\nいい「うん」\n「見てもいい？」	has:봐도 괜찮	fix	fixed
+names:doc-name-in-predicate	ほしい「おはよう」\nほしい「はい」\nほしい「うん」\n着てほしいの？	has:입어 줬으면	fix	fixed
+names:doc-name-in-predicate	しない「おはよう」\nしない「はい」\nしない「うん」\nもうしない。	has:하지 않는다	fix	fixed
+names:doc-name-in-predicate	なると「おはよう」\nなると「はい」\nなると「うん」\n泊まることになるとは。	has:묵게 되다니	fix	fixed
+names:doc-name-in-predicate	いるのは、猫だ。\nいるのが、怖い。\nいるのは、誰だ。\nここにいるのは猫だ。\nそこにいるのが犬だ。\nまだ寝ているのか。	has:자고 있는	fix	fixed
+names:doc-name-in-predicate	いるのは、猫だ。\nいるのが、怖い。\nいるのは、誰だ。\nここにいるのは猫だ。\nそこにいるのが犬だ。\n「今、君の前にいるのは……」	lacks:이루노	fix	fixed
+names:doc-name-in-predicate	かなちゃんが来た。\n「無理、かな……」	has:무리, 일까	fix	fixed
+names:doc-name-in-predicate	かなちゃんが来た。\n「気のせい、かな？」	has:탓, 일까	fix	fixed
+names:doc-name-in-predicate	わたる「おはよう」\nわたる「はい」\nわたる「うん」\n長い橋をわたる。	has:다리를 건넌다	fix	fixed
+names:doc-name-in-predicate	ひかる「おはよう」\nひかる「はい」\nひかる「うん」\n空にひかる星が見えた。	has:빛나는 별	fix	fixed
+names:doc-name-in-predicate	へそが見える。\nへそを隠す。\nへそは小さい。\nへそに力を入れる。	has:배꼽에	fix	fixed
+names:doc-name-in-predicate	してちゃんが来た。\n仕事をして帰った。	has:일을 해 돌아갔다	fix	fixed
+names:doc-name-in-predicate	いて「おはよう」\nいて「はい」\nいて「うん」\nここにいて。	has:여기에 있어	fix	fixed
+names:doc-name-in-predicate	「ゆうく――ん！」\n「今ゆうくんが来た」	lacks:유우쿠가	fix	fixed
+names:doc-name-in-predicate	みきは笑った。\nみきが来た。\nみきを見た。\nみきを呼んだ。\nみきはみきだ。	has:미키는 미키다	fix	fixed
+names:doc-name-in-predicate	てへりと笑った。\nてへりと舌を出す。\nてへりと頭をかく。\n今日もてへりと来る。	lacks:테헤리와	fix	fixed
+names:doc-name-in-predicate	がばりと起きた。\nがばりと立つ。\nがばりと伏せる。\n彼はがばりと起きた。	lacks:가바리와	fix	fixed
+names:doc-name-in-predicate	にい「おはよう」\nにい「はい」\nにい「うん」\n「へやにいて」	has:방에 있어	fix	fixed
+names:doc-name-in-predicate	ひかる「おはよう」\nひかる「はい」\nひかる「うん」\n美しくひかる星が見えた。	has:빛나는 별	fix	fixed
+names:doc-name-in-predicate	わたる「おはよう」\nわたる「はい」\nわたる「うん」\n橋をわたると、海が見えた。	has:다리를 건너	fix	fixed
+names:doc-name-in-predicate	みる「おはよう」\nみる「はい」\nみる「うん」\n飲んでみるが、無理だ。	has:마셔 보지만	fix	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n「いくものか」	has:갈까 보냐	fix	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n私もいく。	has:나도 간다	fix	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n「あなたといく」	has:당신과 가	fix	fixed
+names:doc-name-in-predicate	いるの「おはよう」\nいるの「はい」\nいるの「うん」\n寝ているのを見た。	has:자고 있는 것을	fix	fixed
+names:doc-name-in-predicate	いるの「おはよう」\nいるの「はい」\nいるの「うん」\nそこにいるのは猫だ。	has:거기에 있는 것은	fix	fixed
+names:doc-name-in-predicate	いるか「おはよう」\nいるか「はい」\nいるか「うん」\nどこにいるか分からない。	has:있는지 모른다	fix	fixed
+names:doc-name-in-predicate	かなちゃんが来た。\n『かなちゃん』と『かな』だ。\n「かなちゃん！」\nかなちゃんは笑った。\n本当かな……	has:사실일까	fix	fixed
+names:doc-name-in-predicate	「ゆうく――ん！」\n「それだけゆうくんが心配なのよ」	lacks:유우쿠가	fix	fixed
+names:doc-name-in-predicate	ひかる「おはよう」\nひかる「はい」\nひかる「うん」\n「ひかるひかる、来て」	has:히카루 히카루	fix	fixed
+names:doc-name-in-predicate	いて「おはよう」\nいて「はい」\nいて「うん」\n寝ていても聞こえる。	has:자고 있어도	fix	fixed
+names:doc-name-in-predicate	して「おはよう」\nして「はい」\nして「うん」\nしても無駄だ。	has:해도 쓸데없다	fix	fixed
+names:doc-name-in-predicate	しろ「おはよう」\nしろ「はい」\nしろ「うん」\n「集中しろ！」	has:집중해	fix	fixed
+names:doc-name-in-predicate	しろ「おはよう」\nしろ「はい」\nしろ「うん」\n「どうにかしろ！」	has:어떻게든 해	fix	fixed
+names:doc-name-in-predicate	かなちゃんが来た。\n『かなちゃん』と『かな』だ。\n「かなちゃん！」\nかなちゃんは笑った。\n病気かなにかで休んだ。	lacks:카나에게	fix	fixed
+names:doc-name-in-predicate	なのちゃんが来た。\n『なのちゃん』と『なの』だ。\n「なのちゃん！」\nなのちゃんは笑った。\n「本当なの？」	has:사실이야	fix	fixed
+names:doc-name-in-predicate	だがそもそも無理だ。\nだがその前に、一つ聞く。\nだがその日は違った。\nだがそのたびに失敗した。\nだがその陰で笑っていた。\nだがその動きは速い。	lacks:다가소	fix	fixed
+names:doc-name-in-predicate	またあの人だ。\nまたあの日のように笑う。\n「またあとで」\n「またあとでね」\nまたあの女が来た。\nまたあの感覚だ。	lacks:마타아	fix	fixed
+names:doc-name-in-predicate	「えへへへ」\n「えへへへ、ありがとう」\n「えへへへ、ごめん」\n「えへへへ……」	lacks:에게	fix	fixed
+names:doc-name-in-predicate	『行くぞ』とその男は言った。\n『待て』とその目は言っていた。\n『嫌だ』とその顔が語る。\nベッドとその服を見た。	lacks:토소	fix	fixed
+names:doc-name-in-predicate	やることが、多い。\nやることは、一つだ。\nやることが、ある。\nやることは分かっている。\nやることを、考えた。	lacks:야루코토	fix	fixed
+names:doc-name-in-predicate	もしこれが、本当なら。\nもしこれを、見たら。\nもしこれが、嘘なら。\nもしこれは、夢か。\nもしこれが本当なら困る。	lacks:모시코레	fix	fixed
+names:doc-name-in-predicate	なの「おはよう」\nなの「はい」\nなの「うん」\n「それなの？」	has:그거야	fix	fixed
+names:doc-name-in-predicate	なの「おはよう」\nなの「はい」\nなの「うん」\n「わたしなの」	has:나야	fix	fixed
+names:doc-name-in-predicate	なの「おはよう」\nなの「はい」\nなの「うん」\n「こどもなの」	has:어린이야	fix	fixed
+names:doc-name-in-predicate	なの「おはよう」\nなの「はい」\nなの「うん」\n「今日からなの？」	has:오늘부터야	fix	fixed
+names:doc-name-in-predicate	はな「おはよう」\nはな「はい」\nはな「うん」\n「俺はな、思うんだ」	has:나는	fix	fixed
+names:doc-name-in-predicate	はな「おはよう」\nはな「はい」\nはな「うん」\n「それはな……」	lacks:그거 하나	fix	fixed
+names:doc-name-in-predicate	もねは笑った。\nもねが来た。\nもねを見た。\nもねを呼んだ。\n「私もね、思うの」	has:나도	fix	fixed
+names:doc-name-in-predicate	もねは笑った。\nもねが来た。\nもねを見た。\nもねを呼んだ。\n「先生もね」	has:선생님도	fix	fixed
+names:doc-name-in-predicate	かよ「おはよう」\nかよ「はい」\nかよ「うん」\n「嘘かよ」	has:거짓말인가	fix	fixed
+names:doc-name-in-predicate	かよ「おはよう」\nかよ「はい」\nかよ「うん」\n「まだかよ！」	has:아직인가	fix	fixed
+names:doc-name-in-predicate	かなは笑った。\nかなが来た。\nかなを見た。\nかなを呼んだ。\nかなちゃんが来た。\n『かなちゃん』と『かな』だ。\n「かなちゃん！」\nかなちゃんは笑った。\n「花子かな？」	has:하나코일까	fix	fixed
+names:doc-name-in-predicate	もねは笑った。\nもねが来た。\nもねを見た。\nもねを呼んだ。\n「星もね」	has:별도	fix	fixed
+names:doc-name-in-predicate	まもるは笑った。\nまもるが来た。\nまもるを見た。\nまもるを呼んだ。\n彼がまもる国。	has:그가 지키는 나라	fix	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n店にいく以外ない。	has:가게에 가는	fix	fixed
+names:doc-name-in-predicate	わたる「おはよう」\nわたる「はい」\nわたる「うん」\n川をわたるしかない。	has:강을 건널	fix	fixed
+names:doc-name-in-predicate	わたる「おはよう」\nわたる「はい」\nわたる「うん」\n向こうへわたるかも。	has:건널지도	fix	fixed
+names:doc-name-in-predicate	みる「おはよう」\nみる「はい」\nみる「うん」\n夢をみるだけだ。	has:꿈을 볼	fix	fixed
+names:doc-name-in-predicate	なると「おはよう」\nなると「はい」\nなると「うん」\n証明にはなると思う。	has:된다고 생각	fix	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\nそろそろいく頃だ。	has:슬슬 가는	fix	fixed
+names:doc-name-in-predicate	ひかる「おはよう」\nひかる「はい」\nひかる「うん」\n空にひかるみたいだ。	has:빛나는 것 같	fix	fixed
+names:doc-name-in-predicate	ひかるは笑った。\nひかるが来た。\nひかるを見た。\nひかるを呼んだ。\nひかると話した。\n「ひかるひかるひかる！」	has:히카루 히카루 히카루	fix	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n明日もいく必要がある。	has:갈 필요	fix	fixed
+names:doc-name-in-predicate	のんは笑った。\nのんが来た。\nのんを見た。\nのんを呼んだ。\n水をのんだ。	has:물을 마셨	fix	fixed
+names:doc-name-in-predicate	しん「おはよう」\nしん「はい」\nしん「うん」\n事故でしんだ。	has:죽었다	fix	fixed
+names:doc-name-in-predicate	のぼる「おはよう」\nのぼる「はい」\nのぼる「うん」\n階段をのぼる音がした。	has:계단을 오르는	fix	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\nもういく元気がない。	lacks:이쿠 기운	fix	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n私もいく予定が変わった。	lacks:이쿠 예정	fix	fixed
+names:doc-name-in-predicate	たべるのは笑った。\nたべるのが来た。\nたべるのを見た。\nたべるのも笑った。\nたべるのを呼んだ。\nもうたべるの？	lacks:타베루노	fix	fixed
+names:doc-name-in-predicate	たべるかは後で決める。\nたべるかが問題だ。\nたべるかを聞いた。\nたべるかは黙って考えた。\nたべるかと聞かれて頷いた。\nもうたべるか？	lacks:타베루카	fix	fixed
+names:doc-name-in-predicate	わかるかは知らない。\nわかるかが心配だ。\nわかるかを試した。\nわかるかと笑った。\nわかるかは笑って答えた。\n本当にわかるか？	lacks:와카루카	fix	fixed
+names:doc-name-in-predicate	くるかは知らない。\nくるかが心配だ。\nくるかを聞いた。\nくるかは笑って答えた。\nくるかは黙って考えた。\nもうくるか？	lacks:쿠루카	fix	fixed
+names:doc-name-in-predicate	はな「おはよう」\nはな「はい」\nはな「うん」\n俺はな昨日見たんだ。	has:나는	fix	fixed
+names:doc-name-in-predicate	もね「おはよう」\nもね「はい」\nもね「うん」\n俺もねがんばるよ。	has:나도	fix	fixed
+names:doc-name-in-predicate	かいと「おはよう」\nかいと「はい」\nかいと「うん」\n俺がかいとってやる。	lacks:카이토는	fix	fixed
+names:doc-name-in-predicate	いる「おはよう」\nいる「はい」\nいる「うん」\nまだいる怖い！	has:아직 있	fix	fixed
+names:doc-name-in-predicate	しのぶ「おはよう」\nしのぶ「はい」\nしのぶ「うん」\n人目をしのぶ若い二人だ。	lacks:을 시노부	fix	fixed
+names:doc-name-in-predicate	ひかる「おはよう」\nひかる「はい」\nひかる「うん」\n空にひかる音がした。	has:빛나는 소리	fix	fixed
+names:doc-name-in-predicate	ひかる「おはよう」\nひかる「はい」\nひかる「うん」\n空にひかる美しい星を見た。	has:빛나는 아름다운	fix	fixed
+names:doc-name-in-predicate	ひかる「おはよう」\nひかる「はい」\nひかる「うん」\n今日もひかる綺麗な星だ。	has:빛나는 예쁜	fix	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n学校にいく毎日が楽しい。	has:가는 매일	fix	fixed
+names:doc-name-in-predicate	しま「おはよう」\nしま「はい」\nしま「うん」\n食べてしまったら困る。	has:먹어버리면	fix	fixed
+names:doc-name-in-predicate	きい「おはよう」\nきい「はい」\nきい「うん」\n口はきいてもらえないだろう。	lacks:은 키이	fix	fixed
+names:doc-name-in-predicate	しん「おはよう」\nしん「はい」\nしん「うん」\nもうしんでいる。	has:죽고 있	fix	fixed
+names:doc-name-in-predicate	のん「おはよう」\nのん「はい」\nのん「うん」\n薬はのんだの？	has:약은 마셨	fix	fixed
+names:doc-name-in-predicate	のん「おはよう」\nのん「はい」\nのん「うん」\n昨日のんだ酒だ。	lacks:논이다	fix	fixed
+names:doc-name-in-predicate	のん「おはよう」\nのん「はい」\nのん「うん」\nもうのんでる。	has:마시고 있	fix	fixed
+names:doc-name-in-predicate	のん「おはよう」\nのん「はい」\nのん「うん」\nのんじゃった。	has:마셔버렸	fix	fixed
+names:doc-name-in-predicate	のん「おはよう」\nのん「はい」\nのん「うん」\n早くのんでよ。	has:마셔	fix	fixed
+names:doc-name-in-predicate	みる「おはよう」\nみる「はい」\nみる「うん」\nもうみる気がしない。	has:볼 생각	fix	fixed
+names:doc-name-in-predicate	しん「おはよう」\nしん「はい」\nしん「うん」\n絶対しんでる。	has:죽고 있	fix	fixed
+names:doc-name-in-predicate	ひかる「おはよう」\nひかる「はい」\nひかる「うん」\n湖面にひかる丸い月。	has:빛나는 둥근	fix	fixed
+names:doc-name-in-predicate	ひかる「おはよう」\nひかる「はい」\nひかる「うん」\n海がひかる美しい町だ。	has:빛나는 아름다운	fix	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n花は死んでいく。	has:죽어 간	fix	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n私はいく。	has:나는 간다	fix	fixed
+names:doc-name-in-predicate	いる「おはよう」\nいる「はい」\nいる「うん」\n名前はいる？	lacks:이루?	fix	fixed
+names:doc-name-in-predicate	『しま』\n忘れてしまって誰もいない。	has:잊어버려	keep	fixed
+names:doc-name-in-predicate	いるか「おはよう」\nいるか「はい」\nいるか「うん」\nまだ人がいるかもしれない。	has:사람이 있을지도	keep	fixed
+names:doc-name-in-predicate	しま「おはよう」\nしま「はい」\nしま「うん」\nそこにしまがいた。	has:시마가 있었다	keep	fixed
+names:doc-name-in-predicate	しま「おはよう」\nしま「はい」\nしま「うん」\n「しまちゃん、来て」	has:시마짱	keep	fixed
+names:doc-name-in-predicate	『しま』\n「ねえ、しま！」	has:시마!	keep	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n昨日いくは笑った。	has:이쿠는 웃었다	keep	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n花子もいくも来た。	has:이쿠도 왔다	keep	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n「いく！」	has:이쿠!	keep	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\nいくのように笑う。	has:이쿠처럼	keep	fixed
+names:doc-name-in-predicate	にい「おはよう」\nにい「はい」\nにい「うん」\nそこににいがいた。	has:니이가 있었다	keep	fixed
+names:doc-name-in-predicate	にい「おはよう」\nにい「はい」\nにい「うん」\n妹がにいくんを呼んだ。	has:니이 군	keep	fixed
+names:doc-name-in-predicate	けいは笑った。\nけいが来た。\nけいを見た。\nけいを呼んだ。\n花子とけいが来た。	has:하나코와 케이가	keep	fixed
+names:doc-name-in-predicate	けいは笑った。\nけいが来た。\nけいを見た。\nけいを呼んだ。\n家にけいがいる。	has:케이가 있다	keep	fixed
+names:doc-name-in-predicate	よしえは笑った。\nよしえが来た。\nよしえを見た。\nよしえを呼んだ。\nそこによしえがいた。	has:요시에가 있었다	keep	fixed
+names:doc-name-in-predicate	かおる「おはよう」\nかおる「はい」\nかおる「うん」\n今日かおるが来た。	has:카오루가 왔다	keep	fixed
+names:doc-name-in-predicate	まやは笑った。\nまやが来た。\nまやを見た。\nまやを呼んだ。\nもうまやは寝た。	has:마야는 잤다	keep	fixed
+names:doc-name-in-predicate	りくは笑った。\nりくが来た。\nりくを見た。\nりくを呼んだ。\nそれはりくだ。	has:리쿠다	keep	fixed
+names:doc-name-in-predicate	いるか「おはよう」\nいるか「はい」\nいるか「うん」\nいるかの声がした。	has:이루카의 목소리	keep	fixed
+names:doc-name-in-predicate	みる「おはよう」\nみる「はい」\nみる「うん」\nみるの『大丈夫』を信じた。	has:미루의	keep	fixed
+names:doc-name-in-predicate	かなえが来た。\n「待って、かなえ！」	has:카나에!	keep	fixed
+names:doc-name-in-predicate	もえかは笑った。\nもえかが来た。\nもえかを見た。\nもえかを呼んだ。\nもえかね、来たよ。	has:모에카, 왔어	keep	fixed
+names:doc-name-in-predicate	かさねは笑った。\nかさねが来た。\nかさねを見た。\nかさねを呼んだ。\nかさねよ、聞け。	has:카사네야	keep	fixed
+names:doc-name-in-predicate	さかえ「おはよう」\nさかえ「はい」\nさかえ「うん」\nさかえ、来て。	has:사카에, 와	keep	fixed
+names:doc-name-in-predicate	あいなは笑った。\nあいなが来た。\nあいなを見た。\nあいなを呼んだ。\nあいなって誰？	has:아이나는 누구	keep	fixed
+names:doc-name-in-predicate	かなちゃんが来た。\n「おい、かな！」	has:카나!	keep	fixed
+names:doc-name-in-predicate	ひかる「おはよう」\nひかる「はい」\nひかる「うん」\nひかると花子が来た。	has:히카루와 하나코	keep	fixed
+names:doc-name-in-predicate	ゆうとは笑った。\nゆうとが来た。\nゆうとを見た。\nゆうとを呼んだ。\nゆうとは寝た。	has:유우토는 잤다	keep	fixed
+names:doc-name-in-predicate	えへへ、くすぐったい。\nえへへが止まらない。\nえへへと笑った。	has:에헤헤 하고 웃었다	keep	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n今日のいくはいくだ。	has:이쿠는 이쿠다	keep	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n「いくはずるい」	has:이쿠는 치사	keep	fixed
+names:doc-name-in-predicate	いくと「おはよう」\nいくと「はい」\nいくと「うん」\n先生がいくとの家に来た。	has:이쿠토의	keep	fixed
+names:doc-name-in-predicate	いくよ「おはよう」\nいくよ「はい」\nいくよ「うん」\n本をいくよから借りた。	has:이쿠요에게서	keep	fixed
+names:doc-name-in-predicate	いるか「おはよう」\nいるか「はい」\nいるか「うん」\n「いるか、来て」	has:이루카, 와	keep	fixed
+names:doc-name-in-predicate	ゆうとは笑った。\nゆうとが来た。\nゆうとを見た。\nゆうとを呼んだ。\nそれをゆうとが言った。	has:그것을 유우토가	keep	fixed
+names:doc-name-in-predicate	ななは笑った。\nななが来た。\nななを見た。\nななを呼んだ。\n「ななって、休みは何してる？」	has:「나나는,	keep	fixed
+names:doc-name-in-predicate	ゆいは笑った。\nゆいが来た。\nゆいを見た。\nゆいを呼んだ。\n昨日ゆいすけは寝た。	has:유이스케	keep	fixed
+names:doc-name-in-predicate	しろ「おはよう」\nしろ「はい」\nしろ「うん」\n「しろ！」	has:시로!	keep	fixed
+names:doc-name-in-predicate	しろ「おはよう」\nしろ「はい」\nしろ「うん」\n名前はしろ。	has:이름은 시로	keep	fixed
+names:doc-name-in-predicate	しろ「おはよう」\nしろ「はい」\nしろ「うん」\n「店長しろ、来て」	has:점장 시로	keep	fixed
+names:doc-name-in-predicate	みよりは笑った。\nみよりが来た。\nみよりを見た。\nみよりを呼んだ。\nみよりに聞いた。	has:미요리에게	keep	fixed
+names:doc-name-in-predicate	かえでは笑った。\nかえでが来た。\nかえでを見た。\nかえでを呼んだ。\n『歌手かえで』と書いてある。	has:가수 카에데	keep	fixed
+names:doc-name-in-predicate	もえ「おはよう」\nもえ「はい」\nもえ「うん」\n「女優もえ！」	has:모에!	keep	fixed
+names:doc-name-in-predicate	かおる「おはよう」\nかおる「はい」\nかおる「うん」\n「生徒かおるって誰？」	has:학생 카오루는	keep	fixed
+names:doc-name-in-predicate	ひかる「おはよう」\nひかる「はい」\nひかる「うん」\n家にひかる達がいた。	has:집에 히카루들이	keep	fixed
+names:doc-name-in-predicate	いるか「おはよう」\nいるか「はい」\nいるか「うん」\n優れた人物で、いるか以上に強い。	has:이루카 이상으로	keep	fixed
+names:doc-name-in-predicate	かなちゃんが来た。\n『かなちゃん』と『かな』だ。\n「かなちゃん！」\nかなちゃんは笑った。\n「学生かなに聞いた」	has:카나에게	keep	fixed
+names:doc-name-in-predicate	なの「おはよう」\nなの「はい」\nなの「うん」\n「なの！」	has:나노!	keep	fixed
+names:doc-name-in-predicate	なの「おはよう」\nなの「はい」\nなの「うん」\n「これはなの？」	has:이건 나노	keep	fixed
+names:doc-name-in-predicate	ゆきなりが、来た。\nゆきなりは、笑った。\nゆきなりを、見た。\nゆきなりが、歩く。\nゆきなりは学生だ。\nゆきなりに聞いた。	has:유키나리에게	keep	fixed
+names:doc-name-in-predicate	はな「おはよう」\nはな「はい」\nはな「うん」\n「はな！」	has:「하나!」	keep	fixed
+names:doc-name-in-predicate	はな「おはよう」\nはな「はい」\nはな「うん」\n昨日はなが来た。	has:어제 하나가	keep	fixed
+names:doc-name-in-predicate	もねは笑った。\nもねが来た。\nもねを見た。\nもねを呼んだ。\n昨日もねと行った。	has:모네와	keep	fixed
+names:doc-name-in-predicate	もねは笑った。\nもねが来た。\nもねを見た。\nもねを呼んだ。\n今日はもねだ。	has:오늘은 모네	keep	fixed
+names:doc-name-in-predicate	かよ「おはよう」\nかよ「はい」\nかよ「うん」\n「かよ、来て」	has:「카요, 와	keep	fixed
+names:doc-name-in-predicate	かよ「おはよう」\nかよ「はい」\nかよ「うん」\n「となりのかよ！」	has:옆의 카요	keep	fixed
+names:doc-name-in-predicate	かなは笑った。\nかなが来た。\nかなを見た。\nかなを呼んだ。\nかなちゃんが来た。\n『かなちゃん』と『かな』だ。\n「かなちゃん！」\nかなちゃんは笑った。\n「田中かな」	has:타나카 카나	keep	fixed
+names:doc-name-in-predicate	はな「おはよう」\nはな「はい」\nはな「うん」\n田中はな、十七歳。	has:타나카 하나	keep	fixed
+names:doc-name-in-predicate	かよは笑った。\nかよが来た。\nかよを見た。\nかよを呼んだ。\n「佐藤かよ！」	has:사토 카요	keep	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n『いく』という名前だ。	has:『이쿠』라는	keep	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n『田中いく』という名前だ。	has:타나카 이쿠	keep	fixed
+names:doc-name-in-predicate	しろ「おはよう」\nしろ「はい」\nしろ「うん」\n「城ヶ崎しろ、来て」	has:죠가사키 시로	keep	fixed
+names:doc-name-in-predicate	くいなは笑った。\nくいなが来た。\nくいなを見た。\nくいなを呼んだ。\n「委員長くいな！」	has:위원장 쿠이나	keep	fixed
+names:doc-name-in-predicate	しんは笑った。\nしんが来た。\nしんを見た。\nしんを呼んだ。\n「委員長しん！」	has:위원장 신	keep	fixed
+names:doc-name-in-predicate	あおいは笑った。\nあおいが来た。\nあおいを見た。\nあおいを呼んだ。\n相手があおい以外なら負けない。	has:상대가 아오이 이외	keep	fixed
+names:doc-name-in-predicate	まもるは笑った。\nまもるが来た。\nまもるを見た。\nまもるを呼んだ。\nそれがまもる自身の答えだ。	has:마모루 자신	keep	fixed
+names:doc-name-in-predicate	まもるは笑った。\nまもるが来た。\nまもるを見た。\nまもるを呼んだ。\n「彼からまもる宛に届いた」	has:그에게서 마모루	keep	fixed
+names:doc-name-in-predicate	いるか「おはよう」\nいるか「はい」\nいるか「うん」\nそのいるからしい笑みが好きだ。	has:이루카다운	keep	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\nそれがいく自身の答えだ。	has:이쿠 자신	keep	fixed
+names:doc-name-in-predicate	なの「おはよう」\nなの「はい」\nなの「うん」\n「ねえなの、来て」	has:저기 나노	keep	fixed
+names:doc-name-in-predicate	あおいは笑った。\nあおいが来た。\nあおいを見た。\nあおいを呼んだ。\nそれは田中あおいだ。	has:타나카 아오이다	keep	fixed
+names:doc-name-in-predicate	「あぐ……っくぅ……」\n「あぐあぐあぐ」	has:아구아구아구	keep	fixed
+names:doc-name-in-predicate	しのぶ「おはよう」\nしのぶ「はい」\nしのぶ「うん」\n今日もしのぶ来る？	has:오늘도 시노부	keep	fixed
+names:doc-name-in-predicate	あおい「おはよう」\nあおい「はい」\nあおい「うん」\nでもあおい可愛い。	has:하지만 아오이	keep	fixed
+names:doc-name-in-predicate	ひかる「おはよう」\nひかる「はい」\nひかる「うん」\nみんながひかる大好き。	has:모두가 히카루	keep	fixed
+names:doc-name-in-predicate	ひかる「おはよう」\nひかる「はい」\nひかる「うん」\n彼がひかるかも。	has:그가 히카루	keep	fixed
+names:doc-name-in-predicate	のんは笑った。\nのんが来た。\nのんを見た。\nのんを呼んだ。\n犯人はのんだ。	has:범인은 논	keep	fixed
+names:doc-name-in-predicate	かいとは笑った。\nかいとが来た。\nかいとを見た。\nかいとを呼んだ。\n「かいとって誰？」	has:카이토는 누구	keep	fixed
+names:doc-name-in-predicate	はな「おはよう」\nはな「はい」\nはな「うん」\n昨日はな来た。	has:어제 하나	keep	fixed
+names:doc-name-in-predicate	もねは笑った。\nもねが来た。\nもねを見た。\nもねを呼んだ。\n昨日もねに会った。	has:어제 모네	keep	fixed
+names:doc-name-in-predicate	かのは笑った。\nかのが来た。\nかのを見た。\nかのを呼んだ。\n今日かの来る？	has:오늘 카노	keep	fixed
+names:doc-name-in-predicate	みお「おはよう」\nみお「はい」\nみお「うん」\n最近みお元気？	has:최근 미오	keep	fixed
+names:doc-name-in-predicate	にい「おはよう」\nにい「はい」\nにい「うん」\n絶対にい怒ってる。	has:절대 니이	keep	fixed
+names:doc-name-in-predicate	かのんは笑った。\nかのんが来た。\nかのんを見た。\nかのんを呼んだ。\n絶対かのんだ。	has:절대 카논	keep	fixed
+names:doc-name-in-predicate	もえ「おはよう」\nもえ「はい」\nもえ「うん」\n犯人はもえなんだ。	has:범인은 모에	keep	fixed
+names:doc-name-in-predicate	ひかる「おはよう」\nひかる「はい」\nひかる「うん」\n今日もひかる一緒に帰る？	has:오늘도 히카루	keep	fixed
+names:doc-name-in-predicate	とうかは笑った。\nとうかが来た。\nとうかが泣いた。\nとうかを呼んだ。\n今日もとうかを見た。	has:오늘도 토우카	keep	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n今日もいく来る？	has:오늘도 이쿠	keep	fixed
+names:doc-name-in-predicate	しん「おはよう」\nしん「はい」\nしん「うん」\n俺がしんだ。	has:내가 신이	keep	fixed
+names:doc-name-in-predicate	ひかる「おはよう」\nひかる「はい」\nひかる「うん」\n今日もひかる綺麗だね。	has:오늘도 히카루	keep	fixed
+names:doc-name-in-predicate	ひかる「おはよう」\nひかる「はい」\nひかる「うん」\n昨日もひかる全然来ない。	has:어제도 히카루	keep	fixed
+names:doc-name-in-predicate	のん「おはよう」\nのん「はい」\nのん「うん」\n次はのんだ。	has:다음은 논	keep	fixed
+names:doc-name-in-predicate	のん「おはよう」\nのん「はい」\nのん「うん」\nのんだって知ってる。	has:논도 알	keep	fixed
+names:doc-name-in-predicate	のん「おはよう」\nのん「はい」\nのん「うん」\nのんでも出来る。	has:논이라도	keep	fixed
+names:doc-name-in-predicate	しん「おはよう」\nしん「はい」\nしん「うん」\nしんで決まりだ。	has:신으로	keep	fixed
+names:doc-name-in-predicate	ひかる「おはよう」\nひかる「はい」\nひかる「うん」\n今日もひかる元気なの？	has:오늘도 히카루	keep	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\nアタシといくみたいだ。	has:이쿠 같다	keep	fixed
+names:doc-name-in-predicate	みる「おはよう」\nみる「はい」\nみる「うん」\nもう一度みるみたいだ。	has:미루 같다	keep	fixed
+names:doc-name-in-predicate	みお「おはよう」\nみお「はい」\nみお「うん」\n今日みお休み？	has:오늘 미오	keep	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\nなんでいくが泣いてるの？	has:왜 이쿠가	keep	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\nなんでいく泣いてるの？	has:왜 이쿠	keep	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n店でいくが待っていた。	has:이쿠가 기다	keep	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n黙っていくを見た。	has:이쿠를 보	keep	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n泣いていくは笑った。	has:이쿠는 웃	keep	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n部屋を出ていくはずだ。	lacks:이쿠는	keep	fixed
+names:doc-name-in-predicate	いく「おはよう」\nいく「はい」\nいく「うん」\n名前はいく。	has:이름은 이쿠	keep	fixed

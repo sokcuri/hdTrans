@@ -6,6 +6,7 @@
 #include <string>
 #include <string_view>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 #include "core/dict/codes.h"
@@ -41,6 +42,9 @@ struct UserEntry {
     char finalClass = 0;  // josa class of target: 0 auto, 'v' vowel, 'c' consonant, 'l' ㄹ
     // Kept out of the lookup index; see UserText::Honorific.
     bool honorific = false;
+    // A person of a document or of a list written in hiragana, whose kana a verb form or a particle and a word may
+    // spell too (しま of しまう, にい of に いる): the word stage reads it only where a name can stand (Worker::NameCut).
+    bool kanaName = false;
 
     // An end row applies only to sentence-final predicates. Endings (S, T and U tags)
     // may have an empty key: they follow a verb conjugation with nothing after it.
@@ -116,6 +120,9 @@ public:
     // tag mode accepts: longer keys first, then descending prio, later source, then
     // line and order. Entries with an empty key match only empty text.
     std::vector<const UserEntry*> Search(std::string_view text, LookupMode mode) const;
+    // The byte lengths of the keys supplied to this index that start text and are UserEntry::kanaName.
+    std::vector<std::size_t> KanaNamesAt(std::string_view text) const;
+    bool HasKanaNames() const { return !kanaNames_.empty(); }
     // Whether an entry of any mode whose key prefixes text (Search) is longer than past bytes.
     bool KeyPast(std::string_view text, std::size_t past) const;
     // The byte length of the longest key, 0 for none.
@@ -141,6 +148,7 @@ private:
     const std::vector<const UserEntry*>* ListOf(std::string_view key) const;
     uint32_t LengthsFrom(char32_t first) const;
     std::vector<const UserEntry*> honorifics_;
+    std::unordered_set<std::string_view> kanaNames_;
 };
 
 }  // namespace hdTrans::dict

@@ -4069,6 +4069,16 @@ bool StemEndsParticle(std::string_view s, const std::u32string& rs, const std::v
     return dict::EndsWithMember(HDTRANS_CLASS("particle.kana-word-after"), s.substr(0, byte[i])) > byte[i] - byte[from];
 }
 
+// Whether a kana name of the document starts at the れ at i after a particle (家でれんと, みんなでれんを; not もうでれん): after
+// more hiragana, only before what follows a noun.
+bool NameAfterParticle(std::string_view s, const std::u32string& rs, const std::vector<size_t>& byte, size_t i, const LineContext& ctx) {
+    if (i < 2 || ctx.lookup.plain == nullptr || !dict::InClassRune(HDTRANS_CLASS("particle.split-lead"), rs[i - 1])) return false;
+    const std::vector<size_t> names = ctx.lookup.plain->KanaNamesAt(s.substr(byte[i]));
+    return std::any_of(names.begin(), names.end(), [&](size_t n) {
+        return !IsHiraganaRune(rs[i - 2]) || dict::StartsWithMember(HDTRANS_CLASS("name.noun-particle"), s.substr(byte[i] + n)) > 0;
+    });
+}
+
 // Whether head, the text of a sentence before a verb, has a subject は, が or も after a person the
 // speaker honours (honorific.honoured-person: 社長は, 王子様が), as the word stage reads the respect of
 // られる (grammar.cpp RespectfulReading).
@@ -4112,7 +4122,8 @@ std::string RewriteRaLessIchidan(std::string_view text, const LineContext& ctx, 
             if (WordReaches(s, byte[from], byte[i + 1], ctx, snap)) break;
             const std::string stem = s.substr(byte[from], byte[i] - byte[from]);
             if (VerbStem(stem, kRu, ctx, snap)) {
-                found = !PlainVerbOver(s, byte[from], byte[i + 1], ctx, snap) && !StemEndsParticle(s, rs, byte, from, i);
+                found = !PlainVerbOver(s, byte[from], byte[i + 1], ctx, snap) && !StemEndsParticle(s, rs, byte, from, i) &&
+                        !NameAfterParticle(s, rs, byte, i, ctx);
                 break;
             }
         }

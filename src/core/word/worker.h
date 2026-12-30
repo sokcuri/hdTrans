@@ -3,6 +3,7 @@
 // lookups carry from token to token, and the chain of the current sentence.
 #include <memory>
 #include <cstdint>
+#include <set>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -46,6 +47,8 @@ inline constexpr std::size_t kKatakanaRunMax = 24;
 
 // The segmentation lattice (segcost.cpp).
 struct SegEdge;
+struct NameText;
+struct NamePlace;
 struct SegRunMemo;
 struct SegTokenPaths;
 struct SegWindow;
@@ -148,6 +151,8 @@ public:
     std::vector<KanaLicense> kanaLicenses;
     // Whether a word of the token before runs into token, with no space between them (デレデレ|すな, 11|がつの).
     bool JoinsBefore(int token) const;
+    // The character right before token; 0 for none and after a space.
+    char32_t RuneBeforeToken(int token) const;
     // The candidates of the last general lookup that the word before did not change, by its query, token and surface:
     // LatticeKana reads the rows at the search's own cursor from them instead of looking the same text up again.
     struct GeneralLookup {
@@ -295,6 +300,24 @@ private:
     // settings.splitWhy it adds the token's split note.
     void SegReport(int token, std::string_view surface, const Item* mark);
     void SegEdgesAt(std::string_view s, int p, int token, bool detail, std::vector<SegEdge>& out);
+    // Finds the places in s, the text of token, where the kana of a name (dict::UserEntry::kanaName) are none (spec
+    // LEX-8490): Skip keeps the name out of every lookup there, and out of all while kanaNamesOff_.
+    void FindCutNames(std::string_view s, int token);
+    // The edges of text from p on without those names, made once.
+    const std::vector<SegEdge>& NameWordsAt(NameText& text, int p);
+    // Whether words alone read the kana at [from, end) (ひかる, のあ, not あぐ).
+    bool SpelledByWords(NameText& text, int from, int end);
+    // Whether the kana of a name at [from, end) may be none: a word of the text goes on over their start or their end, they spell a
+    // verb form, or a word they spell stands right after kanji or katakana. Only then the whole text tells (NameCut).
+    bool NameContested(NameText& text, int from, int end);
+    bool NameCut(const NameText& text, int from, int end) const;
+    std::pair<int, int> ReadingOverName(const NameText& text, const NamePlace& n, bool forms) const;
+    bool PredicateAtName(const NameText& text, const NamePlace& n, const SegEdge& e, bool& whole) const;
+    enum class NounKind { Other, Name, Surname };
+    NounKind KindBefore(const NameText& text, int from) const;
+    bool CutNameAt(const dict::UserEntry& u, std::string_view query) const;
+    std::set<std::pair<const char*, std::size_t>> cutNames_;  // the start of the name in the text of a token, its length
+    bool kanaNamesOff_ = false;
     bool SegTokenLattice(int token, std::string_view surface, const Item* mark, SegTokenPaths& out);
     // The end and the kana counts of the katakana run SegEdgesAt reads last.
     std::shared_ptr<SegRunMemo> segRun_;
@@ -346,7 +369,7 @@ private:
         std::size_t size = 0;
         int offset = -1;
         int token = -1;
-        bool none = false;
+        int length = -1;  // -1 before it was asked, 0 for nothing
     } prefixProbe_;
     // The item LatticeKana read at cursor of text from records, where it gave those records back as they were: the
     // search takes it in place of reading the same records at the same place again (records null for none).
@@ -471,8 +494,9 @@ private:
     bool SplitsVerb(const Record& r, std::string_view query) const;
     bool SplitsPrefixWord(const Record& r, std::string_view query) const;
     bool PersonSuffixAt(std::string_view s) const;
-    // Whether text starts with an honorific that HonorificItem reads after a name.
-    static bool StartsWithHonorific(std::string_view text);
+    // The length of the honorific at the start of text that HonorificItem reads after a name, or with nickname of its すけ;
+    // 0 for none.
+    static std::size_t StartsWithHonorific(std::string_view text, bool nickname = false);
     bool VerbUtterance(const Record& r) const;
     void TransliterateGlosses(Record* records);
 };

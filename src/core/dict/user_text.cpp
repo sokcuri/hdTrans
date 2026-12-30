@@ -43,6 +43,7 @@ UserText::UserText(std::vector<UserEntry> entries) : entries_(std::move(entries)
             honorifics_.push_back(&e);
             continue;
         }
+        if (e.kanaName) kanaNames_.insert(e.key);
         auto [it, added] = byKey_.try_emplace(e.key);
         it->second.push_back(&e);
         maxKey_ = std::max(maxKey_, e.key.size());
@@ -152,6 +153,19 @@ std::vector<const UserEntry*> UserText::Search(std::string_view text, LookupMode
         for (const UserEntry* e : *list) {
             if (AcceptsTag(mode, e->Part().Tag())) out.push_back(e);
         }
+    }
+    return out;
+}
+
+std::vector<std::size_t> UserText::KanaNamesAt(std::string_view text) const {
+    std::vector<std::size_t> out;
+    if (kanaNames_.empty() || text.empty()) return out;
+    const uint32_t lengths = LengthsFrom(text::DecodeRune(text).cp);
+    for (std::size_t i = 0; i < text.size() && i < maxKey_;) {
+        i += text::DecodeRune(text.substr(i)).size;
+        const uint32_t bit = LengthBit(i);
+        if (bit > lengths) break;  // every key is shorter
+        if ((lengths & bit) != 0 && kanaNames_.contains(text.substr(0, i))) out.push_back(i);
     }
     return out;
 }

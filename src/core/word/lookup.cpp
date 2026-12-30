@@ -520,7 +520,7 @@ Lookup Worker::DoLookup(std::string_view query, int mode) {
 }
 
 bool Worker::Skip(const dict::UserEntry& u, std::string_view query) const {
-    return !EndRowFits(u, query) || (u.nameLayer && !KanaBounded(u.key, query)) ||
+    return !EndRowFits(u, query) || (u.kanaName && CutNameAt(u, query)) || (u.nameLayer && !KanaBounded(u.key, query)) ||
            (u.nameLayer && PhraseTitle(u) && !StandsApart(u.key, query)) || (u.kana && !KanaWord(u, query)) ||
            (settings.text && BoundImperative(u, query)) ||
            (u.utteranceEnd && query.starts_with(u.key) && !UtteranceEnds(query.substr(u.key.size())));

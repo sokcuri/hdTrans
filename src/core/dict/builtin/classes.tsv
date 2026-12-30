@@ -16378,6 +16378,118 @@ name.layer-slot-final	な
 name.layer-slot-final	も
 name.layer-slot-final	か
 name.layer-slot-final	の
+//= name.adverb-particle	Particles that also follow an adverb or a sound written in kana (がばりと, しんに): uses before them alone make no kana name (spec LEX-4826).
+name.adverb-particle	と
+name.adverb-particle	に
+//= name.function-predicate	Dictionary forms of the verbs and adjectives that follow a word as its predicate or a て form as its auxiliary (家にいる, 寝ている, 見てほしい): kana that spell a form of one are that form after a word that calls for it (spec LEX-8490). NOTE name: people have such a name too; nobody is called by the others, which are the verb wherever one can stand.
+name.function-predicate	いる
+name.function-predicate	おる
+name.function-predicate	ある
+name.function-predicate	いく	name
+name.function-predicate	くる	name
+name.function-predicate	おく	name
+name.function-predicate	みる	name
+name.function-predicate	みせる
+name.function-predicate	しまう
+name.function-predicate	もらう
+name.function-predicate	いただく
+name.function-predicate	くれる
+name.function-predicate	くださる
+name.function-predicate	やる
+name.function-predicate	あげる
+name.function-predicate	する
+name.function-predicate	しない
+name.function-predicate	なる	name
+name.function-predicate	いう
+name.function-predicate	できる
+name.function-predicate	ない
+name.function-predicate	いい
+name.function-predicate	よい
+name.function-predicate	ほしい
+//= name.noun-particle	Particles and copulas that follow a noun and no plain form of a verb: kana before them are the name, not the verb form they also spell (犬をいくに渡す; spec LEX-8490). NOTE case: a case particle.
+name.noun-particle	は
+name.noun-particle	を	case
+name.noun-particle	に	case
+name.noun-particle	へ	case
+name.noun-particle	も
+name.noun-particle	や
+name.noun-particle	で	case
+name.noun-particle	が	case
+name.noun-particle	だ
+name.noun-particle	だった
+name.noun-particle	です
+name.noun-particle	でした
+name.noun-particle	なの
+name.noun-particle	なんだ
+name.noun-particle	さえ
+name.noun-particle	すら
+name.noun-particle	こそ
+name.noun-particle	ならでは
+//= name.noun-after	Nouns that stand right after a person's name (まもる自身, ひかる以外, あおい宛), beside the titles of name.title-after: kana before them are the name, not the verb or adjective they spell. NOTE clause: a verb may modify the noun too, so the verbs of name.function-predicate stay verbs before it (店にいく以外; spec LEX-8490).
+name.noun-after	自身
+name.noun-after	宛
+name.noun-after	曰
+name.noun-after	特有
+name.noun-after	特製
+name.noun-after	謹製
+name.noun-after	専用
+name.noun-after	的
+name.noun-after	似
+name.noun-after	達
+name.noun-after	嬢
+name.noun-after	夫妻
+name.noun-after	以外	clause
+name.noun-after	本人	clause
+name.noun-after	個人	clause
+name.noun-after	一人	clause
+name.noun-after	二人	clause
+name.noun-after	三人	clause
+name.noun-after	候補	clause
+name.noun-after	次第	clause
+name.noun-after	家	clause
+name.noun-after	一家	clause
+name.noun-after	一族	clause
+name.noun-after	夫婦	clause
+name.noun-after	兄弟	clause
+name.noun-after	姉妹	clause
+name.noun-after	親子	clause
+name.noun-after	姉	clause
+name.noun-after	兄	clause
+name.noun-after	陣営	clause
+name.noun-after	一筋	clause
+name.noun-after	会長	clause
+name.noun-after	部長	clause
+name.noun-after	社長	clause
+name.noun-after	店長	clause
+name.noun-after	隊長	clause
+name.noun-after	団長	clause
+name.noun-after	委員長	clause
+name.noun-after	博士	clause
+name.noun-after	コンビ	clause
+name.noun-after	ファン	clause
+name.noun-after	チーム	clause
+//= name.particle-close	Final particles that also stand after a case or topic particle inside a clause (俺はな、, 私もね, それがさ, 俺とよ): with one of those before them the kana of a name are none right after a noun (spec LEX-8490).
+name.particle-close	な
+name.particle-close	ね
+name.particle-close	さ
+name.particle-close	よ
+//= name.name-noun	Nouns for a name: what they and は introduce is one (名前はいく。; spec LEX-8490).
+name.name-noun	名前
+name.name-noun	名
+name.name-noun	本名
+name.name-noun	名字
+name.name-noun	苗字
+name.name-noun	呼び名
+name.name-noun	あだ名
+name.name-noun	愛称
+name.name-noun	通り名
+//= name.likeness	Auxiliaries of likeness, which follow a name as well as a verb (いくみたい, いくらしい).
+name.likeness	みたい
+name.likeness	らし
+//= adjective.whole-form	Endings of an adjective stem that end a clause or a word: the plain, the past and the て form.
+adjective.whole-form	い
+adjective.whole-form	かった
+adjective.whole-form	くて
 //= name.bare-particle	Particles after a kana name the document gives only before an honorific that make its bare use at a clause start the name too (なぎささん … なぎさが来た, なぎさは, なぎさって; not なぎさを歩いた; spec LEX-6300).
 //= name.bare-particle-predicate	The particles of name.bare-particle that no plain predicate form takes, the only ones after such a name that is also a verb or adjective form (のぼるさん … のぼるは; not ひかると, のぼるのが; spec LEX-6300).
 //= honorific.kana-call	Honorifics of a call after which a whole run of two to four kana that is a common word or a verb form is a person's name (つきさん, かなえちゃん, ひさしくん; spec LEX-6301).

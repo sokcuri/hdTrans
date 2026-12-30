@@ -21,6 +21,7 @@
 #include <array>
 #include <functional>
 #include <limits>
+#include <map>
 #include <memory>
 #include <optional>
 #include <string>
@@ -31,6 +32,8 @@
 #include "core/dict/classes.h"
 #include "core/output/pieces.h"
 #include "core/text/unicode.h"
+#include "core/word/conjugation.h"
+#include "core/word/flush.h"
 #include "core/word/strings.h"
 #include "core/word/util.h"
 #include "core/word/worker.h"
@@ -78,9 +81,41 @@ struct SegTokenPaths {
     std::vector<std::pair<int, int>> refs;   // where each item of the search sits in edges ({-1, -1} for a gap)
 };
 
+// The text of a token that holds a kana name of the document: its words from every place without those names, and the cost
+// of the best reading up to and from every place.
+struct NameText {
+    std::string_view s;
+    std::vector<std::vector<SegEdge>> words;
+    std::vector<int> head, tail;
+    int word = 0;        // the cost of a word
+    int token = 0;
+    bool opens = false;  // an opening bracket follows
+
+    int NextParticle(int at) const;
+    bool NextNoun(int at) const;
+    bool NameTakes(int at, bool subject) const;
+    bool WordPast(int at, int past, bool particle) const;
+};
+
+// The kana of a name in that text, and the word right before them in its best reading.
+struct NamePlace {
+    int from = 0, end = 0;
+    int lead = 0;         // the start of the shortest particle right before it, from for none
+    bool word = false;    // no mark or space
+    bool closed = false;  // a particle after which no other stands
+    bool te = false;      // a て form
+    bool verbal = false;  // calls for a verb: を, に and their like, the く form of an adjective
+    bool subject = false;  // が or も, after which a noun may be what is said too (彼がひかるだ)
+    bool noun = false;
+    bool takes = false;    // a word that a particle follows: no call, and no particle of one kana
+    bool follows = false;  // whether a word that follows a noun comes after the name
+    bool does = false;     // whether a predicate or an adverb in kanji does (ひかる|来る, not ひかる|星)
+};
+
 namespace {
 
 constexpr int kInf = std::numeric_limits<int>::max() / 4;
+constexpr int kNameReach = 36;  // how far before a kana name a word over its start is looked for, in bytes
 
 int CharLen(std::string_view s, int p) {
     const int n = static_cast<int>(FirstChar(s.substr(static_cast<std::size_t>(p))).size());
@@ -378,7 +413,9 @@ void Worker::SegEdgesAt(std::string_view s, int p, int token, bool detail, std::
         if (arena.namesUsed == arena.names.size()) arena.names.emplace_back();
         arena.names[arena.namesUsed++].swap(found.names);
     }
-    prefixProbe_ = {s.data(), s.size(), p, token, false};
+    prefixProbe_ = {s.data(), s.size(), p, token};
+    // Without the kana names (FindCutNames) only the ends count: rows of one key and part code end alike there.
+    std::map<std::pair<std::size_t, std::string_view>, int> ends;  // 0 for a stem
     for (const dict::Candidate& c : found.list) {
         if (c.source.empty() || c.codes == nullptr || !rest.starts_with(c.source)) continue;
         const std::string_view part = c.codes->partText;
@@ -387,7 +424,11 @@ void Worker::SegEdgesAt(std::string_view s, int p, int token, bool detail, std::
         const bool kanaRow = c.user != nullptr && c.user->kana;
         int end = p + static_cast<int>(c.source.size());
         bool stem = false;
-        if (part[1] == '4' || part[1] == '7') {
+        const auto same = kanaNamesOff_ ? ends.find({c.source.size(), part}) : ends.end();
+        if (same != ends.end()) {
+            stem = same->second == 0;
+            if (!stem) end = same->second;
+        } else if (part[1] == '4' || part[1] == '7') {
             const ProbeMark mark = MarkProbe();
             Record* r = NewRecord();
             r->source = c.source;
@@ -405,6 +446,7 @@ void Worker::SegEdgesAt(std::string_view s, int p, int token, bool detail, std::
                 stem = true;
             }
             RewindProbe(mark);
+            if (kanaNamesOff_) ends.emplace(std::pair{c.source.size(), part}, stem ? 0 : end);
         }
         if (end > size) continue;
         terms.clear();
@@ -1367,13 +1409,23 @@ struct KanaTextPhrase {
     std::array<std::vector<std::vector<int>>, 4> tables;
 };
 
-bool Worker::JoinsBefore(int token) const {
-    const std::size_t at = static_cast<std::size_t>(token);
-    if (token <= 0 || (at < tokens.size() && tokens[at].sourceBegin > tokens[at - 1].sourceEnd)) return false;
-    const char32_t r = DecodeLastRune(Tok(token - 1).text).cp;
+namespace {
+
+// Whether r is a letter or a digit: a word goes on from it.
+bool WordRune(char32_t r) {
     return HiraRune(r) || KataRune(r) || text::IsKanji(r) || (r >= U'가' && r <= U'힣') || LatinRune(r) || (r >= U'0' && r <= U'9') ||
            (r >= U'０' && r <= U'９');
 }
+
+}  // namespace
+
+char32_t Worker::RuneBeforeToken(int token) const {
+    const std::size_t at = static_cast<std::size_t>(token);
+    if (token <= 0 || (at < tokens.size() && tokens[at].sourceBegin > tokens[at - 1].sourceEnd)) return 0;
+    return DecodeLastRune(Tok(token - 1).text).cp;
+}
+
+bool Worker::JoinsBefore(int token) const { return WordRune(RuneBeforeToken(token)); }
 
 std::vector<const dict::UserEntry*> Worker::KanaTextAt(std::string_view text) const {
     constexpr int kLongestName = 8;  // the kana of the longest name looked for among the document's surfaces
@@ -1817,6 +1869,507 @@ void Worker::SegReport(int token, std::string_view surface, const Item* mark) {
         note += std::to_string(other.cost) + ": " + Joined(labels, 0, labels.size());
     }
     splitNotes.push_back(std::move(note));
+}
+
+namespace {
+
+// The plain, past, negative, て or imperative form that the verb or adjective e spells in s, the longest of them.
+struct WholeForm {
+    int end = 0;         // its end, 0 for none
+    bool plain = false;  // a form that a noun or a particle may follow
+    std::string word;    // the dictionary form
+};
+
+WholeForm WholeFormOf(std::string_view s, const SegEdge& e) {
+    WholeForm f;
+    f.word = s.substr(static_cast<std::size_t>(e.from), static_cast<std::size_t>(e.key));
+    const std::string_view tail = From(s, e.from + e.key);
+    std::size_t ending = 0;
+    if (e.part[1] == '7') {
+        f.word += kJaI;
+        ending = dict::StartsWithMember(HDTRANS_CLASS("adjective.whole-form"), tail);
+        f.plain = !tail.substr(0, ending).ends_with(kJaTe);
+    } else {
+        const int kind = e.part[3] - '0';
+        f.word += Conjugation(kind, kBranchPlain);
+        for (const int branch : {kBranchPlain, kBranchPast, kBranchTe, kBranchImperative, kBranchNegative}) {
+            std::string x(Conjugation(kind, branch));
+            if (branch == kBranchNegative) x += kJaNai;
+            if (x.empty() || !tail.starts_with(x) || x.size() <= ending) continue;
+            ending = x.size();
+            f.plain = branch != kBranchTe && branch != kBranchImperative;
+        }
+    }
+    if (ending > 0) f.end = e.from + e.key + static_cast<int>(ending);
+    return f;
+}
+
+// Whether the kana of the name are a word too that is no verb form.
+bool OwnWord(const NameText& t, const NamePlace& n) {
+    const std::vector<SegEdge>& from = t.words[static_cast<std::size_t>(n.from)];
+    return std::any_of(from.begin(), from.end(), [&](const SegEdge& e) { return e.end == n.end && e.word && !e.conj && !e.particle; });
+}
+
+// Whether rest starts with a particle or a copula that follows a noun and no verb form, case particles aside (だ, です, なんだ).
+bool Copula(std::string_view rest) {
+    const dict::ClassHit hit = dict::MemberAtStart(HDTRANS_CLASS("name.noun-particle"), rest);
+    return hit.size > 0 && hit.note.empty();
+}
+
+// Whether the word e goes on past the end of a name at [from, end) as more than the name or a part of it and a particle: しまうま,
+// not とけい|が, いが, いいた for けい and いい.
+bool GoesPast(const NameText& t, int from, int end, const SegEdge& e) {
+    if (e.end <= end) return false;
+    const int form = e.conj ? WholeFormOf(t.s, e).end : 0;
+    if (form == end) return false;
+    if (e.from == from && (!e.conj || form > end)) return true;
+    std::string_view over = t.s.substr(static_cast<std::size_t>(end), static_cast<std::size_t>(e.end - end));
+    if (const std::size_t comma = dict::EndsWithMember(HDTRANS_CLASS("mark.comma"), over); comma > 0) over.remove_suffix(comma);
+    return !over.empty() && !dict::InClass(HDTRANS_CLASS("particle.after-name"), over) &&
+           (e.from != from || !dict::InClass(HDTRANS_CLASS("follower.kata-noun"), over));
+}
+
+// Whether the n bytes of s from p stand there three times in a row.
+bool ThreeTimes(std::string_view s, int p, std::size_t n) {
+    const std::string_view kana = s.substr(static_cast<std::size_t>(p), n);
+    int copies = 1;
+    for (std::string_view x = s.substr(0, static_cast<std::size_t>(p)); copies < 3 && x.ends_with(kana); x.remove_suffix(n)) copies++;
+    for (std::string_view x = From(s, p + static_cast<int>(n)); copies < 3 && x.starts_with(kana); x.remove_prefix(n)) copies++;
+    return copies == 3;
+}
+
+// Whether the kana of a name at [from, end) are particles too: one (かな, なの) or a question (か|よ), after any word, or one of a noun
+// and a final one (は|な, も|ね).
+bool ParticleRun(const NameText& t, int from, int end, bool noun) {
+    const std::vector<SegEdge>& at = t.words[static_cast<std::size_t>(from)];
+    if (std::any_of(at.begin(), at.end(), [&](const SegEdge& e) { return e.particle && e.end == end; })) return true;
+    const std::string_view name = t.s.substr(static_cast<std::size_t>(from), static_cast<std::size_t>(end - from)), first = FirstChar(name);
+    const std::string_view last = name.substr(first.size());
+    if (first == kJaKa) return dict::InClass(HDTRANS_CLASS("name.layer-slot-final"), last);
+    return noun && dict::InClass(HDTRANS_CLASS("particle.verb-boundary"), first) && dict::InClass(HDTRANS_CLASS("name.particle-close"), last);
+}
+
+bool Noun(const SegEdge& e) { return e.word && e.part[1] == '1'; }
+
+// Whether x is no word: empty, or a mark at its start.
+bool Pauses(std::string_view x) { return x.empty() || !WordRune(RuneAt(x, 0)); }
+
+}  // namespace
+
+// Whether the best reading of the text from at starts with a word that ends past past: a particle, or, where no reading with the
+// particle that ends there is as short, a word that is no verb form (はず, だれも; not だけが).
+bool NameText::WordPast(int at, int past, bool particle) const {
+    const std::vector<SegEdge>& from = words[static_cast<std::size_t>(at)];
+    const int best = tail[static_cast<std::size_t>(at)];
+    return std::any_of(from.begin(), from.end(), [&](const SegEdge& e) {
+        if (e.end <= past || !e.word || e.conj || e.particle != particle || e.cost + tail[static_cast<std::size_t>(e.end)] > best) return false;
+        const std::string_view over = s.substr(static_cast<std::size_t>(past), static_cast<std::size_t>(e.end - past));
+        return particle || (word + tail[static_cast<std::size_t>(past)] > best && !dict::InClass(HDTRANS_CLASS("wrap.case-start"), over));
+    });
+}
+
+// The end of the particle or the copula that starts the best reading of the text from at, or of a verb row that holds one (に会う); 0 for
+// none.
+int NameText::NextParticle(int at) const {
+    const int best = tail[static_cast<std::size_t>(at)];
+    const std::size_t held = dict::StartsWithMember(HDTRANS_CLASS("particle.kana-text-verb-head"), From(s, at));
+    const bool verb = held > 0 && !HiraRune(RuneAt(s, at + static_cast<int>(held)));
+    for (const SegEdge& e : words[static_cast<std::size_t>(at)]) {
+        if ((e.particle || (verb && e.conj)) && e.cost + tail[static_cast<std::size_t>(e.end)] <= best) return e.end;
+    }
+    return 0;
+}
+
+// Whether the kana from at on, in which a verb over the name before them goes on too, are what the name takes (しん|だ, もえ|なんだ,
+// かいと|って), not the ending of the verb (しんで|いる, のんだ|酒, のんだの, のんじゃった). subject: after が and も only a copula is.
+bool NameText::NameTakes(int at, bool subject) const {
+    const std::string_view rest = From(s, at);
+    const int end = NextParticle(at);
+    if (dict::StartsWithMember(HDTRANS_CLASS("ending.voice-shimau"), rest) > 0) return false;
+    if (!Copula(rest) && (subject || end == 0 || dict::StartsWithMember(HDTRANS_CLASS("follower.kata-noun"), rest) == 0)) return false;
+    if (rest.starts_with(kJaDa)) {
+        const char32_t next = RuneAt(rest, kJaDa.size());
+        return next != U'の' && (HiraRune(next) || !WordRune(next));
+    }
+    if (!rest.starts_with(kJaDe)) return true;
+    std::string_view after = From(s, end);
+    while (!after.empty() && dict::InClassRune(HDTRANS_CLASS("particle.final-after-past"), RuneAt(after, 0))) after.remove_prefix(FirstChar(after).size());
+    return !Pauses(after) && dict::StartsWithMember(HDTRANS_CLASS("aux.te-start"), after) == 0;
+}
+
+// Whether a clause may stand before what the best reading of the text from at starts with: a noun (人, 必要が, 音が|した), also one after
+// a verb or an adjective (美しい|星, 綺麗な|星); no predicate or adverb (来る, 可愛い, 元気に, 一緒).
+bool NameText::NextNoun(int at) const {
+    const auto kanji = [&](int p) { return !HiraRune(RuneAt(s, p)) && !Pauses(From(s, p)); };
+    for (int p = at;;) {
+        const int best = tail[static_cast<std::size_t>(p)];
+        bool noun = false, predicate = false;
+        int next = 0;
+        for (const SegEdge& e : words[static_cast<std::size_t>(p)]) {
+            if (!e.word) continue;
+            const std::string_view after = From(s, e.end);
+            const bool first = e.cost + tail[static_cast<std::size_t>(e.end)] <= best;
+            if (first && e.part[1] == '3') return false;
+            if (first && e.part[1] == '8' && dict::StartsWithMember(HDTRANS_CLASS("name.layer-slot-particle"), after) == 0) {
+                return after.starts_with(kJaNa) && kanji(e.end + static_cast<int>(kJaNa.size()));
+            }
+            const int past = e.end + static_cast<int>(dict::StartsWithMember(HDTRANS_CLASS("wrap.case-start"), after));
+            noun = noun || (Noun(e) && (first || (past > e.end && tail[static_cast<std::size_t>(past)] <= best)));
+            if (!first || !e.conj) continue;
+            predicate = true;
+            if (kanji(e.end)) next = e.end;
+        }
+        if (noun || next == 0) return noun || !predicate;
+        p = next;
+    }
+}
+
+void Worker::FindCutNames(std::string_view s, int token) {
+    const dict::UserText* const plain = lookupContext.plain;
+    if (plain == nullptr || !plain->HasKanaNames() || !snapshot.SegCostTable().loaded) return;
+    const int size = static_cast<int>(s.size());
+    std::vector<std::pair<int, int>> names;
+    for (int p = 0; p < size; p += CharLen(s, p)) {
+        for (const std::size_t n : plain->KanaNamesAt(From(s, p))) names.emplace_back(p, p + static_cast<int>(n));
+    }
+    if (names.empty()) return;
+    NameText text{s, std::vector<std::vector<SegEdge>>(s.size() + 1), {}, {}, snapshot.SegCostTable()[dict::kSegWord], token,
+                  token + 1 < TokenCount() && dict::StartsWithMember(HDTRANS_CLASS("mark.open-bracket"), Tok(token + 1).text) > 0};
+    if (segRun_ != nullptr) segRun_->text = {};
+    kanaNamesOff_ = true;
+    std::erase_if(names, [&](const std::pair<int, int>& n) {
+        const auto kana = static_cast<std::size_t>(n.second - n.first);
+        if (!ThreeTimes(s, n.first, kana) || SpelledByWords(text, n.first, n.second)) return !NameContested(text, n.first, n.second);
+        cutNames_.emplace(s.data() + n.first, kana);
+        return true;
+    });
+    if (!names.empty()) {
+        text.head.assign(s.size() + 1, kInf);
+        text.tail.assign(s.size() + 1, kInf);
+        text.head[0] = text.tail[s.size()] = 0;
+        for (int p = 0; p < size; p += CharLen(s, p)) {
+            for (const SegEdge& e : NameWordsAt(text, p)) {
+                int& to = text.head[static_cast<std::size_t>(e.end)];
+                to = std::min(to, text.head[static_cast<std::size_t>(p)] + e.cost);
+            }
+        }
+        for (int p = size - 1; p >= 0; p--) {
+            int& to = text.tail[static_cast<std::size_t>(p)];
+            for (const SegEdge& e : text.words[static_cast<std::size_t>(p)]) to = std::min(to, e.cost + text.tail[static_cast<std::size_t>(e.end)]);
+        }
+    }
+    kanaNamesOff_ = false;
+    lastGeneral_.data = nullptr;  // read without the names
+    for (const auto& [from, end] : names) {
+        if (NameCut(text, from, end)) cutNames_.emplace(s.data() + from, static_cast<std::size_t>(end - from));
+    }
+}
+
+const std::vector<SegEdge>& Worker::NameWordsAt(NameText& text, int p) {
+    std::vector<SegEdge>& at = text.words[static_cast<std::size_t>(p)];
+    if (!at.empty()) return at;
+    const SegCosts& t = snapshot.SegCostTable();
+    SegEdgesAt(text.s, p, text.token, false, at);
+    // The form of する, くる or 来る there, which no edge has.
+    const ProbeMark mark = MarkProbe();
+    if (const Item* v = QueryPrefixTable(text.s, p, text.token); v != nullptr && v->length > 0) {
+        SegEdge e(p + v->length, t[dict::kSegWord]);
+        e.from = p;
+        e.part = v->detail->patternKind == kKindSuru ? "V429" : v->detail->patternKind == kKindKuru ? "V42;" : "V42=";
+        e.word = e.conj = true;
+        at.push_back(std::move(e));
+    }
+    RewindProbe(mark);
+    // An edge of a verb or adjective takes the longest ending; the whole form in it ends a word too (言った|さちよ).
+    for (std::size_t i = 0, n = at.size(); i < n; i++) {
+        if (!at[i].conj) continue;
+        const WholeForm f = WholeFormOf(text.s, at[i]);
+        if (f.end == 0 || f.end == at[i].end) continue;
+        SegEdge e = at[i];
+        e.end = f.end;
+        at.push_back(std::move(e));
+    }
+    // An unread character or a stem without its ending is hardly a reading.
+    for (SegEdge& e : at) e.cost += !e.word || e.stem ? t[dict::kSegUnknownChar] : 0;
+    return at;
+}
+
+// Whether words alone read the kana at [from, end) (ひかる, のあ). Kana that none reads are a sound where they stand three times in a
+// row (あぐあぐあぐ); a call may say a name twice.
+bool Worker::SpelledByWords(NameText& text, int from, int end) {
+    std::vector<bool> read(static_cast<std::size_t>(end - from) + 1);
+    read[0] = true;
+    for (int p = from; p < end; p += CharLen(text.s, p)) {
+        if (!read[static_cast<std::size_t>(p - from)]) continue;
+        for (const SegEdge& e : NameWordsAt(text, p)) {
+            if (e.word && !e.stem && e.end <= end) read[static_cast<std::size_t>(e.end - from)] = true;
+        }
+    }
+    return read.back();
+}
+
+bool Worker::NameContested(NameText& text, int from, int end) {
+    const std::string_view s = text.s;
+    const auto before = [&](int p) { return p > 0 ? RuneAt(s, RuneBefore(s, p)) : 0; };
+    const auto word = [](const SegEdge& e) { return e.word && !e.stem; };
+    const bool called = StartsWithHonorific(From(s, end), true) > 0;
+    if (called) {
+        const std::vector<SegEdge>& first = NameWordsAt(text, from);
+        if (std::none_of(first.begin(), first.end(), [&](const SegEdge& e) { return e.particle && e.end < end; })) return false;
+    }
+    // The words before the name back to the last one that starts in kanji or katakana, if it is near.
+    int start = from;
+    while (HiraRune(before(start))) {
+        start = RuneBefore(s, start);
+        if (from - start > kNameReach) return true;
+    }
+    while (WordRune(before(start)) && !HiraRune(before(start))) start = RuneBefore(s, start);
+    std::vector<int> costs(static_cast<std::size_t>(end - start) + 1, kInf);
+    const auto cost = [&](int p) -> int& { return costs[static_cast<std::size_t>(p - start)]; };
+    const char32_t last = from > 0 ? before(from) : RuneBeforeToken(text.token);
+    // In the kana of the name: the shortest reading by words up to their end.
+    cost(end) = 0;
+    for (int p = end; p > from;) {
+        p = RuneBefore(s, p);
+        for (const SegEdge& e : NameWordsAt(text, p)) {
+            if (!word(e)) continue;
+            if (GoesPast(text, from, end, e)) return true;
+            if (const int whole = p == from && e.conj && e.end >= end ? WholeFormOf(s, e).end : 0; whole > 0 && whole <= end) return true;
+            if (e.end <= end) cost(p) = std::min(cost(p), e.cost + cost(e.end));
+        }
+    }
+    if (called || (WordRune(last) && ParticleRun(text, from, end, true))) return true;
+    if (cost(from) < text.word || (cost(from) == text.word && WordRune(last) && !HiraRune(last))) return true;
+    // Before them: the shortest reading from there on, and the shortest that goes on over the start of the name.
+    int over = kInf;
+    cost(from) = kInf;
+    cost(start) = 0;
+    for (int p = start; p < from; p += CharLen(s, p)) {
+        for (const SegEdge& e : NameWordsAt(text, p)) {
+            if (e.end <= from) {
+                cost(e.end) = std::min(cost(e.end), cost(p) + e.cost);
+            } else if (word(e)) {
+                if (GoesPast(text, from, end, e)) return true;
+                if (e.end <= end) over = std::min(over, cost(p) + e.cost + cost(e.end));
+            }
+        }
+    }
+    return over <= cost(from) + text.word;
+}
+
+// The cost of the best reading of the text without the name at n in which a word goes over its start or its end, and of the best
+// of those with a particle at its start; forms: whether a verb or adjective from there counts. Words that fill the name (かえで,
+// な|な) cost no less than it does, and the document knows it. Nor is a word that only joins the name to the particle next to it
+// a reading: 花子|と|けい, not とけい; けい|が, not いが; よしえ|が|いた, not えがいた.
+std::pair<int, int> Worker::ReadingOverName(const NameText& text, const NamePlace& n, bool forms) const {
+    const auto at = [&](int p) -> const std::vector<SegEdge>& { return text.words[static_cast<std::size_t>(p)]; };
+    const bool takes = !n.verbal && text.NameTakes(n.end, n.subject);
+    const auto joined = [&](const SegEdge& e) {
+        if (!e.word || e.stem) return true;
+        // A particle stands after a word, but after no particle of one kana.
+        if (e.from == n.from && e.particle) return !n.word || n.closed;
+        // After の a noun stands, whatever it starts with (花子のとけい, 彼のあと).
+        if (!e.conj && text.s.substr(0, static_cast<std::size_t>(e.from)).ends_with(kJaNo)) return false;
+        if (n.lead < n.from && !e.particle && (e.from == n.lead || (e.conj && e.from < n.lead))) return true;
+        if (e.from == n.from && e.conj && !forms) return true;
+        // Where the words before do not call for a verb, the kana the name takes are no part of one (しん|だ; but 食べて|しまったら for しま).
+        if (e.from == n.from && e.conj && e.end > n.end && takes && !(n.te && e.aux)) return true;
+        if (e.end <= n.end || !GoesPast(text, n.from, n.end, e)) return e.end > n.end;
+        if (e.from <= n.from) return false;
+        const int particle = static_cast<int>(dict::StartsWithMember(HDTRANS_CLASS("particle.after-name"), From(text.s, n.end)));
+        const std::vector<SegEdge>& next = at(n.end + particle);
+        return particle > 0 && std::any_of(next.begin(), next.end(), [&](const SegEdge& x) { return x.word && !x.stem && x.end == e.end; });
+    };
+    // From a place in the name on: the cost by any words, and by words none of which ends where the name does.
+    using Costs = std::pair<int, int>;
+    std::vector<Costs> in(static_cast<std::size_t>(n.end - n.from), Costs{kInf, kInf});
+    const auto from = [&](const SegEdge& e) {
+        if (joined(e)) return Costs{kInf, kInf};
+        if (e.end < n.end) {
+            const Costs& next = in[static_cast<std::size_t>(e.end - n.from)];
+            return Costs{std::min(kInf, e.cost + next.first), std::min(kInf, e.cost + next.second)};
+        }
+        const int cost = std::min(kInf, e.cost + text.tail[static_cast<std::size_t>(e.end)]);
+        return Costs{cost, e.end > n.end ? cost : kInf};
+    };
+    for (int p = n.end - 1; p > n.from; p--) {
+        Costs& to = in[static_cast<std::size_t>(p - n.from)];
+        for (const SegEdge& e : at(p)) {
+            const Costs cost = from(e);
+            to = {std::min(to.first, cost.first), std::min(to.second, cost.second)};
+        }
+    }
+    int best = kInf, particle = kInf;
+    for (int p = std::max(0, n.from - kNameReach); p <= n.from; p++) {
+        for (const SegEdge& e : at(p)) {
+            if (e.end <= n.from) continue;
+            const Costs costs = from(e);
+            const int cost = std::min(kInf, text.head[static_cast<std::size_t>(p)] + (p < n.from ? costs.first : costs.second));
+            best = std::min(best, cost);
+            if (p == n.from && e.particle) particle = std::min(particle, cost);
+        }
+    }
+    return {best, particle};
+}
+
+bool Worker::CutNameAt(const dict::UserEntry& u, std::string_view query) const {
+    return kanaNamesOff_ || (!cutNames_.empty() && cutNames_.contains({query.data(), u.key.size()}));
+}
+
+// Whether the name at n, which spells a form of the verb or adjective e, is that form there (spec LEX-8490). The word before says
+// how readily: surely after a て form (寝て|いる); strongly, unless what follows takes a noun alone (店に|いくから, not 花子に|いくは),
+// after を and, for the verbs of name.function-predicate, after another particle of an argument or the く form of an adjective; before
+// a pause or a new word, after those for the other verbs (空に|ひかる|星) and after は and と for the verbs of the class; elsewhere only
+// with an ending, a final particle or a noun that names a clause (いくわよ, いくわけ).
+// whole: set where the name spells such a form.
+bool Worker::PredicateAtName(const NameText& text, const NamePlace& n, const SegEdge& e, bool& whole) const {
+    if (!e.conj || e.end < n.end) return false;
+    const WholeForm form = WholeFormOf(text.s, e);
+    if (form.end == 0 || form.end > n.end) return false;
+    whole = true;
+    const auto piece = [&](int from, int end) { return text.s.substr(static_cast<std::size_t>(from), static_cast<std::size_t>(end - from)); };
+    const auto starts = [](dict::ClassId set, std::string_view x) { return dict::StartsWithMember(set, x) > 0; };
+    const std::string_view rest = From(text.s, n.end), particle = piece(n.lead, n.from), more = piece(form.end, n.end);
+    const dict::ClassHit verb = dict::MemberAtStart(HDTRANS_CLASS("name.function-predicate"), form.word);
+    const bool function = verb.size == form.word.size(), plain = form.plain && more.empty();
+    // With the か or の of a question or a clause after it the form still takes particles (向かって|いるか|は, 寝て|いるの|が).
+    const bool clause = more == kJaKa || more == kJaNo;
+    // A verb nobody is called (いる, しない) is itself wherever a verb can stand, with a final particle too (するな; not するが), but where
+    // both are a noun (いるか); its imperative only after か or a word that is no person (どうにかしろ, 集中しろ; not 店長しろ, 猫のしろ).
+    const auto bid = [&] { return n.word && (particle.empty() || particle == kJaKa) && KindBefore(text, n.from) == NounKind::Other; };
+    const bool said = clause || dict::InClass(HDTRANS_CLASS("particle.final-after-past"), more);
+    const bool never = function && verb.note.empty() && (more.empty() ? form.plain || bid() : said && !OwnWord(text, n));
+    if (never && clause) return true;
+    // What a name noun and は introduce is a name (名前は|いく; not 名前は|いる).
+    if (!never && particle == kJaHa && dict::EndsWithMember(HDTRANS_CLASS("name.name-noun"), piece(0, n.lead)) > 0) return false;
+    const bool argument = n.verbal || n.subject;
+    const bool strong = never || particle == kJaWo || (function && (argument || n.te));
+    if (!strong && !argument && !function) return false;
+    // Whether a noun of set names the clause after the form, and a particle of a name leaves no shorter reading of the rest
+    // (いく|はず|だ, not いく|は|ずるい).
+    const auto tail = [&](std::size_t size) { return text.tail[static_cast<std::size_t>(n.end) + size]; };
+    const auto names = [&](dict::ClassId set) {
+        const std::size_t size = dict::StartsWithMember(set, rest);
+        const auto particles = dict::ClassMembers(HDTRANS_CLASS("follower.kata-noun"));
+        return size > 0 && std::none_of(particles.begin(), particles.end(), [&](std::string_view x) {
+            return rest.starts_with(x) && tail(x.size()) < tail(size);
+        });
+    };
+    const bool no = rest.starts_with(kJaNo), like = starts(HDTRANS_CLASS("name.likeness"), rest);
+    const bool act = plain && names(HDTRANS_CLASS("noun.act-head")), noun = plain && names(HDTRANS_CLASS("noun.clause"));
+    // After a て form it is the verb (寝て|いる), but before を and は, which follow no auxiliary (黙って|いく|を見た).
+    const bool taken = plain && (rest.starts_with(kJaWo) || rest.starts_with(kJaHa));
+    if (function && n.te && (plain || clause) && !taken) return true;
+    // The clause as such a noun, or as one with の (いくのは, いくの？; not いくのところ, いくの「…」).
+    const int after = n.end + static_cast<int>(kJaNo.size());
+    const std::string_view past = From(text.s, after);
+    const bool quote = past.empty() ? text.opens : starts(HDTRANS_CLASS("mark.open-bracket"), past);
+    const bool other = starts(HDTRANS_CLASS("noun.act-head"), past) || starts(HDTRANS_CLASS("noun.clause"), past);
+    if (plain && (no ? !quote && (Pauses(past) || (!other && text.NextParticle(after) > 0)) : noun && (argument || !like))) return true;
+    // What a name takes too (いくから, いくって), but not the noun that such kana start: after a word that calls for the verb any one
+    // (家に|いる|だれか), elsewhere one of those (いく|は|いくだ, not はいく). alone: nor another particle (いくものか).
+    const auto follows = [&](dict::ClassId set, bool alone) {
+        const auto all = dict::ClassMembers(set);
+        return std::any_of(all.begin(), all.end(), [&](std::string_view x) {
+            const int end = n.end + static_cast<int>(x.size());
+            return rest.starts_with(x) && !act && !noun && !((strong || n.verbal) && text.WordPast(n.end, end, false)) &&
+                   !(alone && text.WordPast(n.end, end, true));
+        });
+    };
+    // What follows a name alone: の, a noun no clause modifies (まもる自身; ひかる以外 but for 店にいく以外), or a predicate (ひかる|来る).
+    const dict::ClassHit apart = dict::MemberAtStart(HDTRANS_CLASS("name.noun-after"), rest);
+    const bool bare = plain && !never && particle != kJaWo && apart.size == 0 && n.does;
+    const bool named = no || (apart.size > 0 && apart.note.empty()) || bare;
+    const bool either = named || like || follows(HDTRANS_CLASS("follower.kata-noun"), false) || follows(HDTRANS_CLASS("name.noun-particle"), false);
+    if (strong) {
+        // The last kana may start a particle after the verb (人が|いる|かも, ことに|なる|とは), but no case particle.
+        const bool next = !more.empty() && !no && dict::MemberAtStart(HDTRANS_CLASS("name.noun-particle"), rest).note.empty();
+        if (next && text.WordPast(form.end, n.end, true)) return true;
+        return !(plain || clause || never ? named || follows(HDTRANS_CLASS("name.noun-particle"), true) : either);
+    }
+    std::string_view last = rest;
+    while (!last.empty() && dict::InClassRune(HDTRANS_CLASS("particle.final-after-past"), RuneAt(last, 0))) last.remove_prefix(FirstChar(last).size());
+    if (last.size() < rest.size() && Pauses(last)) return true;
+    // A noun stands right after a plain form (ひかる|星, not ひかる|達), any word after と (証明にはなると|思う).
+    const bool next = ((plain && !bare) || (function && more == kJaTo)) && !HiraRune(RuneAt(rest, 0)) && apart.size == 0 &&
+                      !starts(HDTRANS_CLASS("name.title-after"), rest);
+    if ((argument || particle == kJaTo || (particle == kJaHa && form.plain)) && (Pauses(rest) || next)) return true;
+    // The ending goes on after the name in more than a mark (いくなら, not 『いく』という).
+    return !either && ((e.end > n.end && !Pauses(rest)) || act);
+}
+
+// What the longest noun right before the name at from is: a surname, which a given name follows (田中|かな), another name or a
+// person (東京, 店長|しろ), or neither (集中|しろ, 本当|かな).
+Worker::NounKind Worker::KindBefore(const NameText& text, int from) const {
+    for (int p = std::max(0, from - kNameReach); p < from; p++) {
+        bool noun = false, learned = false, surname = false;  // learned: a name of the document
+        for (const SegEdge& e : text.words[static_cast<std::size_t>(p)]) {
+            if (e.end != from || !Noun(e)) continue;
+            noun = true;
+            if (e.user == nullptr || !e.user->name || e.user->nameLayer) continue;
+            learned = true;
+            surname = surname || (e.user->codes != nullptr && e.user->codes->gram.HasPrefix("Wa"));
+        }
+        if (!noun) continue;
+        const std::string_view word = text.s.substr(static_cast<std::size_t>(p), static_cast<std::size_t>(from - p));
+        if (surname || snapshot.Surname(word, learned)) return NounKind::Surname;
+        const std::vector<dict::Candidate> rows = snapshot.RetrieveRecords(word, dict::LookupMode::General);
+        const bool name = learned || (rows.empty() ? !snapshot.NameRecords(word).empty() : std::any_of(rows.begin(), rows.end(), [](const dict::Candidate& c) {
+            return c.codes != nullptr && (Person(c.codes->sem.Text()) || c.codes->sem.HasPrefix("QCT") || c.codes->partText.starts_with("N13"));
+        }));
+        return name ? NounKind::Name : NounKind::Other;
+    }
+    return NounKind::Other;
+}
+
+// Whether the kana of a name at [from, end) are none there: the text has a shorter reading without it (ここ|に|いて for にい,
+// しまう, ほうれん草), or one as short that starts with a particle (置き|に|いって) or right after kanji (けん制|し|あって).
+bool Worker::NameCut(const NameText& text, int from, int end) const {
+    const std::string_view before = text.s.substr(0, static_cast<std::size_t>(from)), rest = From(text.s, end);
+    const int head = text.head[static_cast<std::size_t>(from)];
+    const char32_t last = from > 0 ? RuneAt(text.s, RuneBefore(text.s, from)) : RuneBeforeToken(text.token);
+    NamePlace n{from, end, from, WordRune(last)};
+    n.takes = n.word;
+    for (int p = std::max(0, from - kNameReach); p < from; p++) {
+        for (const SegEdge& e : text.words[static_cast<std::size_t>(p)]) {
+            if (e.end != from) continue;
+            if (e.particle && p > 0) n.lead = p;
+            if (text.head[static_cast<std::size_t>(p)] + e.cost > head) continue;
+            n.noun = n.noun || Noun(e);
+            n.verbal = n.verbal || (e.conj && e.part[0] == 'H' && before.ends_with(kJaKu));
+            const std::string_view word = before.substr(static_cast<std::size_t>(p));
+            n.te = n.te || (e.conj && word.size() > kJaDe.size() && word.ends_with(kJaDe));  // 死んで, not なんで or 店|で
+            const bool call = dict::InClass(HDTRANS_CLASS("name.call-word"), word) || dict::InClass(HDTRANS_CLASS("wrap.sentence-start"), word);
+            n.takes = n.takes && !call && !(e.particle && word == FirstChar(word));
+        }
+    }
+    const std::string_view lead = before.substr(static_cast<std::size_t>(n.lead));
+    n.subject = lead == kJaGa || lead == kJaMo;
+    n.verbal = n.verbal || (!n.subject && dict::InClass(HDTRANS_CLASS("wrap.case-start"), lead));
+    n.te = n.te || before.ends_with(kJaTe);
+    n.follows = !rest.starts_with(kJaTte) && text.NextParticle(end) > 0 && dict::StartsWithMember(HDTRANS_CLASS("follower.kata-noun"), rest) > 0;
+    const bool starts = !Pauses(rest) && !HiraRune(RuneAt(rest, 0));  // a word in kanji starts where the name ends
+    n.does = starts && !text.NextNoun(end);
+    n.closed = !n.noun && dict::InClass(HDTRANS_CLASS("particle.verb-boundary"), lead);
+    const std::vector<SegEdge>& words = text.words[static_cast<std::size_t>(from)];
+    bool whole = false;
+    const bool predicate = std::any_of(words.begin(), words.end(), [&](const SegEdge& e) { return PredicateAtName(text, n, e, whole); });
+    const auto [cost, particle] = ReadingOverName(text, n, !whole);
+    // A name before an honorific is one, but where a particle and a word read past both (ところ|に|いたんだろう for にい and たん).
+    if (const int called = end + static_cast<int>(StartsWithHonorific(rest, true)); called > end) {
+        return particle < head + 2 * text.word + text.tail[static_cast<std::size_t>(called)];
+    }
+    // The kana of particles are those right after a word that takes one, but before what follows a noun or a predicate (それ|なの？,
+    // 俺|は|な、; not これはなの, おいはな, 田中はな, 昨日はなが, 昨日はな来た).
+    if (predicate || (n.takes && !n.follows && !n.does && ParticleRun(text, from, end, n.noun) && KindBefore(text, from) != NounKind::Surname)) return true;
+    const int named = head + text.word + text.tail[static_cast<std::size_t>(end)];
+    if (cost != named) return cost < named;
+    // As short a reading holds where two of three speak for it: a particle at its start, a word in kanji or katakana before
+    // it, nothing after the name that follows a noun or starts a word (今日|みお|休み, not み|お休み); right after a name or a person
+    // only the one with a particle (委員長|くいな, not 長く|いな); never before a predicate or a copula (最近|みお|元気, 絶対|かのん|だ).
+    if (n.does || Copula(rest)) return false;
+    const bool kanji = n.word && !HiraRune(last), apart = n.follows || starts;
+    return particle == named ? kanji || !apart : kanji && !apart && KindBefore(text, from) == NounKind::Other;
 }
 
 }  // namespace hdTrans::word

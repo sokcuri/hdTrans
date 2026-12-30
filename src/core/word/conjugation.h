@@ -7,7 +7,9 @@ namespace hdTrans::word {
 
 constexpr int kConjugationKinds = 14;     // rows: the kind digit of a verb's part code
 constexpr int kConjugationBranches = 18;  // columns: the conjugation branch
+constexpr int kKindSuru = 9, kKindKuru = 11;
 constexpr int kKindWa = 0;                // わ-row godan verbs (しまう, and its ちゃう, ちまう)
+constexpr int kBranchPlain = 0, kBranchPast = 6, kBranchTe = 7, kBranchNegative = 8, kBranchImperative = 11;
 constexpr int kKindIku = '?' - '0';       // 行く-type verbs
 // A branch past the table, of dialect speech only: the て form said with と or ど for its て or
 // で, which only the おる after it follows (生きとる, 読んどった, 書いとらん). A わ-row verb

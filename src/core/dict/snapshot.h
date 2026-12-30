@@ -372,6 +372,9 @@ public:
     std::vector<Record> NameRecords(std::string_view key) const;
     // Whether the name layer has a person record (sem QPN) under key.
     bool NamePerson(std::string_view key) const;
+    // Whether key is a surname in its first row of the base dictionary, or of the name layer where that has none (田中, not 星);
+    // person: in its first row of a person, for a key known to be one.
+    bool Surname(std::string_view key, bool person) const;
     // In order of first occurrence, the respelled place keys in text that have a
     // person spelling of the same sound (霧島: 기리시마 as a place, 키리시마 as a person).
     std::vector<std::string> PersonPlaceKeys(std::string_view text) const;

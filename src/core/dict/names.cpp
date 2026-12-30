@@ -310,6 +310,19 @@ bool Snapshot::NamePerson(std::string_view key) const {
     return false;
 }
 
+bool Snapshot::Surname(std::string_view key, bool person) const {
+    // 1 for a surname, 0 for another row, -1 for none.
+    const auto first = [&](const auto& rows) {
+        for (const auto& r : rows) {
+            if (r.codes == nullptr || (person && !r.codes->gram.HasPrefix("Wa") && !r.codes->gram.HasPrefix("Wb"))) continue;
+            return r.codes->gram.HasPrefix("Wa") ? 1 : 0;
+        }
+        return -1;
+    };
+    const int base = first(RetrieveRecords(key, LookupMode::General));
+    return (base >= 0 ? base : first(names_.Records(key))) > 0;
+}
+
 std::vector<std::string> Snapshot::PersonPlaceKeys(std::string_view text) const {
     std::vector<std::string> keys;
     if (names_.Len() == 0 || places_.empty()) return keys;

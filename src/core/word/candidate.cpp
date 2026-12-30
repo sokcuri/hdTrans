@@ -2395,6 +2395,7 @@ bool Unread(const Item* it) {
 void Worker::BuildSurfaceTransform(int token, std::string_view surface) {
     transformSurface = surface;
     resumeCursor = -1;
+    FindCutNames(surface, token);
     Item* const mark = chain.tail;
     CoverSurface(token, surface, 0, nullptr);
     if (!settings.text || !settings.improvements.shorterEndings) return;
@@ -4402,8 +4403,8 @@ constexpr Honorific kHonorifics[] = {
 
 // The nickname suffix すけ after a name (里奈すけ 리나스케) when a particle, the copula, a
 // break or the end follows it: not 許すけど (許す), 透ける or すけべ.
+constexpr std::string_view kSuke = "すけ";
 bool NicknameSuke(std::string_view text) {
-    constexpr std::string_view kSuke = "すけ";
     if (!text.starts_with(kSuke)) return false;
     const std::string_view after = text.substr(kSuke.size());
     if (after.empty()) return true;
@@ -4417,8 +4418,11 @@ bool NicknameSuke(std::string_view text) {
 
 }  // namespace
 
-bool Worker::StartsWithHonorific(std::string_view text) {
-    return std::any_of(std::begin(kHonorifics), std::end(kHonorifics), [&](const Honorific& h) { return text.starts_with(h.jp); });
+std::size_t Worker::StartsWithHonorific(std::string_view text, bool nickname) {
+    for (const Honorific& h : kHonorifics) {
+        if (text.starts_with(h.jp)) return h.jp.size();
+    }
+    return nickname && NicknameSuke(text) ? kSuke.size() : 0;
 }
 
 Item* Worker::WordBefore(int cursor, int token, Item* parent) const {
@@ -4606,16 +4610,21 @@ Item* Worker::InsertLateCandidate(std::string_view text, int offset, int token, 
                 rec = group->records;
                 RewindProbeItems(mark);
             }
-            // The prefix table reads the text alone; at the place SegEdgesAt probes, once it read nothing there it
-            // reads nothing for the next verb either.
+            // The prefix table reads the text alone: at the place SegEdgesAt probes, it reads as far for the next verb.
             const bool probed = prefixProbe_.text == text.data() && prefixProbe_.size == text.size() && prefixProbe_.offset == offset &&
                                 prefixProbe_.token == token;
-            if ((rec == nullptr || At(rec->partCode, 1) != '4') && !(probed && prefixProbe_.none)) {
-                if (Item* candidate = QueryPrefixTable(text, offset, token)) {
+            if (rec == nullptr || At(rec->partCode, 1) != '4') {
+                if (probed && prefixProbe_.length > 0) {
+                    Item* const same = NewItem(NewDetail(kDetailVerb, token), NewGroup(rec, ' '), text, offset, token);
+                    same->length = prefixProbe_.length;
+                    return same;
+                }
+                Item* const candidate = probed && prefixProbe_.length == 0 ? nullptr : QueryPrefixTable(text, offset, token);
+                if (probed) prefixProbe_.length = candidate != nullptr ? candidate->length : 0;
+                if (candidate != nullptr) {
                     candidate->group->records = rec;
                     return candidate;
                 }
-                if (probed) prefixProbe_.none = true;
             }
             break;
         }

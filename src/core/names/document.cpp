@@ -516,6 +516,7 @@ std::unique_ptr<DocumentContext> BuildDocument(const dict::Snapshot& snap, std::
         }
         doc->key += names->key;
     }
+    for (dict::UserEntry& e : doc->extra) e.kanaName = e.name && names::internal::AllRunes(e.key, names::internal::IsHiragana);
     for (dict::UserEntry& e : userdict::Parse(doc->historical, -1, ctx).entries) doc->extra.push_back(std::move(e));
     FinishCodes(*doc->codes);
     return doc;
@@ -1190,12 +1191,14 @@ LineFacts ReadLine(DocumentContext& doc, std::string_view line) {
         }
     }
     // A kana name is the name at the occurrences that hold, not elsewhere in the line: the verb or word it
-    // also spells keeps its reading there (ひかるちゃん、星がひかるよ 별이 빛나; spec LEX-6300).
+    // also spells keeps its reading there (ひかるちゃん、星がひかるよ 별이 빛나; spec LEX-6300). The word stage tells the places
+    // of one that spells no word (Registry::ReadByPlace).
     // So is one a name part reads (冬海さん、冬海が荒れるよ; spec LEX-8401).
     std::vector<std::string> mixed;
     const std::vector<std::string> cuedNames = r.CuedNames(facts.text);
     for (const std::string& t : plain) {
         if (!names::internal::AllRunes(t, names::internal::IsHiragana) && std::find(cuedNames.begin(), cuedNames.end(), t) == cuedNames.end()) continue;
+        if (r.ReadByPlace(t)) continue;
         for (std::size_t at = facts.text.find(t); at != std::string::npos; at = facts.text.find(t, at + t.size())) {
             const bool inside = std::any_of(held.begin(), held.end(), [&](const auto& h) { return h.first <= at && at + t.size() <= h.second; });
             if (!inside) {

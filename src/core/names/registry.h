@@ -117,6 +117,9 @@ public:
     std::vector<std::string> CuedNames(std::string_view line);
     // Whether t is accepted only from where a bare name stands with no word row of its own (LayerKanaNames).
     bool LayerSlotName(std::string_view t);
+    // Whether t is an accepted hiragana name beyond an honorific that no dictionary has as a word: the word stage reads it
+    // at every place of a line where a name can stand (word::Worker::NameCut; spec LEX-8490).
+    bool ReadByPlace(std::string_view t);
     // Whether t is an accepted name or stands where a name stands in the lines added.
     bool Named(std::string_view t);
     // The surfaces the lines show to be names: the accepted names and the surfaces Named reports
@@ -136,8 +139,16 @@ public:
     // The Korean of the person t: a person row of the base dictionary, else the first person row of the name
     // layer; a katakana name as RenderPart writes it. "" for none.
     std::string PersonReading(std::string_view t);
-    // Whether the hiragana t is a form of a verb or an adjective of the dictionaries (いい, 来た).
-    bool InflectedRun(std::string_view t);
+    // Whether the hiragana t is a form of a verb or an adjective of the dictionaries (いい, 来た); only: a verb form of that
+    // branch (word::Conjugation).
+    bool InflectedRun(std::string_view t, int only = -1);
+    // Whether t is a plain or past form of a verb or an adjective and a kana of name.layer-slot-final after it (いるの,
+    // きたよ, いいな): a clause, and no name (spec LEX-4826, LEX-8490). object: t stands before が or を too, which follow a
+    // clause only after its の or か (ゆうとが, not いるのが). person: two lines say of t what a person does (とうかは笑った), as
+    // few do of a question (たべるかは黙って考えた); a verb of name.function-predicate stays one (くるか).
+    bool ClauseRun(std::string_view t, bool object, bool person);
+    // Whether the text dictionaries have the hiragana t as the kana spelling of a word that is no stem (はな 花, へそ).
+    bool KanaSpelling(std::string_view t);
     // The kana a ruby or a gloss of the lines reads the name t with, "" for none.
     std::string RubyReading(std::string_view t) const;
     // Whether the Korean of the accepted name t is a reading guessed from its kanji (RenderPart): no row, ruby,
@@ -227,7 +238,11 @@ private:
         std::string t;
         bool closed = false;
         char32_t particle = 0;
+        std::size_t at = 0;  // where it starts in the line
     };
+    // Whether the kana at b of line, read as a particle after the run line[a, b), is part of a word: of one that the run starts (そもそ|も),
+    // of an adnominal or adverb after a conjunction (だが|その, また|あの), of a laugh (えへ|へ) or of what と quotes (』と|その).
+    bool ParticleInWord(std::string_view line, std::size_t a, std::size_t b);
     std::vector<LooseUse> FreeKanaNames(std::string_view line);
     // The uses in line of three or four kana that no dictionary has, before a particle, where the
     // sub-word check of FreeKanaNames does not hold: the run of kana of a name whose halves are words
@@ -245,6 +260,8 @@ private:
     // Whether the kana at a of line is the と that quotes the bracket closed right before it (」とし、, 』として): the run
     // from a to b is a name there only before が or は, which that と never takes (」とおるが言った; spec LEX-7780).
     static bool QuotedToAt(std::string_view line, std::size_t a, std::size_t b);
+    // s without the marks of a pause at its start.
+    static std::string_view PastPause(std::string_view s);
     std::vector<std::string> LayerKanaNames(std::string_view line, std::vector<std::pair<std::string, std::string>>* pairs = nullptr);
     // Whether the hiragana run t of a speaker label is a name (ReadKanaLabels); bracketed: the label is in brackets,
     // which also tag sounds and voices.
@@ -390,6 +407,8 @@ private:
     std::map<std::string, int> kanaBare_;               // the closed uses of those runs before は, を or へ
     std::map<std::string, std::string> kanaWords_;      // those runs that spell a common word, and its row (KanaWordRow)
     std::set<std::string, std::less<>> kanaWordCalled_;  // the kana of such a word before an honorific (がんちゃん)
+    std::map<std::string, bool> kanaNoun_;              // the runs before a particle no adverb takes (name.adverb-particle); true: before が or を
+    std::map<std::string, int> kanaPerson_;             // the lines that use one of them as a person, for common words and clauses
     std::map<std::string, int> kanaLayer_;              // LayerKanaNames
     std::set<std::pair<std::string, std::string>> layerPairs_;  // LayerKanaNames pairs
     struct Loose {
@@ -401,6 +420,10 @@ private:
     std::map<std::string, Loose> kanaLoose_;            // LooseKanaUses
     std::map<std::string, std::map<std::string, bool>> coordinated_;  // CoordinatedKana: word -> run -> only weak
     std::map<std::string, std::set<std::string>> kanaJoined_;   // kana words accepted as names -> the names joined to them
+    // Whether line[a, b) is a particle of the dictionaries where a particle stands (本当かな, どう、かな？): right after a word
+    // that is no surname (田中かな) and not before の or a particle of name.noun-particle, or after a comma or a pause and before
+    // a mark other than ！.
+    bool ParticleAt(std::string_view line, std::size_t a, std::size_t b);
     // Whether the kana name t at line[a, b) stands joined to one of its names there (みゆきとそら, そらとみゆき).
     bool JoinedAt(std::string_view line, std::size_t a, std::size_t b, const std::string& t);
     // Whether the hiragana name t at line[a, b) stands where a bare name does: at the line start or after a

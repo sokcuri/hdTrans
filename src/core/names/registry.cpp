@@ -16,7 +16,9 @@
 #include "core/dict/classes.h"
 #include "core/dict/names.h"
 #include "core/names/chars.h"
+#include "core/text/unicode.h"
 #include "core/text/utf8.h"
+#include "core/word/conjugation.h"
 #include "core/names/labels.h"
 #include "core/names/name_cues.h"
 #include "core/names/readings.h"
@@ -982,9 +984,20 @@ void Registry::Add(std::string_view rawLine) {
     }
     for (const std::string& t : KanaHonorificNames(line)) count(kanaHon_, t);
     const auto bare = [](char32_t p) { return p == U'は' || p == U'を' || p == U'へ'; };
+    std::set<std::string> persons;
+    const auto noun = [&](const LooseUse& u) {
+        if (!dict::InClassRune(HDTRANS_CLASS("name.adverb-particle"), u.particle)) kanaNoun_[u.t] |= u.particle == U'が' || u.particle == U'を';
+        const auto person = kanaPerson_.find(u.t);
+        // Before と a clause is a quotation (わかるかと笑った).
+        if ((person == kanaPerson_.end() || person->second < 2) && (KanaSpelling(u.t) || (u.particle != U'と' && ClauseRun(u.t, false, false))) &&
+            PersonSlotAt(*snap_, u.t, std::string_view(line).substr(0, u.at), std::string_view(line).substr(u.at + u.t.size()))) {
+            persons.insert(u.t);
+        }
+    };
     for (const LooseUse& u : FreeKanaNames(line)) {
         count(kanaFree_, u.t);
         if (bare(u.particle)) count(kanaBare_, u.t);
+        noun(u);
     }
     std::vector<std::pair<std::string, std::string>> pairs;
     for (const std::string& t : LayerKanaNames(line, &pairs)) count(kanaLayer_, t);
@@ -1001,7 +1014,9 @@ void Registry::Add(std::string_view rawLine) {
         (u.closed ? l.closed : l.open)++;
         if (u.closed && bare(u.particle)) l.bare++;
         l.particles.insert(u.particle);
+        noun(u);
     }
+    for (const std::string& t : persons) count(kanaPerson_, t);
     // A line that is a name alone, a speaker line before a quote, names the speaker of the
     // quote.
     const std::string_view body = TrimSpace(line);
@@ -1452,7 +1467,7 @@ const std::map<std::string, Name>& Registry::Accepted() {
     std::set<std::string> free;
     for (const auto& [t, c] : kanaFree_) {
         const auto b = kanaBare_.find(t);
-        if (c >= 3 && inflectedOk(t, b == kanaBare_.end() ? 0 : b->second) && !PhraseRun(t)) free.insert(t);
+        if (c >= 3 && kanaNoun_.contains(t) && inflectedOk(t, b == kanaBare_.end() ? 0 : b->second) && !PhraseRun(t)) free.insert(t);
     }
     for (const auto& [t, l] : kanaLoose_) {
         if (l.closed >= 3 && l.closed + l.open >= 5 && l.particles.size() >= 2 && inflectedOk(t, l.bare) && !PhraseRun(t)) free.insert(t);
@@ -1485,7 +1500,11 @@ const std::map<std::string, Name>& Registry::Accepted() {
         if (std::string row = KanaWordRow(t); !row.empty()) kanaWords_.emplace(t, std::move(row));
     }
     for (const std::string& t : free) {
-        if (Flags(t).records > 0 || WordThenParticle(t) || kanaWords_.count(t) > 0) continue;
+        const auto use = kanaNoun_.find(t);
+        const auto person = kanaPerson_.find(t);
+        const int persons = person == kanaPerson_.end() ? 0 : person->second;
+        if (Flags(t).records > 0 || WordThenParticle(t) || kanaWords_.count(t) > 0 || ClauseRun(t, use != kanaNoun_.end() && use->second, persons > 1)) continue;
+        if (persons == 0 && KanaSpelling(t) && PersonReading(t).empty()) continue;
         Name& n = all[t];
         n.score += kThreshold;
         n.person = true;
@@ -1819,6 +1838,8 @@ const std::map<std::string, Name>& Registry::Accepted() {
     scores_.clear();
     FindSiblingNames();
     for (const auto& [t, n] : all) {
+        // A て form names nobody (いて, して).
+        if (AllRunes(t, IsHiragana) && InflectedRun(t, word::kBranchTe)) continue;
         // A name only the parts of full names read (GuessedName gives none) is one where a cue stands; not a shop (鰻屋さん).
         if (!n.hasParts && PartOnly(t)) {
             if (n.score >= kThreshold || n.label || (honGuess_.count(t) > 0 && !t.ends_with("屋"))) (scores_[t] = n).cued = true;
@@ -2485,6 +2506,62 @@ std::vector<std::string> Registry::CuedNames(std::string_view line) {
     return out;
 }
 
+bool Registry::ParticleAt(std::string_view line, std::size_t a, std::size_t b) {
+    if (snap_ == nullptr || a == 0) return false;
+    const auto has = [&](std::string_view t, char tag) {
+        const std::vector<dict::Candidate> rows = snap_->RetrieveRecords(t, dict::LookupMode::General);
+        return std::any_of(rows.begin(), rows.end(), [&](const dict::Candidate& c) {
+            return c.codes != nullptr && c.source == t && !c.codes->part.Empty() && c.codes->part.Tag() == tag;
+        });
+    };
+    if (!has(line.substr(a, b - a), 'P')) return false;
+    const auto word = [](char32_t c) { return text::IsLetter(c) || text::IsDigit(c); };
+    const auto pause = [](char32_t c) { return dict::InClassRune(HDTRANS_CLASS("mark.pause"), c); };
+    const std::string_view rest = line.substr(b);
+    const text::Rune before = internal::RuneBefore(line, a);
+    const char32_t after = FirstRune(rest).cp;
+    if (word(before.cp)) {
+        // Right after a surname it is the name (田中かな): the longest word there.
+        std::size_t at = a;
+        for (int n = 0; n < 6 && at > 0; n++) at -= internal::RuneBefore(line, at).size;
+        for (; at < a; at += RuneAt(line, at).size) {
+            const std::string_view t = line.substr(at, a - at);
+            const bool known = Accepted().contains(std::string(t));
+            if (snap_->Surname(t, known) || (known && Accepted().at(std::string(t)).surname)) return false;
+            if (known || Flags(t).records > 0) break;
+        }
+        // A particle that follows a noun makes it the name (学生かなに), but where the two are a particle too (本当|なのに) or a noun goes
+        // on past both (病気か|なにか).
+        const std::size_t next = rest.starts_with("の") ? FirstRune(rest).size : dict::StartsWithMember(HDTRANS_CLASS("name.noun-particle"), rest);
+        bool noun = next > 0 && !has(line.substr(a, b - a + next), 'P');
+        for (std::size_t p = a + RuneAt(line, a).size; noun && p < b; p += RuneAt(line, p).size) {
+            snap_->Base().Prefixes(line.substr(p), [&](int, std::size_t n) { noun = noun && (p + n <= b + next || !has(line.substr(p, n), 'N')); });
+        }
+        if (noun) return false;
+    } else if (pause(before.cp) || dict::InClassRune(HDTRANS_CLASS("mark.comma"), before.cp)) {
+        // After a comma or a pause a noun goes before it (普通、かな), or one asks or trails off (どう、かな？, そう……かな); a call
+        // follows anything else (おい、かな, こ、かな……).
+        if (word(after) || after == U'！' || after == U'!') return false;
+        std::size_t at = a - before.size;
+        text::Rune last = internal::RuneBefore(line, at);
+        while (at > 0 && pause(last.cp)) {
+            at -= last.size;
+            last = internal::RuneBefore(line, at);
+        }
+        const bool asks = after == U'？' || after == U'?' || pause(after);
+        const bool said = pause(before.cp) || (asks && word(internal::RuneBefore(line, at - last.size).cp));
+        if (!IsKanji(last.cp) && !text::IsDigit(last.cp) && !(word(last.cp) && said)) return false;
+    } else {
+        return false;
+    }
+    return true;
+}
+
+bool Registry::ReadByPlace(std::string_view t) {
+    const auto n = Accepted().find(std::string(t));
+    return n != Accepted().end() && AllRunes(t, IsHiragana) && !Flags(t).common && (!n->second.honorificOnly || n->second.layerSlot);
+}
+
 std::vector<Occurrence> Registry::Occurrences(std::string_view line) {
     const std::map<std::string, Name>& acc = Accepted();
     std::vector<Occurrence> out;
@@ -2543,6 +2620,11 @@ std::vector<Occurrence> Registry::Occurrences(std::string_view line) {
             ok = a == 0 || !IsHiragana(internal::RuneBefore(line, a).cp) || (honorific && !Flags(found).thing) || joined;
             // Nor the と that quotes a closed bracket, unless an honorific follows (」とし、 라고 해; spec LEX-7780).
             ok = ok && (honorific || !QuotedToAt(line, a, b));
+            // Nor a particle spelled as the name where a particle stands (本当かな, どう、かな？; spec LEX-8490).
+            if (ok && !honorific && !joined && ParticleAt(line, a, b) && KanaHonorificAt(PastPause(line.substr(b))).empty()) {
+                out.push_back(Occurrence{a, b, found, true});
+                continue;
+            }
         }
         // A name the document gives only before an honorific stands for the person bare too where a name
         // stands: as the whole clause start before a mark or the line end, or before a particle of
