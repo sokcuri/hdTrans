@@ -4606,6 +4606,7 @@ cx:baai-ni-yotte:10	GRM-8279	&&3 S+0== "場合によ" D+0== "경우에 따라 &E
 //= ji-sugi	after OfferPromise 20000	guard ||2 S+0== "過ぎ" S+0== "すぎ"	A count of time or age with 過ぎ: a clock time that stands alone in its line is a time a little past it, 지난 시각 (午後三時過ぎ。 오후 3시 지난 시각.), and one that says when something is or was is 넘어 (時刻は４時過ぎ 시각은 4시 넘어), not the unfinished 지나고; an age is 넘어 (四十歳過ぎに 40세 넘어서).
 cx:ji-sugi:5	GRM-8280	&&4 D+0== "지나서" :line-ends F-1== "number" !1 :age-before	set-target " 넘어"	四十過ぎ。 마흔 넘어.
 cx:ji-sugi:6	GRM-8280	&&3 D+0== "지나서" :line-ends ||2 :age-before &&2 :clock-before :time-said-of	set-target "넘어"	時刻は４時過ぎ。 시각은 4시 넘어.
+cx:ji-sugi:9	GRM-8280	&&4 D+0== "지나서" :clock-before :line-ends F+0== "before-blank"	set-target "넘어"	午後３時すぎ 駅に着いた 오후 3시 넘어 역에 도착했다
 cx:ji-sugi:10	GRM-8280	&&3 D+0== "지나서" :clock-before :line-ends	set-target "지난 시각"	午後三時過ぎ。 오후 3시 지난 시각.
 cx:ji-sugi:12	GRM-8280	&&3 D+0== "지나서" :clock-before :sugi-is	set-target "지난 시각"	もう１０時過ぎだよ。 이제 10시 지난 시각이야.
 cx:ji-sugi:18	GRM-8280	&&3 D+0== "지나서" ||2 S+1== "にな" S+1== "になる" ||2 F-1== "number" :age-before	set-target " 넘은 나이"	四十歳過ぎになった 40세 넘은 나이가 되었다
@@ -4614,6 +4615,8 @@ cx:ji-sugi:20	GRM-8280	&&3 D+0== "지나서" :age-before :sugi-is	set-target "�
 cx:ji-sugi:21	GRM-8280	&&4 D+0== "지나서" ||2 F-1== "number" :age-before ||2 S+1== "に" S+1== "で" ||4 D+1== "에" D+1== "(으)로" D+1== "에서" D+1== "(을)를"	set-target " 넘어서" set-target@+1 " "	四十歳過ぎに 40세 넘어서
 cx:ji-sugi:22	GRM-8280	&&2 D+0== "지나서" ||2 F-1== "number" :age-before	set-target " 넘어서"	四十歳過ぎから 40세 넘어서부터
 cx:ji-sugi:24	GRM-8280	&&3 D+0== "지나서" ||2 S+1== "に" S+1== "で" ||4 D+1== "에" D+1== "(으)로" D+1== "에서" D+1== "(을)를"	set-target@+1 " "	４時過ぎに 4시 지나서
+cx:ji-sugi:26	GRM-8280	&&3 D+0== "지&A5@" Y+0== "1고" :clock-before	set-ending "6서"	午前２時すぎ静かな町に 오전 2시 지나서 조용한 마을에
+cx:ji-sugi:28	GRM-8280	&&3 D+0== "지나서" :clock-before S+1== "駅"	append-target " "	午後３時過ぎ駅に着いた 오후 3시 지나서 역에 도착했다
 //: sugiru-word	&&4 !1 ||5 S-1== "クリスマス" S-1== "ハロウィン" S-1== "バレンタイン" S-1== "Rウィーク" S-1== "ピーク" ||2 S+0== "すぎ" S+0== "過ぎ" L+0== "지나다" F+0== "conjugating"	The すぎる read 지나다.
 //= noun-sugiru	after OfferPromise 20002	guard ||2 S+0== "すぎ" S+0== "過ぎ"	すぎる right after a katakana noun says there is too much of it: N(이)가 지나치다 (spec LEX-4031), not 지나다, the time that passes.
 cx:noun-sugiru:10	GRM-8282	&&9 Y+0== "1고" ||4 F+0== "sentence-end" F+0== "utterance-end" F+0== "quote-end" F+0== "pause-after" ||2 S+0== "すぎ" S-2== "が" :sugiru-word F+0== "touches-prev" P-1== "1**" S-1== @noun.excess-quality D+0== "지&A5@" !1 F-1== "after-digit"	append-target@-1 "(이)가" set-target "지나&AO@" set-ending "1다"	マヌケすぎ！ 멍청이가 지나치다!
