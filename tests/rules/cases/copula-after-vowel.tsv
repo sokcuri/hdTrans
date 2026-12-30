@@ -20,3 +20,12 @@ compose:copula-after-vowel	これは私の剣である	이것은 내 검이다	k
 compose:copula-after-vowel	静かだ。	조용하다.	keep	compose
 compose:copula-after-vowel	無理です。	무리입니다.	keep	compose
 compose:copula-after-vowel	「細かいヤツだな。占い的には同じことじゃないか」	「세세한 녀석이네. 점술적으로는 같은 것이잖아」	fix	compose
+dict:jisjk:268365	最初に来たのは彼だったのでは意味が違う。	has:그였던 것	fix	lookup
+dict:jisjk:268365	彼だったのだ。	그였던 것이다.	keep	lookup
+dict:jisjk:264419	去年までは学生だったんですが、	작년까지는 학생이었습니다만,	fix	lookup
+dict:jisjk:264419	目標は十点だったんですが、	목표는 10점이었습니다만,	fix	lookup
+dict:jisjk:264419	そういう形だったんですが	그런 형태였습니다만	fix	lookup
+dict:jisjk:264419	昨日は休みだったんですが、	어제는 휴일이었습니다만,	fix	lookup
+dict:jisjk:264419	いい計画だったんですが…	좋은 계획이었습니다만…	fix	lookup
+dict:jisjk:264419	去年までは学生でしたが、	작년까지는 학생이었지만,	keep	lookup
+dict:jisjk:264419	簡単だったんですが、	간단했습니다만,	keep	lookup

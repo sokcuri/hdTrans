@@ -204,7 +204,7 @@ void CheckCases(std::initializer_list<Case> cases, std::string_view before = {})
 }  // namespace
 
 HD_TEST(constraint_rules_table) {
-    HD_CHECK_EQ(word::ConstraintRules().size(), size_t{156});
+    HD_CHECK_EQ(word::ConstraintRules().size(), size_t{161});
     for (const word::ConstraintRule& r : word::ConstraintRules()) {
         HD_CHECK(!r.id.empty());
         HD_CHECK(!r.note.empty());
@@ -212,6 +212,7 @@ HD_TEST(constraint_rules_table) {
         HD_CHECK((r.reject == word::ConstraintReject::OtherTargets || r.reject == word::ConstraintReject::Target) ==
                  !r.target.empty());
         HD_CHECK((r.context == word::ConstraintContext::BeforeListed ||
+                  r.context == word::ConstraintContext::NotBeforeListed ||
                   r.context == word::ConstraintContext::BeforeListedOrAfterObject ||
                   r.context == word::ConstraintContext::PassedCountBeforeListed ||
                   r.context == word::ConstraintContext::AfterNounBeforeListed) == !r.follows.empty());

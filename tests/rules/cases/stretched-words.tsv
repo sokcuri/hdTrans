@@ -101,3 +101,18 @@ sound:last-syllable	行きま～～す！	갑니다~~!	keep	sound
 sound:before-quote	～あの日みた～という歌	~그 날 본~이라는 노래	keep	sound
 sound:before-quote	あの日みた～という歌	그 날 보았다는 노래	fix	sound
 sound:before-quote	新春スペシャル～みんなで歌おうよ～と題して	has:노래하자~	keep	sound
+dict:kanaeq:48920	かったーいグミもある。	딱딱한 구미도 있다.	fix	lookup
+dict:kanaeq:48920	かったい肉だ。	딱딱한 고기다.	fix	lookup
+dict:kanaeq:48920	かったいんだよ。	딱딱해.	fix	lookup
+dict:kanaeq:48920	かったい！	딱딱해!	fix	lookup
+dict:kanaeq:48920	行きたかったいくつかの店。	lacks:딱딱	keep	lookup
+dict:kanaeq:48920	買ったいきさつを話す。	산 경위를 이야기한다.	keep	lookup
+constraint:katta-emphatic-stem	試合にかったそうです。	경기에 이겼다고 합니다.	fix	lookup
+constraint:katta-emphatic-stem	店でかったくつをはいた。	가게에서 산 구두를 신었다.	fix	lookup
+constraint:katta-emphatic-stem	店でかっためがねだ。	가게에서 산 안경이다.	fix	lookup
+constraint:katta-emphatic-stem	おれがかったさ！	내가 샀지!	fix	lookup
+constraint:katta-emphatic-stem	かったくて食べられない。	딱딱해서 먹을 수 없다.	keep	lookup
+constraint:katta-emphatic-stem	かったくない？	딱딱하지 않아?	keep	lookup
+dict:kanaeq:48920	昨日かったいちごを食べた。	어제 산 딸기를 먹었다.	keep	lookup
+dict:kanaeq:48920	パンをかったんだよ。	빵을 샀어.	keep	lookup
+dict:kanaeq:48920	行けなかったのにって言う。	갈 수 없었는데라고 말한다.	keep	lookup

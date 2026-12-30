@@ -512,6 +512,7 @@ aux.stem-only	たい
 //= word.do-step	Starts of the words after 度 that make 0 to 9 a degree: a level above or below, a forecast, a rounding (２度高い, ７度前後, ９度台).
 //= particle.do-range	What joins the two degrees of a range (２度から６度, ３度〜４度).
 //= word.do-ordinal	What follows 度 after 0 to 9 when it numbers an occasion (２度目).
+//= word.do-reached	What follows 度 when that temperature is reached or passed: a number of 度 and a comma right before it counts the times (過去に３度、４０度を記録した; spec NUM-6).
 //= word.do-value	What may follow 度 after 0 to 9 when it states the value a word of noun.do-warmth names (最高気温９度です, 気温が７度と).
 //= noun.do-angle	Nouns of angle or temperature earlier in the sentence that make 度 one (角度は四十五度, 体温が三十八度).
 //= noun.feeling	Verbal nouns and mimetic words of a feeling that comes over one, whose する is no act one plans (安心する, ドキドキする): with ますね they are what the speaker feels, not a promise.
@@ -839,6 +840,7 @@ aux.stem-only	たい
 //= noun.appear-as	Roles and places one appears in with で: 端役で出させてもらう is 출연하다 (spec GRM-8292).
 //= noun.appear-in	Programmes, films, matches and shows one appears in with に: 番組に出させてもらう is 나가다 (spec GRM-8292).
 //= noun.passed-time	Points of time whose 過ぎ is a little after them (正午過ぎ, 夜半過ぎ; spec GRM-8280).
+//= noun.age-unit	Units after a numeral that count age (四十歳過ぎ 40세 넘어서); spec GRM-8280.
 //= noun.passed-unit	Units after a numeral whose 過ぎ is what comes after that time, date or age (２時過ぎ, 四十歳過ぎ), not too much (spec GRM-8280). The longer unit first.
 //= word.belittling	Words after a noun that belittle it (ごとき, なんか, 風情): a subject in が after one, in a quotation before a sentence-final 思うな, makes it forbid (お前ごときが勝てると思うな).
 //= word.dismissal	Starts of the predicates that brush something aside without a negative ending (嫌い, どうでもいい): a など, なんか or なんて after a noun before one belittles it (spec LEX-90, LEX-91).
@@ -9169,6 +9171,8 @@ verb.happening	響
 verb.happening	鳴
 verb.happening	輝
 verb.happening	決ま
+verb.happening	そろ
+verb.happening	揃
 verb.happening	慣れ
 verb.happening	飽き
 verb.happening	イケ
@@ -10582,6 +10586,10 @@ noun.passed-time	歳ちょい
 noun.passed-time	歳ちょっと
 noun.passed-time	歳少し
 
+noun.age-unit	歳
+noun.age-unit	才
+noun.age-unit	代
+noun.age-unit	つ
 noun.passed-unit	時半
 noun.passed-unit	分半
 noun.passed-unit	年半
@@ -18176,6 +18184,13 @@ particle.do-range	~
 particle.do-range	から〜
 word.do-ordinal	目
 word.do-ordinal	め
+word.do-reached	を
+word.do-reached	台を
+word.do-reached	台に
+word.do-reached	以上を
+word.do-reached	以上に
+word.do-reached	以下を
+word.do-reached	以下に
 word.do-value	で
 word.do-value	だ
 word.do-value	と

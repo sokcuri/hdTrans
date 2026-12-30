@@ -148,3 +148,6 @@ dict:audit-cap-sports	現代表記	has:현대 표기	keep	lookup
 dict:audit-cap-sports	新代表作	has:새 대표작	fix	lookup
 dict:audit-cap-sports	初戦で勝利した	has:첫 대결에서	keep	lookup
 dict:audit-cap-sports	選挙の初戦で	has:첫 경선에서	fix	lookup
+dict:audit-cap-sports	こぼれ球を拾った。	흘러나온 공을 주웠다.	fix	lookup
+dict:audit-cap-sports	こぼれ球のチャンスがなくなる。	흘러나온 공의 찬스가 없어진다.	fix	lookup
+dict:audit-cap-sports	涙がこぼれ、球を落とした。	눈물이 흘러넘쳐, 공을 떨어뜨렸다.	keep	lookup

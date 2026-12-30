@@ -52,6 +52,8 @@ enum class ConstraintContext : uint8_t {
                         // noun.passed-unit) or a point of time (noun.passed-time), BeforeListed (２時過ぎ|だ, 40歳過ぎ|に;
                         // not ２時過ぎ|た, 十分過ぎ|だ, 食べ過ぎ|だ)
     NotAfterPassedCount,  // no such count right before the word (食べ過ぎ, 言い過ぎ)
+    PassedTimeBeforeNoun,  // such a count, but of no age, right before the word and a kanji or katakana right after it
+                        // (３時過ぎ|店に, 正午過ぎ|人が; not 四十歳過ぎ|男性)
     NotBeforeNoun,      // no kanji or katakana right after the word (そう言った。, そう言ったが)
     BeforeStem,         // a kanji or a hiragana that starts no particle, copula or auxiliary of the
                         // continuative right after the word, and no kanji or katakana word right before
@@ -131,9 +133,11 @@ enum class ConstraintContext : uint8_t {
                         // ている aspect: an い or none and then a member of contraction.te-iru that no longer
                         // kana word of the dictionary spans (この曲って: the topic; not 道を曲って, 曲ってる, 曲っていた;
                         // この曲ってたしか: たしか)
-    BeforeListed,       // one of the rule's follows, |-separated, starts the text after the word
+    BeforeListed,       // one of the rule's follows, |-separated, starts the text after the word, and none before it that
+                        // ! excludes (ここにきて|います, not ここにきて|ますます: !ますます)
                         // (ことなどできない: など + できない, not などで + きない); a follow that ends in $ is the
                         // whole text after it (部屋においで: で$)
+    NotBeforeListed,    // none of the rule's follows does (かった|そうだ, かった|くつを; not かった|い, かった|くない)
     BeforeListedOrAfterObject,  // BeforeListed, or a を in the text right before the word with no が, は, と, て
                                 // or 、 after it (ゴミを明日出そう; not 目を閉じると涙が出そう)
     AfterNounBeforeListed,  // BeforeListed, right after a noun as NotAfterNoun tells it, in its token or at the

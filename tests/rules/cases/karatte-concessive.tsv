@@ -1,3 +1,4 @@
+# 규칙: GRM-74
 rule	input	expected	kind	layer
 pattern:学生だからって	子供だからって、甘やかすな。	아이라고 해서, 응석을 받아주지 마.	fix	lookup
 pattern:書いたからって	一度負けたからって、諦めるな。	한 번 졌다고 해서, 포기하지 마.	fix	lookup
@@ -7,3 +8,34 @@ pattern:書いてるからって	毎日走ってるからって、速くはな�
 phrase:、だからって	でも、だからって許されない。	하지만, 그렇다고 해서 허락되지 않는다.	fix	lookup
 sound:lead-dakaratte	だからって、逃げるのか。	그렇다고 해서, 도망치는 건가.	fix	sound
 pattern:学生だからって	まだ子供だからって思ってるんだろう。	아직 아이니까라고 생각하는 걸까.	keep	lookup
+grammar:karatte	書けなかったからって、泣くな。	쓸 수 없었다고 해서, 울지 마.	fix	defaults
+grammar:karatte	高かったからって、いい物とは限らない。	높았다고 해서, 좋은 것이라고는 할 수 없다.	fix	defaults
+grammar:karatte	静かだったからって、誰もいないわけじゃない。	조용했다고 해서, 아무도 없는 것이 아니다.	fix	defaults
+grammar:karatte	学生だったからって、許されない。	학생이었다고 해서, 허락되지 않는다.	fix	defaults
+grammar:karatte	安かったからって買いすぎだ。	has:쌌다고 해서 	fix	defaults
+grammar:karatte	行けなかったからって怒るなよ。	갈 수 없었다고 해서 화내지 마.	fix	defaults
+grammar:karatte	暇だったからって遊びすぎだ。	has:한가했다고 해서 	fix	defaults
+grammar:karatte	高いからって、いい物とは限らない。	높다고 해서, 좋은 것이라고는 할 수 없다.	keep	defaults
+grammar:karatte	行ったからって、会えるとは限らない。	갔다고 해서, 만날 수 있다고는 할 수 없다.	keep	defaults
+grammar:karatte	寒かったから、帰った。	추웠으니까, 돌아갔다.	keep	defaults
+cx:karatte-noun:10	分からないからってことですか？	모르니까라는 것입니까?	fix	rewrites
+cx:karatte-noun:10	行かないからってわけじゃない。	가지 않으니까라는 것이 아니다.	fix	rewrites
+cx:karatte-noun:20	暑いからってことなんですかね？	더우니까라는 것입니까?	fix	rewrites
+cx:karatte-noun:20	いつもと違うからってことなのかな？	has:다르니까라는 건가?	fix	rewrites
+cx:karatte-noun:30	怖かったからってことですか？	무서웠으니까라는 것입니까?	fix	rewrites
+cx:karatte-noun:30	行ったからって話だ。	갔으니까라는 이야기다.	fix	rewrites
+cx:karatte-noun:30	ずっと触ってるからってことですか？	계속 만지고 있으니까라는 것입니까?	fix	rewrites
+cx:karatte-noun:30	寒かったからってのもある。	추웠으니까라는 것도 있다.	fix	rewrites
+cx:karatte-noun:40	今の時期だからってことですか？	지금의 시기니까라는 것입니까?	fix	rewrites
+cx:karatte-noun:50	学生だったからってことですか？	학생이었으니까라는 것입니까?	fix	rewrites
+cx:karatte-noun:60	高かったからってことで、やめた。	has:높았으니까라는 것으로	fix	rewrites
+cx:karatte-noun:10	返事が来ないからって、怒らないで。	!rule:cx:karatte-noun:10	keep	rewrites
+cx:karatte-noun:20	怖いからって逃げるな。	무섭다고 해서 도망치지 마.	keep	rewrites
+cx:karatte-noun:30	怖かったからって逃げるな。	무서웠다고 해서 도망치지 마.	keep	rewrites
+cx:karatte-noun:40	子供だからって何でも許されない。	!rule:cx:karatte-noun:40	keep	rewrites
+cx:karatte-noun:50	学生だったからって、許されない。	!rule:cx:karatte-noun:50	keep	rewrites
+cx:karatte-noun:60	大事なことだ。	!rule:cx:karatte-noun:60	keep	rewrites
+cx:karatte-noun:30	怖かったからって感じがする。	무서웠으니까라는 느낌이 든다.	fix	rewrites
+cx:karatte-noun:30	怖かったからって話すな。	무서웠다고 해서 이야기하지 마.	keep	rewrites
+cx:karatte-noun:30	怖かったからって感じるな。	무서웠다고 해서 느끼지 마.	keep	rewrites
+cx:karatte-noun:30	怖かったからってことばを変えるな。	무서웠다고 해서 말을 바꾸지 마.	keep	rewrites

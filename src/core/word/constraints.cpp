@@ -259,11 +259,15 @@ constexpr ConstraintRule kRules[] = {
      "だ|で|に|の|まで|から|は|も|って|か。|か？|か?|か」|か$|かな|かも|なん|なの|なら|よ。|よ！|よ」|よ$|よね|ね|くらい|ぐらい|頃|ころ|ごろ|あたり|辺り|じゃ|を|が|へ|より|という|。|！|？|!|?|」|』|…|$"},
     {"sugi-no-count", ConstraintWord::Source, "過ぎ", ConstraintContext::NotAfterPassedCount, ConstraintReject::Target,
      "그 밖의 過ぎ는 지난 때가 아님 (食べ過ぎ)", "지나서"},
+    {"sugi-before-noun", ConstraintWord::Source, "過ぎ", ConstraintContext::PassedTimeBeforeNoun, ConstraintReject::Target,
+     "명사가 바로 붙은 過ぎ는 동사로 읽어 뒤 명사가 접미사가 되지 않음 (１時過ぎ店の 1시 지나서점 → 1시 지나서 가게, GRM-8280)", "지나서"},
     {"sugi-kana-passed-count", ConstraintWord::Source, "すぎ", ConstraintContext::PassedCountBeforeListed, ConstraintReject::OtherTargets,
      "시각, 나이, 날짜 바로 뒤에서 조사나 계사가 이어지는 すぎ는 지나치다가 아니라 지난 때 (２時すぎだ 2너무 다 → 2시 지나서다, GRM-8280)", "지나서",
      "だ|で|に|の|まで|から|は|も|って|か。|か？|か?|か」|か$|かな|かも|なん|なの|なら|よ。|よ！|よ」|よ$|よね|ね|くらい|ぐらい|頃|ころ|ごろ|あたり|辺り|じゃ|を|が|へ|より|という|。|！|？|!|?|」|』|…|$"},
     {"sugi-kana-no-count", ConstraintWord::Source, "すぎ", ConstraintContext::NotAfterPassedCount, ConstraintReject::Target,
      "그 밖의 すぎ는 지난 때가 아님 (食べすぎ)", "지나서"},
+    {"sugi-kana-before-noun", ConstraintWord::Source, "すぎ", ConstraintContext::PassedTimeBeforeNoun, ConstraintReject::Target,
+     "명사가 바로 붙은 すぎ는 동사로 읽어 뒤 명사가 접미사가 되지 않음 (９時すぎ車が 9시 지나서차가 → 9시 지나서 차가, GRM-8280)", "지나서"},
     {"suru-causative-before-favour", ConstraintWord::SuruCausative, "", ConstraintContext::BeforeListed, ConstraintReject::Word,
      "ていただく 앞의 失望させ는 시키는 낱말이 아니라 失望과 させていただく (徹底させていただいてます, GRM-8292)", {}, "ていただ|て頂"},
     {"te-word-before-favour", ConstraintWord::TeVerbWord, "", ConstraintContext::BeforeListed, ConstraintReject::Word,
@@ -279,6 +283,18 @@ constexpr ConstraintRule kRules[] = {
      "ざるを得 앞의 にせ는 명사 가짜가 아니라 に와 せざる (中止にせざるを得ない 중지로 하지 않을 수 없다, LEX-8472)", {}, "ざるを得|ざるをえ"},
     {"motazaru-before-o-e", ConstraintWord::Source, "持たざる", ConstraintContext::BeforeListed, ConstraintReject::Word,
      "を得 앞의 持たざる는 가지지 못한이 아니라 持つ의 활용 (疑問を持たざるを得ない 가지지 않을 수 없다, LEX-8472)", {}, "を得|をえ"},
+    {"kokonikite-before-iru", ConstraintWord::Source, "ここにきて", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "いる, くれる 같은 보조 동사 앞의 ここにきて는 지금에 와서가 아니라 ここに와 来る의 て형 (敵はここにきている 적은 여기에 와 있다, "
+     "GRM-8490)",
+     {},
+     "!ますます|!くれぐれ|いる|います|いました|いません|いた|いて|いない|いなかっ|る|ます|ました|ません|ない|なかっ|くださ|くれ|もら|"
+     "ほしい|ほしかっ|しまっ|しまう|しまい"},
+    {"katta-emphatic-stem", ConstraintWord::Source, "かった", ConstraintContext::NotBeforeListed, ConstraintReject::Word,
+     "힘준 硬い의 어간 かった는 い, くて, くない, ければ 앞에서만 (かったい肉 딱딱한 고기). かったそうだ, かったさ, かったくつ, かっためがね는 買う나 "
+     "勝つ의 과거 (SND-42)",
+     {}, "い|くて|くな|くはな|くもな|くする|くすれ|くした|くして|くしな|くしよう|ければ|すぎ"},
+    {"docchi-before-mo", ConstraintWord::Source, "どっちもどっち", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "も 앞의 どっちもどっち는 피차일반이 아니라 거듭 말한 どっちも (どっちもどっちも好き 어느 쪽도 어느 쪽도 좋아, LEX-8327)", {}, "も"},
     {"dasou-before-volitional", ConstraintWord::EndsInSource, "出そう", ConstraintContext::BeforeListedOrAfterObject, ConstraintReject::Word,
      "と, か, よ, ぜ, ぞ, ね, や, って, が, ものなら 앞이나 を 목적어 뒤의 出そう는 出る의 そう(나올 것 같다)가 아니라 出す의 의지형 (出そうとする 내려고 한다, 元気出そうぜ 기운 내자, 出そうものなら 냈다가는). 涙が出そうだ, 出そうな顔는 그대로 나올 것 같다 (LEX-8123)", {},
      "と|か|よ|ぜ|ぞ|ね|や|って|が|ものな"},
@@ -603,6 +619,22 @@ bool EndsInPassedCount(std::string_view s) {
     return lead.ends_with("時") || EndsInQuantity(LastChar(lead));
 }
 
+// Whether one of follows, |-separated, starts after. One that ends in $ is all of after; one that starts with ! and starts
+// after keeps the ones behind it out (!ますます|ます).
+bool StartsWithFollow(std::string_view after, std::string_view follows) {
+    while (!follows.empty()) {
+        const std::size_t bar = follows.find('|');
+        const std::string_view follow = follows.substr(0, bar);
+        if (follow.size() > 1 && follow.front() == '!') {
+            if (after.starts_with(follow.substr(1))) return false;
+        } else if (follow.ends_with("$") ? after == follow.substr(0, follow.size() - 1) : after.starts_with(follow)) {
+            return true;
+        }
+        follows.remove_prefix(bar == std::string_view::npos ? follows.size() : bar + 1);
+    }
+    return false;
+}
+
 // Whether the word before the last させ or をさせ of source is a noun of the list (失望させ, 味見をさせ; not 動転させ).
 bool CausativeOfNoun(const std::vector<dict::Candidate>& list, std::string_view source) {
     std::string_view stem = source.substr(0, source.size() - std::string_view("させ").size());
@@ -818,6 +850,13 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
         return KunOfName(after);
     case ConstraintContext::NotAfterPassedCount:
         return !EndsInPassedCount(lead.Text());
+    case ConstraintContext::PassedTimeBeforeNoun: {
+        const int next = NameClassOf(FirstChar(after));
+        return (next == kClassKanji || next == kClassKatakana) && EndsInPassedCount(lead.Text()) &&
+               dict::EndsWithMember(HDTRANS_CLASS("noun.age-unit"), lead.Text()) == 0;
+    }
+    case ConstraintContext::NotBeforeListed:
+        return !StartsWithFollow(after, rule.follows);
     case ConstraintContext::PassedCountBeforeListed:
         if (!EndsInPassedCount(lead.Text())) return false;
         [[fallthrough]];
@@ -829,12 +868,7 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
             text::IsKanji(text::DecodeRune(LastChar(lead.Text().substr(0, lead.Text().size() - std::string_view("も").size()))).cp)) {
             return false;
         }
-        for (std::string_view rest = rule.follows; !rest.empty();) {
-            const std::size_t bar = rest.find('|');
-            const std::string_view follow = rest.substr(0, bar);
-            if (follow.ends_with("$") ? after == follow.substr(0, follow.size() - 1) : after.starts_with(follow)) return true;
-            rest = bar == std::string_view::npos ? std::string_view() : rest.substr(bar + 1);
-        }
+        if (StartsWithFollow(after, rule.follows)) return true;
         if (rule.context == ConstraintContext::BeforeListedOrAfterObject) {
             const std::size_t wo = preceding.rfind("を");
             if (wo == std::string_view::npos) return false;

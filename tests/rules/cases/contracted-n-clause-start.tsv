@@ -1,4 +1,4 @@
-# 규칙: SPC-4
+# 규칙: SPC-4, GRM-3564
 rule	input	expected	kind	layer
 sound:contracted-n	(有吉) ちゃんと やんないとね｡	(아리요시) 제대로 해야지.	fix	sound
 sound:contracted-n	(太田) なるべく 中で やんないと｡	(오타) 되도록 안에서 해야 한다.	fix	sound
@@ -27,3 +27,13 @@ sound:contracted-n	そうやんな	lacks:하지 마	keep	sound
 sound:contracted-n	こっち見んな！	이쪽 보지 마!	keep	sound
 sound:contracted-n	良い子はママんとこへ帰んな！	lacks:돌아가지 마	keep	sound
 sound:contracted-n	分かんないけど…。	모르는데….	keep	sound
+cx:caption-fixes-1:121	手に持ってる それ何？	손에 들고 있는 그거 뭐?	fix	rewrites
+cx:caption-fixes-1:121	飲んでる それは？	마시고 있는 그것은?	fix	rewrites
+cx:caption-fixes-1:121	着てる これ何？	입고 있는 이거 뭐?	fix	rewrites
+cx:caption-fixes-1:121	いま読んでる それ何の本？	지금 읽고 있는 그것 무슨 책?	fix	rewrites
+cx:caption-fixes-1:121	下に敷いてる それって？	아래에 깔고 있는 그거?	keep	rewrites
+cx:caption-fixes-1:121	見てる もう。	보고 있다 이제.	keep	rewrites
+cx:caption-fixes-1:121	もう見てる それは嘘だ。	이제 보고 있다 그것은 거짓말이다.	keep	rewrites
+cx:caption-fixes-1:121	今も覚えてる あれは何だ。	지금도 기억하고 있다 저것은 뭐냐.	keep	rewrites
+cx:caption-fixes-1:121	ずっと待ってる だから早く来て。	계속 기다리고 있다 그러니까 빨리 와.	keep	rewrites
+cx:caption-fixes-1:121	ずっと見てる 感じだ。	계속 보고 있는 느낌이다.	keep	rewrites
