@@ -107,6 +107,9 @@ struct Settings {
     std::span<const LineLevel> quoteLevels;
     // Text path: a space parts the chunk from more of its line, read by the construction feature before-blank.
     bool blankAhead = false;
+    // Text path, with blankAhead: a call to a person and a question mark follow the space (pipeline::internal::AskedPerson).
+    // Read by the construction feature person-asked-past-space.
+    bool personAsked = false;
     // Text path: the line uses the tic ぽい (PoiTicLine).
     bool poiTic = false;
     // Text path: the line speaks humbly to a superior, or threatens or commands an inferior

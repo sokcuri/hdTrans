@@ -350,6 +350,12 @@ bool SpeechGoesOn(Worker& w, const Item* it) {
     return false;
 }
 
+// Whether only a space parts the word from more of its line.
+bool BeforeBlank(Flusher& f, const Item* it) {
+    return f.w.settings.blankAhead && it->After() == nullptr && From(it->text, it->start + it->length).empty() &&
+           (it->tokenIndex + 1 >= f.w.TokenCount() || f.w.Tok(it->tokenIndex + 1).type == tokenizer::kTypeEnd);
+}
+
 bool Narrated(Flusher& f, const Item* it) {
     if (it->InQuote()) return false;
     const Item* tail = it;
@@ -518,10 +524,9 @@ constexpr NamedFeature kFeatures[] = {
          return type == tokenizer::kTypeAsciiSpace || type == tokenizer::kTypeWideSpace;
      }, 0},
     // Only a space parts the word from more of its line (それだけ　欲しい).
-    {"before-blank", [](Flusher& f, const Item* it) {
-         return f.w.settings.blankAhead && it->After() == nullptr && From(it->text, it->start + it->length).empty() &&
-                (it->tokenIndex + 1 >= f.w.TokenCount() || f.w.Tok(it->tokenIndex + 1).type == tokenizer::kTypeEnd);
-     }, 0},
+    {"before-blank", [](Flusher& f, const Item* it) { return BeforeBlank(f, it); }, 0},
+    // As before-blank, with a call to a person and a question mark after the space (聞きました 先生？).
+    {"person-asked-past-space", [](Flusher& f, const Item* it) { return f.w.settings.personAsked && BeforeBlank(f, it); }},
     {"filler", [](Flusher&, const Item* it) {
          return (it->Code(it->selected).starts_with("32") ||
                  (it->detail->cls == kDetailInfo &&

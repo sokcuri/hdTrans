@@ -171,6 +171,23 @@ HD_TEST(pipeline_segment_rules) {
     HD_CHECK(!internal::KanaSpace("言ってる あいつらと", std::string("言ってる").size()));
     HD_CHECK(!internal::KanaSpace("好きなんだ お前…", std::string("好きなんだ").size()));
     HD_CHECK(!internal::KanaSpace("持ってる 攻撃を", std::string("持ってる").size()));
+    // A polite predicate ends its phrase, unless the noun after the space is what it describes (GRM-8474).
+    const struct { const char* before; const char* after; bool ends; } polite[] = {
+        {"分かりました", " 先生", true}, {"今日も行きます", " 佐藤です", true}, {"火を弱めます", " 中火です", true},
+        {"荷物を届けます", " 待っていて", true}, {"あちらにあります", " 時計台です", false},
+        {"駅前にあります", " お店です", false}, {"市内にあります", " 工場に", false}, {"私が出演します", " 舞台が", false},
+        {"司会を務めます", " 佐藤と申します", false}, {"人をだました", " 男", false},
+    };
+    for (const auto& c : polite) {
+        const std::string before = c.before;
+        HD_CHECK_EQ(internal::KanaSpace(before + c.after, before.size()), c.ends);
+    }
+    // A call to a person up to a question mark.
+    HD_CHECK(internal::AskedPerson("先生？"));
+    HD_CHECK(internal::AskedPerson("田中さん？"));
+    HD_CHECK(!internal::AskedPerson("先生。"));
+    HD_CHECK(!internal::AskedPerson("時計台？"));
+    HD_CHECK(!internal::AskedPerson("？"));
 
     HD_CHECK(internal::BetweenWords("第一章　完", std::string("第一章").size()));
     HD_CHECK(!internal::BetweenWords("猫　犬", std::string("猫").size()));

@@ -3,6 +3,7 @@
 #include <algorithm>
 
 #include "core/dict/classes.h"
+#include "core/names/chars.h"
 #include "core/names/labels.h"
 #include "core/names/name_cues.h"
 #include "core/pipeline/runes.h"
@@ -132,25 +133,57 @@ bool AsksBefore(std::string_view s) {
     return false;
 }
 
-// Whether s in ます has a word of its own with が, に or を and rest opens with a noun that が, は or を marks, so that ます may
-// describe it (こちらにあります 白い粉は, 私が出演します 舞台が; not キャッチボールします 殻で). The noun is of kanji, katakana,
-// marks and the い of an adjective.
-bool DescribedSubject(std::string_view s, std::string_view rest) {
-    constexpr std::size_t kReach = 72, kNoun = 60;
-    if (s.size() > kReach) s.remove_prefix(s.size() - kReach);
-    if (const std::size_t space = s.rfind(' '); space != std::string_view::npos) s.remove_prefix(space + 1);
-    if (s.find("が") == std::string_view::npos && s.find("に") == std::string_view::npos && s.find("を") == std::string_view::npos) return false;
+// The bytes of the noun rest opens with: kanji, katakana, marks and the い of an adjective, any text in quotes, and お or ご
+// before a kanji; 0 for none.
+std::size_t NounOpens(std::string_view rest) {
+    constexpr std::size_t kNoun = 60;
     bool quoted = false;
-    for (std::size_t at = 0; at < rest.size() && at < kNoun;) {
+    std::size_t at = 0;
+    if (const text::Rune r = text::DecodeRune(rest); RuneIn(r.cp, U"おご") && IsKanjiRune(text::DecodeRune(rest.substr(r.size)).cp)) at = r.size;
+    while (at < rest.size() && at < kNoun) {
         const text::Rune r = text::DecodeRune(rest.substr(at));
         quoted = r.cp == U'「' || r.cp == U'『' || (quoted && r.cp != U'」' && r.cp != U'』');
-        if (quoted) {
-            at += r.size;
-            continue;
-        }
-        if (at > 0 && RuneIn(r.cp, U"がはを")) return true;
-        if (!IsKanjiRune(r.cp) && !IsKatakanaRune(r.cp) && !RuneIn(r.cp, U"「」『』い")) return false;
+        if (!quoted && !IsKanjiRune(r.cp) && !IsKatakanaRune(r.cp) && !RuneIn(r.cp, U"「」『』い")) break;
         at += r.size;
+    }
+    return at;
+}
+
+// Whether s in ます or ました has a word of its own with a case particle and rest opens with a noun that the polite form may
+// describe: one that が, は or を marks after ます (こちらにあります 白い粉は, 私が出演します 舞台が; not キャッチボールします
+// 殻で), one said of the place it is in (市内にあります 工場に, あちらにあります 本丸です), and one that names who speaks (横浜から
+// 参りました 佐藤です, 司会を務めます 佐藤と申します; not 火を弱めます 中火です).
+bool DescribedNoun(std::string_view s, std::string_view rest, const dict::Snapshot* snap) {
+    constexpr std::size_t kReach = 72;
+    if (s.size() > kReach) s.remove_prefix(s.size() - kReach);
+    if (const std::size_t space = s.rfind(' '); space != std::string_view::npos) s.remove_prefix(space + 1);
+    const auto holds = [s](std::string_view w) { return s.find(w) != std::string_view::npos; };
+    const bool past = s.ends_with("ました");
+    if (!past && !s.ends_with("ます")) return false;
+    if (!holds("が") && !holds("に") && !holds("を") && !(past && holds("から"))) return false;
+    const std::size_t n = NounOpens(rest);
+    if (n == 0) return false;
+    const std::string_view noun = rest.substr(0, n), after = rest.substr(n);
+    const bool stands = s.ends_with("にあります") || s.ends_with("にございます");
+    if (dict::StartsWithMember(HDTRANS_CLASS("segment.naming"), after) > 0) return true;
+    if (const std::size_t copula = dict::StartsWithMember(HDTRANS_CLASS("segment.introduces"), after);
+        copula > 0 && !IsJapaneseRune(text::DecodeRune(after.substr(copula)).cp)) {
+        return stands || (snap != nullptr && names::internal::AllRunes(noun, names::internal::IsKanji) && names::SpeakerWord(*snap, noun));
+    }
+    const char32_t next = text::DecodeRune(after).cp;
+    if (RuneIn(next, U"にでへ")) return stands;
+    return !past && !s.ends_with("てます") && !s.ends_with("でます") && !s.ends_with("てあります") && RuneIn(next, U"がはを");
+}
+
+// Whether s ends in the ます or ました of a verb in す said plainly (人をだました, 目を覚ます, おじゃました): a polite form
+// has a kana of the い or え row before it or the kanji of a verb read with it (見ます).
+bool PlainMasu(std::string_view s) {
+    for (const std::string_view w : {"ます", "ました"}) {
+        if (!s.ends_with(w)) continue;
+        const std::string_view head = s.substr(0, s.size() - w.size());
+        const char32_t c = LastRune(head).cp;
+        if (IsKanjiRune(c)) return dict::EndsWithMember(HDTRANS_CLASS("segment.su-verb"), head) > 0;
+        return RuneIn(c, U"かがさだなはばまやらわゃうくすつづぬぶむゆるおこごそとどぼもよろ") && !head.ends_with("ます");  // ますます
     }
     return false;
 }
@@ -160,17 +193,17 @@ bool DescribedSubject(std::string_view s, std::string_view rest) {
 // a reply or relief alone in its phrase (わかった ご苦労), and any predicate before a word
 // that opens a clause (行きたい でも). A particle or a formal noun after the space goes on
 // from the predicate (行きます から).
-bool FinalPredicate(std::string_view s, std::string_view rest) {
+bool FinalPredicate(std::string_view s, std::string_view rest, const dict::Snapshot* snap) {
     const auto stops = [](std::string_view t) { return t.empty() || !IsJapaneseRune(text::DecodeRune(t).cp); };
     if (dict::StartsWithMember(HDTRANS_CLASS("segment.bound-follower"), rest) > 0) return false;
     const text::Rune first = text::DecodeRune(rest);
     if (RuneIn(first.cp, U"がかしとよねわのなぜぞもはをにでさ") && stops(rest.substr(first.size))) return false;
     if (first.cp == U'と' && dict::StartsWithMember(HDTRANS_CLASS("verb.speech"), rest.substr(first.size)) > 0) return false;
     if (dict::EndsWithMember(HDTRANS_CLASS("segment.no-predicate"), s) > 0) return false;
-    if (dict::EndsWithMember(HDTRANS_CLASS("segment.polite-final"), s) > 0) {
+    if (dict::EndsWithMember(HDTRANS_CLASS("segment.polite-final"), s) > 0 && !PlainMasu(s)) {
         // A single kanji alone would be read by its sound (青 赤, 秋 刀…), and the noun may be what the verb describes.
         if (IsKanjiRune(first.cp) && stops(rest.substr(first.size))) return false;
-        if (s.ends_with("ます") && !s.ends_with("てます") && !s.ends_with("でます") && !s.ends_with("てあります") && DescribedSubject(s, rest)) return false;
+        if (DescribedNoun(s, rest, snap)) return false;
         return !(rest.starts_with("だって") && stops(rest.substr(std::string_view("だって").size())));  // そうです だって。 is hearsay
     }
     const char32_t last = LastRune(s).cp;
@@ -207,7 +240,7 @@ bool FinalPredicate(std::string_view s, std::string_view rest) {
 
 }  // namespace
 
-bool KanaSpace(std::string_view s, size_t i) {
+bool KanaSpace(std::string_view s, size_t i, const dict::Snapshot* snap) {
     // The run of spaces is read only after a hiragana, so that a long run costs one pass.
     const char32_t last = LastRune(s.substr(0, i)).cp;
     if (!IsHiraganaRune(last)) return false;
@@ -271,10 +304,21 @@ bool KanaSpace(std::string_view s, size_t i) {
             return true;
         }
     }
-    if (FinalPredicate(s.substr(0, i), rest)) return true;
+    if (FinalPredicate(s.substr(0, i), rest, snap)) return true;
     return RuneIn(last, U"ねよさわぞぜ") ||
            (IsKanjiRune(first) && !RuneIn(last, U"いただるうくすつぬむぶぐなのはがをにでともへやか")) ||
            (RuneIn(last, U"いただるうくすつぬむぶぐ") && PersonOpens(rest) && !ClauseRunsOn(s.substr(0, i)));
+}
+
+bool AskedPerson(std::string_view text) {
+    std::size_t end = 0;
+    while (end < text.size() && IsJapaneseRune(text::DecodeRune(text.substr(end)).cp)) end += text::DecodeRune(text.substr(end)).size;
+    const std::string_view word = text.substr(0, end);
+    if (word.empty() || !RuneIn(text::DecodeRune(text.substr(end)).cp, U"？?")) return false;
+    return Person(word) == word.size() || dict::InClass(HDTRANS_CLASS("segment.group-called"), word) ||
+           dict::EndsWithMember(HDTRANS_CLASS("honorific.name"), word) > 0 ||
+           dict::EndsWithMember(HDTRANS_CLASS("honorific.honoured-person"), word) > 0 ||
+           dict::EndsWithMember(HDTRANS_CLASS("noun.address-title"), word) > 0;
 }
 
 bool Conjunctive(std::string_view s) {
@@ -437,7 +481,7 @@ std::vector<Chunk> Segment(const output::Pieces& pieces, std::vector<std::string
                 count = 0;
                 continue;
             }
-            if ((r.cp == U'　' || (r.cp == U' ' && KanaSpace(t, i))) && i > start && BetweenWords(t, i)) {
+            if ((r.cp == U'　' || (r.cp == U' ' && KanaSpace(t, i, snap))) && i > start && BetweenWords(t, i)) {
                 output::Add(part, t.substr(start, i - start));
                 parts.push_back(std::move(part));
                 gapsBefore.push_back(std::move(gap));

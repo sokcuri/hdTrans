@@ -17024,6 +17024,10 @@ noun.trouble	骨折
 //= segment.reply-phrase	Replies and cries of relief that end their phrase when they stand alone before a space (わかった ご苦労).
 //= segment.clause-opener	Words that open a clause after a predicate and a space (行きたい でも, 終わった だから).
 //= segment.reply-opener	Replies and calls that stand alone after a predicate and a space (やりたい はい).
+//= segment.introduces	Copulas after a noun that introduces who speaks, whom a polite form before a space may describe (横浜から参りました 佐藤です).
+//= segment.naming	Words of naming after a noun, which a polite form before a space describes (司会を務めます 佐藤と申します).
+//= segment.su-verb	Kanji of verbs in す whose ます and ました right after the kanji are plain forms (人を励ます, 目を覚ました), no polite ones.
+//= segment.group-called	Words that call the listeners without a suffix, after a space (行きます みんな？).
 noun.excess-quality	イケメン
 noun.excess-quality	ギャル
 noun.excess-quality	ピュア
@@ -18229,6 +18233,8 @@ segment.bound-follower	もの
 segment.bound-follower	という
 segment.bound-follower	とか
 segment.bound-follower	など
+segment.bound-follower	なんて
+segment.bound-follower	とでも
 segment.no-predicate	あした
 segment.no-predicate	何だ
 segment.no-predicate	また
@@ -18303,3 +18309,29 @@ segment.reply-opener	ほら
 segment.reply-opener	おい
 segment.reply-opener	ごめん
 segment.reply-opener	ありがとう
+segment.introduces	です
+segment.introduces	でした
+segment.introduces	でございます
+segment.introduces	でござる
+segment.naming	と申します
+segment.naming	と申す
+segment.naming	といいます
+segment.naming	と言います
+segment.su-verb	悩
+segment.su-verb	励
+segment.su-verb	騙
+segment.su-verb	覚
+segment.su-verb	冷
+segment.su-verb	醒
+segment.su-verb	済
+segment.su-verb	澄
+segment.su-verb	眩
+segment.su-verb	休
+segment.su-verb	読
+segment.su-verb	組
+segment.su-verb	絡
+segment.su-verb	和
+segment.su-verb	沈
+segment.group-called	みんな
+segment.group-called	皆
+segment.group-called	諸君

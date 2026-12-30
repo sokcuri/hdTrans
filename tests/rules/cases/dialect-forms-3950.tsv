@@ -128,7 +128,7 @@ normalize:dialect-senba	それ ホンマにうれしいことでっせ	그것 �
 normalize:dialect-senba	やったりまっせ！ れんげきのかた！	해 줘요! 렝게 오고 분!	fix	normalize
 normalize:dialect-polite	ええっ？ ホントざんすね	에엣? 진짜군요	fix	normalize
 normalize:dialect-polite	あれざます	그것입니다	fix	normalize
-normalize:dialect-polite	何ざます 一体!?	무엇입니다 도대체!?	fix	normalize
+normalize:dialect-polite	何ざます 一体!?	무엇입니까 도대체!?	fix	normalize
 normalize:dialect-word	サラダとシャラダの違いは何よ ほんで もしくはシーザーサラダ	샐러드와 샤라다의 차이는 뭐야 그래서 혹은 시저 샐러드	fix	normalize
 normalize:dialect-word	ほんで… よし｡	그래서… 좋아.	fix	normalize
 normalize:dialect-word	ええ生地 選べたよって うれしいわあ！ よかった～！	좋은 옷감 선택할 수 있던 따라 기뻐 아! 다행이다~!	fix	normalize
