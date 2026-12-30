@@ -1,0 +1,34 @@
+# 규칙: GRM-3204, GRM-3649, SND-45
+rule	input	expected	kind	layer
+dict:jisjk:342458	「本当に行くかっ」	「정말 갈까」	fix	local
+dict:jisjk:342458	「私が謝るなんてっ」	「내가 사과하다니」	fix	local
+dict:jisjk:342458	「行けばわかるしっ」	「가면 알거든」	fix	local
+dict:jisjk:342458	「好きって言うのにっ」	「좋아하는데도」	fix	local
+dict:jisjk:342458	「もう行くんですっ」	「이제 가요」	keep	local
+dict:jisjk:342458	「待ってるんですよっ」	「기다리고 있는 거예요」	keep	local
+dict:jisjk:342458	「もう行くっ」	「이제 간다」	keep	local
+dict:jisjk:342458	「それは違うっ」	「그건 아니야」	keep	local
+dict:jisjk:342458	「外は寒いっ」	「밖은 춥다」	keep	local
+dict:jisjk:342458	「早く逃げろっ」	「빨리 도망쳐라」	keep	local
+dict:jisjk:342458	「行くなっ」	「가지 마」	keep	local
+dict:jisjk:343681	ありますが四回の会議を経て決まった。	있습니다만 네 번의 회의를 거쳐 정해졌다.	fix	local
+dict:jisjk:343681	あれば君の本も見せて。	있으면 네 책도 보여 줘.	fix	local
+dict:jisjk:343681	あったけど昨日の話だ。	있었지만 어제 이야기다.	fix	local
+dict:jisjk:343681	はい、ありますが今日の分です。	네, 있습니다만 오늘의 분입니다.	fix	local
+dict:jisjk:343681	ある日、王様が来た。	어느 날, 임금님이 왔다.	keep	local
+dict:jisjk:343681	ある古い城の話だ。	어느 오래된 성 이야기다.	keep	local
+dict:jisjk:359324	昔、ある村に王様がいた。	옛날, 어느 마을에 임금님이 있었다.	keep	local
+dict:jisjk:340572	味も刺激的でしたし、量も多かった。	맛도 자극적이었고, 양도 많았다.	fix	lookup
+dict:jisjk:340572	味も刺激的ですし、量も多い。	맛도 자극적이고, 양도 많다.	keep	lookup
+dict:jisjk:264522	天気もよさそうですので、出かけます。	날씨도 좋은 것 같으므로, 나갑니다.	fix	lookup
+dict:jisjk:264522	部屋も静かですので、眠れます。	방도 조용하므로, 잘 수 있습니다.	keep	lookup
+dict:jisjk:264533	あとは箱に入れるだけなんです。	나머지는 상자에 넣을 뿐입니다.	fix	lookup
+dict:jisjk:264533	今は見てるだけなんです。	지금은 보고 있을 뿐입니다.	keep	lookup
+lookup:arimasen-shi	もう関係ありませんし、忘れます。	이제 관계 없고, 잊습니다.	fix	lookup
+lookup:arimasen-shi	あまり好きではありませんし、買いません。	별로 좋아하지는 않고, 사지 않습니다.	fix	lookup
+lookup:arimasen-shi	こんなことはありませんし、驚きました。	이런 일은 없고, 놀랐습니다.	keep	lookup
+sound:clipped-particle	「見てるのにっ」	「보고 있는데」	fix	sound
+sound:clipped-particle	「大事なのにっ」	「중요한데」	fix	sound
+sound:clipped-particle	彼女がにっと笑った。	그녀가 씩 웃었다.	keep	sound
+sound:clipped-particle	彼のにっとした顔。	그의 씩한 얼굴.	keep	sound
+sound:clipped-particle	にっと笑った。	씩 웃었다.	keep	sound

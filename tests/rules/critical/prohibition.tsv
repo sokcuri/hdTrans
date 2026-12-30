@@ -1,4 +1,4 @@
-# 규칙: MNG-3, GRM-8, MNG-15, MNG-17, GRM-52, GRM-53, GRM-35, GRM-61, MNG-6, GRM-8100, LAY-74, GRM-8331
+# 규칙: MNG-3, GRM-8, MNG-15, MNG-17, GRM-52, GRM-53, GRM-35, GRM-61, MNG-6, GRM-8100, LAY-74, GRM-8331, GRM-23
 rule	input	expected	kind	layer
 cx:omou-na:10	お前ごときが私に勝てると思うな	has:생각하지 마	fix	rewrites
 cx:omou-na:10	貴様ごときが私に勝てると思うな！	has:생각하지 마	fix	rewrites
@@ -133,3 +133,9 @@ normalize:ruby-reading	もう{rb}止{/rb}{rt}や{/rt}めてくれ。	has:그만	
 cx:potential-na-quote:10	これなら行けるなと思った	lacks:말라	fix	rewrites
 cx:potential-na-quote:12	生活しているなということ	lacks:말라	fix	rewrites
 cx:potential-na-quote:12	騙されるなってことよ	has:속지 말라	keep	rewrites
+cx:shi-list:9	「あなたも知ってますしね」	lacks:죽어	fix	rewrites
+cx:shi-list:9	「みんな喜んでくれてますしね！」	lacks:죽어	fix	rewrites
+cx:shi-list:9	「ずっと待ってましたしね。先に帰ります」	lacks:죽어	fix	rewrites
+cx:shi-list:20	「誰も言ってませんしねぇ」	lacks:죽어	fix	rewrites
+cx:shi-list:40	「まだ学生なんですしねぇ」	lacks:죽어	fix	rewrites
+cx:shi-list:9	「早く死ね」	has:죽어라	keep	rewrites

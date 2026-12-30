@@ -1,0 +1,23 @@
+# 규칙: GRM-8475
+rule	input	expected	kind	layer
+cx:polite-kara:10	「大丈夫です、気にしてませんから」	「괜찮습니다, 신경 쓰지 않으니까요」	fix	rewrites
+cx:polite-kara:10	ずっと待ってますからね。	계속 기다리고 있으니까요.	fix	rewrites
+cx:polite-kara:10	もう駄目ですからね。	이제 안 되니까요.	fix	rewrites
+cx:polite-kara:10	危ないですからね！	위험하니까요!	fix	rewrites
+cx:polite-kara:10	「誰も待ってませんからね……でも行きます」	「아무도 기다리지 않으니까요……하지만 갑니다」	fix	rewrites
+cx:polite-kara:10	「全然知りませんでしたから」	「전혀 몰랐으니까요」	fix	rewrites
+cx:polite-kara:10	「誰も待ってないから」	「아무도 기다리지 않으니까」	keep	rewrites
+cx:polite-kara:10	「誰も待ってませんから、行きません」	「아무도 기다리지 않으니까, 가지 않습니다」	keep	rewrites
+cx:polite-kara:10	「誰も待ってませんから……」	「아무도 기다리지 않으니까……」	keep	rewrites
+cx:polite-kara:10	誰も待ってませんから	아무도 기다리지 않으니까	keep	rewrites
+cx:polite-kara:10	誰も待ってませんから 帰ります	아무도 기다리지 않으니까 돌아갑니다	keep	rewrites
+cx:polite-kara:20	「頼まれただけですからね」	「부탁받았을 뿐이니까요」	fix	rewrites
+cx:polite-kara:20	これは遊びじゃないんだからね。	이것은 놀이가 아니니까.	keep	rewrites
+cx:polite-kara:22	「頼まれただけですから」	「부탁받았을 뿐이니까요」	fix	rewrites
+cx:polite-kara:22	これからですから。	지금부터니까요.	fix	rewrites
+cx:polite-kara:22	「大丈夫です、いつもああですから」	「괜찮습니다, 언제나 아니까요」	fix	rewrites
+cx:polite-kara:22	「頼まれただけですから……」	「부탁받았을 뿐이므로……」	keep	rewrites
+cx:polite-kara:22	「せっかくですから……着てみます」	「모처럼이니까……입어 보겠습니다」	keep	rewrites
+cx:polite-kara:22	「せっかくですから、着てみます」	「모처럼이니까, 입어 보겠습니다」	keep	rewrites
+cx:polite-kara:22	「ですから、もう帰ります」	「그러니까, 이제 돌아갑니다」	keep	rewrites
+cx:polite-kara:22	これは遊びじゃないんだから。	이것은 놀이가 아니니까.	keep	rewrites

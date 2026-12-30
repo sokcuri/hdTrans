@@ -1203,6 +1203,7 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
             const bool comma = q + 2 < nodes.size() && nodes[q + 1].kind == Kind::Punct && nodes[q + 1].punct == Punct::comma;
             if (nodes[q].kind == Kind::V && nodes[q].ctype == CType::final_ && !nested[q] && !thinkOf(q) && !comma) lastEnd[quoteOf[q]] = q;
         }
+        std::vector<bool> closed(nodes.size(), false);   // GRM-8475: a clause the word stage closed in 요 (ますから 있으니까요)
         std::vector<Reg> reg;
         UttLevel u;
         u.narration = dec.narration;
@@ -1413,6 +1414,8 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
             const auto sourceEndIs = [&](std::size_t q, const char* key) {
                 return aligned && sentenceAt[q] < sourceEnds.size() && EndsWithAny(ToU8(sourceEnds[sentenceAt[q]]), t.G(key));
             };
+            for (std::size_t q = 0; q < nodes.size(); ++q)
+                closed[q] = q == lastEnd[quoteOf[q]] && nodes[q].was == Level::haeyo && sourceEndIs(q, "source.polite-connective");
             const auto negativeSource = [&](std::size_t q) {
                 return sourceEndIs(q, "source.inner-negative") && !sourceEndIs(q, "source.inner-negative-not") &&
                        !sourceEndIs(q, "source.inner-keep");
@@ -1602,7 +1605,9 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
                     if (g.node == n.id) now = g.level;
                 if (now == Level::none) continue;
                 const bool inner = !tailEnd[q] && q + 2 < nodes.size() && nodes[q + 1].kind == Kind::Punct && nodes[q + 1].punct == Punct::comma;
-                if (!inner && n.was != Level::none && n.was != now) lastChanged = true;
+                // GRM-8475: such a clause counts as raised here, so the quote's other words are written again with it
+                // (듣는 것이에요 → 듣는 거예요)
+                if (!inner && n.was != Level::none && (n.was != now || closed[q])) lastChanged = true;
                 if (inner) {
                     if (now == Level::haeyo || now == Level::hapsyo) innerPolite.push_back(now);
                 } else if (end == Level::none) {

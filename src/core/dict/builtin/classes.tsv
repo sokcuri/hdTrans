@@ -18,6 +18,7 @@
 //= copula.plain-clause	The plain copula and its forms after a noun, which make a clause of their own of a first person said after a polite sentence (分かりました、私の負けだ 내 패배다; spec REG-64).
 //= ending.unread-kana-verb	Ends of an unread kana run after a space or a katakana word that show a verb the analysis missed: た, て, る or ない after an i- or e-row kana, た and て after っ or ん, ない after an a-row kana (ほれた, すねてる, おもわない); such a run is dropped rather than read by sound. A noun in た after another row (ねぷた) is no verb.
 //= ending.told-past	Ends of a sentence that tell what happened in a nominalised past (笑うのだった, 連絡が入るのであった): the past copula there is no state.
+//= ko-ending.polite	Polite final endings of Korean that a connective read apart can join (죄송합니다 + から 죄송하니까요): the ones the maps of kara-cause, polite-link, shi-list and nda-mono turn into its form. After any other ending the connective stays as it was read.
 //= ko-ending.quote	Korean endings of a quotation (다고, 라고, 다는): a って at the start of the ending that reads one quotes, it is no て form (気を付けろって).
 //= mark.clause-link	Ends of a predicate that link its clause to the next (けど, のに, ので, から, が): after a present one the と or たら before it joins that clause (来ると騒がしいから 오면), and a word of supposition before the link stays in its clause.
 //= particle.after-quote-to	Particles right after a と that make it a quotation, not a condition or a step (病気になるとさえされていた, 行くとも言った).
@@ -637,6 +638,7 @@ aux.stem-only	たい
 //= sound.stutter-head-pause	Heads of sound.stutter-head that count only before an ellipsis or a dash: ちょ before a comma is the clipped ちょっと 잠깐 whatever follows (ちょ、直撃 잠깐, 직격; ちょ…直撃 지…직격).
 //= sound.stutter-interjection	Syllables of sound.stutter-alone that are interjections anywhere, also before an ellipsis or a dash inside an utterance (……あ……先輩) and before a word they start (あ、明日 아, 내일).
 //= sound.stutter-particle	Syllables of sound.stutter-alone that alone are particles, so before an ellipsis or a dash they stutter the word after them (……と……大丈夫).
+//= sound.clipped-particle	Mimetic rows, in katakana, that right after a の are a particle clipped by っ and no sound (するのにっ 하는데, 大事なのにっ 중요한데), unless their と follows (彼女のにっとした顔 씩).
 //= speech.classical-cue	Words of classical Japanese (之, 也, なり, あり, 勿れ, べし) after which a person's 曰く keeps the classical 왈 (孔子曰く、人の性は善なり 공자 왈).
 //= speech.female	Speech markers inside an utterance that show the speaker to be a woman (ですわ, かしら, あたし).
 //= speech.formal-cue	Text of a line that speaks in the formal ます style or a set phrase of formality (ます, ませ, ございま, 申し上げ, 申し訳); ください alone is no cue. Read by the construction feature formal-line (どうか before a parting space 부디, spec GRM-3965).
@@ -5247,6 +5249,20 @@ particle.final-after-past	ぜ
 particle.final-after-past	わ
 particle.final-after-past	さ
 particle.final-after-past	な
+ko-ending.polite	합니다
+ko-ending.polite	십니다
+ko-ending.polite	됩니다
+ko-ending.polite	립니다
+ko-ending.polite	랍니다
+ko-ending.polite	줍니다
+ko-ending.polite	모릅니다
+ko-ending.polite	아닙니다
+ko-ending.polite	기쁩니다
+ko-ending.polite	미칩니다
+ko-ending.polite	빕니다
+ko-ending.polite	입니다
+ko-ending.polite	습니다
+ko-ending.polite	7니다
 ko-ending.quote	다고
 ko-ending.quote	라고
 ko-ending.quote	냐고
@@ -11550,6 +11566,7 @@ sound.stutter-interjection	ア
 sound.stutter-interjection	エ
 sound.stutter-particle	ト
 sound.stutter-particle	ヨ
+sound.clipped-particle	ニッ
 sound.stutter-head-pause	チョ直撃
 sound.stutter-head-pause	チョ直接
 sound.stutter-head-pause	チョ直前

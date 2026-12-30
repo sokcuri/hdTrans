@@ -783,8 +783,9 @@ constexpr NamedFeature kFeatures[] = {
          // sentence of the same speech follows (気にしてないし。全然…, spec GRM-3770).
          bool stopped = false;
          const auto trailing = [&](std::string_view t, std::size_t at) {
-             // A trailing ellipsis leaves the list open (待ってられないし……」), so it goes on.
-             const std::size_t end = MarksEnd(f.w, t, at, "。．！!.ーねさなよっ〜~ 　");
+             // A trailing ellipsis leaves the list open (待ってられないし……」), so it goes on. The tokens
+             // write the ー or ～ of a drawn-out end as ∼ (行くしー」).
+             const std::size_t end = MarksEnd(f.w, t, at, "。．！!.ーねさなよっ〜~∼ 　");
              const std::string_view run = t.substr(std::min(at, t.size()), std::min(end, t.size()) - std::min(at, std::min(end, t.size())));
              // (the token text writes 。 as .)
              for (const std::string_view stop : {"。", "．", "！", "!", "."}) {
@@ -2800,7 +2801,11 @@ void internal::RunConstructions(Flusher& f, const ConstructionTable& t, std::siz
             if (!values.forward.families.empty()) walk(values.forward, 0, false);
             if (!values.backward.families.empty()) walk(values.backward, 0, true);
             if (!values.inner.families.empty()) {
-                for (std::size_t start = 0; start <= v.size(); start++) walk(values.inner, start, false);
+                for (std::size_t start = 0; start <= v.size(); start++) {
+                    // A key starts at a character, not inside one.
+                    if (start < v.size() && (static_cast<uint8_t>(v[start]) & 0xC0) == 0x80) continue;
+                    walk(values.inner, start, false);
+                }
             }
         }
     };

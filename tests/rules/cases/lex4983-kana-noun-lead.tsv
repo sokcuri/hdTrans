@@ -8,6 +8,6 @@ segment:noun-lead	ただし下町で色々聞かされていらんことまで�
 segment:noun-lead	「（短距離走のつもりですか！？）」	「(단거리달리기로 한 것입니까!?)」	fix	segment
 segment:noun-lead	―はずだ。おそらく。きっと。その可能性が、なきにしもあらず？的な？	―그럴 것이다. 아마. 분명. 그 가능성이, 전혀 없는 것도 아니다? 적인?	fix	segment
 segment:noun-lead	ふ～ん。そうなんだ。なら、手を出しても構わないわよね	흐응~. 그렇구나. 그렇다면, 손을 대어도 상관없어	keep	segment
-segment:noun-lead	ですけど、そんなのまったく想像できなくて。むしろ嫌で	이지만, 그런 것 전혀 상상할 수 없어서. 오히려 싫어	keep	segment
+segment:noun-lead	ですけど、そんなのまったく想像できなくて。むしろ嫌で	하지만, 그런 것 전혀 상상할 수 없어서. 오히려 싫어	keep	segment
 segment:noun-lead	トップを取ると、何かいいことがあるんですか？	톱을 차지하면, 뭔가 좋은 일이 있습니까?	keep	segment
 normalize:teku	足払いが飛んでくるとは考えなかったのか？	다리후리기가 날아온다고는 생각하지 않은 건가?	keep	normalize

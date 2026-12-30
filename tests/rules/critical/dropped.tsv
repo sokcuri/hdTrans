@@ -1,4 +1,4 @@
-# 규칙: MNG-5, LEX-29, GRM-8230, GRM-8231, GRM-8232, GRM-8233, GRM-8236, LEX-8327, LAY-74, LEX-8374, GRM-8292
+# 규칙: MNG-5, LEX-29, GRM-8230, GRM-8231, GRM-8232, GRM-8233, GRM-8236, LEX-8327, LAY-74, LEX-8374, GRM-8292, GRM-3649, GRM-23
 rule	input	expected	kind	layer
 normalize:caption-inline-reading	（安田美沙子(みさこ)）毎年 見てます	has:야스다 미사코	fix	normalize
 normalize:caption-inline-reading	（丸山和也(かずや)）これは… やらせは ないんですね？	has:마루야마 카즈야	fix	normalize
@@ -66,3 +66,10 @@ cx:leave-ending:10	行かしてもらって。	has:가서	fix	rewrites
 cx:leave-ending:10	使わしてもらって。	has:써서	fix	rewrites
 cx:leave-ending:10	働かしてもろて。	has:일해서	fix	rewrites
 cx:leave-ending:10	ここで休ましていただいて。	has:쉬	fix	rewrites
+dict:jisjk:343681	はい、ありますが今日の分です。	has:있습니다만	fix	local
+dict:jisjk:343681	あれば君の本も見せて。	has:있으면	fix	local
+dict:jisjk:343681	ある日、王様が来た。	has:어느 날	keep	local
+cx:kara-cause:20	そういう訳ではありませんから。	has:아니니까요	fix	rewrites
+cx:kara-cause:20	雨かも知れませんから。	has:모르니까요	fix	rewrites
+cx:kara-cause:20	それは何者でもない。	has:아니다	keep	rewrites
+cx:polite-link:24	すみませんのに、来てくれた。	has:죄송하지만	fix	rewrites

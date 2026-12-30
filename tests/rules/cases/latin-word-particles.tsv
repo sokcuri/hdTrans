@@ -13,4 +13,4 @@ compose:latin-particle	A レベルだ。	A 레벨이다.	keep	compose
 compose:latin-particle	HP が 1 回復した。	HP가 1 회복했다.	keep	compose
 compose:latin-particle	junya: と	junya: 와	keep	compose
 compose:latin-particle	ピクリとも動かなくなった。	움찔도 움직이지 않게 되었다.	fix	compose
-compose:latin-particle	ちょこっとだけですから！	살짝만이니까!	fix	compose
+compose:latin-particle	ちょこっとだけですから！	살짝만이니까요!	fix	compose

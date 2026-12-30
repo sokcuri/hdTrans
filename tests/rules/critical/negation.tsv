@@ -1,4 +1,4 @@
-# 규칙: MNG-1, MNG-15, MNG-16, GRM-50, GRM-51, GRM-55, GRM-62, LEX-18, MNG-7, MNG-8, MNG-9, GRM-45, GRM-46, GRM-3400, GRM-8100, GRM-8101, GRM-8102, GRM-17, GRM-8234, GRM-8236, LEX-8375, GRM-8271
+# 규칙: MNG-1, MNG-15, MNG-16, GRM-50, GRM-51, GRM-55, GRM-62, LEX-18, MNG-7, MNG-8, MNG-9, GRM-45, GRM-46, GRM-3400, GRM-8100, GRM-8101, GRM-8102, GRM-17, GRM-8234, GRM-8236, LEX-8375, GRM-8271, GRM-8212
 # 규칙: MNG-1, MNG-15, MNG-16, GRM-50, GRM-51, GRM-55, GRM-62, LEX-18, MNG-7, MNG-8, MNG-9, GRM-45, GRM-46, GRM-3400, GRM-8100, GRM-8101, GRM-8102, GRM-17, GRM-8234, GRM-8236, GRM-8472, GRM-8473
 rule	input	expected	kind	layer
 verb:synthetic-causative-potential	これ以上 続けさせられないってさ｡	has:계속하게 할 수 없	fix	analysis
@@ -202,3 +202,6 @@ normalize:slurred-spelling	部屋を掃除せんといけんの？	lacks:갈 수
 normalize:slurred-spelling	もう行けんの？	has:갈 수	keep	normalize
 normalize:slurred-spelling	俺は人に嘘つけねえんだ。	has:할 수 없	fix	normalize
 normalize:slurred-spelling	嘘つけ！	has:하지 마	keep	normalize
+cx:polite-link:40	ずっと待ってましたけれどもねぇ。	lacks:없	fix	rewrites
+cx:polite-link:40	「まだ早いですけれどもねぇ」	lacks:없	fix	rewrites
+cx:polite-link:40	どこも探しましたけれどもないです。	has:없습니다	keep	rewrites

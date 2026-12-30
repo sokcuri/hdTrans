@@ -103,7 +103,7 @@ cx:datte-quote:5	こっちだってな 毎日 我慢してんだ お前に！	�
 cx:datte-quote:5	ここだって自由な学校に見えても みんな何かに縛られてる	여기도 자유로운 학교로 보여도 모두 무언가에 속박되어 있다	fix	rewrites
 cx:datte-quote:5	これだって入ったの ５話からだし	이것도 들어간 것 5화로부터이고	fix	rewrites
 cx:datte-quote:5	あそこだって昔は賑やかだった	저기도 옛날은 떠들썩했다	keep	rewrites
-segment:datte-space	あなた だって その美貌ですものね~。	당신도 그 미모인 거야~.	fix	segment
+segment:datte-space	あなた だって その美貌ですものね~。	당신도 그 미모잖아요~.	fix	segment
 segment:datte-space	でも あなた だって うそ	하지만 당신도 거짓말	fix	segment
 segment:datte-space	わたしたち だって こんな コソコソ したく ないんですが。	저희도 이런 슬금슬금 하고 싶지 않습니다만.	fix	segment
 segment:datte-space	あんた だって 昨日は 自分の机もロッカーも 忘れたっていって	너도 어제는 자신의 책상도 로커도 잊었다고 해	fix	segment

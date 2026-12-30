@@ -1,0 +1,120 @@
+# 규칙: GRM-23, GRM-76, GRM-3770, GRM-8206, GRM-8212, GRM-8270
+rule	input	expected	kind	layer
+cx:kara-cause:6	もう待ってるでしょうから。	벌써 기다리고 있을 테니까요.	fix	rewrites
+cx:kara-cause:6	母が捜してるでしょうから、帰ります。	어머니가 찾고 있을 테니까요, 돌아갑니다.	fix	rewrites
+cx:kara-cause:6	もう待ってるでしょう。	벌써 기다리고 있겠죠.	keep	rewrites
+cx:kara-cause:6	もう待ってるだろうから。	벌써 기다리고 있을 테니까.	keep	rewrites
+cx:kara-cause:20	早めにお願いしますからね。	빨리 부탁드리니까요.	fix	rewrites
+cx:kara-cause:20	そういう訳ではありませんから。	그런 것은 아니니까요.	fix	rewrites
+cx:kara-cause:20	雨かも知れませんから。	비 일지도 모르니까요.	fix	rewrites
+cx:kara-cause:20	それは何者でもない。	그것은 누구도 아니다.	keep	rewrites
+cx:kara-cause:24	もう行ったんですからな。	벌써 갔으니까요.	fix	rewrites
+cx:kara-cause:24	もう行ったんだからな。	벌써 갔으니까.	keep	rewrites
+cx:kara-cause:25	別に構いませんからな。	딱히 상관없으니까요.	fix	rewrites
+cx:kara-cause:25	別に構わないからな。	딱히 상관없으니까.	keep	rewrites
+cx:kara-cause:26	今日が初めてですからね。	오늘이 처음이니까요.	fix	rewrites
+cx:kara-cause:26	今日が初めてだからね。	오늘이 처음이니까.	keep	rewrites
+cx:kara-cause:40	今日が初めてですから。	오늘이 처음이니까요.	fix	rewrites
+cx:kara-cause:40	今日が初めてですか。	오늘이 처음입니까.	keep	rewrites
+cx:kara-cause:40	どうですから。	어떠니까요.	fix	rewrites
+cx:shi-list:9	「あなたも知ってますしね」	「당신도 알고 있거든요」	fix	rewrites
+cx:shi-list:9	「あなたも知ってるしね」	「당신도 알고 있지」	keep	rewrites
+cx:shi-list:9	「早く死ね」	「빨리 죽어라」	keep	rewrites
+cx:shi-list:9	「みんな死ねっ」	「모두 죽어라」	keep	rewrites
+cx:shi-list:20	ずっと待ってましたしねぇ。	계속 기다리고 있었고.	fix	rewrites
+cx:shi-list:20	ずっと待ってたしねぇ。	계속 기다리고 있었고.	keep	rewrites
+cx:shi-list:29	「よろしくお願いしますしね」	「잘 부탁드리거든요」	fix	rewrites
+cx:shi-list:40	まだ学生なんですしねぇ。	아직 학생이고.	fix	rewrites
+cx:shi-list:40	早めにお願いしますし、助かります。	빨리 부탁드리고, 도움이 됩니다.	fix	rewrites
+cx:shi-list:40	掃除をし、安心した。	청소를 해서, 안심했다.	keep	rewrites
+cx:shi-list:40	そういう訳ではありませんし、帰ります。	그런 것은 아니고, 돌아갑니다.	fix	rewrites
+cx:shi-list:40	嬉しい限りですし、帰ります。	너무 기쁘고, 돌아갑니다.	fix	rewrites
+cx:polite-link:10	ずっと待ってましたので、少し疲れました。	계속 기다리고 있었으므로, 조금 지쳤습니다.	fix	rewrites
+cx:polite-link:10	ずっと待っていたので、少し疲れました。	계속 기다리고 있었으므로, 조금 지쳤습니다.	keep	rewrites
+cx:polite-link:10	ずっと待ってましたので。	계속 기다리고 있었으므로.	fix	rewrites
+cx:polite-link:10	そうですんで、帰ります。	그러므로, 돌아갑니다.	fix	rewrites
+cx:polite-link:11	今日は早く行きましたんで。	오늘은 빨리 갔으므로.	fix	rewrites
+cx:polite-link:11	今日は早く行きましたので。	오늘은 빨리 갔으므로.	keep	rewrites
+cx:polite-link:11	雨が降っていましたんで、傘を買いました。	비가 오고 있었으므로, 우산을 샀습니다.	fix	rewrites
+cx:polite-link:12	今日が初めてなんですんで。	오늘이 처음이므로.	fix	rewrites
+cx:polite-link:12	今日が初めてなので。	오늘이 처음이므로.	keep	rewrites
+cx:polite-link:12	お客様もいらっしゃいますので、静かにします。	손님도 계시므로, 조용하게 합니다.	fix	rewrites
+cx:polite-link:12	早めにお願いしますんで、よろしく。	빨리 부탁드리므로, 잘 부탁드립니다.	fix	rewrites
+cx:polite-link:13	「では、確かにお渡ししましたんで」	「그럼, 확실히 건네줬으므로」	fix	rewrites
+cx:polite-link:13	「では、確かにお渡ししましたので」	「그럼, 확실히 건네줬으므로」	keep	rewrites
+cx:polite-link:14	今日は暑いですので、窓を開けます。	오늘은 더우므로, 창을 엽니다.	fix	rewrites
+cx:polite-link:14	今日は暑いので、窓を開けます。	오늘은 덥기 때문에, 창을 엽니다.	keep	rewrites
+cx:polite-link:14	食べただけですので、帰ります。	먹었을 뿐이므로, 돌아갑니다.	fix	rewrites
+cx:polite-link:16	まだ学生なんですので。	아직 학생이므로.	fix	rewrites
+cx:polite-link:16	まだ学生なので。	아직 학생이므로.	keep	rewrites
+cx:polite-link:20	こんなに暑いのですのに。	이렇게 더운데.	fix	rewrites
+cx:polite-link:20	こんなに暑いのに。	이렇게 더운데.	keep	rewrites
+cx:polite-link:22	ずっと待ってましたのに。	계속 기다리고 있었는데.	fix	rewrites
+cx:polite-link:22	ずっと待ってたのに。	계속 기다렸었는데.	keep	rewrites
+cx:polite-link:22	「ずっと待ってましたのに」	「계속 기다리고 있었는데요」	fix	rewrites
+cx:polite-link:22	行かなくてはなりませんのに。	가야 하는데.	fix	rewrites
+cx:polite-link:24	あの頃はまだ学生でしたのに。	그 무렵은 아직 학생이었는데.	fix	rewrites
+cx:polite-link:24	あの頃はまだ学生だったのに。	그 무렵은 아직 학생이었는데.	keep	rewrites
+cx:polite-link:24	いつもお願いしますのに。	언제나 부탁드리는데.	fix	rewrites
+cx:polite-link:24	すみませんのに、来てくれた。	죄송하지만, 와 주었다.	fix	rewrites
+cx:polite-link:24	学生でしたのに。	학생이었는데.	fix	rewrites
+cx:polite-link:26	今日は暑いですのにね。	오늘은 더운데.	fix	rewrites
+cx:polite-link:26	今日は暑いのにね。	오늘은 더운데.	keep	rewrites
+cx:polite-link:28	もう行ったんですのに。	벌써 갔는데.	fix	rewrites
+cx:polite-link:28	もう行ったのに。	벌써 갔는데.	keep	rewrites
+cx:polite-link:28	食べただけですのに。	먹었을 뿐인데.	fix	rewrites
+cx:polite-link:30	まだ学生ですのにね。	아직 학생인데.	fix	rewrites
+cx:polite-link:30	まだ学生なのにね。	아직 학생인데.	keep	rewrites
+cx:polite-link:40	ずっと待ってましたけれどもねぇ。	계속 기다리고 있었습니다만.	fix	rewrites
+cx:polite-link:40	ずっと待ってましたけれどもね。	계속 기다리고 있었습니다만.	keep	rewrites
+cx:masu-kedo:5	私は待ってませんけれど。	저는 기다리지 않았습니다만.	fix	rewrites
+cx:masu-kedo:5	私は待ってないけれど。	나는 기다리지 않지만.	keep	rewrites
+cx:masu-kedo:7	すみませんけれど、もう閉店です。	죄송합니다만, 이제 폐점입니다.	fix	rewrites
+cx:masu-kedo:7	すみません、もう閉店です。	죄송합니다, 이제 폐점입니다.	keep	rewrites
+cx:masu-kedo:30	私は待ってませんが。	저는 기다리지 않았습니다만.	fix	rewrites
+cx:masu-kedo:30	私は待ってないが。	나는 기다리지 않지만.	keep	rewrites
+cx:masu-kedo:40	別に構いませんが。	딱히 상관없습니다만.	fix	rewrites
+cx:masu-kedo:40	別に構わないが。	딱히 상관없지만.	keep	rewrites
+cx:kedo-question:10	「今日は暑いですけど？」	「오늘은 더운데요?」	fix	rewrites
+cx:kedo-question:10	「今日は暑いですけど、行きます」	「오늘은 덥지만, 갑니다」	keep	rewrites
+cx:kedo-question:10	「今日は暑いですけども？」	「오늘은 더운데요?」	fix	rewrites
+cx:kedo-question:12	「中には誰もいませんけど？」	「안에는 아무도 없는데요?」	fix	rewrites
+cx:kedo-question:12	「中には誰もいませんけど、入ります」	「안에는 아무도 없지만, 들어갑니다」	keep	rewrites
+cx:kedo-question:14	「返事はまだですけど？」	「대답은 아직인데요?」	fix	rewrites
+cx:kedo-question:14	「返事はまだですけど、待ちます」	「대답은 아직이지만, 기다립니다」	keep	rewrites
+cx:lone-connective:11	ですけど、面白い話です。	하지만, 재미있는 이야기입니다.	fix	rewrites
+cx:lone-connective:11	昔の話ですけど、面白いです。	옛 이야기이지만, 재미있습니다.	keep	rewrites
+cx:lone-connective:11	「知らない……ですけど」	「모른다……하지만」	fix	rewrites
+cx:lone-connective:11	今日の題は「待って！」ですけど。	오늘의 제목은 「기다려!」이지만.	keep	rewrites
+cx:mono-ne:8	昨日は一緒に行きましたものね。	어제는 함께 갔잖아요.	fix	rewrites
+cx:mono-ne:8	昨日は一緒に行ったもんね。	어제는 함께 갔잖아.	keep	rewrites
+cx:nda-mono:40	誰も待ってませんもんね。	아무도 기다리지 않았잖아요.	fix	rewrites
+cx:nda-mono:40	ずっと待ってたもんね。	계속 기다리고 있었잖아.	keep	rewrites
+cx:nda-mono:42	あの頃は学生でしたもんね。	그 무렵은 학생이었잖아요.	fix	rewrites
+cx:nda-mono:42	あの頃は学生だったもんね。	그 무렵은 학생이었잖아.	keep	rewrites
+cx:nda-mono:42	「いつもお願いしますもんね」	「언제나 부탁드리잖아요」	fix	rewrites
+cx:nda-mono:44	まだ子供ですものね。	아직 아이잖아요.	fix	rewrites
+cx:nda-mono:44	まだ子供だものね。	아직 아이인걸.	keep	rewrites
+cx:nda-mono:46	まだ子供ですもんよ。	아직 아이인걸요.	fix	rewrites
+cx:nda-mono:46	まだ子供だもの。	아직 아이인걸.	keep	rewrites
+cx:nda-mono:49	もう駄目ですもん。	이제 안 되는걸요.	fix	rewrites
+cx:nda-mono:49	もう駄目です。	이제 안 됩니다.	keep	rewrites
+cx:nda-mono:50	もう無理ですもん。	이제 무리인걸요.	fix	rewrites
+cx:nda-mono:50	今日は暑くありませんもの。	오늘은 덥지는 않은걸요.	fix	rewrites
+cx:nda-mono:50	もう無理だもん。	이제 무리인걸.	keep	rewrites
+cx:nda-mono:52	ずっと待ってましたもん。	계속 기다리고 있었는걸요.	fix	rewrites
+cx:nda-mono:52	ずっと待ってたもん。	계속 기다리고 있었는걸.	keep	rewrites
+cx:nda-mono:52	ずっとここで待ってましたもん、帰れません。	계속 여기서 기다리고 있었는걸요, 돌아갈 수 없습니다.	fix	rewrites
+cx:nda-mono:52	ずっとここで待ってましたもん 本当に。	계속 여기서 기다리고 있었는걸요 정말.	fix	rewrites
+cx:nda-mono:52	「行かなくてはなりませんもん」	「가야 하는걸요」	fix	rewrites
+cx:nda-mono:54	あの頃は学生でしたもの。	그 무렵은 학생이었는걸요.	fix	rewrites
+cx:nda-mono:54	もう大人だもの。	이제 어른인걸.	keep	rewrites
+cx:nda-mono:54	だって初めてですもん、仕方ないです。	그치만 처음인걸요, 어쩔 수 없습니다.	fix	rewrites
+cx:nda-mono:54	「いつもお願いしますもん」	「언제나 부탁드리는걸요」	fix	rewrites
+cx:nda-mono:54	「申し訳ありませんもん」	「죄송하거든요」	fix	rewrites
+cx:nda-mono:56	毎朝行きますものな。	매일 아침 가잖아요.	fix	rewrites
+cx:nda-mono:56	毎朝行くもんな。	매일 아침 가잖아.	keep	rewrites
+cx:nda-mono:57	毎朝行きますものよ。	매일 아침 가는걸요.	fix	rewrites
+cx:nda-mono:57	毎朝行きますよ。	매일 아침 가요.	keep	rewrites
+cx:nda-mono:58	毎朝行きますものよ。	매일 아침 가는걸요.	fix	rewrites
+cx:nda-mono:58	毎朝行くさ。	매일 아침 가지.	keep	rewrites

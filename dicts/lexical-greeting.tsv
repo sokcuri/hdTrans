@@ -1,4 +1,5 @@
 #! layer=words
 # 계사 앞 인사 표현
 key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
-お久しぶり	오랜만	A9D0			GN	5095	||1 &&2 S+1== "です" P+1== "2**"	お久しぶり는 바로 뒤의 です 조사 앞에서 오랜만을 고른다.		-1		greeting:polite-copula
+お久しぶり	오랜만	A9D0			GN	5095	||1 &&4 P+1== "2**" S+1!= "ね" S+1!= "よ" S+1!= "な"	お久しぶり는 바로 뒤에 조사나 지정사(です, ですね, でした, だけど, の)가 오면 명사 오랜만을 고른다. 종조사만 붙은 말(お久しぶりね)은 인사 그대로다.		-1		greeting:polite-copula
+お久しぶりに	오랜만에	A9D0			GN							greeting:polite-adverb
