@@ -785,9 +785,8 @@ std::vector<std::u32string> SourceSentences(const std::string& ja) {
     return out;
 }
 
-// REG-12: the end of each sentence of the source's quote, the marks after it and a sentence-final よ, ね left out.
-std::vector<std::u32string> SourceSentenceEnds(const std::string& ja) {
-    std::vector<std::u32string> out = SourceSentences(ja);
+// REG-12: the end of each of the source's sentences, the marks after it and a sentence-final よ, ね left out.
+std::vector<std::u32string> SourceSentenceEnds(std::vector<std::u32string> out) {
     for (auto& e : out) {
         while (!e.empty() && std::u32string_view(U"ー〜～っッ…‥・ 　").find(e.back()) != std::u32string_view::npos) e.pop_back();
         for (const std::u32string_view tail : {std::u32string_view(U"よね"), std::u32string_view(U"よ"), std::u32string_view(U"ね")})
@@ -1278,7 +1277,7 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
                 // (気をつけます 조심합니다, not 조심해요, which asks; the promise -ㄹ게요 is another reading), with -겠-
                 // (頑張ります 노력하겠습니다), and a proposal (頑張りましょう 힘냅시다). The explanatory んです tells
                 // circumstances, not a will (REG-23: 行くんです 가요), so its action verb is lowered.
-                const std::vector<std::u32string> jaEnds = SourceSentenceEnds(line.ja);
+                const std::vector<std::u32string> jaEnds = SourceSentenceEnds(SourceSentences(line.ja));
                 const auto willed = [&](std::size_t q) {
                     const Node& n = nodes[q];
                     if (n.mood == Mood::prop || (n.modal == "gess" && n.mood != Mood::q)) return true;
@@ -1391,7 +1390,8 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
             // level only where its source sentence ends in a negative (間に合わない。急げよ 늦어. 서둘러), read on the source's
             // sentence ends, one for one with the translation's when the counts agree; another plain -다 before it may be an
             // exclamation, a declaration or an authoritative statement that keeps it
-            const std::vector<std::u32string> sourceEnds = !u.narration && !perQuote ? SourceSentenceEnds(line.ja) : std::vector<std::u32string>{};
+            const std::vector<std::u32string> sourceSentences = !u.narration && !perQuote ? SourceSentences(line.ja) : std::vector<std::u32string>{};
+            const std::vector<std::u32string> sourceEnds = SourceSentenceEnds(sourceSentences);
             std::vector<std::size_t> sentenceAt(nodes.size(), 0);
             std::size_t sentences = 0;
             {
@@ -1412,6 +1412,19 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
             const bool aligned = !sourceEnds.empty() && sentences == sourceEnds.size();
             const auto sourceEndIs = [&](std::size_t q, const char* key) {
                 return aligned && sentenceAt[q] < sourceEnds.size() && EndsWithAny(ToU8(sourceEnds[sentenceAt[q]]), t.G(key));
+            };
+            std::size_t words = nodes.size();
+            while (words > 0 && nodes[words - 1].kind == Kind::Punct) --words;
+            // REG-12: a plain statement whose source ends in a rising よ (殴るわよ？ 때린다?): 때려? would ask it
+            const auto risesInYo = [&](std::size_t q) {
+                const Node& n = nodes[q];
+                if (n.was != Level::haera || n.ctype != CType::final_ || n.mood != Mood::decl) return false;
+                bool risen = false;
+                for (std::size_t k = q + 1; k < nodes.size() && nodes[k].kind == Kind::Punct; ++k) risen = risen || nodes[k].punct == Punct::q;
+                if (!risen || (aligned ? sentenceAt[q] >= sourceSentences.size() : q + 1 < words)) return false;
+                std::u32string e = aligned ? sourceSentences[sentenceAt[q]] : ToU32(line.ja);
+                while (!e.empty() && std::u32string_view(U"」』）)】”？?！!。．ー〜～っッ…‥・ 　").find(e.back()) != std::u32string_view::npos) e.pop_back();
+                return e.ends_with(U'よ') && !e.ends_with(U"だよ");  // but なにすんだよ？
             };
             const auto negativeSource = [&](std::size_t q) {
                 return sourceEndIs(q, "source.inner-negative") && !sourceEndIs(q, "source.inner-negative-not") &&
@@ -1504,7 +1517,7 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
                 // which reads as a request)
                 const bool sungPlain = was != Level::haeyo && was != Level::hapsyo && SungLine(line.ja);
                 const bool held = mixed || (mixedHaeyo && !(lower[q] && target == Level::haeyo)) || inner || keep || keigo ||
-                                  sungPlain ||
+                                  sungPlain || risesInYo(q) ||
                                   askedByEnding || hapsyo || raise || jaCommand ||
                                   (command && dec.key.starts_with("scene-speech")) || (give && !dec.giveDecl);
                 if (!held && give) nodes[q].eomi = "lge";
@@ -1564,9 +1577,10 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
                 }
             }
         }
-        // REG-18: an exclamation with な on a predicate (寒いなぁ) ends in 해체 -네 (춥네): the last sentence end
+        // REG-18: an exclamation with な on a predicate (寒いなぁ) ends in 해체 -네 (춥네): the last sentence end; な on a verb
+        // stem commands (払いな 지불해)
         bool neChanged = false;
-        if (options.levels && dec.exclaimNe && !dec.narration) {
+        if (options.levels && dec.exclaimNe && !dec.narration && !line.stemNa) {
             for (std::size_t q = nodes.size(); q-- > 0;) {
                 if (nodes[q].kind != Kind::V || nodes[q].ctype != CType::final_ || nested[q] || thinkOf(q)) continue;
                 Level now = Level::none;

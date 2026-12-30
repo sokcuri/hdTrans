@@ -551,6 +551,19 @@ bool Nsu(std::string_view s, size_t pos, Match& m) {
     return CharOrEnd(s, p, U"かけよねわ」』！？!?。…‥ー〜～ぉぇ、", m, 2);
 }
 
+// (じゃ|く|しか)(ない|ねえ|ねぇ|ねー)んっ?[すス] before よ, か and the like: the negative of a noun, an
+// adjective or しか (遠足じゃねーんスよ, 高くないんすよ, やるしかねえんすよ), which the end rows of a verb's
+// ないんすよ do not read. Group 1 is the word before ない.
+bool NegatedNsu(std::string_view s, size_t pos, Match& m) {
+    size_t p = pos;
+    if (!Lit(s, p, "じゃ") && !Lit(s, p, "く") && !Lit(s, p, "しか")) return false;
+    m.group[1] = Span(s, pos, p);
+    if (!Lit(s, p, "ない") && !Lit(s, p, "ねえ") && !Lit(s, p, "ねぇ") && !Lit(s, p, "ねー")) return false;
+    if (!Lit(s, p, "ん")) return false;
+    Lit(s, p, "っ");
+    return OneOf(s, p, U"すス") && CharOrEnd(s, p, U"かけよねわ」』！？!?。…‥ー〜～ぉぇ、", m, 2);
+}
+
 // The っす of です where the sentence goes on after it or ends in a particle pair that the end rows
 // of っす do not read: before よね, かね, けど, けれど, が, し, ので or のに (怖いっすよね, 事っすかね,
 // 大丈夫っすけど), and after a verb before から. As group 1 the です to write: んです after a verb's
@@ -2515,6 +2528,10 @@ std::string RewriteCasual(std::string_view in, const RunLookup& runs, bool contr
     if (holds(text, {kNaiNsuKatakana})) text = ReplaceAll(text, Literal<kNaiNsuKatakana>, [](const Match&) { return std::string("ないんす"); });
     if (holds(text, {"いす"})) text = ReplaceAll(text, AdjectiveSu, [](const Match& m) { return Cat({"いっす", m.group[1]}); });
     if (holds(text, {"っす"})) text = ReplaceAll(text, SsuMidSentence, [](const Match& m) { return std::string(m.group[1]); });
+    // Before か the end rows read ないんすか (今日は一緒じゃないんすか).
+    if (holds(text, {"いんす", "いんっ", "えん", "ぇん", "ーん"})) text = ReplaceAll(text, NegatedNsu, [](const Match& m) {
+        return Cat({m.group[1], m.group[2] == "か" ? "ないんす" : "ないんです", m.group[2]});
+    });
     // てんす and でんす are the contracted ている before it (言ってんすか 言ってるんですか).
     if (holds(text, {"んす", "んス", "んっ", "なのっ"})) text = ReplaceAll(text, contracted ? Nsu<true> : Nsu<false>, [contracted](const Match& m) {
         const bool te = contracted && (m.group[1] == "て" || m.group[1] == "で");

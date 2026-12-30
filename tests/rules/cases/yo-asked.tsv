@@ -1,4 +1,4 @@
-# 규칙: GRM-3946
+# 규칙: GRM-3946, REG-12
 rule	input	expected	kind	layer
 cx:yo-asked:10	どこに行くよ？	lacks:데?	keep	rewrites
 cx:yo-asked:10	よく聞くのよ？	lacks:데?	keep	rewrites
@@ -19,7 +19,6 @@ cx:yo-asked:30	ずっと前から知ってるよ？	훨씬 전부터 알고 있�
 cx:yo-asked:30	もうご飯食べたよ？	has:먹었는데?	fix	rewrites
 cx:yo-asked:30	私、泳げないよ？	has:없는데?	fix	rewrites
 cx:yo-asked:30	「見たことありますよ？」	「본 적 있는데요?」	fix	rewrites
-cx:yo-asked:30	早くしないと遅刻しちゃうよ？	has:버릴 건데?	fix	rewrites
 cx:yo-asked:30	ここにいるよ？	여기에 있는데?	fix	rewrites
 cx:yo-asked:30	もうご飯食べた？	lacks:는데?	keep	rewrites
 cx:yo-asked:30	ちゃんと聞くんだよ？	lacks:데?	keep	rewrites
@@ -81,3 +80,82 @@ cx:yo-asked:12	誰からもらうよ？	lacks:받을게	keep	rewrites
 cx:yo-asked:30	「それは便利なんですよ、使えるんですよ？」	lacks:건데요	keep	rewrites
 cx:yo-asked:30	入るよ？	들어가?	keep	rewrites
 cx:yo-asked:50	恨みっこなしだよ？	lacks:인데?	keep	rewrites
+cx:yo-asked:14	いい加減にしないと殴るわよ？	적당히 하지 않으면 때린다?	fix	rewrites
+cx:yo-asked:14	次に言ったら叩くわよ？	다음에 말하면 두드린다?	fix	rewrites
+cx:yo-asked:14	あんまりうるさいと怒るわよ？	너무 시끄럽다고 화낸다?	fix	rewrites
+cx:yo-asked:14	もう壊れるわよ？	이제 망가지는데?	keep	rewrites
+cx:yo-asked:14	彼女が殴るわよ？	그녀가 때리는데?	keep	rewrites
+cx:yo-asked:14	殴るわよ。	때릴 거야.	keep	rewrites
+cx:yo-asked:16	じゃあ、続けるわよ？	그럼, 계속할게?	fix	rewrites
+cx:yo-asked:16	先に帰るわよ？	먼저 돌아갈게?	fix	rewrites
+cx:yo-asked:16	もう寝るわよ？	이제 잘게?	fix	rewrites
+cx:yo-asked:16	私が行くわよ？	내가 갈게?	fix	rewrites
+cx:yo-asked:16	彼が帰るわよ？	그가 돌아가는데?	keep	rewrites
+cx:yo-asked:16	誰が行くわよ？	누가 갈 거야?	keep	rewrites
+cx:yo-asked:18	服が汚れるわよ？	옷이 더러워지는데?	fix	rewrites
+cx:yo-asked:18	そこは滑るわよ？	거기는 미끄러지는데?	fix	rewrites
+cx:yo-asked:18	すぐに見つかるわよ？	곧바로 발견되는데?	fix	rewrites
+cx:yo-asked:18	雨に濡れるわよ？	비에 젖는데?	fix	rewrites
+cx:yo-asked:18	服が汚れるわよ。	옷이 더러워질 거야.	keep	rewrites
+cx:yo-asked:18	服が汚れるの？	옷이 더러워지는 거야?	keep	rewrites
+cx:yo-asked:20	全部食べちゃうよ？	전부 먹어버린다?	fix	rewrites
+cx:yo-asked:20	先に飲んじゃうよ？	먼저 마셔버린다?	fix	rewrites
+cx:yo-asked:20	勝手に見ちゃうよ？	마음대로 봐버린다?	fix	rewrites
+cx:yo-asked:20	全部食べちゃうよ。	전부 먹어버릴 거야.	keep	rewrites
+cx:yo-asked:20	全部食べちゃうの？	전부 먹어버리는 거야?	keep	rewrites
+cx:yo-asked:22	早くしないと遅刻しちゃうよ？	빨리 하지 않으면 지각해버리는데?	fix	rewrites
+cx:yo-asked:22	そんなに走ると転んじゃうよ？	그렇게 달리면 넘어져버리는데?	fix	rewrites
+cx:yo-asked:20	みんな帰っちゃうよ？	모두 돌아가버린다?	fix	rewrites
+cx:yo-asked:22	彼が食べちゃうよ？	그가 먹어버리는데?	fix	rewrites
+cx:yo-asked:22	遅刻しちゃうよ。	지각해버릴 거야.	keep	rewrites
+cx:yo-asked:22	遅刻しちゃうの？	지각해버리는 거야?	keep	rewrites
+cx:yo-asked:34	明日は休みだそうですよ？	내일은 휴일이라고 하는데요?	fix	rewrites
+cx:yo-asked:34	彼が来るそうですよ？	그가 온다고 하는데요?	fix	rewrites
+cx:yo-asked:34	とても安いそうですよ？	무척 싸다고 하는데요?	fix	rewrites
+cx:yo-asked:34	明日は休みだそうですよ。	내일은 휴일이라고 해요.	keep	rewrites
+cx:yo-asked:34	彼が来るそうですか？	그가 온다고 합니까?	keep	rewrites
+cx:yo-asked:38	いいよ？	괜찮은데?	fix	rewrites
+cx:yo-asked:38	「いいですよ？」	「괜찮은데요?」	fix	rewrites
+cx:yo-asked:38	ここに座ってもいいよ？	여기에 앉아도 괜찮은데?	keep	rewrites
+cx:yo-asked:38	先に帰ってもいいわよ？	먼저 돌아가도 괜찮은데?	keep	rewrites
+cx:yo-asked:38	うん、いいよ？	응, 괜찮은데?	fix	rewrites
+cx:yo-asked:38	天気がいいよ？	날씨가 좋은데?	keep	rewrites
+cx:yo-asked:38	いいよ。	좋아.	keep	rewrites
+cx:yo-asked:38	いいの？	괜찮아?	keep	rewrites
+cx:yo-asked:45	今度はなんだよ？	이번에는 뭐야?	fix	rewrites
+cx:yo-asked:45	（急に）なんだよ？	(갑자기) 뭐야?	keep	rewrites
+cx:yo-asked:45	お前はなんだよ？	너는 뭐야?	keep	rewrites
+cx:yo-asked:45	本なんだよ？	책인데?	keep	rewrites
+cx:yo-asked:45	なんだよ。	뭐야.	keep	rewrites
+cx:yo-asked:47	仮にだよ？	만일 말이야?	fix	rewrites
+cx:yo-asked:47	もしもだよ？	만약 말이야?	fix	rewrites
+cx:yo-asked:47	たとえばだよ？	예를 들어 말이야?	fix	rewrites
+cx:yo-asked:47	もう春だよ？	벌써 봄인데?	keep	rewrites
+cx:yo-asked:47	仮にだよ。	만일이야.	keep	rewrites
+cx:yo-asked:49	仮にですよ？	만일 말이에요?	fix	rewrites
+cx:yo-asked:49	たとえばですよ？	예를 들어 말이에요?	fix	rewrites
+cx:yo-asked:49	もう春ですよ？	벌써 봄인데요?	keep	rewrites
+cx:yo-asked:49	仮にですよ。	만일이에요.	keep	rewrites
+cx:yo-asked:44	遅れちゃいますよ？	늦어버리는데요?	keep	rewrites
+cx:yo-asked:44	怒られちゃいますよ？	혼나버리는데요?	keep	rewrites
+cx:yo-asked:44	ここは高いそうですよ？	여기는 비싸다고 하는데요?	fix	rewrites
+cx:yo-asked:44	遅れちゃいますか？	늦어버릴까요?	keep	rewrites
+cx:yo-asked:50	これは本だよ？	이것은 책인데?	keep	rewrites
+cx:yo-asked:50	彼は先生ですよ？	그는 선생님인데요?	keep	rewrites
+cx:yo-asked:50	調子だよ？	상태야?	fix	rewrites
+cx:yo-asked:50	もちろんだよ？	물론이야?	keep	rewrites
+cx:yo-asked:50	お願いよ？	부탁이야?	keep	rewrites
+cx:yo-asked:13	殴られるわよ？	맞는다?	fix	rewrites
+cx:yo-asked:13	「先生に叩かれるわよ？」	「선생님에게 얻어맞는다?」	fix	rewrites
+cx:yo-asked:13	話が合うわよ？	얘기가 들어맞는데?	keep	rewrites
+cx:yo-asked:13	彼が殴られるわよ？	그가 맞는데?	keep	rewrites
+cx:yo-asked:14	先生に怒られるわよ？	선생님에게 혼난다?	fix	rewrites
+cx:yo-asked:14	ゴミは捨てるわよ？	쓰레기는 버리는데?	fix	rewrites
+cx:yo-asked:22	風邪ひいちゃうよ？	감기 걸려버리는데?	fix	rewrites
+cx:yo-asked:22	雨が降っちゃうわよ？	비가 와버리는데?	fix	rewrites
+register:REG-12	「言うこと聞かないと殴るわよ？」	「말하는 거 듣지 않으면 때린다?」	fix	register
+register:REG-12	「先に食べちゃうよ？」	「먼저 먹어버린다?」	fix	register
+register:REG-12	「そんなことしたら怒られるわよ！？」	「그런 일 하면 혼난다!?」	fix	register
+register:REG-12	「なにすんだよっ！？」	「뭐 해!?」	keep	register
+register:REG-12	「先に食べる？」	「먼저 먹어?」	keep	register
+register:REG-12	「誰が行くよ？」	「누가 가?」	keep	register

@@ -1,4 +1,4 @@
-# 규칙: GRM-3925
+# 규칙: GRM-3925, GRM-8266, REG-18
 rule	input	expected	kind	layer
 segment:na-space	だが 心配するな 俺が ぬぐいとってやろう。	하지만 걱정하지 마 내가 닦아내 주마.	fix	segment
 segment:na-space	聞き込みでござるな 拙者も行くでござる｡	탐문이구려 나도 가오.	fix	segment
@@ -121,3 +121,11 @@ cx:na-observed:33	「確実に潰したいであろう相手を俺たちの採�
 cx:na-observed:33	「しかしクイーンはよく食べるな……」	「하지만 퀸은 잘 먹는구나……」	keep	rewrites
 cx:na-observed:33	「都合よく記憶を書き換えるな」	「때마침 기억을 고쳐 쓰지 마」	keep	rewrites
 cx:na-observed:33	よく見ろ。泣くな	잘 봐라. 울지 마	keep	rewrites
+register:REG-18	「さっさと払いな！」	「빨리 지불해!」	fix	register
+register:REG-18	「自分で運びなっ！」	「스스로 옮겨!」	keep	register
+register:REG-18	「早く持って行きな！」	「빨리 가져가!」	keep	register
+register:REG-18	「好きなだけ飲みな！」	「원하는 만큼 마셔!」	keep	register
+register:REG-18	「今日は寒いなぁ！」	「오늘은 춥네!」	keep	register
+register:REG-18	「こだわりないなぁ」	has:없네	keep	register
+register:REG-18	「よく食うなぁ！」	「잘 먹는구나!」	keep	register
+register:REG-18	「きれいだなぁ！」	「예쁘구나!」	keep	register
