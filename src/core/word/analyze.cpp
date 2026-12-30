@@ -141,6 +141,11 @@ bool LineHolds(std::string_view line, std::span<const std::string_view> cues, st
     return std::ranges::any_of(cues, [&](std::string_view m) { return hdTrans::text::Contains(text, m); });
 }
 
+bool LineCue::Held() const {
+    if (!held_) held_ = LineHolds(line_, cues_, {});
+    return *held_;
+}
+
 bool PoiTicLine(std::string_view line) {
     const auto closes = [](std::string_view s) {
         while (s.starts_with("ー") || s.starts_with("～") || s.starts_with("〜")) s.remove_prefix(std::string_view("ー").size());

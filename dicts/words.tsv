@@ -13461,7 +13461,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 取りたて	발탁	N110	UAq		GN				llm		とりたて	w:13385
 取りたて	갓 딴	N110			GN				llm		とりたて	w:13386
 取りな	무마&AV@	M423			GN				llm			w:13387
-取り上げ	빼&FJ@	M427			GN				xxx llm	1		w:13388
+取り上げ	다&CB@	M427			GN				xxx llm	1		w:13388
 取り乱	이성을 잃고 허둥&C5@	M423			GN				xxx llm	1		w:13389
 取り付け	설치&AV@	M427			GN				xxx llm	1		w:13390
 取り入れ	받아들&AJ@	M427			GN				xxx llm	1		w:13391
@@ -23829,7 +23829,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 謬	그릇&C6@	M428			GN				xxx	1	あやまる	w:23750
 謬り	실수	N110			GN						あやまり	w:23751
 謬論	유론	N110			GN						びゅうろん	w:23752
-謳	노래&AV@	M420			GN				xxx	1	うたう	w:23753
+謳	내세&AI@	M420			GN				xxx	1	うたう	w:23753
 謹み	조심성	N110	UYi		GN				llm		つつしみ	w:23754
 譏	비방&AV@	M428			GN						そしる	w:23755
 譏り	지청구	N110			GN						そしり	w:23756

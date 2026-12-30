@@ -27,7 +27,7 @@ sense:打つ	注射打ったらヒーローになれるよ｡	주사 놓으면 �
 sense:打つ	釘を打つ	못을 박는다	keep	senses
 L9600	過去最高の１リットル当たり	과거 최고의 1리터당	fix	local
 L9600	当たり！	정답!	keep	local
-L9600	これが当たりだ。	이것이 당이다.	keep	local
+L9600	これが当たりだ。	이것이 당첨이다.	keep	local
 L1293	濃い青で示したところは0度未満。	진한 파랑으로 가리킨 곳은 0도 미만.	fix	local
 L1293	十度も言った。	열 번이나 말했다.	keep	local
 lookup:無糖	おいしい無糖	맛있는 무가당	fix	defaults

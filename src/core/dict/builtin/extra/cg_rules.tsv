@@ -20,6 +20,6 @@
 2	SELECT	t=매달&AA@	s=掴ま ps=に	sense: に掴まる
 2	SELECT	t=거기에	st=それに|게다가 split=b	sense: それに after a particle is to it
 2	SELECT	t=마찬가지로	st=同じく|같은	sense: 同じく
-2	SELECT	t=돌아&A1@	st=戻|돌아&AH@ np=H7	sense: 戻 before a negative
+2	SELECT	t=돌아&A1@	st=戻|돌아&AH@ np=H7 !ns={この時期らし,今の時期らし,春らし,夏らし,秋らし,冬らし}	sense: 戻 before a negative
 # fillers
 2	SELECT	t=	st=ん|응 b={H,C,、} !a={?,？}	filler: explanatory ん

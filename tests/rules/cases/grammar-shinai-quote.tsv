@@ -2,7 +2,7 @@
 rule	input	expected	kind	layer
 dict:jisjk:342931	殺しもしないって。	죽이지도 않는다고.	fix	compose
 dict:jisjk:342931	逃しはしないってか？	놓치지는 않는다는 건가?	fix	compose
-dict:jisjk:342931	別にとって食べはしないって。	따로 취해 먹지는 않는다고.	fix	compose
+dict:jisjk:342931	別にとって食べはしないって。	딱히 취해 먹지는 않는다고.	fix	compose
 dict:jisjk:342931	別にとって食べはしないってのに」	has:먹지는 않는다는데	fix	compose
 dict:jisjk:342931	もう、出し惜しみはしないって。	has:아끼지는 않는다고	fix	compose
 dict:jisjk:342931	どちらにもならず、消えもしないって事は。	has:사라지지도 않는다는 것은	fix	compose

@@ -11,7 +11,7 @@ cx:neg-clause-archaic:10	誰にも気づかれまいと	has:않으려고	fix	rew
 cx:neg-clause-archaic:10	信じようと信じまいと、	!rule:cx:neg-clause-archaic:10	keep	rewrites
 cx:neg-clause-archaic:10	それを望もうと望むまいと、ね	!rule:cx:neg-clause-archaic:10	keep	rewrites
 cx:neg-clause-archaic:10	行こうが行くまいが勝手だ	!rule:cx:neg-clause-archaic:10	keep	rewrites
-cx:neg-clause-archaic:20	右のカードにまさに触れんとした瞬間	has:접하려고 한 순간	fix	rewrites
+cx:neg-clause-archaic:20	右のカードにまさに触れんとした瞬間	has:닿으려고 한 순간	fix	rewrites
 cx:neg-clause-archaic:20	まぁ、言わんとしてることはわかるぞ？	has:말하려고 하고	fix	rewrites
 cx:neg-clause-archaic:20	まさに立ち去らんとした時	has:떠나려고 했을	fix	rewrites
 cx:neg-clause-archaic:20	意志を貫かんとする	!rule:cx:neg-clause-archaic:20	keep	rewrites
