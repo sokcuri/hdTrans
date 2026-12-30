@@ -9,3 +9,33 @@ rewrite:result-state	長谷川はまだ、ベッドに寝転がっていた。	�
 rewrite:result-state	「じゃあ、私は……あおくんの理想になれてるってこと……？」	「그럼, 나는……아오 군의 이상이 될 수 있다는 거야……?」	keep	rewrites
 rewrite:result-state	液晶に千里の名前が表示されているのを見て、慌てて出る。	액정에 천리의 이름이 표시되어 있는 것을 보고, 황급히 나온다.	fix	rewrites
 rewrite:result-state	「私はご覧の通り、しっかり拘束されてるから逃げる心配はないと思うけれど？」	「나는 보시는 바와 같이, 확실히 구속돼 있으니 도망칠 걱정은 없다고 생각하지만?」	fix	rewrites
+rewrite:result-state	財布が落ちてんだ。	지갑이 떨어져 있는 거야.	fix	rewrites
+rewrite:result-state	店が空いてんだ。	가게가 비어 있는 거야.	fix	rewrites
+rewrite:result-state	ドアが開いてんだろ。	문이 열려 있는 거지.	fix	rewrites
+rewrite:result-state	ねえ、箱に何が入ってるんだろうね。	has:들어가 있는 걸까	fix	rewrites
+rewrite:result-state	みんな集まってんだろうな。	모두 모여 있겠지.	fix	rewrites
+rewrite:result-state	もう来てんだろう。	벌써 온 걸까.	fix	rewrites
+rewrite:result-state	もう来てんだろうが。	벌써 왔겠지만.	fix	rewrites
+rewrite:result-state	椅子の脚が折れてんだ。	has:부러져 있는 거야	fix	rewrites
+rewrite:result-state	どうして床に血がべったりついてんだよ！	has:묻어 있는 거야	fix	rewrites
+rewrite:result-state	どうなってんだ！	어떻게 되어 있는 거야!	fix	rewrites
+rewrite:result-state	準備できてんだろ。	준비 다 된 거지.	fix	rewrites
+rewrite:result-state	条件が揃っている。	조건이 갖춰져 있다.	fix	rewrites
+rewrite:result-state	証拠が出揃っている。	증거가 모여 있다.	fix	rewrites
+rewrite:result-state	顔が揃っている。	모두 모여 있다.	fix	rewrites
+rewrite:result-state	何やってんだ。	뭐 하는 거야.	keep	rewrites
+rewrite:result-state	どこ行ってんだ。	어디 가는 거야.	keep	rewrites
+rewrite:result-state	ドアを開けてんだ。	문을 여는 거야.	keep	rewrites
+rewrite:result-state	だんだん寒くなってんだ。	점점 추워지는 거야.	keep	rewrites
+rewrite:result-state	なに勝手に入ってきてんだよ！	has:들어오는 거야	keep	rewrites
+rewrite:result-state	毎日生きてんだ。	매일 사는 거야.	keep	rewrites
+rewrite:result-state	毎日来てんだ。	매일 오는 거야.	keep	rewrites
+rewrite:result-state	この菓子、何で作られてるんだろ。	has:만들어지는 거지	keep	rewrites
+rewrite:result-state	こっちに向かってきてんだ。	이쪽으로 다가오는 거야.	keep	rewrites
+rewrite:result-state	なんでそんなに気に入ってんだよ？	has:마음에 드는 거야	keep	rewrites
+rewrite:result-state	趣味にはまってんだ。	has:빠져 있는 거야	keep	rewrites
+rewrite:result-state	あんな奴は死んで当然だ。	has:죽는 것이 당연하다	keep	rewrites
+rewrite:result-state	嘘に決まってんだろ。	거짓말일 게 뻔하지.	keep	rewrites
+rewrite:result-state	財布が落ちるんだ。	지갑이 떨어지는 거야.	keep	rewrites
+rewrite:result-state	全員座るんだ。	전원 앉는 거야.	keep	rewrites
+rewrite:result-state	ドアが開くんだろ。	문이 열리는 거지.	keep	rewrites

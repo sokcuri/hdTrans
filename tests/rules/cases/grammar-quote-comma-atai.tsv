@@ -8,7 +8,7 @@ cx:tatte-comma:10	噂になったって、所詮噂だもん。	소문이 되어
 cx:tatte-comma:10	殺されたって、言わない。	살해당했다고, 말하지 않는다.	keep	rewrites
 cx:tatte-comma:20	殴られたって文句は言えない。	맞아도 불평은 말할 수 없다.	fix	rewrites
 cx:tatte-comma:20	あの人が殴られたって聞いた。	그 사람이 맞았다고 들었다.	keep	rewrites
-cx:darou-tte:10	なんで生きてるんだろうって。	왜 사는 걸까 하고.	fix	rewrites
+cx:darou-tte:10	なんで生きてるんだろうって。	왜 살아 있는 걸까 하고.	fix	rewrites
 cx:darou-tte:10	どうしたんだろうって、心配した。	어떻게 했을까 하고, 걱정했다.	fix	rewrites
 cx:darou-tte:10	来るんだろうって言った。	올까 하고 말했다.	keep	rewrites
 cx:darou-tte:20	いつか来るだろうって。	언젠가 올 것이라고.	fix	rewrites

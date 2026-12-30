@@ -2165,6 +2165,7 @@ bool ResultVerbStem(std::string_view stem) {
 }
 
 std::string ExistentialToVerb(Flusher& f, std::string_view rest);
+bool PassiveStem(std::string_view stem);
 
 // The past of a verb ending written for the existential 있 (A니까 → 5으니까, 0 → 8,
 // 0 것 같다 → 8 것 같다, 0데 → 5는데); "" for an ending it does not cover.
@@ -2184,6 +2185,16 @@ std::string PastOfVerbEnding(std::string_view ending) {
         case '8': return "8" + after;
         default: return {};
     }
+}
+
+// The ending with 고 있다 of a contracted ている that explains or guesses, which e gives as the plain present (何やってんだ 뭐 하는 거야,
+// 寝てんだろうな 자겠지); "" for any other ending (寝るんだ) and for a verb whose ている is the plain present (Xj: 気に入ってんだ 마음에 드는 거야).
+std::string OngoingEnding(const Item* it, const Entry& e) {
+    const std::string_view te = it->DirectSurface();
+    if (e.code != "570" || (!te.starts_with("ん") && !te.starts_with("るん")) || GrammarCode(it->GAttr(it->selected), "Xj")) return {};
+    if (e.dst.starts_with("0 거") || e.dst.starts_with("0 것")) return "1고 있는" + e.dst.substr(1);
+    if (e.dst.starts_with("1겠지")) return "1고 있" + e.dst.substr(1);
+    return {};
 }
 
 // Whether an adverb of gradual change stands before it in its sentence.
@@ -2519,7 +2530,15 @@ void ResultState(Flusher& f) {
             e = it->DirectEntry(it->DirectIndex());
             if (e == nullptr) continue;
         }
-        const std::string lemma = output::Lemma(e->dst, f.families);
+        const bool ownExistence = it->selected >= 0 && it->EntryText(it->selected).ends_with("&HN@");
+        const bool potential = (verb == "でき" || verb == "出来") && ownExistence;
+        // A state keeps its 있다 in a contraction that explains (財布が落ちてんだ 떨어져 있는 거야). A passive, a move in てくる and what is
+        // done again and again (毎日生きてんだ) may as well be going on, and a row with an 있다 of its own needs no other.
+        std::string lemma = OngoingEnding(it, *e);
+        if (lemma.empty() || v->detail->record != 0 || ownExistence != potential || PassiveStem(stem) || AfterTeForm(v) || stem.ends_with(kJaTe) ||
+            HabitBefore(v)) {
+            lemma = output::Lemma(e->dst, f.families);
+        }
         if (!lemma.starts_with("1고")) continue;
         const std::string_view rest = std::string_view(lemma).substr(std::string_view("1고").size());
         // the honoured ている of a finished change (結婚してはる 결혼하고 계시다) keeps its 계시다
@@ -2527,7 +2546,6 @@ void ResultState(Flusher& f) {
         // できる read as the potential (할 수 있다) after a noun of getting ready (noun.ready-dekiru) is the
         // readiness that is there, 다 되다 (準備できてる 준비 다 됐어; spec GRM-21); after another noun or verb it
         // stays the ability (集中できてる 집중할 수 있다).
-        const bool potential = (verb == "でき" || verb == "出来") && it->selected >= 0 && it->EntryText(it->selected).ends_with("&HN@");
         if (potential) {
             if (v != it || v->prev == nullptr || !dict::InClass(HDTRANS_CLASS("noun.ready-dekiru"), v->prev->group->surface) ||
                 !rest.starts_with(" 있")) {
@@ -2641,6 +2659,14 @@ bool SecondOfCompound(const Item* it) {
     return !te.ends_with("て") && !te.ends_with("で");
 }
 
+// Whether it is すぎる after an adjective or an adjectival noun, which writes both: its ている is that adjective (高すぎてる 너무 높다), unless
+// that is a verb in Korean (Av: 知らなすぎてる 너무 모르고 있다).
+bool ExcessOfAdjective(const Item* it) {
+    const Item* p = it->prev;
+    return (it->group->surface == "すぎ" || it->group->surface == "過ぎ") && p != nullptr && p->detail != nullptr && p->tokenIndex == it->tokenIndex &&
+           p->selected >= 0 && (p->detail->cls == kDetailKeiyo || p->detail->cls == kDetailDakeiyo) && !GrammarCode(p->GAttr(p->selected), "Av");
+}
+
 }  // namespace
 
 void SimpleAspect(Flusher& f) {
@@ -2648,7 +2674,9 @@ void SimpleAspect(Flusher& f) {
         if (!it->detail->Yougo() || it->DirectIndex() < 0 || it->detail->cls != kDetailVerb || it->detail->record != 0) {
             continue;
         }
-        const Aspect aspect = SimpleAspectOf(it->group->surface, it->EntryText(it->selected), GrammarCode(it->GAttr(it->selected), "Sv") && !SecondOfCompound(it));
+        const bool excess = ExcessOfAdjective(it);
+        const bool state = (GrammarCode(it->GAttr(it->selected), "Sv") && !SecondOfCompound(it)) || excess;
+        const Aspect aspect = SimpleAspectOf(it->group->surface, it->EntryText(it->selected), state);
         Entry* e = it->DirectEntry(it->DirectIndex());
         if (aspect == Aspect::None || e == nullptr) continue;
         const std::string_view te = it->DirectSurface();
@@ -2678,6 +2706,7 @@ void SimpleAspect(Flusher& f) {
             !ItemLemma(f, n, n->selected).starts_with("있") || n->DirectSurface().ends_with("っけ")) {
             continue;
         }
+        if (excess && GrammarCode(n->GAttr(n->selected), "Da")) continue;  // the composer reads the adjective with this いる
         const Entry* d = n->DirectEntry(n->DirectIndex());
         if (d == nullptr || d->dst.empty() || KeepsProgressive(aspect, d->dst)) continue;
         // An adjective target has no verb form 0 or 4 (있는, 있다); the composer reads it with its
