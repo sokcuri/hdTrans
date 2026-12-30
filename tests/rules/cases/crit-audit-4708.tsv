@@ -42,3 +42,6 @@ dict:jisjk:117154	腕を見せた。	실력을 보였다.	keep	lookup
 dict:jisjk:117583	臑を齧る。	독립하지 못하고 도움을 받는다.	fix	lookup
 dict:jisjk:375020	親のスネを齧っている。	부모에게 얹혀 살고 있다.	fix	lookup
 dict:jisjk:375020	親の脛をかじっている。	부모에게 얹혀 살고 있다.	keep	lookup
+dict:jisjk:144652	彼ならできる。	그라면 가능하다.	fix	lookup
+dict:jisjk:144652	これならできるなと思った。	이것이라면 가능하다고 생각했다.	fix	lookup
+dict:jisjk:144652	彼ならできた。	그라면 가능했다.	keep	lookup

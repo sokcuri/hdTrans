@@ -682,7 +682,7 @@ cx:novel-fixes-2:110	LEX-4022	&&4 S+0== "離" D+0== "떼어 &F6@" U+0== "Lして
 cx:novel-fixes-2:120	LEX-4023	&&2 S+0== "にな" S-1== "骨抜き"	set-target@-1 "넋이" set-target " 빠&AL@"	主人公に骨抜きになっている 주인공에게 넋이 빠져 있는
 cx:novel-fixes-2:128	LEX-4023	&&6 B+0== "する" S-1== "を" S-2== "嫌がらせ" S-3== "に" D-3== "에게" !1 U+0== "Lさ"	set-target@-3 "(을)를" set-target@-2 "" set-target@-1 "" set-target "괴롭&AW@"	彼女に嫌がらせをした 그녀를 괴롭혔다
 cx:novel-fixes-2:130	LEX-4023	&&6 B+0== "する" S-1== "を" S-2== "嫌がらせ" !1 U+0== "Lさ" !1 F-3== "conjugating" !1 ||5 D-3== "R모든" D-3== "R의" D-3== "R는" D-3== "R은" D-3== "R한"	set-target@-2 "" set-target@-1 "" set-target "괴롭&AW@"	嫌がらせをしました 괴롭혔습니다
-cx:novel-fixes-2:140	LEX-4023	&&3 S+0== "でき" D+0== "가능&AV@" Y+0== "L0"	set-target "할 수 &HN@"	この場でできることは 이 자리에서 할 수 있는 것은
+cx:novel-fixes-2:140	LEX-4023	&&3 S+0== "でき" D+0== "가능&Mf@" Y+0== "L0"	set-target "할 수 &HN@"	この場でできることは 이 자리에서 할 수 있는 것은
 cx:novel-fixes-2:150	LEX-4023	&&3 S+0== "次第" D+0== "하는 대로" ||3 F+0== "last" S+1== "Lだ" S+1== "Lです"	set-target " 나름"	父との交渉次第 아버지와의 교섭 나름
 cx:novel-fixes-2:160	LEX-4023	&&3 S+0== "に" D+0== "에게" S+1== "Lお会い"	set-target "(을)를"	皆様にお会いする 여러분을 만나다
 cx:novel-fixes-2:170	LEX-4023	&&4 S+0== "聞き間違え" F+1== "conjugating" Y+0== "1고" S+1== "Lかと思"	set-ending "5나" set-target@+1 " 하고 생각&AV@"	聞き間違えかと思って 잘못 들었나 하고 생각해
