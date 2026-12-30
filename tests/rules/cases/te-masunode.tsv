@@ -1,0 +1,23 @@
+# 규칙: GRM-8475
+rule	input	expected	kind	layer
+cx:te-masunode:10	決勝に上がってきてますので、応援してください。	결승에 올라와 있기 때문에, 응원해 주세요.	fix	rewrites
+cx:te-masunode:10	二階から下りてきてますので、すぐ会えます。	2층에서 내려와 있기 때문에, 바로 만날 수 있습니다.	fix	rewrites
+cx:te-masunode:10	最近は値段が上がってきてますので、困ります。	최근에는 가격이 올라 오고 있기 때문에, 곤란합니다.	keep	rewrites
+cx:te-masunode:10	最近は人が増えてきてますので。	최근에는 사람이 많아지고 있으니까요.	keep	rewrites
+cx:te-masunode:12	友達が来てますので、また明日にします。	친구가 와 있기 때문에, 또 내일로 합니다.	fix	rewrites
+cx:te-masunode:12	妹は学校に行ってますので、今はいません。	여동생은 학교에 가 있기 때문에, 지금은 없습니다.	fix	rewrites
+cx:te-masunode:12	庭に花が咲いてますので、見に来てください。	뜰에 꽃이 피어 있기 때문에, 보러 와 주세요.	fix	rewrites
+cx:te-masunode:12	裏口のドア開いてますので。	뒷문의 문 열려 있으니까요.	fix	rewrites
+cx:te-masunode:12	道が封鎖されてますので、通れません。	길이 봉쇄되어 있기 때문에, 통과할 수 없습니다.	fix	rewrites
+cx:te-masunode:12	荷物は箱に入れられてますので。	짐은 상자에 넣어져 있으니까요.	fix	rewrites
+cx:te-masunode:12	部屋が片付いてますので、見せられます。	방이 정리되어 있기 때문에, 보게 됩니다.	fix	rewrites
+cx:te-masunode:12	髪がまだぬれてますので。	머리카락이 아직 젖어 있으니까요.	fix	rewrites
+cx:te-masunode:12	霧がかかってますので、見えません。	안개가 껴 있기 때문에, 보이지 않습니다.	fix	rewrites
+cx:te-masunode:12	今は本を読んでますので。	지금은 책을 읽고 있으니까요.	keep	rewrites
+cx:te-masunode:12	眼鏡をはめてますので。	안경을 끼고 있으니까요.	keep	rewrites
+cx:te-masunode:12	ここで待ってますので。	여기서 기다리고 있으니까요.	keep	rewrites
+cx:te-masunode:12	広く利用されてますので、安心です。	넓게 이용되고 있기 때문에, 안심입니다.	keep	rewrites
+cx:te-masunode:12	いつもお世話になってますので。	언제나 신세를 지고 있으니까요.	keep	rewrites
+cx:te-masunode:12	雨がずっと続いてますので。	비가 계속 계속되고 있으니까요.	keep	rewrites
+cx:te-masunode:12	最近は人が増えてますので。	최근에는 사람이 늘어나고 있으니까요.	keep	rewrites
+cx:te-masunode:12	友達が来てるので、また明日にします。	친구가 오고 있기 때문에, 또 내일로 합니다.	keep	rewrites

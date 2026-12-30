@@ -306,6 +306,8 @@ aux.stem-only	たい
 //= verb.come-to	Starts of Japanese verbs of coming to oneself (気づく, 気がつく, 我に返る) whose と before where one was found is -니 (気づくと目の前に彼女がいた 눈치채니; spec GRM-40).
 //= noun.parent-side	A parent, a spouse or a son: on a line that names one, 娘 is a daughter, 딸 (父が好きな娘; spec LEX-8341).
 //= verb.come-upon	Starts of Japanese words of a start of surprise or of running into something (驚く, ぎょっと, ぶち当たる, 出くわす, 触れる) that, ending a past sentence after a と, tell what one came upon, -니 (ページをめくると、ぎょっとした 넘기니, 階段を下りきると、扉にぶち当たった 내려가니; spec GRM-40).
+//= ko-verb.result-state	Korean verbs of going, coming, opening, breaking and other changes, whose 어 있다 is the state the change left (도착해 있다, 피어 있다); a verb of an act takes only 고 있다 (읽고 있다).
+//= ko-verb.going-on	Korean verbs in 지다 and 되다 that say an act that goes on, 고 있다 (만지고 있다, 계속되고 있다), where the others are changes that leave a state (꺼져 있다, 연결되어 있다).
 //= ko-verb.move-toward	Korean verbs of moving toward a place, matched at the end of the lemma (걷다, 달리다, 나아가다, 떠나다): a 目指して of a place before one is 향해 (頂上を目指して歩く 정상을 향해 걷는다).
 //= ko-verb.answer-move	Korean verbs of a body or a person moving in answer (튀다, 움찔하다, 돌아오다, 달려가다), whose subject after a と answers the act, -자 (触れると、お尻が跳ねた 닿자; spec GRM-40).
 //= ko-verb.found	Ends of Korean verbs of finding, seeing, hearing and being surprised at what was found that, ending a past sentence after a と, tell what was found, so the と is -니 (近づくと、目に入った 가까워지니 눈에 들어왔다; spec GRM-40).
@@ -551,6 +553,7 @@ aux.stem-only	たい
 //= noun.realm-country	The modern countries of noun.realm-name, which noun.realm-province-compound does not split (日本国人).
 //= noun.realm-name	Names of countries and old provinces that are written with 国 (日本国, 越中国, 美濃国).
 //= noun.realm-province-compound	Nouns in 国 that take the 国 of an old province name before them, not of a modern country (出羽国人 데와 고쿠진).
+//= noun.ongoing-sareru	Verbal nouns whose されている is an act that goes on or is done again and again, 되고 있다 (予想されている 예상되고 있다, 利用されている 이용되고 있다), not a state it left (noun.result-sareru).
 //= noun.result-sareru	Verbal nouns whose されている is a state (舗装されている).
 //= noun.return-here	Ends of the nouns of here, of a ship's home port and of one's right mind (正気): 戻る to them, or in a sentence that names here after it, comes back, 돌아오다 after (으)로 (こっちに戻る 여기로 돌아오다, 母港に戻る 모항으로 돌아오다, 正気に戻る 제정신으로 돌아오다, 車に戻ったんだ、ここも 차로 돌아왔어).
 //= noun.other-giver	Person nouns beyond noun.role (あの人, 誰か, お母さん, あいつ): a が, は or も after one of them before an offer of あげる names another giver (あの人が作ってあげる！ 그 사람이 만들어 준다!).
@@ -4562,6 +4565,269 @@ verb.come-upon	出会
 verb.come-upon	出逢
 verb.come-upon	鉢合わせ
 verb.come-upon	触れ
+ko-verb.result-state	가다
+ko-verb.result-state	나가다
+ko-verb.result-state	들어가다
+ko-verb.result-state	돌아가다
+ko-verb.result-state	되돌아가다
+ko-verb.result-state	내려가다
+ko-verb.result-state	올라가다
+ko-verb.result-state	끌려가다
+ko-verb.result-state	날아가다
+ko-verb.result-state	지나가다
+ko-verb.result-state	도망가다
+ko-verb.result-state	뛰어나가다
+ko-verb.result-state	넘어가다
+ko-verb.result-state	빗나가다
+ko-verb.result-state	떠나가다
+ko-verb.result-state	오다
+ko-verb.result-state	나오다
+ko-verb.result-state	들어오다
+ko-verb.result-state	돌아오다
+ko-verb.result-state	되돌아오다
+ko-verb.result-state	내려오다
+ko-verb.result-state	올라오다
+ko-verb.result-state	달려오다
+ko-verb.result-state	걸어오다
+ko-verb.result-state	날아오다
+ko-verb.result-state	삐져나오다
+ko-verb.result-state	찾아오다
+ko-verb.result-state	걸려오다
+ko-verb.result-state	떠나다
+ko-verb.result-state	벗어나다
+ko-verb.result-state	어긋나다
+ko-verb.result-state	고장나다
+ko-verb.result-state	일어나다
+ko-verb.result-state	나타나다
+ko-verb.result-state	드러나다
+ko-verb.result-state	태어나다
+ko-verb.result-state	깨어나다
+ko-verb.result-state	물러나다
+ko-verb.result-state	도착하다
+ko-verb.result-state	도달하다
+ko-verb.result-state	달하다
+ko-verb.result-state	이르다
+ko-verb.result-state	다다르다
+ko-verb.result-state	닿다
+ko-verb.result-state	열리다
+ko-verb.result-state	걸리다
+ko-verb.result-state	풀리다
+ko-verb.result-state	깔리다
+ko-verb.result-state	매달리다
+ko-verb.result-state	뒤틀리다
+ko-verb.result-state	잘리다
+ko-verb.result-state	엎드리다
+ko-verb.result-state	굶주리다
+ko-verb.result-state	질리다
+ko-verb.result-state	실리다
+ko-verb.result-state	물리다
+ko-verb.result-state	모이다
+ko-verb.result-state	쌓이다
+ko-verb.result-state	섞이다
+ko-verb.result-state	뒤섞이다
+ko-verb.result-state	패이다
+ko-verb.result-state	덮이다
+ko-verb.result-state	휩싸이다
+ko-verb.result-state	얽매이다
+ko-verb.result-state	잡히다
+ko-verb.result-state	찍히다
+ko-verb.result-state	막히다
+ko-verb.result-state	얽히다
+ko-verb.result-state	틀어박히다
+ko-verb.result-state	붙잡히다
+ko-verb.result-state	사로잡히다
+ko-verb.result-state	뒤집히다
+ko-verb.result-state	닫히다
+ko-verb.result-state	갇히다
+ko-verb.result-state	묻히다
+ko-verb.result-state	파묻히다
+ko-verb.result-state	뽑히다
+ko-verb.result-state	박히다
+ko-verb.result-state	잠기다
+ko-verb.result-state	끊기다
+ko-verb.result-state	찢기다
+ko-verb.result-state	안기다
+ko-verb.result-state	감기다
+ko-verb.result-state	피다
+ko-verb.result-state	뜨다
+ko-verb.result-state	서다
+ko-verb.result-state	줄서다
+ko-verb.result-state	앉다
+ko-verb.result-state	주저앉다
+ko-verb.result-state	눌러앉다
+ko-verb.result-state	나앉다
+ko-verb.result-state	둘러앉다
+ko-verb.result-state	가라앉다
+ko-verb.result-state	눕다
+ko-verb.result-state	남다
+ko-verb.result-state	살아남다
+ko-verb.result-state	숨다
+ko-verb.result-state	붙다
+ko-verb.result-state	달라붙다
+ko-verb.result-state	얼어붙다
+ko-verb.result-state	젖다
+ko-verb.result-state	녹다
+ko-verb.result-state	식다
+ko-verb.result-state	얼다
+ko-verb.result-state	마르다
+ko-verb.result-state	목마르다
+ko-verb.result-state	솟다
+ko-verb.result-state	늙다
+ko-verb.result-state	썩다
+ko-verb.result-state	녹슬다
+ko-verb.result-state	닳다
+ko-verb.result-state	닮다
+ko-verb.result-state	휘다
+ko-verb.result-state	비다
+ko-verb.result-state	낫다
+ko-verb.result-state	익다
+ko-verb.result-state	죽다
+ko-verb.result-state	들뜨다
+ko-verb.result-state	지치다
+ko-verb.result-state	삐치다
+ko-verb.result-state	다치다
+ko-verb.result-state	그치다
+ko-verb.result-state	겹치다
+ko-verb.result-state	미치다
+ko-verb.result-state	바뀌다
+ko-verb.result-state	나뉘다
+ko-verb.result-state	야위다
+ko-verb.result-state	변하다
+ko-verb.result-state	밀집하다
+ko-verb.result-state	만취하다
+ko-verb.result-state	습기차다
+ko-verb.result-state	튀다
+ko-verb.result-state	부풀다
+ko-verb.result-state	끝나다
+ko-verb.result-state	스며들다
+ko-verb.result-state	물들다
+ko-verb.result-state	잠들다
+ko-verb.result-state	병들다
+ko-verb.result-state	배어들다
+ko-verb.result-state	줄을 서다
+ko-verb.result-state	길거리에 나앉다
+ko-verb.result-state	마운트를 잡히다
+ko-verb.result-state	멱살을 잡히다
+ko-verb.result-state	무대에 서다
+ko-verb.result-state	(으)로 변하다
+ko-verb.result-state	겹겹이 쌓이다
+ko-verb.result-state	여행을 떠나다
+ko-verb.result-state	시험에 붙다
+ko-verb.result-state	의식이 돌아오다
+ko-verb.result-state	기억이 끊기다
+ko-verb.result-state	충동에 사로잡히다
+ko-verb.result-state	다 나가다
+ko-verb.result-state	우두커니 서다
+ko-verb.result-state	눈이 뒤집히다
+ko-verb.result-state	목이 마르다
+ko-verb.result-state	사방으로 튀다
+ko-verb.result-state	기가 죽다
+ko-verb.result-state	풀이 죽다
+ko-verb.result-state	생각에 잠기다
+ko-verb.result-state	꽃이 피다
+ko-verb.result-state	한창 피다
+ko-verb.result-state	사로 잡히다
+ko-verb.result-state	가로막고 서다
+ko-verb.result-state	마음이 사로잡히다
+ko-verb.result-state	식탁에 둘러앉다
+ko-verb.result-state	우뚝 솟다
+ko-verb.result-state	에 이르다
+ko-verb.result-state	에는 이르다
+ko-verb.result-state	에 들어가다
+ko-verb.result-state	공중에 뜨다
+ko-verb.result-state	허리를 다치다
+ko-verb.result-state	에 달하다
+ko-verb.result-state	최고조에 달하다
+ko-verb.result-state	극에 달하다
+ko-verb.result-state	수수께끼에 쌓이다
+ko-verb.result-state	눌러 앉다
+ko-verb.result-state	웅크리고 앉다
+ko-verb.result-state	무릎을 끌어안고 앉다
+ko-verb.result-state	에 얽매이다
+ko-verb.result-state	에 갇히다
+ko-verb.result-state	간신히 도착하다
+ko-verb.result-state	겨우 도착하다
+ko-verb.result-state	에 그치다
+ko-verb.result-state	기합이 들어가다
+ko-verb.result-state	움푹 들어가다
+ko-verb.result-state	주름이 잡히다
+ko-verb.result-state	집을 나가다
+ko-verb.result-state	에서 내려오다
+ko-verb.result-state	팔리지 않고 남다
+ko-verb.result-state	상궤를 벗어나다
+ko-verb.result-state	본모습이 드러나다
+ko-verb.result-state	떠밀려 오다
+ko-verb.result-state	튀어 나오다
+ko-verb.result-state	뚫고 나오다
+ko-verb.result-state	마중 나오다
+ko-verb.result-state	놀러 오다
+ko-verb.result-state	사러 오다
+ko-verb.result-state	먹으러 오다
+ko-verb.result-state	보러 오다
+ko-verb.result-state	상처가 나다
+ko-verb.result-state	구멍이 나다
+ko-verb.result-state	고장 나다
+ko-verb.result-state	파탄 나다
+ko-verb.result-state	감기에 걸리다
+ko-verb.result-state	사진에 찍히다
+ko-verb.result-state	신문에 실리다
+ko-verb.result-state	원래대로 돌아가다
+ko-verb.result-state	문 열리다
+ko-verb.result-state	시간이 겹치다
+ko-verb.result-state	문이 열리다
+ko-verb.result-state	놀러 가다
+ko-verb.result-state	사러 가다
+ko-verb.result-state	먹으러 가다
+ko-verb.result-state	보러 가다
+ko-verb.result-state	마중 가다
+ko-verb.result-state	연락이 들어오다
+ko-verb.result-state	전화가 오다
+ko-verb.result-state	오르다
+ko-verb.going-on	가지다
+ko-verb.going-on	만지다
+ko-verb.going-on	어루만지다
+ko-verb.going-on	던지다
+ko-verb.going-on	내던지다
+ko-verb.going-on	짊어지다
+ko-verb.going-on	뒤지다
+ko-verb.going-on	지다
+ko-verb.going-on	빚지다
+ko-verb.going-on	다지다
+ko-verb.going-on	건지다
+ko-verb.going-on	따지다
+ko-verb.going-on	미끄러지다
+ko-verb.going-on	쏟아지다
+ko-verb.going-on	내리쏟아지다
+ko-verb.going-on	말해지다
+ko-verb.going-on	행해지다
+ko-verb.going-on	여겨지다
+ko-verb.going-on	노려지다
+ko-verb.going-on	다루어지다
+ko-verb.going-on	계속되다
+ko-verb.going-on	지속되다
+ko-verb.going-on	반복되다
+ko-verb.going-on	진행되다
+ko-verb.going-on	생각되다
+ko-verb.going-on	사용되다
+ko-verb.going-on	노래되다
+ko-verb.going-on	의심되다
+ko-verb.going-on	주장되다
+ko-verb.going-on	고민되다
+ko-verb.going-on	조종되다
+ko-verb.going-on	영위되다
+ko-verb.going-on	선호되다
+ko-verb.going-on	취급되다
+ko-verb.going-on	문제가 되다
+ko-verb.going-on	화제가 되다
+ko-verb.going-on	신세를 지다
+ko-verb.going-on	책임을 지다
+ko-verb.going-on	의무를 지다
+ko-verb.going-on	빚을 지다
+ko-verb.going-on	말하다
+ko-verb.going-on	노리다
+ko-verb.going-on	기다리다
+ko-verb.going-on	싸우다
+ko-verb.going-on	즐기다
 ko-verb.move-toward	걷다
 ko-verb.move-toward	달리다
 ko-verb.move-toward	뛰다
@@ -6843,6 +7109,48 @@ noun.realm-name	薩摩
 noun.realm-name	壱岐
 noun.realm-name	対馬
 
+noun.ongoing-sareru	注目
+noun.ongoing-sareru	予想
+noun.ongoing-sareru	指摘
+noun.ongoing-sareru	検討
+noun.ongoing-sareru	販売
+noun.ongoing-sareru	発表
+noun.ongoing-sareru	開催
+noun.ongoing-sareru	報告
+noun.ongoing-sareru	期待
+noun.ongoing-sareru	目撃
+noun.ongoing-sareru	利用
+noun.ongoing-sareru	懸念
+noun.ongoing-sareru	議論
+noun.ongoing-sareru	評価
+noun.ongoing-sareru	要求
+noun.ongoing-sareru	問題視
+noun.ongoing-sareru	報道
+noun.ongoing-sareru	想定
+noun.ongoing-sareru	紹介
+noun.ongoing-sareru	使用
+noun.ongoing-sareru	栽培
+noun.ongoing-sareru	活用
+noun.ongoing-sareru	輸出
+noun.ongoing-sareru	提供
+noun.ongoing-sareru	研究
+noun.ongoing-sareru	心配
+noun.ongoing-sareru	批判
+noun.ongoing-sareru	開発
+noun.ongoing-sareru	放送
+noun.ongoing-sareru	観測
+noun.ongoing-sareru	支持
+noun.ongoing-sareru	養殖
+noun.ongoing-sareru	生産
+noun.ongoing-sareru	喚起
+noun.ongoing-sareru	注意喚起
+noun.ongoing-sareru	説明
+noun.ongoing-sareru	警戒
+noun.ongoing-sareru	推奨
+noun.ongoing-sareru	尊敬
+noun.ongoing-sareru	歓迎
+noun.ongoing-sareru	重宝
+noun.ongoing-sareru	愛用
 noun.result-sareru	舗装
 noun.result-sareru	設置
 noun.result-sareru	固定
