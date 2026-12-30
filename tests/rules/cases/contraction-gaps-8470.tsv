@@ -1,4 +1,4 @@
-# 규칙: LEX-8470
+# 규칙: LEX-8470, LEX-5076
 rule	input	expected	kind	layer
 sound:contracted-iku	「あ、商店街に寄ってくんだ？」	lacks:군	fix	sound
 sound:contracted-iku	「あ、俺は本を探してくんで、もう少しいるわ」	has:찾아 가기 때문에	fix	sound
@@ -86,3 +86,47 @@ normalize:kansai-nen	そうやねんな。	has:그렇구나	keep	normalize
 normalize:contracted-teru	惜しんでんだろ？	has:아끼는	keep	normalize
 normalize:contracted-teru	食べちゃってんなら仕方ない。	has:먹어버렸	keep	normalize
 normalize:quote-tten	入ってんなら出ろ。	has:들어가 있다면	fix	normalize
+normalize:slurred-spelling	もう行かんといけんの？	이제 가야 하는 거야?	fix	normalize
+normalize:slurred-spelling	部屋を掃除せんといけんの？	방을 청소하지 않으면 안 되는 거야?	fix	normalize
+normalize:slurred-spelling	もう起きんといけんの？	이제 일어나야 하는 거야?	fix	normalize
+normalize:slurred-spelling	明日も働かんといけんの？	내일도 일해야 하는 거야?	fix	normalize
+normalize:slurred-spelling	早く寝んといけんのよ。	빨리 잠을 자지 않으면 안 돼.	keep	normalize
+normalize:slurred-spelling	ちゃんと言わんといけんのだ。	제대로 말해야 하는 것이다.	keep	normalize
+normalize:slurred-spelling	歩かんといけんのに	걸어야 하는데	keep	normalize
+normalize:slurred-spelling	薬を飲まんといけんので	약을 먹어야 하기 때문에	keep	normalize
+normalize:slurred-spelling	俺が行かなきゃいけんの？	내가 가야 하는 거야?	keep	normalize
+normalize:slurred-spelling	片付けんといけんのじゃ。	정리해야 하는 게야.	keep	normalize
+normalize:slurred-spelling	入れんのか。	넣지 않는가.	keep	normalize
+normalize:slurred-spelling	もう行けんの？	이제 갈 수 있는 거야?	keep	normalize
+normalize:slurred-spelling	いけんなあ。	lacks:갈 수	keep	normalize
+normalize:slurred-spelling	いけん、忘れてた。	안 된다, 잊었다.	keep	normalize
+normalize:slurred-spelling	嘘つけねえよ。	거짓말 할 수 없어.	fix	normalize
+normalize:slurred-spelling	そんな嘘はつけねえ。	has:지 않는다	fix	normalize
+normalize:slurred-spelling	俺は嘘なんかつけねぇ。	has:지 않는다	keep	normalize
+normalize:slurred-spelling	ごまかしはつけねーな。	has:지 않네	fix	normalize
+normalize:slurred-spelling	見分けがつけねえ。	has:없다	fix	normalize
+normalize:slurred-spelling	火をつけねえと寒い。	불붙이지 않으면 춥다.	keep	normalize
+normalize:slurred-spelling	嘘つけ！	거짓말하지 마!	keep	normalize
+normalize:slurred-spelling	気をつけねえと危ない。	조심하지 않으면 위험하다.	keep	normalize
+sound:contracted-oru	店の売り上げとかな。	가게의 매출이라든지.	fix	sound
+sound:contracted-oru	お菓子の差し入れとかな。	과자 간식이라든지.	fix	sound
+sound:contracted-oru	朝の受け付けとかな。	아침 접수라든지.	fix	sound
+sound:contracted-oru	家の片付けとかな。	집의 정리라든지.	fix	sound
+sound:contracted-oru	子どもの送り迎えとかな。	아이의 송영이라든지.	fix	sound
+sound:contracted-oru	店の飾り付けとかな。	has:라든지	fix	sound
+sound:contracted-oru	庭の手入れとかな。	뜰의 손질이라든지.	keep	sound
+sound:contracted-oru	荷物の受け取りとかさ。	짐 수취라든지.	keep	sound
+sound:contracted-oru	お茶を入れとかな。	차를 넣어 두는 거야.	keep	sound
+sound:contracted-oru	先に言うとかな。	먼저 말한다든가.	keep	sound
+sound:contracted-oru	ちゃんと見とかな。	제대로 봐 두는 거야.	keep	sound
+sound:contracted-oru	鍵を閉めとかな。	열쇠를 잠가 두는 거야.	keep	sound
+constraint:to-before-kana	夏の打ち上げとかな。	has:라든지	fix	lookup
+constraint:to-before-kana	冬の備えとかな。	겨울의 준비라든지.	fix	lookup
+constraint:to-before-kana	機械の組み立てとかな。	기계 조립이라든지.	fix	lookup
+constraint:to-before-kana	うちの取り決めとかな。	우리 결정이라든지.	fix	lookup
+constraint:to-before-kana	問題をとかなきゃ。	문제를 풀어야 한다.	keep	lookup
+constraint:to-before-kana	謎をとかなければ。	수수께끼를 풀어야 한다.	keep	lookup
+constraint:to-before-kana	髪をとかないとな。	머리카락을 풀어야지.	keep	lookup
+constraint:to-before-kana	友達とかな。	친구라든지.	keep	lookup
+constraint:to-before-kana	お茶とかなら好きだ。	has:차라든지	keep	lookup
+constraint:to-before-kana	水とかない？	물이라든지 없어?	keep	lookup

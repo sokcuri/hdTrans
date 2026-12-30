@@ -38,3 +38,30 @@ normalize:contracted-negative	信じられると思う。	has:믿을 수 있다�
 cx:double-negative:10	この私にできないことはありません！	has:없습니다	keep	rewrites
 cx:double-negative:10	私にできないことはないです。	has:없습니다	keep	rewrites
 cx:way-denied:10	避けようもありません。	has:피할 수도 없습니다	fix	rewrites
+constraint:nise-before-zaru	大会は中止にせざるを得ない。	대회는 중지로 하지 않을 수 없다.	fix	lookup
+constraint:nise-before-zaru	予定を白紙にせざるを得なかった。	예정을 백지로 하지 않을 수 없었다.	fix	lookup
+constraint:nise-before-zaru	休みにせざるをえません。	휴일로 하지 않을 수 없습니다.	fix	lookup
+constraint:nise-before-zaru	にせの手紙が届いた。	가짜 편지가 도착했다.	keep	lookup
+constraint:nise-before-zaru	にせものだ。	가짜다.	keep	lookup
+constraint:motazaru-before-o-e	疑問を持たざるを得ない。	의문을 가지지 않을 수 없다.	keep	lookup
+constraint:motazaru-before-o-e	不安を持たざるを得なかった。	불안을 가지지 않을 수 없었다.	keep	lookup
+constraint:motazaru-before-o-e	関心を持たざるを得ません。	관심을 가지지 않을 수 없습니다.	keep	lookup
+constraint:motazaru-before-o-e	期待を持たざるを得ないだろう。	기대를 가지지 않을 수 없을 것이다.	fix	lookup
+constraint:motazaru-before-o-e	持たざる者の気持ちだ。	가지지 못한 사람의 마음이다.	keep	lookup
+lookup:zaru-o-e	計画を変更せざるを得ません。	계획을 변경하지 않을 수 없습니다.	keep	lookup
+lookup:zaru-o-e	参加を見送らざるを得ませんでした。	참가를 보류하지 않을 수 없었습니다.	keep	lookup
+lookup:zaru-o-e	延期せざるを得ませんね。	연기하지 않을 수 없어요.	fix	lookup
+lookup:zaru-o-e	やらざるを得ないだろう。	하지 않을 수 없을 것이다.	fix	lookup
+lookup:zaru-o-e	やらざるを得なかった。	하지 않을 수 없었다.	keep	lookup
+lookup:zaru-o-e	やらざるを得ないので、	하지 않을 수 없기 때문에,	fix	lookup
+lookup:zaru-o-e	中止せざるを得ませんでした。	중지하지 않을 수 없었습니다.	fix	lookup
+lookup:zaru-o-e	そうせざるを得ない。	그렇게 하지 않을 수 없다.	keep	lookup
+lookup:zaru-o-e	認めざるを得ない。	인정하지 않을 수 없다.	keep	lookup
+cx:ni-after-adverb:60	会議を明日にせざるを得ない。	회의를 내일로 하지 않을 수 없다.	fix	rewrites
+cx:ni-after-adverb:60	担当を彼にせざるを得ない。	담당을 그로 하지 않을 수 없다.	fix	rewrites
+cx:ni-after-adverb:60	入場を無料にせざるを得なかった。	입장을 무료로 하지 않을 수 없었다.	fix	rewrites
+cx:ni-after-adverb:60	彼を代表にせざるをえません。	그를 대표로 하지 않을 수 없습니다.	fix	rewrites
+cx:ni-after-adverb:60	夏に参加せざるを得ない。	여름에 참가하지 않을 수 없다.	keep	rewrites
+cx:ni-after-adverb:60	彼に連絡せざるを得ない。	그에게 연락하지 않을 수 없다.	keep	rewrites
+cx:ni-after-adverb:60	音を静かにせざるを得ない。	소리를 조용하게 하지 않을 수 없다.	keep	rewrites
+cx:ni-after-adverb:60	一緒にせざるを得ない。	함께 하지 않을 수 없다.	keep	rewrites
