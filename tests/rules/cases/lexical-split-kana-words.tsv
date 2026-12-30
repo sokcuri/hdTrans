@@ -11,7 +11,7 @@ dict:function-nouns:67	剣を何本も用意した。	검을 몇 개나 준비�
 lookup:cut-deshou	アイリスがしたことなんて可愛いものでしょ。	아이리스가 한 것은 귀여운 것이지.	fix	lookup
 lookup:cut-deshou	安いものでしょう？	싼 것이죠?	fix	lookup
 lookup:cut-deshou	忙しいもので、すみません。	바쁜 것으로, 죄송합니다.	keep	lookup
-lookup:cut-deshou	嫌なんでしょ？	싫은 이지?	keep	lookup
+lookup:cut-deshou	嫌なんでしょ？	싫은 거죠?	keep	lookup
 dict:function-nouns:10	それまで微睡みの中にいたのが、	그때까지 선잠 안에 있었던 것이,	fix	defaults
 dict:function-nouns:12	はい。いっちばん美味しいチョコ、あげるね♪	네. 제일 맛있는 초콜릿, 줄게♪	fix	defaults
 dict:function-nouns:17	隠しボス以外なら一撃で倒せる。	숨겨진 보스 이외라면 일격으로 쓰러뜨릴 수 있다.	fix	defaults

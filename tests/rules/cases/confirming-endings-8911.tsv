@@ -1,0 +1,27 @@
+# 규칙: LEX-8911
+rule	input	expected	kind	layer
+dict:w:48160	「あの子のこと、好きなんでしょ」	has:좋아하는 거지	fix	lookup
+dict:w:48160	回復のために必要なんでしょ？	has:필요한 거죠	fix	lookup
+dict:w:48160	でも あなた嫌なんでしょ？	has:싫은 거죠	fix	lookup
+dict:w:48160	そうなんでしょ？	그런 거죠?	fix	lookup
+cx:novel-fixes-3:48	これしか載せちゃダメなんでしょ。	has:안 되는 거죠	fix	rewrites
+cx:novel-fixes-3:48	だめなんでしょ？	안 되는 거죠?	fix	rewrites
+dict:w:48161	泣くほど つらかったんでしょ？	has:괴로웠던 거죠	fix	lookup
+dict:w:48161	合唱部に入りたかったんでしょ？	has:들어가고 싶었던 거죠	fix	lookup
+dict:w:48161	無実の人を放っておけなかったんでしょ？	has:둘 수 없었던 거죠	fix	lookup
+dict:w:48161	欲しい情報じゃなかったんでしょ？	has:정보가 아니었던 거죠	fix	lookup
+dict:w:48162	これって、どこに返すんでしたっけ？	has:돌려주는 거였죠	fix	lookup
+dict:w:48162	合わせて何になるんでしたっけ？	has:되는 거였죠	fix	lookup
+dict:jisjk:90725	資料を、持ってきてくれるんでしたっけ？	has:가져와 주는 거였죠	fix	local
+dict:w:48163	一日に何杯食べたんでしたっけ？	has:먹었던가요	fix	lookup
+dict:w:48163	ああ1人 片づけたんでしたっけ？	has:정리했던가요	fix	lookup
+dict:w:48164	何が好きなんでしたっけ？	has:좋아하는 거였죠	fix	lookup
+dict:w:48165	どこが痛かったんでしたっけ？	has:아팠던가요	fix	lookup
+dict:w:48160	学生なんでしょ？	has:학생	keep	lookup
+dict:w:48160	明日行くんでしょ？	has:가는 거	keep	lookup
+dict:w:48161	もう行ったんでしょ？	has:간 거	keep	lookup
+dict:w:48162	どこに行くんだっけ？	has:가는 거였	keep	lookup
+dict:jisjk:90725	手伝ってくれるの？	도와 줄래?	keep	local
+dict:w:48162	彼は学生でしたっけ？	has:학생	keep	lookup
+cx:novel-fixes-3:48	それじゃダメなんだ。	has:안 	keep	rewrites
+cx:novel-fixes-3:48	だめでしょ？	has:안 	keep	rewrites

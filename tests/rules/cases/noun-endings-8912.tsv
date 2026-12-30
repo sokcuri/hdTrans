@@ -1,0 +1,16 @@
+# 규칙: LEX-8912
+rule	input	expected	kind	layer
+dict:w:48166	しゃべって こたえるのだけが とくい…？	has:대답하는 것만이	fix	lookup
+dict:w:48167	人から聞いたのだけが頼りだ。	has:들은 것만이	fix	lookup
+dict:w:48168	おやつを盗むのだけはほんとにやめろ。	has:훔치는 것만은	fix	lookup
+dict:w:48169	テーマ合わせたのだけはいまだに許さない。	has:맞춘 것만은	fix	lookup
+dict:w:48170	ただ不安だけが今ここにあるって思った	has:불안만이	fix	lookup
+dict:w:48171	言うてない！本人やなんて！	has:본인이라니	fix	lookup
+dict:w:48172	仲間入りできるやなんて…	has:할 수 있다니	fix	lookup
+dict:w:48174	あいつにもいいところがある。	has:에게도 좋은	fix	lookup
+dict:w:48170	君だけが頼りだ。	has:너만이	keep	lookup
+dict:w:48169	歩いたのだけは覚えている。	has:걸은 것만은	keep	lookup
+dict:w:48168	それだけはやめろ。	has:그것만은	keep	lookup
+dict:w:48174	どこにもいない。	has:어디에도 없	keep	lookup
+dict:w:48174	私にもいい考えがある。	has:나에게도 좋은	fix	lookup
+dict:w:48171	嘘なんて言わない。	lacks:라니	keep	lookup

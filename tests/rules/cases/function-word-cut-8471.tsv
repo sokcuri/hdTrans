@@ -51,3 +51,82 @@ constraint:de-before-nanda	誰もでなんだ。	has:나오지 않았다	keep	lo
 dict:jisjk:264174	できないと言うなら考えがある。	has:말한다면 생각이	fix	local
 dict:jisjk:264174	彼が言う考えはいい。	has:말하는 생각	keep	local
 constraint:function-word-cut	どんなとこのまま	has:어떤 곳	keep	lookup
+constraint:function-word-cut	整理券配ってるとこ見てくる。	has:나눠주고 있는 곳	fix	lookup
+constraint:function-word-cut	どっか行きたいとこはある？	has:가고 싶은 곳은 있	fix	lookup
+constraint:function-word-cut	高いとこが怖いなら この役は できっこない。	has:높은 곳이 무서	fix	lookup
+constraint:function-word-cut	痛いとこは どこだ？	has:아픈 곳은	fix	lookup
+constraint:function-word-cut	全然 今 面白いとこ なかったけどね。	has:재미있는 곳 없	fix	lookup
+constraint:function-word-cut	お父さんのすごいとこっていうのは。	has:대단한 곳이라는	fix	lookup
+constraint:function-word-cut	言いやすいとこ言うなって。	has:말하기 쉬운 곳	fix	lookup
+constraint:function-word-cut	曲がっちゃいけないとこまで…。	has:안 되는 곳까지	fix	lookup
+constraint:function-word-cut	責任はどこにあるのかというところ自体は、非常に興味深い	has:있는가 하는 곳	fix	lookup
+constraint:function-word-cut	心を満たしてくださるところです。	has:채워 주시는 곳	fix	lookup
+constraint:function-word-cut	元々のこの入り口だったところには	has:입구였던 곳	fix	lookup
+constraint:function-word-cut	細かく見ていくとこういうことが分かります。	has:봐 가면 이런	fix	lookup
+constraint:function-word-cut	悪いことをするとこういう厄介な目に遭う。	has:하면 이런	fix	lookup
+constraint:function-word-cut	どうしてもっと早く止めなかった。	has:왜 좀 더 빨리	fix	lookup
+constraint:function-word-cut	スポンサーじゃなくてもっと違うお金の取り方	has:좀 더 다른	fix	lookup
+constraint:function-word-cut	俺が感じているよりももっと大ダメージだったんだろうな。	has:것보다도 좀 더	fix	lookup
+constraint:function-word-cut	どう思っているかなんて、ある程度把握しているはずだ。	has:생각할까는	fix	lookup
+constraint:function-word-cut	まだメドが立ってないなんて どうしてなの？	has:서지 않다니	fix	lookup
+constraint:function-word-cut	カフェかなにかの人になるのがいい。	has:카페나 뭔가의	fix	lookup
+constraint:function-word-cut	銀紙に包まれたなにかを差し出した。	has:싸인 뭔가를	fix	lookup
+constraint:function-word-cut	私程度には思い至らないなにか深いわけがある。	has:뭔가 깊은	fix	lookup
+constraint:function-word-cut	当然なんとかできるはずもなく	has:당연히 어떻게든	fix	lookup
+constraint:function-word-cut	ちょっとあどけない感じのかわいい娘	has:느낌의 귀여운	fix	lookup
+constraint:function-word-cut	すっごいかわいい！	has:엄청 귀여	fix	lookup
+constraint:function-word-cut	あんな おとなしいかわいかった子たちが	has:귀여웠던 아이들	fix	lookup
+constraint:function-word-cut	甘酸っぱいかわいらしい振り付け	has:사랑스러운 안무	fix	lookup
+constraint:function-word-cut	お二人がいろんな意味で	has:두 사람이 여러 가지	fix	lookup
+constraint:function-word-cut	自由に温泉を楽しめるぜいたくなスタイル	has:즐길 수 있는 사치스러운	fix	lookup
+constraint:function-word-cut	そのせいで起きたものすごいひどい話	has:일어난 엄청	fix	lookup
+constraint:function-word-cut	チキンも大きいのですごい食べ応えがあります。	has:크기 때문에	fix	lookup
+constraint:function-word-cut	イルミネーションみたいですごかったですね。	has:대단했	fix	lookup
+constraint:function-word-cut	開いちゃってるから、飲まないともったいないし	has:마시지 않으면 아깝	fix	lookup
+constraint:function-word-cut	比べものにならないとんでもないことをしでかしている。	has:터무니 없는 것	fix	lookup
+constraint:function-word-cut	やっぱ、並ぶとかっこいいわ。	has:늘어서면 근사	fix	lookup
+constraint:function-word-cut	意識とかもみんな違うから、	has:모두 다르	fix	lookup
+constraint:function-word-cut	疑いできのう逮捕されました。	has:어제 체포	fix	lookup
+constraint:function-word-cut	まあとにかく、届けてくるわ	has:어쨌든	fix	lookup
+constraint:function-word-cut	こっちの駅ビルのほうがすごいでかいね。	has:엄청 크	fix	lookup
+constraint:function-word-cut	専用の部屋があるでかい家に住んでる	has:있는 큰 집	fix	lookup
+constraint:function-word-cut	なんかすごいでっかいのが出来てる	has:큰 것이	fix	lookup
+constraint:function-word-cut	小切手が入ったかばんを電車に置き忘れた	has:들어온 가방을	fix	lookup
+constraint:function-word-cut	４０個から５０個のみかんを	has:50개의 귤을	fix	lookup
+constraint:function-word-cut	トイレのみずを ながす	has:화장실의 물을	fix	lookup
+constraint:function-word-cut	うみのみずがひいていくと	has:바다의 물이	fix	lookup
+constraint:function-word-cut	その９割が土砂にのみ込まれたのです。	has:토사에 삼켜	fix	lookup
+constraint:function-word-cut	それでいきなり師匠にキスしたりした。	has:갑자기 스승	fix	lookup
+constraint:function-word-cut	ほらねこうして気軽に来る所なんです。	has:이렇게 부담없이	fix	lookup
+constraint:function-word-cut	どっちかというとこうしようっていうよりは	has:이렇게 하자	fix	lookup
+constraint:function-word-cut	あの〜 自信がございますぜひ ご評価いただきたい	has:꼭 평가	fix	lookup
+constraint:function-word-cut	これが狙いだとはっきり言えるようなものは	has:분명히 말할	fix	lookup
+constraint:function-word-cut	より多くの人においしいご飯を提供しようと	has:사람에게 맛있는 밥	fix	lookup
+constraint:function-word-cut	そこにおいしそうな赤いイチゴをのせてね。	has:맛있을 것 같은	fix	lookup
+constraint:function-word-cut	警戒の色がありありと浮かんでいる。	has:또렷이 떠올라	fix	lookup
+constraint:function-word-cut	この付け合わせもとても おいしそうですね。	has:무척 맛있	fix	lookup
+constraint:function-word-cut	まちをあるいていたらとつぜん ボールが	has:갑자기 공이	fix	lookup
+constraint:function-word-cut	戦場にいるわたくしを気づかって	has:있는 저를	fix	lookup
+constraint:function-word-cut	ふたりがくっついちゃえば、全部解決よね？	has:두 사람이 들러붙	fix	lookup
+constraint:function-word-cut	やり取りがあったらばっちりです。	has:완벽합니다	fix	lookup
+constraint:function-word-cut	冒険をしてたくさん物語を書くの。	has:모험을 해 많이	fix	lookup
+constraint:function-word-cut	おはながいっぱいの	has:가득한	fix	lookup
+constraint:function-word-cut	食卓には欠かせないかんきつ類だそうです。	has:감귤류	fix	lookup
+constraint:function-word-cut	危険な色気を持つとうがらし男に	has:가지는 고추	fix	lookup
+constraint:function-word-cut	友達とこっそり会う。	has:친구와 몰래	keep	lookup
+constraint:function-word-cut	組み上げるとこちらのお茶席の	has:이쪽	keep	lookup
+constraint:function-word-cut	食べ始めたとこやないの。	has:먹기 시작한 참	keep	lookup
+constraint:function-word-cut	彼女ととこやに行く。	has:이발소	keep	lookup
+constraint:function-word-cut	どんなにつらくても続ける。	has:아무리 괴로	keep	lookup
+constraint:function-word-cut	かぜひいた。	lacks:꼭	keep	lookup
+constraint:function-word-cut	自分でかいに行く。	lacks:큰	keep	lookup
+constraint:function-word-cut	壁のところどころに穴がある。	has:군데군데	keep	lookup
+constraint:function-word-cut	もっともらしい話だ。	lacks:좀 더	keep	lookup
+constraint:function-word-cut	いったいどこまで行くの。	has:도대체	keep	lookup
+constraint:function-word-cut	なにからなにまでありがとう。	lacks:뭔가	keep	lookup
+constraint:function-word-cut	すごくいいとこだよ。	has:좋은 데	keep	lookup
+constraint:function-word-cut	好きな子にいいとこ見せたいんだよな。	has:멋진 모습을 보이고	keep	lookup
+constraint:function-word-cut	いいとこ取りしたい。	has:좋은 점만 취하	keep	lookup
+constraint:function-word-cut	いいところに来たな。	has:좋은 곳에	keep	lookup
+constraint:function-word-cut	目をしっかりとこする。	has:비빈다	keep	lookup
+constraint:function-word-cut	母とこごとを言う。	has:잔소리	keep	lookup

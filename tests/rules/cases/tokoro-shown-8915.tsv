@@ -1,0 +1,19 @@
+# 규칙: LEX-8915
+rule	input	expected	kind	layer
+cx:tokoro-trait:30	ヘンなところ見られちゃったわね。	has:이상한 모습	fix	rewrites
+cx:tokoro-trait:30	ホントかっこ悪いとこ見せちゃったな。	has:보기 안 좋은 모습	fix	rewrites
+cx:tokoro-trait:30	女の子にかっこいいとこ見せたいんだよな。	has:근사한 모습	fix	rewrites
+cx:tokoro-trait:30	お互いかっこ悪いとこも見せながらやってければいい。	has:보기 안 좋은 모습도	fix	rewrites
+cx:tokoro-trait:30	無様なところを見せた。	has:보기 흉한 모습을	fix	rewrites
+cx:tokoro-trait:40	見苦しいところを見せてしまったな。	has:보기 흉한 모습을	fix	rewrites
+cx:tokoro-trait:40	みっともないところを見られてしまったな。	has:보기 흉한 모습을	fix	rewrites
+cx:tokoro-trait:40	恥ずかしいところ見せちゃったんで	has:부끄러운 모습	fix	rewrites
+cx:tokoro-trait:40	弱いところを見せるな。	has:약한 모습을	fix	rewrites
+cx:tokoro-trait:50	ここで、いいところを見せて、	has:좋은 모습을	fix	rewrites
+cx:tokoro-trait:50	いいところばかり見せようとする。	has:좋은 모습만	fix	rewrites
+cx:tokoro-trait:30	静かなところを見せて。	has:조용한 곳을	keep	rewrites
+cx:tokoro-trait:40	高いところを見せる。	has:높은 곳을	keep	rewrites
+cx:tokoro-trait:50	いいところを見つけた。	has:좋은 곳을	keep	rewrites
+cx:tokoro-trait:30	変なところに行った。	has:이상한 곳에	keep	rewrites
+cx:tokoro-trait:40	優しいところを見せる。	has:다정한 면을	keep	rewrites
+cx:tokoro-trait:30	いいとこ見せたかったの？	has:멋진 모습을	keep	rewrites

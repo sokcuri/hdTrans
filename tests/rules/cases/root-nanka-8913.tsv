@@ -1,0 +1,28 @@
+# 규칙: LEX-8913
+rule	input	expected	kind	layer
+cx:novel-fixes-3:41	心配なんかしなくていい。	has:걱정 같은 건	fix	rewrites
+cx:novel-fixes-3:41	心配なんかしてもらってもねぇ	has:걱정 같은 건	fix	rewrites
+cx:novel-fixes-3:42	ぐちぐち言ってるヒマなんかない。	has:시간 같은 건 없다	fix	rewrites
+cx:novel-fixes-3:42	泣いてる暇なんかあるか。	has:시간 같은 건 있	fix	rewrites
+cx:nante-nai:5	そんな暇なんてない。	has:시간 같은 건 없다	fix	rewrites
+cx:novel-fixes-3:43	謝る必要なんかないわ。	has:필요 같은 건 없	fix	rewrites
+cx:novel-fixes-3:43	恥じる必要なんかないのに。	has:필요 같은 건 없	fix	rewrites
+cx:novel-fixes-3:44	無理なんかしてない。	무리 같은 건 하지 않는다.	fix	rewrites
+cx:novel-fixes-3:44	無茶なんか言ってないわ	has:무리 같은 건	fix	rewrites
+cx:novel-fixes-3:44	ふたりで行く必要なんかあるか？	has:필요 같은 건 있	fix	rewrites
+cx:novel-fixes-3:46	私は、人の幸福なんて祈れない。	has:행복 같은 건 빌	fix	rewrites
+cx:novel-fixes-3:46	人の幸せなんて願ったことはなかった。	has:행복 같은 건 바	fix	rewrites
+cx:novel-fixes-3:46	もう幸運なんて残っていないから	has:행운 같은 건 남	fix	rewrites
+cx:novel-fixes-3:46	格好なんてつけなくても。	has:폼 같은 건	fix	rewrites
+cx:novel-fixes-3:49	誰がやったかなんてことはどうでもいい。	has:했는지 하는 것은	fix	rewrites
+cx:novel-fixes-3:49	正体が人間かどうかなんてことは	has:어떤가 하는 것은	fix	rewrites
+cx:novel-fixes-3:44	ユニークなんかじゃない。	has:독특한 것도 아니	keep	rewrites
+cx:novel-fixes-3:44	お金なんかいらない。	has:돈	keep	rewrites
+cx:novel-fixes-3:43	必要なんてない。	필요 같은 건 없다.	keep	rewrites
+cx:novel-fixes-3:46	そんなに好きだなんて知らなかった。	has:좋아	keep	rewrites
+cx:novel-fixes-3:46	幸せなんて言葉は嫌いだ。	has:행복	keep	rewrites
+cx:novel-fixes-3:49	何を考えているのかなんてわからない。	has:생각하고 있는지는	keep	rewrites
+cx:nante-nai:5	今は暇だ。	has:한가	keep	rewrites
+cx:novel-fixes-3:41	心配なのか。	has:걱정	keep	rewrites
+cx:novel-fixes-3:42	暇なのか？	has:한가	keep	rewrites
+cx:novel-fixes-3:42	暇な時に来て。	has:한가한 때	keep	rewrites
