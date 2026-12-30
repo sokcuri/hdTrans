@@ -47,3 +47,21 @@ cx:lc2a-teiru-tokoro:70	危うく忘れるところだったのに。	!rule:cx:l
 cx:lc2a-teiru-tokoro:70	絶頂へといけるところだったのに。	!rule:cx:lc2a-teiru-tokoro:70	keep	rewrites
 cx:lc2a-teiru-tokoro:40	手に入れることができるところだったのに。	!rule:cx:lc2a-teiru-tokoro:40	keep	rewrites
 cx:lc2a-teiru-tokoro:10	ちょうど藤田がやってくるところだった。	!rule:cx:lc2a-teiru-tokoro:10	keep	rewrites
+cx:lc2a-teiru-tokoro:5	あと一歩というところだった。	has:한 걸음이라는 곳이었다.	fix	rewrites
+cx:lc2a-teiru-tokoro:5	これからどうするかというところだった。	has:하는 곳이었다.	fix	rewrites
+cx:lc2a-teiru-tokoro:6	掛かれば一気に逆転というところでした。	has:역전이라는 곳이었습니다.	fix	rewrites
+cx:lc2a-teiru-tokoro:6	ここを守っていこうというところでした。	has:지켜 가자고 하려던 참이었습니다.	keep	rewrites
+cx:lc2a-teiru-tokoro:5	ちょうど帰るところだった。	마침 돌아가려던 참이었다.	keep	rewrites
+cx:lc2a-teiru-tokoro:6	ちょうど帰るところでした。	마침 돌아가려던 참이었습니다.	keep	rewrites
+cx:lc2a-teiru-tokoro:70	あと一歩というところだったんですが、負けた。	has:한 걸음이라는 곳이었습니다만	keep	rewrites
+cx:lc2a-teiru-tokoro:70	あと一歩というところだったのに、負けた。	has:한 걸음이라는 곳이었는데	keep	rewrites
+cx:lc2a-teiru-tokoro:5	もう限界だというところだった。	has:한계라는 곳이었다.	fix	rewrites
+cx:lc2a-teiru-tokoro:70	もう限界だというところだったんですが、	has:한계라는 곳이었습니다만	keep	rewrites
+cx:lc2a-teiru-tokoro:5	今も待っているところだった。	지금도 기다리고 있던 참이었다.	keep	rewrites
+cx:lc2a-teiru-tokoro:6	今も待っているところでした。	지금도 기다리고 있던 참이었습니다.	keep	rewrites
+cx:lc2a-teiru-tokoro:6	これから出かけようというところでした。	지금부터 나가자고 하려던 참이었습니다.	keep	rewrites
+cx:lc2a-teiru-tokoro:5	さあ行こうというところだった。	자 가자고 하려던 참이었다.	keep	rewrites
+cx:lc2a-teiru-tokoro:70	それで下げようというところでしたが。	그것으로 내리자고 하려던 참이었지만.	fix	rewrites
+cx:lc2a-teiru-tokoro:5	もう寝るというところだった。	이제 잔다고 하려던 참이었다.	keep	rewrites
+cx:lc2a-teiru-tokoro:5	これからというところだった。	지금부터라고 하려던 참이었다.	keep	rewrites
+cx:lc2a-teiru-tokoro:6	分かる人には分かるというところでした。	아는 사람은 안다고 하는 곳이었습니다.	fix	rewrites

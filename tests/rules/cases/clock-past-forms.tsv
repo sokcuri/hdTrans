@@ -29,3 +29,21 @@ cx:ji-sugi:12	もう二時過ぎです。	이제 2시 지난 시각입니다.	fi
 cx:ji-sugi:12	まだ８時すぎだよ。	아직 8시 지난 시각이야.	fix	rewrites
 cx:ji-sugi:12	今日は食べ過ぎです。	오늘은 과식입니다.	keep	rewrites
 cx:ji-sugi:12	二時過ぎでした。	2시 지난 시각이었습니다.	fix	rewrites
+cx:ji-sugi:9	午後３時すぎ 駅に着いた	오후 3시 넘어 역에 도착했다	fix	rewrites
+cx:ji-sugi:9	午前１時過ぎ 家に帰った	오전 1시 넘어 집에 돌아갔다	fix	rewrites
+cx:ji-sugi:9	けさ７時すぎ 店の前で	오늘 아침 7시 넘어 가게 앞에서	fix	rewrites
+cx:ji-sugi:9	午後３時すぎに駅に着いた	오후 3시 지나서 역에 도착했다	keep	rewrites
+cx:ji-sugi:26	午前２時すぎ静かな町に音が響いた。	오전 2시 지나서 조용한 마을에 소리가 울렸다.	fix	rewrites
+cx:ji-sugi:26	夜９時過ぎ小さな店で	밤 9시 지나서 작은 가게에서	fix	rewrites
+cx:ji-sugi:26	午前２時を過ぎて静かになった。	오전 2시를 지나 조용해졌다.	keep	rewrites
+cx:ji-sugi:26	午後５時すぎ駅前で	오후 5시 지나서 역 앞에서	keep	rewrites
+constraint:sugi-before-noun	午後３時過ぎ駅に着いた。	오후 3시 지나서 역에 도착했다.	fix	lookup
+constraint:sugi-before-noun	夜１０時過ぎ店の前で会った。	밤 10시 지나서 가게 앞에서 만났다.	fix	lookup
+constraint:sugi-before-noun	午前６時過ぎ人が集まった。	오전 6시 지나서 사람이 모였다.	fix	lookup
+constraint:sugi-before-noun	３日過ぎ人が減った。	3일 지나서 사람이 줄어들었다.	fix	lookup
+constraint:sugi-before-noun	午後３時過ぎに駅に着いた。	오후 3시 지나서 역에 도착했다.	keep	lookup
+constraint:sugi-before-noun	午後３時過ぎの電車に乗る。	오후 3시 넘은 전철을 탄다.	keep	lookup
+constraint:sugi-before-noun	四十歳過ぎ男性が来た。	40세 넘어서 남성이 왔다.	keep	lookup
+constraint:sugi-kana-before-noun	午前９時すぎ車が止まった。	오전 9시 지나서 차가 멈추었다.	fix	lookup
+constraint:sugi-kana-before-noun	正午すぎ雨が上がった。	정오 지나서 비가 그쳤다.	keep	lookup
+constraint:sugi-kana-before-noun	９時すぎに車が止まった。	9시 지나서 차가 멈추었다.	keep	lookup

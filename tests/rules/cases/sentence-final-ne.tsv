@@ -285,3 +285,8 @@ cx:ne-promise:20	この店は客を引くね。	이 가게는 손님을 끌어�
 cx:ne-promise:20	観客も声をのむね。	관객도 숨을 죽이네.	keep	rewrites
 cx:ne-promise:20	今日も腕を見せるね。	오늘도 실력을 보이네.	keep	rewrites
 cx:ne-promise:20	観客も声をのみますね。	관객도 숨을 죽이네요.	keep	rewrites
+cx:ne-promise:20	みんなそろいますね。	모두 모이네요.	fix	rewrites
+cx:ne-promise:20	もうすぐそろうね。	이제 곧 모이네.	fix	rewrites
+cx:ne-promise:20	これで全部そろいますね。	이것으로 전부 모이네요.	fix	rewrites
+cx:ne-promise:20	みんな揃いますね。	모두 모이네요.	fix	rewrites
+cx:ne-promise:20	材料をそろえますね。	재료를 갖출게요.	keep	rewrites
