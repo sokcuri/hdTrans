@@ -1415,9 +1415,8 @@ bool SurnameOrNameOnly(const dict::Snapshot& snap, std::string_view key) {
     return false;
 }
 
-// Whether label names a speaker: a role or a noun of a person, a word whose first reading as a proper noun is no
-// place and that is a surname or only a person's name, a surname and a given name, or three kana or more that
-// no dictionary has.
+}  // namespace
+
 bool SpeakerWord(const dict::Snapshot& snap, std::string_view label) {
     if (dict::InClass(HDTRANS_CLASS("noun.role"), label) || dict::InClass(HDTRANS_CLASS("noun.label-role"), label) ||
         dict::EndsWithMember(HDTRANS_CLASS("suffix.label-role"), label) > 0 ||
@@ -1456,8 +1455,6 @@ bool SpeakerWord(const dict::Snapshot& snap, std::string_view label) {
     }
     return false;
 }
-
-}  // namespace
 
 internal::MarkedLabel MarkedSpeakerOf(const dict::Snapshot& snap, std::string_view line) {
     const internal::MarkedLabel m = internal::MarkedLabelOf(line);

@@ -1,4 +1,4 @@
-# 규칙: REG-16, GRM-8268
+# 규칙: REG-16, GRM-8268, GRM-8474
 rule	input	expected	kind	layer
 register:REG-16	「見てくれてますか？」	lacks:주세요	fix	register
 register:REG-16	「見てくれてますか、昔の話」	lacks:주세요	keep	register
@@ -23,3 +23,7 @@ cx:yo-asked:40	安いよ？	lacks:싸?	fix	rewrites
 cx:yo-asked:50	もう高校生だよ？	lacks:이야?	fix	rewrites
 cx:yo-asked:50	だめよ？	lacks:데?	keep	rewrites
 cx:yo-asked:40	どこが安いのよ？	lacks:데?	keep	rewrites
+cx:past-space-asked:10	どうします 先生？	has:합니까	fix	rewrites
+cx:past-space-asked:10	もう帰りました 田中さん？	has:돌아갔습니까	fix	rewrites
+cx:past-space-asked:20	何です 先生？	has:까	fix	rewrites
+segmentation:final-predicate	今日も行きます 佐藤です。	lacks:까	keep	segment

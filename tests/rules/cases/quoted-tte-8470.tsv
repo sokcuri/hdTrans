@@ -1,4 +1,4 @@
-# 규칙: GRM-8470, GRM-8471
+# 규칙: GRM-8470, GRM-8471, LEX-6000
 rule	input	expected	kind	layer
 normalize:quoted-particle-tte	≫そういうことするんだ巨人はって思いました。	lacks:붙이	fix	normalize
 normalize:quoted-particle-tte	…追い付いてこいよって感じだ。	has:와라는 느낌	fix	normalize
@@ -79,3 +79,101 @@ normalize:quoted-particle-tte	寝ているなって気づいて止めた。	자�
 normalize:teru-na-quoted	寝てるなって、母さんに頼まれた。	has:있지 말라고	fix	normalize
 normalize:quoted-particle-tte	寝てるなって注意深く見ていた。	has:있다고	fix	normalize
 normalize:quoted-particle-tte	笑ってるなって怒りがこみ上げた。	has:있다고	fix	normalize
+normalize:quoted-particle-tte	もう終わったんだなって、寂しくなった。	벌써 끝났다고, 외로워졌다.	fix	normalize
+normalize:quoted-particle-tte	よく頑張ったんだなって。	잘 노력했다고.	fix	normalize
+normalize:quoted-particle-tte	みんな優しいんだなって改めて感じた。	모두 다정하다고 다시 느꼈다.	fix	normalize
+normalize:quoted-particle-tte	やっぱり来たんだなって驚いた。	역시 왔다고 놀랐다.	fix	normalize
+normalize:quoted-particle-tte	本当に好きなんだなって伝わる。	정말 좋아하는구나 하고 전해진다.	fix	normalize
+normalize:quoted-particle-tte	誰もいないんだなって、怖くなった。	아무도 없다고, 무서워졌다.	fix	normalize
+normalize:quoted-particle-tte	ずっと待ってたんだなって気づいた。	계속 기다리고 있었다고 눈치챘다.	fix	normalize
+normalize:quoted-particle-tte	ひとりで悩んでたんだなって知った。	혼자서 고민하고 있었다고 알았다.	fix	normalize
+normalize:quoted-particle-tte	ちゃんと見てるんだなって思った。	제대로 보고 있는구나 하고 생각했다.	fix	normalize
+normalize:quoted-particle-tte	今日も元気に働いてるんだなって感心した。	오늘도 건강하게 일하고 있는구나 하고 감탄했다.	fix	normalize
+normalize:quoted-particle-tte	もう行くんだなって思った。	이제 가는구나 하고 생각했다.	keep	normalize
+normalize:quoted-particle-tte	いいかなって思った。	좋을까 하고 생각했다.	keep	normalize
+normalize:quoted-particle-tte	話してよって言った。	이야기해라고 말했다.	keep	normalize
+normalize:quoted-particle-tte	仲良くなってね。	사이가 좋아져.	keep	normalize
+normalize:quoted-particle-tte	大人になって、分かった。	어른이 되어, 알았다.	keep	normalize
+normalize:quoted-particle-tte	本当に好きなんだな。	정말 좋아하는구나.	keep	normalize
+normalize:quoted-particle-tte	とんだことになって困った。	has:되어 곤란했다	keep	normalize
+normalize:contracted-teiru-quoted	ちゃんと見てるよって言ってくれた。	제대로 보고 있어라고 말해 주었다.	fix	normalize
+normalize:contracted-teiru-quoted	みんな待ってるよって伝えて。	모두 기다리고 있어라고 전해.	fix	normalize
+normalize:contracted-teiru-quoted	もう寝てるわって言われた。	이미 자고 있어라는 말을 들었다.	fix	normalize
+normalize:contracted-teiru-quoted	まだ働いてんだしな。	아직 일하고 있으니까.	fix	normalize
+normalize:contracted-teiru-quoted	似てるんだなと思った。	비슷하구나 하고 생각했다.	fix	normalize
+normalize:contracted-teiru-quoted	今なら勝てるよって言った。	지금이라면 이길 수 있어라고 말했다.	keep	normalize
+normalize:contracted-teiru-quoted	いくらでも待てるんだなって思った。	얼마든지 기다릴 수 있는구나 하고 생각했다.	keep	normalize
+normalize:contracted-teiru-quoted	ごみは捨てるんだなと思った。	쓰레기는 버리는구나 하고 생각했다.	keep	normalize
+normalize:contracted-teiru-quoted	簡単にできるよって言った。	간단하게 할 수 있어라고 말했다.	keep	normalize
+normalize:contracted-teiru-quoted	これなら勝てるんだし。	이것이라면 이길 수 있으니까.	keep	normalize
+normalize:wondered-teru	元気にしてるのかなって思う。	잘 지내고 있을까 하고 생각한다.	fix	normalize
+normalize:wondered-teru	どこで何してんのかなって思った。	어디서 뭐하고 있을까 하고 생각했다.	fix	normalize
+normalize:wondered-teru	まだ怒ってるのかなって考えた。	아직 화내고 있을까 하고 생각했다.	fix	normalize
+normalize:wondered-teru	今ごろ何を食べてるのかなって思って。	지금 쯤 무엇을 먹고 있을까 하고 생각해.	fix	normalize
+normalize:wondered-teru	いつ来るのかなって思った。	언제 오는 걸까 하고 생각했다.	keep	normalize
+normalize:wondered-teru	これでいいのかなって思った。	이거면 되는 걸까 하고 생각했다.	keep	normalize
+normalize:wondered-teru	なんて言うのかなって。	뭐라고 말하는 걸까 하고.	keep	normalize
+normalize:quoted-particle-tte	行くんだなってことが分かった。	가는구나라는 것을 알았다.	fix	normalize
+normalize:quoted-particle-tte	行ったんだなってことだ。	갔다라는 것이다.	fix	normalize
+normalize:quoted-particle-tte	好きなんだなってことですね。	좋아하는구나라는 것이군요.	fix	normalize
+normalize:quoted-particle-tte	みんな来てるんだなってのが分かった。	모두 와 있는구나라는 것을 알았다.	fix	normalize
+normalize:quoted-particle-tte	強いんだなって時がある。	강하다라고 할 때가 있다.	fix	normalize
+normalize:quoted-particle-tte	帰ったんだなって気がした。	돌아갔다라는 것 같았다.	fix	normalize
+normalize:quoted-particle-tte	いいんだなってわけだ。	좋다라는 것이다.	fix	normalize
+normalize:quoted-particle-tte	もう休んだなってことは分かる。	벌써 쉬었군이라는 것은 안다.	fix	normalize
+normalize:quoted-particle-tte	帰ったんだなって実感があった。	돌아갔다라는 실감이 있었다.	fix	normalize
+normalize:quoted-particle-tte	行くんだなってきっと思う。	가는구나 하고 분명 생각한다.	fix	normalize
+normalize:quoted-particle-tte	帰ったんだなってみんな思った。	돌아갔다고 모두 생각했다.	fix	normalize
+normalize:quoted-particle-tte	好きなんだなってかなり思う。	좋아하는구나 하고 꽤 생각한다.	fix	normalize
+normalize:quoted-particle-tte	来てるんだなってこの前思った。	와 있는구나 하고 일전에 생각했다.	fix	normalize
+normalize:quoted-particle-tte	行くんだなって彼は思った。	가는구나 하고 그는 생각했다.	fix	normalize
+normalize:quoted-particle-tte	よく飲んだなって驚いた。	잘 마셨군 하고 놀랐다.	fix	normalize
+normalize:quoted-particle-tte	行くんだなってことだ。	가는구나라는 것이다.	keep	normalize
+normalize:quoted-particle-tte	大きくなって帰った。	커져 돌아갔다.	keep	normalize
+normalize:quoted-particle-tte	春になってきっと咲く。	봄이 되어 분명 핀다.	keep	normalize
+dict:jisjk:116919	いい店だなという気がした。	좋은 가게다라는 것 같았다.	fix	local-ending
+dict:jisjk:116919	これは無理だなという気がしますね。	이것은 무리다라는 생각이 드네요.	fix	local-ending
+dict:jisjk:116919	やっぱりな、という気がした。	역시, 라는 것 같았다.	fix	local-ending
+dict:jisjk:116919	行くという気がする。	간다고 하는 것 같다.	keep	local-ending
+dict:jisjk:116919	行ける気がする。	갈 수 있는 것 같다.	keep	local-ending
+dict:jisjk:116919	無理だという気がした。	무리라는 것 같았다.	keep	local-ending
+dict:jisjk:119099	大人も子どももということですね。	어른도 아이도라는 것이군요.	fix	defaults
+dict:jisjk:119099	業界の取り決めというわけですね。	업계 결정이라는 것이군요.	fix	defaults
+dict:jisjk:119099	今日で終わりというわけなんですね。	오늘로 끝이라는 것이군요.	fix	defaults
+dict:jisjk:119099	明日の朝というところですね。	내일 아침이라는 곳이군요.	fix	defaults
+dict:jisjk:119099	「時には強引に、ということですね」	「때로는 억지로, 라는 것이군요」	fix	defaults
+dict:jisjk:119099	行くということですね。	간다는 것이군요.	keep	defaults
+dict:jisjk:119099	きれいな花ですね。	예쁜 꽃이군요.	keep	defaults
+dict:jisjk:119099	つまり無理だということですね。	즉 무리라는 것이군요.	keep	defaults
+normalize:wondered-teru	見てるのかなって感じがする。	보고 있을까라는 느낌이 든다.	keep	normalize
+normalize:wondered-teru	働いてんのかなって感じがする。	일하고 있을까라는 느낌이 든다.	keep	normalize
+normalize:wondered-teru	どこで見てるのかなって考える。	어디서 보고 있을까 하고 생각한다.	fix	normalize
+normalize:quoted-particle-tte	やっぱりお母さんだなって驚いた。	역시 엄마라고 놀랐다.	keep	normalize
+normalize:quoted-particle-tte	もう晩ごはんだなってなった。	이제 저녁밥이라고 되었다.	keep	normalize
+normalize:quoted-particle-tte	これがごはんだなって感じだ。	이것이 밥이다라는 느낌이다.	keep	normalize
+normalize:quoted-particle-tte	けんたくんだなってすぐ分かった。	켄타 군이라고 금방 알았다.	keep	normalize
+normalize:quoted-particle-tte	山田くんだなって感心した。	야마다 군이라고 감탄했다.	keep	normalize
+normalize:quoted-particle-tte	いいじゅうたんだなって驚いた。	좋은 융단이라고 놀랐다.	keep	normalize
+normalize:quoted-particle-tte	毎日よく働くんだなって驚いた。	매일 잘 일하는구나 하고 놀랐다.	fix	normalize
+normalize:quoted-particle-tte	先生なんだなってすぐ分かった。	선생님이구나 하고 금방 알았다.	fix	normalize
+normalize:quoted-particle-tte	先生なんだなって。	선생님이구나 하고.	fix	normalize
+normalize:quoted-particle-tte	そうなんだなって、納得した。	그렇구나 하고, 납득했다.	fix	normalize
+normalize:quoted-particle-tte	よく飲んだなって。	잘 마셨군 하고.	fix	normalize
+normalize:quoted-particle-tte	ずいぶん楽しんだなって感心した。	꽤 즐겼군 하고 감탄했다.	fix	normalize
+normalize:quoted-particle-tte	お母さんだなって。	엄마라고.	keep	normalize
+normalize:quoted-particle-tte	もう行くんだなって。	이제 가는구나 하고.	keep	normalize
+normalize:quoted-particle-tte	静かなんだなって気がする。	조용하구나 하는 생각이 든다.	fix	normalize
+normalize:quoted-particle-tte	もう無理なんだなって気がする。	이제 무리구나 하는 생각이 든다.	keep	normalize
+normalize:quoted-particle-tte	好きだったんだなって気がする。	좋아했었구나 하는 생각이 든다.	keep	normalize
+normalize:quoted-particle-tte	行くんだなって気がする。	가는구나라는 생각이 든다.	keep	normalize
+normalize:quoted-particle-tte	のかなっていう感じはありました。	건지라는 느낌은 있었습니다.	keep	normalize
+normalize:quoted-particle-tte	そう言うてるなって思う。	그렇게 말하고 있다고 생각한다.	fix	normalize
+normalize:quoted-particle-tte	もう酔うてるなって思った。	벌써 취하고 있다고 생각했다.	fix	normalize
+normalize:quoted-particle-tte	飯食うてるなと思った。	밥 먹고 있다고 생각했다.	fix	normalize
+normalize:quoted-particle-tte	ホームランうてるなって思う。	홈런 칠 수 있다고 생각한다.	keep	normalize
+normalize:quoted-particle-tte	よう笑うてるんだなって感じた。	has:웃고 있는구나 하고	fix	normalize
+dict:jisjk:342512	そうだったんだなと思った。	그랬었구나 하고 생각했다.	fix	lookup
+dict:jisjk:342512	そうだったんだなって驚いた。	그랬었구나 하고 놀랐다.	fix	lookup
+dict:jisjk:342512	昔は有名だったんだなって感じた。	옛날은 유명했었구나 하고 느꼈다.	fix	lookup
+dict:jisjk:342512	そうだったんだなって。	그랬었구나 하고.	keep	lookup
+dict:jisjk:342512	そうだったんだな。	그랬었지.	keep	lookup
