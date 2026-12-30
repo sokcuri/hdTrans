@@ -92,6 +92,7 @@
 //= aru.after-de	The forms of ある after the で of である (であり, である, であった, であれば, であろう).
 //= aux.give-after-neg	Giving and request auxiliaries after a negative ないで (くれる, くださる, ちょうだい, いただける, もらえる, もらいたい): the ないで is a request not to act or what one does not do for someone (spec LEX-5050).
 //= aux.morau	The spellings of the stem of もらう that follow a て form as the benefactive (見せてもらう, 見せて貰う).
+//= aux.favour	Stems of the auxiliaries of giving and receiving that follow a て form (作ってもらう, 作っていただく, 作ってくれる).
 //= aux.bound-pause	Starts of the auxiliaries of supposition that take the predicate before a pause (行く……かも, 来る……だろう).
 //= aux.head-through	Surfaces of the auxiliaries written right after a stem through which the predicate still modifies the noun after them (甘すぎるケーキ 너무 단 케이크, 高すぎる本; spec LEX-7151).
 //= aux.te-through	Surfaces of the auxiliaries after a て form through which the predicate still modifies the noun after them (伸びてくる指先 뻗어 오는 손끝, 伸びている指).
@@ -124,6 +125,7 @@ aux.stem-only	たい
 //= contraction.n-kana-stem-after	The kana after which a verb stem of one kana starts a contracted form (気にすんな, してくんない, かもしんない, 俺がやっから); elsewhere a lone kana is no stem.
 //= contraction.tsu-ru	Starts of the text after a っ that says the る of a verb's dictionary form or of a contracted ている (やっから やるから, 殺されっぞ 殺されるぞ, 競争すっか 競争するか, 知ってっぞ 知ってるぞ).
 //= contraction.te-oru	Starts of the text after the と or ど that a て form says for its て or で and the お of おる or おく (聞いとる 聞いておる, 読んどった 読んでおった, 聞いとらん 聞いておらん; 信じとく 信じておく, 殴られといて 殴られておいて, 見とかないと 見ておかないと).
+//= contraction.te-oku-must	The か of ておく said とか with the negative after it that says what one must do (明日の仕入れとかないと, 仕入れとかなきゃ); before another ない a とか after a noun that の makes lists it (店の売り上げとかない).
 //= contraction.te-iku	Starts of the text after a て form that are the いく after it contracted, in a form (連れてった, 置いてかないで, 持ってかれた, 持ってってくれ, 食べてってね, 持ってけよ).
 //= contraction.ra-less-kuru	The forms of the potential of くる without its ら that follow a て form (帰ってこれた, ついてこれる, 戻ってこれました); not これなら or これまで, where これ is the pronoun.
 //= contraction.te-iru	Starts of the text after a て form that are the いる or いらっしゃる after it with its い dropped (見てる, 見てた, 見てて, 見てれば, 見てよう, 見てろ, 見てちゃ, 待ってられない, ついてらっしゃい).
@@ -1215,6 +1217,14 @@ aru.after-de	あろ
 
 aux.morau	もら
 aux.morau	貰
+aux.favour	もら
+aux.favour	貰
+aux.favour	いただ
+aux.favour	頂
+aux.favour	くれ
+aux.favour	くださ
+aux.favour	下さ
+aux.favour	あげ
 aux.bound-pause	かも
 aux.bound-pause	だろう
 aux.bound-pause	でしょう
@@ -1440,6 +1450,17 @@ contraction.te-oru	きま
 contraction.te-oru	きた
 contraction.te-oru	きな
 contraction.te-oru	きゃ
+contraction.te-oku-must	かないと
+contraction.te-oku-must	かなきゃ
+contraction.te-oku-must	かなくちゃ
+contraction.te-oku-must	かなくっちゃ
+contraction.te-oku-must	かなくては
+contraction.te-oku-must	かなければ
+contraction.te-oku-must	かなけりゃ
+contraction.te-oku-must	かなあかん
+contraction.te-oku-must	かなあきま
+contraction.te-oku-must	かないかん
+contraction.te-oku-must	かなならん
 
 contraction.tsu-ru	から
 contraction.tsu-ru	ぞ
@@ -8341,6 +8362,25 @@ spelling.slurred-inner	てんのに=てるのに
 spelling.slurred-inner	んでんのに=んでるのに
 spelling.slurred-inner	しかたがねえ=しかたがない
 spelling.slurred-inner	しかたがねぇ=しかたがない
+spelling.slurred-inner	んといけんの？=んといけないの？
+spelling.slurred-inner	いといけんの？=いといけないの？
+spelling.slurred-inner	るといけんの？=るといけないの？
+spelling.slurred-inner	だといけんの？=だといけないの？
+spelling.slurred-inner	てはいけんの？=てはいけないの？
+spelling.slurred-inner	ではいけんの？=ではいけないの？
+spelling.slurred-inner	くはいけんの？=くはいけないの？
+spelling.slurred-inner	何がいけんの？=何がいけないの？
+spelling.slurred-inner	なにがいけんの？=なにがいけないの？
+spelling.slurred-inner	どこがいけんの？=どこがいけないの？
+spelling.slurred-inner	つけねえ=つけない
+spelling.slurred-inner	つけねぇ=つけない
+spelling.slurred-inner	つけねー=つけない
+spelling.slurred-inner	ウソつけねえ=嘘つけない
+spelling.slurred-inner	ウソつけねぇ=嘘つけない
+spelling.slurred-inner	ウソつけねー=嘘つけない
+spelling.slurred-inner	うそつけねえ=嘘つけない
+spelling.slurred-inner	うそつけねぇ=嘘つけない
+spelling.slurred-inner	うそつけねー=嘘つけない
 spelling.slurred-inner	うるせえんだ=うるさいんだ
 spelling.slurred-inner	うるせぇんだ=うるさいんだ
 spelling.slurred-inner	うるせーんだ=うるさいんだ

@@ -522,6 +522,9 @@ std::string Composer::Build(int i, int action, std::string_view mode) {
         ResolvedItem& l = items[linked];
         AssignGobiDst(l, suffix);
         if (l.detailClass != DetailClass::None) l.detailRecord = 0;
+        // The causative writes the ending: this word is empty from here on (使わせ|ていただいてるの|が 쓰고 있는 것|이).
+        AssignDst(it, it.selected, "");
+        AssignGobiDst(it, "");
         return sc.text;
     }
     auto cutStem = [&] {

@@ -197,3 +197,8 @@ cx:double-negative:10	私にできないことはないです。	has:없습니�
 normalize:contracted-negative	いかないわけにいかないですね。	has:가지 않을 수는 없	fix	normalize
 normalize:contracted-negative	やらざるを得ませんでした。	has:하지 않을 수 없었습니다	fix	normalize
 normalize:contracted-negative	「信じられんと思うけど」	has:믿을 수 없다고	fix	normalize
+normalize:slurred-spelling	もう行かんといけんの？	lacks:갈 수	fix	normalize
+normalize:slurred-spelling	部屋を掃除せんといけんの？	lacks:갈 수	fix	normalize
+normalize:slurred-spelling	もう行けんの？	has:갈 수	keep	normalize
+normalize:slurred-spelling	俺は人に嘘つけねえんだ。	has:할 수 없	fix	normalize
+normalize:slurred-spelling	嘘つけ！	has:하지 마	keep	normalize

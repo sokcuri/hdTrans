@@ -1599,11 +1599,13 @@ std::pair<std::string, bool> Composer::Spacing(int i, std::string t, std::string
         // the word after it.
         // So does a verb whose stem and ending the rules emptied (行こうと思って 가려고), and the
         // clipping っ of a copy (ClippedCopy: 痛い|っ|…… 아팟……), and a polite お or ご the rules
-        // emptied before a word (田中さん お一人で 타나카 씨 혼자서).
+        // emptied before a word (田中さん お一人で 타나카 씨 혼자서), and a particle that writes nothing
+        // after one of these (使わせ|ていただいたら|ね|その 쓰면 그).
         while (nextIndex < count && EntryText(items[nextIndex]).empty() &&
                (dict::InClass(HDTRANS_CLASS("honorific.prepass"), items[nextIndex].surface) ||
                 (nextIndex == i + 1 && EmptiedPrefix(items, nextIndex)) ||
                 (nextIndex == i + 1 && ClippedCopy(items, i)) ||
+                (nextIndex > i + 1 && First(Code(items[nextIndex])) == '2') ||
                 (items[nextIndex].detailClass == DetailClass::Yougo && items[nextIndex].directIndex >= 0 &&
                  items[nextIndex].ending.text.empty()))) {
             nextIndex++;
