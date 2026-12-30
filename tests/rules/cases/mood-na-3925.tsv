@@ -121,7 +121,12 @@ cx:na-observed:33	「確実に潰したいであろう相手を俺たちの採�
 cx:na-observed:33	「しかしクイーンはよく食べるな……」	「하지만 퀸은 잘 먹는구나……」	keep	rewrites
 cx:na-observed:33	「都合よく記憶を書き換えるな」	「때마침 기억을 고쳐 쓰지 마」	keep	rewrites
 cx:na-observed:33	よく見ろ。泣くな	잘 봐라. 울지 마	keep	rewrites
+L2641	連絡しようかなって思う前に電話が来た。	연락할까라고 생각하기 전에 전화가 왔다.	fix	local
+L2641	参加するかな 明日は。	참가할까 내일은.	keep	local
+L2641	有名な店だ。	유명한 가게다.	keep	local
+L2641	本当な話だ。	사실인 이야기다.	keep	local
 register:REG-18	「さっさと払いな！」	「빨리 지불해!」	fix	register
+register:REG-18	「もっと頭を使いな！」	「좀 더 머리를 써!」	fix	register
 register:REG-18	「自分で運びなっ！」	「스스로 옮겨!」	keep	register
 register:REG-18	「早く持って行きな！」	「빨리 가져가!」	keep	register
 register:REG-18	「好きなだけ飲みな！」	「원하는 만큼 마셔!」	keep	register

@@ -45,3 +45,5 @@ sense:絡む	レイニに嫉妬する貴族令嬢達の思惑も絡んで捩れ�
 sense:駆り立てる	潤んだ灰色の目は庇護欲を駆り立てる。	has:자극한다	fix	senses
 cx:novel-fixes-2:790	ギアは、さらに見合った訓練を	has:어울리는 훈련을	fix	rewrites
 cx:novel-fixes-2:790	地位に見合う者	has:어울리는 사람	keep	rewrites
+cx:novel-fixes-2:710	行けるかなと言われれば、行ける。	갈 수 있을까라는 말을 들으면, 갈 수 있다.	fix	rewrites
+cx:novel-fixes-2:710	繋がるかと言われれば、繋がらない。	연결되냐 하면, 연결되지 않는다.	keep	rewrites

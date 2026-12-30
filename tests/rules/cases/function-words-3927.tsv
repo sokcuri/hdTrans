@@ -1,4 +1,4 @@
-# 규칙: GRM-3927
+# 규칙: GRM-3927, LEX-6000
 rule	input	expected	kind	layer
 cx:function-words:10	ある出来事について、 彼が言うにはとか彼女が言うにはとか	어느 사건에 대해, 그가 말하기로는이라든지 그녀가 말하기로는이라든지	fix	rewrites
 cx:function-words:30	だからって 奴が見たと言ってた話が	그렇다고 해서 녀석이 보았다고 했던 이야기가	fix	rewrites
@@ -23,7 +23,7 @@ cx:function-words:30	だからって すり抜けるやつに	그렇다고 해�
 cx:function-words:50	――実在の個別性は、経験科学にとって異質性なるものとして残っている。	――실재의 개별성은, 경험 과학에 있어 이질성이라는 것으로서 남아 있다.	fix	rewrites
 cx:function-words:50	歌想に主観的なるものと客観的なるものとあり。	가상에 주관적이라는 것과 객관적이라는 것과 있어.	fix	rewrites
 cx:function-words:50	恐らく今後と雖も斯く迄圖版の多數なるものは容易に得難いことであらう。	아마 향후 수도 이렇게까지 도판의 다수라는 것은 용이하게 얻기 어려운 일로 씻는다.	fix	rewrites
-cx:function-words:40	また何に感じたか、ある時女史はスクリアビンのゾナーテ（多分第四番）を弾こうかと言った事もあった。	또 무엇에 느꼈는지, 어느 날 여사는 스크리아빈의 조나테(아마 제4번)를 연주할까 하고 한 적도 있었다.	fix	rewrites
+cx:function-words:40	また何に感じたか、ある時女史はスクリアビンのゾナーテ（多分第四番）を弾こうかと言った事もあった。	또 무엇에 느꼈는지, 어느 날 여사는 스크리아빈의 조나테(아마 제4번)를 연주할까 하고 말한 적도 있었다.	fix	rewrites
 cx:function-words:40	あるとき茂緒は、二階の窓べ近くで解きものをしていた。	어느 날 무서는, 2층의 창가 근처에서 해 오고 것을 하고 있었다.	fix	rewrites
 cx:function-words:10	でもちはちはが言うにはこれを忘れてまた飲むらしいわよ	그리고 떡벌은이 말하기로는 이것을 잊어 또 마시는 것 같아	fix	rewrites
 cx:function-words:50	ところで、この計算なるものの本質は、純粋に数学的なものである。	그런데, 이 계산이라는 것의 본질은, 순수하게 수학적인 것이다.	fix	rewrites
@@ -36,7 +36,7 @@ cx:function-words:10	それにかまわずかの水兵の言うには、この�
 cx:function-words:23	なっ！？刀が喋っただとっ！？	뭣!? 칼이 말했다고!?	fix	rewrites
 cx:function-words:40	第二は、あるとき人の機を織りてありしに、なにごともなくしてその機糸が一時に断ちきられしことこれなり。	제2는, 어느 날 사람의 베를 짜라고 있어 해에, 무슨 일도 없애 그 기실이 한꺼번에 끊기고 해 일이것이다.	fix	rewrites
 cx:function-words:50	元來この士官室なるものへは、副長以下大尉以上の將校が皆な來て、飯を食ふ。	원래 이 사관실이라는 것에는, 부장 이하 대위 이상의 장교가 모두인 와, 밥을 밥.	fix	rewrites
-cx:function-words:50	ただ第一に問題となるのは、いかなる標準によってそのいわゆる同系要素なるものを識別しうるかという事である。	다만 제일에 문제가 되는 것은, 어떠한 표준에 의해 그 이른바 동계 요소라는 것을 식별할 수 있는일까 하고 말하는 것이다.	fix	rewrites
+cx:function-words:50	ただ第一に問題となるのは、いかなる標準によってそのいわゆる同系要素なるものを識別しうるかという事である。	has:동계 요소라는 것	fix	rewrites
 cx:function-words:30	だからって…アタシは、アンタを物扱いして売ろうとした	그렇다고 해서…나는, 너를 물건 취급해 팔려고 했다	fix	rewrites
 cx:function-words:30	だからって ほっとけるわけないだろう！	그렇다고 해서 가만히 둘 리가 없잖아!	fix	rewrites
 cx:function-words:30	もう！ だからって “はい そうですか”って―	정말! 그렇다고 해서 “네 그렇습니까”라고-	fix	rewrites
@@ -179,3 +179,48 @@ cx:function-words:29	いくら子供だからって許さない	아무리 아이
 cx:function-words:29	子供だからって許さない	아이라고 해서 용서하지 않는다	keep	rewrites
 cx:function-words:61	ホレおばあさんはこういうと、門をしめてしまいました。	홀레 할머니는 이렇게 말하자, 문을 차지해버렸습니다.	fix	rewrites
 cx:function-words:61	こういうときは黙ってろ。	이런 때는 입을 다물어라.	keep	rewrites
+cx:wonder-said:10	もう行こうかという感じだ。	이제 갈까 하는 느낌이다.	fix	rewrites
+cx:wonder-said:10	間に合うのかなという気がする。	has:걸까 하는 	fix	rewrites
+cx:wonder-said:10	これでいいのかなというところです。	has:되는 걸까 하는 	fix	rewrites
+cx:wonder-said:10	来てくれるかなという期待があった。	와 줄까 하는 기대가 있었다.	fix	rewrites
+cx:wonder-said:10	もう帰ろうかという頃、雨が降り出した。	이제 돌아갈까 하는 무렵, 비가 오기 시작했다.	fix	rewrites
+cx:wonder-said:10	寝ようかというとき、電話が鳴った。	잘까 할 때, 전화가 울렸다.	fix	rewrites
+cx:wonder-said:10	今にも泣き出そうかという勢いだ。	당장이라도 울기 시작할까 할 기세다.	fix	rewrites
+cx:wonder-said:10	本当に来るのかなって感じです。	정말 오는 걸까 하는 느낌입니다.	fix	rewrites
+cx:wonder-said:10	行こうかと思う。	갈까 하고 생각한다.	keep	rewrites
+cx:wonder-said:10	誰が行くかという問題だ。	누가 가는가 하는 문제다.	keep	rewrites
+cx:wonder-said:10	行くかなと言う人がいた。	갈까 하고 말하는 사람이 있었다.	keep	rewrites
+cx:wonder-said:20	先生なのかなという話です。	선생님인 걸까 하는 이야기입니다.	fix	rewrites
+cx:wonder-said:20	夢なのかなという気持ちになった。	꿈인 걸까 하는 기분이 되었다.	fix	rewrites
+cx:wonder-said:20	本物なのかなって感じだ。	진짜인 걸까 하는 느낌이다.	fix	rewrites
+cx:wonder-said:20	先生なのかなと思った。	선생님인 걸까 하고 생각했다.	keep	rewrites
+cx:wonder-said:20	先生なのかな。	선생님인가.	keep	rewrites
+cx:wonder-said:22	どれが本物かという問題です。	어떤 것이 진짜일까 하는 문제입니다.	fix	rewrites
+cx:wonder-said:22	何が原因かという話になった。	무엇이 원인일까 하는 이야기가 되었다.	fix	rewrites
+cx:wonder-said:22	どれが本物かと思った。	어떤 것이 진짜인 줄 알았다.	keep	rewrites
+cx:wonder-said:30	もう行くかなって言った。	벌써 갈까 하고 말했다.	fix	rewrites
+cx:wonder-said:30	そろそろ帰ろうかと言った。	슬슬 돌아갈까 하고 말했다.	fix	rewrites
+cx:wonder-said:30	先生なのかなって言った。	선생님인 걸까 하고 말했다.	keep	rewrites
+cx:wonder-said:30	行けるかなって言ってた。	갈 수 있을까 하고 말했다.	keep	rewrites
+cx:wonder-said:30	もう行くかなと思った。	벌써 갈 줄 알았다.	keep	rewrites
+cx:wonder-said:30	行けと言った。	가라고 했다.	keep	rewrites
+cx:wonder-said:32	もう行くかなって言われた。	벌써 갈까라는 말을 들었다.	fix	rewrites
+cx:wonder-said:32	一緒に帰ろうかと言われた。	함께 돌아갈까라는 말을 들었다.	fix	rewrites
+cx:wonder-said:32	行けるかと言われれば難しい。	갈 수 있냐 하면 어렵다.	keep	rewrites
+cx:wonder-said:32	行けと言われた。	가라는 말을 들었다.	keep	rewrites
+cx:wonder-said:34	先生なのかなって言われた。	선생님인 걸까라는 말을 들었다.	fix	rewrites
+cx:wonder-said:34	学生なのかなと言われました。	학생인 걸까라는 말을 들었습니다.	fix	rewrites
+cx:wonder-said:34	先生だと言われた。	선생님이라는 말을 들었다.	keep	rewrites
+cx:wonder-said:38	もう行くかなっていうか、	이제 갈까라고 할까,	fix	rewrites
+cx:wonder-said:38	そろそろ帰ろうかというか、	슬슬 돌아갈까라고 할까,	fix	rewrites
+cx:wonder-said:38	きれいというか、	예쁘다라고 할까,	keep	rewrites
+cx:wonder-said:40	もう行くかなっていう。	이제 갈까라고 한다.	fix	rewrites
+cx:wonder-said:40	そろそろ帰ろうかといった。	슬슬 돌아갈까라고 했다.	fix	rewrites
+cx:wonder-said:40	間に合うかなっていう…	늦지 않을까라고 한다…	fix	rewrites
+cx:wonder-said:40	もう行くという。	이제 간다고 한다.	keep	rewrites
+cx:noka-final:23	のかなと思います。	걸까 하고 생각합니다.	fix	rewrites
+cx:noka-final:23	のかなって思ってます。	걸까 하고 생각합니다.	fix	rewrites
+cx:noka-final:23	のかなと感じます。	걸까 하고 느낍니다.	fix	rewrites
+cx:noka-final:23	大丈夫なのかなと思います。	괜찮은가라고 생각합니다.	keep	rewrites
+cx:noka-final:23	いつ帰ったのかなと考えていた。	언제 돌아간 걸까 하고 생각하고 있었다.	keep	rewrites
+cx:noka-final:23	どこに置いたのかなって思ってた。	어디에 둔 걸까 하고 생각했다.	keep	rewrites

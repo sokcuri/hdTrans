@@ -17088,6 +17088,7 @@ noun.trouble	骨折
 //= segment.function-word-not	Starts of a longer reading at a member of segment.function-word (しかしない, もしもし), which it leaves alone.
 //= follower.quoting-verb	Starts of the verbs of saying, thinking and feeling after a って that quotes a clause ending in a final particle (いいなって思う, 今はっていう).
 //= follower.quoting-noun	Nouns after such a って that the quotation describes, before which it is という (こいよって感じだ, かなって気持ち).
+//= follower.noda-noun	Nouns after んだなって that the quotation describes, besides follower.quoting-noun (行くんだなってことは 가는구나라는 것은, んだなって時); any other word there takes と.
 //= adjective.act-judged	Starts of the words that judge an act named by a clause in って, which is their topic, (다)는 건 (生きるって素晴らしい 산다는 건 훌륭하다; not うるさい or しつこい, said of one who keeps saying it).
 //= segment.bound-follower	Words that go on from the predicate before a space, which does not end its phrase there (行きます から, 話します よう).
 //= segment.no-predicate	Words that end like a predicate and are none, before a space.
@@ -18229,6 +18230,89 @@ follower.quoting-noun	疑問
 follower.quoting-noun	顔
 follower.quoting-noun	想い
 follower.quoting-noun	思い出
+follower.noda-noun	こと
+follower.noda-noun	事
+follower.noda-noun	の。
+follower.noda-noun	のは
+follower.noda-noun	のが
+follower.noda-noun	のも
+follower.noda-noun	のを
+follower.noda-noun	のに
+follower.noda-noun	のか
+follower.noda-noun	のだ
+follower.noda-noun	のです
+follower.noda-noun	とこ
+follower.noda-noun	ところ
+follower.noda-noun	とき
+follower.noda-noun	時が
+follower.noda-noun	時は
+follower.noda-noun	時も
+follower.noda-noun	時だ
+follower.noda-noun	時で
+follower.noda-noun	時の
+follower.noda-noun	わけ
+follower.noda-noun	訳
+follower.noda-noun	やつ
+follower.noda-noun	奴
+follower.noda-noun	もの
+follower.noda-noun	もん
+follower.noda-noun	物
+follower.noda-noun	人が
+follower.noda-noun	人も
+follower.noda-noun	人は
+follower.noda-noun	人だ
+follower.noda-noun	人の
+follower.noda-noun	気が
+follower.noda-noun	気は
+follower.noda-noun	気も
+follower.noda-noun	気に
+follower.noda-noun	気だ
+follower.noda-noun	実感が
+follower.noda-noun	実感を
+follower.noda-noun	実感も
+follower.noda-noun	実感は
+follower.noda-noun	実感に
+follower.noda-noun	感覚
+follower.noda-noun	雰囲気
+follower.noda-noun	空気
+follower.noda-noun	瞬間
+follower.noda-noun	場面
+follower.noda-noun	シーン
+follower.noda-noun	部分
+follower.noda-noun	所が
+follower.noda-noun	所は
+follower.noda-noun	所も
+follower.noda-noun	点が
+follower.noda-noun	点は
+follower.noda-noun	点も
+follower.noda-noun	言葉
+follower.noda-noun	声
+follower.noda-noun	台詞
+follower.noda-noun	セリフ
+follower.noda-noun	理由
+follower.noda-noun	状況
+follower.noda-noun	状態
+follower.noda-noun	発想
+follower.noda-noun	発見
+follower.noda-noun	感想
+follower.noda-noun	感動が
+follower.noda-noun	感動を
+follower.noda-noun	安心感
+follower.noda-noun	不安
+follower.noda-noun	期待が
+follower.noda-noun	期待を
+follower.noda-noun	確信
+follower.noda-noun	結論
+follower.noda-noun	メッセージ
+follower.noda-noun	イメージ
+follower.noda-noun	コメント
+follower.noda-noun	ニュース
+follower.noda-noun	パターン
+follower.noda-noun	タイミング
+follower.noda-noun	考えが
+follower.noda-noun	思いが
+follower.noda-noun	思いを
+follower.noda-noun	思いも
 adjective.act-judged	すご
 adjective.act-judged	凄
 adjective.act-judged	大変
