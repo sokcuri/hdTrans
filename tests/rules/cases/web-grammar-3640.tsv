@@ -112,6 +112,17 @@ cx:web-fixes-h:180	わたしが心置きなく本を読むためにも、病気�
 cx:web-fixes-h:180	手紙にはかかれない。	!rule:cx:web-fixes-h:180	keep	rewrites
 dict:jisjk:343681	「あぁ、お風呂入りたい。……けど、あるのかな？」	has:하지만, 있는 걸까?	fix	local
 dict:jisjk:343681	でも、ある男が来た。	하지만, 한 남자가 왔다.	keep	local
+dict:jisjk:343681	あれば何を買ってもいいと思います。	있으면 무엇을 사도 괜찮다고 생각합니다.	fix	local
+dict:jisjk:343681	あった記録で、	있던 기록으로,	fix	local
+dict:jisjk:343681	あった場所に戻した。	있던 장소에 되돌렸다.	fix	local
+dict:jisjk:343681	あると報告されています。	있다고 보고되고 있습니다.	fix	local
+dict:jisjk:343681	あるべき所へ。	있어야 할 곳에.	fix	local
+dict:jisjk:343681	ありますので厚い上着が要りそうです。	has:있기 때문에 두꺼운 윗도리가	fix	local
+dict:jisjk:343681	決まりが一応、あって機能する	has:있어 기능한다	fix	local
+dict:jisjk:343681	あることが原因で店をやめた。	has:어느 원인으로	keep	local
+dict:jisjk:343681	もともとあった場所に戻した。	원래 있던 장소에 되돌렸다.	keep	local
+dict:jisjk:343681	ある日、男が来た。	어느 날, 남자가 왔다.	keep	local
+dict:jisjk:343681	ある人が笑った。	어느 사람이 웃었다.	keep	local
 dict:jisjk:359324	でも、ある？	하지만, 있어?	fix	local
 dict:jisjk:359324	ヒトハチ、マルマル！さぁ、夕食の用意するかも！提督、食べたいもの、ある？	has:먹고 싶은 것, 있어?	fix	local
 dict:jisjk:359324	それは、ある日のことだった。	has:어느 날	keep	local

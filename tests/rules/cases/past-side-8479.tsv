@@ -1,0 +1,31 @@
+# 규칙: GRM-8479
+rule	input	expected	kind	layer
+cx:past-side:10	勝ったほうのチームが旗を持つ。	이긴 편의 팀이 기를 가진다.	fix	rewrites
+cx:past-side:10	負けたほうには罰がある。	진 편에는 벌이 있다.	fix	rewrites
+cx:past-side:10	二回目に切ったほうを使う。	두 번째에 자른 편을 쓴다.	fix	rewrites
+cx:past-side:10	渡したほうは忘れている。	건네준 편은 잊고 있다.	fix	rewrites
+cx:past-side:10	死んだほうの男だ。	죽은 편의 남자다.	fix	rewrites
+cx:past-side:10	寝ていたほうの猫。	자고 있던 편의 고양이.	fix	rewrites
+cx:past-side:10	作ってくれたほうに渡す。	만들어 준 편에 건네준다.	fix	rewrites
+cx:past-side:10	控えめに言ったほうなのだろう。	has:말한 편일 것이다	fix	rewrites
+cx:past-side:10	行ったほうじゃない？	간 편이 아니야?	fix	rewrites
+cx:past-side:10	荷物がそろったほう…。	has:모인 편	fix	rewrites
+cx:past-side:10	先に帰ったほう。	has:돌아간 편	fix	rewrites
+cx:past-side:10	やめたほうがいい。	그만두는 편이 좋다.	keep	rewrites
+cx:past-side:10	見たほうが早い。	보는 편이 빠르다.	keep	rewrites
+cx:past-side:10	もう帰ったほうが…。	has:돌아가는 편이	keep	rewrites
+cx:past-side:10	帰ったほういいよ。	has:돌아가는 편	keep	rewrites
+cx:past-side:10	もう帰ったほう	has:돌아가는 편	keep	rewrites
+cx:past-side:10	切ってあったほうを使う。	잘라 둔 편을 쓴다.	keep	rewrites
+cx:past-side:10	絵といったほうの話だ。	그림이라는 편의 이야기다.	keep	rewrites
+cx:past-side:10	好きだと言ったほうの席だ。	좋아한다고 말한 편의 자리다.	fix	rewrites
+cx:past-side:10	来なかったほうの席。	오지 않았던 편의 자리.	keep	rewrites
+cx:past-side:10	食べるほうを選ぶ。	먹는 편을 선택한다.	keep	rewrites
+cx:past-side:10	勝った方のチームが旗を持つ。	이긴 편의 팀이 기를 가진다.	keep	rewrites
+cx:past-side:20	先に食べちゃったほうがいい。	먼저 먹어버리는 편이 좋다.	fix	rewrites
+cx:past-side:20	もう開けちゃった方がいいよ。	has:열어버리는 편이 좋아	fix	rewrites
+cx:past-side:20	もう帰っちゃったほうが…。	has:돌아가버리는 편이	fix	rewrites
+cx:past-side:30	負けちゃったほうの席。	져버린 편의 자리.	fix	rewrites
+cx:past-side:30	忘れちゃった方がいらっしゃいます。	잊어버린 분이 계십니다.	fix	rewrites
+cx:past-side:20	忘れてしまったほうがいい。	잊어버리는 편이 좋다.	keep	rewrites
+cx:past-side:30	もう取っちゃったよ。	벌써 취해버렸어.	keep	rewrites

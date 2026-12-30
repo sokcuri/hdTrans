@@ -32,7 +32,7 @@ cx:act-judged:10	帰るって簡単に言うけど。	has:돌아간다고	keep	r
 cx:act-judged:10	来るって本当に言ってた。	has:온다고	keep	rewrites
 cx:act-judged:10	彼が来るって嬉しそうだった。	has:온다고	keep	rewrites
 normalize:quoted-particle-tte	むだづかいしちゃ だめだよっていわれましたが➡	has:말을 들었	keep	normalize
-normalize:quoted-particle-tte	絶対捨てるなって言うの。	has:버리지 말라고	keep	normalize
+normalize:quoted-particle-tte	母は捨てるなって言うの。	has:버리지 말라고	keep	normalize
 normalize:quoted-particle-tte	慌てるなって言われた。	has:당황하지 말라	keep	normalize
 normalize:quoted-particle-tte	泣いてるなって思った。	has:울고 있다고	fix	normalize
 normalize:quoted-particle-tte	誰かいるなって感じた。	has:있다고	fix	normalize
@@ -67,7 +67,7 @@ normalize:teru-na-quoted	すっかり忘れちゃってるなって話だ。	has
 normalize:teru-na-quoted	びっくりしちゃってるなって言われた。	has:놀라버렸다	fix	normalize
 normalize:quoted-particle-tte	何もしないでいるなって言われた。	lacks:되어	keep	normalize
 normalize:quoted-particle-tte	何も言わないでいるなって言われた。	has:있지 말라	fix	normalize
-normalize:quoted-particle-tte	よく見てるなっていう。	has:보고 있다고	keep	normalize
+normalize:quoted-particle-tte	よく食べてるなっていう。	has:먹고 있다고	keep	normalize
 normalize:quoted-particle-tte	だらっとしているなって命じられた。	has:있지 말라	fix	normalize
 normalize:quoted-particle-tte	ふわふわしているなって言われた。	lacks:말라	keep	normalize
 normalize:quoted-particle-tte	にやにやしているなって言われた。	lacks:말라	keep	normalize

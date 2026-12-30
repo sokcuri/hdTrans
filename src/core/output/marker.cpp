@@ -196,7 +196,8 @@ std::string RemapEndingClass(std::string_view suffix) {
         case '0': case '8': c = '4'; break;
         case '4': c = '1'; break;
         case '9': c = '7'; break;
-        case 'A': case 'B': c = '8'; break;
+        case 'A': c = '2'; break;
+        case 'B': c = '8'; break;
         default: return std::string(suffix);
     }
     std::string out(1, c);
@@ -340,6 +341,33 @@ bool SpokenEnd(std::string_view key, std::string_view suffix, std::string_view a
     return false;
 }
 
+// The adverb BuildAction adds for the auxiliary at i to the verb before it, which writes both (やり|すぎ 너무 하다, 話し|合 서로 말하다); 0
+// for none.
+int AdverbAction(const std::vector<ResolvedItem>& items, int i) {
+    if (i < 1 || static_cast<uint8_t>(items[i - 1].detailKind) != 10 || items[i - 1].endingLength != 0) return 0;
+    const std::string_view surface = items[i].surface;
+    if (surface == kJaTsudzuke || surface == kJaTsudzukeKanji) return 1;
+    if (surface == kJaSugiKanji || surface == kJaSugi) return 2;
+    if (surface == kJaNaoKanji || surface == kJaNao) return 3;
+    if (surface == kJaA || surface == kJaAiKanji || surface == kJaKawaKanji || surface == kJaKawa) return 4;
+    if (surface == kJaMaku || surface == kJaAsa || surface == kJaAsaKanji || surface == kJaChira || surface == kJaChiraKanji) return 5;
+    if (surface == kJaKi || surface == kJaTsuku || surface == kJaTsukuKanji || surface == kJaOwaKanji) return 6;
+    return 0;
+}
+
+// Whether the いる at i is written with the state before it, which takes its ending (似ている 비슷하다, 高すぎている人 너무 높은 사람). It is a word
+// of its own after an auxiliary that the verb before it writes (やり|すぎ|ている 너무 하고 있다), after a すぎる whose adjective is a verb in Korean (Av:
+// 知らなすぎている 너무 모르고 있다), and after any すぎる when its row says more than いる (高すぎているように見える).
+bool IruOfState(const std::vector<ResolvedItem>& items, int i) {
+    if (i < 1 || i >= static_cast<int>(items.size()) || !Contains(GAttr(items[i]), "Da")) return false;
+    const ResolvedItem& state = items[i - 1];
+    if (!DirectCode(state).starts_with("57") || AdverbAction(items, i - 1) != 0) return false;
+    if (i > 1 && (state.surface == kJaSugiKanji || state.surface == kJaSugi) && (KeiyoX(items[i - 2]) || DakeiyoX(items[i - 2]))) {
+        return EntryText(items[i]) == "&HN@" && !Contains(GAttr(items[i - 2]), "Av");
+    }
+    return Contains(GAttr(state), "Va") || Contains(GAttr(state), "St");
+}
+
 }  // namespace
 
 bool HighLeadPair(std::string_view s) {
@@ -445,11 +473,7 @@ std::string Composer::Build(int i, int action, std::string_view mode) {
         sc.text = kNoDirectEntry;
         return sc.text;
     }
-    if (Contains(GAttr(it), "Da") && linked >= 0) {
-        const ResolvedItem& l = items[linked];
-        if (Contains(GAttr(l), "Va") && DirectCode(l).starts_with("57")) return sc.text;
-        if (Contains(GAttr(l), "St") && DirectCode(l).starts_with("57")) return sc.text;
-    }
+    if (IruOfState(items, i)) return sc.text;
     std::string stem(EntryText(it));
     std::string suffix(DirectText(it));
     std::string key, replacement;
@@ -457,15 +481,17 @@ std::string Composer::Build(int i, int action, std::string_view mode) {
     const std::string_view surface = it.surface;
     if (linked >= 0 && (surface == kJaSugiKanji || surface == kJaSugi)) {
         const ResolvedItem& l = items[linked];
+        if (IruOfState(items, next) && !DirectText(items[next]).empty()) suffix = DirectText(items[next]);
         switch (First(internal::EntryAt(l, 0).code)) {
             case '7':
                 if (KeiyoX(l)) {
                     const auto [head, marker] = CutLast(EntryText(l), 4);
                     std::string r(head);
-                    const std::string remapped = RemapEndingClass(DirectText(it));
+                    const std::string remapped = RemapEndingClass(suffix);
                     const auto [cls, rest] = FirstByte(remapped);
                     if (!r.empty() && Contains(GAttr(l), "Av") && remapped == kKoIlDa) r = NormalizeDakeiyoText(linked, r);
                     r += LookupDollar(Cat({marker, cls}), *generated_);
+                    if (cls == "1" || cls == "2") r = DropRieulBefore(std::move(r), rest);
                     if (WidthOf(suffix) > 1) r += rest;
                     sc.text = std::move(r);
                     return sc.text;
@@ -475,10 +501,11 @@ std::string Composer::Build(int i, int action, std::string_view mode) {
                 if (DakeiyoX(l)) {
                     const auto [head, marker] = CutLast(EntryText(l), 4);
                     std::string r(head);
-                    const std::string remapped = RemapEndingClass(DirectText(it));
+                    const std::string remapped = RemapEndingClass(suffix);
                     const auto [cls, rest] = FirstByte(remapped);
                     r += LookupPercent(Cat({marker, cls}), *generated_);
                     if (!r.empty() && Contains(GAttr(l), "Av") && remapped == kKoIlDa) r = NormalizeDakeiyoText(linked, r);
+                    if (cls == "1" || cls == "2") r = DropRieulBefore(std::move(r), rest);
                     if (WidthOf(suffix) > 1) r += rest;
                     sc.text = std::move(r);
                     return sc.text;
@@ -486,27 +513,10 @@ std::string Composer::Build(int i, int action, std::string_view mode) {
                 break;
         }
     }
-    if (linked >= 0 && static_cast<uint8_t>(items[linked].detailKind) == 10 && items[linked].endingLength == 0) {
-        int request = 0;
-        if (surface == kJaTsudzuke || surface == kJaTsudzukeKanji) {
-            request = 1;
-        } else if (surface == kJaSugiKanji || surface == kJaSugi) {
-            request = 2;
-        } else if (surface == kJaNaoKanji || surface == kJaNao) {
-            request = 3;
-        } else if (surface == kJaA || surface == kJaAiKanji || surface == kJaKawaKanji || surface == kJaKawa) {
-            request = 4;
-        } else if (surface == kJaMaku || surface == kJaAsa || surface == kJaAsaKanji || surface == kJaChira ||
-                   surface == kJaChiraKanji) {
-            request = 5;
-        } else if (surface == kJaKi || surface == kJaTsuku || surface == kJaTsukuKanji || surface == kJaOwaKanji) {
-            request = 6;
-        }
-        if (request != 0) {
-            Build(linked, request, suffix);
-            sc.text.clear();
-            return sc.text;
-        }
+    if (const int request = AdverbAction(items, i); request != 0) {
+        Build(linked, request, suffix);
+        sc.text.clear();
+        return sc.text;
     }
     if (next >= 0 && items[next].surface == kJaNa && KeiyoX(items[next])) {
         sc.text = kKoNeomu;
@@ -613,9 +623,8 @@ std::string Composer::Build(int i, int action, std::string_view mode) {
                 }
             }
             cutStem();
-            const bool code57 = DirectCode(it).starts_with("57");
-            if ((Contains(GAttr(it), "Va") || Contains(GAttr(it), "St")) && code57 && next >= 0 &&
-                Contains(GAttr(items[next]), "Da")) {
+            // The いる after the state gives its ending, unless a rewrite moved that onto the verb (足りているなと 충분하다고).
+            if (IruOfState(items, next) && !DirectText(items[next]).empty()) {
                 const auto c = FirstByte(DirectText(items[next]));
                 key += c.head;
                 suffix = std::string(c.tail);

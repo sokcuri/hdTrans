@@ -70,7 +70,7 @@ cx:potential-na-quote:10	泳ぐことができるなと思った。	헤엄칠 �
 cx:potential-na-quote:12	見ることが出来るなと言われた。	볼 수가 있다는 말을 들었다.	keep	rewrites
 cx:potential-na-quote:14	泳ぐことができるなってば。	헤엄칠 수가 있다니까.	fix	rewrites
 cx:potential-na-quote:12	寝ているなという命令だ。	has:자고 있지 말라는	fix	rewrites
-cx:potential-na-quote:10	報告を待っているなという。	lacks:지 말라	keep	rewrites
+cx:potential-na-quote:10	返事を待っているなという。	lacks:지 말라	keep	rewrites
 cx:potential-na-quote:10	寝ているなということが分かった。	lacks:지 말라	keep	rewrites
 cx:potential-na-quote:12	続きを見ようとしているなと言われた。	lacks:지 말라	keep	rewrites
 cx:potential-na-quote:12	いじられているなと言われた。	lacks:지 말라	keep	rewrites

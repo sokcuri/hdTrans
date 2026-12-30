@@ -734,7 +734,7 @@ aux.stem-only	たい
 //= verb.entrust	Verbs of leaving a task to someone (頼む, 任せる), before which 後は is what is left to do.
 //= verb.example-object	Verbs of seeing, buying, eating, drinking, making and reading, whose object a noun in でも offers as an example: (이)라도, not the place 에서도 (家でも買うか 집이라도 살까, 本でも読め 책이라도 읽어).
 //= verb.extent	Verbs of moving or changing by some amount, before which ちょっと is how far, not how long (ちょっと離れて 조금 떨어져).
-//= verb.happening	Starts and ends of Japanese verbs of what appears, happens or is felt, which no one does on purpose: with ね they are observed, not promised (始まるね, 思い出すね, 照れるね). Not 出る, which the speaker does (先に出るね 먼저 나갈게).
+//= verb.happening	Starts and ends of Japanese verbs of what appears, happens or is felt, which no one does on purpose: with ね they are observed, not promised (始まるね, 思い出すね, 照れるね, 声をのむね). Not 出る, which the speaker does (先に出るね 먼저 나갈게).
 //= word.liking	Starts of words of liking and delight that make a やばい right before or after them praise, 대박 (かわいすぎてやばい, やばい、可愛い).
 //= word.laugh-comment	Words of internet speech that comment on what was just said by laughing at it, read as the predicate 웃기다 (ワロタ 웃겨, 長すぎワロタ 너무 길어서 웃겨).
 //= verb.polite-remark	Starts of verbs of eating and drinking whose polite ますね after an adverb of amount (adverb.amount) remarks on how much the listener eats, not a promise (たくさん食べますね 많이 먹네요; ここで食べますね 먹을게요).
@@ -9201,6 +9201,10 @@ verb.happening	わろた
 verb.happening	ワロス
 verb.happening	わろす
 verb.happening	効
+verb.happening	声をの
+verb.happening	こえをの
+verb.happening	声を呑
+verb.happening	声を吞
 
 verb.stay	待
 verb.stay	見
@@ -9888,6 +9892,13 @@ verb.result-state	変わ
 verb.result-state	繋が
 verb.result-state	離れ
 verb.result-state	揃
+verb.result-state	そろ
+verb.result-state	出そろ
+verb.result-state	出揃
+verb.result-state	打ち揃
+verb.result-state	顔が揃
+verb.result-state	顔がそろ
+verb.result-state	条件が揃
 verb.result-state	空
 verb.result-state	終わ
 verb.result-state	整
