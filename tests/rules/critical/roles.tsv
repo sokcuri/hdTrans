@@ -131,3 +131,4 @@ cx:favour-recipient:40	皆さんに配らせていただいています。	has:�
 cx:favour-recipient:40	先生に書かせていただいています。	has:선생님에게	fix	rewrites
 cx:favour-recipient:40	皆さんに配っていただいています。	has:여러분이	keep	rewrites
 segmentation:final-predicate	東京から参りました 田中です。	has:온 타나카	fix	segment
+cx:yo-promise:10	「初めて聞くよ」	lacks:들을게	fix	rewrites
