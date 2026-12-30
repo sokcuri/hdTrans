@@ -664,6 +664,7 @@ aux.stem-only	たい
 //= spelling.paused-word	Words said with a pause inside whose tail is a word of its own, HEAD=TAIL with HEAD what the kana before the pause end in (どう……して どうして, ありがとう、ございます; spec SND-43).
 //= spelling.slurred	Slurred spellings of a demonstrative and its noun, of a casual なる and of すると after そう or こう, FROM=TO, read as TO where no hiragana other than a particle stands before them (そん時はそん時 その時はその時, あん子 あの子, やんなる 嫌になる, そーすっと そうすると; spec LEX-5076).
 //= spelling.slurred-inner	Spellings slurred inside a casual ending or phrase, FROM=TO, read as TO wherever they stand (行かなくっちゃ 行かなくちゃ, 言わなきゃよかった 言わなければよかった, 予感がすんだ 予感がするんだ; spec LEX-5076).
+//= spelling.ikenno-must	What stands before いけんの？ where it asks いけないの？ (行かんといけんの？, 何がいけんの？); elsewhere spelling.slurred reads it as いけるの？ (一人でいけんの？; spec LEX-5076).
 //= spelling.slurred-initial	Spoken words with their first kana dropped or a くっ doubled, FROM=TO, read as TO only where a clause starts (んだよ、 なんだよ, んだその なんだその, んじゃーね じゃーね, でっか！ でかっ！).
 //= spelling.variant	Spellings of a grammatical word written as its other spelling before lookup, VARIANT=SPELLING, so that both read alike (痛い程に 痛いほどに, 見たとき 見た時).
 //= spelling.variant-after-word	Kanji variants of spelling.variant also respelled after a kanji or katakana, not only after hiragana (子供程 子供ほど).
@@ -8275,22 +8276,22 @@ spelling.slurred	できんのかよ=できるのかよ
 spelling.slurred	できんだよ=できるんだよ
 spelling.slurred	できんだ。=できるんだ。
 spelling.slurred	できんだから=できるんだから
-spelling.slurred-inner	んといけんの？=んといけないの？
-spelling.slurred-inner	いといけんの？=いといけないの？
-spelling.slurred-inner	るといけんの？=るといけないの？
-spelling.slurred-inner	だといけんの？=だといけないの？
-spelling.slurred-inner	てはいけんの？=てはいけないの？
-spelling.slurred-inner	ではいけんの？=ではいけないの？
-spelling.slurred-inner	くはいけんの？=くはいけないの？
-spelling.slurred-inner	たらいけんの？=たらいけないの？
-spelling.slurred-inner	だらいけんの？=だらいけないの？
-spelling.slurred-inner	てもいけんの？=てもいけないの？
-spelling.slurred-inner	何がいけんの？=何がいけないの？
-spelling.slurred-inner	なにがいけんの？=なにがいけないの？
-spelling.slurred-inner	どこがいけんの？=どこがいけないの？
-spelling.slurred-inner	なんでいけんの？=なんでいけないの？
-spelling.slurred-inner	何でいけんの？=何でいけないの？
-spelling.slurred-inner	どうしていけんの？=どうしていけないの？
+spelling.ikenno-must	んと
+spelling.ikenno-must	いと
+spelling.ikenno-must	ると
+spelling.ikenno-must	だと
+spelling.ikenno-must	ては
+spelling.ikenno-must	では
+spelling.ikenno-must	くは
+spelling.ikenno-must	たら
+spelling.ikenno-must	だら
+spelling.ikenno-must	ても
+spelling.ikenno-must	何が
+spelling.ikenno-must	なにが
+spelling.ikenno-must	どこが
+spelling.ikenno-must	なんで
+spelling.ikenno-must	何で
+spelling.ikenno-must	どうして
 spelling.slurred-inner	ざるをえな=ざるを得な
 spelling.slurred-inner	ざるをえず=ざるを得ず
 spelling.slurred-inner	ざるをえん=ざるを得ない

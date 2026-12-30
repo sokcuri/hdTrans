@@ -4938,6 +4938,9 @@ bool SingleDegree(std::string_view number, std::string_view before, std::string_
 }  // namespace
 
 void DegreeAfterNumber(Flusher& f) {
+    Item* first = f.w.chain.head;
+    while (first != nullptr && first->group->surface != "度") first = first->next;
+    if (first == nullptr) return;
     // The 度 of the line that state a level, by sentence: where one is a degree the others are too.
     struct Level {
         Item* item;
@@ -4948,7 +4951,7 @@ void DegreeAfterNumber(Flusher& f) {
     };
     std::vector<Level> levels;
     std::size_t sentence = 0;
-    for (Item* it = f.w.chain.head; it != nullptr; it = it->next) {
+    for (Item* it = first; it != nullptr; it = it->next) {
         const std::string_view surface = it->group->surface;
         if (surface != "度") {
             if (surface.find_first_of("!?\n") != std::string_view::npos || surface.find("。") != std::string_view::npos ||

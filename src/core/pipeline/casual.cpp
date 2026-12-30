@@ -1995,6 +1995,12 @@ bool SpokenSpelling(std::string_view s, size_t pos, Match& m) {
         }
         return false;
     };
+    constexpr std::string_view kIkenno = "いけんの？";
+    if (starts && s.substr(pos).starts_with(kIkenno) && dict::EndsWithMember(HDTRANS_CLASS("spelling.ikenno-must"), s.substr(0, pos)) > 0) {
+        m.group[1] = "いけないの？";
+        m.end = pos + kIkenno.size();
+        return true;
+    }
     if (starts && (pos == 0 || !IsHiraganaClass(Before(s, pos)) || In(Before(s, pos), U"はがをにでともへや")) && pairAt(dict::ClassMembers(HDTRANS_CLASS("spelling.slurred")))) return true;
     if (starts && pairAt(dict::ClassMembers(HDTRANS_CLASS("spelling.slurred-inner")))) return true;
     // The pairs of spelling.slurred-initial where a clause starts.
