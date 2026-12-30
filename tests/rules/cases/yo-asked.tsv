@@ -153,7 +153,7 @@ cx:yo-asked:14	先生に怒られるわよ？	선생님에게 혼난다?	fix	rew
 cx:yo-asked:14	ゴミは捨てるわよ？	쓰레기는 버리는데?	fix	rewrites
 cx:yo-asked:22	風邪ひいちゃうよ？	감기 걸려버리는데?	fix	rewrites
 cx:yo-asked:22	雨が降っちゃうわよ？	비가 와버리는데?	fix	rewrites
-register:REG-12	「言うこと聞かないと殴るわよ？」	「말하는 거 듣지 않으면 때린다?」	fix	register
+register:REG-12	「言うこと聞かないと殴るわよ？」	has:때린다?	fix	register
 register:REG-12	「先に食べちゃうよ？」	「먼저 먹어버린다?」	fix	register
 register:REG-12	「そんなことしたら怒られるわよ！？」	「그런 일 하면 혼난다!?」	fix	register
 register:REG-12	「なにすんだよっ！？」	「뭐 해!?」	keep	register

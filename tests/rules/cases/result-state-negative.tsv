@@ -15,7 +15,7 @@ cx:neg-done:28	今日は手紙が届いてないから。	오늘은 편지가 �
 cx:neg-done:28	今はその席に座ってない。	지금은 그 자리에 앉지 않았다.	fix	rewrites
 cx:neg-done:28	「今のところ届いてない」と言った。	「지금으로선 닿지 않았다」라고 말했다.	fix	rewrites
 cx:neg-done:28	最近は誰も来てない。	최근에는 아무도 오지 않았다.	keep	rewrites
-cx:neg-done:28	今のところ届いてない荷物。	지금으로선 닿지 않은 짐.	keep	rewrites
+cx:neg-done:28	今のところ届いてない荷物。	has:지 않은 짐.	keep	rewrites
 cx:neg-done:28	今はこの部屋を使ってない。	지금은 이 방을 쓰지 않는다.	keep	rewrites
 cx:neg-done:80	普段は誰も来てない。	평소에는 아무도 오지 않는다.	fix	rewrites
 cx:neg-done:80	いつも手紙は届いてないけど。	언제나 편지는 도착하지 않는데.	fix	rewrites

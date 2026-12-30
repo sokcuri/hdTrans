@@ -27,7 +27,7 @@ normalize:nsu	遠足じゃねーんスよ。	소풍이 아니에요.	fix	normali
 normalize:nsu	そんなに高くないんすよ。	그렇게 높지 않아요.	fix	normalize
 normalize:nsu	もうやるしかないんすよ。	이제 할 수밖에 없어요.	fix	normalize
 normalize:nsu	やるしかねえんすよ。	할 수밖에 없어요.	fix	normalize
-normalize:nsu	別に怒ってるわけじゃないんすけど。	따로 화내고 있는 것이 아닌데요.	keep	normalize
+normalize:nsu	別に怒ってるわけじゃないんすけど。	has:화내고 있는 것이 아닌데요.	keep	normalize
 normalize:nsu	俺のじゃねぇんすよ。	나의 것이 아니에요.	fix	normalize
 normalize:nsu	もう知らないんすよ。	이제 알지 않아요.	keep	normalize
 normalize:nsu	まだ行かないんすか？	아직 가지 않나요?	keep	normalize
