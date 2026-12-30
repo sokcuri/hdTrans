@@ -33,3 +33,52 @@ segmentation:final-predicate	こちらにあります 白い粉は全部入れ�
 segmentation:final-predicate	大根は切ってあります 皮は残します。	has:두었습니다	fix	segment
 segmentation:final-predicate	電話が来ました 店長が。	has:왔습니다	fix	segment
 segmentation:final-predicate	すごかったです 青 赤。	has:파랑 빨강	keep	segment
+cx:past-space-asked:10	どうします 先生？	어떻게 합니까 선생님?	fix	rewrites
+cx:past-space-asked:10	どうします 社長？	어떻게 합니까 사장?	fix	rewrites
+cx:past-space-asked:10	いつ行きます 先輩？	언제 갑니까 선배?	fix	rewrites
+cx:past-space-asked:10	何にします お客さん？	무엇으로 합니까 손님?	fix	rewrites
+cx:past-space-asked:10	どこで食べます 部長？	어디서 먹습니까 부장?	fix	rewrites
+cx:past-space-asked:10	だれを呼びます 店長？	누구를 부릅니까 점장?	fix	rewrites
+cx:past-space-asked:10	どうします 先生！	어떻게 합니까 선생님!	fix	rewrites
+cx:past-space-asked:10	どれにします お母さん？	어느 것으로 합니까 엄마?	fix	rewrites
+cx:past-space-asked:10	行きます 先生。	갑니다 선생님.	keep	rewrites
+cx:past-space-asked:10	そろそろ始めます 先生！	슬슬 시작합니다 선생님!	keep	rewrites
+cx:past-space-asked:10	いただきます 先生！	잘 먹겠습니다 선생님!	keep	rewrites
+cx:past-space-asked:10	何度も行きます 先生。	몇 번이나 갑니다 선생님.	keep	rewrites
+cx:past-space-asked:10	誰よりも頑張ります 先生！	누구보다 노력하겠습니다 선생님!	keep	rewrites
+cx:past-space-asked:10	終わりました 先生。	끝났습니다 선생님.	keep	rewrites
+cx:past-space-asked:20	だれです あなた？	누구입니까 당신?	fix	rewrites
+cx:past-space-asked:20	どなたです あなた？	어떤 분입니까 당신?	fix	rewrites
+cx:past-space-asked:20	何です これ？	무엇입니까 이것?	fix	rewrites
+cx:past-space-asked:20	どこです ここ？	어디입니까 여기?	fix	rewrites
+cx:past-space-asked:20	どちらさまです あなた？	has:입니까 당신?	fix	rewrites
+cx:past-space-asked:20	本物です これ。	진짜입니다 이것.	keep	rewrites
+cx:past-space-asked:20	元気です 先生。	건강합니다 선생님.	keep	rewrites
+cx:past-space-asked:20	いい天気です 今日は。	좋은 날씨입니다 오늘은.	keep	rewrites
+cx:past-space-asked:20	プラスいくらです みたいな話。	플러스 얼마입니다 같은 이야기.	keep	rewrites
+segmentation:final-predicate	東京から参りました 田中です。	도쿄에서 온 타나카입니다.	fix	segment
+segmentation:final-predicate	隣の町から来ました 山田です。	옆의 마을에서 온 야마다입니다.	fix	segment
+segmentation:final-predicate	広報部でお手伝いをしています 山本です。	홍보부에서 돕고 있습니다 야마모토입니다.	keep	segment
+segmentation:final-predicate	向こうに見えます 赤い屋根が駅です。	저쪽으로 보이는 붉은 지붕이 역입니다.	keep	segment
+segmentation:final-predicate	こちらにあります 本を読んでください。	이쪽에 있는 책을 읽어 주세요.	keep	segment
+segmentation:final-predicate	「お先に失礼します」なんて 誰も言わない。	「먼저 실례하겠습니다」 같은 건 아무도 말하지 않는다.	keep	segment
+segmentation:final-predicate	こんにちは 天気予報を担当しています 佐藤です。	안녕하세요 일기 예보를 담당하고 있는 사토입니다.	fix	segment
+segmentation:final-predicate	わかりました 先生。	알겠습니다 선생님.	keep	segment
+segmentation:final-predicate	今日も行きます 佐藤です。	오늘도 갑니다 사토입니다.	keep	segment
+segmentation:final-predicate	すぐ戻ります 待っていてください。	바로 돌아옵니다 기다리고 있어 주세요.	keep	segment
+segmentation:final-predicate	終わりました みんな帰ろう。	끝났습니다 모두 돌아가자.	keep	segment
+cx:past-space-asked:10	行きます 先生？	갑니까 선생님?	fix	rewrites
+cx:past-space-asked:10	見ました 社長？	보았습니까 사장?	fix	rewrites
+cx:past-space-asked:10	誰やら わからないです これ。	has:모릅니다	keep	rewrites
+cx:past-space-asked:10	何と 半額です 皆さん。	has:반액입니다	keep	rewrites
+cx:past-space-asked:10	何と言います 先生？	뭐라고 말합니까 선생님?	fix	rewrites
+cx:past-space-asked:10	何から何まで 見ました 皆さん。	has:보았습니다	keep	rewrites
+cx:past-space-asked:10	いつになく元気です 今日は。	평소와 다르게 건강합니다 오늘은.	keep	rewrites
+cx:past-space-asked:10	何はともあれ無事です 皆さん。	아무튼 무사합니다 여러분.	keep	rewrites
+cx:past-space-asked:10	どこからどこまで 行きます 先生。	어디에서 어디까지 갑니까 선생님.	fix	rewrites
+segmentation:final-predicate	「ありがとうございます」 なんて言えない。	「감사합니다」 같은 건 말할 수 없다.	keep	segment
+segmentation:final-predicate	あちらにあります 時計台です。	저쪽에 있는 시계탑입니다.	keep	segment
+segmentation:final-predicate	駅前にございます お店です。	lacks:니다 가게	fix	segment
+segmentation:final-predicate	三十分後に始まります 会議です。	30분 후에 시작합니다 회의입니다.	keep	segment
+segmentation:final-predicate	一回冷ます はい。	한 번 식힌다 네.	keep	segment
+segmentation:final-predicate	人をだました はい。	사람을 속였다 네.	keep	segment

@@ -410,6 +410,21 @@ bool ImperativeVerb(const std::vector<Capture::Item>& items, std::size_t i) {
     return next.empty() || !Kana(next[0]);
 }
 
+// Whether the last word of the line but marks is な on the verb stem before it (自分で払いな), a command as なさい is.
+bool StemNa(const std::vector<Capture::Item>& items) {
+    std::size_t i = items.size();
+    const auto clipped = [](char32_t c) { return std::u32string_view(U"っッー").find(c) != std::u32string_view::npos; };
+    const auto word = [&](const std::u32string& s) {
+        return std::any_of(s.begin(), s.end(), [&](char32_t c) { return (Kana(c) && !clipped(c)) || Kanji(c); });
+    };
+    while (i > 0 && !word(ToU32(items[i - 1].surface))) i--;
+    constexpr int kStem = 10;  // the conjugation branch of the 連用形
+    if (i < 2) return false;
+    std::u32string na = ToU32(items[i - 1].surface);
+    while (na.size() > 1 && clipped(na.back())) na.pop_back();
+    return na == U"な" && items[i - 1].ending.empty() && items[i - 2].verb && items[i - 2].kind == kStem;
+}
+
 // The keigo and command checks of a dialogue line: reader.tsv's keigo, keigo-prefix and command-form rows
 // as keigo.tsv spells them in the source, and the verbs the word stage read in the imperative.
 void KeigoAndCommand(const Data& d, std::u32string_view text, const std::vector<Capture::Item>& items, bool& keigo,
@@ -601,6 +616,7 @@ PreLine ReadLine(const Data& data, std::size_t i, const std::string& ja, const s
         const std::vector<Capture::Item> items = capture.Items(i);
         for (const auto& x : items) rows.push_back({x.sentence, x.token, ToU32(x.surface), ToU32(x.target), ToU32(x.ending)});
         KeigoAndCommand(data, ja32, items, line.keigo, line.command);
+        line.stemNa = StemNa(items);
     }
     line.items = ConvertLine(d, ja32, rows);
     line.imp = Imperative(d, ja32);

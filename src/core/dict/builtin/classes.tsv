@@ -584,6 +584,7 @@ aux.stem-only	たい
 //= particle.before-kana-compound	Particles of a verb's argument, and the く of an adverb, right before a kana stem in だ whose continuative is a noun, after which its bare し is the verb (体を乗りだし、 몸을 내밀고), not the し after a copula (いい考えだし 좋은 생각이고; spec LEX-7480).
 //= particle.before-verdict	Particles after which あり and なし of word.copula-verdict before a copula are a verdict, 괜찮다 and 안 되다, not a label of the word before (それもありだな, それってありなの, それはそれでありだな; spec LEX-5112).
 //= particle.case-before-stem	The case particles after which a verb stem in kana goes on (二つにわけ、, パンをわけない).
+//= particle.closing-na	The spellings of the な that closes a phrase or a sentence as one word (帰るからな, 行こうかなあ).
 //= particle.contrast	Particles after ではない or ではなかった that make a contrast that goes on (大した傷ではないが), which keeps the topic particle.
 //= particle.copies-subject	Particles of a subject or topic after which copies of a word said apart are its predicate, not an interjection (財布が、ない ない).
 //= particle.do-angle	Particles that may stand between 度 and a word of word.do-angle.
@@ -7679,6 +7680,12 @@ question.wonder-not	いくらでも
 question.wonder-not	いくら丼	LEX-7401: salmon roe, no question
 question.wonder-not	いくら醤油	LEX-7401
 question.wonder-not	いくらの醤油	LEX-7401
+question.wonder-not	いつになく	SPC-21: unusually, no question
+question.wonder-not	何はともあれ	SPC-21: anyway, no question
+question.wonder-not	何はさておき	SPC-21
+question.wonder-not	なにとぞ	SPC-21: please, no question
+question.wonder-not	何やら	SPC-21: some, no question
+question.wonder-not	なにやら	SPC-21
 question.wonder-not	どうと言う事のない	LEX-4356: of no account, no question
 question.wonder-not	どうという事のない	LEX-4356
 question.wonder-not	どうということのない	LEX-4356
@@ -17340,6 +17347,7 @@ noun.trouble	骨折
 //= segment.function-word-not	Starts of a longer reading at a member of segment.function-word (しかしない, もしもし), which it leaves alone.
 //= follower.quoting-verb	Starts of the verbs of saying, thinking and feeling after a って that quotes a clause ending in a final particle (いいなって思う, 今はっていう).
 //= follower.quoting-noun	Nouns after such a って that the quotation describes, before which it is という (こいよって感じだ, かなって気持ち).
+//= follower.noda-noun	Nouns after んだなって that the quotation describes, besides follower.quoting-noun (行くんだなってことは 가는구나라는 것은, んだなって時); any other word there takes と.
 //= adjective.act-judged	Starts of the words that judge an act named by a clause in って, which is their topic, (다)는 건 (生きるって素晴らしい 산다는 건 훌륭하다; not うるさい or しつこい, said of one who keeps saying it).
 //= segment.bound-follower	Words that go on from the predicate before a space, which does not end its phrase there (行きます から, 話します よう).
 //= segment.no-predicate	Words that end like a predicate and are none, before a space.
@@ -17348,6 +17356,10 @@ noun.trouble	骨折
 //= segment.reply-phrase	Replies and cries of relief that end their phrase when they stand alone before a space (わかった ご苦労).
 //= segment.clause-opener	Words that open a clause after a predicate and a space (行きたい でも, 終わった だから).
 //= segment.reply-opener	Replies and calls that stand alone after a predicate and a space (やりたい はい).
+//= segment.introduces	Copulas after a noun that introduces who speaks, whom a polite form before a space may describe (横浜から参りました 佐藤です).
+//= segment.naming	Words of naming after a noun, which a polite form before a space describes (司会を務めます 佐藤と申します).
+//= segment.su-verb	Kanji of verbs in す whose ます and ました right after the kanji are plain forms (人を励ます, 目を覚ました), no polite ones.
+//= segment.group-called	Words that call the listeners without a suffix, after a space (行きます みんな？).
 noun.excess-quality	イケメン
 noun.excess-quality	ギャル
 noun.excess-quality	ピュア
@@ -18479,6 +18491,91 @@ follower.quoting-noun	疑問
 follower.quoting-noun	顔
 follower.quoting-noun	想い
 follower.quoting-noun	思い出
+follower.noda-noun	こと
+follower.noda-noun	事
+follower.noda-noun	の。
+follower.noda-noun	のは
+follower.noda-noun	のが
+follower.noda-noun	のも
+follower.noda-noun	のを
+follower.noda-noun	のに
+follower.noda-noun	のか
+follower.noda-noun	のだ
+follower.noda-noun	のです
+follower.noda-noun	とこ
+follower.noda-noun	ところ
+follower.noda-noun	とき
+follower.noda-noun	時が
+follower.noda-noun	時は
+follower.noda-noun	時も
+follower.noda-noun	時だ
+follower.noda-noun	時で
+follower.noda-noun	時の
+follower.noda-noun	わけ
+follower.noda-noun	訳
+follower.noda-noun	やつ
+follower.noda-noun	奴
+follower.noda-noun	もの
+follower.noda-noun	もん
+follower.noda-noun	物
+follower.noda-noun	人が
+follower.noda-noun	人も
+follower.noda-noun	人は
+follower.noda-noun	人だ
+follower.noda-noun	人の
+follower.noda-noun	気が
+follower.noda-noun	気は
+follower.noda-noun	気も
+follower.noda-noun	気に
+follower.noda-noun	気だ
+follower.noda-noun	実感が
+follower.noda-noun	実感を
+follower.noda-noun	実感も
+follower.noda-noun	実感は
+follower.noda-noun	実感に
+follower.noda-noun	感覚
+follower.noda-noun	雰囲気
+follower.noda-noun	空気
+follower.noda-noun	瞬間
+follower.noda-noun	場面
+follower.noda-noun	シーン
+follower.noda-noun	部分
+follower.noda-noun	所が
+follower.noda-noun	所は
+follower.noda-noun	所も
+follower.noda-noun	点が
+follower.noda-noun	点は
+follower.noda-noun	点も
+follower.noda-noun	言葉
+follower.noda-noun	声
+follower.noda-noun	台詞
+follower.noda-noun	セリフ
+follower.noda-noun	理由
+follower.noda-noun	状況
+follower.noda-noun	状態
+follower.noda-noun	発想
+follower.noda-noun	発見
+follower.noda-noun	感想
+follower.noda-noun	感動が
+follower.noda-noun	感動を
+follower.noda-noun	安心感
+follower.noda-noun	不安
+follower.noda-noun	期待が
+follower.noda-noun	期待を
+follower.noda-noun	確信
+follower.noda-noun	結論
+follower.noda-noun	メッセージ
+follower.noda-noun	イメージ
+follower.noda-noun	コメント
+follower.noda-noun	ニュース
+follower.noda-noun	パターン
+follower.noda-noun	タイミング
+follower.noda-noun	考えが
+follower.noda-noun	思いが
+follower.noda-noun	思いを
+follower.noda-noun	思いも
+particle.closing-na	な
+particle.closing-na	なあ
 adjective.act-judged	すご
 adjective.act-judged	凄
 adjective.act-judged	大変
@@ -18555,6 +18652,8 @@ segment.bound-follower	もの
 segment.bound-follower	という
 segment.bound-follower	とか
 segment.bound-follower	など
+segment.bound-follower	なんて
+segment.bound-follower	とでも
 segment.no-predicate	あした
 segment.no-predicate	何だ
 segment.no-predicate	また
@@ -19225,3 +19324,29 @@ noun.cooking-ingredient	りんご
 noun.cooking-ingredient	いちご
 noun.cooking-ingredient	イチゴ
 noun.cooking-ingredient	生地
+segment.introduces	です
+segment.introduces	でした
+segment.introduces	でございます
+segment.introduces	でござる
+segment.naming	と申します
+segment.naming	と申す
+segment.naming	といいます
+segment.naming	と言います
+segment.su-verb	悩
+segment.su-verb	励
+segment.su-verb	騙
+segment.su-verb	覚
+segment.su-verb	冷
+segment.su-verb	醒
+segment.su-verb	済
+segment.su-verb	澄
+segment.su-verb	眩
+segment.su-verb	休
+segment.su-verb	読
+segment.su-verb	組
+segment.su-verb	絡
+segment.su-verb	和
+segment.su-verb	沈
+segment.group-called	みんな
+segment.group-called	皆
+segment.group-called	諸君

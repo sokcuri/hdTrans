@@ -39,3 +39,64 @@ cx:exclaim-quote-to:40	実践しやすい形にアレンジした形なんだな
 cx:exclaim-quote-to:40	そこはアナログなんだなと思い、	거기는 아날로그구나 하고 생각해,	fix	rewrites
 cx:exclaim-quote-to:40	ショッピングモールとはこんな風なんだなと思う。	쇼핑몰이란 이런 식이구나 하고 생각한다.	fix	rewrites
 cx:exclaim-quote-to:40	お兄様に気を許しておいでなんだなと思った。	!rule:cx:exclaim-quote-to:40	keep	rewrites
+cx:exclaim-quote-to:12	悪い人じゃないんだなと知った。	나쁜 사람이 아니라고 알았다.	fix	rewrites
+cx:exclaim-quote-to:12	嘘じゃないんだなって、安心した。	거짓말이 아니라고, 안심했다.	fix	rewrites
+cx:exclaim-quote-to:12	悪い人じゃないんだな。	나쁜 사람이 아니구나.	keep	rewrites
+cx:exclaim-quote-to:12	悪い人じゃないと知った。	나쁜 사람이 아니라는 걸 알았다.	keep	rewrites
+cx:exclaim-quote-to:13	疲れたからだなって、分かった。	지쳤기 때문이라고, 알았다.	keep	rewrites
+cx:exclaim-quote-to:13	疲れたからだな。	지쳤기 때문이네.	keep	rewrites
+cx:exclaim-quote-to:15	やっぱり来たんだなと、驚いた。	역시 왔다고, 놀랐다.	fix	rewrites
+cx:exclaim-quote-to:15	楽しかったんだなと思い知った。	즐거웠다고 깨달았다.	fix	rewrites
+cx:exclaim-quote-to:15	とても高いんだなって、驚いた。	무척 높다고, 놀랐다.	fix	rewrites
+cx:exclaim-quote-to:15	ひとりで悩んでいたんだなと知った。	혼자서 고민하고 있었다고 알았다.	fix	rewrites
+cx:exclaim-quote-to:15	やっぱり来たんだな。	역시 왔구나.	keep	rewrites
+cx:exclaim-quote-to:15	やっぱり来たと驚いた。	역시 왔다고 놀랐다.	keep	rewrites
+cx:exclaim-quote-to:17	彼もここにいたんだなと思った。	그도 여기에 있었다고 생각했다.	fix	rewrites
+cx:exclaim-quote-to:17	猫が三匹いたんだなって、驚いた。	고양이가 세 마리 있었다고, 놀랐다.	fix	rewrites
+cx:exclaim-quote-to:17	昔はここに店があったんだなと知った。	옛날은 여기에 가게가 있었다고 알았다.	fix	rewrites
+cx:exclaim-quote-to:17	彼もここにいた。	그도 여기에 있었다.	keep	rewrites
+cx:exclaim-quote-to:17	猫がいたと言った。	고양이가 있었다고 했다.	keep	rewrites
+cx:exclaim-quote-to:20	もう行くんだなって、寂しくなった。	이제 가는구나 하고, 외로워졌다.	keep	rewrites
+cx:exclaim-quote-to:20	いつも見てるんだなと、うれしくなった。	언제나 보고 있는구나 하고, 기뻐졌다.	fix	rewrites
+cx:exclaim-quote-to:20	よく食べるんだなって笑った。	잘 먹는구나 하고 웃었다.	fix	rewrites
+cx:exclaim-quote-to:20	もう行くんだな。	이제 가는구나.	keep	rewrites
+cx:exclaim-quote-to:20	もう行くと言った。	벌써 간다고 했다.	keep	rewrites
+dict:jisjk:342190	静かなんだなと思った。	조용하구나 하고 생각했다.	fix	ending-defaults
+dict:jisjk:342190	大変なんだなって知った。	힘들구나 하고 알았다.	fix	ending-defaults
+dict:jisjk:342190	彼女が好きなんだなと気づいた。	그녀를 좋아하는구나 하고 눈치챘다.	fix	ending-defaults
+dict:jisjk:342190	嫌いなんだな、やっぱり。	싫구나, 역시.	fix	ending-defaults
+dict:jisjk:342190	きれいなんだなと言った。	예쁘구나라고 말했다.	fix	ending-defaults
+dict:jisjk:342190	同じなんだなと思う。	같구나 하고 생각한다.	fix	ending-defaults
+dict:jisjk:342190	静かなんだな。	조용하구나.	keep	ending-defaults
+dict:jisjk:342190	今日は休みなんだな。	오늘은 휴일이야.	keep	ending-defaults
+dict:jisjk:342190	もう行くんだなと思った。	이제 가는구나 하고 생각했다.	keep	ending-defaults
+cx:exclaim-quote-to:22	終わったなと改めて思う。	끝났군 하고 다시 생각한다.	fix	rewrites
+cx:exclaim-quote-to:22	変わったなと本当に感じる。	바뀌었군 하고 정말 느낀다.	fix	rewrites
+cx:exclaim-quote-to:22	やっと着いたなとすぐ思った。	드디어 도착했군 하고 바로 생각했다.	fix	rewrites
+cx:exclaim-quote-to:22	彼は軍と戦う。	그는 군과 싸운다.	keep	rewrites
+cx:exclaim-quote-to:22	終わったなと思った。	끝났군이라고 생각했다.	keep	rewrites
+cx:exclaim-quote-to:22	疲れたなとため息をついた。	지쳤군 하고 한숨을 쉬었다.	keep	rewrites
+cx:exclaim-quote-to:30	いい人だなとすぐ分かった。	좋은 사람이구나 하고 금방 알았다.	fix	rewrites
+cx:exclaim-quote-to:30	きれいな花だなと改めて思う。	예쁜 꽃이구나 하고 다시 생각한다.	fix	rewrites
+cx:exclaim-quote-to:30	いい人だなと思った。	좋은 사람이구나 하고 생각했다.	keep	rewrites
+cx:exclaim-quote-to:40	先生なんだなとすぐ分かった。	선생님이구나 하고 금방 알았다.	fix	rewrites
+cx:exclaim-quote-to:40	いい本なんだなと改めて思う。	좋은 책이구나 하고 다시 생각한다.	fix	rewrites
+cx:exclaim-quote-to:40	いい本なんだなと思った。	좋은 책이구나 하고 생각했다.	keep	rewrites
+cx:exclaim-quote-to:24	やっぱりそうなんだなと驚いた。	역시 그렇구나 하고 놀랐다.	fix	rewrites
+cx:exclaim-quote-to:24	そうなんだなと、感心した。	그렇구나 하고, 감탄했다.	fix	rewrites
+cx:exclaim-quote-to:24	そうなんだなって改めて分かった。	그렇구나 하고 다시 알았다.	fix	rewrites
+cx:exclaim-quote-to:24	そうなんだなと思った。	그렇구나라고 생각했다.	keep	rewrites
+cx:exclaim-quote-to:30	いい人だなと、感心した。	좋은 사람이구나 하고, 감탄했다.	fix	rewrites
+cx:exclaim-quote-to:40	いい店なんだなと、感心した。	좋은 가게구나 하고, 감탄했다.	fix	rewrites
+cx:final-quote-to:30	もう行くんだなと。	이제 가는구나 하고.	fix	rewrites
+cx:final-quote-to:30	よく飲んだなと。	잘 마셨군 하고.	fix	rewrites
+cx:final-quote-to:30	そうだったんだなと。	그랬었구나 하고.	fix	rewrites
+cx:final-quote-to:30	何をしてるのかと。	무엇을 하고 있는지.	keep	rewrites
+cx:final-quote-to:30	もう帰ろうかと。	이제 돌아갈까 하고.	keep	rewrites
+cx:exclaim-quote-to:11	何をしてたんだろうなと思った。	무엇을 하고 있었을까 하고 생각했다.	fix	rewrites
+cx:exclaim-quote-to:11	誰が来たんだろうなって思う。	누가 왔을까 하고 생각한다.	fix	rewrites
+cx:exclaim-quote-to:11	どこへ行ったんだろうなと。	어디에 갔을까 하고.	fix	rewrites
+cx:exclaim-quote-to:11	どうなるだろうなと考える。	어떻게 될까 하고 생각한다.	fix	rewrites
+cx:exclaim-quote-to:11	きっと来るだろうなと思った。	분명 오겠지라고 생각했다.	keep	rewrites
+cx:exclaim-quote-to:11	もう帰ったんだろうなと思う。	벌써 돌아갔겠지라고 생각한다.	keep	rewrites
+cx:exclaim-quote-to:11	何をしてたんだろうな。	무엇을 하고 있었을까.	keep	rewrites

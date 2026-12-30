@@ -81,6 +81,7 @@ struct PreLine {
     bool imp = false;        // the source ends in a request or command (て, ろ, なさい, ください …)
     bool keigo = false;      // the source holds an honorific or humble form (reader.tsv keigo rows)
     bool command = false;    // a word of the source is in the imperative (命令形)
+    bool stemNa = false;     // the source commands with な on a verb stem at its end (払いな), no exclamation
 };
 
 // Whether a line is speech by its shape: a quote opens it, after white space and an optional speaker tag.

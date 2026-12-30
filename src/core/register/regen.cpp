@@ -1564,9 +1564,10 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
                 }
             }
         }
-        // REG-18: an exclamation with な on a predicate (寒いなぁ) ends in 해체 -네 (춥네): the last sentence end
+        // REG-18: an exclamation with な on a predicate (寒いなぁ) ends in 해체 -네 (춥네): the last sentence end; な on a verb
+        // stem commands (払いな 지불해)
         bool neChanged = false;
-        if (options.levels && dec.exclaimNe && !dec.narration) {
+        if (options.levels && dec.exclaimNe && !dec.narration && !line.stemNa) {
             for (std::size_t q = nodes.size(); q-- > 0;) {
                 if (nodes[q].kind != Kind::V || nodes[q].ctype != CType::final_ || nested[q] || thinkOf(q)) continue;
                 Level now = Level::none;

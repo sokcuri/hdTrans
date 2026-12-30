@@ -43,3 +43,17 @@ cx:neg-clause-ii:10	行かなきゃいいと思う	!rule:cx:neg-clause-ii:10	kee
 cx:neg-clause-ii:10	行かなきゃいいだけだ	!rule:cx:neg-clause-ii:10	keep	rewrites
 cx:neg-clause-ii:10	行かなきゃいいことだ	!rule:cx:neg-clause-ii:10	keep	rewrites
 cx:neg-clause-ii:10	行かなきゃいいのか	!rule:cx:neg-clause-ii:10	keep	rewrites
+cx:neg-clause-naito:10	傘がないなって思ったので、買いたい。	우산이 없다고 생각했으므로, 사고 싶다.	fix	rewrites
+cx:neg-clause-naito:10	誰もいないなって思って、帰りたくなった。	아무도 없다고 생각해, 돌아가고 싶어졌다.	keep	rewrites
+cx:neg-clause-naito:10	時間がないなって思ったけど、行きたい。	시간이 없다고 생각했지만, 가고 싶다.	fix	rewrites
+cx:neg-clause-naito:10	お金がないなと思って、出られない。	돈이 없다고 생각해, 나올 수 없다.	keep	rewrites
+cx:neg-clause-naito:10	自信がないなと思ったら、続けられない。	자신이 없다고 생각하면, 계속할 수 없다.	keep	rewrites
+cx:neg-clause-naito:10	人がいないなって思ったら、寂しくて困る。	사람이 없다고 생각하면, 외로워서 곤란하다.	fix	rewrites
+cx:neg-clause-naito:10	靴がないって言われても、買えない。	신발이 없다고 해도, 살 수 없다.	keep	rewrites
+cx:neg-clause-naito:10	住所が無いと書けない。	주소가 없으면 쓸 수 없다.	keep	rewrites
+cx:neg-clause-naito:10	お金がないと困る。	돈이 없으면 곤란하다.	keep	rewrites
+cx:neg-clause-naito:10	店員がいないと買えない。	점원이 없으면 살 수 없다.	keep	rewrites
+cx:neg-clause-naito:10	名前がないって書けない。	이름이 없으면 쓸 수 없다.	keep	rewrites
+cx:neg-clause-naito:10	席がないなって思ってたら、立てない。	자리가 없다고 생각했더니, 설 수 없다.	fix	rewrites
+cx:neg-clause-naito:10	返事がないなって思うと、眠れない。	대답이 없다고 생각하면, 잘 수 없다.	fix	rewrites
+cx:neg-clause-naito:10	いい案がないなって思って、書けない。	좋은 안이 없다고 생각해, 쓸 수 없다.	fix	rewrites
