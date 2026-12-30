@@ -37,3 +37,43 @@ cx:sasete-morau:14	彼に待たせてもらえない。	!rule:cx:sasete-morau:14
 cx:leave-ending:10	買ってもらった本。	!rule:cx:leave-ending:10	keep	rewrites
 cx:sasete-morau:8	子供に手伝わせている。	!rule:cx:sasete-morau:8	keep	rewrites
 cx:sasete-morau:10	部下に調べさせている。	!rule:cx:sasete-morau:10	keep	rewrites
+cx:leave-ending:10	朝早く行かしてもらって。	아침 일찍 가서.	fix	rewrites
+cx:leave-ending:10	いい道具を使わしてもらって。	좋은 도구를 써서.	fix	rewrites
+cx:leave-ending:10	長く働かしてもらって。	길게 일해서.	fix	rewrites
+cx:leave-ending:10	面白い話を聞かしてもらって。	재미있는 이야기를 들어서.	fix	rewrites
+cx:leave-ending:10	写真を撮らしてもらって。	사진을 찍어서.	fix	rewrites
+cx:leave-ending:10	ゆっくり休ましていただいて。	천천히 쉬어서.	keep	rewrites
+cx:leave-ending:10	本を読ましてもらって！	책을 읽어서!	fix	rewrites
+cx:leave-ending:10	荷物を持たしてもらって…	짐을 들어서…	fix	rewrites
+cx:leave-ending:10	行かせてもらって。	가서.	keep	rewrites
+cx:leave-ending:10	番組に出演させてもらって、うれしかった	프로그램에 출연해서, 기뻤다	keep	rewrites
+cx:leave-ending:10	手伝ってもらって。	도움을 받아.	keep	rewrites
+cx:leave-ending:10	行かしてもらいます。	가겠습니다.	keep	rewrites
+cx:leave-ending:20	行かせてもらってね。	가.	fix	rewrites
+cx:leave-ending:20	行かしてもらってね。	가.	fix	rewrites
+cx:leave-ending:20	手伝ってもらってね。	도움을 받아.	keep	rewrites
+cx:leave-ending:20	買ってもらってね。	사줘.	keep	rewrites
+cx:leave-ending:10	「お先に帰らしてもらって。」	「먼저 돌아가게 해 줘.」	keep	rewrites
+cx:leave-ending:10	手前まで車を寄せさしてもらって。	앞까지 차를 대게 해 줘.	keep	rewrites
+cx:leave-ending:10	隣に座らしてもらって。	옆에 앉게 해 줘.	keep	rewrites
+cx:leave-ending:10	名前を書かしてもらって。	이름을 써서.	fix	rewrites
+cx:favour-recipient:40	皆さんに配らせていただいています。	여러분에게 나눠주고 있습니다.	fix	rewrites
+cx:favour-recipient:40	みなさんに配らせていただいています。	여러분에게 나눠주고 있습니다.	fix	rewrites
+cx:favour-recipient:40	町の皆さんに歌わせていただいています。	마을의 여러분에게 노래하고 있습니다.	fix	rewrites
+cx:favour-recipient:40	先生に書かせていただいています。	선생님에게 쓰고 있습니다.	fix	rewrites
+cx:favour-recipient:40	社長に働かせていただいています。	lacks:사장이	fix	rewrites
+cx:favour-recipient:40	お客様に見せさせていただいております。	손님에게 보이고 있습니다.	keep	rewrites
+cx:favour-recipient:40	子どもたちに教えさせていただいています。	아이들에게 가르치고 있습니다.	keep	rewrites
+cx:favour-recipient:40	近所の人に配らせていただいてます。	이웃의 사람에게 나눠주고 있습니다.	keep	rewrites
+cx:favour-recipient:40	皆さんに配っていただいています。	여러분이 나눠주어 주시고 있습니다.	keep	rewrites
+cx:favour-recipient:40	皆さんに助けていただいています。	여러분이 도와 주시고 있습니다.	keep	rewrites
+cx:favour-recipient:40	先生に教えていただいています。	선생님이 가르쳐 주시고 있습니다.	keep	rewrites
+cx:favour-recipient:40	お店に手伝わせていただいています。	has:가게에	keep	rewrites
+compose:sasete-itadaku-emptied	ここで働かせていただいてるのが自慢です。	여기서 일하고 있는 것이 자랑입니다.	fix	compose
+compose:sasete-itadaku-emptied	毎日使わせていただいてるのがこの鍋です。	매일 쓰고 있는 것이 이 냄비입니다.	fix	compose
+compose:sasete-itadaku-emptied	長く住まわせていただいてるのがこの家です。	길게 살고 있는 것이 이 집입니다.	fix	compose
+compose:sasete-itadaku-emptied	ここで勉強させていただいてるのが楽しいです。	여기서 공부하고 있는 것이 즐겁습니다.	keep	compose
+compose:sasete-itadaku-emptied	長年使わせていただいてるの。	오랜 세월 써.	keep	compose
+compose:sasete-itadaku-emptied	お店で働かせていただいてるんです。	가게에서 일하고 있습니다.	keep	compose
+compose:sasete-itadaku-emptied	いつも手伝っていただいてるの。	언제나 도움받아.	keep	compose
+compose:sasete-itadaku-emptied	お菓子をいただいてるの。	과자를 먹어.	keep	compose
