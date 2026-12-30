@@ -33,5 +33,8 @@ rewrite:simple-aspect	みんなそろってるみたいね。	has:모여 있는 
 rewrite:simple-aspect	条件は全部そろってるはずだ。	has:모여 있을 것이다	fix	rewrites
 cx:soroi-state:10	足並みが揃ってんだ。	lacks:맞아 있	keep	rewrites
 cx:soroi-state:10	条件が揃ってんだ。	조건이 갖춰져 있는 거야.	fix	rewrites
+compose:state-iru	もう足りているなと言われた。	has:충분하다고	fix	compose
 compose:state-iru	もう足りているだろうと思った。	has:충분할 것이라고	fix	compose
+compose:state-iru	さっぱりしているなと思った。	산뜻하다고 생각했다.	fix	compose
 compose:state-iru	足りている。	충분하다.	keep	compose
+compose:state-iru	似ているなと言われた。	비슷하다는 말을 들었다.	keep	compose

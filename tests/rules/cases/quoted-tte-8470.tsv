@@ -43,3 +43,45 @@ normalize:quoted-particle-tte	こだわって思う。	lacks:라고	keep	normali
 normalize:quoted-particle-tte	お越しくださって感じた。	has:주시	keep	normalize
 cx:act-judged:10	潰れるって大変な噂だ。	has:무너진다고	keep	rewrites
 normalize:quoted-particle-tte	…のかなって感じ。	has:하고 느낌	keep	normalize
+normalize:quoted-particle-tte	ずっと見ているなって言われた。	has:있지 말라	fix	normalize
+normalize:quoted-particle-tte	黙ってるなって言われた。	has:있지 말라	fix	normalize
+normalize:quoted-particle-tte	一人でいるなって言われた。	has:있지 말라	fix	normalize
+normalize:quoted-particle-tte	いつまでも悩んでるなって言われた。	has:있지 말라	fix	normalize
+normalize:quoted-particle-tte	遊んでいるなって　言われた。	has:있지 말라	fix	normalize
+normalize:quoted-particle-tte	踊ってるなって言われた。	has:춤추고 있다는	keep	normalize
+normalize:quoted-particle-tte	黙ってるなって思った。	has:입을 다물고 있다고	fix	normalize
+normalize:quoted-particle-tte	寝てるなって　思った。	lacks:말라	keep	normalize
+normalize:teru-na-quoted	踊ってるなと思った。	has:춤추고 있다고	fix	normalize
+normalize:teru-na-quoted	遊んでるなと怒られた。	has:있지 말라	fix	normalize
+normalize:teru-na-quoted	イケてるなと言われた。	has:멋지다는	keep	normalize
+normalize:teru-na-quoted	ツイてるなと思う。	has:운이 좋다고	keep	normalize
+normalize:teru-na-quoted	汗かいてるなと言われた。	lacks:말라	keep	normalize
+normalize:quoted-particle-tte	一晩中起きているなって言われた。	has:있지 말라	keep	normalize
+normalize:quoted-particle-tte	目立っているなって言われた。	has:띄고 있다는	fix	normalize
+normalize:quoted-particle-tte	本ばかり読んでるなって言われた。	has:있지 말라	fix	normalize
+normalize:quoted-particle-tte	またここで寝てるなって言われた。	has:자고 있다는	fix	normalize
+normalize:quoted-particle-tte	手をつないでるなって言われた。	has:잡고 있다는	keep	normalize
+normalize:quoted-particle-tte	手をつないでるなって怒られた。	has:잡고 있지 말라고	fix	normalize
+normalize:teru-na-quoted	手続きを経てるなと言われた。	has:거치고 있다는	fix	normalize
+normalize:quoted-particle-tte	年が離れてるなって言われた。	has:차이가 난다는	keep	normalize
+normalize:quoted-particle-tte	人を煽てるなって言われた。	has:부추기지 말라	fix	normalize
+normalize:quoted-particle-tte	皮をはいでるなって言われた。	has:벗기고 있다는	keep	normalize
+normalize:quoted-particle-tte	俺をだましてるなって言われた。	has:속이고 있다는	keep	normalize
+normalize:quoted-particle-tte	足もとを見てるなって言われた。	has:보고 있다는	keep	normalize
+normalize:quoted-particle-tte	テレビを見てるなって言われた。	has:보고 있지 말라	fix	normalize
+normalize:teru-na-quoted	完全に忘れちゃってるなって思った。	has:잊어버렸다	fix	normalize
+normalize:teru-na-quoted	すっかり忘れちゃってるなって話だ。	has:잊어버렸다	fix	normalize
+normalize:teru-na-quoted	びっくりしちゃってるなって言われた。	has:놀라버렸다	fix	normalize
+normalize:quoted-particle-tte	何もしないでいるなって言われた。	lacks:되어	keep	normalize
+normalize:quoted-particle-tte	食べないでいるなって言われた。	has:있지 말라	fix	normalize
+normalize:quoted-particle-tte	よく見てるなっていう。	has:보고 있다고	keep	normalize
+normalize:quoted-particle-tte	二度と歌ってるなって言われた。	has:노래하고 있지 말라	fix	normalize
+normalize:quoted-particle-tte	寝てるなって話だ。	has:자고 있지 말라	fix	normalize
+normalize:quoted-particle-tte	うじうじとしてるなって言われた。	has:하고 있지 말라	fix	normalize
+normalize:quoted-particle-tte	ぺちゃくちゃしてるなって言われた。	has:있지 말라	fix	normalize
+normalize:quoted-particle-tte	じろじろしてるなって言われた。	has:있지 말라	fix	normalize
+normalize:quoted-particle-tte	ぽかんとしてるなって言われた。	has:멍하지 말라	fix	normalize
+normalize:quoted-particle-tte	だらっとしているなって怒られた。	has:있지 말라	fix	normalize
+normalize:quoted-particle-tte	ふわふわしているなって言われた。	lacks:말라	keep	normalize
+normalize:quoted-particle-tte	にやにやしているなって言われた。	lacks:말라	keep	normalize
+normalize:quoted-particle-tte	ぽかんとしてるなって思った。	lacks:말라	keep	normalize

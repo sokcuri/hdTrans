@@ -755,6 +755,19 @@ constexpr NamedFeature kFeatures[] = {
          const std::string stem = std::string(t.substr(0, t.size() - 4)) + std::string(k->stem);
          return dict::EndsWithMember(HDTRANS_CLASS("ko-adjective.stem-end"), stem) > 0;
      }},
+    // The Korean of the chosen candidate is an adjective (배고프다, 생생하다) or ends like one of ko-adjective.stem-end, not
+    // 있다, 없다 or a verb.
+    {"ko-adjective",
+     [](Flusher&, const Item* it) {
+         namespace oi = output::internal;
+         const std::string_view t = it->EntryText(it->selected);
+         if (t.size() < 4 || t.back() != '@') return false;
+         const oi::KoreanFamily* k = oi::FindKoreanFamily(t.substr(t.size() - 4));
+         if (k == nullptr) return false;
+         if (k->partOfSpeech == oi::KoreanPartOfSpeech::Adjective) return true;
+         const std::string stem = std::string(t.substr(0, t.size() - 4)) + std::string(k->stem);
+         return dict::EndsWithMember(HDTRANS_CLASS("ko-adjective.stem-end"), stem) > 0;
+     }},
     // A mark of mark.lengthening, or the lengthen or drawn mark that stands for one, is right after the
     // word (思うなぁ, 思うなー).
     {"lengthened",

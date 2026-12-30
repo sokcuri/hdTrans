@@ -532,6 +532,66 @@ HD_TEST(pipeline_spoken_forms_rebuke_verb) {
     HD_CHECK_EQ(SpokenForms("邪魔すんじゃねえ！", false, false, runs), std::string("邪魔するなよ！"));  // する, no lookup
 }
 
+// A quoted な after いる, ている and てる is left out only where it is what one notices: before a thought, and before saying after a
+// verb that is no staying as one is. The prohibition stays for the word stage, てる written out.
+HD_TEST(pipeline_spoken_forms_noticed_na) {
+    RunLookup runs;
+    runs.verbForm = [](const void*, std::string_view form) { return OneOfWords(form, {"捨てる", "慌てる", "勝つ", "はいる", "悩む", "泳ぐ", "抜きんでる", "斜めってる", "踊る", "目立つ", "読む", "つなぐ", "這いでる", "経つ", "年が離れてる", "疲れはてる", "ツイてる", "だます"}); };
+    runs.ichidanVerb = [](const void*, std::string_view form) { return OneOfWords(form, {"経る", "離れる"}); };
+    const auto spoken = [&](std::string_view text) { return SpokenForms(text, false, false, runs); };
+    HD_CHECK_EQ(spoken("誰かいるなって思う。"), std::string("誰かいるって思う。"));
+    HD_CHECK_EQ(spoken("ここにいるなって言われた。"), std::string("ここにいるなって言われた。"));
+    HD_CHECK_EQ(spoken("はいるなって思う。"), std::string("はいるなって思う。"));
+    HD_CHECK_EQ(spoken("捨てるなって言う。"), std::string("捨てるなって言う。"));
+    HD_CHECK_EQ(spoken("勝てるなって思う。"), std::string("勝てるなって思う。"));
+    HD_CHECK_EQ(spoken("寝ているなって言われた。"), std::string("寝ているなって言われた。"));
+    HD_CHECK_EQ(spoken("寝ているなっていう印象だ。"), std::string("寝ているっていう印象だ。"));
+    HD_CHECK_EQ(spoken("寝ているなっていう意味だ。"), std::string("寝ているなっていう意味だ。"));
+    HD_CHECK_EQ(spoken("一人でいるなって言われた。"), std::string("一人でいるなって言われた。"));
+    HD_CHECK_EQ(spoken("たくさんでいるなって言われた。"), std::string("たくさんでいるなって言われた。"));
+    HD_CHECK_EQ(spoken("寝ないでいるなって言われた。"), std::string("寝ないでいるなと言われた。"));
+    HD_CHECK_EQ(spoken("泳いでいるなって言われた。"), std::string("泳いでいるって言われた。"));
+    HD_CHECK_EQ(spoken("抜きんでるなって言われた。"), std::string("抜きんでるなって言われた。"));
+    HD_CHECK_EQ(spoken("斜めってるなって言われた。"), std::string("斜めってるなって言われた。"));
+    HD_CHECK_EQ(spoken("疲れているなって言われた。"), std::string("疲れているって言われた。"));
+    HD_CHECK_EQ(spoken("疲れているなっていう命令だ。"), std::string("疲れているなっていう命令だ。"));
+    HD_CHECK_EQ(spoken("いつまでも悩んでるなって言われた。"), std::string("いつまでも悩んでいるなって言われた。"));
+    HD_CHECK_EQ(spoken("二度と踊ってるなって言う。"), std::string("二度と踊っているなって言う。"));
+    HD_CHECK_EQ(spoken("踊ってるなって思う。"), std::string("踊ってるって思う。"));
+    HD_CHECK_EQ(spoken("踊ってるなって言う。"), std::string("踊ってるって言う。"));
+    HD_CHECK_EQ(spoken("黙ってるなって思う。"), std::string("黙ってるって思う。"));
+    HD_CHECK_EQ(spoken("黙ってるなって言う。"), std::string("黙っているなって言う。"));
+    HD_CHECK_EQ(spoken("黙ってるなって　思う。"), std::string("黙ってるって　思う。"));
+    HD_CHECK_EQ(spoken("人が立ってるなって言う。"), std::string("人が立ってるって言う。"));
+    HD_CHECK_EQ(spoken("一晩中起きてるなって言う。"), std::string("一晩中起きているなって言う。"));
+    HD_CHECK_EQ(spoken("目立ってるなって言う。"), std::string("目立ってるって言う。"));
+    HD_CHECK_EQ(spoken("本ばかり読んでるなって言う。"), std::string("本ばかり読んでいるなって言う。"));
+    HD_CHECK_EQ(spoken("来たばかりで悩んでるなって言う。"), std::string("来たばかりで悩んでるって言う。"));
+    HD_CHECK_EQ(spoken("踊ってるなと思った。"), std::string("踊ってると思った。"));
+    HD_CHECK_EQ(spoken("踊ってるなと怒られた。"), std::string("踊っているなと怒られた。"));
+    HD_CHECK_EQ(spoken("慌てるなと怒られた。"), std::string("慌てるなと怒られた。"));
+    HD_CHECK_EQ(spoken("忘れちゃってるなって思う。"), std::string("忘れちゃったって思う。"));
+    HD_CHECK_EQ(spoken("忘れちゃってるなって話だ。"), std::string("忘れちゃったという話だ。"));
+    HD_CHECK_EQ(spoken("忘れちゃってるなって怒られた。"), std::string("忘れちゃってるなって怒られた。"));
+    HD_CHECK_EQ(spoken("手をつないでるなって言われた。"), std::string("手をつないでるって言われた。"));
+    HD_CHECK_EQ(spoken("手をつないでいるなって言われた。"), std::string("手をつないでいるって言われた。"));
+    HD_CHECK_EQ(spoken("何もしないでいるなって言われた。"), std::string("何もしないでいるなと言われた。"));
+    HD_CHECK_EQ(spoken("這いでるなって言われた。"), std::string("這いでるなって言われた。"));
+    HD_CHECK_EQ(spoken("皮を這いでるなって言われた。"), std::string("皮を這いでるって言われた。"));
+    HD_CHECK_EQ(spoken("時を経てるなって言われた。"), std::string("時を経てるって言われた。"));
+    HD_CHECK_EQ(spoken("年が離れてるなって言われた。"), std::string("年が離れてるって言われた。"));
+    HD_CHECK_EQ(spoken("疲れはてるなって言われた。"), std::string("疲れはてるなって言われた。"));
+    HD_CHECK_EQ(spoken("ツイてるなって思う。"), std::string("ツイてるなって思う。"));
+    HD_CHECK_EQ(spoken("ガッツイてるなって言われた。"), std::string("ガッツイてるって言われた。"));
+    HD_CHECK_EQ(spoken("うろうろとしてるなって言われた。"), std::string("うろうろとしているなって言われた。"));
+    HD_CHECK_EQ(spoken("見ようとしてるなって言われた。"), std::string("見ようとしてるって言われた。"));
+    HD_CHECK_EQ(spoken("だまってるなって言われた。"), std::string("だまっているなって言われた。"));
+    HD_CHECK_EQ(spoken("だましてるなって言われた。"), std::string("だましてるって言われた。"));
+    HD_CHECK_EQ(spoken("テレビを見てるなって言われた。"), std::string("テレビを見ているなって言われた。"));
+    HD_CHECK_EQ(spoken("足もとを見てるなって言われた。"), std::string("足もとを見てるって言われた。"));
+    HD_CHECK_EQ(spoken("俺を見てるなって言われた。"), std::string("俺を見てるって言われた。"));
+}
+
 // Kana before ん are a noun of the dictionary where they spell no て form, and where a noun stands for the few that spell one too.
 HD_TEST(pipeline_spoken_forms_noun_before_n) {
     RunLookup runs;

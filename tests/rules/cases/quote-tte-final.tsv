@@ -60,3 +60,10 @@ cx:tte-final:117	提督ってばぁ……。	has:정말	keep	rewrites
 cx:tte-final:120	それってば……。	has:정말	keep	rewrites
 cx:tte-final:130	コレってば！	has:이것도 참	keep	rewrites
 cx:tte-final:150	あの子ってば	has:그 아이도 참	keep	rewrites
+cx:tte-final:145	気にするなってば。	신경 쓰지 말라니까.	fix	rewrites
+cx:tte-final:147	気にするなって。	신경 쓰지 말라고.	fix	rewrites
+cx:tte-final:145	気にするなよ。	신경 쓰지 마.	keep	rewrites
+cx:tte-final:147	気にするなと言った。	has:신경 쓰지 마	keep	rewrites
+dict:w:45661	行くなってば。	가지 말라니까.	fix	words
+dict:w:45661	触るなってば！	만지지 말라니까!	fix	words
+dict:w:45661	行くんだなってば。	lacks:말라니까	keep	words

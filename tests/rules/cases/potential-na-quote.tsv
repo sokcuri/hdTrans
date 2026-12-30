@@ -9,3 +9,114 @@ cx:potential-na-quote:20	よく売れるなと思った。	잘 팔린다고 생�
 cx:potential-na-quote:20	勝手に売るなと言った。	마음대로 팔지 말라고 했다.	keep	rewrites
 cx:potential-na-quote:22	よく売れるなという感じだ	잘 팔린다는 느낌이다	fix	rewrites
 cx:potential-na-quote:22	勝手に売るなという話だ	마음대로 팔지 말라는 이야기다	keep	rewrites
+cx:potential-na-quote:10	誰かいるなと思った。	누군가 있다고 생각했다.	fix	rewrites
+cx:potential-na-quote:10	疲れているなと言った。	피곤하다고 했다.	fix	rewrites
+cx:potential-na-quote:10	ここにいるなと言った。	여기에 있지 말라고 했다.	keep	rewrites
+cx:potential-na-quote:10	寝ているなと怒られた。	자고 있지 말라고 혼났다.	keep	rewrites
+cx:potential-na-quote:10	いつまでも悩んでいるなと言った。	언제까지나 고민하고 있지 말라고 했다.	keep	rewrites
+cx:potential-na-quote:12	疲れているなと言われた。	피곤하다는 말을 들었다.	fix	rewrites
+cx:potential-na-quote:12	お金があるなと言われた。	돈이 있다는 말을 들었다.	fix	rewrites
+cx:potential-na-quote:12	ここにいるなって言われた。	여기에 있지 말라는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:12	黙っているなと言われた。	입을 다물고 있지 말라는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:12	客を入れるなと言われた。	손님을 들이지 말라는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:12	親を困らせるなと言われた。	부모를 곤란하게 하지 말라는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:12	平気でいるなと言われた。	아무렇지도 않게 있지 말라는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:14	行けるなってば。	갈 수 있다니까.	fix	rewrites
+cx:potential-na-quote:14	ここにいるなってば。	여기에 있지 말라니까.	keep	rewrites
+cx:potential-na-quote:16	違うなと思った。	아니라고 생각했다.	fix	rewrites
+cx:potential-na-quote:16	間違うなと言われた。	잘못하지 말라는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:18	違うなという感じだ。	아니라는 느낌이다.	fix	rewrites
+cx:potential-na-quote:18	間違うなという忠告だ。	잘못하지 말라는 충고다.	keep	rewrites
+cx:potential-na-quote:19	違うなってば。	아니라니까.	fix	rewrites
+cx:potential-na-quote:19	間違うなってば。	잘못하지 말라니까.	keep	rewrites
+cx:potential-na-quote:20	湯をわかすなと言った。	뜨거운 물을 끓이지 말라고 했다.	keep	rewrites
+cx:potential-na-quote:22	問題を解くなと言われた。	문제를 풀지 말라는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:24	売れるなってば。	팔린다니까.	fix	rewrites
+cx:potential-na-quote:24	勝手に売るなってば。	마음대로 팔지 말라니까.	keep	rewrites
+cx:potential-na-quote:26	似ているなとか言われた。	비슷하다든지 했다.	fix	rewrites
+cx:potential-na-quote:26	ここにいるなとか言われた。	여기에 있지 말라든지 했다.	keep	rewrites
+cx:potential-na-quote:27	違うなとか言われた。	아니라든지 했다.	fix	rewrites
+cx:potential-na-quote:27	間違うなとか言われた。	잘못하지 말라든지 했다.	keep	rewrites
+cx:potential-na-quote:28	合っているなとか言われた。	맞는다든지 했다.	fix	rewrites
+cx:potential-na-quote:28	走るなとか言われた。	달리지 말라든지 했다.	keep	rewrites
+cx:potential-na-quote:12	またここにいるなと言われた。	또 여기에 있다는 말을 들었다.	fix	rewrites
+cx:potential-na-quote:12	今日も家にいるなって言われた。	오늘도 집에 있다는 말을 들었다.	fix	rewrites
+cx:potential-na-quote:12	まだ寝ているなと言われた。	아직 자고 있다는 말을 들었다.	fix	rewrites
+cx:potential-na-quote:12	いつもここで寝ているなって言われた。	언제나 여기서 자고 있다는 말을 들었다.	fix	rewrites
+cx:potential-na-quote:12	もう起きているなと言われた。	이미 깨어 있다는 말을 들었다.	fix	rewrites
+cx:potential-na-quote:12	朝からずっと寝ているなって言われた。	아침부터 계속 자고 있다는 말을 들었다.	fix	rewrites
+cx:potential-na-quote:12	楽しそうに遊んでいるなと言われた。	즐거운 듯이 놀고 있다는 말을 들었다.	fix	rewrites
+cx:potential-na-quote:12	おとなしく座っているなと言われた。	얌전하게 앉아 있다는 말을 들었다.	fix	rewrites
+cx:potential-na-quote:12	来たばかりで疲れているなと言われた。	has:피곤하다는	fix	rewrites
+cx:potential-na-quote:12	もう一秒もここにいるなと言われた。	has:있지 말라는	keep	rewrites
+cx:potential-na-quote:12	もう黙っているなって言われた。	has:있지 말라는	keep	rewrites
+cx:potential-na-quote:10	まだ寝ているなと怒られた。	아직 자고 있지 말라고 혼났다.	keep	rewrites
+cx:potential-na-quote:12	いつまでもここにいるなと言われた。	언제까지나 여기에 있지 말라는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:12	うろうろしているなと言われた。	어슬렁어슬렁하고 있지 말라는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:12	ぐずぐずしているなって言われた。	꾸물꾸물하고 있지 말라는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:12	テレビばかり見ているなと言われた。	텔레비전만 보고 있지 말라는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:12	文句ばかり言っているなと言われた。	has:말하지 말라	keep	rewrites
+cx:potential-na-quote:5	もう亡くなっているなと言われた。	has:죽었다고	fix	rewrites
+cx:potential-na-quote:5	死ぬなと言われた。	죽지 말라는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:5	壁にかけてあるなと思った。	has:두었다고	fix	rewrites
+cx:potential-na-quote:6	亡くなっているなという話だ。	죽었다는 이야기다.	fix	rewrites
+cx:potential-na-quote:6	死ぬなという話だ。	죽지 말라는 이야기다.	keep	rewrites
+cx:potential-na-quote:7	亡くなっているなってば。	죽었다니까.	fix	rewrites
+cx:potential-na-quote:7	死ぬなってば。	죽지 말라니까.	keep	rewrites
+cx:potential-na-quote:8	亡くなっているなとか言われた。	has:죽었다든지	fix	rewrites
+cx:potential-na-quote:8	死ぬなとか言われた。	has:죽지 말라든지	keep	rewrites
+cx:potential-na-quote:10	金に目がくらんでいるなと言われた。	has:눈이 멀다고	fix	rewrites
+cx:potential-na-quote:10	金に目がくらむなと言われた。	has:눈이 멀지 말라	keep	rewrites
+cx:potential-na-quote:10	妬まれているなと言われた。	lacks:지 말라	fix	rewrites
+cx:potential-na-quote:10	妬まれるなと言われた。	시기당하지 말라는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:12	よく出来てるなと言われた。	잘 되어 있다는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:12	噂が立っているなと言われた。	lacks:지 말라	keep	rewrites
+cx:potential-na-quote:12	俺をだましているなと言われた。	has:속이고 있다는	keep	rewrites
+cx:potential-na-quote:12	だまっているなと言われた。	가만히 있지 말라는 말을 들었다.	fix	rewrites
+cx:potential-na-quote:12	足もとを見ているなと言われた。	has:보고 있다는	keep	rewrites
+cx:potential-na-quote:12	白い目で見ているなと言われた。	has:보고 있다는	keep	rewrites
+cx:potential-na-quote:12	テレビを見ているなと言われた。	has:보고 있지 말라	fix	rewrites
+cx:potential-na-quote:12	横で見ているなと言われた。	has:보고 있지 말라	fix	rewrites
+cx:potential-na-quote:12	そこで待っているなと言われた。	has:기다리고 있지 말라	fix	rewrites
+cx:potential-na-quote:12	そばにくっついているなと言われた。	has:지 말라	fix	rewrites
+cx:potential-na-quote:10	泳ぐことができるなと思った。	헤엄칠 수가 있다고 생각했다.	keep	rewrites
+cx:potential-na-quote:12	見ることが出来るなと言われた。	볼 수가 있다는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:14	泳ぐことができるなってば。	헤엄칠 수가 있다니까.	fix	rewrites
+cx:potential-na-quote:12	寝ているなという命令だ。	has:자고 있지 말라는	fix	rewrites
+cx:potential-na-quote:10	報告を待っているなという。	lacks:지 말라	keep	rewrites
+cx:potential-na-quote:10	寝ているなということが分かった。	lacks:지 말라	keep	rewrites
+cx:potential-na-quote:12	いつまでも寝ているなということだ。	has:자고 있지 말라는	fix	rewrites
+cx:potential-na-quote:12	続きを見ようとしているなと言われた。	lacks:지 말라	keep	rewrites
+cx:potential-na-quote:12	いじられているなと言われた。	lacks:지 말라	keep	rewrites
+cx:potential-na-quote:12	こっち見てるなと言われた。	has:보고 있다는	fix	rewrites
+cx:potential-na-quote:12	景気は底堅いと見ているなと言われた。	lacks:지 말라	keep	rewrites
+cx:potential-na-quote:12	家族はいるなと言われた。	가족은 있다는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:12	お前はいるなと言われた。	너는 있지 말라는 말을 들었다.	fix	rewrites
+cx:potential-na-quote:12	３頭いるなと言われた。	lacks:지 말라	keep	rewrites
+cx:potential-na-quote:12	何かいるなと言われた。	뭔가 있다는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:12	ママがここにいるなと言われた。	lacks:지 말라	keep	rewrites
+cx:potential-na-quote:10	母がここにいるなと言った。	어머니가 여기에 있지 말라고 했다.	fix	rewrites
+cx:potential-na-quote:12	めっちゃ笑ってるなと言われた。	has:웃고 있다는	fix	rewrites
+cx:potential-na-quote:22	使ってやがるなと言われた。	lacks:지 말라	fix	rewrites
+cx:potential-na-quote:22	捨てやがるなと言われた。	버리지 말라는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:22	聞こえとるなと言われた。	lacks:지 말라	keep	rewrites
+cx:potential-na-quote:22	対策をとるなと言われた。	has:세우지 말라	keep	rewrites
+cx:potential-na-quote:12	分かってはいるなと言われた。	lacks:지 말라	keep	rewrites
+cx:potential-na-quote:12	何も言わないでいるなと言われた。	has:있지 말라	fix	rewrites
+cx:potential-na-quote:12	恐れ入るなと言われた。	lacks:지 말라	keep	rewrites
+cx:potential-na-quote:12	寝ているなという意味だ。	자고 있지 말라는 의미다.	fix	rewrites
+cx:potential-na-quote:12	遊んでいるなという話だ。	has:놀고 있지 말라는	fix	rewrites
+cx:potential-na-quote:12	怒っているなという意味だ。	lacks:지 말라	keep	rewrites
+cx:potential-na-quote:10	いつまでも寝ているなという。	has:자고 있지 말라고	fix	rewrites
+cx:potential-na-quote:12	二度とここで歌っているなと言われた。	has:노래하고 있지 말라는	fix	rewrites
+cx:potential-na-quote:12	寝ているなということを言われた。	has:자고 있지 말라는	fix	rewrites
+cx:potential-na-quote:12	うろうろとしているなと言われた。	has:하고 있지 말라는	fix	rewrites
+cx:potential-na-quote:12	だらだらとしているなと言われた。	has:하고 있지 말라는	fix	rewrites
+cx:potential-na-quote:12	へらへらしているなと言われた。	has:있지 말라	fix	rewrites
+cx:potential-na-quote:12	ぺちゃくちゃしているなと言われた。	has:있지 말라	fix	rewrites
+cx:potential-na-quote:12	ひそひそしているなと怒られた。	has:있지 말라	fix	rewrites
+cx:potential-na-quote:12	ごろんとしているなと言われた。	has:있지 말라	fix	rewrites
+cx:potential-na-quote:12	ぼやーっとしているなと言われた。	has:있지 말라	fix	rewrites
+cx:potential-na-quote:12	胃がしくしくしているなと言われた。	lacks:말라	keep	rewrites
+cx:potential-na-quote:12	どたばたしているなと言われた。	lacks:말라	keep	rewrites
+cx:potential-na-quote:12	へらへらしているなと思った。	lacks:말라	keep	rewrites
