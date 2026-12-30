@@ -33,3 +33,12 @@ lexical:numeral-name	四万円	4만엔	fix	lookup
 lexical:numeral-name	「三式弾」と「九一式徹甲弾」	「3식탄」과「91식 철갑탄」	fix	lookup
 lexical:numeral-name	ただそれは…我らのためだけでやがりますか？一二三、湖衣	다만 그것은…우리들을 위해서 뿐입니까? 히후미, 코이	keep	lookup
 lexical:numeral-name	いらっしゃい 十三ちゃん	어서 오세요 주조짱	keep	lookup
+dict:jisjk:91002	人数がそろう。	인원수가 모인다.	fix	lookup
+dict:jisjk:91002	人数がそろった。	인원수가 모였다.	keep	lookup
+dict:jisjk:119228	声をのむなと言われた。	has:죽이지 말라	fix	lookup
+dict:jisjk:119228	声をのんだ。	숨을 죽였다.	fix	lookup
+dict:jisjk:117154	腕を見せる。	실력을 보인다.	fix	lookup
+dict:jisjk:117154	腕を見せた。	실력을 보였다.	keep	lookup
+dict:jisjk:117583	臑を齧る。	독립하지 못하고 도움을 받는다.	fix	lookup
+dict:jisjk:375020	親のスネを齧っている。	부모에게 얹혀 살고 있다.	fix	lookup
+dict:jisjk:375020	親の脛をかじっている。	부모에게 얹혀 살고 있다.	keep	lookup

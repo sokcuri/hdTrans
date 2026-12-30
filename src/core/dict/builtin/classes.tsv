@@ -701,6 +701,7 @@ aux.stem-only	たい
 //= verb.promised-act	Dictionary forms of an act that, with no subject, the speaker does for the listener or tells of doing (手伝う, 教える, 連絡する): its dictionary form before よ is a promise, -ㄹ게 (spec SPC-17). Not an act that also happens by itself (出る, 落ちる).
 //= verb.casual-state	Starts of Japanese verbs that state (違う, 似る; 高すぎる after an adjective), whatever their Korean.
 //= verb.chant-volitional	Sino-Japanese verb nouns of a spell or an oath whose せん is the literary volitional, not the old negative of する (浄化せん！, 顕現せん, 召喚せん); the negative reading skips them.
+//= verb.remarked	Stems of idioms for an act one sees in someone rather than offers, whose present before ね or わ is no promise (観客も声をのむね 숨을 죽이네, 今日も腕を見せるね 실력을 보이네; spec SPC-5).
 //= verb.observed-state	Stems of Japanese verbs of a state one perceives, feels or is in (分かる, 見える, 目立つ, 泣ける), whose な at the end of a sentence observes that state instead of forbidding it (分かるな 아는구나).
 //= verb.unwilled	Dictionary forms of verbs of being, knowing, perceiving, ability or a happening that no one does on purpose (ある, 分かる, 見える, できる, 気づく, 降る, 壊れる): a negative question after one asks about a fact; it neither invites (MNG-7) nor orders (MNG-8): 雨が降らないか！ 비가 오지 않는가!
 //= verb.self-moving	Dictionary forms of verbs that take no object, of something that comes, rises, falls, sounds or happens by itself (来る, 上がる, 降る, 沸く, 着く), not verbs of going somewhere that a speaker says of their own move with a bare place (お風呂行くね 목욕 갈게), and no kana spelling whose stem is one kana (やむ, なく): a noun right before one with no particle, or with only an adverb between, is its subject, so with ね it is observed, not promised by the speaker (バス来ますね 버스 오네요; spec SPC-5).
@@ -8727,6 +8728,12 @@ verb.chant-volitional	再興
 verb.chant-volitional	解放
 verb.chant-volitional	開放
 verb.chant-volitional	抹殺
+verb.remarked	声をの
+verb.remarked	こえをの
+verb.remarked	声を呑
+verb.remarked	声を吞
+verb.remarked	腕を見せ
+verb.remarked	いっぱい食わ
 verb.observed-state	分か
 verb.observed-state	わか
 verb.observed-state	解か
@@ -9810,6 +9817,8 @@ verb.result-state	変わ
 verb.result-state	繋が
 verb.result-state	離れ
 verb.result-state	揃
+verb.result-state	そろ
+verb.result-state	出そろ
 verb.result-state	空
 verb.result-state	終わ
 verb.result-state	整

@@ -23,5 +23,15 @@ dict:jisjk:264549	寝ていたり起きていたりする。	자고 있거나 �
 dict:jisjk:264549	座っていたりする。	앉아 있거나 한다.	fix	rewrites
 rewrite:simple-aspect	…ふん。腹が減っておる。冗談は後にせよ！	…흥. 배가 고프다. 농담은 뒤로 해라!	fix	rewrites
 rewrite:simple-aspect	腹が減ってる人	배가 고픈 사람	fix	rewrites
+cx:soroi-state:10	全員そろってんだ。	전원 모여 있는 거야.	fix	rewrites
+cx:soroi-state:10	商品はもう出そろってんだろ？	has:다 모여 있는 거지	fix	rewrites
+cx:soroi-state:10	みんな揃ってんだろう。	has:있는 걸까	fix	rewrites
+cx:soroi-state:10	仲間がそろったんだ。	동료가 모인 거야.	keep	rewrites
+cx:soroi-state:10	明日は仲間がそろうんだ。	has:모이는 거야	keep	rewrites
+cx:soroi-state:10	仲間がそろってんだろうが。	동료가 모이겠지만.	keep	rewrites
+rewrite:simple-aspect	みんなそろってるみたいね。	has:모여 있는 것 같	fix	rewrites
+rewrite:simple-aspect	条件は全部そろってるはずだ。	has:모여 있을 것이다	fix	rewrites
+cx:soroi-state:10	足並みが揃ってんだ。	lacks:맞아 있	keep	rewrites
+cx:soroi-state:10	条件が揃ってんだ。	조건이 갖춰져 있는 거야.	fix	rewrites
 compose:state-iru	もう足りているだろうと思った。	has:충분할 것이라고	fix	compose
 compose:state-iru	足りている。	충분하다.	keep	compose

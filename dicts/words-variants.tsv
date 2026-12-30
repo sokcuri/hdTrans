@@ -13743,6 +13743,10 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 親の脛をかじ	부모에게 얹혀 &K5@	M428		Pn	GN							jisjk:375020
 親の脛を囓	부모에게 얹혀 &K5@	M428		Pn	GN							jisjk:375020
 親のすねを囓	부모에게 얹혀 &K5@	M428		Pn	GN							jisjk:375020
+親のすねを齧	부모에게 얹혀 &K5@	M428		Pn	GN							jisjk:375020
+親のスネを齧	부모에게 얹혀 &K5@	M428		Pn	GN							jisjk:375020
+親の臑をかじ	부모에게 얹혀 &K5@	M428		Pn	GN							jisjk:375020
+親の臑を齧	부모에게 얹혀 &K5@	M428		Pn	GN							jisjk:375020
 手があ	시간이 &A5@	M421			GN	1025	||1 &&2 U+0== "ら" Y+0= "2면"	手が空는 ら로 활용되면 '시간이 나다'를 고르고 그 어미를 조건형 '-면'으로 바꾼다.				jisjk:115308
 手があ	손이 &Ad@	M421			GN							jisjk:141520
 雨後のタケノコ	우후죽순	I110			GN							jisjk:79042
@@ -13932,7 +13936,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 がん見	뚫어져라 쳐다봄	N110			GN				llm			w:3267
 若いツバメ	연상의 여자의 젊은 정부	N110	VHn		GN							jisjk:256815
 脈が有	희망이 &HN@	M428		PnMa	GN	1332	||1 &&2 U+0== "Lません" D+0= "희망이 &M9@"	어미가 ません으로 시작하면 脈があ를 희망이 없다로 바꾼다. (미발동: rare-word)				jisjk:118103
-声を吞	숨을 죽&Ac@	M425			GN							jisjk:117393
+声を吞	숨을 죽&AJ@	M425			GN							jisjk:117393
 なにを隠そう	솔직히 말하자면	A9D0			GN				llm			w:11882
 何をかくそう	솔직히 말하자면	A9D0			GN				llm			w:11882
 何はさて置き	우선	E300			GN							w:11875
@@ -18072,14 +18076,14 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 泣落し	애원	I110		Hd	GN							jisjk:108102
 泣落とし	애원	I110		Hd	GN							jisjk:108102
 読んで字の如く	글자 그대로	E300			GN							jisjk:149580
-すねを齧	구린 데가 &HN@	M428			GN							jisjk:117583
-スネを齧	구린 데가 &HN@	M428			GN							jisjk:117583
-臑をかじ	구린 데가 &HN@	M428			GN							jisjk:117583
-臑を齧	구린 데가 &HN@	M428			GN							jisjk:117583
-脛を噛	구린 데가 &HN@	M428			GN							jisjk:117583
-脛かじ	구린 데가 &HN@	M428			GN							jisjk:117583
-脛齧	구린 데가 &HN@	M428			GN							jisjk:117583
-すねかじ	구린 데가 &HN@	M428			GN							jisjk:117583
+すねを齧	독립하지 못하고 도움을 &FD@	M428			GN							jisjk:117583
+スネを齧	독립하지 못하고 도움을 &FD@	M428			GN							jisjk:117583
+臑をかじ	독립하지 못하고 도움을 &FD@	M428			GN							jisjk:117583
+臑を齧	독립하지 못하고 도움을 &FD@	M428			GN							jisjk:117583
+脛を噛	독립하지 못하고 도움을 &FD@	M428			GN							jisjk:117583
+脛かじ	독립하지 못하고 도움을 &FD@	M428			GN							jisjk:117583
+脛齧	독립하지 못하고 도움을 &FD@	M428			GN							jisjk:117583
+すねかじ	독립하지 못하고 도움을 &FD@	M428			GN							jisjk:117583
 サムギョプサル	삼겹살	N110	VFd		GN							w:4463
 こども会	어린이회	N110			GN							jisjk:368938
 足止めを食	발이 묶&AJ@	M420			GN							jisjk:140200
