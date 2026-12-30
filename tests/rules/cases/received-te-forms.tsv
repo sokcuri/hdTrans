@@ -1,4 +1,4 @@
-# 규칙: GRM-8200, GRM-8336
+# 규칙: GRM-8200, GRM-8336, LEX-8216
 rule	input	expected	kind	layer
 cx:received-lexical:10	荷物を任せていただいて。	짐을 맡겨 주시고.	fix	rewrites
 cx:received-lexical:10	少し寄せていただいてもいいですか	조금 대어 주셔도 괜찮습니까	fix	rewrites
@@ -45,3 +45,20 @@ constraint:te-stem-before-favour	昨日に比べて寒い	어제에 비해 춥�
 constraint:hamukai-before-favour	刃向いていただいて。	거슬려 주시고.	fix	lookup
 constraint:hamukai-before-favour	刃向いはしない	저항은 하지 않는다	keep	lookup
 constraint:suru-causative-before-favour	観客を動転させていただいて。	관객을 놀라게 해 주시고.	keep	lookup
+cx:sense-cues-1:1665	もう届けていただいております。	이미 전달해 주시고 있습니다.	fix	rewrites
+cx:sense-cues-1:1665	もう使わせていただいておりません。	이제 쓰고 있지 않습니다.	keep	rewrites
+cx:sense-cues-1:1665	もう作っていただいています。	이미 만들어 주시고 있습니다.	fix	rewrites
+cx:sense-cues-1:1665	もう使わせていただいています。	이미 쓰고 있습니다.	fix	rewrites
+cx:sense-cues-1:1665	もう何度も助けていただいています。	이미 몇 번이나 도와 주시고 있습니다.	fix	rewrites
+cx:sense-cues-1:1665	もう教えてもらってます。	이미 가르쳐 주고 있습니다.	fix	rewrites
+cx:sense-cues-1:1665	もう十分楽しませてもらってます。	has:이미	fix	rewrites
+cx:sense-cues-1:1665	もう席を取っていただいてます。	이미 자리를 잡아 주시고 있습니다.	fix	rewrites
+cx:sense-cues-1:1665	資料はもう送っていただいてます。	자료는 이미 보내 주시고 있습니다.	fix	rewrites
+cx:sense-cues-1:1665	もう手配してもらってるよ。	벌써 준비받고 있어.	keep	rewrites
+cx:sense-cues-1:1665	もう始めさせていただいております。	이미 시작하고 있습니다.	fix	rewrites
+cx:sense-cues-1:1665	そりゃもう精一杯やらせてもらってるよ。	그야 이제 힘껏 하고 있어.	keep	rewrites
+cx:sense-cues-1:1665	もう帰らせていただきます。	이제 돌아가겠습니다.	keep	rewrites
+cx:sense-cues-1:1665	もう行かせてもらうよ。	이제 가겠어.	keep	rewrites
+cx:sense-cues-1:1665	もう待ってもらえない。	이제 기다려 주지 않는다.	keep	rewrites
+cx:sense-cues-1:1665	もうたくさんいただいています。	이미 많이 받고 있습니다.	keep	rewrites
+cx:sense-cues-1:1665	もう手伝ってもらうことはない。	이제 도움을 받을 일은 없다.	keep	rewrites
