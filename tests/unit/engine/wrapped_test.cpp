@@ -328,6 +328,11 @@ HD_TEST(engine_wrapped_cut_word) {
     HD_CHECK(CutRun("もう逃", none, "「げるしかない」", cut).run.empty());
     HD_CHECK(CutRun("もう逃", none, "げるしかない。", read).run.empty());
     HD_CHECK(CutRun("もう逃", none, "しかない。", cut).run.empty());
+    // The kana of a verb before its negative, after the kanji of the verb (許 / せない).
+    WrapEdges kanji, negative;
+    AddWrapEdges({Item("絶対", "110"), Item("許", "110")}, kanji);
+    AddWrapEdges({Item("せ", "110"), Item("ない", "7U0")}, negative);
+    HD_CHECK_EQ(CutRun("絶対許", kanji, "せないと思う", negative).run, "せ");
     // A word of one kanji after a kanji, or a line that ends in a word of one kanji: the first word of next.
     WrapEdges tech;
     AddWrapEdges({Item("術", "110"), Item("の", "201")}, tech);

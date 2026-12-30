@@ -377,8 +377,13 @@ void AddWrapEdges(const std::vector<output::ResolvedItem>& items, WrapEdges& edg
             const bool conjugates = it.detailClass != output::DetailClass::None;
             const bool suru = conjugates ? it.surface.starts_with("する") || it.surface.starts_with("して")
                                          : it.surface.starts_with("し") && it.entry.text.find(' ') != std::string::npos;
-            edges.head.push_back({it.offset, it.offset + KeyLetters(it), conjugates || suru,
-                                  conjugates ? HoldsKanji(it.surface) : code.starts_with('1'), false, suru});
+            edges.head.push_back({.start = it.offset,
+                                  .keyEnd = it.offset + KeyLetters(it),
+                                  .conjugates = conjugates || suru,
+                                  .content = conjugates ? HoldsKanji(it.surface) : code.starts_with('1'),
+                                  .suru = suru,
+                                  .particle = it.entry.gattr.find("Pj") != std::string::npos});
+            edges.headText.push_back(it.surface);
         }
         if (!written) {
             if (it.tokenIndex != tailToken) tail.clear();
@@ -408,8 +413,11 @@ void AddWrapEdges(const std::vector<output::ResolvedItem>& items, WrapEdges& edg
     for (auto it = tail.rbegin(); it != tail.rend(); ++it) {
         if (Unread(**it)) continue;
         const int start = tailEnd - (*it)->offset;
-        edges.tail.push_back(
-            {start, start - KeyLetters(**it), (*it)->detailClass != output::DetailClass::None, false, false, false});
+        const std::string& code = (*it)->entry.code.empty() ? (*it)->first.code : (*it)->entry.code;
+        edges.tail.push_back({.start = start,
+                              .keyEnd = start - KeyLetters(**it),
+                              .conjugates = (*it)->detailClass != output::DetailClass::None,
+                              .particle = code.starts_with('2')});
     }
 }
 
@@ -441,11 +449,12 @@ tokenizer::LineBreak WordsAt(std::string_view line, const WrapEdges& edges, std:
         return {};
     }
     at.after = nextEdges.head;
+    for (std::size_t i = 0; i < at.after.size(); i++) at.after[i].text = nextEdges.headText[i];
     const std::size_t bound = BoundNoun(next);
     if (bound > 0 && edges.last && BareEnd(*edges.last)) {
         // After a predicate that can describe it, it is that noun, however the line alone reads it (弱い / ままだと:
         // not ま and まだ).
-        at.after = {{0, static_cast<int>(bound), false, true, false}};
+        at.after = {{.start = 0, .keyEnd = static_cast<int>(bound), .content = true}};
     } else if (nextEdges.first && !at.after.empty() && at.after.front().start == 0) {
         tokenizer::BreakWord& head = at.after.front();
         // The particle of a quotation that closes the line before (離れない / といいます, 柔らかい / という数値) may
@@ -470,7 +479,7 @@ tokenizer::LineBreak WordsAt(std::string_view line, const WrapEdges& edges, std:
             if (!text::IsLetter(r.cp) && !In(r.cp, U"〜～ー")) break;
             to += std::max<std::size_t>(1, r.size);
         }
-        at.after = {{0, static_cast<int>(to), false, false, true}};
+        at.after = {{.start = 0, .keyEnd = static_cast<int>(to), .sound = true}};
     }
     return at;
 }
@@ -601,6 +610,11 @@ WrapCut CutRun(std::string_view line, const WrapEdges& edges, std::string_view n
         return {};
     }
     const bool lineCut = oneKanji(word) && edges.last->ending.empty() && line.ends_with(word);
+    // The last kana of a verb before its negative, which the line alone reads into a noun (許 / せない, 届 / かない).
+    if (const std::size_t kana = text::DecodeRune(next).size; lineCut && In(FirstRune(next), U"かがさたなばまらわえけげせてねべめれ") &&
+                                                              dict::StartsWithMember(HDTRANS_CLASS("wrap.negative-rest"), next.substr(kana)) > 0) {
+        return WrapCut{std::string(next.substr(0, kana)), true, true};
+    }
     return lineCut || oneKanji(first) ? WrapCut{std::string(first), true, true} : WrapCut{};
 }
 

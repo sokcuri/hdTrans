@@ -67,6 +67,8 @@ struct BreakWord {
     bool content = false;     // a noun, or a verb or adjective spelled with a kanji
     bool sound = false;       // a sound an earlier stage wrote in Korean, up to the first mark
     bool suru = false;        // a form of する, also a row of one with its auxiliaries (していきます)
+    bool particle = false;    // a particle at the end of a line, a row of a particle and a verb (になる) at the start of one
+    std::string_view text;    // the word as its line has it, at the start of a line; empty where another word stands for it
 };
 
 // The words on both sides of a break of joined lines, nearest first; empty where a word is read across it.

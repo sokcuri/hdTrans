@@ -1331,6 +1331,11 @@ bool Item::AcceptVerbContinuation(Record* following) {
         return false;
     }
     if (ending == nullptr) {
+        if (!w->settings.lineBreaks.empty() && start >= 0 &&
+            w->QuotationStem(static_cast<std::size_t>(start), static_cast<std::size_t>(start + sourceLength))) {
+            base.group = nullptr;
+            return false;
+        }
         if (following != nullptr && base.patternKind == 7 && base.kind == 8) {
             if (Has(GAttr(0), "Ke") && !(!two.Empty() && Classify(two) != 0)) return false;
             for (const Record* r = following; r != nullptr; r = r->child) {

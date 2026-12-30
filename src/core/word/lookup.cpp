@@ -353,12 +353,26 @@ std::size_t Worker::LineWordAt(std::string_view text, bool content) const {
             continue;
         }
         const tokenizer::LineBreak& lines = settings.lineBreaks[static_cast<std::size_t>(m.lineBreak)];
-        if (!lines.after.empty() && lines.after.front().start == 0 &&
+        if (!lines.after.empty() && lines.after.front().start == 0 && text.starts_with(lines.after.front().text) &&
             (!content || lines.after.front().content)) {
             return static_cast<std::size_t>(std::max(0, lines.after.front().keyEnd));
         }
     }
     return 0;
+}
+
+bool Worker::QuotationStem(std::size_t start, std::size_t stemEnd) const {
+    const std::string_view own = Tok(current).text;
+    if (own.substr(std::min(start, own.size()), stemEnd - std::min(start, stemEnd)) != "と") return false;
+    for (const tokenizer::ControlMarker& m : tokens.markers) {
+        if (m.tokenIndex != current || static_cast<std::size_t>(m.textLength) != stemEnd || m.lineBreak < 0 ||
+            static_cast<std::size_t>(m.lineBreak) >= settings.lineBreaks.size()) {
+            continue;
+        }
+        const tokenizer::LineBreak& lines = settings.lineBreaks[static_cast<std::size_t>(m.lineBreak)];
+        return !lines.before.empty() && lines.before.front().particle && (lines.after.empty() || !lines.after.front().suru);
+    }
+    return false;
 }
 
 bool Worker::CutsLineWord(std::size_t start, std::size_t end, LineCut cut, std::size_t stemEnd) const {
@@ -383,12 +397,20 @@ bool Worker::CutsLineWord(std::size_t start, std::size_t end, LineCut cut, std::
         // reads its verb.
         const bool object = cut != LineCut::Word && own.substr(0, at).ends_with("を");
         for (const tokenizer::BreakWord& w : lines.after) {
+            // The line read alone was another text to the word stage (対して優しい as 反面優しい).
+            if (!own.substr(std::min(own.size(), at + static_cast<std::size_t>(w.start))).starts_with(w.text)) break;
             if (cut == LineCut::ParticleVerb || object || w.start >= past || past >= w.keyEnd || fromKanji(end)) continue;
             // A verb across the break is read from the verb of the line (行うと / していました, 問題では / なくなって),
             // or from the kanji its adverb is spelled with (役割を / 果たして).
             const bool verb = w.conjugates || text::IsKanji(text::DecodeRune(own.substr(at + static_cast<std::size_t>(w.start))).cp);
-            // An ending with the particle that a compound one of the line starts with (あること / に加え: ことに + 加え).
-            if (cut == LineCut::Ending && w.start == 0 && toKanji(end) &&
+            // The verb whose て form the line alone reads as an adverb (音楽に / あわせて: に合わせる).
+            if (cut == LineCut::Verb && w.start == 0 && own.substr(end).starts_with("て") &&
+                past + static_cast<int>(std::string_view("て").size()) == w.keyEnd) {
+                continue;
+            }
+            // An ending with the particle that a compound one of the line starts with (あること / に加え: ことに + 加え,
+            // 戦うこと / になる).
+            if (cut == LineCut::Ending && w.start == 0 && (toKanji(end) || w.particle) &&
                 dict::InClass(HDTRANS_CLASS("wrap.case-start"), own.substr(at, static_cast<std::size_t>(past)))) {
                 continue;
             }
@@ -1700,9 +1722,10 @@ bool Worker::CutsWord(std::string_view before, std::string_view ending, std::str
     if (!settings.text) return false;
     if (!settings.lineBreaks.empty() && current >= 0 && current < TokenCount()) {
         const std::string_view own = Tok(current).text;
+        const std::size_t stemEnd = own.size() - std::min(own.size(), after.size() + ending.size() + before.size());
         if (start >= 0 && own.ends_with(after) &&
-            CutsLineWord(static_cast<std::size_t>(start), own.size() - after.size(), LineCut::Ending,
-                         own.size() - std::min(own.size(), after.size() + ending.size() + before.size()))) {
+            (QuotationStem(static_cast<std::size_t>(start), stemEnd) ||
+             CutsLineWord(static_cast<std::size_t>(start), own.size() - after.size(), LineCut::Ending, stemEnd))) {
             return true;
         }
     }

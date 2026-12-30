@@ -54,3 +54,22 @@ wrapped:line-words	支援をつなぎ止めるうえ\nでも重要だ	has:도 �
 wrapped:line-words	自分のことをやっても\nらったり、休んだり	lacks:라 충분	keep	driver
 wrapped:line-words	四年ということだ\nとすると	has:하면	keep	driver
 wrapped:line-words	大ぶりのエビをぜいた\nくに使った	has:사치스럽게	keep	driver
+wrapped:line-words	なかなか手が出\nせない人もいる。	has:댈 수	fix	driver
+wrapped:line-words	高くて手が出\nせない。	has:없다	fix	driver
+wrapped:line-words	絶対に許\nせない。	has:용서할 수	fix	driver
+wrapped:line-words	声が届\nかない。	has:닿지	fix	driver
+wrapped:line-words	今年は雪が降\nらない。	has:내리지	keep	driver
+wrapped:line-words	約束を守ること\nはしてほしいですね。	has:지키는 것은	fix	driver
+wrapped:line-words	準備できること\nはしておきたいです。	has:준비할 수 있는 것은	fix	driver
+wrapped:line-words	毎日続けること\nはしていません。	has:계속하는 것은	fix	driver
+wrapped:line-words	この主張に\n対して反論しました。	lacks:라고	fix	driver
+wrapped:line-words	この発言に\n対して罰金が出ました。	lacks:라고	fix	driver
+wrapped:line-words	今年の法案に\nあわせて会議を開きます。	has:맞추어	fix	driver
+wrapped:line-words	音楽に\nあわせて踊ります。	has:맞추어	fix	driver
+wrapped:line-words	違うんですよと\nこういう話でした。	has:이런	fix	driver
+wrapped:line-words	高いんですよと\nこういう説明でした。	has:이런	fix	driver
+wrapped:line-words	もう戦うこと\nになる。	has:싸우게	fix	driver
+wrapped:line-words	来月開かれること\nになりました。	has:열리게	fix	driver
+wrapped:line-words	そうなると\nうれしいです。	has:그렇게 되면	keep	driver
+wrapped:line-words	いいですねと\nうなずきました。	has:끄덕	keep	driver
+wrapped:line-words	家族に\n会いに行きます。	has:만나러	keep	driver
