@@ -27,3 +27,14 @@ dict:colloquial-endings:14	行きましょう	갑시다	keep	lookup
 dict:colloquial-endings:17	頑張ってるでしょ	노력하고 있지	keep	lookup
 dict:colloquial-endings:17	知っているでしょう	알고 있겠지요	keep	lookup
 dict:colloquial-endings:19	待ってるんだ	기다리고 있어	keep	lookup
+dict:colloquial-endings:30	「何をしてるんでしょうか？」	「뭘 하고 있는 걸까요?」	fix	lookup
+dict:colloquial-endings:30	どうして怒ってるんでしょうか。	lacks:입니까	fix	lookup
+dict:colloquial-endings:30	「手伝ってくれてるんでしょうか？」	「도와 주고 있는 걸까요?」	fix	lookup
+dict:colloquial-endings:31	「何をしてるのでしょうか？」	「뭘 하고 있는 걸까요?」	fix	lookup
+dict:colloquial-endings:31	「どこで待ってるのでしょうか」	lacks:걸까인가	fix	lookup
+dict:colloquial-endings:30	「何をしてるんですか？」	「뭘 해요?」	keep	lookup
+dict:colloquial-endings:31	「何をしているのでしょうか？」	「뭘 하고 있는 걸까요?」	keep	lookup
+dict:colloquial-endings:32	「忘れちゃってるんでしょうか？」	「잊어 버렸을까요?」	keep	lookup
+dict:colloquial-endings:32	「みんな帰っちゃってるんでしょうか？」	「모두 돌아가 버렸을까요?」	keep	lookup
+dict:colloquial-endings:32	「行っちゃってるんでしょうか？」	「가버리고 있는 걸까요?」	fix	lookup
+dict:colloquial-endings:33	「どうなっちゃってるのでしょうか？」	「어떻게 돼 버렸을까요?」	keep	lookup
