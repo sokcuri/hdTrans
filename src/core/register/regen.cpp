@@ -1210,6 +1210,13 @@ RegenLine Regenerator::Line(std::size_t li, const PreLine& line) {
             u.level = u.narration ? Level::haera : dec.level;
             u.persona = dec.persona;
             reg = AssignRegister(d.levels, t, nodes, dec);
+            // REG-16: no -시- of the giver on a bare present question (水をくれますか 물을 줘요?): 주세요 asks nothing, it requests.
+            // With -겠-, a negative or the past it still asks (주시겠어요?, 주셨어요?)
+            for (auto& g : reg)
+                for (const Node& n : nodes)
+                    if (n.id == g.node && dec.honGive && n.lemma == "주다" && n.mood == Mood::q && n.tense == Tense::nonpast && n.modal.empty() &&
+                        n.neg == Neg::none)
+                        g.hon = false;
             if (u.narration)
                 for (auto& g : reg) g.level = Level::haera;
             if (perQuote && !u.narration)
