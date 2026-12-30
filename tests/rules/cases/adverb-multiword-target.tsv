@@ -8,3 +8,10 @@ compose:action	最後の判を押し終わると、壬氏は部屋を後にし�
 compose:action	ゲームのことが気になりすぎて会社でミスを連発した。	has:너무 신경 쓰여	keep	compose
 compose:action	これは何かがあったに違いないと、問題に巻き込まれ過ぎて冴え渡る勘が嫌な気配を告げていた。	has:너무 말려 들어가	keep	compose
 compose:action	アキラは全力で階段を駆け上がり続けた。	has:계속 뛰어	keep	compose
+compose:action	やりすぎていると言われた。	너무 하고 있다는 말을 들었다.	fix	compose
+compose:action	やりすぎている人が多い。	has:너무 하고 있는 사람	fix	compose
+compose:action	最近、太りすぎている。	has:너무 살찌고 있다	fix	compose
+compose:action	みんなで助けあっている。	has:돕고 있다	fix	compose
+compose:action	値段が高すぎているから買わない。	lacks:비싸고 사지	fix	compose
+compose:action	度がすぎていると言われた。	has:지나치고 있다는	keep	compose
+compose:action	やりすぎています。	너무 하고 있습니다.	keep	compose

@@ -340,6 +340,28 @@ bool SpokenEnd(std::string_view key, std::string_view suffix, std::string_view a
     return false;
 }
 
+// The adverb BuildAction adds for the auxiliary at i to the verb before it, which writes both (やり|すぎ 너무 하다, 話し|合 서로 말하다); 0
+// for none.
+int AdverbAction(const std::vector<ResolvedItem>& items, int i) {
+    if (i < 1 || static_cast<uint8_t>(items[i - 1].detailKind) != 10 || items[i - 1].endingLength != 0) return 0;
+    const std::string_view surface = items[i].surface;
+    if (surface == kJaTsudzuke || surface == kJaTsudzukeKanji) return 1;
+    if (surface == kJaSugiKanji || surface == kJaSugi) return 2;
+    if (surface == kJaNaoKanji || surface == kJaNao) return 3;
+    if (surface == kJaA || surface == kJaAiKanji || surface == kJaKawaKanji || surface == kJaKawa) return 4;
+    if (surface == kJaMaku || surface == kJaAsa || surface == kJaAsaKanji || surface == kJaChira || surface == kJaChiraKanji) return 5;
+    if (surface == kJaKi || surface == kJaTsuku || surface == kJaTsukuKanji || surface == kJaOwaKanji) return 6;
+    return 0;
+}
+
+// Whether the item at i is すぎる after an adjective or an adjectival noun, written with it (高|すぎ, 静か|すぎ).
+bool ExcessOfAdjective(const std::vector<ResolvedItem>& items, int i) {
+    if (i < 1 || (items[i].surface != kJaSugiKanji && items[i].surface != kJaSugi)) return false;
+    const ResolvedItem& before = items[i - 1];
+    const char kind = First(internal::EntryAt(before, 0).code);
+    return (kind == '7' && KeiyoX(before)) || (kind == '8' && DakeiyoX(before));
+}
+
 }  // namespace
 
 bool HighLeadPair(std::string_view s) {
@@ -445,7 +467,8 @@ std::string Composer::Build(int i, int action, std::string_view mode) {
         sc.text = kNoDirectEntry;
         return sc.text;
     }
-    if (Contains(GAttr(it), "Da") && linked >= 0) {
+    // The いる after a state is written with it (似ている 비슷하다), but not after an auxiliary written with the word before it (やり|すぎ|ている).
+    if (Contains(GAttr(it), "Da") && linked >= 0 && AdverbAction(items, linked) == 0 && !ExcessOfAdjective(items, linked)) {
         const ResolvedItem& l = items[linked];
         if (Contains(GAttr(l), "Va") && DirectCode(l).starts_with("57")) return sc.text;
         if (Contains(GAttr(l), "St") && DirectCode(l).starts_with("57")) return sc.text;
@@ -486,27 +509,10 @@ std::string Composer::Build(int i, int action, std::string_view mode) {
                 break;
         }
     }
-    if (linked >= 0 && static_cast<uint8_t>(items[linked].detailKind) == 10 && items[linked].endingLength == 0) {
-        int request = 0;
-        if (surface == kJaTsudzuke || surface == kJaTsudzukeKanji) {
-            request = 1;
-        } else if (surface == kJaSugiKanji || surface == kJaSugi) {
-            request = 2;
-        } else if (surface == kJaNaoKanji || surface == kJaNao) {
-            request = 3;
-        } else if (surface == kJaA || surface == kJaAiKanji || surface == kJaKawaKanji || surface == kJaKawa) {
-            request = 4;
-        } else if (surface == kJaMaku || surface == kJaAsa || surface == kJaAsaKanji || surface == kJaChira ||
-                   surface == kJaChiraKanji) {
-            request = 5;
-        } else if (surface == kJaKi || surface == kJaTsuku || surface == kJaTsukuKanji || surface == kJaOwaKanji) {
-            request = 6;
-        }
-        if (request != 0) {
-            Build(linked, request, suffix);
-            sc.text.clear();
-            return sc.text;
-        }
+    if (const int request = AdverbAction(items, i); request != 0) {
+        Build(linked, request, suffix);
+        sc.text.clear();
+        return sc.text;
     }
     if (next >= 0 && items[next].surface == kJaNa && KeiyoX(items[next])) {
         sc.text = kKoNeomu;
@@ -611,8 +617,9 @@ std::string Composer::Build(int i, int action, std::string_view mode) {
             }
             cutStem();
             const bool code57 = DirectCode(it).starts_with("57");
+            // The いる after the state (似ている) gives its ending, unless a rewrite moved that onto the verb (足りているなと 충분하다고).
             if ((Contains(GAttr(it), "Va") || Contains(GAttr(it), "St")) && code57 && next >= 0 &&
-                Contains(GAttr(items[next]), "Da")) {
+                Contains(GAttr(items[next]), "Da") && !DirectText(items[next]).empty()) {
                 const auto c = FirstByte(DirectText(items[next]));
                 key += c.head;
                 suffix = std::string(c.tail);
