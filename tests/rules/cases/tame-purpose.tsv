@@ -16,7 +16,7 @@ cx:tame-purpose:10	終末を乗り越えるため、強い個体を作る。	has
 cx:tame-purpose:10	逃げるワゴンを確実に止めるため、多少のリスクを冒した。	has:세우기 위해,	fix	rewrites
 cx:tame-purpose:10	シンダリオンの支配率を下げさせるため、攻撃を仕掛けています。	has:하기 위해,	fix	rewrites
 cx:tame-purpose:10	戦闘を避けるため、離れていたから。	has:피하기 위해,	fix	rewrites
-cx:tame-purpose:10	焼き色をつけるため、オーブンの設定を調整した。	has:칠하기 위해,	fix	rewrites
+cx:tame-purpose:10	焼き色をつけるため、オーブンの設定を調整した。	has:색을 내기 위해,	fix	rewrites
 cx:tame-purpose:10	俺を感じさせるため、ぎゅっと千里の身体を抱きしめた。	has:하기 위해,	fix	rewrites
 cx:tame-purpose:10	俺たちは、今日も緊急会議を開くため、部室に集まっていた。	has:열기 위해,	fix	rewrites
 cx:tame-purpose:10	休み時間、トイレに行くため廊下に出た。	!rule:cx:tame-purpose:10	keep	rewrites

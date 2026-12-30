@@ -605,6 +605,9 @@ pack:sense-defaults:samakata:1	女の方が来た。	!rule:pack:sense-defaults:s
 pack:sense-defaults:samakata:2	奥様方を呼ぶ。	has:사모님들을	fix	packs
 pack:sense-defaults:samakata:2	あちらの方を呼ぶ。	!rule:pack:sense-defaults:samakata:2	keep	packs
 pack:sense-defaults:ikiume:1	こっちの方が多い。	has:이쪽이 많다	keep	packs
+pack:sense-defaults:ikiume:1	お子さん連れの方が来館する。	자녀분 일행인 분이 방문한다.	fix	packs
+pack:sense-defaults:ikiume:1	夜の方が来館者が多い。	밤이 방문객이 많다.	keep	packs
+pack:sense-defaults:ikiume:1	平日の方が来店しやすいです。	평일이 내점하기 쉽습니다.	keep	packs
 pack:sense-defaults:ikiume:3	最後の方は前向きにいく	has:마지막 무렵은	fix	packs
 pack:sense-defaults:ikiume:3	そのままの方が多いと思う	has:분이	keep	packs
 pack:sense-defaults:ikiume:4	もらうものの方が多い。	has:편이 많다	fix	packs

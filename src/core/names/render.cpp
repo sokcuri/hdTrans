@@ -158,6 +158,8 @@ std::string Registry::Dict() {
         }
         b += t + "\t" + kr + "\t" + pos + "\n";
     }
+    // The kana of a common word the document repeats (がん 癌), a noun wherever it stands.
+    for (const auto& [t, row] : kanaWords_) b += t + "\t" + row + "\n";
     if (!chan.empty()) b += "ちゃん\t" + chan + "\thon\n";
     return b;
 }

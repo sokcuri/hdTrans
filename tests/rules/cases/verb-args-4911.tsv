@@ -21,4 +21,6 @@ pack:argument-senses:112	お兄ちゃんはやればできる子だから	has:�
 pack:argument-senses:113	彼女ができたって本当？	has:여자친구가 생	fix	packs
 pack:argument-senses:114	さぁ、お夕飯が出来ました。召し上がれ♪	has:저녁이 다 되었습니다	fix	packs
 pack:argument-senses:114	料理ができる男はモテる	has:요리를 할 수 있는	keep	packs
+pack:argument-senses:35830	最近、料理ができるようになった。	최근, 요리를 할 수 있게 되었다.	fix	packs
+pack:argument-senses:35830	やっと料理ができた。	드디어 요리가 다 되었다.	keep	packs
 pack:argument-senses:115	「よくできました」	has:잘 됐어요	fix	packs

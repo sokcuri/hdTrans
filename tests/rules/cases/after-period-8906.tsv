@@ -1,0 +1,44 @@
+# 규칙: LEX-8906
+rule	input	expected	kind	layer
+dict:w:48133	夏休み明けに発表会があるから	has:여름 방학 직후에	fix	lookup
+dict:w:48133	合宿明けの今日は休日。	합숙 직후의 오늘은 휴일.	fix	lookup
+dict:w:48133	徹夜明けの二人は	has:철야 직후의	fix	lookup
+dict:w:48133	冬眠明けの熊	has:겨울잠 직후	fix	lookup
+dict:w:48133	土日明けの月曜日。	주말 직후 월요일.	fix	lookup
+dict:w:48133	「選挙明けかな」	「선거 직후일까」	fix	lookup
+dict:w:48133	次に会うのは合宿明けになると思う。	has:합숙 직후가 된다	fix	lookup
+dict:w:48132	ケガ明けの選手	부상 회복 직후의 선수	fix	lookup
+dict:w:48132	病気明けの体	병 회복 직후의 몸	fix	lookup
+dict:crit-compounds	騒動から一夜明け彼に薬を渡した。	has:하룻밤 지나고	fix	lookup
+dict:crit-compounds	大会から一夜明け	대회로부터 하룻밤 지나고	fix	lookup
+dict:crit-compounds	一夜明けたきょうの会見	하룻밤 지난 오늘의 회견	fix	lookup
+dict:crit-compounds	敗北から一夜明けようやく姿を現した。	패배로부터 하룻밤 지나 드디어 모습을 드러냈다.	fix	lookup
+dict:crit-compounds	会うのは夏休み明けってことだね。	has:직후라는 것	fix	lookup
+dict:crit-compounds	夏休み明け直後の会議	has:여름 방학 직후의	fix	lookup
+dict:jisjk:98669	連休明けに会う。	연휴 직후에 만난다.	fix	lookup
+cx:noun-ake:10	故障明けに来た。	has:회복 직후에	fix	rewrites
+cx:noun-ake:10	ケガ明けに試合に出た。	has:회복 직후에	fix	rewrites
+cx:noun-ake:20	夜勤明けに来た。	야근 직후에 왔다.	fix	rewrites
+cx:noun-ake:20	夏休み明けに学校へ行く。	여름 방학 직후에 학교에 간다.	fix	rewrites
+cx:noun-ake:20	試験明けに学校来るの忘れちゃ駄目ですよ。	has:시험 직후에 학교	fix	rewrites
+sense:明ける	試験明けたら会おう。	시험 끝나면 만나자.	fix	senses
+sense:明ける	試験が明けてからになりそうだ。	has:시험이 끝나고	fix	senses
+sense:明ける	合宿明けたら会おう。	합숙 끝나면 만나자.	fix	senses
+dict:w:48133	夜明けに出発する。	새벽에 출발한다.	keep	lookup
+dict:w:48133	年明けに再来日する。	has:연초에	keep	lookup
+dict:w:48133	週明けに行く。	주초에 간다.	keep	lookup
+dict:w:48133	休み明けに行く。	휴일 직후에 간다.	keep	lookup
+dict:w:48133	もう夜明けってことだね。	has:새벽이라는	keep	lookup
+dict:w:48133	夜明け直後に出た。	새벽 직후에 나왔다.	keep	lookup
+dict:crit-compounds	一夜明けて目を覚ます。	하룻밤 지나 눈을 뜬다.	keep	lookup
+dict:crit-compounds	一夜明け、出発した。	하룻밤 지나, 출발했다.	keep	lookup
+cx:noun-ake:10	病気が治って来た。	lacks:직후	keep	rewrites
+cx:noun-ake:20	明けに目を覚ます。	새벽에 눈을 뜬다.	keep	rewrites
+cx:noun-ake:20	夜が明けに近づく。	lacks:직후	keep	rewrites
+sense:明ける	夜が明けてから出かける。	날이 새고 나서 나간다.	keep	senses
+dict:jisjk:98669	連休明けになると混む。	연휴 직후가 되면 혼잡하다.	fix	lookup
+dict:jisjk:98669	連休明け初日に出社する。	연휴 직후 첫날에 출근한다.	fix	lookup
+dict:w:48154	連休明けたら会おう。	연휴 끝나면 만나자.	keep	lookup
+dict:w:48154	連休明けると忙しい。	연휴 끝나면 바쁘다.	fix	lookup
+dict:crit-compounds	連休明け直後に会う。	연휴 직후에 만난다.	fix	lookup
+sense:明ける	祝日明け、雨が降った。	has:공휴일 끝나	fix	senses

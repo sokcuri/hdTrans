@@ -1,0 +1,307 @@
+#! layer=base
+# 둘째 조각이 다른 말로 읽히던 합성 명사 (LEX-8900)
+焼き色	노릇한 색	// LEX-8900
+焼色	노릇한 색	// LEX-8900
+焼き目	구운 자국	// LEX-8900
+焼き目当て	구이 목적	n	// LEX-8900
+焼き目の前	구이 눈앞	n	attr=VPl	// LEX-8900
+焼き色々	구이 여러 가지	n	// LEX-8900
+焼き色をつける	노릇한 색을 내다	v1	// LEX-8900
+焼き色を付ける	노릇한 색을 내다	v1	// LEX-8900
+焼色をつける	노릇한 색을 내다	v1	// LEX-8900
+焼色を付ける	노릇한 색을 내다	v1	// LEX-8900
+焦げ目をつける	탄 자국을 내다	v1	// LEX-8900
+焦げ目を付ける	탄 자국을 내다	v1	// LEX-8900
+皮目	껍질 쪽	n	attr=VPl	// LEX-8900
+皮目のほう	껍질 쪽	n	attr=VPl	// LEX-8900
+皮目の方	껍질 쪽	n	attr=VPl	// LEX-8900
+皮目当て	가죽 목적	n	// LEX-8900
+もつ抜き	곱창 빼기	// LEX-8900
+もつ煮込み	곱창 조림	n	attr=VFd	// LEX-8900
+もつ煮	곱창 조림	n	attr=VFd	// LEX-8900
+鍋焼きうどん	냄비우동	n	attr=VFd	// LEX-8900
+袋麺	봉지 라면	n	attr=VFd	// LEX-8900
+海老芋	에비이모	n	attr=VFd	// LEX-8900
+揚げ焼き	튀김구이	n	attr=VFd	// LEX-8900
+揚げ焼きする	튀기듯 굽다	v	prio=1	// LEX-8900
+揚げ焼きにする	튀기듯 굽다	v	// LEX-8900
+揚げ焼きされる	튀기듯 구워지다	v1	prio=3	// LEX-8900
+油で揚げ焼きする	기름에 튀기듯 굽다	v	prio=1	// LEX-8900
+油で揚げ焼きにする	기름에 튀기듯 굽다	v	// LEX-8900
+揚げ焼きたい	튀기듯 굽고 싶다	adj	// LEX-8900
+揚げ焼きながら	튀기듯 구우면서	adv	// LEX-8900
+揚げ焼きつつ	튀기듯 구우면서	adv	// LEX-8900
+揚げ焼きすぎる	튀기듯 너무 오래 굽다	v1	// LEX-8900
+揚げ焼き過ぎる	튀기듯 너무 오래 굽다	v1	// LEX-8900
+揚げ焼き始める	튀기듯 굽기 시작하다	v1	// LEX-8900
+揚げ焼き終わる	튀기듯 다 굽다	v5	// LEX-8900
+揚げ焼きなさい	튀기듯 구워	phrase	// LEX-8900
+揚げ焼きやすい	튀기듯 굽기 쉽다	adj	// LEX-8900
+揚げ焼き方	튀기듯 굽는 방법	n	// LEX-8900
+揚げ焼き方法	튀기듯 굽는 방법	n	// LEX-8900
+揚げ焼きそば	튀김 야키소바	n	attr=VFd	// LEX-8900
+卵かけご飯	날달걀밥	n	attr=VFd	// LEX-8900
+卵かけごはん	날달걀밥	n	attr=VFd	// LEX-8900
+たまごかけご飯	날달걀밥	n	attr=VFd	// LEX-8900
+たまごかけごはん	날달걀밥	n	attr=VFd	// LEX-8900
+玉子かけご飯	날달걀밥	n	attr=VFd	// LEX-8900
+塩むすび	소금 주먹밥	n	attr=VFd	// LEX-8900
+もも肉	허벅지살	n	attr=VFd	// LEX-8900
+芋煮込み	감자 조림	n	attr=VFd	// LEX-8900
+芋煮物	감자 조림	n	attr=VFd	// LEX-8900
+芋煮付け	감자 조림	n	attr=VFd	// LEX-8900
+芋煮っころがし	감자 조림	n	attr=VFd	// LEX-8900
+芋煮える	감자가 익다	v1	// LEX-8900
+豚肩ロース	돼지 목살	n	attr=VFd	// LEX-8900
+湯通しする	데치다	v	prio=1	// LEX-8900
+湯通しされる	데쳐지다	v1	prio=3	// LEX-8900
+下茹でされる	초벌로 삶아지다	v1	prio=3	// LEX-8900
+下ゆでされる	초벌로 삶아지다	v1	prio=3	// LEX-8900
+豚バラ肉	삼겹살	n	attr=VFd	// LEX-8900
+豚バラ肉巻き	삼겹살 말이	n	attr=VFd	// LEX-8900
+点心	딤섬	n	attr=VFd	// LEX-8900
+はかた地どり	하카타 토종닭	n	attr=VFd	// LEX-8900
+笹だんご	사사당고	n	attr=VFd	// LEX-8900
+らーめん	라면	n	attr=VFd	// LEX-8900
+らあめん	라면	n	attr=VFd	// LEX-8900
+らーめん屋	라면집	n	attr=VBl	// LEX-8900
+らあめん屋	라면집	n	attr=VBl	// LEX-8900
+らーめんやさん	라면집	n	attr=VBl	// LEX-8900
+だし巻き卵	계란말이	n	attr=VFd	// LEX-8900
+だし巻き玉子	계란말이	n	attr=VFd	// LEX-8900
+だし巻きたまご	계란말이	n	attr=VFd	// LEX-8900
+出汁巻き	계란말이	n	attr=VFd	// LEX-8900
+出汁巻き卵	계란말이	n	attr=VFd	// LEX-8900
+店側	가게 측	n	attr=VPl	// LEX-8900
+子ヤギ	새끼 염소	n	attr=QAAVAm	// LEX-8900
+子ジカ	새끼 사슴	n	attr=QAAVAm	// LEX-8900
+子ザメ	새끼 상어	n	attr=QAAVAm	// LEX-8900
+子ゾウ	새끼 코끼리	n	attr=QAAVAm	// LEX-8900
+子ウサギ	새끼 토끼	n	attr=QAAVAm	// LEX-8900
+子ギツネ	새끼 여우	n	attr=QAAVAm	// LEX-8900
+子ダヌキ	새끼 너구리	n	attr=QAAVAm	// LEX-8900
+子ガモ	새끼 오리	n	attr=QAAVAm	// LEX-8900
+子ライオン	새끼 사자	n	attr=QAAVAm	// LEX-8900
+子ペンギン	새끼 펭귄	n	attr=QAAVAm	// LEX-8900
+子パンダ	새끼 판다	n	attr=QAAVAm	// LEX-8900
+男の子パンダ	남자아이 판다	n	attr=QAAVAm	// LEX-8900
+男の子ペンギン	남자아이 펭귄	n	attr=QAAVAm	// LEX-8900
+男の子ライオン	남자아이 사자	n	attr=QAAVAm	// LEX-8900
+男の子ゾウ	남자아이 코끼리	n	attr=QAAVAm	// LEX-8900
+男の子ウサギ	남자아이 토끼	n	attr=QAAVAm	// LEX-8900
+男の子ヤギ	남자아이 염소	n	attr=QAAVAm	// LEX-8900
+女の子パンダ	여자아이 판다	n	attr=QAAVAm	// LEX-8900
+女の子ペンギン	여자아이 펭귄	n	attr=QAAVAm	// LEX-8900
+女の子ライオン	여자아이 사자	n	attr=QAAVAm	// LEX-8900
+女の子ゾウ	여자아이 코끼리	n	attr=QAAVAm	// LEX-8900
+女の子ウサギ	여자아이 토끼	n	attr=QAAVAm	// LEX-8900
+女の子ヤギ	여자아이 염소	n	attr=QAAVAm	// LEX-8900
+倍返しする	배로 갚다	v	prio=1	// LEX-8900
+倍返しされる	배로 되돌려받다	v1	prio=2	// LEX-8900
+胸騒ぎする	불길한 예감이 들다	v	prio=1	// LEX-8900
+胸騒ぎがする	불길한 예감이 들다	v	// LEX-8900
+巻き爪	내향성 발톱	n	attr=QHP	// LEX-8900
+癒し手	치유사	n	attr=VHn	// LEX-8900
+癒やし手	치유사	n	attr=VHn	// LEX-8900
+導き手	인도자	n	attr=VHn	// LEX-8900
+癒し手段	치유 수단	n	// LEX-8900
+作り置き	미리 만들어 둔 것	n	attr=VFd	// LEX-8900
+作り置きする	미리 만들어 두다	v	prio=1	// LEX-8900
+作り置きしておく	미리 만들어 두다	v	prio=2	// LEX-8900
+作り置きしとく	미리 만들어 두다	v	prio=2	// LEX-8900
+作り置きをする	미리 만들어 두다	v	// LEX-8900
+作り置きをしておく	미리 만들어 두다	v	// LEX-8900
+作り置きをしっかり	미리 만들어 둔 것을 제대로	adv	// LEX-8900
+作り置きされる	미리 만들어지다	v1	prio=3	// LEX-8900
+作り置いておく	미리 만들어 두다	v	// LEX-8900
+作り置いとく	미리 만들어 두다	v	// LEX-8900
+作り置きたい	미리 만들어 두고 싶다	adj	// LEX-8900
+作り置きながら	미리 만들어 두면서	adv	// LEX-8900
+作り置きつつ	미리 만들어 두면서	adv	// LEX-8900
+作り置きすぎる	미리 너무 많이 만들어 두다	v1	// LEX-8900
+作り置き過ぎる	미리 너무 많이 만들어 두다	v1	// LEX-8900
+作り置き始める	미리 만들어 두기 시작하다	v1	// LEX-8900
+作り置き終わる	미리 다 만들어 두다	v5	// LEX-8900
+作り置きなさい	미리 만들어 둬	phrase	// LEX-8900
+作り置きやすい	미리 만들어 두기 쉽다	adj	// LEX-8900
+作り置き方	미리 만들어 두는 방법	n	// LEX-8900
+作り置き方法	미리 만들어 두는 방법	n	// LEX-8900
+上振れ分	예상 초과분	// LEX-8900
+来園者数	방문객 수	// LEX-8900
+来館者数	방문객 수	// LEX-8900
+来院者数	내원객 수	// LEX-8900
+犬鍋	개 냄비	n	attr=VFd	// LEX-8900
+猫鍋	고양이 냄비	n	attr=VFd	// LEX-8900
+隣駅	옆 역	n	attr=VPl	// LEX-8900
+隣駅前	옆 역 앞	n	attr=VPl	// LEX-8900
+突き指	손가락 염좌	n	attr=QHP	// LEX-8900
+突き指する	손가락을 삐다	v	prio=1	// LEX-8900
+鍋つかみ	냄비 장갑	// LEX-8900
+頭位めまい症	두위 현훈증	n	attr=QHPUTi	// LEX-8900
+左前方	왼쪽 전방	n	attr=VPl	// LEX-8900
+左前方向	왼쪽 앞 방향	n	attr=VTpUDr	// LEX-8900
+右前方向	오른쪽 앞 방향	n	attr=VTpUDr	// LEX-8900
+左後方向	왼쪽 뒤 방향	n	attr=VTpUDr	// LEX-8900
+右後方向	오른쪽 뒤 방향	n	attr=VTpUDr	// LEX-8900
+最高齢	최고령	// LEX-8900
+代将軍	대 쇼군	n	attr=VHn	// LEX-8900
+腸内環境	장내 환경	// LEX-8900
+冬晴れの日	맑은 겨울날	n	attr=UMe	// LEX-8900
+冬晴れの日差し	맑은 겨울 햇살	n	// LEX-8900
+冬晴れなし	맑은 겨울 날씨 없음	// LEX-8900
+同じ日本	같은 일본	n	attr=VPl	// LEX-8900
+同じ日本語	같은 일본어	// LEX-8900
+同じ日本当に	같은 날 정말로	adv	// LEX-8900
+同じ日本番	같은 날 실전	// LEX-8900
+同じ日本田	같은 날 혼다	// LEX-8900
+同じ日本社	같은 날 본사	n	attr=VPl	// LEX-8900
+同じ日本社会	같은 일본 사회	// LEX-8900
+同じ日本部	같은 날 본부	n	attr=VPl	// LEX-8900
+同じ日本屋	같은 날 책방	n	attr=VPl	// LEX-8900
+同じ日本屋さん	같은 날 책방	n	attr=VPl	// LEX-8900
+同じ日本屋敷	같은 일본 저택	n	attr=VPl	// LEX-8900
+同じ日本部隊	같은 일본 부대	// LEX-8900
+同じ日本州	같은 날 혼슈	n	attr=VPl	// LEX-8900
+同じ日本気で	같은 날 진심으로	adv	// LEX-8900
+同じ日本格的に	같은 날 본격적으로	adv	// LEX-8900
+同じ日本来	같은 날 본래	adv	// LEX-8900
+同じ日本来なら	같은 날 원래라면	adv	// LEX-8900
+同じ日本来であれば	같은 날 원래대로라면	adv	// LEX-8900
+置き配	문 앞 배송	n	gattr=Hd	// LEX-8900
+置き配達	문 앞 배송	n	gattr=Hd	// LEX-8900
+置き配送	문 앞 배송	n	gattr=Hd	// LEX-8900
+陸曹長	육조장	n	attr=VHn	// LEX-8900
+海曹長	해조장	n	attr=VHn	// LEX-8900
+空曹長	공조장	n	attr=VHn	// LEX-8900
+陸士長	육사장	n	attr=UAq	// LEX-8900
+陸将補	육장보	n	attr=VHn	// LEX-8900
+空将補	공장보	n	attr=UAq	// LEX-8900
+陸幕長	육상막료장	n	attr=VHn	// LEX-8900
+海幕長	해상막료장	n	attr=VHn	// LEX-8900
+空幕長	항공막료장	n	attr=VHn	// LEX-8900
+統幕長	통합막료장	n	attr=VHn	// LEX-8900
+手配写真	수배 사진	n	attr=UAr	// LEX-8900
+人魚姫	인어공주	n	attr=VHn	// LEX-8900
+子宮体がん	자궁체부암	n	attr=QHPUTi	// LEX-8900
+子宮頸がん	자궁경부암	n	attr=QHPUTi	// LEX-8900
+卵巣がん	난소암	n	attr=QHPUTi	// LEX-8900
+腎臓がん	신장암	n	attr=QHPUTi	// LEX-8900
+腎がん	신장암	n	attr=QHPUTi	// LEX-8900
+甲状腺がん	갑상선암	n	attr=QHPUTi	// LEX-8900
+咽頭がん	인두암	n	attr=QHPUTi	// LEX-8900
+胆のうがん	담낭암	n	attr=QHPUTi	// LEX-8900
+希少がん	희귀암	n	attr=QHPUTi	// LEX-8900
+覗き見される	들여다보이다	v1:규칙	prio=3	// LEX-8900
+のぞき見される	들여다보이다	v1:규칙	prio=3	// LEX-8900
+覗き見える	들여다보이다	v1:규칙	// LEX-8900
+のぞき見える	들여다보이다	v1:규칙	// LEX-8900
+一夜明ける	하룻밤 지나다	v1	// LEX-8906
+一夜明けたきょう	하룻밤 지난 오늘	n	attr=UMe	// LEX-8906
+一夜明けようやく	하룻밤 지나 드디어	adv	// LEX-8906
+明けってこと	직후라는 것	// LEX-8906
+明け直後	직후	n	attr=UMe	// LEX-8906
+連休明け直後	연휴 직후	n	attr=UMe	// LEX-8906
+休み明け直後	휴일 직후	n	attr=UMe	// LEX-8906
+梅雨明け直後	장마가 끝난 직후	n	attr=UMe	// LEX-8906
+がんを飛ばす	노려보다	v	// LEX-8901
+がん飛ばす	노려보다	v	// LEX-8901
+ガン飛ばす	노려보다	v	// LEX-8901
+がんとばす	노려보다	v	// LEX-8901
+がんをとばす	노려보다	v	// LEX-8901
+ガンとばす	노려보다	v	// LEX-8901
+ガンをとばす	노려보다	v	// LEX-8901
+がんをつける	노려보다	v1	// LEX-8901
+がんを付ける	노려보다	v1	// LEX-8901
+がんつける	노려보다	v1	// LEX-8901
+がん付ける	노려보다	v1	// LEX-8901
+がん張り屋	노력가	n	// LEX-8901
+がん首をそろえる	얼굴을 모으다	v1	// LEX-8901
+がん首そろえる	얼굴을 모으다	v1	// LEX-8901
+がん首を揃える	얼굴을 모으다	v1	// LEX-8901
+がん首揃える	얼굴을 모으다	v1	// LEX-8901
+がん首を並べる	얼굴을 모으다	v1	// LEX-8901
+がん首並べる	얼굴을 모으다	v1	// LEX-8901
+がん首をならべる	얼굴을 모으다	v1	// LEX-8901
+がん首ならべる	얼굴을 모으다	v1	// LEX-8901
+ガン首をそろえる	얼굴을 모으다	v1	// LEX-8901
+ガン首そろえる	얼굴을 모으다	v1	// LEX-8901
+ガン首を揃える	얼굴을 모으다	v1	// LEX-8901
+ガン首揃える	얼굴을 모으다	v1	// LEX-8901
+ガン首を並べる	얼굴을 모으다	v1	// LEX-8901
+ガン首並べる	얼굴을 모으다	v1	// LEX-8901
+ガン首をならべる	얼굴을 모으다	v1	// LEX-8901
+ガン首ならべる	얼굴을 모으다	v1	// LEX-8901
+がんと上がる	확 오르다	v	// LEX-8901
+がんと上げる	확 올리다	v1	// LEX-8901
+がんと下がる	확 내려가다	v	// LEX-8901
+がんと下げる	확 내리다	v1	// LEX-8901
+がんと増える	확 늘어나다	v1	// LEX-8901
+がんと落ちる	확 떨어지다	v1	// LEX-8901
+がんと落ち着いて	암과 차분하게	adv	// LEX-8901
+がんと殴る	쾅 때리다	v5	// LEX-8901
+がんと殴られる	쾅 얻어맞다	v1	// LEX-8901
+がんと叩く	쾅 두드리다	v	// LEX-8901
+がんとぶつかる	쾅 부딪치다	v	// LEX-8901
+がんとぶつける	쾅 부딪치다	v1	// LEX-8901
+がんと頭をぶつける	쾅 머리를 부딪치다	v1	// LEX-8901
+がんと頭を打つ	쾅 머리를 부딪치다	v	// LEX-8901
+がんと音がする	쾅 소리가 나다	v	prio=1	// LEX-8901
+鳥ももがく	새도 발버둥 치다	v	// LEX-8901
+鶏ももがく	닭도 발버둥 치다	v	// LEX-8901
+牛ももがく	소도 발버둥 치다	v	// LEX-8901
+豚ももがく	돼지도 발버둥 치다	v	// LEX-8901
+抗がん	항암	n	// LEX-8901
+抗がん薬	항암제	n	attr=VMd	// LEX-8901
+がんもを	간모도키를	adv	// LEX-8901
+がんもを入れる	간모도키를 넣다	v1	// LEX-8901
+がんもに	간모도키에	adv	// LEX-8901
+がんもなど	간모도키 등	n	// LEX-8901
+がんもと大根	간모도키와 무	n	attr=VFd	// LEX-8901
+がんもの煮物	간모도키 조림	n	attr=VFd	// LEX-8901
+がんもの煮付け	간모도키 조림	n	attr=VFd	// LEX-8901
+がん登録	암 등록	n	gattr=Hd	// LEX-8901
+がん対策	암 대책	// LEX-8901
+がん教育	암 교육	n	gattr=Hd	// LEX-8901
+がん闘病	암 투병	n	gattr=Hd	// LEX-8901
+がん幹細胞	암 줄기세포	// LEX-8901
+がん遺伝子	암 유전자	// LEX-8901
+がん診療	암 진료	n	gattr=Hd	// LEX-8901
+がん大国	암 대국	// LEX-8901
+がん家系	암 집안	// LEX-8901
+がん死亡	암 사망	n	gattr=Hd	// LEX-8901
+がん宣告	암 선고	n	gattr=Hd	// LEX-8901
+がん発見	암 발견	n	gattr=Hd	// LEX-8901
+がん末期	암 말기	// LEX-8901
+がん克服	암 극복	n	gattr=Hd	// LEX-8901
+がんかどうか	암인지 아닌지	adv	// LEX-8901
+がん無視する	철저히 무시하다	v	prio=1	// LEX-8901
+がん無視される	철저히 무시당하다	v1	prio=3	// LEX-8901
+がん泣き	엉엉 울기	// LEX-8901
+鶏モモ肉	닭다리살	n	attr=VFd	// LEX-8901
+鳥モモ肉	닭다리살	n	attr=VFd	// LEX-8901
+とりもも肉	닭다리살	n	attr=VFd	// LEX-8901
+とりモモ肉	닭다리살	n	attr=VFd	// LEX-8901
+鶏ムネ肉	닭가슴살	n	attr=VFd	// LEX-8901
+鳥ムネ肉	닭가슴살	n	attr=VFd	// LEX-8901
+とりむね肉	닭가슴살	n	attr=VFd	// LEX-8901
+とりムネ肉	닭가슴살	n	attr=VFd	// LEX-8901
+若鶏もも肉	영계 다리살	n	attr=VFd	// LEX-8901
+若鶏モモ肉	영계 다리살	n	attr=VFd	// LEX-8901
+若鶏ムネ肉	영계 가슴살	n	attr=VFd	// LEX-8901
+豚モモ肉	돼지 뒷다리살	n	attr=VFd	// LEX-8901
+牛モモ肉	소 허벅지살	n	attr=VFd	// LEX-8901
+モモ肉	허벅지살	n	attr=VFd	// LEX-8901
+むね肉	가슴살	n	attr=VFd	// LEX-8901
+ムネ肉	가슴살	n	attr=VFd	// LEX-8901
+だし巻卵	계란말이	n	attr=VFd	// LEX-8901
+だし巻玉子	계란말이	n	attr=VFd	// LEX-8901
+出し巻き卵	계란말이	n	attr=VFd	// LEX-8901
+出し巻き玉子	계란말이	n	attr=VFd	// LEX-8901
+出汁巻きたまご	계란말이	n	attr=VFd	// LEX-8901
+卵掛けご飯	날달걀밥	n	attr=VFd	// LEX-8901
+卵掛けごはん	날달걀밥	n	attr=VFd	// LEX-8901
+卵かけ御飯	날달걀밥	n	attr=VFd	// LEX-8901
+玉子かけごはん	날달걀밥	n	attr=VFd	// LEX-8901
+玉子掛けご飯	날달걀밥	n	attr=VFd	// LEX-8901
+玉子掛けごはん	날달걀밥	n	attr=VFd	// LEX-8901
+たまごかけ御飯	날달걀밥	n	attr=VFd	// LEX-8901

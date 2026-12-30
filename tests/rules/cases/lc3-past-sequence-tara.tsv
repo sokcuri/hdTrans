@@ -34,3 +34,15 @@ rewrite:past-sequence	元の姿に戻ったら絶対にお礼参りをしよう�
 rewrite:past-sequence	唇同士が少しでも動いたら触れそうな距離にパニック寸前に陥った。	has:움직이면	keep	rewrites
 rewrite:past-sequence	肉眼で見たらどんなだろう…と想像した。	has:보면	keep	rewrites
 rewrite:past-sequence	自分の死に様でも見えたら最悪だが、そもそも未来が見えると決まったわけじゃない。	has:보이면 최악	fix	rewrites
+cx:tara-prepared-food:10	混ざったら切った野菜を入れてください。	섞이면 자른 야채를 넣어 주세요.	fix	rewrites
+cx:tara-prepared-food:10	こんがりと焼いたら下ゆでした根菜を加えます。	has:구우면 초벌로 삶은 뿌리채소를	fix	rewrites
+cx:tara-prepared-food:10	冷やし固めたら湯通ししたマグロで巻きます。	has:굳히면 데친	fix	rewrites
+cx:tara-prepared-food:10	調べたら分かったことがある。	has:조사했더니	keep	rewrites
+cx:tara-prepared-food:10	家に帰ったら作った料理が食べられていた。	has:돌아갔더니 만든	keep	rewrites
+cx:tara-prepared-food:10	目を開けたら見慣れた魚が泳いでいた。	has:떴더니	keep	rewrites
+cx:tara-prepared-food:10	帰ったら切った野菜がなくなってたよ。	돌아갔더니 자른 야채가 없어졌어.	keep	rewrites
+cx:tara-prepared-food:10	帰ったら買った魚を食べられてたの。	has:돌아갔더니	keep	rewrites
+cx:tara-prepared-food:10	開けたら切った野菜が入ってて、	has:열었더니	keep	rewrites
+cx:tara-prepared-food:10	冷やし固めたら焼き色を付けたねぎの皮で包みます。	has:굳히면 노릇한	fix	rewrites
+cx:tara-prepared-food:10	帰ったら作った料理を犬が食べてる。	has:돌아갔더니	keep	rewrites
+cx:tara-prepared-food:10	開けたら腐った魚の匂いがする。	has:열었더니	keep	rewrites

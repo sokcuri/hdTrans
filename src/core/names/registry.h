@@ -254,6 +254,9 @@ private:
     // Whether the hiragana t is a word of the dictionary and a particle after it (どこまで: どこ まで,
     // それから), which is no name however often the document writes it (spec LEX-4828).
     bool WordThenParticle(std::string_view t);
+    // The columns after the key of a dictionary row that reads the hiragana t as the common word it spells (がん 癌;
+    // word.kana-before-word), where no dictionary has a word of its own under t; empty for none.
+    std::string KanaWordRow(std::string_view t);
     // The kana words of the dictionary in line that stand joined by と or や to a run that may be a name
     // (そらとみゆきは: そら with みゆき, みゆきとそらは), as pairs of the word and that run (spec LEX-4954).
     // weak: the word or the run ends in の or で, which also end a copula (あやとりなの), so the run must be a
@@ -385,6 +388,8 @@ private:
     std::set<std::string, std::less<>> kanaWordStart_;
     std::map<std::string, int> kanaFree_;               // unknown hiragana runs where a name stands (FreeKanaNames)
     std::map<std::string, int> kanaBare_;               // the closed uses of those runs before は, を or へ
+    std::map<std::string, std::string> kanaWords_;      // those runs that spell a common word, and its row (KanaWordRow)
+    std::set<std::string, std::less<>> kanaWordCalled_;  // the kana of such a word before an honorific (がんちゃん)
     std::map<std::string, int> kanaLayer_;              // LayerKanaNames
     std::set<std::pair<std::string, std::string>> layerPairs_;  // LayerKanaNames pairs
     struct Loose {
