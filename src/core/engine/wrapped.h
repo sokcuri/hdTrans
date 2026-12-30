@@ -40,6 +40,7 @@ struct WrapEdges {
     // The words read in the first and in the last run of letters of the line, for LineBreak: in bytes
     // from the start of the run, and backwards from its end.
     std::vector<tokenizer::BreakWord> head;
+    std::vector<std::string> headText;  // the text of each word of head
     std::vector<tokenizer::BreakWord> tail;
     bool headDone = false;  // the first run of letters has ended
     bool looseEnd = false;  // the line read alone left its last kana unread (わかりま)

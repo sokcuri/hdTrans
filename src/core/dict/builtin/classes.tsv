@@ -905,6 +905,7 @@ aux.stem-only	たい
 //= wrap.cut-word	Auxiliaries, honorifics and polite words in kana that a line break may cut (くだ / さい, 山里さ / ん).
 //= wrap.ending-start	Starts of a line that an ending or a て form before the break may take in, though the line alone reads them as a word (なっちゃったの / かもしれない, うえ / でも, 考えていって / いただければ).
 //= wrap.quote-seen	Verbs of appearing after the と that starts a line, which keep their line after the past of an adjectival noun (残念だった / とみられます).
+//= wrap.negative-rest	What follows the last kana of a verb in its negative, which a break after the kanji of the verb leaves to the next line (許 / せない, 出 / せなかった, 話 / せず).
 //= wrap.negative-start	Starts of the negative of the copula, which a line broken after じゃ or では starts with (いいんじゃ / ないかな, 嫌では / ないですけど).
 //= wrap.sentence-start	Interjections the dictionary has as nouns, which start a sentence of their own: a bare verb or adjective at the end of the line before one ends its sentence (分かった / はい).
 
@@ -12997,6 +12998,12 @@ wrap.negative-start	ござい
 wrap.negative-start	ねえ
 wrap.negative-start	ねぇ
 wrap.negative-start	ねー
+wrap.negative-rest	ない
+wrap.negative-rest	なかっ
+wrap.negative-rest	なく
+wrap.negative-rest	なけれ
+wrap.negative-rest	なきゃ
+wrap.negative-rest	ず
 wrap.aux-start	ます
 wrap.aux-start	まし
 wrap.aux-start	ませ
@@ -13039,6 +13046,18 @@ wrap.ending-start	とすれば
 wrap.ending-start	としたら
 wrap.ending-start	いただ
 wrap.ending-start	頂
+wrap.ending-start	せない
+wrap.ending-start	せなかっ
+wrap.ending-start	せなけれ
+wrap.ending-start	せなく
+wrap.ending-start	せません
+wrap.ending-start	せず
+wrap.ending-start	せぬ
+wrap.ending-start	はして
+wrap.ending-start	はした
+wrap.ending-start	はしな
+wrap.ending-start	はしま
+wrap.ending-start	はしよう
 wrap.quote-seen	みられ
 wrap.quote-seen	見られ
 wrap.cut-hidden	もうそんな
