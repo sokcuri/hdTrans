@@ -1,0 +1,20 @@
+# 규칙: LEX-8917
+rule	input	expected	kind	layer
+dict:jisjk:343681	あれば人が来る。	있으면 사람이 온다.	fix	lookup
+dict:jisjk:343681	あるので俺が行く。	있으므로 내가 간다.	fix	lookup
+dict:jisjk:343681	あるから友達が来た。	has:있으니까 친구가	fix	lookup
+dict:jisjk:343681	あったんですがそれ以降見ていない。	has:있었습니다만 그 이후	fix	lookup
+dict:jisjk:343681	ありますし私がやります。	has:있고 제가	fix	lookup
+dict:jisjk:343681	あるなら俺がもらう。	has:있다면 내가	fix	lookup
+dict:jisjk:343681	あった日のことだ。	has:있던 날	fix	lookup
+dict:jisjk:343681	昔、あったけど今はない。	has:있었지만	keep	lookup
+dict:jisjk:343681	あることは事実だ。	has:있는 것은 사실	fix	lookup
+dict:jisjk:343681	ある日いなくなった。	어느 날 없어졌다.	keep	lookup
+dict:jisjk:343681	昔、ある国に王がいた。	has:어느 나라에 왕	keep	lookup
+dict:jisjk:343681	ある者は泣き、ある者は笑った。	has:어떤 사람	keep	lookup
+dict:jisjk:343681	あることがきっかけで変わった。	has:어느 계기로	keep	lookup
+dict:jisjk:343681	あることが原因で別れた。	has:어느 원인으로	keep	lookup
+dict:jisjk:343681	あることに気づいた。	has:있는 것을	keep	lookup
+dict:jisjk:343681	あるよ、机の上に。	있어, 책상 위에.	keep	lookup
+dict:jisjk:359324	戻ると、あった荷物が消えていた。	has:있던	fix	lookup
+dict:jisjk:359324	そして、ある男が現れた。	has:한 남자	keep	lookup

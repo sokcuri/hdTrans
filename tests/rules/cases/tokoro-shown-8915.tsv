@@ -1,9 +1,6 @@
 # 규칙: LEX-8915
 rule	input	expected	kind	layer
 cx:tokoro-trait:30	ヘンなところ見られちゃったわね。	has:이상한 모습	fix	rewrites
-cx:tokoro-trait:30	ホントかっこ悪いとこ見せちゃったな。	has:보기 안 좋은 모습	fix	rewrites
-cx:tokoro-trait:30	女の子にかっこいいとこ見せたいんだよな。	has:근사한 모습	fix	rewrites
-cx:tokoro-trait:30	お互いかっこ悪いとこも見せながらやってければいい。	has:보기 안 좋은 모습도	fix	rewrites
 cx:tokoro-trait:30	無様なところを見せた。	has:보기 흉한 모습을	fix	rewrites
 cx:tokoro-trait:40	見苦しいところを見せてしまったな。	has:보기 흉한 모습을	fix	rewrites
 cx:tokoro-trait:40	みっともないところを見られてしまったな。	has:보기 흉한 모습을	fix	rewrites

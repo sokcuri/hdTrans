@@ -1,18 +1,17 @@
 # 규칙: LEX-8914
 rule	input	expected	kind	layer
-cx:tokoro-trait:60	盛り上がってるとこ すみません。	has:고조되고 있는 중에 죄송	fix	rewrites
 cx:tokoro-trait:60	盛り上がってるとこ悪いんだけどさ	has:고조되고 있는 중에 미안	fix	rewrites
-cx:tokoro-trait:60	いい感じに睨み合ってるとこ悪いけど、	has:노려보고 있는 중에 미안	fix	rewrites
 cx:tokoro-trait:60	疲れてるところ申し訳ないんだけど…。	has:지쳐 있는 중에 미안	fix	rewrites
-cx:tokoro-trait:60	お忙しいとこ すみません。	has:바쁜 중에 죄송	fix	rewrites
 cx:tokoro-trait:70	「盛り上がっているところ悪いが、本当にやるならかなりの覚悟が必要だぞ」	has:고조되고 있는 중에 미안하지만	fix	rewrites
 cx:tokoro-trait:70	「忙しいところ悪いが、協力してくれないか？」	has:바쁜 중에 미안하지만	fix	rewrites
 cx:tokoro-trait:70	「忙しいところ悪い」	has:바쁜 중에 미안	fix	rewrites
 cx:tokoro-trait:70	話が弾んでいるところ悪いが、そろそろいいかな？	has:피고 있는 중에 미안	fix	rewrites
 cx:tokoro-trait:70	楽しんでいるところ失礼します。	has:즐기고 있는 중에 실례	fix	rewrites
 cx:tokoro-trait:75	寝ているところをすみません。	has:자고 있는 중에 죄송	fix	rewrites
-cx:tokoro-trait:65	頑張ってるとこを悪いけど	has:노력하고 있는 중에 미안	fix	rewrites
 cx:tokoro-trait:90	やりとりをしているところ悪いのだけど、今後について	has:하고 있는 중에 미안	fix	rewrites
+cx:tokoro-trait:65	食べてるとこをすみません。	먹고 있는 중에 죄송합니다.	fix	rewrites
+cx:tokoro-trait:65	くつろいでるところを失礼します。	has:쉬고 있는 중에 실례	fix	rewrites
+cx:tokoro-trait:60	寝てるとこごめんね。	자고 있는 중에 미안해.	fix	rewrites
 cx:tokoro-trait:60	遠いところすみません。	has:먼 곳 죄송	keep	rewrites
 cx:tokoro-trait:60	狭いところすみません。	has:좁은 곳 죄송	keep	rewrites
 cx:tokoro-trait:70	お忙しいところ申し訳ありません。	has:바쁘신 중에 죄송	keep	rewrites

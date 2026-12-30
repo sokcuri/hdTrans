@@ -934,7 +934,7 @@ cx:novel-fixes-3:43	LEX-8913	&&7 S+0== "ん" S+1== "か" F-1== "conjugating" U-1
 cx:novel-fixes-3:44	LEX-8913	&&7 S+0== "ん" S+1== "か" F-1== "conjugating" U-1== "な" ||2 D-1== "R%A1@" D-1== "R%D4@" ||2 F+2== "conjugating" S+2== "…" !1 ||4 S+2== "じゃな" S+2== "ではな" S+2== "な" S+2== "無"	set-ending@-1 "A 같은 건" set-target "" set-target@+1 ""	無理なんかしてない 무리 같은 건 하지 않는다
 cx:novel-fixes-3:46	LEX-8913	&&4 U+0== "なんて" ||2 D+0== "R%A1@" D+0== "R%D4@" F+1== "conjugating" ||13 S+1== "Lし" S+1== "す" S+1== "Lかけ" S+1== "Lいら" S+1== "L要ら" S+1== "L求め" S+1== "L望" S+1== "L願" S+1== "L祈" S+1== "L欲し" S+1== "L感じ" S+1== "L捨て" S+1== "L残"	set-ending "A 같은 건"	迷惑なんてかけてない 민폐 같은 건 끼치지 않았다
 cx:novel-fixes-3:49	LEX-8913	&&4 S+0== "なんて" D+0== "(은)는" ||3 S-1== "か" S-1== "どうか" I-1== "Rか" S+1== "Lこと"	set-target " 하는"	誰がやったかなんてことはどうでもいい 누가 했는지 하는 것은 아무래도 좋다
-cx:novel-fixes-3:48	LEX-8911	&&2 ||3 S+0== "ダメ" S+0== "だめ" S+0== "駄目" U+0== "なんでしょ"	set-target "안 되는     " set-ending "거죠"	ダメなんでしょ？ 안 되는 거죠?
+cx:novel-fixes-3:48	LEX-8911	&&2 ||3 S+0== "ダメ" S+0== "だめ" S+0== "駄目" U+0== "なんでしょ"	set-target "안 되는     " set-ending "거지"	ダメなんでしょ？ 안 되는 거지?
 cx:novel-fixes-3:50	LEX-4100	&&5 S+0== "안녕" F+0== "word-span" F+0== "polite-level" F+0== "last" F+0== "period-after"	set-target "안녕하세요"	ども。三上悟です。 안녕하세요. 미카미 사토루입니다.
 cx:novel-fixes-3:60	LEX-4100	&&3 S+0== "付き合い" S-1== "の" ||3 S-2== "R以来" S-2== "以上" &&2 S-2== "から" S-3== @Rnoun.time-end	set-target "알고 지내는 사이" set-target@-1 " "	それ以来の付き合いです 그 이후로 알고 지내는 사이입니다
 cx:novel-fixes-3:70	GRM-3503	&&4 S+0== "歳で" S-2== "まだ" F-1== "number" S+1== "、"	set-target "세이고"	まだ28歳で、 아직 28세이고,
