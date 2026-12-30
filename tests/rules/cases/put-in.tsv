@@ -17,3 +17,11 @@ cx:put-in:10	官邸に入れるようになった	has:들어갈 수 있게	keep	
 cx:put-in:10	今から入れるところはどこ	has:들어갈 수 있는	keep	rewrites
 cx:put-in:10	ちょっと入れない	has:들어갈 수 없	keep	rewrites
 cx:put-in:10	少し入れなかった	has:들어갈 수 없었	keep	rewrites
+cx:put-in:10	誰も入れるなって言われた。	아무도 넣지 말라는 말을 들었다.	fix	rewrites
+cx:put-in:10	困ります！誰も入れるなと…。	곤란합니다! 아무도 넣지 말라고….	fix	rewrites
+cx:put-in:10	部屋に入れるなと怒られた。	방에 넣지 말라고 혼났다.	fix	rewrites
+cx:put-in:10	誰も入れるなという命令だ。	has:넣지 말라는	fix	rewrites
+cx:put-in:10	一度に入れるなよ	한꺼번에 넣지 마	fix	rewrites
+cx:put-in:10	この学校なら入れるなと思った。	이 학교라면 들어갈 수 있다고 생각했다.	keep	rewrites
+cx:put-in:10	ここなら入れるなと言った。	여기라면 들어갈 수 있다고 했다.	keep	rewrites
+cx:put-in:10	ギリギリ入れるなって感じ。	has:들어갈 수 있다는	keep	rewrites

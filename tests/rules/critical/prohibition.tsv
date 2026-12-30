@@ -151,3 +151,4 @@ cx:potential-na-quote:12	まだ寝ているなと言われた。	lacks:말라	fi
 cx:potential-na-quote:12	うろうろしているなと言われた。	has:있지 말라	keep	rewrites
 cx:potential-na-quote:12	見ることが出来るなと言われた。	lacks:말라	keep	rewrites
 cx:potential-na-quote:12	二度とここで歌っているなと言われた。	has:있지 말라	fix	rewrites
+cx:put-in:10	誰も入れるなって言われた。	has:넣지 말라	fix	rewrites
