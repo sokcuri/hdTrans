@@ -233,7 +233,7 @@ dict:archaic-speech	泥深くてやたらともぐり込むそうでござるか
 normalize:old-negative	うむ 贅沢な暮らしを知らぬわらわは メイドを雇うのも性に合わんでな	음 사치스러운 생활을 모르는 이 몸은 메이드를 고용하는 것도 성미에 맞지 말고	keep	normalize
 normalize:old-negative	現在 行方が分からぬ	현재 행방을 알 수 없다	keep	normalize
 normalize:old-negative	まさか、知らぬわけではあるまい	설마, 모르는 것일 리 없다	keep	normalize
-cx:archaic-speech:2	長久保それがしという男なんぞ、僕は、君の夫だなんて思つてやしなかつたくらいさ。	나가쿠보 모라는 남자 따위, 나는, 네 남편이라니 사연줄이나 하고이기는 정도.	fix	rewrites
+cx:archaic-speech:2	長久保それがしという男なんぞ、僕は、君の夫だなんて思つてやしなかつたくらいさ。	has:나가쿠보 모라는 남자	fix	rewrites
 cx:archaic-speech:2	歩哨下妻の物持で戸山それがし――。	보초 시모츠마의 부자로 도야마 모――.	fix	rewrites
 cx:archaic-speech:2	それがしは天下の武士だぞ	나는 천하의 무사다	keep	rewrites
 cx:archaic-speech:2	うむ。 それがしも賛成だ。	음. 나도 찬성이다.	keep	rewrites

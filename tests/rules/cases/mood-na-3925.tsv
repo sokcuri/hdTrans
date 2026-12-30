@@ -30,7 +30,7 @@ sound:clipped-volitional-aux	ま いいか 裏門から入っちゃお	좋은가
 sound:clipped-volitional-aux	《あっ 最後に もう一度 着ていく服 お店で探しちゃお…》	《앗 마지막으로 한번 더 입고 가는 옷 가게에서 찾아버리자…》	fix	sound
 sound:clipped-volitional-aux	｢初雪記念日のKISSしちゃお！ なんてねっ｣	｢첫눈 기념일의 KISS 해버리자! 농담이얏｣	fix	sound
 sound:clipped-volitional-aux	俺もドレッド全開でいこっ！	나도 드레드 전개로 가자!	fix	sound
-sound:clipped-volitional-aux	） どれから処理していこかな みたいな…	) 어떤 것으로부터 처리해 나갈까같은…	fix	sound
+sound:clipped-volitional-aux	） どれから処理していこかな みたいな…	) 어떤 것으로부터 처리해 나갈까 같은…	fix	sound
 sound:clipped-volitional-aux	わしら 仲間や｡ 時代 相手に どこまでも 闘うていこよ！	우리들 동료야. 시대 상대에게 한없이 싸워 가자!	fix	sound
 sound:clipped-volitional-aux	年明けから そうゆう事で やっていこか？	연초부터 그런 것으로 해 나갈까?	fix	sound
 sound:clipped-volitional-aux	あるよ 持ってきたさけ…｡ 少し置いていこか？	있어 가져 북 찢어라…. 조금 두고 갈까?	fix	sound
@@ -121,10 +121,34 @@ cx:na-observed:33	「確実に潰したいであろう相手を俺たちの採�
 cx:na-observed:33	「しかしクイーンはよく食べるな……」	「하지만 퀸은 잘 먹는구나……」	keep	rewrites
 cx:na-observed:33	「都合よく記憶を書き換えるな」	「때마침 기억을 고쳐 쓰지 마」	keep	rewrites
 cx:na-observed:33	よく見ろ。泣くな	잘 봐라. 울지 마	keep	rewrites
+L6005	ずっと待ってたんだろうな。	계속 기다리고 있었겠지.	fix	local
+L6005	もう知ってたんだろうな。	벌써 알고 있었겠지.	fix	local
+L6005	みんな見てただろうな。	모두 보고 있었겠지.	fix	local
+L6005	つらい思いをしてたんやろな。	괴로워 하고 있었겠지.	fix	local
+L6005	今も待ってるだろうな。	지금도 기다리고 있겠지.	fix	local
+L6005	疲れて寝てたんだろうなぁ。	지쳐 자고 있었겠지.	fix	local
+L6005	もう帰ったんだろうな。	벌써 돌아갔겠지.	keep	local
+L6005	明日は来るんだろうな。	내일은 오겠지.	keep	local
+L6005	何を考えてたんだろうな。	무엇을 생각하고 있었을까.	keep	local
+L6005	無理だろうなぁ。	무리겠지.	keep	local
 L2641	連絡しようかなって思う前に電話が来た。	연락할까라고 생각하기 전에 전화가 왔다.	fix	local
 L2641	参加するかな 明日は。	참가할까 내일은.	keep	local
 L2641	有名な店だ。	유명한 가게다.	keep	local
 L2641	本当な話だ。	사실인 이야기다.	keep	local
+compose:closing-na-space	もう帰ったからな 次は明日だ。	벌써 돌아갔으니까 다음은 내일이다.	fix	compose
+compose:closing-na-space	行くけどな 雨なら別だ。	가지만 비라면 별개다.	fix	compose
+compose:closing-na-space	見ておこうかな もう一回。	봐 둘까 다시 한번.	fix	compose
+compose:closing-na-space	いい店だけどな あの店。	좋은 가게이지만 그 가게.	fix	compose
+compose:closing-na-space	だがな 話は別だ。	하지만 이야기가 다르다.	fix	compose
+compose:closing-na-space	持って帰ってたからな 弁当。	가지고 돌아가고 있었으니까 도시락.	fix	compose
+compose:closing-na-space	静かだからな 図書館は。	조용하니까 도서관은.	fix	compose
+compose:closing-na-space	行けたらな 明日。	갈 수 있으면 내일.	fix	compose
+compose:closing-na-space	今日は無理だけどな 明日なら。	오늘은 무리지만 내일이라면.	fix	compose
+compose:closing-na-space	静かな 店。	조용한 가게.	keep	compose
+compose:closing-na-space	大事な 話だ。	중요한 이야기다.	keep	compose
+compose:closing-na-space	行くけどな。	가지만.	keep	compose
+compose:closing-na-space	行くけどな、明日。	가지만, 내일.	keep	compose
+compose:closing-na-space	寒いな 今日。	춥다 오늘.	keep	compose
 register:REG-18	「さっさと払いな！」	「빨리 지불해!」	fix	register
 register:REG-18	「もっと頭を使いな！」	「좀 더 머리를 써!」	fix	register
 register:REG-18	「自分で運びなっ！」	「스스로 옮겨!」	keep	register

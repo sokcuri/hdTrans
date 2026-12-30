@@ -4692,6 +4692,7 @@ cx:so-am-i:10	GRM-8332	&&4 D+0== "그렇구나" ||3 S-1== "も" S-1== "は" S-1=
 cx:tame-copula:10	GRM-8333	&&4 !1 I-1== "Rので" P+0== "2" D+0!= "L인" Y-1== "R기 때문에"	replace-ending-tail@-1 "때문에" "때문"	一緒にいるためだ 함께 있기 때문이다
 cx:tame-copula:12	GRM-8333	&&3 P+0== "2" D+0!= "L인" Y-1== "R기 (위해)때문에"	replace-ending-tail@-1 "(위해)때문에" "때문"	一緒にいるためだもんね 함께 있기 때문이잖아
 cx:tame-copula:14	GRM-8333	&&3 P+0== "2" D+0!= "L인" Y-1== "R기 위해"	replace-ending-tail@-1 "위해" "위해서"	勝つためだもんね 이기기 위해서잖아
+cx:tame-copula:16	GRM-8333	&&3 P+0== "2" D+0!= "L인" D-1== "하기 위해"	set-target@-1 "하기 위해서"	準備するためだ 준비하기 위해서다
 //= raku-suru	after OfferPromise 20060	guard ||2 S+0== "楽" S+0== "らく"	The 楽 of 楽する, to take it easy, is 편하게 하다 (楽したい 편하게 하고 싶다), not the noun 낙 or the clipped 락.
 cx:raku-suru:10	GRM-8334	&&5 !1 I+1== "しも" !1 &&2 I+1== "し" S+2== "も" ||3 D+0== "낙" D+0== "락" D+0== "즐거움" F+1== "conjugating" ||4 S+1== "した" S+1== "する" S+1== "し" B+1== "する"	set-target "편하게"	楽したい 편하게 하고 싶다
 //= nan-datta	after OfferPromise 20070	guard &&2 S+0== "なん" D+0== ""	The なん right after a noun in a question about it is 何: 名前なんだった？ 이름 뭐였어?, それなんや？ 그거 뭐야?; 学生なんだ？ and an adjectival noun before it stay the copula with ん.

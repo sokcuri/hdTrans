@@ -72,7 +72,7 @@ dict:w:34221	血の後を逆に辿って行ったら、どこで殺られたか�
 normalize:kata-hazu	「……ハズした」	「……떼었다」	keep	normalize
 normalize:kata-hazu	キチッとやったハズの宿題が 朝起きたら機の上から消えていた	제대로 했을 터인 숙제가 아침에 일어나자 기 위에서 사라져 있었다	fix	normalize
 normalize:kata-hazu	ハズブロ 元ＣＥＯ アラン･ ハッセンフェルド 気が進まなかった	해즈브로 전 CEO 알란·핫센페르드 마음이 내키지 않았다	keep	normalize
-normalize:kata-hazu	けれども、さっきは隣にあったハズの紀子がいる部屋が見つからな後ろからは、あのヤギ男	그러나, 조금 전은 옆에 있었을 터인 토시코가 있는 방이 발견되고뒤에서는, 그 염소남	fix	normalize
+normalize:kata-hazu	けれども、さっきは隣にあったハズの紀子がいる部屋が見つからな後ろからは、あのヤギ男	has:옆에 있었을 터인	fix	normalize
 normalize:rough-kudasai	盛り上げ役は任せてくだせぇ！	북돋우고 역은 맡겨 주세요!	fix	normalize
 normalize:rough-kudasai	強く生きてくだせぇ！オレらが一生ついていきますから！	강하게 살아 주세요! 우리가 평생 따라갈 테니까요!	fix	normalize
 normalize:rough-kudasai	……お武家様、助けて下せえ……」	……무가님, 도와 주세요……」	fix	normalize

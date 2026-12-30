@@ -1662,6 +1662,14 @@ std::pair<std::string, bool> Composer::Spacing(int i, std::string t, std::string
     }
     const ResolvedItem& next = items[nextIndex];
     if (item.spaceAfter && (nextKind != '2' || Contains(nextTags, "Z0"))) return Result(std::move(t), true);
+    // A な that closes a phrase writes nothing: the word after it stands apart from the word before it (帰ってたからな 唐揚げ
+    // 돌아가고 있었으니까 닭튀김).
+    if (nextIndex == i + 1 && nextIndex + 1 < count && next.surface == "な" && EntryText(next).empty() &&
+        items[nextIndex + 1].tokenIndex == item.tokenIndex) {
+        const char after = First(Code(items[nextIndex + 1]));
+        const std::string_view text = EntryText(items[nextIndex + 1]);  // a row of a particle and a verb starts with the particle (と分かる)
+        if (after != '2' && after != '6' && !text.empty() && !text.starts_with('(')) return Result(std::move(t), !t.ends_with(' '));
+    }
     // A word that starts with a sign (+10, ①, Ⅳ, α) written straight on to a noun stays joined to it
     // (방패+10, 스테이지Ⅳ, 재빠름+2); after a particle or an ending it stands apart (레벨이 +1,
     // 이것은 ①입니다, 있기 때문에 α).

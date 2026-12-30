@@ -1,4 +1,4 @@
-# 규칙: LEX-3488, GRM-3094
+# 규칙: LEX-3488, GRM-3094, GRM-8490, LEX-8327
 rule	input	expected	kind	layer
 constraint:shikamo-before-tarasu	人類の技術を超えた魔導戦争は破壊しかもたらさなかったが	인류의 기술을 넘은 마도 전쟁은 파괴밖에 가져오지 않았지만	fix	lookup
 constraint:shikamo-before-tarasu	猿はトラブルしかもたらさないぞ。	원숭이는 트러블밖에 가져오지 않아.	fix	lookup
@@ -42,3 +42,14 @@ ending:to-adverb	そうするともう遅い。	그렇다면 이미 늦다.	keep
 rewrite:past-sequence	「朝起きたら、もう寒かったわ」	「아침에 일어났더니, 벌써 추웠어」	fix	rewrites
 rewrite:past-sequence	「うん。朝起きたら、もういなかったわ」	「응. 아침에 일어났더니, 이제 없었어」	fix	rewrites
 rewrite:past-sequence	「寒かったら、言ってね」	「추우면, 말해」	keep	rewrites
+constraint:kokonikite-before-iru	敵はもうここにきている。	적은 벌써 여기에 왔다.	fix	lookup
+constraint:kokonikite-before-iru	みんなここにきています。	모두 여기에 와 있습니다.	fix	lookup
+constraint:kokonikite-before-iru	彼もここにきていた。	그도 여기에 와 있었다.	fix	lookup
+constraint:kokonikite-before-iru	まだここにきてない。	아직 여기에 오지 않았다.	fix	lookup
+constraint:kokonikite-before-iru	ここにきてるよ。	여기에 와 있어.	keep	lookup
+constraint:kokonikite-before-iru	ここにきて流れが変わった。	지금에 와서 흐름이 바뀌었다.	keep	lookup
+constraint:kokonikite-before-iru	ここにきて、急に寒くなった。	지금에 와서, 갑자기 추워졌다.	keep	lookup
+constraint:docchi-before-mo	どっちもどっちも好きだ。	어느 쪽도 어느 쪽도 좋아한다.	fix	lookup
+constraint:docchi-before-mo	どっちもどっちも大事なんだよ。	어느 쪽도 어느 쪽도 중요해.	fix	lookup
+constraint:docchi-before-mo	どっちもどっちだ。	피차일반이다.	keep	lookup
+constraint:docchi-before-mo	どっちもどっちだな。	피차일반이네.	keep	lookup

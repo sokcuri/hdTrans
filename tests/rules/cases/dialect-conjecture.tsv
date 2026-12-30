@@ -30,7 +30,7 @@ normalize:kansai-conjecture	こういうのが平和いうんじゃろうか	이
 normalize:kansai-conjecture	ほんでもお前も知らんやろ	has:모르	keep	normalize
 normalize:kansai-conjecture	うそやろか	거짓말일까	fix	normalize
 normalize:kansai-conjecture	ほんまやろな	진짜일 것이다	fix	normalize
-normalize:kansai-conjecture	乗ってんねやろな乗ってんねやろな	타겠지타겠지	fix	normalize
+normalize:kansai-conjecture	乗ってんねやろな乗ってんねやろな	타겠지 타겠지	fix	normalize
 normalize:kansai-conjecture	この桜たちも来週には 散ってんねやろなぁ｡	이 벚꽃들도 다음주에는 지겠지.	fix	normalize
 normalize:kansai-conjecture	どないかして店開けられんやろかって 相談に	어떻게 빌려주어 가게 열리지 않을까 하고 상담에	fix	normalize
 normalize:kansai-conjecture	ミチコちゃん。　おじいさんにみんなの前で　話　してもらえんやろか？	미치코짱. 할아버지에게 모두의 앞에서 이야기 해 줄 수 없을까?	fix	normalize
