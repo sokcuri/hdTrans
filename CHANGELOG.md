@@ -1,5 +1,37 @@
 # Changelog
 
+## [0.9.11](https://github.com/sokcuri/hdTrans/compare/v0.9.10...v0.9.11) (2026-12-31)
+
+
+### Bug Fixes
+
+* **dict:** give common words the sense their line shows ([#1001](https://github.com/sokcuri/hdTrans/issues/1001)) ([5d35c5a](https://github.com/sokcuri/hdTrans/commit/5d35c5a69159d2ad087e544315bf03c53352add5))
+* **dict:** read missing kana verbs whole and leave auxiliaries their first kana ([#990](https://github.com/sokcuri/hdTrans/issues/990)) ([3a4ec2e](https://github.com/sokcuri/hdTrans/commit/3a4ec2e951e5ba9bd1104958efb63b6ae39d3560))
+* **dicts:** read compounds, がん and 明け after a noun as whole words ([#1007](https://github.com/sokcuri/hdTrans/issues/1007)) ([15907a2](https://github.com/sokcuri/hdTrans/commit/15907a2dfbc7672f3454504f8cd384df3e1506fd))
+* **kana:** read everyday nouns spelled in kana in lines written in kana ([#992](https://github.com/sokcuri/hdTrans/issues/992)) ([2b26dd0](https://github.com/sokcuri/hdTrans/commit/2b26dd0aed19fd85118d81169e7fcbe2b0889eb9))
+* **names:** read name parts and ruby readings where the text shows a person ([#994](https://github.com/sokcuri/hdTrans/issues/994)) ([eaa2eba](https://github.com/sokcuri/hdTrans/commit/eaa2eba82ca6b310619105510ef58c275f755bd7))
+* **normalize:** read Kansai forms as their standard equivalents ([#989](https://github.com/sokcuri/hdTrans/issues/989)) ([81cb0a2](https://github.com/sokcuri/hdTrans/commit/81cb0a20e29cbd2f18f062fd3f3c09517306a650))
+* **register:** roll back the comma, copula and event-verb level rules ([#1000](https://github.com/sokcuri/hdTrans/issues/1000)) ([a5178fc](https://github.com/sokcuri/hdTrans/commit/a5178fc816abfbddc4369000678c6344ed287350))
+* **release:** fewer lost and reversed meanings, common word senses, ruby readings and joined caption lines ([aca5e0a](https://github.com/sokcuri/hdTrans/commit/aca5e0a6e2f9db54457ef6fc7df0c48edef3df8b))
+* **ruby:** choose verbs and adjectives by the ruby over their stem ([#996](https://github.com/sokcuri/hdTrans/issues/996)) ([b112355](https://github.com/sokcuri/hdTrans/commit/b1123555c13468c6f5cfb9346d9da247baaaaa63))
+* **ruby:** read a base by the ruby over it ([#993](https://github.com/sokcuri/hdTrans/issues/993)) ([57acb23](https://github.com/sokcuri/hdTrans/commit/57acb2341571152911c2e195bd5e7a08287462b2))
+* **ruby:** take a ruby for a name only where a person is called ([#1012](https://github.com/sokcuri/hdTrans/issues/1012)) ([dbff06c](https://github.com/sokcuri/hdTrans/commit/dbff06c457f78578b3d21e62b5d4f3a906a559e6))
+* **rules:** keep quoted prohibitions and kana nouns before んなら ([#1006](https://github.com/sokcuri/hdTrans/issues/1006)) ([26b172f](https://github.com/sokcuri/hdTrans/commit/26b172f3dd61c5824406248a4720dbf450994686))
+* **rules:** keep the progressive of giving verbs in contracted ている endings ([#1002](https://github.com/sokcuri/hdTrans/issues/1002)) ([0498445](https://github.com/sokcuri/hdTrans/commit/04984456aa5e9f58d0f42122c7877d6dce90e782))
+* **rules:** keep what 0.9.10 read right in よ, から, とかない and line breaks ([#1011](https://github.com/sokcuri/hdTrans/issues/1011)) ([fda2049](https://github.com/sokcuri/hdTrans/commit/fda20498185b01c0e6752b9af5c1c881a8e4da48))
+* **rules:** keep words that a favour, a negative or a contraction lost ([#1004](https://github.com/sokcuri/hdTrans/issues/1004)) ([ff5fe18](https://github.com/sokcuri/hdTrans/commit/ff5fe18ae2a54d418be8cf0e2f6a12b9810a53e5))
+* **rules:** keep いる after すぎる, states in てんだ and ある at a line start ([#1009](https://github.com/sokcuri/hdTrans/issues/1009)) ([c53ca7c](https://github.com/sokcuri/hdTrans/commit/c53ca7c3bdb2c95cfb14493ee1ea6e651880fece))
+* **rules:** narrow favour, clock time and interjection readings to their own lines ([#997](https://github.com/sokcuri/hdTrans/issues/997)) ([6cb0565](https://github.com/sokcuri/hdTrans/commit/6cb0565427d5bfc2097a8fd0b59c58a3267036fe))
+* **rules:** quote and ask before a space as the full sentence does ([#1008](https://github.com/sokcuri/hdTrans/issues/1008)) ([e7116a9](https://github.com/sokcuri/hdTrans/commit/e7116a92a5f0f8c702de3a4755a3d43feb13e76f))
+* **rules:** read a noun before とかな, とかないと and ときたら as a noun ([#1013](https://github.com/sokcuri/hdTrans/issues/1013)) ([9a57cc4](https://github.com/sokcuri/hdTrans/commit/9a57cc4df5360fcc8879b3aff7288002d1c6d545))
+* **rules:** read a raised よ as a statement and an offered act as a promise ([#998](https://github.com/sokcuri/hdTrans/issues/998)) ([79ff77d](https://github.com/sokcuri/hdTrans/commit/79ff77d00edb35797b6391563ed63c97d599c9fd))
+* **rules:** read clock times, degrees and small openings by their own line ([#1010](https://github.com/sokcuri/hdTrans/issues/1010)) ([efde882](https://github.com/sokcuri/hdTrans/commit/efde8826991929269c9bbba90aad37a0e2684b6a))
+* **rules:** read common sentence frames by the words around them ([#988](https://github.com/sokcuri/hdTrans/issues/988)) ([5ed6bc9](https://github.com/sokcuri/hdTrans/commit/5ed6bc9fc0244f2b1a67b1a58abe70c3685e262f))
+* **rules:** read contractions, quoting って and denied ways as their full forms ([#999](https://github.com/sokcuri/hdTrans/issues/999)) ([1acfa25](https://github.com/sokcuri/hdTrans/commit/1acfa25c0c682082612bb226dc377a039adb8136))
+* **rules:** read endings and connectives by the words around them ([#991](https://github.com/sokcuri/hdTrans/issues/991)) ([43d07c7](https://github.com/sokcuri/hdTrans/commit/43d07c7dbd256cb213b4d57cec735c9bacb004fb))
+* **wrapped:** join a word across a line break only where both lines carry it ([#1005](https://github.com/sokcuri/hdTrans/issues/1005)) ([eb52a03](https://github.com/sokcuri/hdTrans/commit/eb52a030dc8518060b2f6a468e912a8c50a02ed3))
+* **wrapped:** keep words whole across caption line breaks ([#995](https://github.com/sokcuri/hdTrans/issues/995)) ([c3815d7](https://github.com/sokcuri/hdTrans/commit/c3815d72d6e033dbb94cb6fb2a2b47c58e4af74b))
+
 ## [0.9.10](https://github.com/sokcuri/hdTrans/compare/v0.9.9...v0.9.10) (2026-12-25)
 
 
