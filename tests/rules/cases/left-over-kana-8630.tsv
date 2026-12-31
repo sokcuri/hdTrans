@@ -1,0 +1,132 @@
+# 규칙: LEX-8630
+rule	input	expected	kind	layer
+segmentation:left-over	水または お湯で割る	물 또는 뜨거운 물로 나눈다	fix	lookup
+segmentation:left-over	役立たずばっかりだ	쓸모없는 놈뿐이다	fix	lookup
+segmentation:left-over	押さえただけでしょ	눌렀을 뿐이지	fix	lookup
+segmentation:left-over	楽しいかぼちゃ料理	즐거운 호박 요리	fix	lookup
+segmentation:left-over	つくったしろいごはん	만든 흰 밥	fix	lookup
+segmentation:left-over	史上初めてのことだ	사상 처음의 일이다	fix	lookup
+segmentation:left-over	合理的な行動をとる	합리적인 행동을 취한다	fix	lookup
+segmentation:left-over	とべないとりもいる	날 수 없는 새도 있다	fix	lookup
+segmentation:left-over	それはいいかんがえだ	그것은 좋은 생각이다	fix	lookup
+segmentation:left-over	急ぎたまえ	서두르게	fix	lookup
+segmentation:left-over	急いでるからまたね	서두르고 있으니 또 봐	fix	lookup
+segmentation:left-over	急いでるわけではない	서두르고 있는 것은 아니다	fix	lookup
+segmentation:left-over	ためにならんぞ	도움이 되지 않는	fix	lookup
+segmentation:left-over	この攻撃はかわせるか	이 공격은 피할 수 있을까	fix	lookup
+segmentation:left-over	軽くにらんだ	가볍게 노려보았다	fix	lookup
+segmentation:left-over	雨やみましたか？	비 그쳤습니까?	fix	lookup
+segmentation:left-over	途中ですが失礼します	도중입니다만 실례합니다	fix	lookup
+segmentation:left-over	考えや行動が変わる	생각이나 행동이 바뀐다	fix	lookup
+segmentation:left-over	色のついたかまぼこ	색이 붙은 어묵	fix	lookup
+segmentation:left-over	さまざまなしめ飾り	has:새해	fix	lookup
+segmentation:left-over	素晴らしいとこですね	훌륭한 곳이군요	fix	lookup
+segmentation:left-over	珍しいとこで会ったな	드문 곳에서 만났군	fix	lookup
+segmentation:left-over	ご担当なさったそうです	담당하셨다고 합니다	fix	lookup
+segmentation:left-over	店で出しているかき氷	가게에서 내고 있는 빙수	fix	lookup
+segmentation:left-over	アイスとかき氷	아이스와 빙수	fix	lookup
+segmentation:left-over	お前は知るべきだった	너는 알아야 했다	fix	lookup
+segmentation:left-over	来ていきなり怒られた	와 갑자기 혼났다	fix	lookup
+segmentation:left-over	バカなりに考えた	바보 나름대로 생각했다	fix	lookup
+segmentation:left-over	貰ったかぼちゃを煮る	받은 호박을 익힌다	fix	lookup
+segmentation:left-over	くぐもったうめきが聞こえた	has:신음이 들렸다	fix	lookup
+segmentation:left-over	かめばかむほど味が出る	물면 물수록 맛이 난다	fix	lookup
+segmentation:left-over	それは誰にもらったんだい	그것은 누구에게 받은 거야	fix	lookup
+segmentation:left-over	火つけますね	불 붙일게요	fix	lookup
+segmentation:left-over	行きたいとこはある？	가고 싶은 곳은 있어?	fix	lookup
+segmentation:left-over	この歌しってる？	이 노래 알고 있어?	fix	lookup
+segmentation:left-over	窓から顔出してる	has:얼굴 내고 있다	fix	lookup
+segmentation:left-over	今 部屋探してるんだ	지금 방 찾고 있어	fix	lookup
+segmentation:left-over	ふだん着てるもの	평소 입고 있는 것	fix	lookup
+segmentation:left-over	タイヤに空気入れてる	타이어에 공기 넣고 있다	fix	lookup
+segmentation:left-over	電池切れてるよ	has:전지 다 되어 있어	fix	lookup
+segmentation:left-over	雨やんでくるね	비 그쳐 올게	fix	lookup
+segmentation:left-over	のりときんぴら	김과 긴피라	fix	lookup
+segmentation:left-over	死者は２人となりました	사망자는 2명이 되었습니다	fix	lookup
+segmentation:left-over	実際にもうやっちゃう	has:실제로 이제	fix	lookup
+segmentation:left-over	無事に撃ち落としました	무사히 쏘아 떨어뜨렸습니다	fix	lookup
+segmentation:left-over	満足したんじゃろ	만족한 거겠지	fix	lookup
+segmentation:left-over	払拭しておきたいとこですが	has:불식해 두고 싶은	fix	lookup
+segmentation:left-over	もう下校時刻を過ぎた	벌써 하교 시각을 지났다	fix	lookup
+segmentation:left-over	何かまぼこなのか	무엇 어묵인가	fix	lookup
+segmentation:left-over	すごいわくわくしてます	엄청 두근두근하고 있습니다	fix	lookup
+segmentation:left-over	並びきらないほどの人	다 늘어서지 않을 정도의 사람	fix	lookup
+segmentation:left-over	食べてるたくあんと	먹고 있는 단무지와	fix	lookup
+segmentation:left-over	切ってもらったたくあん	잘라 준 단무지	fix	lookup
+segmentation:left-over	焼き上げたたいやき	구운 타이야키	fix	lookup
+segmentation:left-over	並ばないともらえない	늘어서지 않으면 받을 수 없다	fix	lookup
+segmentation:left-over	正解しないともらえない	정답하지 않으면 받을 수 없다	fix	lookup
+segmentation:left-over	図りたいねらいもあった	꾀하고 싶은 목적도 있었다	fix	lookup
+segmentation:left-over	ほかにはいらっしゃいませんか	그 밖에는 계시지 않습니까	fix	lookup
+segmentation:left-over	ある程度はきっちり	어느 정도는 빈틈없이	fix	lookup
+segmentation:left-over	恥かかせないでもらって	창피를 당하게 하지 않고 받아	fix	lookup
+segmentation:left-over	やってきたいきもの	찾아 온 생물	fix	lookup
+segmentation:left-over	絵をおおくりすれば	그림을 보내면	fix	lookup
+segmentation:left-over	何でもらえないんですか	왜 받을 수 없습니까	fix	lookup
+segmentation:left-over	お手入れはなさったほうが	손질은 하시는 편이	fix	lookup
+segmentation:left-over	それは迷惑なんだよ	그것은 민폐이야	fix	lookup
+segmentation:left-over	君は結婚してたんですか	너는 결혼했습니까	fix	lookup
+segmentation:left-over	おうどんを食べる	우동을 먹는다	fix	lookup
+segmentation:left-over	さあ行くぞう	자 가겠어	fix	lookup
+segmentation:left-over	あらいいじゃん	어머나 좋잖아	fix	lookup
+segmentation:left-over	と言いたいとこだが	has:말하고 싶은	fix	lookup
+segmentation:left-over	そう言ったらくーが怒った	has:그렇게 말했더니	fix	lookup
+segmentation:left-over	”未来”とくっつかないと	”미래”라고 들러붙어야 한다	fix	lookup
+segmentation:left-over	なんだったかな？	뭐였는지?	fix	lookup
+segmentation:left-over	次なんだっけって思う	다음이던가라고 생각한다	fix	lookup
+segmentation:left-over	書道をするとこうした状態になる	서예를 하면 이러한 상태가 된다	fix	lookup
+segmentation:left-over	男は廊下にいるもよう	남자는 복도에 있는 모양	fix	lookup
+segmentation:left-over	そんなすごいとこ住んでたの	그렇게 대단한 곳 살았어	fix	lookup
+segmentation:left-over	日中にはいったんやむ	낮에는 일단 그친다	fix	lookup
+segmentation:left-over	おはがきを頂きました	엽서를 받았습니다	fix	lookup
+segmentation:left-over	このおにくをたべる	이 고기를 먹는다	fix	lookup
+segmentation:left-over	品質のいいもち米	품질이 좋은 찹쌀	fix	lookup
+segmentation:left-over	暖かそうなんです	따뜻해 보입니다	fix	lookup
+segmentation:left-over	ユニークなんかじゃない	독특한 것도 아니다	keep	lookup
+segmentation:left-over	大丈夫なんかな	괜찮은 일까	keep	lookup
+segmentation:left-over	そうなんか？	그런가?	keep	lookup
+segmentation:left-over	怪我は完治してるらしいんですよね	has:완치하고 있는 모양	keep	lookup
+segmentation:left-over	気があんのは伝わんだけどね	lacks:타지 않	keep	lookup
+segmentation:left-over	四条通りを歩く	has:도리를 걷는다	keep	lookup
+segmentation:left-over	お湯沸かしてる	뜨거운 물 끓이고 있다	keep	lookup
+segmentation:left-over	作りたいとかないんスか	만들고 싶다든가 않나요	keep	lookup
+segmentation:left-over	国内向けに作る	국내용으로 만든다	keep	lookup
+segmentation:left-over	情報じゃなかったんでしょ	정보가 아니었던 거지	keep	lookup
+segmentation:left-over	大きくなったねぇ	커졌네	keep	lookup
+segmentation:left-over	勘弁してくれよ～	봐줘	keep	lookup
+segmentation:left-over	もふもふする	복슬복슬한다	keep	lookup
+segmentation:left-over	ふ〜た〜ば〜ちゃん	has:후타바	keep	lookup
+segmentation:left-over	これでよしっと	이것으로 좋아	keep	lookup
+segmentation:left-over	もう払えん	이제 지불할 수 없다	keep	lookup
+segmentation:left-over	なめろう作り	나메로 만들기	keep	lookup
+segmentation:left-over	家を買おうと思って	집을 사려고 해	keep	lookup
+segmentation:left-over	もういらないって言われた	벌써 필요 없다는 말을 들었다	keep	lookup
+segmentation:left-over	そりゃ人間になれてたんじゃないか	그야 인간이 될 수 있던 거 아닌가	keep	lookup
+segmentation:left-over	この件を解決していこう	이 건을 해결해 나가자	keep	lookup
+segmentation:left-over	共にしたくだらない時間	has:시시한 시간	keep	lookup
+segmentation:left-over	続けたかったんじゃ	계속하고 싶었던 게야	keep	lookup
+segmentation:left-over	風のごとく走る	바람과 같이 달린다	keep	lookup
+segmentation:left-over	誰かりさを見た？	누군가를 봤어?	keep	lookup
+segmentation:left-over	何かるいに言った？	has:뭔가	keep	lookup
+segmentation:left-over	みんなで繰り出しちゃお	모두 계속 내보내버리자	keep	lookup
+segmentation:left-over	すけーとぼーど	lacks:돕	keep	lookup
+segmentation:left-over	まとめてみたいので	정리해 보고 싶기 때문에	keep	lookup
+segmentation:left-over	そうですふーん	lacks:벌레	keep	lookup
+segmentation:left-over	これだけけっこう重い	lacks:차	keep	lookup
+segmentation:left-over	ちょっと薄すぎるからさ	조금 너무 얇으니까	keep	lookup
+segmentation:left-over	俺にはわからへん	나는 모른다	keep	lookup
+segmentation:left-over	それでもちっとも	그래도 조금도	keep	lookup
+segmentation:left-over	大丈夫そうなんですけど	lacks:그런데	keep	lookup
+segmentation:left-over	どうするかなんですね	lacks:인가이	keep	lookup
+segmentation:left-over	かわいかったんや	lacks:샀	keep	lookup
+segmentation:left-over	そう思われがちな人	그렇게 생각되기 십상인 사람	keep	lookup
+segmentation:left-over	歌っていました	노래하고 있었습니다	keep	lookup
+segmentation:left-over	何でなろうとしたの	왜 되려고 했어	keep	lookup
+segmentation:left-over	もうバレてんじゃん	lacks:비치	keep	lookup
+segmentation:left-over	張ったかんな！	lacks:대패	keep	lookup
+segmentation:left-over	こういうかんなが欲しい	이런 대패를 갖고 싶다	keep	lookup
+segmentation:left-over	好きなんなら告白しなよ	has:이라면 고백해	keep	lookup
+segmentation:left-over	おまえら何 考えてるの	너희 무엇 생각해	keep	lookup
+segmentation:left-over	若い人を鍛えたがったり	lacks:꽈당	keep	lookup
+segmentation:left-over	どういうことかご説明を	lacks:바구니	keep	lookup
+segmentation:left-over	人間なんかじゃない	인간 같은 것이 아니다	keep	lookup

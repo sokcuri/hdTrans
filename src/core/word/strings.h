@@ -13,6 +13,7 @@ inline constexpr std::string_view kJaBi = "び";
 inline constexpr std::string_view kJaChira = "ちら";
 inline constexpr std::string_view kJaChiraKanji = "散ら";
 inline constexpr std::string_view kJaDa = "だ";
+inline constexpr std::string_view kJaDake = "だけ";
 inline constexpr std::string_view kJaDe = "で";
 inline constexpr std::string_view kJaDzura = "づら";
 inline constexpr std::string_view kJaGa = "が";

@@ -200,8 +200,52 @@ constexpr ConstraintRule kRules[] = {
      "수 뒤가 아닌 限은 교시가 아님 (限なく 교시 없이 → 한없이, 限の字). ３限, 三限目는 그대로 교시", "교시"},
     {"gen-me-period-without-number", ConstraintWord::Source, "限目", ConstraintContext::NotAfterQuantity, ConstraintReject::Target,
      "수 뒤가 아닌 限目는 교시가 아님", "교시"},
-    {"teru-after-stem", ConstraintWord::Source, "て", ConstraintContext::TeruAfterStem, ConstraintReject::Verbs,
-     "동사 어간이나 가나 낱말 뒤의 てる는 照る가 아니라 ている를 줄인 てる (撃たれてるとこ 격늘어뜨림 비치는 곳 → 총에 맞고 있는 곳). 日がてる는 그대로", {}},
+    {"teru-after-stem", ConstraintWord::Source, "て", ConstraintContext::NotAfterListed, ConstraintReject::Verbs,
+     "が, は, も, の 뒤가 아닌 가나 てる는 照る가 아니라 ている를 줄인 てる이거나 더 긴 말의 뒷부분 (しってる 쉿 비친다 → 알고 있다, なんてったっけ). 日がてる, 줄 첫머리, う 뒤는 그대로", {},
+     "^|が|は|も|の|う|つ"},
+    {"toka-without-object", ConstraintWord::Source, "とか", ConstraintContext::ListingToka, ConstraintReject::Verbs,
+     "を, に, で, く, し, つ, 여는 따옴표 뒤가 아닌 とか는 溶かす, 梳かす가 아니라 조사 とか와 する, そう (なかったりとかして 없기도 하고 녹여 → 없기도 하고, とかそういう). 水にとかす, 高温でとかす, 少しとかして는 그대로", {},
+     "を|に|で|く|し|つ|「|『"},
+    {"toka-before-sou", ConstraintWord::Source, "とか", ConstraintContext::BeforeListed, ConstraintReject::Verbs,
+     "そういう, そういった 앞의 とか는 溶かす의 とかそう가 아님 (学校でとかそういう 학교에서 녹이자 하는 → 학교에서라든지 그런)", {}, "そうい|そうゆ|そーい|そうだ"},
+    {"tokai-before-kana", ConstraintWord::Source, "とかい", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "조사가 아닌 가나 앞의 とかい는 都会가 아니라 とか와 いない, いらない, いって (友達とかいない 친구 도시 없다 → 친구라든지 없다), 離 앞은 と와 かい離. とかいの, とかいから, とかいまで는 그대로", {},
+     "ない|なく|なか|なけ|い|離|らっ|らな|らね|らん|かが|かな|っ|る|う|ろ|わ|け|ます|ませ|まし|ま見|て|た|つ|き|くよ|くん|くと|くの|くな|くか|くつ|ん|じっ|じめ|じる|じら|り|す|ぐ"},
+    {"kasu-noun-after-to", ConstraintWord::Source, "かす", ConstraintContext::AfterListed, ConstraintReject::Word,
+     "と 바로 뒤의 かす는 찌꺼기가 아니라 とか와 する (研いでたりとかすんの 갈고 있거나와 찌꺼기의 → 갈고 있거나 하는)", {}, "と"},
+    {"yori-before-dokoro", ConstraintWord::Source, "より", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "どころ 앞의 より는 조사가 아니라 よりどころ의 앞부분 (人々のよりどころ 사람들의 근거)", {}, "どころ"},
+    {"noyori-before-dokoro", ConstraintWord::Source, "のより", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "yori-before-dokoro와 같음", {}, "どころ"},
+    {"tanji-before-ya", ConstraintWord::Source, "たんじ", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "ゃ, ょ 앞의 たんじ는 嘆じる가 아니라 과거의 た와 んじゃ, たんじょう의 앞부분 (取ったんじゃない 취한 한탄하고 → 취한 게 아니다). 줄 끝의 たんじ도 잘린 じゃ", {}, "ゃ|ょ|$"},
+    {"sanmi-before-tail", ConstraintWord::Source, "さんみ", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "たい, て, ない 들의 앞에서 さんみ는 산미가 아니라 さん과 みたい, みて, みんな (お母さんみたい 어머니 같다). さんみは, さんみまで는 그대로", {},
+     "た|て|る|ない|なさ|なで|なも|ん|ます|ませ|まし|せ|つ|よう|ろ|り|れ|ず|え"},
+    {"sounan-not-before-suru", ConstraintWord::Source, "そうなん", ConstraintContext::NotBeforeListed, ConstraintReject::Word,
+     "する의 꼴, 者, 信号 앞이 아닌 そうなん은 조난이 아니라 そう와 なん (そうなんや 그렇구나). そうなんした, そうなんしんごう는 그대로", {},
+     "し|する|すれ|さ|せ|者|信|を"},
+    {"chuu-before-shin", ConstraintWord::Source, "ちゅう", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "しん 앞의 ちゅう는 沖する가 아니라 ちゅうしん의 앞부분 (花のちゅうしん 꽃의 충천하지 않아 → 꽃의 중심)", {}, "しん"},
+    {"kasu-after-to", ConstraintWord::Source, "か", ConstraintContext::AfterListed, ConstraintReject::Target,
+     "と 바로 뒤의 か는 貸す가 아니라 とか의 か (買い物ですとかそういった 쇼핑이라면 빌려주자 말한 → 쇼핑이라든지 그런)", "빌려&CJ@", "と"},
+    {"teko-before-to", ConstraintWord::Source, "てこ", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "と 앞의 てこ는 지렛대가 아니라 て와 こと (特訓てこと 특훈 지렛대와 → 특훈이라는 것). てこの原理는 그대로", {}, "と"},
+    {"akko-before-kore", ConstraintWord::Source, "あっこ", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "れ, ん, ち, ら, こ 앞의 あっこ는 저기가 아니라 あっ과 これ, こんにちは, こっち, こら, ここ (あっこれだ 앗 이거다). あっこの家는 그대로", {}, "れ|ん|ち|ら|こ"},
+    {"muku-before-kouga", ConstraintWord::Source, "向", ConstraintContext::BeforeListed, ConstraintReject::Verbs,
+     "こうが 앞의 向는 向く의 의지형이 아니라 向こう (向こうがメタ 향하든지 메타 → 저쪽이 메타). 向こうとする는 그대로", {}, "こうが"},
+    {"nanka-before-not-doing", ConstraintWord::Source, "なんか", ConstraintContext::AfterNounBeforeListed, ConstraintReject::Verbs,
+     "명사 뒤에서 していない 앞의 なんか는 하다를 겸하지 않고 앞말을 낮춤 (動揺なんかしてない 동요 같은 것을 하지 않다 → 동요 같은 건 하지 않는다). なんかして는 그대로", {},
+     "!してないで|!していないで|してな|してね|してませ|していな|していませ"},
+    {"sage-after-na", ConstraintWord::Source, "さげ", ConstraintContext::AfterListed, ConstraintReject::AllVerbs,
+     "な, よ 바로 뒤의 さげ는 下げる가 아니라 なさげ, よさげ의 뒷부분 (なにもなさげ 아무것도 없음)", {}, "な|よ"},
+    {"hannen-after-te", ConstraintWord::Source, "はんねん", ConstraintContext::AfterListed, ConstraintReject::Word,
+     "て 형 바로 뒤의 はんねん은 반년이 아니라 はる와 ねん (住んではんねん 살고 계신다). いえではんねん은 그대로", {}, "て|んで|いで"},
+    {"nenne-after-predicate", ConstraintWord::Source, "ねんね", ConstraintContext::AfterListed, ConstraintReject::Word,
+     "술어 바로 뒤의 ねんね는 잠이 아니라 ねん과 ね (ならへんねんね 안 되는 거네)", {}, "い|る|た|だ|や"},
+    {"mitaino-after-te", ConstraintWord::Source, "みたいの", ConstraintContext::AfterListed, ConstraintReject::Word,
+     "て, で 바로 뒤의 みたいの는 같은 것이 아니라 てみたい와 の (食べてみたいの 먹어 보고 싶은 것)", {}, "て|で"},
     {"counter-cuts-word", ConstraintWord::Kanji, "", ConstraintContext::CounterCutsWord, ConstraintReject::Word,
      "수 바로 뒤에서 조수사로 시작하고 그 뒤가 더 긴 사전 낱말의 머리인 한자 낱말은 쓰지 않고 그 조수사로 읽음 (2500人相手 2500인상손 → 2500명 상대). 一人相撲, 三日月은 그대로", {}},
     {"sonoba-before-sho", ConstraintWord::Source, "その場", ConstraintContext::BeforeListed, ConstraintReject::Word,
@@ -653,6 +697,27 @@ bool StartsWithFollow(std::string_view after, std::string_view follows) {
     return false;
 }
 
+// Whether before ends in a member of follows (| separated).
+bool EndsWithFollow(std::string_view before, std::string_view follows) {
+    while (!follows.empty()) {
+        const std::size_t bar = follows.find('|');
+        if (before.ends_with(follows.substr(0, bar))) return true;
+        follows.remove_prefix(bar == std::string_view::npos ? follows.size() : bar + 1);
+    }
+    return false;
+}
+
+// Whether before ends in no stem of a verb in kana that a て could follow: in nothing, a space, a mark or katakana, also
+// before a っ (ってる, the rest of a verb on the line before; ボケてる, バグってる), or in a kanji before one (過疎ってる).
+bool NoStemBefore(std::string_view before) {
+    const bool geminate = before.ends_with("っ");
+    if (geminate) before.remove_suffix(std::string_view("っ").size());
+    if (before.empty()) return true;
+    const char32_t last = text::DecodeRune(LastChar(before)).cp;
+    if (geminate && text::IsKanji(last)) return true;
+    return last == U' ' || last == U'　' || text::IsPunct(last) || NameClassOf(LastChar(before)) == kClassKatakana;
+}
+
 // Whether the word before the last させ or をさせ of source is a noun of the list (失望させ, 味見をさせ; not 動転させ).
 bool CausativeOfNoun(const std::vector<dict::Candidate>& list, std::string_view source) {
     std::string_view stem = source.substr(0, source.size() - std::string_view("させ").size());
@@ -858,8 +923,18 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
                    return c.source.size() < source.size() && source.starts_with(c.source) && c.codes != nullptr &&
                           c.codes->gram.HasCode("Ct");
                });
-    case ConstraintContext::TeruAfterStem:  // and Worker::NotAfterNoun, in ApplyConstraints
-        return after.starts_with("る");
+    case ConstraintContext::AfterListed:
+        return !before.empty() && EndsWithFollow(preceding, rule.follows);
+    case ConstraintContext::NotAfterListed:
+        if (rule.follows.starts_with("^") && NoStemBefore(lead.Text())) return false;
+        return previous.empty() || !StartsWithFollow(previous, rule.follows);
+    case ConstraintContext::ListingToka: {
+        if (!previous.empty() && StartsWithFollow(previous, rule.follows)) return false;
+        const std::u32string_view stemEnds = U"えけせてねべめれげぜでぺ";
+        if (after.starts_with("な") && !previous.empty() && stemEnds.find(text::DecodeRune(previous).cp) != std::u32string_view::npos) return false;
+        const std::string rest = std::string(LastChar(source)) + std::string(after.substr(0, std::min<std::size_t>(after.size(), 24)));
+        return dict::StartsWithMember(HDTRANS_CLASS("contraction.te-oku-must"), rest) == 0;
+    }
     case ConstraintContext::CounterCutsWord:  // and Worker::CounterCutsWord, in ApplyConstraints
         return AfterNumeral(adjacent);
     case ConstraintContext::BeforeTopicTte:  // and Worker::TeAspectAt, in ApplyConstraints
@@ -1306,16 +1381,6 @@ bool Worker::NotAfterNoun(std::string_view head) {
     return NameClassOf(last) != kClassKatakana && !text::IsKanji(text::DecodeRune(last).cp);
 }
 
-bool Worker::TeStemBefore(std::string_view head) {
-    if (!NotAfterNoun(head)) return false;
-    // A continuative ends in a kanji or an i- or e-row kana; a particle (日が, 彼女は) ends no stem, and a っ or
-    // the つ an old spelling writes for it may close a verb the dictionary lacks (過疎っ, 待つ).
-    const std::string_view last = LastChar(head);
-    if (text::IsKanji(text::DecodeRune(last).cp)) return true;
-    if (std::u32string_view(U"がはもをにへとでやのよねかなさ").find(text::DecodeRune(last).cp) != std::u32string_view::npos) return false;
-    return std::u32string_view(U"いきぎしじちぢにひびぴみりえけげせぜてでねへべぺめれ").find(text::DecodeRune(last).cp) != std::u32string_view::npos;
-}
-
 bool Worker::AfterNoun(std::string_view lead) {
     if (lead.empty()) return false;
     const std::string_view last = LastChar(lead);
@@ -1550,9 +1615,6 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
                 (rule.word == ConstraintWord::SuruCausative && !CausativeOfNoun(list, source)) ||
                 (rule.context == ConstraintContext::NotAfterNoun       ? !NotAfterNoun(head)
                  : rule.context == ConstraintContext::ParticleSplit    ? !ParticleSplit(head, source, query, list)
-                 : rule.context == ConstraintContext::TeruAfterStem
-                     ? !ContextFits(rule, list, source, after, before, previous, adjacent, preceding, lead) ||
-                           !TeStemBefore(head)
                  : rule.context == ConstraintContext::CounterCutsWord
                      ? !ContextFits(rule, list, source, after, before, previous, adjacent, preceding, lead) ||
                            !CounterCutsWord(source, query, list)

@@ -939,6 +939,8 @@ cx:novel-fixes-3:30	GRM-3501	&&4 S+0== "よ" S+1== "か" P-1== "1" ||7 S+2== "L�
 cx:novel-fixes-3:40	GRM-3502	&&5 S+0== "ん" S+1== "か" F-1== "conjugating" U-1== "な" ||2 S+2== "じゃな" S+2== "ではな"	set-ending@-1 "4 것도" set-target "" set-target@+1 "" set-target@+2 "아$A3@"	ユニークなんかじゃない 독특한 것도 아니야
 cx:novel-fixes-3:41	LEX-8913	&&6 S+0== "ん" S+1== "か" F-1== "conjugating" U-1== "な" S-1== "心配" ||2 F+2== "conjugating" S+2== "…"	set-target@-1 "걱정%D4@" set-ending@-1 "A 같은 건" set-target "" set-target@+1 ""	心配なんかしてない 걱정 같은 건 하지 않는다
 cx:novel-fixes-3:42	LEX-8913	&&6 S+0== "ん" S+1== "か" F-1== "conjugating" U-1== "な" ||4 S-1== "暇" S-1== "ヒマ" S-1== "ひま" S-1== "閑" ||2 F+2== "conjugating" S+2== "…"	set-target@-1 "시간%D4@" set-ending@-1 "A 같은 건" set-target "" set-target@+1 ""	そんな暇なんかない 그런 시간 같은 건 없다
+cx:novel-fixes-3:142	LEX-8913	&&3 S+0== "なんか" ||2 S-1== "ヒマ" S-1== "暇" ||2 S+1== "な" S+1== "無"	set-target@-1 "시간"	言ってるヒマなんかない 말할 시간 같은 건 없다
+cx:novel-fixes-3:143	LEX-8913	&&5 S+0== "なんか" P+0== "2" F+1== "conjugating" ||6 S-1== "心配" S-1== "必要" S-1== "無茶" S-1== "無理" S-1== "暇" S-1== "ヒマ" !1 ||2 S+1== "じゃな" S+1== "ではな"	set-target " 같은 건"	無茶なんか言ってない 무리 같은 건 말하지 않았다
 cx:novel-fixes-3:43	LEX-8913	&&7 S+0== "ん" S+1== "か" F-1== "conjugating" U-1== "な" ||2 D-1== "R%A1@" D-1== "R%D4@" F+2== "conjugating" ||2 S+2== "な" S+2== "無"	set-ending@-1 "A 같은 건" set-target "" set-target@+1 "" set-target@+2 "$FA@"	謝る必要なんかない 사과하는 필요 같은 건 없다
 cx:novel-fixes-3:44	LEX-8913	&&8 S+0== "ん" S+1== "か" F-1== "conjugating" U-1== "な" !1 ||5 S-1== "こう" S-1== "そう" S-1== "どう" S-1== "けっこう" S-1== "結構" ||2 D-1== "R%A1@" D-1== "R%D4@" ||2 F+2== "conjugating" S+2== "…" !1 ||4 S+2== "じゃな" S+2== "ではな" S+2== "な" S+2== "無"	set-ending@-1 "A 같은 건" set-target "" set-target@+1 ""	無理なんかしてない 무리 같은 건 하지 않는다
 cx:novel-fixes-3:46	LEX-8913	&&4 U+0== "なんて" ||2 D+0== "R%A1@" D+0== "R%D4@" F+1== "conjugating" ||13 S+1== "Lし" S+1== "す" S+1== "Lかけ" S+1== "Lいら" S+1== "L要ら" S+1== "L求め" S+1== "L望" S+1== "L願" S+1== "L祈" S+1== "L欲し" S+1== "L感じ" S+1== "L捨て" S+1== "L残"	set-ending "A 같은 건"	迷惑なんてかけてない 민폐 같은 건 끼치지 않았다
@@ -1909,7 +1911,7 @@ cx:web-fixes-j:150	LEX-4536	&&5 S+0== "な" D+0== "&C6@" Y+0== "1지 않습니�
 cx:web-fixes-j:155	GRM-3686	&&2 S+0== "になど" S+1== "Lな"	set-target "따위가"	王妃になどなれる 왕비 따위가 될 수 있다
 cx:web-fixes-j:165	LEX-4536	&&4 S+0== "手" Y-1== "0" S+1== "は" D+2== "$FA@"	set-target "수" set-ending@-1 "3"	これを逃す手はない 이것을 놓칠 수는 없다
 cx:web-fixes-j:170	LEX-4536	&&5 S+0== "や" D+0== "&CJ@" ||2 S-2== "を" S-1== "~を" ||6 S-1== "Rも" S-1== "R持" S-1== "R懸け" S-1== "R賭け" S-1== "R込め" S-1== "Rこめ" !1 ||3 S+1== "き" S+1== "来" S+1== "く"	set-verb "하다" set-ending@-1 "1고"	覚悟をもってやった 각오를 가지고 했다
-cx:web-fixes-j:175	LEX-4537	&&2 S+0== "迷惑な" S+1== "ど"	set-target "민폐 같은 건"	人の迷惑などお構いなし 사람의 민폐 같은 건 아랑곳하지 않음
+cx:web-fixes-j:175	LEX-4537	&&2 S+0== "迷惑" ||2 U+0== "など" U+0== "なんて"	set-ending "A 같은 건"	人の迷惑などお構いなし 사람의 민폐 같은 건 아랑곳하지 않음
 cx:web-fixes-j:177	LEX-4537	&&3 S+0== "迷惑な" S+1== "ん" ||2 S+2== "て" S+2== "か"	set-target "민폐 같은 건" set-target@+1 "" set-target@+2 ""	迷惑なんか気にしない 민폐 같은 건 신경 쓰지 않는다
 cx:web-fixes-j:180	GRM-3686	&&3 S+0== "で" ||2 &&2 S-1== "まで" ||2 S-2== "今" S-2== "これ" S-1== "これまで" ||3 S+1== "L一番" S+1== "L最" S+1== "いちばん"	set-target " 중에서"	今までで一番最悪のタイミング 지금까지 중에서 제일 최악의 타이밍
 cx:web-fixes-j:185	LEX-4537	&&3 S+0== "の" S-1== "入り" D-1== "넣은"	set-target " "	チキン入りのオムレツ 치킨 넣은 오믈렛

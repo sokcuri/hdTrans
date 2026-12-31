@@ -1517,6 +1517,8 @@ contraction.te-oku-must	かなにゃ
 contraction.te-oku-must	かなのう
 contraction.te-oku-must	かなどう
 contraction.te-oku-must	かなどない
+contraction.te-oku-must	かんと
+contraction.te-oku-must	かんかい
 contraction.te-oku-not	かなら
 contraction.te-oku-not	かなの
 contraction.te-oku-not	かなんて
@@ -8908,6 +8910,7 @@ suru.verbal-noun-start	さ
 suru.verbal-noun-start	せ
 suru.verbal-noun-start	でき
 suru.verbal-noun-start	なさ
+suru.verbal-noun-start	なすっ
 
 suru.verbal-noun-whole	する
 suru.verbal-noun-whole	し
@@ -20096,3 +20099,86 @@ word.turnip-cue	お刺身
 word.turnip-cue	刺身
 word.turnip-cue	味噌
 word.turnip-cue	みそ
+//= ending.explanatory-n	The explanatory ん with the start of the copula after it (んだ, んです, んじゃ, んなら) or before a denied か (ユニークなんかじゃない): a ん read alone there is that word, no piece of another (spec LEX-8630).
+ending.explanatory-n	んだ
+ending.explanatory-n	んで
+ending.explanatory-n	んじゃ
+ending.explanatory-n	んな
+ending.explanatory-n	んや
+ending.explanatory-n	んよ
+ending.explanatory-n	んね
+ending.explanatory-n	んちゃう
+ending.explanatory-n	んかじゃな
+ending.explanatory-n	んかではな
+//= ending.no-explanatory-n	The start of a word in や after a word that ends in ん, where んや is not the explanatory ん of dialect (いったん|やむ) (spec LEX-8630).
+ending.no-explanatory-n	んやみか
+ending.no-explanatory-n	んやみそ
+ending.no-explanatory-n	んやみま
+ending.no-explanatory-n	んやむ
+ending.no-explanatory-n	んやめ
+ending.no-explanatory-n	んやらな
+ending.no-explanatory-n	んやり
+ending.no-explanatory-n	んやる
+ending.no-explanatory-n	んやんだ
+ending.no-explanatory-n	んやんで
+//= ending.unfinished	Kana in which a verb read again ends only as a piece of more (なってん|の, して|い|こう), as the contraction of a ては that another word follows (言っちゃ|だめ) or in old style (思わ|ずば, 言う|まい): such a word is no evidence (spec LEX-8630).
+ending.unfinished	てん
+ending.unfinished	でん
+ending.unfinished	っちゃ
+ending.unfinished	ちゃい
+ending.unfinished	じゃい
+ending.unfinished	てい
+ending.unfinished	でい
+ending.unfinished	ずば
+ending.unfinished	うまい
+//= kana.no-cut	Kana around a | where no word ends before kana that stay unread: the dialect ん of a negative (作れ|んく, 払え|んけえ, 食べん|ば), a volitional (なめろ|う), ちゃん and じゃん, a verb in ずむ (かず|む), the ほしい that a line cut off (spec LEX-8630).
+kana.no-cut	|んく
+kana.no-cut	|んけ
+kana.no-cut	て|ほし
+kana.no-cut	で|ほし
+kana.no-cut	ん|ば
+kana.no-cut	ろ|う
+kana.no-cut	ゃ|ん
+kana.no-cut	ず|む
+//= particle.no-lead	Starts of the particles that stand after no pause: before kana that stay unread one there is a piece of a word (もが|ふぉが, とも|ぷえす, じゃ|みんぐ) (spec LEX-8630).
+particle.no-lead	を
+particle.no-lead	が
+particle.no-lead	は
+particle.no-lead	へ
+particle.no-lead	と
+particle.no-lead	も
+particle.no-lead	に
+particle.no-lead	じゃ
+//= kana.no-honorific	Kana that end in ご or お which is no honorific before the next word (the すご of すごい) (spec LEX-8630).
+kana.no-honorific	すご
+//= word.final-particles	Nouns in kana that right after a predicate and before the end of a phrase are final particles (張ったかんな！, からな; but こういうかんなが) (spec LEX-8630).
+word.final-particles	かんな
+//= ending.drawn-particle	A final particle with the vowel that draws it out (してくれよ～ 해 줘~): that vowel, left over where a phrase ends, is no piece of a word (spec LEX-8630).
+ending.drawn-particle	よう
+ending.drawn-particle	よお
+ending.drawn-particle	ねえ
+ending.drawn-particle	ねい
+ending.drawn-particle	なあ
+ending.drawn-particle	さあ
+ending.drawn-particle	わあ
+ending.drawn-particle	ぞう
+ending.drawn-particle	ぞお
+ending.drawn-particle	ぜえ
+//= kana.phrase-end	One kana that may stand alone where a phrase ends: the final particles and the vowels that draw a word out (行くさ, いいなあ, ねえ; spec LEX-8630).
+kana.phrase-end	よ
+kana.phrase-end	ね
+kana.phrase-end	ぞ
+kana.phrase-end	ぜ
+kana.phrase-end	わ
+kana.phrase-end	さ
+kana.phrase-end	な
+kana.phrase-end	あ
+kana.phrase-end	い
+kana.phrase-end	う
+kana.phrase-end	え
+kana.phrase-end	お
+kana.phrase-end	ぁ
+kana.phrase-end	ぃ
+kana.phrase-end	ぅ
+kana.phrase-end	ぇ
+kana.phrase-end	ぉ

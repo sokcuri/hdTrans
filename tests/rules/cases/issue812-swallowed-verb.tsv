@@ -29,7 +29,7 @@ dict:w:35401	雪降りの朝だった。	눈 오는 아침이었다.	fix	lookup
 pack:idiom	「どうしたんだ、２人で腕組んだりして」	has:팔짱을 끼거나	fix	packs
 pack:idiom	彼は腕組んで黙っていた。	has:팔짱을 껴	fix	packs
 pack:idiom	腕を組んで考えた。	팔짱을 끼고 생각했다.	keep	packs
-segment:swallowed-verb	「あの……言い過ぎたかもしれません」	has:심한 말	keep	segment
+segment:swallowed-verb	「あの……言い過ぎたかもしれません」	has:말했을지도	keep	segment
 segment:swallowed-verb	少女の目覚めより時は流れた。	has:눈뜸보다	keep	segment
 dict:w:35403	ちょっと退屈なんだけど…不貞腐れるぞ！	has:토라지	fix	lookup
 segment:swallowed-verb	やはり飛車角落ちくらいが適当かと	has:각 떼기	keep	segment
@@ -44,7 +44,7 @@ segment:swallowed-verb	雨降り出した。	has:비 내리기 시작	fix	segmen
 segment:swallowed-verb	雨降り始めた。	has:비 내리기 시작	fix	segment
 segment:swallowed-verb	雪降り続いてる。	has:계속 내리	fix	segment
 segment:swallowed-verb	雨降りやまないね。	has:그치지 않	fix	segment
-segment:swallowed-verb	雨上がりますね。	has:비 그치네요	fix	segment
+segment:swallowed-verb	雨上がりますね。	비가 그치네요.	fix	segment
 segment:swallowed-verb	先行って。	has:먼저 가	fix	segment
 segment:swallowed-verb	先行っていいよ。	has:먼저 가	fix	segment
 segment:swallowed-verb	花咲きますね。	has:꽃 피네요	fix	segment

@@ -2389,32 +2389,48 @@ bool Unread(const Item* it) {
 
 }  // namespace
 
+// The items of the current token follow mark, the last item of the tokens before it (null for none).
+Worker::TokenItems Worker::TakeItems(Item* mark) {
+    const TokenItems items{mark != nullptr ? mark->next : chain.head, chain.tail};
+    if (mark != nullptr) mark->next = nullptr;
+    else chain.head = nullptr;
+    chain.tail = mark;
+    return items;
+}
+
+void Worker::PutItems(Item* mark, const TokenItems& items) {
+    if (items.head == nullptr) return;
+    items.head->prev = mark;
+    if (mark != nullptr) mark->next = items.head;
+    else chain.head = items.head;
+    chain.tail = items.tail;
+}
+
 // Splits a Japanese token into dictionary words, inserting each into the chain;
-// unknown characters become synthetic words. A token the search leaves partly unread is
-// searched again with the shorter endings of verbs (ProcessCandidateRecord). The second
-// reading replaces the first when it reads the whole token and a verb with a shorter ending
-// reads a character the first left unread.
+// unknown characters become synthetic words.
 void Worker::BuildSurfaceTransform(int token, std::string_view surface) {
+    Item* const mark = chain.tail;
+    const bool shortened = SearchSurface(token, surface);
+    if (settings.text && snapshot.SegCostTable().loaded) ReadLeftOvers(token, surface, mark, shortened);
+}
+
+// A token the search leaves partly unread is searched again with the shorter endings of verbs
+// (ProcessCandidateRecord). The second reading replaces the first when it reads the whole token
+// and a verb with a shorter ending reads a character the first left unread.
+bool Worker::SearchSurface(int token, std::string_view surface) {
     transformSurface = surface;
     resumeCursor = -1;
     Item* const mark = chain.tail;
     CoverSurface(token, surface, 0, nullptr);
-    if (!settings.text || !settings.improvements.shorterEndings) return;
+    if (!settings.text || !settings.improvements.shorterEndings) return false;
     // The items of this token follow the items of the tokens before it.
     auto items = [&] { return mark != nullptr ? mark->next : chain.head; };
     std::vector<const Item*> unread;
     for (const Item* it = items(); it != nullptr; it = it->next) {
         if (Unread(it)) unread.push_back(it);
     }
-    if (unread.empty()) return;
-    Item* const firstHead = items();
-    Item* const firstTail = chain.tail;
-    auto cut = [&] {
-        if (mark != nullptr) mark->next = nullptr;
-        else chain.head = nullptr;
-        chain.tail = mark;
-    };
-    cut();
+    if (unread.empty()) return false;
+    const TokenItems first = TakeItems(mark);
     transformSurface = surface;
     resumeCursor = -1;
     shorterEndings = true;
@@ -2437,13 +2453,10 @@ void Worker::BuildSurfaceTransform(int token, std::string_view surface) {
             reads = reads || (Classify(u->group->surface) == 13 && it->start < u->start + u->length && u->start < it->start + it->length);
         }
     }
-    if (reads && whole) return;
-    cut();
-    if (firstHead == nullptr) return;
-    firstHead->prev = mark;
-    if (mark != nullptr) mark->next = firstHead;
-    else chain.head = firstHead;
-    chain.tail = firstTail;
+    if (reads && whole) return true;
+    TakeItems(mark);
+    PutItems(mark, first);
+    return false;
 }
 
 void Worker::CoverSurface(int token, std::string_view full, int cursor, Item* parent) {
@@ -2933,6 +2946,10 @@ bool Worker::TranslateCandidateAt(std::string_view full, int cursor, int token, 
         resumeCursor = resume;
         resumeParent = resumeAfter;
         resumeRetries = resumeAfterRetries;
+        return true;
+    }
+    if (const PlannedWord* const word = PlannedAt(full, cursor); word != nullptr && word->kinds.empty()) {
+        BuildSyntheticTransform(FirstChar(text), token, cursor, true);
         return true;
     }
     if (Item* hon = HonorificItem(full, cursor, token, parent)) {
@@ -4203,6 +4220,14 @@ bool Worker::ProcessCandidateRecord(std::string_view full, int cursor, int token
         if (settings.text) records = SecondVerbAfterContinuative(*parent, records, From(full, cursor));
         if (settings.text) records = SuffixAfterNoun(*parent, records);
         if (settings.text) records = HonorificAfterNoun(*parent, records, snapshot);
+    }
+    if (const PlannedWord* const word = PlannedAt(full, cursor)) {
+        // The word the lattice read here, in the sense the orders above chose for it.
+        if (Item* const planned = PlannedItem(full, cursor, token, records, *word)) {
+            TranslateAfter(full, word->end, token, planned);
+            Insert(planned);
+            return true;
+        }
     }
     if (settings.text) records = KanaNounOverOneKanaStem(full, cursor, token, records);
     if (settings.text) records = Probing([&] { return KanaWordFirst(full, cursor, token, records, parent); });

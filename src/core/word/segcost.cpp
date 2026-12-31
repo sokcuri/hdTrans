@@ -12,6 +12,7 @@
 // Also:
 // - SegReport with --why: per token the path the search took with the cost terms of each edge, and
 //   the best path with another split.
+// - ReadLeftOvers: the words around a kana that the search left over, read again.
 //
 // The work is linear in the length of the token: the edges at a character are the lookup's, the
 // sound edge of a katakana run reads its end and length from a memo of the run, and labels are
@@ -19,18 +20,22 @@
 
 #include <algorithm>
 #include <array>
+#include <cstdint>
 #include <functional>
 #include <limits>
 #include <memory>
 #include <optional>
 #include <string>
+#include <tuple>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 #include "core/dict/char_readings.h"
 #include "core/dict/classes.h"
 #include "core/output/pieces.h"
 #include "core/text/unicode.h"
+#include "core/word/conjugation.h"
 #include "core/word/strings.h"
 #include "core/word/util.h"
 #include "core/word/worker.h"
@@ -53,12 +58,22 @@ struct SegEdge {
     bool stem = false;                  // a verb or adjective stem with no ending matched
     bool conj = false;                  // a verb or adjective with its ending matched
     bool aux = false;                   // a verb that can follow a verb in て (aux.te-start)
+    bool prefix = false;                // the honorific お, ご or 御 (ReadLeftOvers)
     int from = 0;                       // the start of the span
     int seam = 0;                       // what AddSeams added to cost
     // For --why only: the code, layer and gloss of the edge, and its cost terms, formatted by
     // EdgeLabel; label is set where it is formatted already.
     std::string code, gloss, terms, label;
     char layer = 0;
+};
+
+// One word of the search's reading of a token (ReadLeftOvers).
+struct SegPiece {
+    const Entry* entry = nullptr;  // its first entry; null for text no row reads
+    int start = 0, end = 0;
+    int key = 0;             // the length of its row's key
+    char tag = 0, kind = 0;  // the first two characters of its part code
+    bool left = false;       // left over by the words around it (LeftOver)
 };
 
 // The katakana run SegEdgesAt read last: text, the byte offsets [start, end) from where it was
@@ -351,9 +366,77 @@ void Worker::RewindProbe(const ProbeMark& m, bool texts) {
     }
 }
 
+// The ends at p of s of the verb or adjective that record reads there as longest, with each of its shorter endings.
+void Worker::ShorterEnds(std::string_view s, int p, int token, Record* record, const Item& longest, std::vector<int>& out) {
+    const std::string_view longer = longerEnding;
+    const int cls = longest.detail->cls;
+    int last = longest.length;
+    for (const Item* v = &longest; (cls == kDetailVerb || cls == kDetailKeiyo) && v->detail->group != nullptr && v->detail->group->length > 0;) {
+        longerEnding = v->detail->group->surface;
+        v = InsertLateCandidate(s, p, token, record);
+        if (v == nullptr || v->start != p || v->length <= 0 || v->length >= last || v->detail->cls != cls) break;
+        last = v->length;
+        // Without an ending row a verb ends in its dictionary form (branch 0), past (6) or て form (7), an adjective in い.
+        const int branch = v->detail->kind;
+        const bool ending = v->detail->group != nullptr && v->detail->group->length > 0;
+        const std::string_view word = s.substr(static_cast<std::size_t>(p), static_cast<std::size_t>(last));
+        const bool bare = cls == kDetailVerb ? branch == 0 || branch == 6 || branch == 7 : word.ends_with(kJaI);
+        if (ending || bare) out.push_back(p + last);
+    }
+    longerEnding = longer;
+}
+
+// Whether a word at p of s holds the piece [start, end) of it and more; a verb or adjective with its longest ending.
+bool Worker::WordHolds(std::string_view s, int p, int token, int start, int end) {
+    const std::string_view rest = s.substr(static_cast<std::size_t>(p));
+    const dict::Candidates found = WordInfo(rest, kModeGeneral);
+    auto row = [&](const dict::Candidate& c) {
+        return !c.source.empty() && c.codes != nullptr && rest.starts_with(c.source) && c.codes->partText.size() == 4 && c.codes->partText[1] != '5';
+    };
+    auto conjugates = [](std::string_view part) { return part[1] == '4' || part[1] == '7'; };
+    auto holds = [&](int length) { return p + length >= end && length > end - start; };
+    for (const dict::Candidate& c : found.list) {
+        if (row(c) && !conjugates(c.codes->partText) && holds(static_cast<int>(c.source.size()))) return true;
+    }
+    prefixProbe_ = {s.data(), s.size(), p, token, false};
+    std::vector<const dict::Candidate*> seen;
+    for (const dict::Candidate& c : found.list) {
+        if (!row(c) || !conjugates(c.codes->partText)) continue;
+        // One probe for the rows of one stem, class and conjugation.
+        auto like = [&](const dict::Candidate* x) {
+            const std::string_view a = x->codes->partText, b = c.codes->partText;
+            return x->source.size() == c.source.size() && a[1] == b[1] && a[3] == b[3];
+        };
+        if (std::any_of(seen.begin(), seen.end(), like)) continue;
+        seen.push_back(&c);
+        const ProbeMark mark = MarkProbe();
+        const Item* const v = InsertLateCandidate(s, p, token, RowRecord(c));
+        const bool longer = v != nullptr && v->start == p && holds(v->length);
+        RewindProbe(mark);
+        if (longer) return true;
+    }
+    return false;
+}
+
+// The record of one row, as the search's lookup makes it.
+Record* Worker::RowRecord(const dict::Candidate& c) {
+    Record* r = NewRecord();
+    r->source = c.source;
+    r->target.assign(c.target);
+    r->partCode = c.codes->partText;
+    r->semantic = c.codes->sem.Text();
+    r->attr.assign(c.codes->gram.Text());
+    r->dictCode = c.codes->dict.Text();
+    r->ruleNo = c.rule;
+    r->id = c.id;
+    r->user = c.user;
+    return r;
+}
+
 // The edges at p of s: every dictionary candidate there, one unknown character, a run of Latin
-// letters from its start, and a katakana run from its start read whole by its sound.
-void Worker::SegEdgesAt(std::string_view s, int p, int token, bool detail, std::vector<SegEdge>& out) {
+// letters from its start, and a katakana run from its start read whole by its sound. A verb has one edge, with
+// its longest ending; with endings, one more for each shorter ending it can take there.
+void Worker::SegEdgesAt(std::string_view s, int p, int token, bool detail, std::vector<SegEdge>& out, bool endings) {
     const SegCosts& t = snapshot.SegCostTable();
     const int size = static_cast<int>(s.size());
     const std::string_view rest = s.substr(static_cast<std::size_t>(p));
@@ -372,6 +455,7 @@ void Worker::SegEdgesAt(std::string_view s, int p, int token, bool detail, std::
             found.list.push_back(c);
         }
     }
+    if (endings) ApplyConstraints(found, rest);
     // The name-layer rows of found.list point into found.names; the edges and records keep those
     // pointers, so the names live in the arena as DoLookup keeps them.
     if (!found.names.empty()) {
@@ -379,6 +463,16 @@ void Worker::SegEdgesAt(std::string_view s, int p, int token, bool detail, std::
         arena.names[arena.namesUsed++].swap(found.names);
     }
     prefixProbe_ = {s.data(), s.size(), p, token, false};
+    std::vector<int> shorter;  // the ends of a verb or adjective with a shorter ending
+    // One probe for the rows of one stem, class and conjugation, as in WordHolds.
+    struct Probe {
+        std::size_t key;
+        char kind, pattern;
+        bool stem;
+        int end;
+        std::vector<int> shorter;
+    };
+    std::vector<Probe> probes;
     for (const dict::Candidate& c : found.list) {
         if (c.source.empty() || c.codes == nullptr || !rest.starts_with(c.source)) continue;
         const std::string_view part = c.codes->partText;
@@ -387,24 +481,25 @@ void Worker::SegEdgesAt(std::string_view s, int p, int token, bool detail, std::
         const bool kanaRow = c.user != nullptr && c.user->kana;
         int end = p + static_cast<int>(c.source.size());
         bool stem = false;
-        if (part[1] == '4' || part[1] == '7') {
+        shorter.clear();
+        const auto same = std::find_if(probes.begin(), probes.end(), [&](const Probe& x) {
+            return x.key == c.source.size() && x.kind == part[1] && x.pattern == part[3];
+        });
+        if (same != probes.end()) {
+            end = same->end;
+            stem = same->stem;
+            shorter = same->shorter;
+        } else if (part[1] == '4' || part[1] == '7' || (endings && part[1] == '8')) {
             const ProbeMark mark = MarkProbe();
-            Record* r = NewRecord();
-            r->source = c.source;
-            r->target.assign(c.target);
-            r->partCode = part;
-            r->semantic = c.codes->sem.Text();
-            r->attr.assign(c.codes->gram.Text());
-            r->dictCode = c.codes->dict.Text();
-            r->ruleNo = c.rule;
-            r->id = c.id;
-            r->user = c.user;
+            Record* const r = RowRecord(c);
             if (const Item* v = InsertLateCandidate(s, p, token, r); v != nullptr && v->start == p && v->length > 0) {
                 end = p + v->length;
+                if (endings) ShorterEnds(s, p, token, r, *v, shorter);
             } else {
                 stem = true;
             }
             RewindProbe(mark);
+            probes.push_back({c.source.size(), part[1], part[3], stem, end, shorter});
         }
         if (end > size) continue;
         terms.clear();
@@ -435,6 +530,12 @@ void Worker::SegEdgesAt(std::string_view s, int p, int token, bool detail, std::
             j.joined = true;
             if (detail) AddTerm(j, "+kana");
             out.push_back(std::move(j));
+        }
+        for (const int to : shorter) {
+            SegEdge x = e;
+            x.end = to;
+            x.cost = WordCost(t, s, p, to, part[0], nameRow, kanaRow, false, nullptr);
+            out.push_back(std::move(x));
         }
         out.push_back(std::move(e));
     }
@@ -1646,6 +1747,757 @@ Record* Worker::LatticeKanaText(Record* records, std::string_view full, int curs
     RewindProbe(mark);
     segDecided_.emplace_back(cursor, leadEnd);
     return front;
+}
+
+namespace {
+
+std::string_view Between(std::string_view s, int from, int to) {
+    return s.substr(static_cast<std::size_t>(from), static_cast<std::size_t>(to - from));
+}
+
+// Whether r is a letter of a word: a kana, a kanji or a Latin letter.
+bool WordRune(char32_t r) { return HiraRune(r) || KataRune(r) || KanjiRune(r) || LatinRune(r); }
+
+// Whether the kana at p draws out or changes the one before it: no word ends before it.
+bool DrawnKanaAt(std::string_view s, int p) {
+    return p < static_cast<int>(s.size()) && dict::StartsWithMember(HDTRANS_CLASS("kana.drawn-out"), From(s, p)) > 0;
+}
+
+// Whether a suffix of persons starts at p.
+bool HonorificAt(std::string_view s, int p) { return dict::StartsWithMember(HDTRANS_CLASS("honorific.name"), From(s, p)) > 0; }
+
+// Whether word is a form of する or くる (した, きた), groups 1 and 2 of PrefixForm; with starts, whether it starts with a
+// form of する of two kana.
+bool IrregularForm(std::string_view word, bool starts) {
+    for (int branch = 0; branch < kConjugationBranches; branch++) {
+        const std::string_view form = PrefixForm(50 + branch);
+        if (word == form || word == PrefixForm(100 + branch) || (starts && Chars(form) > 1 && word.starts_with(form))) return true;
+    }
+    return false;
+}
+
+// Whether word is one of two kana or more said twice (くるくる, もふもふ).
+bool Doubled(std::string_view word) {
+    return Chars(word) >= 4 && word.size() % 2 == 0 && word.substr(0, word.size() / 2) == word.substr(word.size() / 2);
+}
+
+// Whether word ends in a て form (食べて, 飲んで, 泳いで; not 食べることで).
+bool EndsInTe(std::string_view word) { return word.ends_with("て") || word.ends_with("んで") || word.ends_with("いで"); }
+
+// Whether the piece i of the reading of s is one character that the words around it left over: a hiragana, or a
+// kanji before its okurigana, that no row reads; or a hiragana read as a word of its own that is no particle. Not a
+// form of する; an honorific prefix before a word; an auxiliary verb after a verb in て (食べて|み|たい); an interjection, a
+// final particle or a drawn vowel that closes a phrase, or a final particle before another; the ん of んだ; the plural
+// ら of a noun or a pronoun.
+bool LeftOver(std::string_view s, const std::vector<SegPiece>& pieces, std::size_t i) {
+    const SegPiece& x = pieces[i];
+    if (x.end - x.start != CharLen(s, x.start)) return false;
+    const std::string_view span = Between(s, x.start, x.end);
+    const char32_t r = RuneAt(s, x.start), next = RuneAt(s, x.end);
+    const SegPiece* const before = i > 0 ? &pieces[i - 1] : nullptr;
+    const SegPiece* const after = i + 1 < pieces.size() ? &pieces[i + 1] : nullptr;
+    const std::string_view stem = before != nullptr ? Between(s, before->start, before->end) : std::string_view();
+    // An honorific before a word, not the ご of すごい (す|ご|いわく, なす|ご|いとこ).
+    const bool prefix = after != nullptr && after->entry != nullptr && after->tag != 'P' && FindHonorificPrefix(span) != -1 &&
+                        dict::EndsWithMember(HDTRANS_CLASS("kana.no-honorific"), Between(s, 0, x.end)) == 0;
+    const bool closes = next == U'っ' || !WordRune(next);
+    if (x.entry == nullptr) {
+        if (!HiraRune(r)) return KanjiRune(r) && HiraRune(next);
+        return !prefix && (!closes || dict::EndsWithMember(HDTRANS_CLASS("ending.drawn-particle"), Between(s, 0, x.end)) == 0);
+    }
+    if (!HiraRune(r) || x.tag == 'P' || (prefix && after->kind != '4')) return false;
+    if (r == U'っ' && Doubled(stem)) return false;
+    if (x.kind == '4') {
+        const bool te = before != nullptr && before->kind == '4' && EndsInTe(stem);
+        return span != kJaShi && !(te && after != nullptr && after->entry != nullptr && dict::InClass(HDTRANS_CLASS("aux.te-start"), span));
+    }
+    if (x.kind == '7' || (closes && x.tag == 'Q')) return false;
+    if ((closes || !HiraRune(next)) && dict::InClass(HDTRANS_CLASS("kana.phrase-end"), span)) return false;
+    if (x.entry->code == "111" && before != nullptr && before->kind == '1' && Chars(stem) > 1) {
+        const bool pronoun = before->tag == 'I' && At(before->entry->code, 1) == '2' && Chars(stem) > 2;  // おまえ|ら, not こち|ら
+        if (!AllHiragana(stem) || pronoun) return false;
+    }
+    const bool explains = x.tag == 'Q' && dict::StartsWithMember(HDTRANS_CLASS("ending.explanatory-n"), From(s, x.start)) > 0 &&
+                          dict::StartsWithMember(HDTRANS_CLASS("ending.no-explanatory-n"), From(s, x.start)) == 0;
+    if (before == nullptr || after == nullptr || (after->tag != 'P' && !explains)) return true;
+    if (dict::InClass(HDTRANS_CLASS("particle.final-after-past"), span)) return false;
+    // The question of an adjective in な (好きな|ん|か、), as そう takes no なんか.
+    if (next == U'か' && (stem.ends_with("そうな") || (stem.ends_with("な") && From(s, x.end).starts_with("か、")))) return false;
+    if (!explains) return true;
+    // The explanatory ん after a predicate: its dictionary form or an adjective in い; the かな of a question (どうするかな|んです)
+    // or a な before a denied か (ユニークな|んかじゃない) or なら (好きな|んなら), as one word holds なんです; a past or a て form but for the
+    // した|んで, した|んだ and して|んだ of one word.
+    const std::string_view end = LastChar(stem), more = From(s, x.end);
+    const bool predicate = before->kind == '4' || before->kind == '7';
+    if (Has("うくぐすつぬぶむるえ", end) || (before->kind == '7' && end == "い")) return false;
+    if (end == "な") {
+        const bool asks = stem.ends_with("かな") && (predicate || before->kind == '2' || before->kind == '3');
+        return next != U'か' && !more.starts_with("なら") && !asks;
+    }
+    if (!predicate || !Has("ただてで", end)) return true;
+    return next == U'だ' || more.starts_with("です") || more.starts_with("でし") || (next == U'で' && !EndsInTe(stem));
+}
+
+// A person or place name: a proper noun, or a reading of the name layer. NameEdge takes the verbs of the class digit 3
+// for names too.
+bool ProperEdge(const SegEdge& e) { return (e.part.size() == 4 && e.part[1] == '1' && e.part[2] == '3') || (e.user != nullptr && e.user->nameLayer); }
+
+// Whether e is of one of kinds, the second characters of part codes.
+bool KindOf(const SegEdge& e, std::string_view kinds) { return e.part.size() == 4 && kinds.find(e.part[1]) != std::string_view::npos; }
+
+// The words [first, last] of the search's reading of s, read again (ReadLeftOvers): the edges of the lattice from the
+// start of the first to the end of the last, and the cheapest path through them.
+struct Reread {
+    const SegCosts& costs;
+    std::string_view s;
+    const std::vector<SegPiece>& pieces;
+    std::size_t first, last;
+    int from, to;
+    std::vector<std::vector<SegEdge>> edges;  // by offset from from
+    std::vector<const SegEdge*> path;
+
+    const std::vector<SegEdge>& Ways(int p) const { return edges[static_cast<std::size_t>(p - from)]; }
+    std::string_view Text(const SegEdge& e) const { return Between(s, e.from, e.end); }
+    std::string_view Text(const SegPiece& x) const { return Between(s, x.start, x.end); }
+    bool Left(std::size_t i) const { return i < pieces.size() && pieces[i].left; }
+};
+
+// Two readings between two cuts they share: the words [i0, i1] of the search and [j0, j1] of the path.
+struct Stretch {
+    std::size_t i0, i1, j0, j1;
+};
+
+// Adds e to the edges at its place, or keeps the cheaper of e and the edge there that Step and the costs cannot tell
+// from it: the same end, part of speech and kind of edge.
+void AddWay(std::vector<SegEdge>& ways, SegEdge e) {
+    for (SegEdge& x : ways) {
+        if (x.end != e.end || x.word != e.word || x.particle != e.particle || x.stem != e.stem || x.conj != e.conj || x.aux != e.aux ||
+            x.prefix != e.prefix || x.part.substr(0, 3) != e.part.substr(0, 3)) {
+            continue;
+        }
+        if (e.cost < x.cost) x = std::move(e);
+        return;
+    }
+    ways.push_back(std::move(e));
+}
+
+// Puts the edges found at p into the window, and an honorific お, ご or 御 as the prefix of the word after it.
+void AddWays(Reread& w, int p, std::vector<SegEdge>& found) {
+    const std::string_view s = w.s;
+    std::vector<SegEdge>& ways = w.edges[static_cast<std::size_t>(p - w.from)];
+    const int one = CharLen(s, p);
+    for (SegEdge& e : found) {
+        if (e.end > w.to || (e.word && !KanjiRune(RuneAt(s, RuneBefore(s, e.end))) && DrawnKanaAt(s, e.end))) continue;
+        // A mark and the particle after it are two words here (”|と).
+        if (e.word && e.end - p > one && p > 0 && text::IsPunct(RuneAt(s, p))) continue;
+        // A noun in kana spelled as a form of する or くる (した 혀, きた 북) stands after の only (彼の|した, not 共に|した),
+        // and one that only starts as a form (してい) not after a kanji (解決|して|いこう).
+        const bool noun = e.word && KindOf(e, "1");
+        if (noun && p > 0 && !Between(s, 0, p).ends_with("の") && IrregularForm(w.Text(e), KanjiRune(RuneAt(s, RuneBefore(s, p))))) continue;
+        // One hiragana is as rare a verb or interjection as it is a noun; する and a verb before に are common.
+        if (e.word && e.end - p == one && !e.particle && HiraRune(RuneAt(s, p)) && e.end < static_cast<int>(s.size()) &&
+            (e.conj ? w.Text(e) != kJaShi && RuneAt(s, e.end) != U'に' : e.part.starts_with('Q'))) {
+            e.cost += w.costs[dict::kSegLoneKana];
+        }
+        AddWay(ways, std::move(e));
+    }
+    // お starts no noun of three kana or more that the search read there with nothing left over after it (おかん|から, not
+    // お|かんから; but お|うどん, not おうど|ん).
+    for (std::size_t k = w.first; k <= w.last; k++) {
+        const SegPiece& x = w.pieces[k];
+        if (x.start == p && !x.left && !w.Left(k + 1) && x.kind == '1' && Chars(w.Text(x)) > 2) return;
+    }
+    if (p + one >= w.to || FindHonorificPrefix(Between(s, p, p + one)) == -1 || DrawnKanaAt(s, p + one)) return;
+    SegEdge e(p + one, w.costs[dict::kSegPrefix]);
+    e.word = e.prefix = true;
+    e.from = p;
+    e.key = one;
+    ways.push_back(std::move(e));
+}
+
+// Whether r never stands after the word stem, whose kind of word is kind: the second character of its part code, 0 for
+// text no row reads, a bare stem or a set phrase (ほかに); no word at the start of a text.
+bool Apart(const Reread& w, std::string_view stem, char kind, const SegEdge& r) {
+    const std::string_view taken = w.Text(r);
+    // A verb in its dictionary form or past stands before no other verb in kana (負けるか|って, not 負ける|かってんの), nor
+    // does the final particle よ (かっこよさ|がる).
+    const bool closed = (kind == '4' && taken != stem && Has("うくぐすつぬぶむるただ", LastChar(stem))) || (kind == '2' && stem == "よ");
+    if (closed && r.conj && KindOf(r, "4") && AllHiragana(taken)) return true;
+    // Nor a noun that the final particles spell there before the end (張った|かんな！, but こういうかんなが).
+    if (closed && !WordRune(RuneAt(w.s, r.end)) && dict::InClass(HDTRANS_CLASS("word.final-particles"), taken)) return true;
+    // Nor a particle but の after a prenominal (そんな|やつ, not そんな|や), なんか after the stem of an adjective in な (大丈夫な|ん|か),
+    // a っ after a particle and before a word (なんだった, not なんだ|っ|た), or a verb of saying after a くって (短く|っていう).
+    if (r.particle && ((kind == '0' && taken != "の") || (taken == "なんか" && (kind == '8' || kind == '9' || (kind == '4' && !Has("うくぐすつぬぶむるただてで", LastChar(stem))))))) return true;
+    if (kind == '2' && taken == "っ" && WordRune(RuneAt(w.s, r.end))) return true;
+    // A particle drawn by a っ after a noun is no interjection (文字は|っ, not 文字|はっ).
+    if (kind == '1' && r.seam > 0 && taken.ends_with("っ") && Chars(taken) == 2) return true;
+    if (kind == '7' && stem.ends_with("くって") && dict::StartsWithMember(HDTRANS_CLASS("follower.quoting-verb"), From(w.s, r.from)) > 0) return true;
+    // The auxiliary たい stands after a verb (not い|みたい); らしい after its る is its ending (入ってるらしい|んです).
+    const bool auxiliary = r.part.starts_with("H7") && dict::StartsWithMember(HDTRANS_CLASS("aux.stem-only"), taken) > 0;
+    if (auxiliary && (stem.empty() || (kind != '4' && kind != '\0'))) return true;
+    if (r.part.starts_with("H7") && taken.starts_with("らし") && kind == '4' && stem.ends_with("る")) return true;
+    // After a predicate the kana of a particle and one more particle are no other word (薄すぎる|から|さ, いい|かな|って).
+    if ((kind != '4' && kind != '7') || r.particle || r.seam <= 0) return false;
+    const std::vector<SegEdge>& ways = w.Ways(r.from);
+    return std::any_of(ways.begin(), ways.end(), [&](const SegEdge& e) {
+        if (!e.particle || e.end >= r.end || Chars(w.Text(e)) < 2) return false;
+        const std::string_view more = Between(w.s, e.end, r.end);
+        return more == kJaTte || dict::InClass(HDTRANS_CLASS("particle.final-after-past"), more);
+    });
+}
+
+// What r costs after l.
+int Pair(const Reread& w, const SegEdge& l, const SegEdge& r) {
+    const std::string_view s = w.s;
+    if (l.prefix) return r.word && KindOf(r, "1478") && !(r.end - r.from == CharLen(s, r.from) && HiraRune(RuneAt(s, r.from))) ? r.cost : kInf;
+    const std::string_view stem = w.Text(l);
+    // なんか stands after no bare stem (好きな|ん|か).
+    if (l.stem && w.Text(r) == "なんか") return kInf;
+    // A う that no word starts with after a も is that of もう (いうか|もう, not いうかも|う).
+    if ((r.stem || !r.word) && stem.ends_with("も") && w.Text(r) == "う") return kInf;
+    const bool known = l.part.size() == 4 && (l.conj || !KindOf(l, "47")) && !l.part.starts_with("C0");
+    if (Apart(w, stem, l.particle ? '2' : known ? l.part[1] : '\0', r)) return kInf;
+    const int step = Step(w.costs, s, [&](int p) -> const std::vector<SegEdge>& { return w.Ways(p); }, l, r);
+    // After て the auxiliary at the start of a longer word is as cheap a piece of it as it is a word of its own
+    // (来て|いきなり, not 来て|いき|なり).
+    if (!l.conj || r.aux || r.seam <= 0 || step >= kInf || Chars(stem) < 2 || !EndsInTe(stem)) return step;
+    const std::vector<SegEdge>& ways = w.Ways(r.from);
+    const bool starts = std::any_of(ways.begin(), ways.end(), [&](const SegEdge& e) { return e.aux && e.end < r.end; });
+    return starts ? step - std::min(r.seam, w.costs[dict::kSegWord] - w.costs[dict::kSegTeChain]) : step;
+}
+
+// Whether the word e is whole: a dictionary word with its ending, no short name.
+bool Whole(std::string_view s, const SegEdge& e) {
+    if (e.prefix || e.particle) return true;
+    if (!e.word || e.stem) return false;
+    const std::string_view span = Between(s, e.from, e.end);
+    const bool verb = e.conj && KindOf(e, "4");
+    if (verb && dict::EndsWithMember(HDTRANS_CLASS("ending.unfinished"), span) > 0) return false;
+    // だ stands after no negative in ん: it is the んだ of a verb in る (伝わ|んだけど).
+    if (verb && span.ends_with("ん") && RuneAt(s, e.end) == U'だ') return false;
+    if (!AllHiragana(span)) return true;
+    // A contracted negative in ん whose stem and kana of the あ row are under four kana is as often a piece of a name
+    // (かわ|さん) or the ねん of dialect.
+    if (verb) {
+        const std::string_view negative = Conjugation(e.part[3] - '0', 8), after = From(span, e.key);
+        const int stem = Chars(span) - Chars(after) + Chars(negative);
+        if (stem < 4 && after.starts_with(negative) && From(after, static_cast<int>(negative.size())).starts_with("ん")) return false;
+    }
+    return Chars(span) >= 4 || !ProperEdge(e);
+}
+
+// Whether a stands before b, two edges of one place whose paths cost the same; l is the word before them.
+bool Before(const Reread& w, const SegEdge& a, const SegEdge& b, const SegEdge* l) {
+    // ちゃん and other suffixes of persons after a noun in kana (おじ|ちゃん|と, not おじ|ちゃんと).
+    if (l != nullptr && l->part.starts_with("N11") && AllHiragana(w.Text(*l))) {
+        auto title = [&](const SegEdge& e) { return !e.conj && dict::InClass(HDTRANS_CLASS("honorific.name"), w.Text(e)); };
+        if (title(a) != title(b)) return title(a);
+    }
+    // Of two rows of one length the word the search read there (一緒|だと|もっと, not 一緒だと|もっと), but a verb takes its
+    // ending (生きて|く).
+    auto kept = [&](const SegEdge& e) {
+        return std::any_of(w.pieces.begin(), w.pieces.end(), [&](const SegPiece& x) {
+            return x.entry != nullptr && x.start == e.from && x.end == e.end && KindOf(e, std::string_view(&x.kind, 1));
+        });
+    };
+    if (a.key == b.key && !KindOf(a, "4") && !KindOf(b, "4") && kept(a) != kept(b)) return kept(a);
+    // The longest word, as the search does (過ごしても).
+    return a.end != b.end ? a.end > b.end : a.key > b.key;
+}
+
+// The cheapest path through the window; of paths that cost the same, the one with fewer words that are not whole, and
+// of those the one with the first word that Before puts first.
+void FindPath(Reread& w) {
+    constexpr std::int64_t kUnit = 1 << 20, kNoPath = std::numeric_limits<std::int64_t>::max();
+    // rest[p][k], next[p][k]: the cheapest steps from the end of the edge k at p to the end of the window, and their first.
+    std::vector<std::vector<std::int64_t>> rest(w.edges.size());
+    std::vector<std::vector<int>> next(w.edges.size());
+    std::vector<std::vector<char>> broken(w.edges.size());
+    auto choose = [&](int p, const SegEdge* l) {
+        const std::size_t j = static_cast<std::size_t>(p - w.from);
+        const std::vector<SegEdge>& ways = w.edges[j];
+        std::pair<std::int64_t, int> best{kNoPath, -1};
+        for (std::size_t m = 0; m < ways.size(); m++) {
+            if (rest[j][m] >= kNoPath) continue;
+            const int step = l != nullptr ? Pair(w, *l, ways[m]) : ways[m].cost;
+            if (step >= kInf) continue;
+            const std::int64_t total = step * kUnit + broken[j][m] + rest[j][m];
+            const bool tie = total == best.first && Before(w, ways[m], ways[static_cast<std::size_t>(best.second)], l);
+            if (total < best.first || tie) best = {total, static_cast<int>(m)};
+        }
+        return best;
+    };
+    for (int p = w.to; p-- > w.from;) {
+        const std::size_t i = static_cast<std::size_t>(p - w.from);
+        for (const SegEdge& e : w.edges[i]) {
+            const std::pair<std::int64_t, int> after = e.end == w.to ? std::pair<std::int64_t, int>{0, -1} : choose(e.end, &e);
+            rest[i].push_back(after.first);
+            next[i].push_back(after.second);
+            broken[i].push_back(Whole(w.s, e) ? 0 : 1);
+        }
+    }
+    int at = choose(w.from, nullptr).second;
+    for (int p = w.from; at >= 0;) {
+        const SegEdge& e = w.Ways(p)[static_cast<std::size_t>(at)];
+        w.path.push_back(&e);
+        at = next[static_cast<std::size_t>(p - w.from)][static_cast<std::size_t>(at)];
+        p = e.end;
+    }
+}
+
+// The search's word x as an edge: the one of the lattice that reads it, else its own cost.
+SegEdge EdgeOf(const Reread& w, const SegPiece& x) {
+    const SegEdge* same = nullptr;
+    bool exact = false;
+    for (const SegEdge& e : w.Ways(x.start)) {
+        if (e.end != x.end || (x.entry == nullptr ? !e.prefix : !e.word || e.prefix || !KindOf(e, std::string_view(&x.kind, 1)))) continue;
+        const bool code = x.entry != nullptr && e.part[0] == x.tag && e.part.substr(1) == x.entry->code;
+        if (same == nullptr || (code && !exact) || (code == exact && e.cost < same->cost)) same = &e, exact = code;
+    }
+    if (same != nullptr) return *same;
+    const dict::UserEntry* const row = x.entry != nullptr ? x.entry->user : nullptr;
+    SegEdge e(x.end, x.entry == nullptr ? UnreadCost(w.costs, w.Text(x), nullptr)
+                                        : WordCost(w.costs, w.s, x.start, x.end, x.tag, row != nullptr && row->nameLayer, row != nullptr && row->kana,
+                                                   x.tag == 'N' && x.entry->code == "130", nullptr));
+    e.from = x.start;
+    e.word = x.entry != nullptr;
+    e.particle = x.tag == 'P' && AllHiragana(w.Text(x));
+    e.conj = x.kind == '4' || x.kind == '7';
+    return e;
+}
+
+// Whether the word m of the path breaks the word of the search that it starts in, which is right as it stands.
+bool Breaks(const Reread& w, const Stretch& x, std::size_t m) {
+    const std::string_view s = w.s;
+    const SegEdge& e = *w.path[m];
+    std::size_t k = x.i0;
+    while (w.pieces[k].end <= e.from) k++;
+    const SegPiece& p = w.pieces[k];
+    if (p.entry == nullptr) return false;
+    const std::string_view word = w.Text(p), tail = From(s, p.end), code = p.entry->code;
+    const bool inside = e.from > p.start, cut = inside || e.end < p.end, kana = AllHiragana(w.Text(e)), noun = e.part.starts_with("N1");
+    // です or ます before the け of a けど that the line cut off, and だけ after its noun (これだけ).
+    if (inside && tail == "け" && (word.ends_with("です") || word.ends_with("ます"))) return true;
+    if (inside && word.ends_with(kJaDake) && p.end - e.from == CharLen(s, e.from)) return true;
+    // An indefinite pronoun: 誰か and its か for a word of under four kana, a verb of under three (何か|るい; but 何|かまぼこ,
+    // 何|かけて).
+    const std::size_t asks = word.ends_with("か") ? dict::StartsWithMember(HDTRANS_CLASS("word.wh-ask"), word) : 0;
+    if (asks > 0 && asks + 3 == word.size()) return inside ? Chars(w.Text(e)) < (e.conj && KindOf(e, "4") ? 3 : 4) : cut && p.end - e.end != 3;
+    // A particle before the quoting って (とか|って), or for an honorific prefix (風の|ごとく) or a call of its last kana
+    // (ですねえ|っと, not ですね|えっ|と).
+    if (p.tag == 'P') return (inside && (e.prefix || w.Text(e).ends_with("っ"))) || (cut && Chars(word) > 1 && tail.starts_with(kJaTte));
+    // A prenominal that nothing left over touches.
+    const bool free = !w.Left(k + 1) && (k == 0 || !w.Left(k - 1));
+    if (p.kind == '0') return p.tag == 'C' && cut && free;
+    // The で of an adverb for a verb (何で|なろう, not 何|でなろう).
+    if (p.kind == '3' && free && word.ends_with(kJaDe) && KindOf(*w.path[std::min(m + 1, x.j1)], "4") && e.end == p.end - static_cast<int>(kJaDe.size())) return true;
+    // The そう of an adjective (平気そうな|んだ) and the past かった of one (かわいかった|んや) start no other word.
+    if (p.kind == '8' && inside && w.Text(e).starts_with("そうなん") && !KindOf(*w.path[m - 1], "7")) return true;
+    if (p.kind == '7' && inside && e.conj && KindOf(e, "4") && e.from == p.start + p.key) return true;
+    if ((p.kind == '7' || p.kind == '8') && AllHiragana(word) && !inside) {
+        // An adjective in kana for the noun or particle of its first kana (うれ|しくねえ), or for a verb of its kana (たかった
+        // from たかる); an auxiliary (のぼり|きら|ない) or a verb that goes on with a っ (なさ|った) is right.
+        if ((e.particle || noun) && e.end < p.start + p.key) return true;
+        if (e.conj && KindOf(e, "4") && e.end >= p.end && !e.aux && RuneAt(s, p.end) != U'っ') return true;
+        // The ない or たい of the verb before it for any other word (帰ら|な|かった, 聞き|たいこ; but 食べてる|たくあん).
+        if (e.conj || p.key != CharLen(s, p.start) || k == 0 || w.pieces[k - 1].kind != '4') return false;
+        return !Has("うくぐすつぬぶむるただてで", LastChar(w.Text(w.pieces[k - 1])));
+    }
+    const bool twoKanji = inside && KanjiRune(RuneAt(s, e.from)) && KanjiRune(RuneAt(s, RuneBefore(s, e.from)));
+    // A verb between two of its kanji (値切れ); or for a noun in kana: the past た of a verb in kanji (伝えた|こ, not
+    // 伝え|たこ), and an ending whose verb would be a noun too (繰り出しちゃ|お, not 繰り出し|ちゃお).
+    if (p.kind == '4') {
+        // The たがる after a verb is one word (隠し|たがってる, not 鍛えた|がったり).
+        const int wants = p.end - static_cast<int>(std::string_view("たが").size());
+        if (cut && word.ends_with("たが") && tail.starts_with("っ") && e.from != wants && e.end != wants) return true;
+        const bool suffix = KindOf(e, "8") && e.from + e.key <= p.end;
+        if (cut && !inside && ProperEdge(e)) return true;
+        if (twoKanji || !inside || !kana || !(noun || suffix)) return twoKanji;
+        const SegEdge& before = *w.path[m - 1];
+        if (before.from == p.start && (before.part.starts_with("N1") || (suffix && before.particle)) && !HonorificAt(s, e.from)) return true;
+        if (noun && EndsInTe(w.Text(before)) && dict::StartsWithMember(HDTRANS_CLASS("aux.te-start"), w.Text(e)) > 0) return true;
+        return noun && e.end > p.end && !AllHiragana(word) && Has("ただ", Between(s, e.from, p.end));
+    }
+    if (p.kind != '1') return false;
+    const bool name = code.starts_with("13") || (p.entry->user != nullptr && p.entry->user->nameLayer);
+    // A word in kanji for a name (湯沸かし).
+    if (!inside) return cut && !name && KanjiRune(RuneAt(s, p.start)) && ProperEdge(e);
+    // A noun between two of its kanji where a word in kana takes what follows (満喫|できます).
+    const std::vector<SegEdge>& ways = w.Ways(p.end);
+    auto rest = [&](const SegEdge& v) { return v.end == w.pieces[x.i1].end && v.conj && Chars(w.Text(v)) > 1; };
+    if (twoKanji && std::any_of(ways.begin(), ways.end(), rest)) return true;
+    // A name of three or more kanji (四条通), or one that a suffix of persons follows.
+    if (name && Chars(word) >= 3 && AllOf(word, KanjiRune)) return true;
+    return name && w.Left(k + 1) && k + 2 < w.pieces.size() && HonorificAt(s, w.pieces[k + 2].start);
+}
+
+// Whether the word e, before kana that stay unread, is itself cut out of a longer word: the て form of a verb that no
+// row reads (スベ|って|た); a word before a っ that goes on with a particle in it (何|じゃ|った); a case particle that no
+// word stands before (もが|ふぉが), a connective before one kana (だけど|す), or one of two particles after other words read
+// again; a cut that no word has (kana.no-cut). alone: e is the whole reading.
+bool GoesOn(std::string_view s, const SegEdge& e, bool alone) {
+    const std::string_view word = Between(s, e.from, e.end), tail = From(s, e.end), end = Between(s, RuneBefore(s, e.end), e.end);
+    if (e.particle && word == kJaTte) return true;
+    if (tail.starts_with("っ") && (e.particle || e.seam > 0 || !WordRune(RuneAt(end, 0)))) return true;
+    if (e.particle && e.seam > 0 && (!alone || (e.part == "P250" && !WordRune(RuneAt(tail, CharLen(tail, 0)))))) return true;
+    const bool leads = alone && e.particle && (e.from == 0 || !WordRune(RuneAt(s, RuneBefore(s, e.from))));
+    if (leads && e.part[2] != '5' && dict::StartsWithMember(HDTRANS_CLASS("particle.no-lead"), word) > 0) return true;
+    if (!e.conj) return false;
+    if (AllHiragana(word) && Chars(word) <= 3 && KanjiRune(RuneAt(tail, 0))) return true;
+    return dict::StartsWithMember(HDTRANS_CLASS("kana.no-cut"), "|" + std::string(tail)) > 0 ||
+           dict::StartsWithMember(HDTRANS_CLASS("kana.no-cut"), std::string(end) + "|" + std::string(tail)) > 0;
+}
+
+// Whether the pieces from k on start with text that closes the word before: none, a particle, text that is no hiragana
+// or a suffix of persons.
+bool Closes(const Reread& w, std::size_t k) {
+    while (k < w.pieces.size() && DrawnKanaAt(w.s, w.pieces[k].start)) k++;
+    return k >= w.pieces.size() || w.pieces[k].tag == 'P' || !HiraRune(RuneAt(w.s, w.pieces[k].start)) || HonorificAt(w.s, w.pieces[k].start);
+}
+
+// Whether the words of the path in x are parts of a longer word in hiragana that no row reads.
+bool PartOfLonger(const Reread& w, const Stretch& x) {
+    const std::string_view s = w.s;
+    const SegEdge &head = *w.path[x.j0], &end = *w.path[x.j1];
+    // One hiragana left over closes the word in hiragana before it: a noun or an adjective, or any word where a
+    // particle follows (ちょうしょ|く before を, なめた|ま before を).
+    if (w.Left(x.i1 + 1) && HiraRune(RuneAt(s, w.pieces[x.i1 + 1].start)) && Closes(w, x.i1 + 2) && AllHiragana(w.Text(end)) &&
+        (KindOf(end, "17") || (x.i1 + 2 < w.pieces.size() && w.pieces[x.i1 + 2].tag == 'P'))) {
+        return true;
+    }
+    auto unread = [&](std::size_t k) { return k < w.pieces.size() && w.pieces[k].entry == nullptr && HiraRune(RuneAt(s, w.pieces[k].start)); };
+    for (std::size_t k = x.i0; k <= x.i1; k++) {
+        if (!unread(k)) continue;
+        std::size_t open = k, close = k;
+        while (open > 0 && unread(open - 1)) open--;
+        while (unread(close + 1)) close++;
+        const int start = w.pieces[open].start, stop = w.pieces[close].end;
+        // Two or three kana of the run said twice are one word (もふもふ, くにゃくにゃ).
+        for (int p = start; p < stop; p += CharLen(s, p)) {
+            int half = p + CharLen(s, p), twice = 0;
+            for (int unit = 2; unit <= 3 && half < stop && twice == 0; unit++) {
+                half += CharLen(s, half);
+                const std::string_view once = Between(s, p, half);
+                if (half < stop && AllHiragana(once) && From(s, half).starts_with(once)) twice = half + (half - p);
+            }
+            if (twice == 0) continue;
+            for (std::size_t m = x.j0; m <= x.j1; m++) {
+                if ((w.path[m]->from > p && w.path[m]->from < twice) || (w.path[m]->end > p && w.path[m]->end < twice)) return true;
+            }
+            p = RuneBefore(s, twice);
+        }
+        // A run from where a word starts to where one ends is read whole by its sound (しょげこ, おじゃる; spec SND-25): only
+        // an adverb or an adjective starts it before other text (めっちゃ).
+        bool starts = open == 0 || w.pieces[open - 1].tag == 'P' || !HiraRune(RuneAt(s, RuneBefore(s, start)));
+        for (std::size_t m = x.j0; m <= x.j1; m++) starts = starts && !(w.path[m]->from < start && start < w.path[m]->end);
+        const bool within = open >= x.i0 && close <= x.i1;
+        const bool adverb = head.from == start && KindOf(head, "37") && !(head.part[2] == '1' && Doubled(w.Text(head)));
+        if (starts && !within && !adverb && Closes(w, close + 1)) return true;
+        k = close;
+    }
+    return false;
+}
+
+// Whether a key of the layer kana-fallback holds a piece left over in x and no word of the path holds the key: the
+// reading with those keys (LEX-8371) comes after this one.
+bool FallbackKeyIn(const Reread& w, const Stretch& x, const dict::UserText* keys) {
+    if (keys == nullptr) return false;
+    for (int p = w.pieces[x.i0].start; p < w.pieces[x.i1].end; p += CharLen(w.s, p)) {
+        for (const dict::UserEntry* e : keys->Search(From(w.s, p), dict::LookupMode::General)) {
+            const int end = p + static_cast<int>(e->key.size());
+            bool over = false, inside = false;
+            for (std::size_t k = x.i0; k <= x.i1; k++) over = over || (w.pieces[k].left && w.pieces[k].start < end && p < w.pieces[k].end);
+            for (std::size_t m = x.j0; m <= x.j1; m++) {
+                const int a = w.path[m]->from, b = w.path[m]->end;
+                inside = inside || (a <= p && end <= b && (a < p || end < b));
+            }
+            if (over && !inside) return true;
+        }
+    }
+    return false;
+}
+
+// Whether the word m of the path is one that chance seldom spells: a particle, a word of three characters or with a
+// kanji; beside a piece that stays left over neither a noun of three kana (not ありか, but the pronoun あいつ) nor an
+// order of two with と (すけ|と|ぼーど).
+bool Sure(const Reread& w, std::size_t m, bool beside) {
+    const SegEdge& e = *w.path[m];
+    const std::string_view word = w.Text(e);
+    if ((e.particle && !KindOf(e, "3")) || e.prefix || !AllOf(word, [](char32_t r) { return !KanjiRune(r); })) return true;
+    const bool more = beside && e.conj && e.seam > 0 && (word.ends_with("が") || (word.ends_with(kJaTo) && !word.ends_with("ると")));
+    const int n = Chars(word) - (more ? 1 : 0);
+    return n > 3 || (n == 3 && !(beside && KindOf(e, "1") && e.part[2] != '2'));
+}
+
+// Whether the path takes the place of the search's reading in x.
+bool Stands(const Reread& w, const Stretch& x) {
+    const std::string_view s = w.s;
+    // The piece k next to x, but for one that the path e there reads as a particle (書道|を|すると|こうした).
+    auto over = [&](std::size_t k, std::size_t m) {
+        if (!w.Left(k)) return false;
+        const SegEdge* const e = m < w.path.size() ? w.path[m] : nullptr;
+        return e == nullptr || !e->particle || e->from != w.pieces[k].start || e->end != w.pieces[k].end;
+    };
+    const bool after = over(x.i1 + 1, x.j1 + 1), beside = after || (x.i0 > 0 && over(x.i0 - 1, x.j0 > 0 ? x.j0 - 1 : w.path.size()));
+    bool left = false, strong = true;
+    for (std::size_t k = x.i0; k <= x.i1; k++) {
+        const SegPiece& p = w.pieces[k];
+        if (p.entry != nullptr && p.entry->user != nullptr && p.entry->user->force) return false;
+        if (!p.left) continue;
+        left = true;
+        for (std::size_t m = x.j0; m <= x.j1; m++) {
+            if (w.path[m]->from <= p.start && p.start < w.path[m]->end) strong = strong && Sure(w, m, beside);
+        }
+    }
+    if (!left || DrawnKanaAt(s, w.pieces[x.i1].end)) return false;
+    for (std::size_t m = x.j0; m <= x.j1; m++) {
+        if (!Whole(s, *w.path[m]) || Breaks(w, x, m)) return false;
+    }
+    if (after) {
+        // The ませ that a line cut off its ん is the negative of the verb before it.
+        const SegEdge& end = *w.path[x.j1];
+        if ((end.conj && From(s, end.end).starts_with(kJaMase)) || GoesOn(s, end, x.j0 == x.j1)) return false;
+    }
+    // The か of a question starts no text.
+    const SegEdge& head = *w.path[x.j0];
+    if (head.particle && head.from == 0 && w.Text(head) == kJaKa) return false;
+    // The word before the window stays as the search read it.
+    if (x.i0 == w.first) {
+        const SegPiece* const before = w.first > 0 ? &w.pieces[w.first - 1] : nullptr;
+        const bool known = before != nullptr && before->entry != nullptr && !(before->tag == 'C' && before->kind == '0');
+        if (Apart(w, before != nullptr ? w.Text(*before) : std::string_view(), known ? before->kind : '\0', *w.path[x.j0])) return false;
+    }
+    if (PartOfLonger(w, x)) return false;
+    int margin = 0;
+    SegEdge l(0, 0);
+    for (std::size_t k = x.i0; k <= x.i1; k++) {
+        const SegEdge r = EdgeOf(w, w.pieces[k]);
+        const int step = k == x.i0 ? r.cost : Pair(w, l, r);
+        // Two words that never stand together are as good as unread.
+        margin += step < kInf ? step : r.cost + w.costs[dict::kSegUnknownChar];
+        l = r;
+    }
+    for (std::size_t m = x.j0; m <= x.j1; m++) margin -= m == x.j0 ? w.path[m]->cost : Pair(w, *w.path[m - 1], *w.path[m]);
+    return strong ? margin >= w.costs[dict::kSegReread] : !beside && margin >= w.costs[dict::kSegRereadShort];
+}
+
+}  // namespace
+
+const Worker::PlannedWord* Worker::PlannedAt(std::string_view full, int cursor) const {
+    if (planned_.empty() || full.data() != plannedText_.data()) return nullptr;
+    const auto at = std::find_if(planned_.begin(), planned_.end(), [&](const PlannedWord& w) { return w.start == cursor; });
+    return at != planned_.end() ? &*at : nullptr;
+}
+
+// The item of the first of records of a kind of word that ends where word does, a verb or adjective with a shorter
+// ending where its longest runs past; null for none, and where a row of the user's stands first.
+Item* Worker::PlannedItem(std::string_view full, int cursor, int token, Record* records, const PlannedWord& word) {
+    if (records == nullptr || (records->user != nullptr && records->user->force)) return nullptr;
+    const std::string_view longer = longerEnding;
+    auto fits = [&](const Record* r) {
+        const int size = static_cast<int>(r->source.size());
+        return size > 0 && cursor + size <= word.end && word.kinds.find(At(r->partCode, 1)) != std::string::npos;
+    };
+    // The reading of the records from r on that ends where word does; key is the length of its stem, 0 for any.
+    auto read = [&](Record* r, char kind, int key) -> Item* {
+        for (longerEnding = {};;) {
+            Item* it = InsertLateCandidate(full, cursor, token, r);
+            // Before another planned word a particle stands whatever that word starts with (な before しいたけ, not なし).
+            if (it == nullptr && key == 0 && kind == '2' && PlannedAt(full, word.end) != nullptr) {
+                it = NewItem(NewDetail(kDetailInfo, token), NewGroup(r, ' '), full, cursor, token);
+            }
+            if (it == nullptr || it->start != cursor || (key > 0 && it->group->length != key) || At(it->Code(0), 0) != kind) return nullptr;
+            if (cursor + it->length == word.end) return it;
+            const bool conj = it->detail->cls == kDetailVerb || it->detail->cls == kDetailKeiyo;
+            if (cursor + it->length < word.end || !conj || it->detail->group == nullptr || it->detail->group->length <= 0) return nullptr;
+            longerEnding = it->detail->group->surface;
+        }
+    };
+    Item* found = nullptr;
+    for (const int length : {word.key, 0}) {
+        for (Record* r = records; r != nullptr && found == nullptr; r = r->child) {
+            const int size = static_cast<int>(r->source.size());
+            if (fits(r) && (length == 0 || size == length)) found = read(r, At(r->partCode, 1), size);
+        }
+    }
+    // As in the lattice, the rows of one stem and conjugation without the rows after them.
+    std::vector<const Record*> seen;
+    for (const Record* r = records; r != nullptr && found == nullptr; r = r->child) {
+        auto like = [&](const Record* x) {
+            return x->source.size() == r->source.size() && At(x->partCode, 1) == At(r->partCode, 1) && At(x->partCode, 3) == At(r->partCode, 3);
+        };
+        if (!fits(r) || std::any_of(seen.begin(), seen.end(), like)) continue;
+        seen.push_back(r);
+        Record* copies = nullptr;
+        Record** tail = &copies;
+        for (const Record* x = r; x != nullptr; x = x->child) {
+            if (!like(x)) continue;
+            *tail = NewRecord();
+            **tail = *x;
+            (*tail)->child = nullptr;
+            tail = &(*tail)->child;
+        }
+        found = read(copies, At(r->partCode, 1), 0);
+    }
+    longerEnding = longer;
+    return found;
+}
+
+// The reading of ReadLeftOvers for the words [first, last] of pieces: the words it takes over go to planned_.
+void Worker::PlanWords(int token, std::string_view s, const std::vector<SegPiece>& pieces, std::size_t first, std::size_t last) {
+    Reread w{snapshot.SegCostTable(), s, pieces, first, last, pieces[first].start, pieces[last].end, {}, {}};
+    // Nothing to read again where no longer word holds a piece left over.
+    auto held = [&](const SegPiece& x) {
+        for (int p = x.start;; p = RuneBefore(s, p)) {
+            if (WordHolds(s, p, token, x.start, x.end)) return true;
+            if (p <= w.from) return false;
+        }
+    };
+    bool any = false;
+    for (std::size_t k = first; k <= last && !any; k++) any = pieces[k].left && held(pieces[k]);
+    if (!any) return;
+    w.edges.resize(static_cast<std::size_t>(w.to - w.from) + 1);
+    std::vector<SegEdge> found;
+    for (int p = w.from; p < w.to; p += CharLen(s, p)) {
+        found.clear();
+        SegEdgesAt(s, p, token, false, found, true);
+        AddWays(w, p, found);
+    }
+    AddSeams(s, w.edges, w.from, w.from, w.to, false);
+    FindPath(w);
+    const dict::UserText* const keys = kanaLicenses.empty() ? snapshot.KanaFallback() : nullptr;
+    for (std::size_t i = first, j = 0; i <= last && j < w.path.size(); i++, j++) {
+        Stretch x{i, i, j, j};
+        while (pieces[i].end != w.path[j]->end) (pieces[i].end < w.path[j]->end ? i : j)++;
+        x.i1 = i;
+        x.j1 = j;
+        if ((x.i0 == x.i1 && x.j0 == x.j1) || !Stands(w, x) || FallbackKeyIn(w, x, keys)) continue;
+        for (std::size_t m = x.j0; m <= x.j1; m++) {
+            // The kinds of the words there that cost the same; the search's order chooses among them.
+            const SegEdge& e = *w.path[m];
+            PlannedWord word{e.from, e.end, {}};
+            auto costs = [&](const SegEdge& o) { return m > 0 ? Pair(w, *w.path[m - 1], o) : o.cost; };
+            for (const SegEdge& o : w.Ways(e.from)) {
+                if (!e.prefix && !o.prefix && o.end == e.end && o.part.size() == 4 && Whole(s, o) && costs(o) == costs(e)) word.kinds += o.part[1];
+            }
+            planned_.push_back(std::move(word));
+        }
+    }
+}
+
+// LEX-8630: where the search of a token left a piece of a word over (LeftOver), the lattice reads the words around it
+// again, each verb with every ending it can take. Where its cheapest path differs from the search's between two cuts
+// they share and the search has such a piece there, the path stands if all of its words are whole: a dictionary word
+// with its ending, no lone hiragana but a particle, no name of under four kana. It must be cheaper by reread where
+// each word over a piece is a particle, has three or more characters or holds a kanji; by reread-short where not, and
+// then only between words the search did read. The search then reads the token again with those words at their places,
+// and that reading stands if they came out and it leaves fewer pieces over.
+void Worker::ReadLeftOvers(int token, std::string_view surface, Item* mark, bool shortened) {
+    constexpr std::size_t kNear = 2;                   // the words before and after a piece that are read again
+    constexpr int kCharsBefore = 8, kCharsAfter = 10;  // and the characters they take at most
+    std::vector<SegPiece> pieces;
+    const int left = ReadPieces(token, surface, mark, pieces);
+    if (left <= 0) return;
+    transformSurface = surface;
+    planned_.clear();
+    for (std::size_t i = 0; i < pieces.size(); i++) {
+        if (!pieces[i].left) continue;
+        std::size_t first = i, last = i;
+        for (std::size_t k = i + 1; k < pieces.size() && k <= last + kNear + 1; k++) {
+            if (pieces[k].left) last = k;
+        }
+        const std::size_t end = last;
+        auto chars = [&](int from, int to) { return Chars(Between(surface, from, to)); };
+        while (first > 0 && i - first < kNear && chars(pieces[first - 1].start, pieces[i].start) <= kCharsBefore) first--;
+        while (last + 1 < pieces.size() && last - end < kNear && chars(pieces[end].end, pieces[last + 1].end) <= kCharsAfter) last++;
+        if (last > first) PlanWords(token, surface, pieces, first, last);
+        i = end;
+    }
+    if (planned_.empty()) return;
+    const std::vector<PlannedWord> words = std::move(planned_);
+    auto planned = [&](const SegPiece& x) {
+        return std::any_of(words.begin(), words.end(), [&](const PlannedWord& w) { return x.start < w.end && w.start < x.end; });
+    };
+    const TokenItems before = TakeItems(mark);
+    // Reads the token again with the planned words; pinned, with the search's own words at the other places too.
+    std::vector<SegPiece> again;
+    auto read = [&](bool pinned) {
+        TakeItems(mark);
+        planned_ = words;
+        for (const SegPiece& x : pieces) {
+            if (pinned && x.entry != nullptr && !planned(x)) planned_.push_back({x.start, x.end, std::string(1, x.kind), x.key});
+        }
+        plannedText_ = surface;
+        resumeCursor = -1;
+        latticePick_ = {};
+        shorterEndings = shortened;
+        CoverSurface(token, surface, 0, nullptr);
+        shorterEndings = false;
+        planned_.clear();
+        plannedText_ = {};
+        const int now = ReadPieces(token, surface, mark, again);
+        return now >= 0 && now < left && std::all_of(words.begin(), words.end(), [&](const PlannedWord& w) {
+            return std::any_of(again.begin(), again.end(), [&](const SegPiece& x) { return x.start == w.start && x.end == w.end; });
+        });
+    };
+    // Between two cuts that both readings share the other words are cut as before, or they are fewer and leave fewer
+    // pieces over, or none.
+    auto rest = [&] {
+        struct Side {
+            const std::vector<SegPiece>& all;
+            std::size_t next = 0;
+            int end = 0, count = 0, over = 0;
+        };
+        auto take = [&](Side& x) {
+            const SegPiece& piece = x.all[x.next++];
+            x.end = piece.end;
+            if (planned(piece)) return;
+            x.count++;
+            x.over += piece.left ? 1 : 0;
+        };
+        Side was{pieces}, is{again};
+        while (was.next < pieces.size()) {
+            was.count = was.over = is.count = is.over = 0;
+            take(was);
+            take(is);
+            const bool same = was.end == is.end;
+            while (was.end != is.end) take(was.end < is.end ? was : is);
+            if (!same && was.count + is.count > 0 && (is.count >= was.count || (is.over > 0 && is.over >= was.over))) return false;
+        }
+        return true;
+    };
+    if ((read(false) && rest()) || read(true)) {
+        for (const PlannedWord& w : words) segDecided_.emplace_back(w.start, w.end);
+        return;
+    }
+    TakeItems(mark);
+    PutItems(mark, before);
+}
+
+// The words of the token in the chain after mark, in order; the number of them left over, -1 where they do not cover it.
+int Worker::ReadPieces(int token, std::string_view surface, const Item* mark, std::vector<SegPiece>& out) const {
+    out.clear();
+    int at = 0, left = 0;
+    for (const Item* it = mark != nullptr ? mark->next : chain.head; it != nullptr; it = it->next) {
+        if (it->tokenIndex != token || it->start != at || it->length <= 0 || it->text.size() != surface.size()) return -1;
+        const Entry* const e = it->group == nullptr || it->group->entries.empty() ? nullptr : it->group->entries.front();
+        SegPiece x;
+        x.start = at;
+        x.end = at += it->length;
+        if (e != nullptr && !(e->field.empty() && Has(e->gattr, "Nm") && e->user == nullptr)) {
+            x.entry = e;
+            x.key = it->group->length;
+            x.tag = e->cls;
+            x.kind = At(e->code, 0);
+        }
+        out.push_back(x);
+    }
+    if (at != static_cast<int>(surface.size())) return -1;
+    for (std::size_t i = 0; i < out.size(); i++) {
+        out[i].left = LeftOver(surface, out, i);
+        left += out[i].left ? 1 : 0;
+    }
+    return left;
 }
 
 // The edges of the whole token for --why, the search's own items among them, and

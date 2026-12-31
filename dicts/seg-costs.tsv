@@ -19,3 +19,6 @@ latin-run	100	a run of Latin letters is one word and is not cut
 long-mark	0	a ー alone at the start or the end of a katakana run is a mark (a dash or a stretch), not a word
 kata-speech-cut	5	in the reading of katakana speech, on the scale of its own piece costs (a word 9 to 12), a word that starts with a katakana word of three kana or more and ends inside it, not as a stem: it cuts a loan word (ぴあ|のです of ピアノデス, not ピアノ|です)
 te-chain	0	an auxiliary verb after a verb in て (ている, てしまう, てくる) is the ending of that verb, so the two cost one word
+prefix	40	the honorific お, ご or 御 before a noun, a verb or an adjective belongs to it, in place of word
+reread	55	what a reading must save to take over a piece of a word the search left over: more than half a word
+reread-short	100	the same where a word of two kana, which chance spells more often, takes the piece over
