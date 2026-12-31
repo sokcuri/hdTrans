@@ -81,7 +81,7 @@ normalize:dialect-choru	ああ ちょっと待っちょって この机 拭く�
 normalize:dialect-order	もっと大事にせえっちゅう話や！	좀 더 중요 가짜네라는 이야기야!	fix	normalize
 normalize:dialect-order	起きてみい オラ 立たんかい	일어나 보고 있고 이봐 서라	fix	normalize
 normalize:dialect-order	頑張れ タカシ 抵抗せえよ	힘내라 타카시 저항해라	fix	normalize
-normalize:dialect-order	ようし よくやった ２人とも斬り捨てい！	도록 해 잘 한 2명 모두 버림!	fix	normalize
+normalize:dialect-order	ようし よくやった ２人とも斬り捨てい！	has:베어 버려라!	fix	normalize
 normalize:dialect-order	ママ 良子の家に電話せえ	엄마 료우코의 집에 전화해라	fix	normalize
 normalize:dialect-order	起きんかい この死に損ない！	일어나라 이 죽다 만 놈!	fix	normalize
 normalize:dialect-order	じゃかあしい！ お前 この子供服 何が気に入って着てんだよ！	시끄러워! 너 이 아동복 무엇이 마음에 들어 입는 거야!	fix	normalize
@@ -91,7 +91,7 @@ normalize:dialect-order	攻めは任せい！ えっ…。	공격은 맡겨라! 
 normalize:dialect-order	しっかりせえ 日は まだ高い	정신차려 날은 아직 높다	fix	normalize
 normalize:dialect-order	この船の持ち主 呼んでこんかい	이 배의 소유자 부르고 와	fix	normalize
 normalize:dialect-order	借金の100万円 返さんかい！	빚의 100만엔 돌려주어라!	fix	normalize
-normalize:dialect-order	者ども こやつらを逃がすな 斬り捨てい！	사람들 이자식들을 놓친데 버림!	fix	normalize
+normalize:dialect-order	者ども こやつらを逃がすな 斬り捨てい！	has:베어 버려라!	fix	normalize
 normalize:dialect-order	一度見てから判断せえや｡ そんなもん 見んでも わかるわ｡	한 번 보고 나서 판단해라. 그런 것 보지 않아도 알아.	fix	normalize
 normalize:dialect-nen	客とちゃうねや	손님이 아니다	fix	normalize
 normalize:dialect-nen	お前 何してんねや？	너 뭐하고 있어?	fix	normalize
@@ -163,7 +163,7 @@ normalize:dialect-keep	残酷な運命のいたずら	잔혹한 운명의 장난
 normalize:dialect-keep	でも こうしょっちゅうじゃ たまんないよ…｡	하지만 이렇게 언제나는 견딜 수 없어….	keep	normalize
 normalize:dialect-keep	ぼうけんⅡ	모험Ⅱ	keep	normalize
 normalize:dialect-keep	ん？出たか？ 駄目	응? 나왔나? 안 된다	keep	normalize
-normalize:dialect-keep	待ちかねたぞ 伊豆守 苦しゅうない 面を上げい	기다림에 지친 이즈 마모루 괜찮다 고개를 들라	keep	normalize
+normalize:dialect-keep	待ちかねたぞ 伊豆守 苦しゅうない 面を上げい	has:애타게 기다렸어	keep	normalize
 normalize:dialect-keep	皆も喜ぶけぇ。	모두도 기뻐할 테니까.	keep	normalize
 normalize:dialect-keep	民や、だまっておくれ、もう泣いてくれるな。	백성아, 가만히 있어 줘, 이제 울지 말아 줘.	keep	normalize
 normalize:dialect-keep	声を、聞くや否や	목소리를, 듣자마자	keep	normalize

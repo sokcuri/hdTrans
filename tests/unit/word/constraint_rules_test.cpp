@@ -149,7 +149,13 @@ const dict::Snapshot* Dictionary() {
          "には\t에게는\tP211\t\t\tGN\t141\n"
          "途中で\t도중에\tE300\t\t\tGN\t142\n"
          "途中\t도중\tN110\t\t\tGN\t143\n"
-         "もみ\t전나무\tN110\t\t\tGN\t144\n"},
+         "もみ\t전나무\tN110\t\t\tGN\t144\n"
+         "とか\t(이)라든지\tP200\t\t\tGN\t145\n"
+         "とか\t녹&AO@\tM413\t\t\tGN\t146\n"
+         "て\t고\tP200\t\t\tGN\t147\n"
+         "て\t비&AO@\tM428\t\t\tGN\t148\n"
+         "か\t인가\tP200\t\t\tGN\t150\n"
+         "かす\t찌꺼기\tN110\t\t\tGN\t149\n"},
         {0, "names.tsv",
          "#! layer=names\n"
          "key\tko\tpos\tsem\tgram\tdict\tid\n"
@@ -204,7 +210,7 @@ void CheckCases(std::initializer_list<Case> cases, std::string_view before = {})
 }  // namespace
 
 HD_TEST(constraint_rules_table) {
-    HD_CHECK_EQ(word::ConstraintRules().size(), size_t{161});
+    HD_CHECK_EQ(word::ConstraintRules().size(), size_t{180});
     for (const word::ConstraintRule& r : word::ConstraintRules()) {
         HD_CHECK(!r.id.empty());
         HD_CHECK(!r.note.empty());
@@ -215,7 +221,10 @@ HD_TEST(constraint_rules_table) {
                   r.context == word::ConstraintContext::NotBeforeListed ||
                   r.context == word::ConstraintContext::BeforeListedOrAfterObject ||
                   r.context == word::ConstraintContext::PassedCountBeforeListed ||
-                  r.context == word::ConstraintContext::AfterNounBeforeListed) == !r.follows.empty());
+                  r.context == word::ConstraintContext::AfterNounBeforeListed ||
+                  r.context == word::ConstraintContext::AfterListed ||
+                  r.context == word::ConstraintContext::NotAfterListed ||
+                  r.context == word::ConstraintContext::ListingToka) == !r.follows.empty());
         for (std::string_view rest = r.follows; !rest.empty();) {
             const std::size_t bar = rest.find('|');
             HD_CHECK(bar != 0 && bar + 1 != rest.size());
@@ -558,6 +567,27 @@ HD_TEST(constraint_split_before_next_word) {
         {"途中ですっかり", "途中ですっかり", "途中で", "도중에"},
         {"ようにもみえた", "もみえた", "もみ", ""},
         {"もみじ", "もみじ", "もみ", "전나무"},
+    });
+}
+
+// とか after no object is no 溶かす, nor かす after と a noun; what one must do (ためとかなきゃ) and an e-row stem before なく
+// (つけとかなくて) are ておく.
+HD_TEST(constraint_listing_toka) {
+    CheckCases({
+        {"水にとかす", "とかす", "とか", "녹&AO@ (이)라든지"},
+        {"なかったりとかして", "とかして", "とか", "(이)라든지"},
+        {"ためとかなきゃ", "とかなきゃ", "とか", "녹&AO@ (이)라든지"},
+        {"鈴つけとかなくて", "とかなくて", "とか", "녹&AO@ (이)라든지"},
+        {"鍋のかす", "かす", "かす", "찌꺼기"},
+        {"見たりとかす", "かす", "かす", ""},
+    });
+}
+
+// てる right after a word is ている, after a が it may be 照る.
+HD_TEST(constraint_teru_after_word) {
+    CheckCases({
+        {"日がてる", "てる", "て", "비&AO@ 고"},
+        {"しってる", "てる", "て", "고"},
     });
 }
 

@@ -47,7 +47,7 @@ cx:homograph-kara:30	≪朧にしては、 喋りすぎな このセリフは �
 pattern:yue	釋迦は曾て印度より起れるが故に、佛教を亞細亞文明と稱する乎。	석가는 증이라고 인도보다 일어날 수 있기 때문에, 불교를 아세아 문명이라고 칭하는 호.	fix	builtin-pattern
 pattern:yue	北海道なるが故にである。	홋카이도 되기 때문에이다.	fix	builtin-pattern
 pattern:yue	これ故に特に和術、和算の名称が用いられ、漢算と区別しようと企てたのも、当然のことであろう。	이것이기에 특히 화술, 일본 재래 수학의 명칭이 이용되어, 한산과 구별하려고 기획했던 것도, 당연한 일일 것이다.	fix	builtin-pattern
-pattern:yue	常人以上の人間的魅力――叡智と感受性の豊富さ――によつて民衆の心を捉へ得る人物なるが故に、一段高き舞台に立ち得るのでなければならぬ。	보통 사람 이상의 인간적 매력――예지와 감수성의 풍부함――에연줄 민중의 마음을 착에 얻는 인물 되기 때문에, 일단상승 오고 무대에 설 수 있으므로 않으면 되지 않는다.	fix	builtin-pattern
+pattern:yue	常人以上の人間的魅力――叡智と感受性の豊富さ――によつて民衆の心を捉へ得る人物なるが故に、一段高き舞台に立ち得るのでなければならぬ。	has:일단 높은	fix	builtin-pattern
 pattern:yue	緑青は元來金、銀、銅の氣結でなり、辰砂は朱砂、錫、水銀の氣有るが故に産するなり。	녹청은 원래 금, 은, 동의 기결로 견딜 수 있어, 진사는 주사, 주석, 수은의 기분 있기 때문에 산출하든지.	fix	builtin-pattern
 pattern:yue	芸術家の心は老を知らぬ常若のものなるが故に、といふのが普通の解釈である。	예술가의 마음은 노를 모르는 상약의 것 되기 때문에, 토이후의 것이 보통 해석이다.	fix	builtin-pattern
 pattern:yue	私は公平無偏見なる坪内君であるが故に少しも憚からずに直言する。	나는 공평무편견 되는 츠보우치 군이기 때문에 조금도 탄으로부터 하지않고서 직언한다.	fix	builtin-pattern
@@ -67,7 +67,7 @@ pattern:yue	この季節になってくると、何故か、少し寂しい気�
 pattern:yue	ではＥＬＦは ここに挙がっている者を 事故死でいいな？	그럼 ELF는 여기에 오르고 있는 사람을 사고사면 돼?	keep	builtin-pattern
 pattern:yue	何故そっとしておいてくれない！	왜 가만히 놔두어 주지 않아!	keep	builtin-pattern
 pattern:yue	礼号作戦…私が旗艦を務めた…何故…鮮明に覚えている…なんで？	레호 작전…내가 기함을 맡았다…왜…선명히 기억하고 있다…왜?	keep	builtin-pattern
-pattern:yue	彼が故郷の為に死ぬことがないよう 彼に厳命して下さいませんでしょうか、	그가 고향을 위해 죽는 것이 없게 그에게 엄명해 주십시오 입니까,	keep	builtin-pattern
+pattern:yue	彼が故郷の為に死ぬことがないよう 彼に厳命して下さいませんでしょうか、	has:엄명해 주시지 않겠습니까	keep	builtin-pattern
 pattern:yue	糞野郎、ここは私の家よ 何故、戻らないといけないのよ	개새끼, 여기는 내 집이야 왜, 돌아가야 해	keep	builtin-pattern
 pattern:yue	……や、奴だ……何故奴が……？	……녀, 녀석이다……왜 녀석이……?	keep	builtin-pattern
 pattern:yue	何故皆でナベを囲む？	왜 모두가 냄비를 둘러싸?	keep	builtin-pattern

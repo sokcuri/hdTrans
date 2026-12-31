@@ -44,7 +44,7 @@ segment:datte-space	そのとおりだ で こっちの彼女は あんたの上
 segment:datte-space	松吉でおまんな。 そうだ。 確か そいつなら なかなか達者な指使いするやつだって 聞いてます。	마츠요시로 만인. 그래. 분명 그 녀석이라면 꽤 능숙한 손가락 써 하는 녀석이라고 듣고 있습니다.	fix	segment
 segment:datte-space	ルイスはとても元気で いい子にしてたって 言っておくわ	루이스는 무척 건강하고 좋은 아이로 하고 있었다고 해	fix	segment
 segment:datte-space	自分だけで悩んでたって 解決しませんよ｡	자신만으로 고민하고 있었다고 해결하지 않아요.	fix	segment
-segment:datte-space	確かに｡ 範子の いびつな正義が あそこから さらに ｴｽｶﾚｰﾄしてたって 考えたら 悪夢どころじゃない 怖さだよね｡	확실히. 노리코의 찌그러진 정의가 저기에서 더욱 에스컬레이트하고 있었다고 생각하면 악몽어디 가 아닌 무서움이지.	fix	segment
+segment:datte-space	確かに｡ 範子の いびつな正義が あそこから さらに ｴｽｶﾚｰﾄしてたって 考えたら 悪夢どころじゃない 怖さだよね｡	has:악몽 정도가 아닌	fix	segment
 segment:datte-space	都が 俺の親父が来てたって 言うんだけど 見た？	도가 내 아버지가 오고 있었다고 하는데 봤어?	fix	segment
 segment:datte-space	でも いろいろあって強くなるんだって 本人も分かったみたいです。	하지만 여러 가지 있어 강해진다고 본인도 안 것 같습니다.	fix	segment
 segment:datte-space	私たちが 何回インタビューを受けたら どうだって 言うんだ?	우리가 몇 번 인터뷰를 받으면 어때라고 말하는 거야?	fix	segment
@@ -149,7 +149,7 @@ cx:datte-quote:20	そんなこと聞かれたって 答えは １つしかない
 cx:datte-quote:20	[TEL] あんなこと いくらやったって答えは同じだ。	[TEL] 그런 일 아무리 해도 대답은 같다.	fix	rewrites
 cx:datte-quote:20	誰に何を聞いたって 答えは同じですよ？	누구에게 무엇을 들어도 대답은 같아요?	fix	rewrites
 cx:datte-quote:20	話し合ったって 答えは同じよ。	서로 이야기해도 대답은 같아.	fix	rewrites
-cx:datte-quote:20	あいつの了解 得なくたって 答えは わかってたし	저 녀석의 이해 유리한 이라고 해도 대답은 알고 있었고	fix	rewrites
+cx:datte-quote:20	あいつの了解 得なくたって 答えは わかってたし	has:얻지 않아도	fix	rewrites
 cx:datte-quote:20	何べん来たって答えは同じだ｡ ここいらは養蚕業で成り立ってんだ｡	몇 번 와도 대답은 같다. 이 근처는 양잠으로 성립되어 있는 거야.	fix	rewrites
 cx:datte-quote:20	逆に 考え方を知らなければ １年たったって答えは出せないぞ｡	반대로 생각을 모르면 1년 지나도 대답은 낼 수 없어.	fix	rewrites
 cx:datte-quote:20	殴ったって答えは同じだ。	때려도 대답은 같다.	fix	rewrites

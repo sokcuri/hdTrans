@@ -20,12 +20,12 @@ conjugation:te-haru	そうそう… 役者さんがいてはるイメージが�
 conjugation:te-haru	(丸山)はあ はいあ いてはります	(마루야마) 하아 네아 계십니다	fix	conjugation
 conjugation:te-haru	ここにいてはいけない	여기에 있어선 안 된다	keep	conjugation
 conjugation:te-haru	半分の生徒は町の学校まではるばる自転車で	반의 학생은 마을의 학교까지 멀리 자전거로	keep	conjugation
-conjugation:te-haru	それにしてはるかに大きい	그에 비해서 게 크다	keep	conjugation
+conjugation:te-haru	それにしてはるかに大きい	has:훨씬 크다	keep	conjugation
 conjugation:te-haru	けど あいつに釣り合う 男になるまではって…	하지만 저 녀석에게 어울리는 남자가 될 때까지 붙여…	keep	conjugation
 conjugation:te-haru	持っていらっしゃる	가지고 계신다	keep	conjugation
 conjugation:te-haru	春	봄	keep	conjugation
 conjugation:te-haru	言ってはいけない	말해선 안 된다	keep	conjugation
-conjugation:te-haru	待ってはるかに遠い	대는 훨씬 멀다	keep	conjugation
+conjugation:te-haru	待ってはるかに遠い	기다려 훨씬 멀다	keep	conjugation
 conjugation:te-haru	・(チャイム)・誰か来はった	·(차임) ·누군가 오셨다	fix	conjugation
 conjugation:te-haru	お客さん！何しはりますの｡	손님! 무엇 하셔요.	fix	conjugation
 conjugation:te-haru	間違えて捨てはったかもしれないですね	잘못해 버리셨을지도 모르네요	fix	conjugation
@@ -41,5 +41,5 @@ conjugation:te-haru	見はしない	보지는 않는다	keep	conjugation
 conjugation:te-haru	勉強しはしない	공부하지는 않는다	keep	conjugation
 dict:spoken-words:25	見はりを立てる	파수를 세운다	fix	lookup
 conjugation:te-haru	見はってろ	보고 붙여라	keep	conjugation
-conjugation:te-haru	書いてはるかに	책이라고 아득하게	keep	conjugation
+conjugation:te-haru	書いてはるかに	써 아득하게	keep	conjugation
 conjugation:te-haru	マッハ30を はるかに超える	마하 30을 아득하게 넘는다	keep	conjugation

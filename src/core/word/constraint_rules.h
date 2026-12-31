@@ -125,8 +125,13 @@ enum class ConstraintContext : uint8_t {
                             // (7体の中鬼: の and the noun 中鬼, not の中; 8体の中一つ stays)
     NameAfterNumeral,   // right after a numeral, with every reading of the word from the name layer and a
                         // counter (Ct) that the word starts with (1日村: the counter 日 and 村, not the name 日村)
-    TeruAfterStem,      // る follows, and in its token the word is right after the continuative of a verb (Worker::TeStemBefore:
-                        // 撃たれ|てる; not 日が|てる, nor 過疎っ|てる, whose verb the dictionary may lack)
+    NotAfterListed,     // none of the rule's follows is the character before the word, past spaces and token ends (しっ|てる,
+                        // not 日が|てる; なかったり|とかして, not 水に|とかして); a first follow ^ stands for a place with no
+                        // stem of a verb in kana before it (NoStemBefore)
+    AfterListed,        // one of the rule's follows ends the text right before the word in its token (ですと|かそういった)
+    ListingToka,        // NotAfterListed, and no negative of ておく said とか: one of what one must do (class
+                        // contraction.te-oku-must: ため|とかなきゃ), or a な after a kana of the え row, the stem of a
+                        // verb (鈴つけ|とかなくて)
     CounterCutsWord,    // right after a numeral, a kanji word that starts with a counter (Ct) and is none itself, whose
                         // kana-free rest after the counter starts a dictionary word that runs past its end
                         // (2500人相手: the counter 人 and 相手, not 人相 and 手)
@@ -217,7 +222,8 @@ struct ConstraintRule {
     ConstraintReject reject;
     std::string_view note;    // the rule in Korean
     std::string_view target;  // ConstraintReject::OtherTargets and Target only
-    std::string_view follows = {};  // the contexts that end in BeforeListed, and BeforeListedOrAfterObject, only
+    // The contexts that end in BeforeListed or AfterListed, BeforeListedOrAfterObject and ListingToka only.
+    std::string_view follows = {};
 };
 
 // Whether after starts with a member of segment.function-word, which any ending may stand before.

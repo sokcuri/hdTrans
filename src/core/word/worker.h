@@ -46,6 +46,7 @@ inline constexpr std::size_t kKatakanaRunMax = 24;
 
 // The segmentation lattice (segcost.cpp).
 struct SegEdge;
+struct SegPiece;
 struct SegRunMemo;
 struct SegTokenPaths;
 struct SegWindow;
@@ -110,7 +111,7 @@ public:
     CopyChains copyChains;
     int insertedLength = 0;
     int candidateRetryCount = 0;
-    // While set, a verb takes only an ending shorter than this one, which left text that no
+    // While set, a verb or adjective takes only an ending shorter than this one, which left text that no
     // word reads; a validity rule does not reject the shorter ending for the text that the
     // longer one would have taken (と before これ after とこ).
     std::string_view longerEnding;
@@ -293,10 +294,38 @@ private:
     // afterMyriad: the text before source ends with 万 or 億.
     Record* ProbeNumericPrefix(int token, std::string_view source, bool afterMyriad = false);
     void BuildSurfaceTransform(int token, std::string_view surface);
+    // BuildSurfaceTransform without the lattice: the word search, and once more with the shorter endings of verbs
+    // (whether that reading was kept).
+    bool SearchSurface(int token, std::string_view surface);
+    // The words the lattice read where the search left a piece of a word over (ReadLeftOvers): the span in the token's
+    // text, the kinds of word it may be, each the second character of a part code (none for an honorific prefix), and
+    // the length of its row, 0 for any. While planned_ holds words the search of plannedText_ takes each at its place.
+    struct PlannedWord {
+        int start = 0, end = 0;
+        std::string kinds;
+        int key = 0;
+    };
+    std::vector<PlannedWord> planned_;
+    std::string_view plannedText_;
+    const PlannedWord* PlannedAt(std::string_view full, int cursor) const;
+    Item* PlannedItem(std::string_view full, int cursor, int token, Record* records, const PlannedWord& word);
+    void ReadLeftOvers(int token, std::string_view surface, Item* mark, bool shortened);
+    int ReadPieces(int token, std::string_view surface, const Item* mark, std::vector<SegPiece>& out) const;
+    void PlanWords(int token, std::string_view s, const std::vector<SegPiece>& pieces, std::size_t first, std::size_t last);
+    // The items of the current token, which follow mark in the chain, taken out of it and put back.
+    struct TokenItems {
+        Item* head = nullptr;
+        Item* tail = nullptr;
+    };
+    TokenItems TakeItems(Item* mark);
+    void PutItems(Item* mark, const TokenItems& items);
     // The segmentation lattice (segcost.cpp). SegReport reads token again as one best path: with
     // settings.splitWhy it adds the token's split note.
     void SegReport(int token, std::string_view surface, const Item* mark);
-    void SegEdgesAt(std::string_view s, int p, int token, bool detail, std::vector<SegEdge>& out);
+    void SegEdgesAt(std::string_view s, int p, int token, bool detail, std::vector<SegEdge>& out, bool endings = false);
+    bool WordHolds(std::string_view s, int p, int token, int start, int end);
+    Record* RowRecord(const dict::Candidate& c);
+    void ShorterEnds(std::string_view s, int p, int token, Record* record, const Item& longest, std::vector<int>& out);
     bool SegTokenLattice(int token, std::string_view surface, const Item* mark, SegTokenPaths& out);
     // The end and the kana counts of the katakana run SegEdgesAt reads last.
     std::shared_ptr<SegRunMemo> segRun_;
@@ -450,9 +479,6 @@ private:
     // Whether lead ends in a noun: the ん of a nominalizer, or a word with a kanji or katakana that ends
     // there and has a noun sense or is not in the dictionary (ConstraintContext::AfterNounBeforeListed).
     bool AfterNoun(std::string_view lead);
-    // Whether head ends in the continuative of a verb that a contracted てる follows (撃たれ, 見; not 日が, 過疎っ)
-    // (ConstraintContext::TeruAfterStem).
-    bool TeStemBefore(std::string_view head);
     // Whether the hiragana noun source at the start of query, after head, is a particle and the start
     // of a longer word (ConstraintContext::ParticleSplit).
     bool ParticleSplit(std::string_view head, std::string_view source, std::string_view query,

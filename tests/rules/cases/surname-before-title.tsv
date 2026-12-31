@@ -19,4 +19,4 @@ segment:surname-title	関根大臣	세키네 대신	keep	segment
 segment:surname-title	金大中	김대중	keep	segment
 segment:surname-title	東大将	도쿄대장	keep	segment
 segment:surname-title	南部長	남부장	keep	segment
-segment:surname-title	津地検	lacks:츠 지	keep	segment
+segment:surname-title	津地検	has:지검	keep	segment

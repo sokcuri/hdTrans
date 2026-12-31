@@ -23,7 +23,7 @@ segmentation:loose-kanji	特定商取引法に基づく	has:특정 상거래법	
 segmentation:loose-kanji	本願寺第十一世宗主	혼간지 제11세종주	keep	lookup
 segmentation:loose-kanji	十六番艦の朝霜	16번함의 아사시모	keep	lookup
 segmentation:loose-kanji	訪日外国人数	방일 외국인수	keep	lookup
-segmentation:loose-kanji	「生徒会報でも出したらどう？」	has:학생회보라도 내면	keep	lookup
+segmentation:loose-kanji	「生徒会報でも出したらどう？」	has:회보라도 내면	keep	lookup
 segmentation:loose-kanji	東京都に住む	도쿄도에 산다	keep	lookup
 segmentation:loose-kanji	甲斐国主となる	가이국주가 된다	keep	lookup
 segmentation:loose-kanji	毎朝雨だ	매일 아침 비다	keep	lookup

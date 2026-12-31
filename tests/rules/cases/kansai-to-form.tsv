@@ -34,7 +34,7 @@ conjugation:to-form	身動きとれない	꼼짝 취할 수 없다	keep	conjugat
 conjugation:to-form	さっきとった	조금 전 취했다	keep	conjugation
 conjugation:to-form	手紙を受けとった	편지를 받았다	keep	conjugation
 conjugation:to-form	うっとり見つめる。	넋을 잃고 바라본다.	keep	conjugation
-conjugation:to-form	後輩二人組が、つぐみにじっとりとした視線を注いでいる。	후배 두 사람조가, 다물어 무지개새로 한 시선을 쏟고 있다.	keep	conjugation
+conjugation:to-form	後輩二人組が、つぐみにじっとりとした視線を注いでいる。	has:축축한 시선을 쏟고	keep	conjugation
 conjugation:to-form	サンドウィッチマン 確かにすごいウケとりました	샌드위치맨 확실히 대단한 인기 잡았습니다	keep	conjugation
 normalize:contracted-toru	錦玉。　気に入ってくれとったよな。	금옥. 마음에 들어 주고 있었지.	fix	normalize
 normalize:contracted-toru	知らんです。妻は妻の考えで動いてくれとるんです。	모릅니다. 아내는 아내의 생각으로 움직여 주고 있습니다.	fix	normalize

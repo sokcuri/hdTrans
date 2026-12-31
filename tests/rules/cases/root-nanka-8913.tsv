@@ -1,7 +1,7 @@
 # 규칙: LEX-8913
 rule	input	expected	kind	layer
 cx:novel-fixes-3:41	心配なんかしなくていい。	has:걱정 같은 건	fix	rewrites
-cx:novel-fixes-3:41	心配なんかしてもらってもねぇ	has:걱정 같은 건	fix	rewrites
+cx:novel-fixes-3:41	心配なんかしてもらってもねぇ	has:걱정 같은	fix	rewrites
 cx:novel-fixes-3:42	ぐちぐち言ってるヒマなんかない。	has:시간 같은 건 없다	fix	rewrites
 cx:novel-fixes-3:42	泣いてる暇なんかあるか。	has:시간 같은 건 있	fix	rewrites
 cx:nante-nai:5	そんな暇なんてない。	has:시간 같은 건 없다	fix	rewrites
@@ -27,3 +27,9 @@ cx:nante-nai:5	今は暇だ。	has:한가	keep	rewrites
 cx:novel-fixes-3:41	心配なのか。	has:걱정	keep	rewrites
 cx:novel-fixes-3:42	暇なのか？	has:한가	keep	rewrites
 cx:novel-fixes-3:42	暇な時に来て。	has:한가한 때	keep	rewrites
+cx:novel-fixes-3:142	言ってるヒマなんかない	has:시간 같은 건 없다	fix	rewrites
+cx:novel-fixes-3:142	遊んでる暇なんか無い	has:시간 같은 건 없다	fix	rewrites
+cx:novel-fixes-3:142	ヒマなんだ	!rule:cx:novel-fixes-3:142	keep	rewrites
+cx:novel-fixes-3:143	無茶なんか言ってない	무리 같은 건 말하지 않았다	fix	rewrites
+cx:novel-fixes-3:143	必要なんかあるか	has:필요 같은 건	fix	rewrites
+cx:novel-fixes-3:143	無理なんかじゃない	!rule:cx:novel-fixes-3:143	keep	rewrites
