@@ -298,6 +298,23 @@
 書くっすよ	쓸게요	end	prio=-1
 書いたっすよ	썼어요	end	prio=-1
 書かないっす	쓰지 않아요	end	prio=-1
+// んす at the end of a sentence after ない (知らないんすか), after んじゃない and after an adjective slurred to え (すげえんすよ): the
+// casual forms leave these to the ending rows.
+高いんすか	높나요	end	prio=-1
+高いんすよ	높아요	end	prio=-1
+高いんすよね	높죠	end	prio=-1
+高いんすけど	높은데요	end	prio=-1
+書いてるんじゃないんすか	쓰고 있는 거 아닌가요	end	prio=-1
+書いたんじゃないんすか	쓴 거 아닌가요	end	prio=-1
+高いんじゃないんすか	높은 거 아닌가요	end	prio=-1
+学生なんじゃないんすか	학생인 거 아닌가요	end	prio=-1
+静かなんじゃないんすか	조용한 거 아닌가요	end	prio=-1
+高いんすかね	높을까요	end	prio=-1
+高いんすから	높으니까요	end	prio=-1
+高いんすね	높네요	end	prio=-1
+高いんすわ	높아요	end	prio=-1
+高いんすけどね	높은데요	end	prio=-1
+高いんすもん	높은걸요	end	prio=-1
 書かないんすよ	쓰지 않아요	end	prio=-1
 書かないんすか	쓰지 않나요	end	prio=-1
 書けないんすよ	쓸 수 없어요	end	prio=-1

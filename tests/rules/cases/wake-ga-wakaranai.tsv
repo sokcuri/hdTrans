@@ -22,3 +22,8 @@ dict:wake-ga-wakaranai:7	訳のわからない裸踊りが再開される。	has
 dict:wake-ga-wakaranai:7	ビッチはどういう訳か俺の手を掴む。	has:왠지	keep	defaults
 dict:wake-ga-wakaranai:7	僕が使えたのには訳がある。	has:사정이 있다	keep	defaults
 dict:wake-ga-wakaranai:1	言い訳がわからない。	lacks:영문	keep	defaults
+dict:wake-ga-wakaranai:59	わけわかんないこと言うな	영문을 모르는 말 하지 마	fix	defaults
+dict:wake-ga-wakaranai:57	訳が分かんないことになってます	영문을 모르게 되어 있습니다	fix	defaults
+dict:wake-ga-wakaranai:63	わけのわかんないやつだ	알 수 없는 녀석이다	fix	defaults
+dict:wake-ga-wakaranai:60	わけがわかんねえよ	has:영문을 몰라	fix	defaults
+dict:wake-ga-wakaranai:58	訳も分かんなかった	has:영문도 몰랐다	fix	defaults

@@ -1,0 +1,118 @@
+# 규칙: LEX-8700, LEX-8701, LEX-8703, LEX-5076
+rule	input	expected	kind	layer
+lookup:kana-spelling	指がかじかんで動かない	손가락이 얼어 움직이지 않는다	fix	lookup
+lookup:kana-spelling	大根のきんぴらを作る	무의 긴피라를 만든다	fix	lookup
+lookup:kana-spelling	すりおろしたにんにくを入れる	간 마늘을 넣는다	fix	lookup
+lookup:kana-spelling	しんなりするまで炒める	숨이 죽을 때까지 볶는다	fix	lookup
+lookup:kana-spelling	腹ごしらえをしよう	배 채우기를 하자	fix	lookup
+lookup:kana-spelling	追いだきボタンを押す	has:목욕물 재가열	fix	lookup
+lookup:kana-spelling	ひと役買っている	한몫하고 있다	fix	lookup
+lookup:kana-spelling	ぼう然と立っていた	멍하니 서 있었다	fix	lookup
+lookup:kana-spelling	ぼう然としていた	멍해져 있었다	fix	lookup
+lookup:kana-spelling	素顔がかいま見える	맨얼굴이 엿보인다	fix	lookup
+lookup:kana-spelling	いいこと おもいついた！	has:생각해 냈다	fix	lookup
+lookup:kana-spelling	はたから見れば仲がいい	옆에서 보면 사이가 좋다	fix	lookup
+lookup:kana-spelling	かっこつけてるだけだ	폼 잡고 있을 뿐이다	fix	lookup
+lookup:kana-spelling	自分のかっこつけのせいで	has:허세 탓	fix	lookup
+lookup:kana-spelling	かっこわるいぞ	has:보기 안 좋	fix	lookup
+lookup:kana-spelling	わかめと豆腐	미역과 두부	fix	lookup
+lookup:kana-spelling	豚のしょうが焼き	돼지의 생강 구이	fix	lookup
+lookup:kana-spelling	かぐや姫が立ち上がる	has:가구야 공주가	fix	lookup
+lookup:kana-spelling	ひと思いに殺せ	단숨에 죽여라	fix	lookup
+lookup:kana-spelling	賛否がきっ抗する中	찬반이 팽팽히 맞서는 중	fix	lookup
+lookup:kana-spelling	みんななかよくしようね	has:사이좋게 지내	fix	lookup
+lookup:kana-spelling	なかよくなった	사이가 좋아졌다	fix	lookup
+lookup:kana-spelling	ひとくくりにするな	한데 묶지 마	fix	lookup
+lookup:kana-spelling	つぎこそは勝つ	이번에야말로 이긴다	fix	lookup
+lookup:kana-spelling	ざんげします	참회합니다	fix	lookup
+lookup:kana-spelling	大統領にそんたくしたのではないか	has:눈치를 본	fix	lookup
+lookup:kana-spelling	議員へのそんたくがあったのか	의원에 대한 눈치 보기가 있던 건가	fix	lookup
+lookup:kana-spelling	忖度なしの評価	눈치 보기 없는 평가	fix	lookup
+lookup:kana-spelling	鳥のしわざだ	새의 소행이다	fix	lookup
+lookup:kana-spelling	おひるねしたら	낮잠 자면	fix	lookup
+lookup:kana-spelling	りょうてを のばして	양손을 펴	fix	lookup
+lookup:kana-spelling	りょうほう おいしい	양쪽 모두 맛있다	fix	lookup
+lookup:kana-spelling	じいじが来た	할아버지가 왔다	fix	lookup
+lookup:kana-spelling	上様はいずこへ	주군은 어디에	fix	lookup
+lookup:kana-spelling	えんちょうせんに突入	연장전에 돌입	fix	lookup
+lookup:kana-spelling	しじみの味噌汁	has:재첩	fix	lookup
+lookup:kana-spelling	かんきつの香り	감귤의 향기	fix	lookup
+lookup:kana-spelling	さといもの煮物	has:토란	fix	lookup
+lookup:kana-spelling	いさかいが絶えない	has:언쟁이	fix	lookup
+lookup:kana-spelling	わがはいは猫である	나는 고양이이다	fix	lookup
+lookup:kana-spelling	えいきょうを受ける	영향을 받는다	fix	lookup
+lookup:kana-spelling	おかん、ただいま	엄마, 다녀왔어	fix	lookup
+lookup:kana-spelling	うちのおかんがうるさい	우리 엄마가 시끄럽다	fix	lookup
+lookup:kana-spelling	おとんが帰ってきた	아빠가 돌아왔다	fix	lookup
+spelling:slurred	どんぐらい入れましたか？	어느 정도 넣었습니까?	fix	lookup
+spelling:slurred	こんぐらいの大きさ	이 정도의 크기	fix	lookup
+spelling:slurred	そんくらい許せよ	has:그 정도	fix	lookup
+spelling:slurred	これはどんくらい？	이것은 어느 정도?	fix	lookup
+lookup:kana-spelling-sensed	対策ですとか費用ですとか	대책이라든지 비용이라든지	fix	lookup
+lookup:kana-spelling-sensed	そんなんじゃないよ	그런 것이 아니야	fix	lookup
+lookup:kana-spelling-sensed	電車から降りそびれた	전철에서 내릴 기회를 놓쳤다	fix	lookup
+lookup:kana-spelling-sensed	ひと口大に切る	한입 크기로 자른다	fix	lookup
+lookup:kana-spelling-sensed	くだらんことを言うな	시시한 것을 말하지 마	fix	lookup
+lookup:kana-spelling-sensed	しんちょうに運ぶ	신중하게 옮긴다	fix	lookup
+lookup:kana-spelling-sensed	わかめの味噌汁	has:미역	fix	lookup
+lookup:kana-spelling-sensed	わかめに見える	젊어 보인다	fix	lookup
+lookup:kana-spelling-sensed	めっぽう強い	유난히 강하다	fix	lookup
+lookup:kana-spelling-sensed	友達と連れだって部室に戻る	친구와 함께 동아리방으로 돌아간다	fix	lookup
+lookup:kana-spelling-sensed	なかよくない	사이좋지 않다	fix	lookup
+lookup:kana-spelling-sensed	みんななかよくね	모두 사이좋게	fix	lookup
+lookup:kana-spelling-sensed	そんななかよく眠れたな	그런 중에 잘 잘 수 있었군	fix	lookup
+lookup:kana-spelling-sensed	空元気なのが丸わかりだった	허세인 것이 훤히 보였다	fix	lookup
+lookup:kana-spelling-sensed	丸わかりだ	훤히 보인다	fix	lookup
+lookup:kana-spelling-sensed	イカした帽子だな	멋진 모자네	fix	lookup
+lookup:kana-spelling-sensed	指でイカした後	손가락으로 가게 한 후	fix	lookup
+lookup:kana-spelling-sensed	スパイをあぶり出す	스파이를 색출한다	fix	lookup
+lookup:kana-spelling-sensed	厳しい現実をあぶり出した	어려운 현실을 드러냈다	fix	lookup
+lookup:kana-spelling-sensed	どういうような人ですか	어떤 사람입니까	fix	lookup
+lookup:kana-spelling-sensed	どういうように見えますか	어떻게 보입니까	fix	lookup
+lookup:tsukuru	祖父が造った家	조부가 만든 집	fix	lookup
+lookup:tsukuru	この橋は誰が造ったのか	이 다리는 누가 만든 건가	fix	lookup
+lookup:kana-spelling	悪寒が走る	오한이 퍼진다	keep	lookup
+lookup:kana-spelling	おかんじになります	느끼십니다	keep	lookup
+lookup:kana-spelling	知っておかんとな	알아 두어야지	keep	lookup
+lookup:kana-spelling	誰の仕業だ	누구의 소행이다	keep	lookup
+lookup:kana-spelling	おじさんたくさん	아저씨 많이	keep	lookup
+lookup:kana-spelling	面白うないさかい	lacks:언쟁	keep	lookup
+lookup:kana-spelling	きたちょうせんは	북한은	keep	lookup
+lookup:kana-spelling	ようちゅうが	유충이	keep	lookup
+lookup:kana-spelling	しんこんだけど	신혼이지만	keep	lookup
+lookup:kana-spelling	いつもどおりでよかった	평소처럼이라서 다행이다	keep	lookup
+lookup:kana-spelling	あのひと思いに答える	그 사람 생각에 답한다	keep	lookup
+lookup:kana-spelling	ひと口大好き	한 입 너무 좋아	keep	lookup
+lookup:kana-spelling	おいしいでしょうが	맛있겠지만	keep	lookup
+lookup:kana-spelling	雨がよそうだ	비가 좋은 것 같다	keep	lookup
+lookup:kana-spelling	のどあめをなめる	목사탕을 핥는다	keep	lookup
+lookup:kana-spelling	はちまきを巻く	머리띠를 감는다	keep	lookup
+lookup:kana-spelling	かわいそうだ	불쌍하다	keep	lookup
+lookup:kana-spelling	それこそぼろぼろになった	그야말로 너덜너덜하게 되었다	keep	lookup
+lookup:kana-spelling	かっこよくつけた	멋있게 붙였다	keep	lookup
+spelling:slurred	かつどんぐらい食べた	돈까스 덮밥 정도 먹었다	keep	lookup
+spelling:slurred	うどんぐらいしかない	우동 정도밖에 없다	keep	lookup
+spelling:slurred	座ってるよ。そんだけだ	앉아 있어. 그것뿐이다	keep	lookup
+lookup:kana-spelling-sensed	これですとかなり安い	이것이라면 꽤 싸다	keep	lookup
+lookup:kana-spelling-sensed	これですとかならず負ける	이것이라면 반드시 진다	keep	lookup
+lookup:kana-spelling-sensed	しんちょうに関して	신장에 관해서	keep	lookup
+lookup:kana-spelling-sensed	しんちょうにあわせて	신장에 맞추어	keep	lookup
+lookup:kana-spelling-sensed	ぼくのしんちょうにあった服	has:신장에	keep	lookup
+lookup:kana-spelling-sensed	わかめの男	젊은 남자	keep	lookup
+lookup:kana-spelling-sensed	めっぽうな話だ	터무니없는 이야기다	keep	lookup
+lookup:kana-spelling-sensed	めっぽうだ	터무니없다	keep	lookup
+lookup:kana-spelling-sensed	連れだって人間だ	일행도 인간이다	keep	lookup
+lookup:kana-spelling-sensed	お忙しいなかよくお越しくださいました	바쁜 가운데 잘 와 주셨습니다	keep	lookup
+lookup:kana-spelling-sensed	なかなかよくできた	좀처럼 잘 되었다	keep	lookup
+lookup:kana-spelling-sensed	あぶり出しで遊ぶ	은현지로 논다	keep	lookup
+lookup:kana-spelling-sensed	丸暗記した	통째로 암기했다	keep	lookup
+lookup:kana-spelling-sensed	もうこんなくだらない話	이제 이런 시시한 이야기	keep	lookup
+lookup:tsukuru	兵士を造る	병사를 양성한다	keep	lookup
+lookup:tsukuru	人材を造る	인재를 양성한다	keep	lookup
+lookup:tsukuru	酒を造る	술을 빚는다	keep	lookup
+lookup:tsukuru	祇園造です	기온조입니다	keep	lookup
+pack:verb-object-senses:18	通報者の気持ちを忖度する	신고자의 마음을 헤아린다	fix	packs
+pack:verb-object-senses:18	社長の意向をそんたくした	사장의 의향을 헤아렸다	fix	packs
+pack:verb-object-senses:19	議員に忖度する	의원에게 눈치를 본다	fix	packs
+pack:verb-object-senses:19	議員にそんたくする組織風土	의원에게 눈치를 보는 조직 풍토	keep	packs
+lookup:kana-spelling	そばともつ煮を食べた。	메밀국수와 곱창 조림을 먹었다.	keep	lookup

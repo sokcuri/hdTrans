@@ -25,3 +25,6 @@ cx:de-scene:30	「あの車は車で高いだろ……」	lacks:차에서	keep	r
 cx:de-scene:30	「迂回しながら島の北側へ向かう。合流予定時間の３０分前にヘリで出るぞ」	has:헬기로 나오	keep	rewrites
 cx:de-scene:30	車で帰宅する者の中には、とんでもない車でやってきた連中もいた。	lacks:차에서	keep	rewrites
 cx:de-scene:30	「半分の生徒は町の学校まではるばる自転車で登校してるんだってさ。」	has:자전거로 등교	keep	rewrites
+cx:de-scene:30	自転車でさっそうと現れた。	자전거로 씩씩하게 나타났다.	fix	rewrites
+cx:de-scene:30	ヘリで登場した	헬기로 등장했다	fix	rewrites
+cx:de-scene:30	駅前で現れた	역 앞에서 나타났다	keep	rewrites
