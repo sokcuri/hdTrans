@@ -968,3 +968,8 @@ cx:noun-tsuke-nai:10	片付けられなかった。	정리할 수 없었다.	kee
 cx:noun-tsuke-nai:5	受け付けられない。	받아들일 수 없다.	keep	rewrites
 cx:noun-tsuke-nai:5	日付けない。	날짜 없다.	keep	rewrites
 cx:noun-tsuke-nai:5	気を付けようがない。	조심할 방법이 없다.	keep	rewrites
+dict:LEX-8617	何気ない優しさや、芯の強さなどに触れていく事で、惹かれて行く。	has:강함 등에 접해	fix	lookup
+dict:LEX-8617	先生の優しさにも触れておきたい。	has:다정함에도 접해	fix	lookup
+dict:LEX-8617	自然の美しさなどに触れる旅。	has:아름다움 등에 접하는	fix	lookup
+dict:LEX-8617	空気に触れる。	공기에 닿는다.	keep	lookup
+dict:LEX-8617	川の水などに触れないように。	has:닿지	keep	lookup
