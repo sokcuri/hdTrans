@@ -38,3 +38,6 @@ dict:crit-function-words:2	どんなんなの？	has:어떤	keep	lookup
 dict:crit-function-words:32	そんな何年も前の話だ。	has:그런 몇 년	keep	lookup
 dict:crit-function-words:32	そんな難問は解けない。	has:그런 난문	keep	lookup
 dict:w:48806	箱みたいなんとかある？	has:같은 것이라든지	fix	lookup
+cx:web-fixes-j:241	まだ半年くらいなんで。	아직 반년 정도이니까.	fix	rewrites
+cx:web-fixes-j:241	量はこんぐらいなんで。	양은 이 정도이니까.	fix	rewrites
+cx:web-fixes-j:241	これくらい なんで食べないの？	has:왜 먹지	keep	rewrites
