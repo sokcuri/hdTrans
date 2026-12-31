@@ -133,3 +133,12 @@ cx:yo-promise:20	「我々は政党を作る」と言った。	「우리는 정�
 cx:yo-promise:20	「我々が守る」	「우리가 지킬게」	keep	rewrites
 cx:yo-promise:20	「自分が職人たちを引っ張る」と言った。	has:끌어들인다」라고	fix	rewrites
 cx:yo-promise:20	「自分がやる」	「자신이 할게」	keep	rewrites
+cx:yo-promise:10	彼が塗り直すよ。	그가 다시 발라.	fix	rewrites
+cx:yo-promise:10	母が炊き直すよ。	어머니가 다시 밥해.	fix	rewrites
+cx:yo-promise:10	彼も温め直すよ。	그도 다시 데워.	fix	rewrites
+cx:yo-promise:10	彼が強く打ちつけるよ。	lacks:붙일게	fix	rewrites
+cx:yo-promise:10	彼なら運び直すよ。	lacks:옮길게	fix	rewrites
+cx:yo-promise:10	私が温め直すよ。	내가 다시 데울게.	keep	rewrites
+cx:yo-promise:10	これは塗り直すよ。	이것은 다시 바를게.	keep	rewrites
+cx:yo-promise:10	彼が残り、俺が手伝うよ。	has:내가 도울게.	keep	rewrites
+cx:yo-promise:10	彼が作った料理を温め直すよ。	그가 만든 요리를 다시 데울게.	keep	rewrites
