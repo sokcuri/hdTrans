@@ -89,3 +89,13 @@ cx:yo-asked:50	相手は太郎さんよ？	상대는 타로 씨인데?	keep	rewr
 cx:yo-asked:50	だって太郎よ？	그치만 타로인데?	keep	rewrites
 cx:yo-asked:50	それで三人よ？	그래서 세 명인데?	keep	rewrites
 cx:yo-asked:50	それで東京よ？	그래서 도쿄인데?	keep	rewrites
+cx:yo-asked:33	社長だそうですよ？	사장이라고 하는데요?	fix	rewrites
+cx:yo-asked:33	結婚するそうですよ？	결혼한다고 하는데요?	fix	rewrites
+cx:yo-asked:33	もう行ったそうだよ？	has:갔다고 하는데?	fix	rewrites
+cx:yo-asked:33	働きすぎだよ？	지나치게 일하는데?	fix	rewrites
+cx:yo-asked:33	社長だそうですよ。	사장이라고 해요.	keep	rewrites
+cx:yo-asked:34	高すぎですよ？	너무 높은데요?	fix	rewrites
+cx:yo-asked:34	遅すぎだよ？	너무 늦은데?	fix	rewrites
+cx:yo-asked:34	静かすぎだよ？	너무 조용한데?	fix	rewrites
+cx:yo-asked:34	高すぎですよ。	너무 높아요.	keep	rewrites
+cx:yo-asked:35	寝すぎだよ？	너무 자는데?	keep	rewrites
