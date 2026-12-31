@@ -343,6 +343,11 @@ HD_TEST(constructions_compiled_table_is_the_parsed_one) {
         features += parsed.atoms[i].feature != nullptr ? 1 : 0;
     }
     HD_CHECK(sets > 0 && features > 0);
+    // So do the members of a node that the bytes leave out.
+    HD_REQUIRE(read.nodes.size() == parsed.nodes.size());
+    HD_CHECK(std::ranges::equal(read.nodes, parsed.nodes, [](const internal::CxNode& a, const internal::CxNode& b) {
+        return a.kind == b.kind && a.atom == b.atom && a.count == b.count && a.end == b.end && a.reach == b.reach;
+    }));
 }
 
 HD_TEST(constructions_read_rejects_other_bytes) {

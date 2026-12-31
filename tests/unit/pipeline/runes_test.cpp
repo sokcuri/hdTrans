@@ -1,8 +1,14 @@
 #include "core/pipeline/runes.h"
 
 #include <cstdint>
+#include <set>
+#include <string>
 #include <string_view>
 
+#include "core/dict/classes.h"
+#include "core/text/unicode.h"
+#include "core/text/utf8.h"
+#include "core/tokenizer/charsets.h"
 #include "hdtest.h"
 
 using namespace hdTrans::pipeline::internal;
@@ -33,4 +39,24 @@ HD_TEST(pipeline_last_rune_widths_and_invalid_tails) {
         HD_CHECK_EQ(rune.size, c.bytes);
         HD_CHECK_EQ(ValidUtf8(c.text), c.valid);
     }
+}
+
+// The bits of ChineseRuns agree with what makes a kanji Chinese: in script.chinese-han, or outside Japanese and no old form.
+HD_TEST(pipeline_chinese_characters) {
+    using namespace hdTrans;
+    std::set<char32_t> old;
+    for (const std::string_view pair : dict::ClassMembers(HDTRANS_CLASS("spelling.old-form"))) old.insert(text::DecodeRune(pair).cp);
+    std::string wrong;
+    int chinese = 0;
+    for (char32_t c = 0x3400; c < 0xFB00; c++) {
+        std::string one;
+        text::AppendRune(one, c);
+        const bool is = text::IsKanji(c) && (dict::InClassRune(HDTRANS_CLASS("script.chinese-han"), c) ||
+                                             dict::InClassRune(HDTRANS_CLASS("script.chinese-particle"), c) ||
+                                             (!tokenizer::IsJapaneseHan(c) && old.count(c) == 0));
+        chinese += is ? 1 : 0;
+        if (ChineseRuns(one).empty() == is) wrong += one;
+    }
+    HD_CHECK_EQ(wrong, std::string());
+    HD_CHECK(chinese > 10000);
 }

@@ -912,7 +912,7 @@ void DropJunkNames(const dict::Snapshot& snap, std::span<const std::string> line
         }
         std::erase_if(unseen, [&](const std::string& p) {
             return (t.starts_with(p) && !doc.registry->RubyReading(p).empty()) ||
-                   (t.ends_with(p) && ((text::RuneCount(p) == 1 && names::NameOnlyKey(snap, p)) || names::internal::NamePart(p) != nullptr));
+                   (t.ends_with(p) && ((text::RuneCount(p) == 1 && names::NameOnlyKey(snap, p)) || names::internal::NamePart(p).has_value()));
         });
     }
     drop.insert(unseen.begin(), unseen.end());

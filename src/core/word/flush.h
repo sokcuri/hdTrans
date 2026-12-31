@@ -39,8 +39,8 @@ struct Flusher {
     // the first word asks, -1 elsewhere (ask the chain every time).
     signed char polite = -1;
     // The scratch of the construction families (constructions.cpp): the number of each word's surface
-    // among the table's surfaces, and the values of the atoms on the word being tried, by slot; a
-    // slot holds stamp << 1 | value, for the stamp of the try it was found in.
+    // among the table's surfaces, and the values of the atoms on the word being tried, each as
+    // stamp << 1 | value, for the stamp of the try it was found in.
     struct Constructions {
         std::vector<uint32_t> surfaces;
         // RunConstructions: the words of the chain in order; the families after the pass and the places
@@ -52,12 +52,12 @@ struct Flusher {
         std::vector<uint32_t> visit;
         std::string lemma;  // the value of an anchor's field, when it is made
         // The epoch of RunConstructions, numbered on through runs (epochStart: the first of this run),
-        // and of each slot of the atoms the epoch in which slotPlaces, the places where its atoms
-        // hold, were found.
+        // and of each anchor (ConstructionTable::anchorAtoms) the epoch in which slotPlaces, the places
+        // where it holds, were found.
         uint32_t epoch = 0, epochStart = 0;
         std::vector<uint32_t> slotEpochs;
         std::vector<std::vector<uint32_t>> slotPlaces;
-        std::vector<uint32_t> slots;
+        std::vector<uint32_t> atomValues;
         uint32_t stamp = 0;
         const Item* word = nullptr;
         // Eval: the value of an unbounded scan from a word (the walk from the word after it): for each scan

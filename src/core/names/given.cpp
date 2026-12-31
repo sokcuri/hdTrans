@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <functional>
 #include <map>
+#include <optional>
+#include <span>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -28,25 +30,11 @@ constexpr RoCore kCores[] = {
     {"十郎", "ジュウロウ", "", "じゅうろう"},
 };
 
-// The rows KANJI <TAB> KANA of the builtin extra table name.
-std::map<char32_t, std::string> KanjiTable(std::string_view name) {
-    std::map<char32_t, std::string> out;
-    const std::string text = dict::ExtraBuiltinText(name);
-    for (std::size_t at = 0; at < text.size();) {
-        std::size_t end = text.find('\n', at);
-        if (end == std::string::npos) end = text.size();
-        const std::string_view line = std::string_view(text).substr(at, end - at);
-        at = end + 1;
-        const std::size_t tab = line.find('\t');
-        if (line.empty() || line.starts_with("#") || tab == std::string_view::npos) continue;
-        out[text::DecodeRune(line).cp] = std::string(line.substr(tab + 1));
-    }
-    return out;
-}
-
-std::string_view Lookup(const std::map<char32_t, std::string>& table, char32_t kanji) {
-    const auto it = table.find(kanji);
-    return it == table.end() ? std::string_view() : std::string_view(it->second);
+// The value of kanji in the rows of a sorted builtin table (dict::internal::SortedRows).
+std::string_view ValueOf(std::span<const std::string_view> rows, char32_t kanji) {
+    std::string key;
+    text::AppendRune(key, kanji);
+    return dict::internal::SortedValue(rows, key);
 }
 
 // The Korean of a one-kanji person of the name layer (呉 쿠레), "" for none.
@@ -114,30 +102,16 @@ std::string RoGivenName(const dict::Snapshot& snap, std::string_view kanji, cons
 namespace internal {
 
 std::string_view HeadReading(char32_t kanji) {
-    static const std::map<char32_t, std::string> table = KanjiTable("name_heads.tsv");
-    return Lookup(table, kanji);
+    static const auto rows = dict::internal::SortedRows("name_heads.tsv");
+    return ValueOf(rows, kanji);
 }
 
 std::string_view NameKana(char32_t kanji, bool tail) {
-    static const std::map<char32_t, std::pair<std::string, std::string>> table = [] {
-        std::map<char32_t, std::pair<std::string, std::string>> out;
-        const std::string text = dict::ExtraBuiltinText("name_kana.tsv");
-        for (std::size_t at = 0; at < text.size();) {
-            std::size_t end = text.find('\n', at);
-            if (end == std::string::npos) end = text.size();
-            const std::string_view line = std::string_view(text).substr(at, end - at);
-            at = end + 1;
-            const std::size_t a = line.find('\t');
-            if (line.empty() || line.starts_with("#") || a == std::string_view::npos) continue;
-            const std::size_t b = line.find('\t', a + 1);
-            if (b == std::string_view::npos) continue;
-            out[text::DecodeRune(line).cp] = {std::string(line.substr(a + 1, b - a - 1)), std::string(line.substr(b + 1))};
-        }
-        return out;
-    }();
-    const auto it = table.find(kanji);
-    if (it == table.end()) return {};
-    return tail ? std::string_view(it->second.second) : std::string_view(it->second.first);
+    static const auto rows = dict::internal::SortedRows("name_kana.tsv");
+    const std::string_view value = ValueOf(rows, kanji);
+    const std::size_t tab = value.find('\t');
+    if (tab == std::string_view::npos) return {};
+    return tail ? value.substr(tab + 1) : value.substr(0, tab);
 }
 
 std::string_view OnReading(char32_t kanji);
@@ -162,22 +136,12 @@ std::string GuessedName(std::string_view kanji, bool fallback, bool boxed) {
     return text::FromKana(std::string(head) + std::string(tail), text::Preset::FanShort, true);
 }
 
-const Part* NamePart(std::string_view kanji) {
-    static const std::map<std::string, Part, std::less<>> table = [] {
-        std::map<std::string, Part, std::less<>> out;
-        const std::string text = dict::ExtraBuiltinText("name_parts.tsv");
-        for (std::size_t at = 0; at < text.size();) {
-            const std::size_t end = std::min(text.find('\n', at), text.size());
-            const std::string_view line = std::string_view(text).substr(at, end - at);
-            at = end + 1;
-            const std::size_t a = line.find('\t'), b = a == std::string_view::npos ? a : line.find('\t', a + 1);
-            if (line.starts_with("#") || b == std::string_view::npos) continue;
-            out[std::string(line.substr(0, a))] = {std::string(line.substr(a + 1, b - a - 1)), line.substr(b + 1).starts_with("surname"), line.ends_with("\tone")};
-        }
-        return out;
-    }();
-    const auto it = table.find(kanji);
-    return it == table.end() ? nullptr : &it->second;
+std::optional<Part> NamePart(std::string_view kanji) {
+    static const auto rows = dict::internal::SortedRows("name_parts.tsv");
+    const std::string_view value = dict::internal::SortedValue(rows, kanji);
+    const std::size_t tab = value.find('\t');
+    if (tab == std::string_view::npos) return {};
+    return Part{value.substr(0, tab), value.substr(tab + 1).starts_with("surname"), value.ends_with("\tone")};
 }
 
 std::string GuessedGiven(std::string_view kanji) {
@@ -193,8 +157,8 @@ std::string GuessedGiven(std::string_view kanji) {
 }
 
 std::string_view OnReading(char32_t kanji) {
-    static const std::map<char32_t, std::string> table = KanjiTable("kanji_on.tsv");
-    return Lookup(table, kanji);
+    static const auto rows = dict::internal::SortedRows("kanji_on.tsv");
+    return ValueOf(rows, kanji);
 }
 
 }  // namespace internal

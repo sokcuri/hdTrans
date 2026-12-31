@@ -649,24 +649,11 @@ bool HadaNounBeforeSuru(const std::vector<ResolvedItem>& items, int i, std::stri
            dict::StartsWithMember(HDTRANS_CLASS("suru.verbal-noun-start"), next.surface) > 0;
 }
 
-// The Korean verbs made nouns that end the Korean of noun rows, and their verbs
-// (builtin/extra/verb_nominals.tsv: 버림 버리다, 깜빡 잊기 잊다).
-const std::map<std::string, std::string, std::less<>>& VerbNominals() {
-    static const std::map<std::string, std::string, std::less<>> table = [] {
-        std::map<std::string, std::string, std::less<>> t;
-        const std::string text = dict::ExtraBuiltinText("verb_nominals.tsv");
-        for (std::size_t at = 0; at < text.size();) {
-            std::size_t end = text.find('\n', at);
-            if (end == std::string::npos) end = text.size();
-            const std::string_view line = std::string_view(text).substr(at, end - at);
-            at = end + 1;
-            const std::size_t tab = line.find('\t');
-            if (line.empty() || line[0] == '#' || tab == std::string_view::npos) continue;
-            t.emplace(line.substr(0, tab), line.substr(tab + 1));
-        }
-        return t;
-    }();
-    return table;
+// The verb that noun, a Korean verb made a noun that ends the Korean of noun rows, is made of
+// (builtin/extra/verb_nominals.tsv: 버림 버리다, 깜빡 잊기 잊다); "" for none.
+std::string_view NominalVerb(std::string_view noun) {
+    static const auto rows = dict::internal::SortedRows("verb_nominals.tsv");
+    return dict::internal::SortedValue(rows, noun);
 }
 
 // Whether the Korean word w ends as an attributive (흐르는, 수줍은, 잰, 갈): a final ㄴ, or a final ㄹ
@@ -724,9 +711,9 @@ std::optional<std::string> VerbNounBeforeSuru(std::vector<ResolvedItem>& items, 
             }
         }
     }
-    const auto verb = VerbNominals().find(t.substr(start));
-    if (verb == VerbNominals().end()) return {};
-    const Conjugated c = StaticConjugating(verb->second, '&', "");
+    const std::string_view verb = NominalVerb(t.substr(start));
+    if (verb.empty()) return {};
+    const Conjugated c = StaticConjugating(verb, '&', "");
     if (!c.error.empty() || c.target.size() < 4) return {};
     const std::size_t family = c.target.size() - 4;
     std::string head(t.substr(0, start));
@@ -735,7 +722,7 @@ std::optional<std::string> VerbNounBeforeSuru(std::vector<ResolvedItem>& items, 
         head += c.target.substr(0, family);
         rest = c.target.substr(family);
     } else if (stem) {
-        head += verb->second.substr(0, verb->second.size() - std::string_view("다").size());
+        head += verb.substr(0, verb.size() - std::string_view("다").size());
         rest = suru.substr(std::string_view("하").size());
     } else {
         const std::string_view form = LookupSource(c.target.substr(family) + "6", generated);

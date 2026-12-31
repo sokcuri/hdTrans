@@ -794,7 +794,7 @@ DictFlags Registry::Flags(std::string_view s) {
             f.layerGiven = f.layerGiven || attr.starts_with("Wb");
             if (f.layerName.empty() && IsHangulText(rec.target)) f.layerName = std::string(rec.target);
         }
-        if (const internal::Part* part = f.records == 0 && f.layerName.empty() ? internal::NamePart(s) : nullptr; part != nullptr) {
+        if (const auto part = f.records == 0 && f.layerName.empty() ? internal::NamePart(s) : std::nullopt) {
             (part->surname ? f.partSurname : f.partGiven) = true;
             f.partOne = part->one;
         }

@@ -1954,7 +1954,7 @@ std::vector<std::string> Registry::PersonSpellings(std::string_view t) {
             if (c.source == t && IsHangulText(c.target)) out.emplace_back(c.target);
         }
     }
-    if (const internal::Part* p = internal::NamePart(t)) out.push_back(p->ko);
+    if (const auto p = internal::NamePart(t)) out.emplace_back(p->ko);
     return out;
 }
 
@@ -2024,9 +2024,9 @@ bool Registry::PartOnly(std::string_view t) {
 std::string Registry::UnlistedName(std::string_view t) {
     const DictFlags f = Flags(t);
     const bool part = (f.partSurname || f.partGiven) && framedOnly_.count(std::string(t)) == 0;
-    if (part && !f.partOne) return internal::NamePart(t)->ko;
+    if (part && !f.partOne) return std::string(internal::NamePart(t)->ko);
     std::string guessed = internal::GuessedName(t, GuessFallback(t), boxGuess_.count(std::string(t)) != 0);
-    return guessed.empty() && part ? internal::NamePart(t)->ko : guessed;
+    return guessed.empty() && part ? std::string(internal::NamePart(t)->ko) : guessed;
 }
 
 std::pair<std::string, std::string> Registry::GuessedFullName(std::string_view t) {
