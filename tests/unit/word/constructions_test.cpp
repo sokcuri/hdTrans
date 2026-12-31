@@ -395,8 +395,9 @@ std::string GuardedTarget(const std::vector<std::string_view>& table) {
     return "(no item)";
 }
 
-// The target of 人気 in text after a row that writes X where the questions of the word's speech are 해체,
-// with the quote styles of the line and the level and voice the speech-level stage decides for it.
+// The target of the last 人気 in text after a row that writes X where feature holds (casual-level: the questions
+// of the word's speech are 해체), with the quote styles of the line and the level and voice the speech-level
+// stage decides for it.
 std::string CasualLevelTarget(std::string_view text, std::vector<std::uint8_t> styles,
                               Settings::LineLevel level = Settings::LineLevel::none, bool authoritative = false,
                               bool prose = false, std::string_view feature = "casual-level",
@@ -422,6 +423,7 @@ std::string CasualLevelTarget(std::string_view text, std::vector<std::uint8_t> s
     settings.quoteLevels = quotes;
     Analyze(tokens, *loaded.snapshot, {}, settings, arena, analysis);
     if (analysis.fault || analysis.sentences.empty()) return "(no analysis)";
+    std::string target = "(no item)";
     for (const Sentence& sentence : analysis.sentences) {
         Worker& w = *analysis.worker;
         w.chain = sentence.chain;
@@ -431,10 +433,10 @@ std::string CasualLevelTarget(std::string_view text, std::vector<std::uint8_t> s
         Flush(f);
         internal::RunConstructions(f, t, 0);
         for (Item* it = w.chain.head; it != nullptr; it = it->next) {
-            if (it->group->surface == "人気") return std::string(it->EntryText(it->selected));
+            if (it->group->surface == "人気") target = it->EntryText(it->selected);
         }
     }
-    return "(no item)";
+    return target;
 }
 
 }  // namespace
@@ -474,6 +476,30 @@ HD_TEST(constructions_sung_line) {
     HD_CHECK_EQ(target("♪人気"), std::string("X"));
     HD_CHECK_EQ(target("人気♪"), std::string("인기"));
     HD_CHECK_EQ(target("「人気」"), std::string("인기"));
+}
+
+// answers-act and after-how-question read the question before the word (人気 stands for a verb stem).
+HD_TEST(constructions_question_before) {
+    const auto target = [](std::string_view text, std::string_view feature) {
+        return CasualLevelTarget(text, {0}, Settings::LineLevel::none, false, false, feature);
+    };
+    for (const std::string_view asked : {"人気るの？人気。", "人気むの？ 人気。", "人気するの?人気。", "人気んでるの？人気。", "人気っているの…？人気。"}) {
+        HD_CHECK_EQ(target(asked, "answers-act"), std::string("X"));
+    }
+    // Not a question of a negative, a past, a passive, an offer, or of another act, nor a statement.
+    for (const std::string_view other : {"人気ないの？人気。", "人気たの？人気。", "人気られるの？人気。", "人気る？人気。", "何してるの？人気。",
+                                         "人気るの。人気。", "人気。"}) {
+        HD_CHECK_EQ(target(other, "answers-act"), std::string("인기"));
+    }
+    // Only the end of a long line is read, across its sentences too.
+    std::string line;
+    for (int n = 0; n < 40; n++) line += "人気るの？人気。";
+    HD_CHECK_EQ(target(line, "answers-act"), std::string("X"));
+    HD_CHECK_EQ(target("人気るの？" + std::string(200, '!') + "人気。", "answers-act"), std::string("인기"));
+    HD_CHECK_EQ(target("英語はどうなの？人気。", "after-how-question"), std::string("X"));
+    HD_CHECK_EQ(target("英語のほうは どうなんだ？人気。", "after-how-question"), std::string("X"));
+    HD_CHECK_EQ(target("どうなの？人気。", "after-how-question"), std::string("인기"));
+    HD_CHECK_EQ(target("英語はどうなの。人気。", "after-how-question"), std::string("인기"));
 }
 
 // A family reads what an earlier family of its pass wrote on the same word, the same atoms included.

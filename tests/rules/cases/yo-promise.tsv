@@ -78,3 +78,58 @@ cx:yo-promise:20	「ぼくは あるく」	「나는 걸을게」	keep	rewrites
 cx:yo-promise:10	共存したの 初めて見るよ。	has:처음으로 봐.	fix	rewrites
 cx:yo-promise:10	はじめて食べるよ。	처음 먹어.	fix	rewrites
 cx:yo-promise:10	初めて俺が作るよ。	처음으로 내가 만들게.	keep	rewrites
+cx:yo-promise:10	中国製は 故障が多いって聞くよ。	has:고장이 많다고 들어.	fix	rewrites
+cx:yo-promise:10	最近は値段が高いって聞くよ。	최근에는 가격이 비싸다고 들어.	fix	rewrites
+cx:yo-promise:10	よく効くとか聞くよ。	lacks:들을게	fix	rewrites
+cx:yo-promise:10	そう聞くよ。	그렇게 들어.	fix	rewrites
+cx:yo-promise:10	話を聞くよ。	이야기를 들을게.	keep	rewrites
+cx:yo-promise:10	行けるかって聞くよ。	has:물을게	keep	rewrites
+cx:yo-promise:10	黙って聞くよ。	잠자코 들을게.	keep	rewrites
+cx:yo-promise:10	それ 先輩見るよ。	그것 선배 봐.	fix	rewrites
+cx:yo-promise:10	花子ちゃん食べるよ 絶対。	하나코짱 먹어 절대.	fix	rewrites
+cx:yo-promise:10	先輩、手伝うよ。	선배, 도울게.	keep	rewrites
+cx:yo-promise:10	お母さん作るよ。	엄마 만들게.	keep	rewrites
+cx:yo-promise:10	俺食べるよ。	나 먹을게.	keep	rewrites
+cx:yo-promise:10	こちらでみんな使うよ。	이쪽에서 모두 써.	fix	rewrites
+cx:yo-promise:10	みんな自分の描くよ。	has:그려.	fix	rewrites
+cx:yo-promise:10	はい みんな もぐるよ。	네 모두 잠수해.	fix	rewrites
+cx:yo-promise:10	皆の分も作るよ。	모두의 몫도 만들게.	keep	rewrites
+cx:yo-promise:10	みんなと歌うよ。	모두와 노래할게.	keep	rewrites
+cx:yo-promise:10	俺がみんな食べるよ。	내가 모두 먹을게.	keep	rewrites
+cx:yo-promise:10	お酒飲むの？俺が飲むよ。	has:내가 마실게.	keep	rewrites
+cx:yo-promise:10	だれもが上げるよ	누구나가 올려	fix	rewrites
+cx:yo-promise:10	誰でも使うよ。	누구나 써.	fix	rewrites
+cx:yo-promise:10	貝だけを何日も食べるよ。	조개만을 며칠이나 먹어.	fix	rewrites
+cx:yo-promise:10	何日も待つよ。	며칠이나 기다릴게.	keep	rewrites
+cx:yo-promise:10	お茶でも飲むよ。	차라도 마실게.	keep	rewrites
+cx:yo-promise:10	そりゃ食べるよ。	그야 먹어.	fix	rewrites
+cx:yo-promise:10	そりゃ手伝うよ。	그야 도울게.	keep	rewrites
+cx:yo-promise:10	俺 すごい食うよ？	나 대단히 먹는데?	fix	rewrites
+cx:yo-promise:10	めっちゃ食べるよ。	엄청 먹어.	fix	rewrites
+cx:yo-promise:10	すごく頑張るよ。	정말 노력할게.	keep	rewrites
+cx:yo-promise:10	たくさん食べるよ 私って人いる？	많이 먹어 나라는 사람 있어?	fix	rewrites
+cx:yo-promise:10	いっぱい食べるよ！	많이 먹을게!	keep	rewrites
+cx:yo-promise:10	手で 食べ物 持って上手に食べるよ〜	has:능숙하게 먹어~	fix	rewrites
+cx:yo-promise:10	楽しそうに話すよ。	즐거운 듯이 이야기해.	fix	rewrites
+cx:yo-promise:10	かわいそうに 手伝うよ。	has:도울게.	keep	rewrites
+cx:yo-promise:10	とろーり入ってくるよ。	has:들어와.	fix	rewrites
+cx:yo-promise:10	俺も風呂に入ってくるよ。	나도 목욕해 올게.	keep	rewrites
+cx:yo-promise:10	ちょっと風呂入ってくるよ。	has:올게.	keep	rewrites
+cx:yo-promise:10	お酒飲むの？飲むよ	술 마시는 거야? 마셔	fix	rewrites
+cx:yo-promise:10	飲んでるの？飲むよ。	마셔? 마셔.	fix	rewrites
+cx:yo-promise:10	見られたくないの？見るよ 俺。	has:볼게	keep	rewrites
+cx:yo-promise:10	食べないの？食べるよ。	has:먹을게.	keep	rewrites
+cx:yo-promise:10	英語のほうは どうなんだ？しゃべるよ。	영어 쪽은 어때? 말해.	fix	rewrites
+cx:yo-promise:10	私の番？しゃべるよ。	has:말할게.	keep	rewrites
+cx:yo-promise:10	英語しゃべるよ。	영어 말해.	fix	rewrites
+cx:yo-promise:10	英語で話すよ。	영어로 할게.	keep	rewrites
+cx:yo-promise:10	SNS見るよ。	SNS 봐.	fix	rewrites
+cx:yo-promise:10	スマホで動画見るよ。	스마트폰으로 동영상 봐.	fix	rewrites
+cx:yo-promise:10	後で映画見るよ。	나중에 영화 볼게.	keep	rewrites
+cx:yo-promise:10	普段は紅茶を飲むよ。	평소에는 홍차를 마셔.	fix	rewrites
+cx:yo-promise:5	彼が言っておくよ。	lacks:둘게	fix	rewrites
+cx:yo-promise:5	私が言っておくよ。	has:말해 둘게.	keep	rewrites
+cx:yo-promise:20	「我々は政党を作る」と言った。	「우리는 정당을 만든다」라고 말했다.	fix	rewrites
+cx:yo-promise:20	「我々が守る」	「우리가 지킬게」	keep	rewrites
+cx:yo-promise:20	「自分が職人たちを引っ張る」と言った。	has:끌어들인다」라고	fix	rewrites
+cx:yo-promise:20	「自分がやる」	「자신이 할게」	keep	rewrites

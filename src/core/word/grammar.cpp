@@ -718,6 +718,49 @@ bool AfterCallReply(const Worker& w, const Item* it, bool puzzled) {
     return false;
 }
 
+namespace {
+
+// The end of the line's text up to the word where a question mark ends it, without its closing marks; else empty. Only
+// the last kReach bytes of the line and of its tokens are read: what the word costs does not grow with the line.
+std::string QuestionBefore(const Worker& w, const Item* it) {
+    static constexpr std::size_t kReach = 96;
+    const auto tail = [](std::string_view s) { return s.substr(s.size() - std::min(s.size(), kReach)); };
+    std::string before(tail(it->text.substr(0, static_cast<std::size_t>(std::max(it->start, 0)))));
+    for (int token = it->tokenIndex - 1; token >= 0 && before.size() < kReach; token--) before.insert(0, tail(w.Tok(token).text));
+    if (before.size() < kReach) before.insert(0, tail(w.settings.lineBefore));
+    bool asked = false;
+    while (!before.empty()) {
+        const text::Rune mark = DecodeLastRune(before);
+        if (!RuneIn(mark.cp, "？?！!…‥ 　")) break;
+        asked = asked || RuneIn(mark.cp, "？?");
+        before.resize(before.size() - mark.size);
+    }
+    return asked ? before : std::string();
+}
+
+}  // namespace
+
+bool AnswersAct(const Worker& w, const Item* it) {
+    const std::string question = QuestionBefore(w, it);
+    std::string_view s = question;
+    const std::string_view verb = it->group->surface;
+    const std::size_t at = s.rfind(verb);
+    if (at == std::string_view::npos || !s.ends_with("の")) return false;
+    // What stands between the verb and の is its dictionary ending or a ている: む, する, んでる, っている.
+    s = s.substr(at + verb.size());
+    s.remove_suffix(std::string_view("の").size());
+    const std::size_t kana = text::RuneCount(s);
+    if (kana <= 2 && s.ends_with("する")) return true;
+    if (kana == 1) return RuneIn(DecodeLastRune(s).cp, "うくぐすつぬぶむる");
+    return kana <= 4 && (s.ends_with("てる") || s.ends_with("でる") || s.ends_with("ている") || s.ends_with("でいる"));
+}
+
+bool AfterHowQuestion(const Worker& w, const Item* it) {
+    const std::string question = QuestionBefore(w, it);
+    const std::size_t how = dict::EndsWithMember(HDTRANS_CLASS("question.how-is-it"), question);
+    return how > 0 && TrimSpace(std::string_view(question).substr(0, question.size() - how)).ends_with("は");
+}
+
 bool SelectLemma(Flusher& f, Item* it, std::string_view lemma) {
     const int count = static_cast<int>(it->group->entries.size());
     for (int slot = 0; slot < count; slot++) {

@@ -62,3 +62,4 @@ cx:masuka-offer:10	私達もいったんD区画に戻りますか。	rule:cx:mas
 cx:masuka-offer:10	「我々も行きますか？」	「우리도 갈까요?」	fix	rewrites
 cx:masuka-offer:7	ゴンドラに乗りますか？乗るやめる	rule:cx:masuka-offer:7=2시겠습니까	fix	rewrites
 cx:masuka-offer:10	どうなりますか？	어떻게 됩니까?	keep	rewrites
+cx:masuka-offer:10	普段は車を使いますか？	has:씁니까?	fix	rewrites

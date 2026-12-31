@@ -517,6 +517,10 @@ constexpr NamedFeature kFeatures[] = {
     {"after-call-reply", [](Flusher& f, const Item* it) { return AfterCallReply(f.w, it); }},
     // The same with a word that is no answer and a question mark (え？): AfterCallReply with puzzled.
     {"after-puzzled-question", [](Flusher& f, const Item* it) { return AfterCallReply(f.w, it, true); }},
+    // The question before the word on its line asks whether one does the same act (飲んでるの？飲むよ): AnswersAct.
+    {"answers-act", [](Flusher& f, const Item* it) { return AnswersAct(f.w, it); }},
+    // The question before the word on its line asks how it is with its topic (英語はどうなの？しゃべるよ): AfterHowQuestion.
+    {"after-how-question", [](Flusher& f, const Item* it) { return AfterHowQuestion(f.w, it); }},
     // An ellipsis or a dash stands right before the word (……そうだ).
     {"after-pause", [](Flusher&, const Item* it) { return it->AfterPause(false); }, 0},
     {"after-space", [](Flusher& f, const Item* it) {

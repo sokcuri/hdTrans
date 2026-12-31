@@ -138,3 +138,6 @@ dict:jisjk:265376	先生から教えていただいて、助かりました。	h
 dict:jisjk:265376	技をプロから教えてもらうお話です。	has:프로가	keep	local
 cx:yo-promise:10	「初めて聞くよ」	lacks:들을게	fix	rewrites
 cx:yo-promise:20	「放っておく」が正解だ。	lacks:둘게	fix	rewrites
+cx:yo-promise:10	故障が多いって聞くよ。	lacks:들을게	fix	rewrites
+cx:yo-promise:10	それ 先輩見るよ。	lacks:볼게	fix	rewrites
+cx:yo-promise:10	こちらでみんな使うよ。	lacks:쓸게	fix	rewrites

@@ -11,3 +11,4 @@ cx:ne-promise:22	「お茶を淹れますね」	!rule:cx:ne-promise:22	keep	rewr
 cx:ne-promise:22	私、箒持ってきますね。	!rule:cx:ne-promise:22	keep	rewrites
 cx:ne-promise:22	毎日電話するね	!rule:cx:ne-promise:22	keep	rewrites
 cx:ne-promise:22	しっかり傷を直しますね	!rule:cx:ne-promise:22	keep	rewrites
+cx:ne-promise:22	普段はここで食べますね。	평소에는 여기서 먹네요.	fix	rewrites

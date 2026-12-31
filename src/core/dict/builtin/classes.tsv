@@ -5,6 +5,7 @@
 //= adverb.degree-feeling	Degree adverbs that may stand between the て form and the word of feeling (来てくれて本当に 嬉しい).
 //= adverb.noun-reading	Adverbs of amount or fit the dictionary also reads as nouns before です or だ (たっぷり, ぴったり), which stay adverbs after a degree word (すごいたっぷり 엄청 듬뿍).
 //= adverb.forcing	Starts of the words of doing something against one's will (無理やり, 強制的に, 強制労働), which already say the 억지로 of a causative-passive in their clause.
+//= adverb.great-degree	Adverbs of a great degree (すごく, めっちゃ, かなり, also すごい for すごく): right before an act one also does for oneself they tell how much one does it, not a promise (すごく食べるよ 정말 먹어; spec SPC-17). Not たくさん and いっぱい, which one says of what one is about to do (いっぱい食べるよ！ 많이 먹을게!).
 //= adverb.first-time	Words of a first time (初めて): a present verb with よ in their clause tells what happens and promises nothing (初めて見るよ 처음으로 봐; spec SPC-17).
 //= adverb.long-since	Words of a long time (久しぶりに, 昔から): with 見る or 聞く they tell what one sees or hears (久しぶりに見るよ 오랜만에 봐), with other acts they may open what the speaker is about to do (久しぶりに作るよ 오랜만에 만들게; spec SPC-17). Not 前から, which may be from the front.
 //= adverb.gradual	Adverbs of gradual change before a ている of なる, which make it a progression (次第になっている, どんどんなっている).
@@ -621,6 +622,7 @@ aux.stem-only	たい
 //= question.wonder-not	Starts of words that begin like a question word but are none (何か, どうせ, いつも).
 //= question.ko	Korean question words. A dictionary word longer than the question word it starts with asks only where its Korean reading has one of them (何度 몇 번, どういうこと 무슨 뜻; not どうぐや 고물상, どうろ 도로, いくら丼, 何一つ 아무것도 or a name).
 //= question.indefinite-after	Starts of what follows a question word that make it an indefinite, which asks nothing (どこにでも, 誰も, 誰でも, 誰であれ).
+//= question.how-is-it	Ends of a question of how it is with its topic (英語のほうはどうなの？): speaking, eating or drinking after it tells that one does it (しゃべるよ 말해; spec SPC-17).
 //= script.chinese-particle	Sentence particles of Chinese that Japanese text never writes (嗎, 呢, 啊): a Han run holding one is Chinese (spec LAY-17).
 //= script.chinese-word	Words of Chinese prose and of the translator's notes in Chinese subtitles (這個, 意思是, 讀作, 日語中, 原文為) that Japanese text does not write, also in its old forms: a Han run holding one is Chinese (spec LAY-17).
 //= script.chinese-word-weak	Words of Chinese prose that Japanese also spells inside its own words (中登場 of 途中登場, 的意思 of 政治的意思決定, 自己的 of 自己的な, 源自 of 資源自給): a Han run holding one is Chinese only with a second sign (spec LAY-17).
@@ -715,6 +717,7 @@ aux.stem-only	たい
 //= verb.body-state	Dictionary forms of verbs of a state a body or clothes come into (濡れる, 汚れる, 乱れる): before a body part or a garment in their past, a person with の before them owns it, 의 (彼女の濡れた髪 그녀의 젖은 머리카락), but before other nouns the person may be the one in that state (彼女が濡れた理由).
 //= verb.goes-and-does	Words before the くる of a てくる that says one goes, does this and comes back (買ってくる, 見てくる, 電話してくる): the speaker's errand, -고 올게 (spec SPC-17), not something that comes toward one (撃ってくる, 聞こえてくる). Besides verb.errand.
 //= verb.promised-act	Dictionary forms of an act that, with no subject, the speaker does for the listener or tells of doing (手伝う, 教える, 連絡する): its dictionary form before よ is a promise, -ㄹ게 (spec SPC-17). Not an act that also happens by itself (出る, 落ちる).
+//= verb.own-act	Dictionary forms of the acts of verb.promised-act that one also does for oneself or from habit (食べる, 見る, 使う, 歌う): with よ they are no promise where the line tells that one does them (constructions.tsv own-act-told: 飲んでるの？飲むよ 마셔; spec SPC-17).
 //= verb.casual-state	Starts of Japanese verbs that state (違う, 似る; 高すぎる after an adjective), whatever their Korean.
 //= verb.chant-volitional	Sino-Japanese verb nouns of a spell or an oath whose せん is the literary volitional, not the old negative of する (浄化せん！, 顕現せん, 召喚せん); the negative reading skips them.
 //= verb.observed-state	Stems of Japanese verbs of a state one perceives, feels or is in (分かる, 見える, 目立つ, 泣ける), whose な at the end of a sentence observes that state instead of forbidding it (分かるな 아는구나).
@@ -949,6 +952,18 @@ adverb.forcing	嫌々
 adverb.forcing	渋々
 adverb.forcing	しぶしぶ
 adverb.forcing	強制
+adverb.great-degree	すごい
+adverb.great-degree	すごく
+adverb.great-degree	凄い
+adverb.great-degree	凄く
+adverb.great-degree	すっごく
+adverb.great-degree	めっちゃ
+adverb.great-degree	めちゃ
+adverb.great-degree	めちゃくちゃ
+adverb.great-degree	むっちゃ
+adverb.great-degree	かなり
+adverb.great-degree	相当
+adverb.great-degree	だいぶ
 adverb.first-time	初めて
 adverb.first-time	はじめて
 adverb.long-since	久しぶりに
@@ -1004,6 +1019,8 @@ adverb.habit	時々
 adverb.habit	ときどき
 adverb.habit	たまに
 adverb.habit	常に
+adverb.habit	普段は
+adverb.habit	ふだんは
 
 adverb.observation	よく
 adverb.observation	いつも
@@ -7713,6 +7730,13 @@ question.indefinite-after	も
 question.indefinite-after	でも
 question.indefinite-after	にでも
 question.indefinite-after	であれ
+question.how-is-it	どうなの
+question.how-is-it	どうなのよ
+question.how-is-it	どうなんだ
+question.how-is-it	どうなんだよ
+question.how-is-it	どうなんです
+question.how-is-it	どうなんですか
+question.how-is-it	どうなんすか
 
 speech.classical-cue	之
 speech.classical-cue	也
@@ -18098,6 +18122,45 @@ verb.promised-act	食う
 verb.promised-act	食べる
 verb.promised-act	飲む
 verb.promised-act	黙る
+verb.own-act	見る
+verb.own-act	食べる
+verb.own-act	たべる
+verb.own-act	食う
+verb.own-act	飲む
+verb.own-act	使う
+verb.own-act	つかう
+verb.own-act	しゃべる
+verb.own-act	喋る
+verb.own-act	読む
+verb.own-act	聴く
+verb.own-act	弾く
+verb.own-act	歌う
+verb.own-act	うたう
+verb.own-act	唄う
+verb.own-act	描く
+verb.own-act	踊る
+verb.own-act	おどる
+verb.own-act	泳ぐ
+verb.own-act	およぐ
+verb.own-act	歩く
+verb.own-act	あるく
+verb.own-act	遊ぶ
+verb.own-act	あそぶ
+verb.own-act	潜る
+verb.own-act	もぐる
+verb.own-act	休む
+verb.own-act	やすむ
+verb.own-act	買う
+verb.own-act	作る
+verb.own-act	書く
+verb.own-act	洗う
+verb.own-act	あらう
+verb.own-act	着替える
+verb.own-act	きがえる
+verb.own-act	勉強する
+verb.own-act	練習する
+verb.own-act	料理する
+verb.own-act	運転する
 noun.do-warmth	気温
 noun.do-warmth	水温
 noun.do-warmth	体温
