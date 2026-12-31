@@ -14370,6 +14370,31 @@ noun.shikake-snare	夜這い
 noun.shikake-snare	悪戯
 noun.shikake-snare	いたずら
 noun.shikake-snare	罠
+//= adverb.imminent	Adverbs of something about to come (まもなく, もうすぐ, これから): the ところで of their sentence is the moment, 중에, not the place (spec LEX-8917).
+adverb.imminent	まもなく
+adverb.imminent	間もなく
+adverb.imminent	もうすぐ
+adverb.imminent	そろそろ
+adverb.imminent	いよいよ
+adverb.imminent	これから
+adverb.imminent	今から
+//= noun.own-words	Nouns of what a person says, thinks or holds: after 俺の they are what a quotation in って before it describes (勝てるって俺の気持ち; spec GRM-80).
+noun.own-words	言葉
+noun.own-words	ことば
+noun.own-words	台詞
+noun.own-words	セリフ
+noun.own-words	気持ち
+noun.own-words	思い
+noun.own-words	想い
+noun.own-words	考え
+noun.own-words	意見
+noun.own-words	主張
+noun.own-words	感想
+noun.own-words	印象
+noun.own-words	願い
+noun.own-words	夢
+noun.own-words	気付き
+noun.own-words	気づき
 //= pronoun.demonstrative	Demonstrative pronouns of a thing or place (これ, それ, あそこ): before a comma one is what a lone なんだろう asks about (これ、なんだろう 이것, 무엇일까; spec GRM-204).
 pronoun.demonstrative	これ
 pronoun.demonstrative	それ
@@ -18763,6 +18788,7 @@ segment.function-word-not	これた
 segment.function-word-not	こんなら
 segment.function-word-not	できるだけの
 segment.function-word-not	すごいっし
+segment.function-word-not	すごいよかっ
 segment.function-word-not	ものすご
 segment.function-word-not	すごすご
 segment.function-word-not	物すご

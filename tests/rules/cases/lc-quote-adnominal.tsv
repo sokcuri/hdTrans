@@ -50,7 +50,14 @@ dict:jisjk:265166	行くって気がする。	간다는 생각이 든다.	keep	l
 dict:jisjk:264465	って方がいらっしゃるんですけど	has:라는 분이	keep	local
 dict:jisjk:264922	見てますって俺が言われたわ。	has:보고 있습니다라고 내가	fix	local
 dict:jisjk:264922	似てきたなって僕は感じてて。	has:닮아 왔군이라고 나는	fix	local
-dict:jisjk:264922	なんでそうなっちゃったんだろうってそれが大きい	has:걸까라고 그것이	fix	local
+dict:jisjk:264922	なんでそうなっちゃったんだろうってそれが大きい	has:걸까라는 그것이	keep	local
+dict:jisjk:265166	今言われたように批判があるってこれは財政危機だ。	has:비판이 있다는 이것은	keep	local-ending
+dict:jisjk:265166	生存率が高まるってそれだけですごい	has:높아진다는 그것만으로	keep	local-ending
+dict:jisjk:342968	やることって これですか	has:할 것은 이것입니까	fix	local
+cx:lc-quote-adnominal:60	勝てるって俺の気持ち	이길 수 있다는 내 기분	fix	rewrites
+cx:lc-quote-adnominal:60	必ず行くって自分の中で決めてます。	has:간다고 자신 안에서	keep	rewrites
+cx:lc-quote-adnominal:70	間に合うぞって俺の思い	늦지 않겠어라는 내 생각	fix	rewrites
+cx:lc-quote-adnominal:70	見てますって俺が言われたわ。	!rule:cx:lc-quote-adnominal:70	keep	rewrites
 dict:jisjk:264922	そっちを選ぶかなって気がしてた	has:선택할까라는 생각	keep	local
 dict:jisjk:264922	歌ったりダンスしたりってことになった	has:댄스하거나라는 것	keep	local
 dict:jisjk:342968	入れるのって私 異議があるんです。	has:넣는 것은 저	fix	local

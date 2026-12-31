@@ -17,6 +17,7 @@ cx:novel-fixes-3:46	格好なんてつけなくても。	has:폼 같은 건	fix	
 cx:novel-fixes-3:49	誰がやったかなんてことはどうでもいい。	has:했는지 하는 것은	fix	rewrites
 dict:w:48185	正体が人間かどうかなんてことは	has:어떤지 하는 것은	fix	lookup
 cx:novel-fixes-3:44	ユニークなんかじゃない。	has:독특한 것도 아니	keep	rewrites
+cx:novel-fixes-3:44	こう なんかいい感じで	!rule:cx:novel-fixes-3:44	keep	rewrites
 cx:novel-fixes-3:44	お金なんかいらない。	has:돈	keep	rewrites
 cx:novel-fixes-3:43	必要なんてない。	필요 같은 건 없다.	keep	rewrites
 cx:novel-fixes-3:46	そんなに好きだなんて知らなかった。	has:좋아	keep	rewrites

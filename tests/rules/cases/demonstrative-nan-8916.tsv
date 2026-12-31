@@ -21,6 +21,9 @@ dict:w:48187	こんなんならないよ。	이렇게 되지 않아.	fix	lookup
 dict:w:48188	そんなんなってしまった。	그렇게 되어버렸다.	fix	lookup
 dict:w:48189	あんなんなってるってことだ。	has:그렇게 되어 있다	fix	lookup
 dict:w:48190	どんなんなってる？	어떻게 되어 있어?	fix	lookup
+cx:web-fixes-j:241	うちはいつも こんなんなんで。	has:이런 것이니까.	fix	rewrites
+cx:web-fixes-j:241	どうせ そんなんなんで。	어차피 그런 것이니까.	fix	rewrites
+cx:web-fixes-j:241	そんなん なんで知ってんの？	그런 것 왜 알고 있어?	keep	rewrites
 dict:crit-function-words:33	行くってこんなん初めて。	has:간다고 이런 것 처음	fix	lookup
 dict:crit-function-words:32	そんなんでいいのか。	has:그런 것으로	keep	lookup
 dict:crit-function-words:32	そんなん入ってんの！	그런 것 들어가 있어!	keep	lookup
@@ -34,3 +37,4 @@ dict:crit-function-words:33	こんな何もない所だ。	has:이런	keep	looku
 dict:crit-function-words:2	どんなんなの？	has:어떤	keep	lookup
 dict:crit-function-words:32	そんな何年も前の話だ。	has:그런 몇 년	keep	lookup
 dict:crit-function-words:32	そんな難問は解けない。	has:그런 난문	keep	lookup
+dict:w:48806	箱みたいなんとかある？	has:같은 것이라든지	fix	lookup

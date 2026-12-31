@@ -170,3 +170,4 @@ dict:w:48803	塩こうじの塩み	has:누룩	fix	lookup
 dict:w:48804	こうじさんです。	코지 씨입니다.	keep	lookup
 dict:w:48804	こうじ君が来た。	코지 군이 왔다.	fix	lookup
 dict:w:48803	こうじゃない。	has:이러하지 않	keep	lookup
+dict:w:48185	本当かどうかなんて話はよそう。	has:어떤지 하는 이야기	fix	lookup
