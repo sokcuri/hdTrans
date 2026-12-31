@@ -67,5 +67,7 @@ HD_TEST(word_phrase_verb_on_user_word) {
     HD_CHECK_EQ(Translate(base, "する\t굴다\tv", "意地悪をする"), std::string("심술을 부린다"));
     HD_CHECK_EQ(Translate(base, "する\t굴다\tv", "横恋慕する"), std::string("남의 짝을 넘본다"));
     HD_CHECK_EQ(Translate(base, run + "くる\t오다\tv", "駆け寄ってくる"), std::string("달려온다"));
+    // Korean that ends in @ is no stem.
+    HD_CHECK_EQ(Translate(base + "に限って\t에 한해서\tE300\t\t\tGN\t0\t6\t\n", "今日\t라자@", "今日に限って"), std::string("라자@따라"));
     HD_CHECK_EQ(hdTrans::output::UnexpandedMarkers(), before);
 }
