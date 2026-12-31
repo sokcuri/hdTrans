@@ -21,7 +21,11 @@ dict:w:48187	こんなんならないよ。	이렇게 되지 않아.	fix	lookup
 dict:w:48188	そんなんなってしまった。	그렇게 되어버렸다.	fix	lookup
 dict:w:48189	あんなんなってるってことだ。	has:그렇게 되어 있다	fix	lookup
 dict:w:48190	どんなんなってる？	어떻게 되어 있어?	fix	lookup
+dict:crit-function-words:33	行くってこんなん初めて。	has:간다고 이런 것 처음	fix	lookup
 dict:crit-function-words:32	そんなんでいいのか。	has:그런 것으로	keep	lookup
+dict:crit-function-words:32	そんなん入ってんの！	그런 것 들어가 있어!	keep	lookup
+dict:crit-function-words:34	あんなん引いたら終わる…。	그런 것 당기면 끝나….	keep	lookup
+dict:crit-function-words:34	あんなん嘘だよ。	그런 것 거짓말이야.	keep	lookup
 dict:crit-function-words:32	そんなんは知らん。	그런 것은 모른다.	keep	lookup
 dict:crit-function-words:32	そんなんじゃだめだ。	그런 것은 안 된다.	keep	lookup
 dict:crit-function-words:33	こんなんでました。	has:나왔습니다	keep	lookup

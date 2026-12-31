@@ -164,3 +164,9 @@ dict:jisjk:802	結果とこうなった。	has:결과와 이렇게	keep	lookup
 dict:w:48185	本当かどうかなんてことは知らない。	has:어떤지 하는 것은 모른다	fix	lookup
 dict:w:48183	人間かどうかなんて言うな。	has:어떨까 라고 말하지 마	keep	lookup
 dict:w:48177	怪しいかどうかなんて、本を読めばわかる。	has:수상한지 어떤지는, 책을	keep	lookup
+dict:w:48803	味噌とこうじ。	된장과 누룩.	fix	lookup
+dict:w:48803	甘酒もこうじからできているので	has:누룩	fix	lookup
+dict:w:48803	塩こうじの塩み	has:누룩	fix	lookup
+dict:w:48804	こうじさんです。	코지 씨입니다.	keep	lookup
+dict:w:48804	こうじ君が来た。	코지 군이 왔다.	fix	lookup
+dict:w:48803	こうじゃない。	has:이러하지 않	keep	lookup

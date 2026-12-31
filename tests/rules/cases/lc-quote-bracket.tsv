@@ -55,3 +55,7 @@ cx:lc-quote-bracket:30	「あのさ、森下さんと青海さんは、『山号
 cx:lc-quote-bracket:30	「あの……『せり』ってなんですか？」	!rule:cx:lc-quote-bracket:30	keep	rewrites
 cx:lc-quote-bracket:5	皆が『お？』と首をかしげる。	!rule:cx:lc-quote-bracket:5	keep	rewrites
 cx:lc-quote-bracket:20	「親の遺産あるなら働かなくても生きていけるじゃん羨ましい」って投稿見て吐きそうになった。	has:부럽다」라는 투고	fix	rewrites
+cx:lc-quote-bracket:30	「分かりました」って それを食べる。	has:」라고 그것을	fix	rewrites
+cx:lc-quote-bracket:30	「声小さい」って俺に言ってきて。	has:」라고 나에게	fix	rewrites
+cx:lc-quote-bracket:20	「行く」って方はどうぞ。	has:」라는 편은	keep	rewrites
+cx:lc-quote-bracket:20	「勝てる」って奴だけ来い。	has:」라는 녀석만	keep	rewrites

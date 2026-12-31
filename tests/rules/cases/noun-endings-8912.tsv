@@ -33,3 +33,10 @@ dict:w:48179	あの人がこんなに静かなんて。	has:조용하다니	keep
 dict:w:48179	花なんて言葉は知らない。	lacks:다고	keep	lookup
 dict:w:48178	怖いなんて言えない。	무섭다고 말할 수 없다.	fix	lookup
 dict:w:48178	面白いなんて思えない。	has:재미있다고 생각	fix	lookup
+dict:w:48802	愛してるよなんて言える人	has:이라고 말할 수 있는	keep	local
+dict:w:48802	年末年始は大丈夫なんじゃないかなんて	has:아닌가라고	keep	local
+dict:w:48802	これで増えなくなるんじゃないかなんて	has:않은가라고	keep	local
+dict:w:48802	行くぞなんて言えないだろ。	has:가겠어라고 말할 수 없	fix	local
+dict:w:48801	行くぞなんてことは言ってない。	has:가겠어라는 것은	fix	local
+dict:w:48802	どこに落ちていくかなんて予想がつかない	has:떨어져 갈까는	keep	local
+dict:w:48802	誰に会うかなんて言えない。	has:만날까는	keep	local
