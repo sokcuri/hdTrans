@@ -54,10 +54,10 @@ struct CxAtom {
     std::string value;
     const dict::internal::WordClass* set = nullptr;
     CxFeature feature = nullptr;
-    uint32_t slot = 0;  // atoms that compare alike share a slot, the place of their value on a word
     // How many words away from its own the atom reads what an action may change (Apply changes the
     // candidates, targets and endings of the word it acts on); kWideReach for no bound.
     uint8_t reach = 0;
+    bool operator==(const CxAtom&) const = default;
 };
 
 struct CxNode {
@@ -110,8 +110,7 @@ struct CxSurfaceHash {
 inline constexpr uint32_t kNoGuard = UINT32_MAX;
 
 // What must hold at a word for a family to fire there, so that the words where it does not are not
-// tried: one of atoms, into ConstructionTable::atoms (one of each slot), holds wherever the guard or a
-// row does.
+// tried: one of atoms, into ConstructionTable::atoms, sorted, holds wherever the guard or a row does.
 struct CxAnchors {
     std::vector<uint32_t> atoms;
     std::vector<uint32_t> changing;  // those whose words a row that fires may change (AnchorFixed)
@@ -204,12 +203,11 @@ struct ConstructionTable {
     std::vector<CxRow> rows;  // in table order; the index is the provenance id
     std::vector<CxFamily> families;
     std::vector<CxNode> nodes;
-    std::vector<CxAtom> atoms;
+    std::vector<CxAtom> atoms;  // one of each kind, however many conditions name it
     std::vector<CxMap> maps;
     // The surfaces the families are indexed by, numbered.
     std::unordered_map<std::string, uint32_t, CxSurfaceHash, std::equal_to<>> surfaces;
-    uint32_t slots = 0;  // of the atoms
-    // The anchors no value index finds (CxPassIndex slots and changing), numbered: an atom of each.
+    // The anchors no value index finds (CxPassIndex slots and changing), numbered.
     std::vector<uint32_t> anchorAtoms;
     std::vector<CxPassIndex> passIndex;  // by pass
     std::vector<std::vector<int>> afterPass;  // the families after each pass, by stage
