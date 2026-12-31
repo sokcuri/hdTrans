@@ -81,3 +81,35 @@ wrapped:line-words	お金を出すということ\nになると困る。	has:것
 wrapped:line-words	敗北から一夜明け\nようやく報道陣の前に姿を現した。	패배로부터 하룻밤 지나 드디어\n보도진 앞에 모습을 드러냈다.	fix	driver
 wrapped:line-words	苦しんでいる方が\nたくさん来院してきます。	has:분이	keep	driver
 wrapped:line-words	鶏肉をこんがりと焼いたら\n下ゆでした根菜を加えます。	has:구우면\n초벌로 삶은	keep	driver
+wrapped:line-words	すばらし\nいきれいなまとまりでした。	has:훌륭한	fix	driver
+wrapped:line-words	その考えは正し\nいんですかね。	그 생각은\n올바릅니까.	fix	driver
+wrapped:line-words	拍手の準備もよろし\nいですか。	has:좋습니까	fix	driver
+wrapped:line-words	重労働とかはちょっ\nとできないですね。	중노동이라든지는 조금\n할 수 없네요.	fix	driver
+wrapped:line-words	すごくいい大会だっ\nたなと思いました。	has:대회였다	fix	driver
+wrapped:line-words	雲が広がっていて、も\nうかすんでますね。	has:이제	fix	driver
+wrapped:line-words	一生いらないですね、も\nうね。	has:이제	fix	driver
+wrapped:line-words	どうしても地域に必要なも\nのであれば続けます。	has:필요한 것	fix	driver
+wrapped:line-words	味の料理のほう、そうい\nうお店があったほうがいい。	has:그런	fix	driver
+wrapped:line-words	ああい\nうふうに持っていける。	has:저런	fix	driver
+wrapped:line-words	どうい\nううわさですか。	어떤\n소문입니까.	fix	driver
+wrapped:line-words	何回か笑っていただ\nいて。	몇 번인가 웃어\n주시고.	fix	driver
+wrapped:line-words	お話を聞いていただ\nき、ありがとうございます。	이야기를 들어 주셔서,\n감사합니다.	fix	driver
+wrapped:line-words	最後まで見守っていただ\nきたいと思います。	lacks:오고 싶	fix	driver
+wrapped:line-words	最高のぜいた\nくだなと思います。	최고의 사치스럽다\n고 생각합니다.	fix	driver
+wrapped:line-words	お酒を飲むと長居しちゃ\nいそうです。	has:머물러버릴	fix	driver
+wrapped:line-words	全部飲んじゃ\nいそうだよ。	전부 마셔버릴\n것 같아.	fix	driver
+wrapped:line-words	いい守備をしている\nからだと思います。	좋은 수비를 하고 있기 때문\n이라고 생각합니다.	fix	driver
+wrapped:line-words	９日水曜日\nから元気がなく、	9일 수요일\n부터 기운이 없고,	fix	driver
+wrapped:line-words	家族をも\nとに考えました。	가족을 기초로\n생각했습니다.	fix	driver
+wrapped:line-words	これを進めていくうえ\nでは、どういったことが課題ですか。	lacks:에서는	fix	driver
+wrapped:line-words	前に置いた棚のせ\nいで扉が開かず、	has:탓	fix	driver
+wrapped:line-words	お勧めの商品って何なん\nですか？	has:뭐예요	fix	driver
+wrapped:line-words	もう食べられない\nていうのは本当ですか。	이제 먹을 수 없다\n라고 말하는 것은 정말입니까.	fix	driver
+wrapped:line-words	最初は今入って\nいるニュースです。	처음은 지금 들어가 있는\n뉴스입니다.	fix	driver
+wrapped:line-words	そこも\nうるさいです。	lacks:이제	keep	driver
+wrapped:line-words	昨日確認し\nいつも通り寝た。	lacks:확인할	keep	driver
+wrapped:line-words	友だちと\nかねてから行きたかった店です。	친구와\n전부터 가고 싶었던 가게입니다.	keep	driver
+wrapped:line-words	その方に\nから揚げを出した。	has:닭튀김	keep	driver
+wrapped:line-words	それをやっても\nのどを痛める。	has:목을	keep	driver
+wrapped:line-words	間違いを正し\nいえに帰った。	실수를 바로잡아\n집에 돌아갔다.	keep	driver
+wrapped:line-words	人を愛し\nいのちを守る。	사람을 사랑해\n생명을 지킨다.	keep	driver

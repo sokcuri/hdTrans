@@ -292,6 +292,36 @@ HD_TEST(engine_wrapped_line_words) {
     // None where a mark stands at the break.
     HD_CHECK(WordsAt("時は。", when, "まるで夢", just).before.empty());
 
+    // None where the line ends in a piece of a word: っ, the い of いう, a も after a comma or after a word that needs a noun.
+    const auto edgesOf = [&](std::vector<output::ResolvedItem> items) {
+        WrapEdges e;
+        AddWrapEdges(items, e);
+        return e;
+    };
+    const auto verb = [&](std::string surface, std::string ending, int offset) {
+        output::ResolvedItem it = at(Item(std::move(surface), "417"), offset);
+        it.detailClass = output::DetailClass::Yougo;
+        it.length += static_cast<int>(ending.size());
+        it.endingSurface = std::move(ending);
+        return it;
+    };
+    const WrapEdges can = edgesOf({at(Item("とで", "110"), 0), at(Item("きる", "110"), 6)});
+    HD_CHECK(WordsAt("ちょっ", edgesOf({at(Item("ちょ", "110"), 0), at(Item("っ", "110"), 6)}), "とできる", can).after.empty());
+    const WrapEdges fish = edgesOf({at(Item("うお", "110"), 0), at(Item("店", "110"), 6)});
+    HD_CHECK(WordsAt("そうい", edgesOf({at(Item("そう", "300"), 0), verb("い", "", 6)}), "うお店", fish).after.empty());
+    const WrapEdges float_ = edgesOf({at(Item("うね", "110"), 0)});
+    WrapEdges comma = edgesOf({at(Item("時", "110"), 0), at(Item("、", "6"), 3), at(Item("も", "200"), 6)});
+    HD_CHECK(WordsAt("時、も", comma, "うね", float_).after.empty());
+    HD_CHECK(!WordsAt("時も", edgesOf({at(Item("時", "110"), 0), at(Item("も", "200"), 3)}), "うね", float_).after.empty());
+    output::ResolvedItem needed = at(Item("必要", "8U0"), 0);
+    needed.detailClass = output::DetailClass::Dakeiyo;
+    needed.length += 3;
+    needed.endingSurface = "な";
+    const WrapEdges noDe = edgesOf({at(Item("ので", "110"), 0)});
+    HD_CHECK(WordsAt("必要なも", edgesOf({needed, at(Item("も", "200"), 9)}), "のであれば", noDe).after.empty());
+    // A name before the break keeps no word from starting inside it.
+    HD_CHECK_EQ(WordsAt("今入って", edgesOf({at(Item("今入", "130"), 0), at(Item("って", "210"), 6)}), "うね", float_).before.size(), 1u);
+
     // A noun and や end a line of the copula as well as one of a list.
     WrapEdges rain, snow;
     AddWrapEdges({at(Item("雨", "110"), 0), at(Item("や", "221"), 3)}, rain);

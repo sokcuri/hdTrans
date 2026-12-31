@@ -910,10 +910,10 @@ aux.stem-only	たい
 //= wrap.kanji-relational	Relational and body nouns of one kanji that stay a word of their own after の at the end of a line, whatever kanji the next line starts with (机の上 / 手を置いて, 彼の手 / 紙のように).
 //= wrap.case-start	Case particles that a line broken before them starts with, marking what the line before named (男子高校生 / がクマに, インタビュー / で語った).
 //= wrap.aux-start	Starts of the auxiliaries and endings that follow a verb form and start no line of their own: a line that starts with one goes on in the word that the line before ends with (逮捕さ / れた, 試み / たが, 開かれ / るのを, いい / んですって).
-//= wrap.cut-hidden	Words cut by a line break whose rest the next line reads as another word (段階からも / うそんな as 嘘, しまいが / ちなのか as 血): a break inside one keeps no word of the next line.
+//= wrap.cut-hidden	Words cut by a line break whose rest the next line reads as another word (段階からも / うそんな as 嘘, しまいが / ちなのか as 血), or whose start the line before hides in one of its words (何なん / ですか: なんですか): a break inside one keeps no word of either line.
 //= wrap.cut-apart	Words a line break may cut that keep their lines, as the joined text loses their meaning (許さずとす / る方針: 용서할 방침) or as they quote the whole line (意味かっ / つってんだよ).
 //= wrap.cut-word	Auxiliaries, honorifics and polite words in kana that a line break may cut (くだ / さい, 山里さ / ん).
-//= wrap.ending-start	Starts of a line that an ending or a て form before the break may take in, though the line alone reads them as a word (なっちゃったの / かもしれない, うえ / でも, 考えていって / いただければ).
+//= wrap.ending-start	Starts of a line that an ending or a て form before the break may take in, though the line alone reads them as a word (なっちゃったの / かもしれない, うえ / でも, 考えていって / いただければ), and particles that it reads as the start of a noun (している / からだと as 体, 水曜日 / から元気が as 空元気).
 //= wrap.quote-seen	Verbs of appearing after the と that starts a line, which keep their line after the past of an adjectival noun (残念だった / とみられます).
 //= wrap.negative-rest	What follows the last kana of a verb in its negative, which a break after the kanji of the verb leaves to the next line (許 / せない, 出 / せなかった, 話 / せず).
 //= wrap.negative-start	Starts of the negative of the copula, which a line broken after じゃ or では starts with (いいんじゃ / ないかな, 嫌では / ないですけど).
@@ -13081,6 +13081,8 @@ wrap.ending-start	かも知れ
 wrap.ending-start	でも
 wrap.ending-start	の間
 wrap.ending-start	くに
+wrap.ending-start	からだと
+wrap.ending-start	から元気が
 wrap.ending-start	とすると
 wrap.ending-start	とすれば
 wrap.ending-start	としたら
@@ -13102,8 +13104,16 @@ wrap.quote-seen	みられ
 wrap.quote-seen	見られ
 wrap.cut-hidden	もうそんな
 wrap.cut-hidden	がちな
+wrap.cut-hidden	ぜいたく
+wrap.cut-hidden	ちゃいそう
+wrap.cut-hidden	じゃいそう
+wrap.cut-hidden	うえでは
+wrap.cut-hidden	をもとに
+wrap.cut-hidden	のせいで
+wrap.cut-hidden	なんですか
 wrap.cut-apart	ずとする
 wrap.cut-apart	っつっ
+wrap.cut-apart	ないていう
 wrap.cut-word	ください
 wrap.cut-word	くださ
 wrap.cut-word	ございま
@@ -13111,6 +13121,10 @@ wrap.cut-word	さん
 wrap.cut-word	くん
 wrap.cut-word	ちゃん
 wrap.cut-word	いただ
+wrap.cut-word	いただい
+wrap.cut-word	いただき
+wrap.cut-word	いただく
+wrap.cut-word	いただけ
 wrap.cut-word	いたしま
 wrap.cut-word	しまい
 wrap.cut-word	しまう

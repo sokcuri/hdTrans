@@ -33,6 +33,7 @@ struct WrapEdges {
     int lastLength = 0;   // bytes of the source text the last word covers
     int firstLength = 0;  // bytes of the source text the first word covers
     bool predicate = false;
+    bool attributive = false;  // the word right before the last one needs a noun after it (必要な, どういう)
     // The kana the line read alone left unread before its first word read (the る of るとか, the
     // げる of げるしかない); empty when the line starts with a word read.
     std::string unreadStart;
