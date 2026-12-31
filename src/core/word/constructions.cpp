@@ -488,6 +488,11 @@ constexpr NamedFeature kFeatures[] = {
          return false;
      }, 0},
     {"opens-line", [](Flusher& f, const Item* it) { return OpensLine(f.w, it); }, 0},
+    // A note of mark.note opens the line: its words are sung (♬「ぼくは あるく」).
+    {"sung-line",
+     [](Flusher& f, const Item*) {
+         return f.w.tokens.size() > 0 && dict::InClassRune(HDTRANS_CLASS("mark.note"), text::DecodeRune(f.w.tokens.Canonical(0)).cp);
+     }, 0},
     // Nothing but spaces, ……-like marks and a stutter of the word stands before it on its line (StartsLine).
     {"starts-line", [](Flusher& f, const Item* it) { return StartsLine(f.w, it); }},
     // The line uses the tic ぽい (PoiLine).

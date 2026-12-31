@@ -465,6 +465,17 @@ HD_TEST(constructions_casual_level) {
     HD_CHECK_EQ(CasualLevelTarget("「人気」", {0, 0}, L::casual, false, false, "prose"), std::string("인기"));
 }
 
+// sung-line reads a note that opens the line, not one after its words.
+HD_TEST(constructions_sung_line) {
+    const auto target = [](std::string_view text) {
+        return CasualLevelTarget(text, {0}, Settings::LineLevel::none, false, false, "sung-line");
+    };
+    HD_CHECK_EQ(target("♬「人気」"), std::string("X"));
+    HD_CHECK_EQ(target("♪人気"), std::string("X"));
+    HD_CHECK_EQ(target("人気♪"), std::string("인기"));
+    HD_CHECK_EQ(target("「人気」"), std::string("인기"));
+}
+
 // A family reads what an earlier family of its pass wrote on the same word, the same atoms included.
 HD_TEST(constructions_later_family_reads_rewrite) {
     const std::vector<std::string_view> table = {

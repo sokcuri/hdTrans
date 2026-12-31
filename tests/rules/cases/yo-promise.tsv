@@ -47,3 +47,34 @@ cx:yo-promise:10	取るように言ってよ	lacks:게	keep	rewrites
 cx:yo-promise:10	あの人なら教えるよ	lacks:게	keep	rewrites
 cx:yo-promise:10	ここでは水を使うよ	lacks:게	keep	rewrites
 cx:yo-promise:5	言っとけよ	lacks:둘게	keep	rewrites
+cx:yo-promise:20	「朝のうちに窓を開けておく」です。	「아침중에 창을 열어 둔다」입니다.	fix	rewrites
+cx:yo-promise:20	答えは「鍵を机に置いておく」。	대답은 「열쇠를 책상에 놓아둔다」.	fix	rewrites
+cx:yo-promise:20	「先に席を取っておく」という手もある。	「먼저 자리를 잡아 둔다」라는 방법도 있다.	fix	rewrites
+cx:yo-promise:20	「荷物を玄関に置いておく」と書いてある。	has:놓아둔다」라고	fix	rewrites
+cx:yo-promise:20	正解は「水につけておく」！	정답은 「물에 담그어 둔다」!	fix	rewrites
+cx:yo-promise:20	「僕は明日も歌う」♪	「나는 내일도 노래할게」♪	keep	rewrites
+cx:yo-promise:20	「私は歌う」の続きを書く。	has:노래한다」	fix	rewrites
+cx:yo-promise:20	コツは「一晩寝かせておく」ことです。	has:재워 둔다」	fix	rewrites
+cx:yo-promise:20	「荷物はここに置いておく」と言った。	「짐은 여기에 놓아둔다」라고 말했다.	keep	rewrites
+cx:yo-promise:20	「俺が行く」と答えた。	「내가 갈게」라고 대답했다.	keep	rewrites
+cx:yo-promise:20	「荷物はここに置いておく」	「짐은 여기에 놓아둬」	keep	rewrites
+cx:yo-promise:20	「明日までに考えておく」と約束した。	「내일까지 생각해 둘게」라고 약속했다.	keep	rewrites
+cx:yo-promise:20	「あとで電話しておく」	「나중에 전화해 둘게」	keep	rewrites
+cx:yo-promise:10	「こんな花は初めて見るよ」	「이런 꽃은 처음으로 봐」	keep	rewrites
+cx:yo-promise:10	久しぶりに見るよ。	오랜만에 봐.	fix	rewrites
+cx:yo-promise:10	こんなに食べるのは久しぶりに見るよ。	이렇게 먹는 것은 오랜만에 봐.	fix	rewrites
+cx:yo-promise:10	「初めて聞くよ」	「처음으로 들어」	fix	rewrites
+cx:yo-promise:10	「あとで見るよ」	「나중에 볼게」	keep	rewrites
+cx:yo-promise:10	「私が見るよ」	「내가 볼게」	keep	rewrites
+cx:yo-promise:10	久しぶりに俺が作るよ。	오랜만에 내가 만들게.	keep	rewrites
+cx:yo-promise:10	久しぶりに作るよ。	오랜만에 만들게.	keep	rewrites
+cx:yo-promise:10	前から順番に配るよ。	has:나눠줄게	keep	rewrites
+cx:yo-promise:10	「先に帰るよ」	「먼저 돌아갈게」	keep	rewrites
+cx:yo-promise:20	ゆえに 「放っておく」が正解とみた！	has:「내버려 둔다」가	fix	rewrites
+cx:yo-promise:20	「ドライシートでほこりを取っておく」です。	has:없애 둔다」입니다	fix	rewrites
+cx:yo-promise:20	私が「見る」ことでその人の未来を	has:「본다」	fix	rewrites
+cx:yo-promise:20	♬「ぼくは あるく」	♬「나는 걷는다」	fix	rewrites
+cx:yo-promise:20	「ぼくは あるく」	「나는 걸을게」	keep	rewrites
+cx:yo-promise:10	共存したの 初めて見るよ。	has:처음으로 봐.	fix	rewrites
+cx:yo-promise:10	はじめて食べるよ。	처음 먹어.	fix	rewrites
+cx:yo-promise:10	初めて俺が作るよ。	처음으로 내가 만들게.	keep	rewrites

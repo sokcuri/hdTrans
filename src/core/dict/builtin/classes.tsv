@@ -5,6 +5,8 @@
 //= adverb.degree-feeling	Degree adverbs that may stand between the て form and the word of feeling (来てくれて本当に 嬉しい).
 //= adverb.noun-reading	Adverbs of amount or fit the dictionary also reads as nouns before です or だ (たっぷり, ぴったり), which stay adverbs after a degree word (すごいたっぷり 엄청 듬뿍).
 //= adverb.forcing	Starts of the words of doing something against one's will (無理やり, 強制的に, 強制労働), which already say the 억지로 of a causative-passive in their clause.
+//= adverb.first-time	Words of a first time (初めて): a present verb with よ in their clause tells what happens and promises nothing (初めて見るよ 처음으로 봐; spec SPC-17).
+//= adverb.long-since	Words of a long time (久しぶりに, 昔から): with 見る or 聞く they tell what one sees or hears (久しぶりに見るよ 오랜만에 봐), with other acts they may open what the speaker is about to do (久しぶりに作るよ 오랜만에 만들게; spec SPC-17). Not 前から, which may be from the front.
 //= adverb.gradual	Adverbs of gradual change before a ている of なる, which make it a progression (次第になっている, どんどんなっている).
 //= adverb.smile-manner	Words that draw a gentle smile or laugh (にっこり, ふふっと, 優しく, 静かに), after which a 笑われた or 笑われて with no agent is a respected person's smile, 웃으시다, not 비웃음을 사다 (LEX-5792; not また, ずっと, どっと, クスクス).
 //= adverb.going-well	Adverbs of manner before a kana いく of things going well (上手くいった 잘 되었다), not before いう.
@@ -470,6 +472,7 @@ aux.stem-only	たい
 //= mark.stretch	Marks that stretch an い-adjective at the end of its phrase into a cry (暑いー！ 더워~!, 痛い～ 아파~).
 //= mark.lengthening	Marks that draw out the word before them: after a final な of 思う they make it the speaker's opinion (思うなぁ, 思うなー).
 //= mark.long-vowel	Long marks that draw out a kana inside a word: a copy of a word drawn out with them is the same word (すごい|すごーい).
+//= mark.note	Notes that open a sung line (♪, ♬): its bare verbs promise nothing (♬「ぼくは あるく」 걷는다; spec SPC-17).
 //= mark.pause	Marks of a pause in speech: an ellipsis or a dash (……と、, そう――と).
 //= mark.sentence-end	Marks that end a sentence: a line in て with one of them before is speech, not a verse line (…よ？私に任せて).
 //= mark.supposed	Marks of a main clause that is a supposition, hearsay, a degree or a habit rather than an event that followed (しまいそうだった, 崩すほど重かった, 使えるらしく, という欠点).
@@ -946,6 +949,16 @@ adverb.forcing	嫌々
 adverb.forcing	渋々
 adverb.forcing	しぶしぶ
 adverb.forcing	強制
+adverb.first-time	初めて
+adverb.first-time	はじめて
+adverb.long-since	久しぶりに
+adverb.long-since	ひさしぶりに
+adverb.long-since	久し振りに
+adverb.long-since	久々に
+adverb.long-since	ひさびさに
+adverb.long-since	昔から
+adverb.long-since	むかしから
+adverb.long-since	以前から
 adverb.gradual	次第
 adverb.gradual	徐々
 adverb.gradual	どんどん
@@ -5048,6 +5061,10 @@ mark.exclaim	!
 mark.long-vowel	ー
 mark.long-vowel	～
 mark.long-vowel	〜
+mark.note	♪
+mark.note	♬
+mark.note	♫
+mark.note	♩
 mark.pause	…
 mark.pause	‥
 mark.pause	―
