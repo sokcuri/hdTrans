@@ -3738,7 +3738,9 @@ Record* Worker::KanaWordFirst(std::string_view full, int cursor, int token, Reco
     char kind = 0;
     int stop = 0;
     for (Record* r = first->child; r != nullptr; r = r->child) {
-        if (r->user != nullptr || !text.starts_with(r->source) || !TwoKanaLead(r->source)) continue;
+        // A name that a cue gives a word (くるみは) stands for its row.
+        const bool cued = r->user != nullptr && r->user->name && !r->user->nameLayer;
+        if ((r->user != nullptr && !cued) || !text.starts_with(r->source) || !TwoKanaLead(r->source)) continue;
         int end = 0;
         if (lead == '3' || lead == '8') {
             if (At(r->partCode, 1) != '4' || read->length > static_cast<int>(r->source.size())) continue;

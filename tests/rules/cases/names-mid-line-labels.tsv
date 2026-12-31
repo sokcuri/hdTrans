@@ -47,3 +47,11 @@ names:mid-line-label	対立は解消されないと述べました。	대립은 
 names:mid-line-label	(林)さすが林嶺亜選手！	has:하야시	keep	names
 names:mid-line-label	見るからにな。 (山内)ほな 行くよ。	has:(야마우치)	keep	names
 names:mid-line-label	山内さんが来た。	야마우치 씨가 왔다.	fix	names
+names:mid-line-label	(よしなが)誰に言うかな。	has:(요시나가)	keep	names
+names:mid-line-label	いかがですか？崔≫はい。	has:최≫네	keep	names
+names:mid-line-label	初放送＞ (朴(パク)) ＜ワ〜オ！＞	has:(박)	keep	names
+names:mid-line-label	(金(キム))はい。	(김) 네.	fix	names
+names:mid-line-label	そうか。 (徳田)はい。	has:(토쿠다)	fix	names
+names:mid-line-label	くるみは どうする？ (くるみ)もう入れたよ。	has:쿠루미는	fix	names
+names:mid-line-label	そうだ。 (アズサ)来たね。	has:(아즈사)	keep	names
+names:mid-line-label	くるみを食べた。	호두를 먹었다.	keep	names

@@ -1115,11 +1115,11 @@ bool SpellingVariant(std::string_view a, std::string_view b) {
     return a.substr(text::DecodeRune(a).size) == b.substr(text::DecodeRune(b).size);
 }
 
-// Whether three kanji or more follow in which no word or name of two characters, title or honorific starts: one kanji
-// before them is a part of a compound (光 in 光衝招撃), where a surname has a given name or a title after it.
+// Whether three kanji or more follow and no word or name of two characters, title or honorific starts in the first
+// eight: one kanji before them is a part of a compound (光 in 光衝招撃), where a surname has a given name or a title after it.
 bool InOpaqueCompound(const dict::Snapshot& snapshot, std::string_view after) {
     int run = 0;
-    for (std::string_view rest = after; NameClassOf(FirstChar(rest)) == kClassKanji; run++) {
+    for (std::string_view rest = after; run < 8 && NameClassOf(FirstChar(rest)) == kClassKanji; run++) {
         const std::size_t one = FirstChar(rest).size();
         const std::vector<std::size_t> names = snapshot.PersonKeysAt(rest);
         if (snapshot.WordAt(rest) > one || (!names.empty() && names.back() > one) ||
@@ -1784,8 +1784,10 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
             e.file = -2;
             e.line = nameId;
             e.name = true;
-            // A name the くん shows stands inside a kana run too, where a row of the name layer does not (KanaBounded).
-            e.nameLayer = rule.reject != ConstraintReject::AdjectiveForName;
+            // A name the くん shows, or a cue shows in place of the word (くるみは), stands inside a kana run too, where a row
+            // of the name layer does not (KanaBounded).
+            e.nameLayer = rule.reject != ConstraintReject::AdjectiveForName &&
+                          !(rule.reject == ConstraintReject::NonCuedName && AllOfClass(source, kClassHiragana));
             dict::Candidate name;
             name.source = e.key;
             name.target = e.target;

@@ -413,6 +413,9 @@ bool TurnLead(std::string_view s, bool spaced) {
 
 bool AngleQuoteAt(std::string_view before, std::string_view after) {
     if (!after.starts_with("≫")) return false;
+    // A quote is no longer than a line of a caption.
+    constexpr std::size_t kReach = 8 * static_cast<std::size_t>(kMaxCaptionGroup);
+    before.remove_prefix(before.size() - std::min(before.size(), kReach));
     const std::size_t open = before.rfind("≪"), close = before.rfind("≫");
     return open != std::string_view::npos && (close == std::string_view::npos || close < open);
 }
@@ -1228,8 +1231,9 @@ bool Registry::KanaWordRun(std::string_view t) {
         if (c.codes == nullptr || c.source.size() > t.size()) continue;
         const std::string_view part = c.codes->partText;
         if (part.empty()) continue;
-        // A word the engine reads whole that is no verb: a noun, an adverb or an interjection (てか, ないしょ).
-        if (c.source == t && part[0] != 'M' && !c.codes->sem.HasPrefix("QPN")) return true;
+        // A word the engine reads whole that is no verb nor the stem of an adjective in three kana or more (よしな): a
+        // noun, an adverb or an interjection (てか, ないしょ).
+        if (c.source == t && part[0] != 'M' && !(part.starts_with("H7") && RuneCount(t) >= 3) && !c.codes->sem.HasPrefix("QPN")) return true;
         if (part.size() != 4) continue;
         const std::string_view tail = t.substr(c.source.size());
         // An adjective (いい, すごく).
@@ -1282,18 +1286,16 @@ bool Registry::KanaLabelName(std::string_view t, bool bracketed) {
         const std::string_view head = core.substr(0, core.size() - last.size);
         if (KanaWordRun(head) || InflectedRun(head)) return false;
     }
-    // So are a word and a case particle (ふうせんが), a run that ends as polite speech does (いますか, んです) and a verb with
-    // the sound or the voice it describes (たたくおと).
-    const auto phrase = [&](std::string_view tail) {
-        const std::string_view head = core.substr(0, core.size() - tail.size());
-        return KanaWordRun(head) || InflectedRun(head);
-    };
-    if (InRunes(last.cp, "がをにはも") && m >= 4 && phrase(core.substr(core.size() - last.size))) return false;
+    // So are a word and a case particle in brackets (ふうせんが, but よしなが), a run that ends as polite speech does (いますか,
+    // んです) and a verb with the sound or the voice it describes (たたくおと).
+    if (bracketed && InRunes(last.cp, "がをにはも") && m >= 4 && KanaWordRun(core.substr(0, core.size() - last.size))) return false;
     std::string_view polite = core;
     while (!polite.empty() && InRunes(RuneBefore(polite, polite.size()).cp, "かねよがと")) polite.remove_suffix(RuneBefore(polite, polite.size()).size);
     if (dict::EndsWithMember(HDTRANS_CLASS("speech.polite"), polite) > 0) return false;
     const std::size_t sound = dict::EndsWithMember(HDTRANS_CLASS("name.kana-label-sound"), core);
-    if (sound > 0 && m >= 4 && phrase(core.substr(core.size() - sound))) return false;
+    if (const std::string_view head = core.substr(0, core.size() - sound); sound > 0 && m >= 4 && (KanaWordRun(head) || InflectedRun(head))) {
+        return false;
+    }
     // A run that ends in the て of a verb's て form is one (まって, よんで) though the dictionaries spell it otherwise.
     if ((core.ends_with("って") || core.ends_with("んで") || core.ends_with("いて") || core.ends_with("いで")) && m >= 3) return false;
     return true;

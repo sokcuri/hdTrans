@@ -484,6 +484,10 @@ bool Registry::BaseReading(std::string_view base, std::string_view reading, std:
 }
 
 std::string Registry::CaptionNameReading(std::string_view base, std::string_view reading) {
+    // A reading in katakana that is a person of the base dictionary keeps its Korean (金(キム) 김).
+    if (AllRunes(reading, IsKatakana)) {
+        if (std::string kr = BasePersonReading(reading); !kr.empty()) return kr;
+    }
     const std::string written = text::FromKana(reading, text::Preset::FanShort, true);
     if (written.empty() || RuneCount(base) == 1) return written;
     const auto& names = Accepted();

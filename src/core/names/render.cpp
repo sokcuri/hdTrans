@@ -265,6 +265,10 @@ std::string Registry::RenderPart(std::string_view t, bool whole, bool chain) {
     if (const auto l = listed_.find(key); l != listed_.end()) return l->second.ko;
     if (const auto f = tables_->fixed.find(key); f != tables_->fixed.end() && !f->second.empty()) return f->second;
     if (const auto r = reading_.find(key); r != reading_.end() && !r->second.empty()) {
+        // A reading in katakana that is a person of the base dictionary keeps its Korean (金(キム) 김).
+        if (snap_ != nullptr && AllRunes(r->second, IsKatakana)) {
+            if (std::string kr = BasePersonReading(r->second); !kr.empty()) return kr;
+        }
         return Written(r->second);
     }
     Accepted();
