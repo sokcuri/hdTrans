@@ -510,7 +510,7 @@ bool PersonNoun(const dict::Codes& c) {
 
 // A word as the kinds of word (ConstraintWord) read it.
 struct WordShape {
-    std::string_view source, before;  // before: the character right before it
+    std::string_view source, before, after;  // the character right before it and the text after it in its token
     int beforeClass = kClassOther;
     std::size_t runes = 0;
     unsigned classes = 0;  // of its characters, a bit for each NameClass
@@ -558,7 +558,7 @@ bool OfKind(const WordShape& w, const dict::KeySet* cued) {
     case ConstraintWord::TeVerbWord:
         return source.ends_with("て") && dict::InClass(HDTRANS_CLASS("word.te-verb-word"), source);
     case ConstraintWord::TeVerbStem:
-        return dict::InClass(HDTRANS_CLASS("word.te-verb-stem"), source);
+        return (w.after.starts_with("て") || w.after.starts_with("って")) && dict::InClass(HDTRANS_CLASS("word.te-verb-stem"), source);
     case ConstraintWord::LiarRetort:
         return source.ends_with("け") && dict::InClass(HDTRANS_CLASS("word.liar-retort"), source);
     case ConstraintWord::KansaiNegative:
@@ -573,9 +573,9 @@ bool OfKind(const WordShape& w, const dict::KeySet* cued) {
 constexpr std::size_t kWordKinds = static_cast<std::size_t>(ConstraintWord::Any) + 1;
 constexpr uint32_t KindBit(ConstraintWord word) { return uint32_t{1} << static_cast<unsigned>(word); }
 
-// The kinds of word that source is, a bit for each.
-uint32_t KindsOf(std::string_view source, std::string_view before, int beforeClass, const dict::KeySet* cued) {
-    WordShape w{source, before, beforeClass};
+// The kinds of word that source, which starts query, is: a bit for each.
+uint32_t KindsOf(std::string_view source, std::string_view query, std::string_view before, int beforeClass, const dict::KeySet* cued) {
+    WordShape w{source, before, From(query, static_cast<long>(source.size())), beforeClass};
     for (std::string_view t = source; !t.empty(); w.runes++) {
         const std::string_view c = FirstChar(t);
         w.classes |= 1u << NameClassOf(c);
@@ -1488,7 +1488,7 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
         } else if (i > 0 && kinds[i - 1] != 0 && list[i - 1].source == source) {
             kinds.push_back(kinds[i - 1]);
         } else {
-            kinds.push_back(KindsOf(source, before, beforeClass, lookupContext.cued));
+            kinds.push_back(KindsOf(source, query, before, beforeClass, lookupContext.cued));
             anyKind |= kinds.back();
             Add(rules, kRuleIndex.sources[RuleIndex::Source(source)]);
             Add(rules, kRuleIndex.endings[RuleIndex::Ending(source)]);
