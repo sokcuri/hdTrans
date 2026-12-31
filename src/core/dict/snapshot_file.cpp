@@ -1,5 +1,4 @@
 #include "core/dict/snapshot_file.h"
-#include "dictionary_ids.h"
 
 #include <cstdint>
 #include <algorithm>
@@ -23,6 +22,7 @@
 #include <windows.h>
 #endif
 
+#include "core/dict/dictionary_ids.h"
 #include "core/dict/integrity.h"
 #include "core/dict/mapped_file.h"
 #include "core/dict/runes.h"
@@ -410,14 +410,14 @@ bool WriteImage(ImageWriter& writer, const Snapshot& snap, std::string_view name
     Put(header, 40, writer.sections.size(), 4); Put(header, 44, segments.size(), 4);
     Put(header, 48, kHeaderSize + writer.sections.size() * kDescriptorSize, 8);
     std::copy(writer.contentIdentity.begin(), writer.contentIdentity.end(), header.begin() + 64);
-    const auto builtin = HexDigest(HDTRANS_BUILTIN_ID), rules = HexDigest(HDTRANS_DATA_ID);
+    const auto builtin = HexDigest(internal::kBuiltinId), rules = HexDigest(internal::kDataId);
     std::copy(builtin.begin(), builtin.end(), header.begin() + 96);
     std::copy(rules.begin(), rules.end(), header.begin() + 128);
     const Dict* layers[] = {&snap.Base(), snap.User(), snap.Names()};
     for (std::size_t i = 0; i < 3; i++) Put(header, 160 + 8 * i, layers[i] ? layers[i]->Len() : 0, 8);
     Put(header, 196, Crc32c(directory), 4); Put(header, 200, 1, 4);
     Put(header, 204, sizeof(void*), 4);
-    const auto compiler = HexDigest(HDTRANS_COMPILER_ID);
+    const auto compiler = HexDigest(internal::kCompilerId);
     std::copy(compiler.begin(), compiler.end(), header.begin() + 208);
     Put(header, 192, Crc32c(header), 4);
 
@@ -857,8 +857,8 @@ public:
         }
         if (Get(bytes, 16, 4) != kHeaderSize || Get(bytes, 20, 4) != 0 ||
             Get(bytes, 24, 8) != bytes.size() || Get(bytes, 32, 8) != kHeaderSize) { Fail(); return false; }
-        const auto builtin = HexDigest(HDTRANS_BUILTIN_ID), rules = HexDigest(HDTRANS_DATA_ID);
-        const auto compiler = HexDigest(HDTRANS_COMPILER_ID);
+        const auto builtin = HexDigest(internal::kBuiltinId), rules = HexDigest(internal::kDataId);
+        const auto compiler = HexDigest(internal::kCompilerId);
         if (!std::equal(builtin.begin(), builtin.end(), bytes.begin() + 96) ||
             !std::equal(rules.begin(), rules.end(), bytes.begin() + 128)) return false;
         // The sections are little endian with fixed widths: only a cache is bound to its build.
@@ -1142,9 +1142,9 @@ std::string SnapshotPath(const std::vector<std::string>& folders, std::string_vi
     key.Number(kFormatVersion);
     key.Number(kDataVersion);
     key.Number(sizeof(void*));
-    key.Raw(HexDigest(HDTRANS_DATA_ID));
-    key.Raw(HexDigest(HDTRANS_BUILTIN_ID));
-    key.Raw(HexDigest(HDTRANS_COMPILER_ID));
+    key.Raw(HexDigest(internal::kDataId));
+    key.Raw(HexDigest(internal::kBuiltinId));
+    key.Raw(HexDigest(internal::kCompilerId));
     for (const auto& folder : folders) {
         if (!SafePath(folder)) return {};
         const auto canonical = CanonicalFolder(folder);

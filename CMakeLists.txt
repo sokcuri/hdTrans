@@ -101,11 +101,6 @@ hdtrans_builtin_source(register_retro_gen.cpp "${HDTRANS_REGISTER_DATA}/retro" k
 set(HDTRANS_REGISTER_SOURCES "${CMAKE_CURRENT_BINARY_DIR}/register_reader_gen.cpp"
     "${CMAKE_CURRENT_BINARY_DIR}/register_ko_gen.cpp" "${CMAKE_CURRENT_BINARY_DIR}/register_levels_gen.cpp"
     "${CMAKE_CURRENT_BINARY_DIR}/register_retro_gen.cpp")
-# The set names of the word classes, checked when a source names a class.
-add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/classes_gen.h"
-    COMMAND "${CMAKE_COMMAND}" "-DCLASSES=${HDTRANS_BUILTIN_DIR}/classes.tsv"
-        "-DOUT=${CMAKE_CURRENT_BINARY_DIR}/classes_gen.h" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/builtin_tables.cmake"
-    DEPENDS "${HDTRANS_BUILTIN_DIR}/classes.tsv" "${CMAKE_CURRENT_SOURCE_DIR}/cmake/builtin_tables.cmake" VERBATIM)
 # The rules program of the word stage, the *.txt files of src/core/rules, compiled in; a stamp
 # lists the files so that adding or removing one regenerates the source.
 set(HDTRANS_RULE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/core/rules")
@@ -128,7 +123,7 @@ file(GLOB_RECURSE HDTRANS_SOURCES CONFIGURE_DEPENDS src/core/*.cpp)
 # it, compiles no_table.cpp instead and parses the table on first use.
 add_library(hdtrans_objects OBJECT ${HDTRANS_SOURCES}
     "${CMAKE_CURRENT_BINARY_DIR}/builtin_gen.cpp" "${CMAKE_CURRENT_BINARY_DIR}/builtin_extra_gen.cpp"
-    ${HDTRANS_REGISTER_SOURCES} "${CMAKE_CURRENT_BINARY_DIR}/rules_gen.cpp" "${CMAKE_CURRENT_BINARY_DIR}/classes_gen.h")
+    ${HDTRANS_REGISTER_SOURCES} "${CMAKE_CURRENT_BINARY_DIR}/rules_gen.cpp" "${CMAKE_CURRENT_BINARY_DIR}/dictionary_ids.cpp")
 target_link_libraries(hdtrans_objects PRIVATE pcre2-16 yaml)
 target_include_directories(hdtrans_objects PUBLIC include PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
 if(CMAKE_CROSSCOMPILING)
@@ -143,7 +138,7 @@ else()
 endif()
 add_library(hdtrans STATIC $<TARGET_OBJECTS:hdtrans_objects> ${HDTRANS_CONSTRUCTIONS})
 target_link_libraries(hdtrans PRIVATE pcre2-16 yaml)
-set_source_files_properties(src/cli/main.cpp PROPERTIES
+set_source_files_properties(src/cli/version_text.cpp PROPERTIES
     COMPILE_DEFINITIONS HDTRANS_VERSION_TEXT="${HDTRANS_VERSION_TEXT}")
 set_source_files_properties(src/cshared/hdtrans_c.cpp PROPERTIES
     COMPILE_DEFINITIONS HDTRANS_VERSION="${HDTRANS_VERSION}")
@@ -154,6 +149,15 @@ if(HDTRANS_PASS_EXPERIMENTS)
     target_compile_definitions(hdtrans_objects PRIVATE HDTRANS_PASS_EXPERIMENTS)
 endif()
 file(GLOB_RECURSE HDTRANS_DATA_SOURCES CONFIGURE_DEPENDS src/core/*.cpp src/core/*.h)
+# The word classes that the C++ files name are in classes.tsv.
+file(GLOB_RECURSE HDTRANS_CLASS_USERS CONFIGURE_DEPENDS src/*.cpp src/*.h tests/*.cpp tests/*.h)
+add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/class_names.stamp"
+    COMMAND "${CMAKE_COMMAND}" "-DSOURCE=${CMAKE_CURRENT_SOURCE_DIR}"
+        "-DSTAMP=${CMAKE_CURRENT_BINARY_DIR}/class_names.stamp" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/class_names.cmake"
+    DEPENDS ${HDTRANS_CLASS_USERS} "${HDTRANS_BUILTIN_DIR}/classes.tsv"
+        "${CMAKE_CURRENT_SOURCE_DIR}/cmake/class_names.cmake" VERBATIM)
+add_custom_target(hdtrans_class_names DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/class_names.stamp")
+add_dependencies(hdtrans hdtrans_class_names)
 list(APPEND HDTRANS_DATA_SOURCES ${HDTRANS_RULES})
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${HDTRANS_DATA_SOURCES})
 set(HDTRANS_DATA_HASHES "")
@@ -172,8 +176,9 @@ foreach(tableFile IN LISTS HDTRANS_BUILTIN_TSV HDTRANS_BUILTIN_EXTRA_TSV)
 endforeach()
 string(SHA256 HDTRANS_BUILTIN_ID "${HDTRANS_BUILTIN_HASHES}")
 string(SHA256 HDTRANS_COMPILER_ID "${CMAKE_CXX_COMPILER_ID}:${CMAKE_CXX_COMPILER_VERSION}:${CMAKE_CXX_COMPILER_ARCHITECTURE_ID}:${CMAKE_SIZEOF_VOID_P}:${CMAKE_BUILD_TYPE}:${CMAKE_CXX_FLAGS}:${CMAKE_CXX_FLAGS_RELEASE}:${CMAKE_CXX_FLAGS_DEBUG}")
-file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/dictionary_ids.h" CONTENT
-"#pragma once\n#define HDTRANS_DATA_ID \"${HDTRANS_DATA_ID}\"\n#define HDTRANS_BUILTIN_ID \"${HDTRANS_BUILTIN_ID}\"\n#define HDTRANS_COMPILER_ID \"${HDTRANS_COMPILER_ID}\"\n")
+# In a source of their own: every edit changes them.
+file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/dictionary_ids.cpp" CONTENT
+"#include \"core/dict/dictionary_ids.h\"\n\nnamespace hdTrans::dict::internal {\n\nconstinit const std::string_view kDataId = \"${HDTRANS_DATA_ID}\";\nconstinit const std::string_view kBuiltinId = \"${HDTRANS_BUILTIN_ID}\";\nconstinit const std::string_view kCompilerId = \"${HDTRANS_COMPILER_ID}\";\n\n}  // namespace hdTrans::dict::internal\n")
 set_target_properties(hdtrans PROPERTIES OUTPUT_NAME hdTransCore COMPILE_PDB_NAME hdTransCore)
 set_target_properties(hdtrans_objects PROPERTIES COMPILE_PDB_NAME hdTransCore)
 target_include_directories(hdtrans PUBLIC include PRIVATE src "${CMAKE_CURRENT_BINARY_DIR}")
@@ -184,6 +189,7 @@ if(NOT EMSCRIPTEN)
     target_link_libraries(hdtrans PUBLIC Threads::Threads)
 
     add_executable(hdtrans_cli src/cli/main.cpp src/frontend/dictionary_version.cpp src/frontend/eztrans_registry.cpp)
+    target_sources(hdtrans_cli PRIVATE src/cli/version_text.cpp)
     target_include_directories(hdtrans_cli PRIVATE src)
     target_link_libraries(hdtrans_cli PRIVATE hdtrans)
     set_target_properties(hdtrans_cli PROPERTIES OUTPUT_NAME hdtrans PDB_NAME hdtrans_cli)
