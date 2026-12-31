@@ -7,7 +7,7 @@ normalize:dialect-copula	お前のことやないかい	너잖아	fix	normalize
 normalize:dialect-copula	おどれ まだ自分の立場いうのを 分かっとらんようやの	has:아직 자신의 입장 말하는 것을 모르는 것 같아	fix	normalize
 normalize:dialect-copula	）遅れとるやないか	) 늦어 있잖아	fix	normalize
 normalize:dialect-copula	わし カブしたついでに ポリとプロレスやっただけやんけ	나 카브한 김에 폴리와 프로레슬링 했을 뿐이잖아	fix	normalize
-normalize:dialect-copula	わいはな ちっちゃい糸工場を 造りたいんやわ	나는작은 실공장을 만들고 싶은 이나 와	fix	normalize
+normalize:dialect-copula	わいはな ちっちゃい糸工場を 造りたいんやわ	나는 작은 실공장을 만들고 싶다	fix	normalize
 normalize:dialect-copula	俺が 精一杯やけん	내가 힘껏이니까	fix	normalize
 normalize:dialect-copula	そうやね。 一夜漬けいう言葉は 福ちゃんと萬平さんの間だけで 使た方がええわね。	그러게. 벼락치기 하는 말은 후쿠짱과 만페이 씨 사이에서만 사편이 좋네.	fix	normalize
 normalize:dialect-copula	⚟立てるやないかい⚞	⚟세우잖아 ⚞	fix	normalize
@@ -47,7 +47,7 @@ normalize:dialect-onbin	悪う思わんとけ 上からの命令や	나쁘게 �
 normalize:dialect-onbin	ええ機会や思うてな	좋은 기회나 생각해서 말이야	fix	normalize
 normalize:dialect-onbin	よか 言うてみやい	좋다 말해 보고나 있고	fix	normalize
 normalize:dialect-onbin	戦う気になっちょるようじゃのう	싸울 마음이 생기고 있는 것 같구먼	fix	normalize
-normalize:dialect-onbin	わしゃ こん若松には そげなもん 要らんと思うちょったが	난 와카마츠에게는 깎을 수 있는것 필요하지 않다고 생각했지만	fix	normalize
+normalize:dialect-onbin	わしゃ こん若松には そげなもん 要らんと思うちょったが	has:필요하지 않다고 생각했지만	fix	normalize
 normalize:dialect-onbin	ワシ 恥ずかしゅうて 恥ずかしゅうて	나 부끄러워서 부끄러워서	fix	normalize
 normalize:dialect-onbin	それを奪ったお前が憎うて わいは特訓に特訓を積み―	그것을 빼앗은 네가 미워서 나는 특훈에 특훈을 쌓아-	fix	normalize
 normalize:dialect-onbin	強う思い続けたら 夢はかなうがや｡	강하게 줄곧 생각하면 꿈은 이루어지지만이야.	fix	normalize
@@ -104,7 +104,7 @@ normalize:dialect-quote	音楽室に行くっちゅうことから 胸と帽子�
 normalize:dialect-quote	日本が アメリカから買っとる オスプレイっちゅう軍用機 あれが １機 100億ぐらいだで｡	일본이 미국에서 사고 있는 V-22 오스프리라는 군용기 그것이 1기 100억 정도다로.	fix	normalize
 normalize:dialect-quote	わしには わしの 暴れ方っちゅうもんがある｡	나에게는 나의 날뛰는 방법이라는 것이 있다.	fix	normalize
 normalize:dialect-quote	わしゃ 辞めるっちゅうて 社長にも言うたはずじゃ！	난 그만둔다고 하는이라고 사장에게도 말했을 거야!	fix	normalize
-normalize:dialect-quote	実はな あちらのお方が おまんらに話があるっちゅうねん	실은저쪽의 분이 만등에 이야기가 있다고 하거든	fix	normalize
+normalize:dialect-quote	実はな あちらのお方が おまんらに話があるっちゅうねん	has:이야기가 있다고 하거든	fix	normalize
 normalize:dialect-quote	なんや 様子がおかしかったっちゅうて…	뭐야 모습이 이상했다고 하는이라고…	fix	normalize
 normalize:dialect-quote	お奉行所から早々に 天狗の居所 つかめっちゅう お達しやが・	부교소에서 일찌감치 텐구의 거처 잡으라는 지시나가·	fix	normalize
 normalize:dialect-quote	トマトの話 昨日したのは トマトの話だっちゅうの	토마토 이야기 어제 한 것은 토마토 이야기라고 해	fix	normalize
@@ -121,14 +121,14 @@ normalize:dialect-senba	さあ 人けのないうちに 出立しまひょ｡ �
 normalize:dialect-senba	分かりました。 お出ししまひょ。	알겠습니다. 내 드릴게요.	fix	normalize
 normalize:dialect-senba	よう１晩で…｡ 待ちなはれ！	요우 1밤에…. 기다려!	fix	normalize
 normalize:dialect-senba	おやっさん えらいけったいな部屋でっせ	아저씨 대단한 괴상한 방이에요	fix	normalize
-normalize:dialect-senba	そうだす｡ その会で お三味線 弾かしてもらう事に なりましたんや｡	그렇습니다. 그 회의에서 샤미센 연주하게 해 주게 되었던 이야.	fix	normalize
+normalize:dialect-senba	そうだす｡ その会で お三味線 弾かしてもらう事に なりましたんや｡	그렇습니다. 그 회의에서 샤미센 연주하게 되었던 이야.	fix	normalize
 normalize:dialect-senba	もう 堪忍しとくんなはれ	이제 용서해 두어 주세요	fix	normalize
 normalize:dialect-senba	シルクハットに義理のない漁師 知ってはりまっか？	실크해트에 의리가 없는 어부 알고 계십니까?	fix	normalize
 normalize:dialect-senba	それ ホンマにうれしいことでっせ	그것 진짜로 기쁜 일이에요	fix	normalize
 normalize:dialect-senba	やったりまっせ！ れんげきのかた！	해 줘요! 렝게 오고 분!	fix	normalize
 normalize:dialect-polite	ええっ？ ホントざんすね	에엣? 진짜군요	fix	normalize
 normalize:dialect-polite	あれざます	그것입니다	fix	normalize
-normalize:dialect-polite	何ざます 一体!?	무엇입니다 도대체!?	fix	normalize
+normalize:dialect-polite	何ざます 一体!?	무엇입니까 도대체!?	fix	normalize
 normalize:dialect-word	サラダとシャラダの違いは何よ ほんで もしくはシーザーサラダ	샐러드와 샤라다의 차이는 뭐야 그래서 혹은 시저 샐러드	fix	normalize
 normalize:dialect-word	ほんで… よし｡	그래서… 좋아.	fix	normalize
 normalize:dialect-word	ええ生地 選べたよって うれしいわあ！ よかった～！	좋은 옷감 선택할 수 있던 따라 기뻐 아! 다행이다~!	fix	normalize
@@ -139,7 +139,7 @@ normalize:dialect-word	そら ええ考えや よし手分けして テントを
 normalize:dialect-word	まあ あげんこともあったばってん…	뭐 그런 일도 있던 가위표…	fix	normalize
 normalize:dialect-word	はよ言え いいから。	빨리 말해라 좋으니까.	fix	normalize
 normalize:dialect-word	はよ病院連れていったれ	빨리 병원 일행이라고 말한	fix	normalize
-normalize:dialect-word	ええ土いらんねん！	좋은 흙필요 없어네!	fix	normalize
+normalize:dialect-word	ええ土いらんねん！	좋은 흙 필요 없거든!	fix	normalize
 normalize:dialect-word	ハァ… 実は ゆんべ 斬り合いがあって 峰打ちで気を失ってた侍を お染さんから預かってたんだが	하아… 실은 어젯밤 베어 간절기 옷이 있어 봉우리 치는 것으로 정신을 잃던 사무라이를 오소메 씨에게서 맡고 있었는데	fix	normalize
 normalize:dialect-word	華も無ければ芸もねえし おらがいなけりゃ	꽃도 없으면 재주도 없고 내가 없으면	fix	normalize
 normalize:dialect-word	ええパンチ 入っとんのやで 倒れへんわ	좋은 펀치 들어와나로 쓰러지지 않아	fix	normalize
@@ -150,7 +150,7 @@ normalize:dialect-word	さあ おらに付いて来るだ	자 나를 따라오�
 normalize:dialect-word	そこは わいの机やで	거기는 나의 책상이야	fix	normalize
 normalize:dialect-word	そんな ええ犬なら おれのところへも一日 貸せ！	그렇게 좋은 개라면 나에게도 하루 빌려 주어라!	fix	normalize
 normalize:dialect-word	これが 騒がずにおられるか ホントに これ見てみい ええ？	이것이 떠들지 않고 계실까 정말로 이것 봐라 네?	fix	normalize
-normalize:dialect-word	わいの妹はな 身も心もきれいな…	나의 여동생은몸도 마음도 예쁘네…	fix	normalize
+normalize:dialect-word	わいの妹はな 身も心もきれいな…	나의 여동생은 몸도 마음도 예쁘네…	fix	normalize
 normalize:dialect-word	ほんで ある日	그래서 어느 날	fix	normalize
 normalize:dialect-keep	赤か青で答えて	빨강이나 파랑으로 대답해	keep	normalize
 normalize:dialect-keep	有難うございます！！	고맙습니다!!	keep	normalize

@@ -1,0 +1,26 @@
+# 규칙: LEX-8328
+rule	input	expected	kind	layer
+segmentation:aux-row-cuts	ポーズを作ってみせる	lacks:다툰	fix	lookup
+segmentation:aux-row-cuts	必ず行ってみせるさ。	lacks:다툴	fix	lookup
+segmentation:aux-row-cuts	隙間を作ってみせると、	lacks:다투면	fix	lookup
+segmentation:aux-row-cuts	依頼を受けていただきます	lacks:받고 있었다	fix	lookup
+segmentation:aux-row-cuts	しっかりとうなずいた。	has:끄덕였다	fix	lookup
+segmentation:aux-row-cuts	うんうんとうなずく人	has:끄덕이는	fix	lookup
+segmentation:aux-row-cuts	誰も気にしていなさそうだ。	has:신경 쓰고 있지 않을 것 같	fix	lookup
+segmentation:aux-row-cuts	エラーは起こしていなさそうだ	has:있지 않을 것 같	fix	lookup
+segmentation:aux-row-cuts	誰もいなさそうだ。	has:없을 것 같	fix	lookup
+segmentation:aux-row-cuts	作ってみせた。	has:만들어 보였다	keep	lookup
+segmentation:aux-row-cuts	行ってみた。	has:가 보았다	keep	lookup
+segmentation:aux-row-cuts	作ってみたい。	has:만들어 보고 싶	keep	lookup
+segmentation:aux-row-cuts	受けていただけだ。	has:받고 있	keep	lookup
+segmentation:aux-row-cuts	問うなよ	has:묻지 마	keep	lookup
+segmentation:aux-row-cuts	それはいいな。	has:좋	keep	lookup
+segmentation:aux-row-cuts	気にしてなさそうだ	has:않을 것 같	keep	lookup
+segmentation:aux-row-cuts	立っていただけなのに殴られた。	has:서 있었을 뿐인데	keep	lookup
+segmentation:aux-row-cuts	座っていただけなので。	has:앉아 있었을 뿐이므로	keep	lookup
+segmentation:aux-row-cuts	持っていただけなら。	has:가지고 있었을 뿐이라면	keep	lookup
+segmentation:aux-row-cuts	座っていただけな。	has:앉아 있었을 뿐	keep	lookup
+segmentation:aux-row-cuts	検査を受けていただけないか。	has:받아 주실 수 없	fix	lookup
+segmentation:aux-row-cuts	検査を受けていただけそうですか。	has:받아 주실 것 같	fix	lookup
+segmentation:aux-row-cuts	検査を受けていただけず残念です。	has:받아 주시지 않	fix	lookup
+segmentation:aux-row-cuts	検査を受けていただかなくては。	has:받아 주셔야	fix	lookup

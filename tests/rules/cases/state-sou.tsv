@@ -1,0 +1,10 @@
+# 규칙: GRM-8264
+rule	input	expected	kind	layer
+cx:te-sou:5	困ってそうだ	곤란할 것 같다	fix	rewrites
+cx:te-sou:5	何か知ってそうな顔	뭔가 알고 있을 것 같은 얼굴	keep	rewrites
+cx:te-sou:6	かなり困ってそう。	꽤 곤란할 것 같다.	fix	rewrites
+cx:te-sou:6	雨が降ってそう。	비가 오고 있을 것 같다.	keep	rewrites
+cx:te-sou:7	まだ開いてそうな店	아직 열려 있을 것 같은 가게	fix	rewrites
+cx:te-sou:7	何か書いてそうな紙	뭔가 쓰고 있을 것 같은 종이	keep	rewrites
+cx:te-sou:8	あの店はまだ開いてそう。	그 가게는 아직 열려 있을 것 같다.	fix	rewrites
+cx:te-sou:8	まだ寝てそう。	아직 자고 있을 것 같다.	keep	rewrites

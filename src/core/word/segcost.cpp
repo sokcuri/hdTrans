@@ -18,6 +18,7 @@
 // formatted only for the paths printed.
 
 #include <algorithm>
+#include <array>
 #include <functional>
 #include <limits>
 #include <memory>
@@ -28,6 +29,7 @@
 
 #include "core/dict/char_readings.h"
 #include "core/dict/classes.h"
+#include "core/output/pieces.h"
 #include "core/text/unicode.h"
 #include "core/word/strings.h"
 #include "core/word/util.h"
@@ -52,6 +54,7 @@ struct SegEdge {
     bool conj = false;                  // a verb or adjective with its ending matched
     bool aux = false;                   // a verb that can follow a verb in て (aux.te-start)
     int from = 0;                       // the start of the span
+    int seam = 0;                       // what AddSeams added to cost
     // For --why only: the code, layer and gloss of the edge, and its cost terms, formatted by
     // EdgeLabel; label is set where it is formatted already.
     std::string code, gloss, terms, label;
@@ -310,6 +313,7 @@ void AddSeams(std::string_view s, std::vector<std::vector<SegEdge>>& edges, int 
     for (auto& [x, pieces] : seams) {
         if (pieces >= kInf || pieces <= x->cost) continue;
         if (detail) AddTerm(*x, "particle-seam " + std::to_string(pieces - x->cost));
+        x->seam = pieces - x->cost;
         x->cost = pieces;
     }
 }
@@ -356,6 +360,18 @@ void Worker::SegEdgesAt(std::string_view s, int p, int token, bool detail, std::
     std::string terms;
     std::string* const tp = detail ? &terms : nullptr;
     dict::Candidates found = WordInfo(rest, kModeGeneral);
+    if (settings.kanaText) {
+        // The rows of the layer kana-text are edges of the lattice alone: the search meets one only as the word
+        // LatticeKanaText puts first.
+        for (const dict::UserEntry* e : KanaTextAt(rest)) {
+            dict::Candidate c;
+            c.source = e->key;
+            c.target = e->target;
+            c.codes = e->codes;
+            c.user = e;
+            found.list.push_back(c);
+        }
+    }
     // The name-layer rows of found.list point into found.names; the edges and records keep those
     // pointers, so the names live in the arena as DoLookup keeps them.
     if (!found.names.empty()) {
@@ -1324,6 +1340,311 @@ Record* Worker::LatticeKana(Record* records, std::string_view full, int cursor, 
     latticePick_ = {};
     RewindProbe(mark);
     segDecided_.emplace_back(cursor, lead.end);
+    return front;
+}
+
+namespace {
+
+// The rows of the layer kana-text.
+struct KanaTextRows {
+    const dict::UserText* rows;
+    bool Holds(const dict::UserEntry* e) const {
+        if (e == nullptr || rows == nullptr || rows->Entries().empty()) return false;
+        const std::less<const dict::UserEntry*> less;
+        return !less(e, &rows->Entries().front()) && !less(&rows->Entries().back(), e);
+    }
+};
+
+}  // namespace
+
+// The lattice of one phrase of a line written in kana (LatticeKanaText), from the first cursor asked at to its end: the
+// edges by offset from start, and by edge the four tables of the reading after it.
+struct KanaTextPhrase {
+    const char* text = nullptr;  // the token's text
+    std::string phrase;          // its kana from start to stop
+    int token = -1, start = 0, stop = 0;
+    std::vector<std::vector<SegEdge>> edges;
+    std::array<std::vector<std::vector<int>>, 4> tables;
+};
+
+bool Worker::JoinsBefore(int token) const {
+    const std::size_t at = static_cast<std::size_t>(token);
+    if (token <= 0 || (at < tokens.size() && tokens[at].sourceBegin > tokens[at - 1].sourceEnd)) return false;
+    const char32_t r = DecodeLastRune(Tok(token - 1).text).cp;
+    return HiraRune(r) || KataRune(r) || text::IsKanji(r) || (r >= U'가' && r <= U'힣') || LatinRune(r) || (r >= U'0' && r <= U'9') ||
+           (r >= U'０' && r <= U'９');
+}
+
+std::vector<const dict::UserEntry*> Worker::KanaTextAt(std::string_view text) const {
+    constexpr int kLongestName = 8;  // the kana of the longest name looked for among the document's surfaces
+    if (snapshot.KanaText() == nullptr) return {};
+    std::vector<const dict::UserEntry*> rows = snapshot.KanaText()->Search(text, dict::LookupMode::General);
+    if (rows.empty()) return rows;
+    std::size_t name = 0;  // the bytes of the longest name
+    if (lookupContext.plain != nullptr) {
+        for (const dict::UserEntry* e : lookupContext.plain->Search(text, dict::LookupMode::General)) {
+            if (e->name || e->file == dict::kListedFile) name = std::max(name, e->key.size());
+        }
+    }
+    if (lookupContext.named != nullptr && !lookupContext.named->empty()) {
+        int end = 0;
+        for (int i = 0; i < kLongestName && end < static_cast<int>(text.size()) && (HiraRune(RuneAt(text, end)) || KataRune(RuneAt(text, end))); i++) {
+            end += CharLen(text, end);
+            if (lookupContext.named->contains(text.substr(0, static_cast<std::size_t>(end)))) name = std::max(name, static_cast<std::size_t>(end));
+        }
+    }
+    if (name > 0) std::erase_if(rows, [&](const dict::UserEntry* e) { return e->key.size() <= name; });
+    return rows;
+}
+
+// LEX-8370: in a line written in kana (Settings::kanaText) a phrase between spaces is read by the lattice in two cases;
+// else the search's order stands. The record of the first word of the lattice's path goes first
+// - where every path from the search's pick has a defect (a kana no word reads, a bare stem, a stray kana) and a path
+//   without one is cheaper;
+// - where a noun and particles alone read the phrase to its end no dearer than any path from the pick, whose readings
+//   all have two words or more beside particles (たいいく|の, not たい|いくの).
+Record* Worker::LatticeKanaText(Record* records, std::string_view full, int cursor, int token, const Item* parent) {
+    constexpr int kMaxChars = 24;
+    const SegCosts& t = snapshot.SegCostTable();
+    if (records != nullptr && records->user != nullptr && records->user->force) return records;
+    const int size = static_cast<int>(full.size());
+    if (cursor < 0 || cursor >= size || !HiraRune(RuneAt(full, cursor))) return records;
+    // Kana after a verb or an adjective are mostly its ending or an auxiliary (やり|たいこ is やりたい|こと).
+    const char before = parent != nullptr && cursor > 0 && parent->start + parent->length == cursor ? At(parent->Code(0), 0) : '\0';
+    const bool afterVerb = before == '4' || before == '7';
+    // The phrase around the cursor: a run of more kana is no phrase of spaced text.
+    const auto kana = [&](int at) { return HiraRune(RuneAt(full, at)) || KataRune(RuneAt(full, at)); };
+    int chars = 0;
+    int stop = cursor;
+    for (; stop < size && chars <= kMaxChars && kana(stop); chars++) stop += CharLen(full, stop);
+    for (int p = cursor; p > 0 && chars <= kMaxChars && kana(RuneBefore(full, p)); chars++) p = RuneBefore(full, p);
+    if (chars > kMaxChars) return records;
+    const KanaTextRows rows{snapshot.KanaText()};
+    const std::string_view here = full.substr(static_cast<std::size_t>(cursor));
+    const bool layer = !KanaTextAt(here).empty();
+    // Neither a lone kana nor kana after a verb starts with another word than the search's, but for a row of the layer.
+    if (!layer && (afterVerb || cursor + CharLen(full, cursor) == stop)) return records;
+    const ProbeMark mark = MarkProbe();
+    Item* const pick = records == nullptr ? nullptr : InsertLateCandidate(full, cursor, token, records);
+    latticePick_ = {full.data(), full.size(), cursor, token, records, pick};
+    if (pick != nullptr && (pick->start != cursor || pick->length <= 0)) return records;
+    // With no pick the search leaves the kana unread.
+    const int e0 = cursor + (pick != nullptr ? pick->length : CharLen(full, cursor));
+    const Entry* const entry = pick != nullptr && pick->group != nullptr && !pick->group->entries.empty() ? pick->group->entries.front() : nullptr;
+    // A word that reads the phrase to its end has no cheaper reading, but a proper noun may be a common one (ほし).
+    if (e0 == stop && entry != nullptr && !(entry->field.empty() && Has(entry->gattr, "Nm")) && entry->cls != 'P' && entry->code != "130" && pick->length > CharLen(full, cursor)) return records;
+    // A set phrase stands (まいったな of まいったなあ).
+    if (entry != nullptr && entry->code.starts_with('9')) return records;
+    const std::string pickPart = entry == nullptr ? std::string() : std::string(1, entry->cls ? entry->cls : '?') + std::string(entry->code);
+    // A drawn-out word (やーね, はこ～) and one right after a word of the token before (デレデレすな) are read by no row of the
+    // layer kana-text.
+    const char32_t following = token + 1 < TokenCount() ? text::DecodeRune(Tok(token + 1).text).cp : 0;
+    const bool drawn = following == output::kLengthenMark || following == output::kDrawnMark || RuneIn(following, "ー～〜~");
+    const bool joined = JoinsBefore(token);
+    // Without a row of the layer the lattice finds a better word only over a noun of one kana (つ|ぎは) or an adjective
+    // (たい|いくの), so it is built for those alone.
+    if (!layer && (entry == nullptr || (!entry->code.starts_with('7') && !(entry->code.starts_with('1') && pick->length == CharLen(full, cursor))))) return records;
+    // The edges of the phrase from the first cursor the search asks at, and the tables below, serve its later cursors.
+    if (kanaPhrase_ == nullptr) kanaPhrase_ = std::make_shared<KanaTextPhrase>();
+    KanaTextPhrase& w = *kanaPhrase_;
+    const bool known = w.text == full.data() && w.token == token && w.stop == stop && cursor >= w.start &&
+                       w.phrase == full.substr(static_cast<std::size_t>(w.start), static_cast<std::size_t>(stop - w.start));
+    if (!known) {
+        // No word crosses the end of the phrase (それ、 is not the verb of それて).
+        SegWindowFor(full, cursor, stop, token);
+        w.edges = std::move(segWindow_->edges);
+        segWindow_->edges.clear();
+        w.text = full.data();
+        w.phrase = full.substr(static_cast<std::size_t>(cursor), static_cast<std::size_t>(stop - cursor));
+        w.token = token;
+        w.start = cursor;
+        w.stop = stop;
+    }
+    const int start = w.start;
+    auto edgesAt = [&](int p) -> const std::vector<SegEdge>& { return w.edges[static_cast<std::size_t>(p - start)]; };
+    auto defect = [&](const SegEdge& e) {
+        const bool spelled = e.user != nullptr && e.user->kana;
+        if (spelled) return false;
+        // A particle does not start a phrase; one kana of a longer phrase is no content word, nor a verb with no ending
+        // but before に (みに いく).
+        const bool lone = e.end - e.from == CharLen(full, e.from) && !(e.from == 0 && e.end == size) && !e.particle && e.word &&
+                          (e.conj ? !full.substr(static_cast<std::size_t>(e.end)).starts_with("に") && !full.substr(static_cast<std::size_t>(e.from)).starts_with("し")
+                                  : !e.part.empty() && std::string_view(e.from == 0 ? "NGEKCIQ" : "NGEKCI").find(e.part[0]) != std::string_view::npos);
+        return lone || KanaDefect(full, e) || (e.particle && e.from == 0);
+    };
+    // The search's reading is priced without the seams, and so is a noun spelled in kana, whose kana spell particles by
+    // chance (すな, おと).
+    auto plain = [](const SegEdge& e, int cost) { return cost - e.seam; };
+    auto priced = [&](const SegEdge& e, int cost) {
+        if (e.user == nullptr || !e.user->kana) return cost;
+        return cost - e.seam - (rows.Holds(e.user) && Chars(e.user->key) == 1 ? t[dict::kSegLoneKana] : 0);
+    };
+    // て and って after a noun of the layer are the ending of a verb (ほして おいて), and a verb of a longer stem from the same
+    // kana, or a word of word.over-kana-text (おとおり), stands.
+    auto fits = [&](const SegEdge& e) {
+        if (!rows.Holds(e.user)) return true;
+        const std::string_view next = full.substr(static_cast<std::size_t>(e.end));
+        if (dict::StartsWithMember(HDTRANS_CLASS("word.over-kana-text"), full.substr(static_cast<std::size_t>(e.from))) > 0) return false;
+        if (drawn || next.starts_with("て") || next.starts_with("って")) return false;
+        const auto& others = edgesAt(e.from);
+        return std::none_of(others.begin(), others.end(), [&](const SegEdge& v) { return v.conj && v.key > e.key; });
+    };
+    // A row of the layer kana-text starts a phrase or follows a mark, a particle of one kana, a prenominal or an
+    // adjective: after a verb or a noun its kana are mostly the rest of that word (ときたまご is no まご, しらたまこ no たま).
+    auto opens = [&](std::string_view word, char kind) {
+        if (kind == '2') return dict::InClass(HDTRANS_CLASS("particle.before-kana-text"), word);
+        return kind == '0' || kind == '6' || kind == '7' || kind == '8';
+    };
+    // Before a verb, or one more kana that is no particle, they are the head of another word (おと|すんじゃない, おと|め).
+    auto follows = [&](const SegEdge& l, const SegEdge& e) {
+        // A verb row that holds the particle (になる, がある) stands after the noun.
+        if (rows.Holds(l.user) && !e.particle &&
+            (e.conj ? dict::StartsWithMember(HDTRANS_CLASS("particle.kana-text-verb-head"), full.substr(static_cast<std::size_t>(e.from))) == 0
+                    : e.end - e.from == CharLen(full, e.from))) {
+            return false;
+        }
+        return !rows.Holds(e.user) || (Chars(e.user->key) > 1 && l.part.size() == 4 && opens(full.substr(static_cast<std::size_t>(l.from), static_cast<std::size_t>(l.end - l.from)), l.part[1]));
+    };
+    const bool open = (cursor == 0 && !joined) || (parent != nullptr && parent->start + parent->length == cursor &&
+                                      opens(full.substr(static_cast<std::size_t>(parent->start), static_cast<std::size_t>(parent->length)), At(parent->Code(0), 0)));
+    // By edge, the cheapest steps after it to stop, by any edges (rest), by edges with no defect (clean) and by
+    // particles alone (tail); and the fewest words beside particles after it by edges with no defect (words).
+    auto& [rest, clean, tail, words] = w.tables;
+    if (!known) {
+        for (auto& table : w.tables) table.assign(w.edges.size(), {});
+    }
+    for (int p = stop; !known && p-- > start;) {
+        if ((static_cast<unsigned char>(full[static_cast<std::size_t>(p)]) & 0xC0) == 0x80) continue;
+        const std::size_t i = static_cast<std::size_t>(p - start);
+        const auto& from = w.edges[i];
+        for (auto& table : w.tables) table[i].assign(from.size(), kInf);
+        for (std::size_t k = 0; k < from.size(); k++) {
+            const SegEdge& e = from[k];
+            if (e.end > stop || e.end <= p) continue;
+            if (e.end == stop) {
+                rest[i][k] = clean[i][k] = tail[i][k] = words[i][k] = 0;
+                continue;
+            }
+            const std::size_t j = static_cast<std::size_t>(e.end - start);
+            for (std::size_t m = 0; m < rest[j].size(); m++) {
+                if (rest[j][m] >= kInf) continue;
+                const SegEdge& r = w.edges[j][m];
+                const int step = Step(t, full, edgesAt, e, r);
+                if (step >= kInf) continue;
+                rest[i][k] = std::min(rest[i][k], plain(r, step) + rest[j][m]);
+                if (defect(r) || clean[j][m] >= kInf || !follows(e, r) || !fits(r)) continue;
+                clean[i][k] = std::min(clean[i][k], priced(r, step) + clean[j][m]);
+                words[i][k] = std::min(words[i][k], words[j][m] + (r.particle ? 0 : 1));
+                if (r.particle && tail[j][m] < kInf) tail[i][k] = std::min(tail[i][k], priced(r, step) + tail[j][m]);
+            }
+        }
+    }
+    const std::size_t at = static_cast<std::size_t>(cursor - start);
+    const auto& first = w.edges[at];
+    if (rest[at].size() != first.size()) return records;
+    int record = kInf, sameEnd = kInf, count = kInf;
+    bool sound = false;  // a reading from the pick with no defect
+    for (std::size_t k = 0; k < first.size(); k++) {
+        const SegEdge& e = first[k];
+        if (rest[at][k] >= kInf || e.end != e0) continue;
+        sameEnd = std::min(sameEnd, plain(e, e.cost) + rest[at][k]);
+        if (!e.word || e.part != pickPart) continue;
+        record = std::min(record, plain(e, e.cost) + rest[at][k]);
+        if (clean[at][k] >= kInf || defect(e)) continue;
+        sound = true;
+        count = std::min(count, words[at][k] + (e.particle ? 0 : 1));
+    }
+    // The pick runs on past the edges of its row (にぎやか with its に), or a kana no word reads.
+    if (record >= kInf && entry != nullptr && !(entry->field.empty() && Has(entry->gattr, "Nm"))) return records;
+    if (record >= kInf) record = sameEnd;
+    // An adjective of three kana or more and its noun are a phrase (たのしい|こと); a shorter one may be a piece (たい|いんの).
+    const bool phrase = pickPart.size() > 1 && pickPart[1] == '7' && Chars(full.substr(static_cast<std::size_t>(cursor), static_cast<std::size_t>(e0 - cursor))) >= 3;
+    const SegEdge* lead = nullptr;
+    int best = kInf;
+    for (std::size_t k = 0; k < first.size(); k++) {
+        const SegEdge& e = first[k];
+        if (clean[at][k] >= kInf || defect(e) || e.part.size() != 4 || (rows.Holds(e.user) ? !open || !fits(e) : afterVerb)) continue;
+        // A particle is no word to lead with, a verb or adjective of one kana before its ending spells too many words by
+        // chance, and a noun of one kana (て, め) starts the phrase before a case particle.
+        if (e.part[1] == '2' || (e.conj && e.key == CharLen(full, e.from))) continue;
+        if (rows.Holds(e.user) && Chars(e.user->key) == 1 &&
+            (cursor != 0 || dict::StartsWithMember(HDTRANS_CLASS("particle.after-one-kana-noun"), full.substr(static_cast<std::size_t>(e.end))) == 0)) {
+            continue;
+        }
+        // 会いに is the verb: the search reads a noun spelled as a continuative before に by its own order.
+        if (e.user == nullptr && e.part[1] == '1' && full.substr(static_cast<std::size_t>(e.end)).starts_with("に") &&
+            std::any_of(first.begin(), first.end(), [&](const SegEdge& v) { return v.conj && v.end == e.end; })) {
+            continue;
+        }
+        // あいて いる is the て form of a verb.
+        if (rows.Holds(e.user) && e.end == stop && e.user->key.ends_with("て")) continue;
+        int cost = priced(e, e.cost) + clean[at][k];
+        if (sound) {
+            if (e.part[1] != '1' || tail[at][k] >= kInf || CharLen(full, e.from) >= e.end - e.from || pickPart.size() < 2 || pickPart[1] == '0' || phrase) continue;
+            cost = priced(e, e.cost) + tail[at][k];
+            if (cost > record || (count < 2 && !(cost < record && rows.Holds(e.user)))) continue;
+        } else if (cost > record - (e.conj ? t[dict::kSegWord] : 0) || (cost == record && (e.user == nullptr || !e.user->kana))) {
+            continue;
+        }
+        if (cost < best || (cost == best && e.end > lead->end)) {
+            best = cost;
+            lead = &e;
+        }
+    }
+    // The cheapest reading decides only where it starts with a noun, an adjectival noun, a verb or an adjective, and no name.
+    if (lead != nullptr && (std::string_view("1478").find(lead->part[1]) == std::string_view::npos || NameEdge(*lead))) return records;
+    if (lead == nullptr || (pick != nullptr && lead->end == e0 && lead->part == pickPart)) return records;
+    const int key = lead->key, leadEnd = lead->end;
+    const char kind = lead->part[1];
+    const dict::UserEntry* const user = lead->user;
+    if (rows.Holds(user)) {
+        // A row of the layer kana-text, which the lookup does not return.
+        Record* r = NewRecord();
+        r->source = user->key;
+        r->target.assign(user->target);
+        r->partCode = user->codes->partText;
+        r->semantic = user->codes->sem.Text();
+        r->attr.assign(user->codes->gram.Text());
+        r->dictCode = user->codes->dict.Text();
+        r->user = user;
+        r->child = records;
+        latticePick_ = {};
+        segDecided_.emplace_back(cursor, leadEnd);
+        return r;
+    }
+    auto leads = [&](const Record* r) { return static_cast<int>(r->source.size()) == key && (r->user != nullptr) == (user != nullptr) && r->partCode.size() == 4 && r->partCode[1] == kind; };
+    // The search reads the word as the lattice does.
+    const ProbeMark copied = MarkProbe();
+    Record* copies = nullptr;
+    Record** copyTail = &copies;
+    for (const Record* r = records; r != nullptr; r = r->child) {
+        if (!leads(r)) continue;
+        Record* c = NewRecord();
+        *c = *r;
+        c->child = nullptr;
+        *copyTail = c;
+        copyTail = &c->child;
+    }
+    const Item* v = copies == nullptr ? nullptr : InsertLateCandidate(full, cursor, token, copies);
+    const bool same = v != nullptr && v->start == cursor && cursor + v->length == leadEnd;
+    RewindProbe(copied);
+    if (!same) return records;
+    Record* front = nullptr;
+    Record* back = nullptr;
+    Record** frontTail = &front;
+    Record** backTail = &back;
+    for (Record* r = records; r != nullptr;) {
+        Record* next = r->child;
+        r->child = nullptr;
+        Record**& into = leads(r) ? frontTail : backTail;
+        *into = r;
+        into = &r->child;
+        r = next;
+    }
+    *frontTail = back;
+    latticePick_ = {};
+    RewindProbe(mark);
+    segDecided_.emplace_back(cursor, leadEnd);
     return front;
 }
 

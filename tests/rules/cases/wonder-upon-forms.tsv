@@ -1,0 +1,44 @@
+# 규칙: GRM-8214, GRM-8215, GRM-8216, GRM-8217, GRM-8218
+rule	input	expected	kind	layer
+cx:wh-darou:10	どうしたんだろう。	has:했을까	fix	rewrites
+cx:wh-darou:10	「どっちが良かったんだろうな」	has:좋았을까	fix	rewrites
+cx:wh-darou:10	「なにをくれたんだろうね？」	has:줬을까	fix	rewrites
+cx:wh-darou:10	なんてことをしてしまったんだろう。	has:해버렸을까	fix	rewrites
+cx:wh-darou:10	たぶん、トイレに行ったんだろう。	has:갔을 것이다	keep	rewrites
+cx:wh-darou:10	「どこかで戦ったんだろう」	lacks:까」	keep	rewrites
+cx:wh-darou:10	何が起きたか知らないんだろう。	has:모르겠지	keep	rewrites
+cx:wh-darou:10	それは誰のためにもならないだろう。	has:것이다	keep	rewrites
+cx:wh-darou:10	どう見てもそうは見えないだろう。	has:것이다	keep	rewrites
+cx:wh-darou:20	誰のせいなんだろうね……。	has:탓일까	fix	rewrites
+cx:wh-darou:20	いつものことなんだろう。	has:평소의 일이겠지	keep	rewrites
+cx:nari-upon:10	ドアを開けるなり、破裂音が鳴り響いた。	has:열자마자,	fix	rewrites
+cx:nari-upon:10	会議が再開されるなり、議長は口を開いた。	has:재개되자마자,	fix	rewrites
+cx:nari-upon:10	死ぬなり生きるなり勝手にしろ。	has:죽든지 살든지	keep	rewrites
+cx:nari-upon:10	「電話するなり、何とかしろ」	has:전화하든지	keep	rewrites
+cx:nari-upon:10	ピンを戻すなり、何かしらの処理を行う。	has:되돌리든지	keep	rewrites
+cx:sore-ni-verb:10	それに驚いた彼も跳ねた。	has:그것에 놀란	fix	rewrites
+cx:sore-ni-verb:10	「それに見合う会社に行かないと」	has:그것에	fix	rewrites
+cx:sore-ni-verb:10	「それに驚くほど安い」	has:게다가	keep	rewrites
+cx:wh-darou:10	「誰よりも強いだろう」	lacks:까」	keep	rewrites
+cx:nari-upon:10	「逃げるなり、すればいい」	has:도망치든지	keep	rewrites
+cx:sore-ni-verb:10	それに疲れて集中力を欠く。	has:게다가 지쳐	keep	rewrites
+cx:sore-ni-verb:10	「それに彼女は普通の子だ」	has:게다가	keep	rewrites
+cx:datteba:5	「君のことが好きなんだってば」	has:좋아한다니까	fix	rewrites
+cx:datteba:5	「彼ってば本当に好きね」	lacks:니까	keep	rewrites
+cx:datteba:10	「それがダメなんだってば」	has:안 된다니까	fix	rewrites
+cx:datteba:10	「痛いってば」	has:아프다니까	keep	rewrites
+cx:datteba:15	そういうとこが嫌なんだってば。	has:싫다니까	fix	rewrites
+cx:datteba:15	「学生なんだってば」	has:학생이라니까	keep	rewrites
+cx:datteba:20	「内緒だってば」	has:비밀이라니까	fix	rewrites
+cx:datteba:20	「彼ってば怖がりで」	has:그는 정말	keep	rewrites
+cx:sore-dake:10	「えっ？　それだけ？」	has:그것뿐?	fix	rewrites
+cx:sore-dake:10	ただそれだけだ。	has:그것뿐이다	fix	rewrites
+cx:sore-dake:10	それだけ言って、ドアは閉められた。	has:그것만 말해	keep	rewrites
+cx:sore-dake:10	「それだけはやめてくれ！」	has:그것만은	keep	rewrites
+cx:sore-dake:20	それだけ、今日の結果がうれしかった。	has:그만큼,	fix	rewrites
+cx:sore-dake:20	「それだけの金額を回す」	has:그만큼의 금액	fix	rewrites
+cx:sore-dake:20	「それだけの理由で？」	has:그것만의	keep	rewrites
+cx:sore-dake:20	「それだけじゃない気がする」	has:그것만이 아닌	keep	rewrites
+cx:sore-dake:30	それだけ機会も増える。	has:그만큼 기회도	fix	rewrites
+cx:sore-dake:30	「それだけ確認したい」	has:그것만 확인	keep	rewrites
+cx:sore-dake:20	「それだけ明確に答えてください」	lacks:그만큼	keep	rewrites

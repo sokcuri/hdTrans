@@ -85,7 +85,7 @@ cx:sa-final:10	「そうさ、俺がやった」	has:그래	keep	rewrites
 cx:sa-final:10	「誰だってそう思うさ」	has:생각하지	keep	rewrites
 cx:sa-final:10	「知ってるさ」	lacks:거야	keep	rewrites
 cx:tete-ii:10	「先食べてていいよ。」	has:먹고 있어도 돼	fix	rewrites
-cx:tete-ii:10	「寝てていいわよ？」	has:있어도 돼	fix	rewrites
+cx:tete-ii:10	「寝てていいわよ？」	has:있어도 되는데?	fix	rewrites
 cx:tete-ii:10	「先に行ってていい」	has:있어도 돼	fix	rewrites
 cx:tete-ii:10	「ここで本読んでていいかな？」	has:있어도 될까	fix	rewrites
 cx:tete-ii:10	「先帰ってていいから」	has:있어도 되니까	fix	rewrites
@@ -179,6 +179,11 @@ cx:tete-ii:22	「ちょっと部屋で横になっててもいいですか？」
 cx:saki-teru-ne:12	「その先は通行止めになってるからルートを変えなさい」	lacks:있을 테니까	keep	rewrites
 dict:w:35911	「わけないじゃんわけないじゃん」	lacks:리가	keep	local
 cx:na-observed:33	「遊びになんかくんなっ！」	has:지 마	keep	rewrites
+cx:na-observed:33	よく言うわ (太郎)もめるな もめるな	has:옥신각신하지 마 옥신각신하지 마	fix	rewrites
+cx:na-observed:33	(次郎)よく言うよ (太郎)泣くな	has:울지 마	fix	rewrites
+cx:na-observed:33	(太郎)よく食べるな	has:잘 먹는구나	keep	rewrites
+cx:na-observed:33	(太郎)よく食べるな 君は	has:잘 먹는구나	keep	rewrites
+cx:na-observed:33	よく(本当に)食べるな	잘(정말) 먹는구나	keep	rewrites
 cx:sa-final:10	「今度こそ…護り抜くさ。」	lacks:거야	keep	rewrites
 cx:sa-final:10	「そのためならなんだってやるさ」	lacks:거야	keep	rewrites
 dict:w:35910	慣れればわけない。	has:수월	keep	defaults

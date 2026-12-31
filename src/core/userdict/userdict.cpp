@@ -437,7 +437,7 @@ Compiled Parse(std::string_view text, int file, Context& ctx, std::vector<Source
     return out;
 }
 
-std::vector<dict::UserEntry> KanaSpellings(std::string_view text, const dict::Dict& base, dict::CodeTable& codes) {
+std::vector<dict::UserEntry> KanaSpellings(std::string_view text, const dict::Dict& base, dict::CodeTable& codes, bool senses) {
     std::vector<dict::UserEntry> out;
     int n = 0;
     for (std::string_view line : internal::Split(text, '\n')) {
@@ -446,12 +446,14 @@ std::vector<dict::UserEntry> KanaSpellings(std::string_view text, const dict::Di
         const std::vector<std::string_view> f = internal::Split(line, '\t');
         if (f.size() < 2 || f[0].empty() || f[0].starts_with("//")) continue;
         const std::string_view cls = f.size() > 2 ? f[2] : std::string_view();
+        const std::string_view sense = senses && f.size() > 3 ? f[3] : std::string_view();
         bool seen[256] = {};
         std::string rows;
         for (const dict::Record& r : base.Records(f[1])) {
             const std::string& part = r.codes->partText;
             if (part.size() < 2) continue;
             const char d = part[1];
+            if (!sense.empty() && r.target != sense) continue;
             // A verb spelling takes the first verb record of its key in each conjugation row, so that the
             // conjugation of the text picks the row it fits (うごく: 動 + く of 動く, not 動ずる; LEX-5920); other
             // classes take the first record.

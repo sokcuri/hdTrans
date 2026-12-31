@@ -1,11 +1,11 @@
 # 규칙: LAY-14, LAY-40
 rule	input	expected	kind	layer
-wrapped:cut-word	多くの人に見られていま\nす。	많은 사람에게 보이고 있습니다\n.	fix	driver
-wrapped:cut-word	天気は変わるでし\nょう。	날씨는 바뀌겠지요\n.	fix	driver
-wrapped:cut-word	男が逮捕されま\nした。	남자가 체포되었습니다\n.	fix	driver
-wrapped:cut-word	賞金女王に輝きまし\nた、	상금 여왕에게 빛났습니다\n,	fix	driver
-wrapped:cut-word	イベントはあすまで開かれま\nす。	이벤트는 내일까지 열립니다\n.	fix	driver
-wrapped:cut-word	ちょっとスピンが入ってま\nすね。	조금 스핀이 들어가네요\n.	fix	driver
+wrapped:cut-word	多くの人に見られていま\nす。	많은 사람에게 보이고\n있습니다.	fix	driver
+wrapped:cut-word	天気は変わるでし\nょう。	날씨는\n바뀌겠지요.	fix	driver
+wrapped:cut-word	男が逮捕されま\nした。	남자가\n체포되었습니다.	fix	driver
+wrapped:cut-word	賞金女王に輝きまし\nた、	상금 여왕에게\n빛났습니다,	fix	driver
+wrapped:cut-word	イベントはあすまで開かれま\nす。	이벤트는 내일까지\n열립니다.	fix	driver
+wrapped:cut-word	ちょっとスピンが入ってま\nすね。	조금 스핀이\n들어가네요.	fix	driver
 wrapped:cut-word	汚れを除去する技\n術の開発	더러움을 제거하는 기술의\n개발	fix	driver
 wrapped:cut-word	十分に注\n意を	충분히 주의\n를	fix	driver
 wrapped:cut-word	みんなで楽\nしめる	모두\n즐길 수 있다	fix	driver

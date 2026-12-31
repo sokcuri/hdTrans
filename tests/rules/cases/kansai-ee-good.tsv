@@ -1,0 +1,22 @@
+# 규칙: GRM-8235
+rule	input	expected	kind	layer
+normalize:kansai-ee-good	ええの？ 優しいな。	괜찮아? 다정하네.	fix	normalize
+normalize:kansai-ee-good	ええの？	괜찮아?	fix	normalize
+normalize:kansai-ee-good	入ってええ？	들어가도 돼?	fix	normalize
+normalize:kansai-ee-good	かっこええなあ。	근사하구나.	fix	normalize
+normalize:kansai-ee-good	早く寝たらええ。	빨리 자면 좋다.	fix	normalize
+normalize:kansai-ee-good	お前がええと思う。	네가 좋다고 생각한다.	fix	normalize
+normalize:kansai-ee-good	ええやないか！	좋잖아!	fix	normalize
+normalize:kansai-ee-good	ええ、そうです。	네, 그렇습니다.	keep	normalize
+normalize:kansai-ee-good	ええ。	네.	keep	normalize
+normalize:kansai-ee-good	ええと、その……	음, 그……	keep	normalize
+normalize:kansai-ee-good	ええっ！？	에엣!?	keep	normalize
+normalize:kansai-ee-good	つええやつだ。	강한 녀석이다.	keep	normalize
+normalize:kansai-ee-good	助けてええ！	도와줘!	keep	normalize
+normalize:kansai-ee-good	すげええ！	대박~!	keep	normalize
+normalize:kansai-ee-good	ええ、大丈夫。	네, 괜찮아.	keep	normalize
+normalize:kansai-ee-good	ええ確かに。	네, 확실히.	keep	normalize
+normalize:kansai-ee-good	ええい、やめろ。	에잇, 그만두어라.	keep	normalize
+normalize:kansai-ee-good	考えてみればええ、そうですね。	생각해 보면 네, 그렇네요.	keep	normalize
+normalize:kansai-ee-good	見てみたらええ、本当でした。	보았더니 네, 사실이었습니다.	keep	normalize
+normalize:kansai-ee-good	彼がええと思い出そうとする。	그가 음 생각해 내려고 한다.	keep	normalize

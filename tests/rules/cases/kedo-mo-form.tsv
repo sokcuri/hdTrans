@@ -1,0 +1,6 @@
+# 규칙: GRM-8212
+rule	input	expected	kind	layer
+cx:kedo-mo:10	強いですけども	강하지만	fix	rewrites
+cx:kedo-mo:10	雨だったけども	비였지만	fix	rewrites
+cx:kedo-mo:10	だけども行くよ	하지만 갈게	fix	rewrites
+cx:kedo-mo:10	猫も好きだ	고양이도 좋아한다	keep	rewrites

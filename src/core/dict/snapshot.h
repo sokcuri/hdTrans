@@ -31,7 +31,7 @@
 //     base words (userdict::KanaSpellings), of the layers prefilter and postfilter
 //     filter rows (filter.h), and the base files plain dictionaries (userdict::Parse),
 //     numbered in order from 0; a plain line that does not compile fails the load. The
-//     layers kana, readings, prefilter, postfilter and seg-costs are for plain files only, the
+//     layers kana, kana-text, kana-fallback, readings, prefilter, postfilter and seg-costs are for plain files only, the
 //     others but base for column files only.
 //   - The user dictionary file, when given and present, loads after the folders.
 //     Its dictionary header, if any, is "#! layer=user": as a column file it joins
@@ -47,11 +47,16 @@
 //     after the sense table, so a folder without them numbers the marker families as before.
 //   - The plain file of the layer seg-costs holds the edge costs of the segmentation
 //     lattice (seg_costs.h); without it the lattice is off.
+//   - Plain files of the layer kana-text hold kana spellings like those of the layer kana that
+//     are read only in a line written in kana (Snapshot::KanaText).
+//   - Plain files of the layer kana-fallback hold kana spellings that are read only where the
+//     other rows leave a defect (Snapshot::KanaFallback).
 #include <array>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
 #include <mutex>
+#include <set>
 #include <string>
 #include <string_view>
 #include <unordered_map>
@@ -64,6 +69,7 @@
 #include "core/dict/tsv.h"
 #include "core/dict/load_info.h"
 #include "core/dict/pack.h"
+#include "core/dict/row_readings.h"
 #include "core/dict/user_text.h"
 #include "core/output/families.h"
 #include "core/text/lifetime.h"
@@ -81,7 +87,7 @@ namespace internal {
 class SnapshotFile;
 }
 
-enum class FileLayer : uint8_t { Base, Words, Names, User, Kana, Readings, PreFilter, PostFilter, Pack, PackClasses, SegCosts };
+enum class FileLayer : uint8_t { Base, Words, Names, User, Kana, Readings, PreFilter, PostFilter, Pack, PackClasses, SegCosts, KanaText, KanaFallback };
 
 // A *.tsv file of a dictionary folder.
 struct File {
@@ -178,9 +184,16 @@ struct LookupContext {
     std::string_view after;
     // The text of the looked-up text's token before it, where the lookup starts inside a token; empty for none.
     std::string_view before;
+    // The readings ruby gives in the line: where rows of a base have that reading, those known to have another are
+    // not taken; a row without a reading always is.
+    const RubyReadings* read = nullptr;
+    // The rubies that read a verb or an adjective in い, or null.
+    const StemReadings* stems = nullptr;
+    // The bases of one kanji that ruby reads as words of their own (鎧《よろい》), or null.
+    const std::set<std::string, std::less<>>* rubyWords = nullptr;
     SkipFunc skip;
     // Remembers the base and user records of lookups; null for none. The lookups that share it run on one thread,
-    // over one snapshot, with the same user, priorDict and persons.
+    // over one snapshot, with the same user, priorDict, persons and read.
     LookupMemo* memo = nullptr;
 };
 
@@ -291,6 +304,10 @@ public:
     // The plain entries of the text path: the kana spellings, the builtin endings,
     // phrases and patterns, then the entries of the plain dictionaries.
     const UserText& TextPlain(bool extra = false) const { return *(extra ? textExtraPlain_ : textPlain_); }
+    // The kana spellings read only in a line written in kana, or null for none. No other lookup returns them.
+    const UserText* KanaText() const { return kanaText_.get(); }
+    // The kana spellings read only over a defect of the reading without them (word::Analyze), or null for none.
+    const UserText* KanaFallback() const { return kanaFallback_.get(); }
     // The shared dictionary data used to build document contexts.
     const pipeline::DocumentData& DocumentData() const;
     // The builtin sense table.
@@ -328,6 +345,28 @@ public:
     // The records of the base dictionary stored under exactly key, in order, with key
     // as their source. With an empty key, modes 1..3 query "D", "I", "V".
     std::vector<Candidate> RetrieveRecords(std::string_view key HDTRANS_LIFETIMEBOUND, LookupMode mode) const;
+
+    // How the rows of base and of its keys that go on in the kana after it are read by the ruby r, with after the
+    // text after the base.
+    enum class RubyRows {
+        None,     // no row, or none the ruby decides between
+        Same,     // rows with that reading, and none known to have another
+        Picked,   // rows with that reading, and rows known to have another
+        Piece,    // that reading alone inside a compound
+        Several,  // rows of several senses, none with a reading
+        Other     // rows known to have another reading alone
+    };
+    RubyRows ReadRows(const RubyReading& r, std::string_view after, bool& rare) const;
+    // Whether a row of base other than a verb or an adjective in い has that reading.
+    bool NounReadAs(std::string_view base, std::string_view reading) const { return FilterOf(base, reading, 0, false).Selects(); }
+    // Whether ko is the Korean of the base of r only under another reading.
+    bool ReadOtherwise(const RubyReading& r, std::string_view ko) const;
+
+    // Whether the ruby over the stem of source, which starts text, chooses between verbs or adjectives in い of it: rows
+    // has the rows of source it leaves. Without rows only the answer is given.
+    bool StemRows(std::string_view reading, std::string_view text, std::string_view source, std::vector<Record>* rows) const;
+    // The reading stems gives source where text starts with it; empty for none.
+    static std::string StemReadingOver(const StemReadings& stems, std::string_view text, std::string_view source);
 
     // The name-layer records of key, whether or not the key takes part in lookups.
     std::vector<Record> NameRecords(std::string_view key) const;
@@ -390,6 +429,13 @@ private:
     // The base and user records that prefix text, in order, and how many were found.
     void BaseCandidates(std::string_view text, LookupMode mode, const LookupContext& ctx, std::vector<Candidate>& list,
                         int& found) const;
+    // each(k, source, take) gives take the rows of key k (lookup_impl.h).
+    template <class Each>
+    void BaseCandidatesOf(std::string_view text, LookupMode mode, const LookupContext& ctx, std::vector<Candidate>& list,
+                          int& found, const Each& each) const;
+    // BaseCandidates for a line with ctx.read.
+    void BaseCandidatesRead(std::string_view text, LookupMode mode, const LookupContext& ctx, std::vector<Candidate>& list,
+                            int& found) const;
     Candidates GetWordInfoImpl(std::string_view text HDTRANS_LIFETIMEBOUND, LookupMode mode, const LookupContext& ctx) const;
     std::vector<Candidate> RetrieveRecordsImpl(std::string_view key HDTRANS_LIFETIMEBOUND, LookupMode mode) const;
     const Respelling* Place(std::string_view key) const;
@@ -397,6 +443,23 @@ private:
     void NameEntries(std::string_view text, LookupMode mode, const LookupContext& ctx,
                      const std::vector<const UserEntry*>& owned, std::vector<UserEntry>& out) const;
     bool StrongName(std::string_view s, std::size_t n) const;
+    // The rows of one key that ruby chooses among: those with a reading but the verbs and
+    // adjectives in い of the base itself.
+    struct ReadingFilter {
+        std::vector<int32_t> same, other;  // ids of the rows with the ruby's reading and with another
+        std::vector<Record> rubyOnly;      // rows with the flag ruby and its reading
+        bool words = false;                // other holds more than rows for a kanji inside a compound
+        std::vector<int32_t> pieces;       // ids of the rows for a kanji inside a compound with the reading
+        bool Selects() const { return !same.empty() || !rubyOnly.empty(); }
+    };
+    ReadingFilter FilterOf(std::string_view key, std::string_view reading, char32_t next, bool longer) const;
+    // The ruby whose base starts source with kana alone after it; null for none.
+    static const RubyReading* RubyOver(const RubyReadings& rubies, std::string_view source);
+    // The rows of key k, source, that the ruby in the line leaves where text starts with it; false where it
+    // chooses none.
+    bool ReadBy(const RubyReadings& rubies, std::string_view text, std::string_view source, int k,
+                std::vector<Record>& rows) const;
+
     bool KanaWords(std::string_view key) const;
     bool KanaTitle(std::string_view s, std::size_t n, std::string_view after, int k) const;
     int MarkedKey(std::string_view key, std::string_view after) const;
@@ -425,7 +488,7 @@ private:
     std::vector<std::string> ruleBodies_;
     userdict::Families families_;
     mutable output::Families outputFamilies_;
-    std::unique_ptr<const UserText> rawPlain_, textPlain_, rawExtraPlain_, textExtraPlain_;
+    std::unique_ptr<const UserText> rawPlain_, textPlain_, rawExtraPlain_, textExtraPlain_, kanaText_, kanaFallback_;
     userdict::SenseTable senses_;
     PackTable packs_;
     SegCosts segCosts_;

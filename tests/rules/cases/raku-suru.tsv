@@ -1,0 +1,6 @@
+# 규칙: GRM-8334
+rule	input	expected	kind	layer
+cx:raku-suru:10	少しは楽したい	조금은 편하게 하고 싶다	fix	rewrites
+cx:raku-suru:10	楽したりしようとする	편하게 하거나 하려고 한다	fix	rewrites
+cx:raku-suru:10	気が楽だ	마음이 편하다	keep	rewrites
+cx:raku-suru:10	一緒に楽しみたい	함께 즐기고 싶다	keep	rewrites

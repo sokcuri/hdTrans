@@ -35,7 +35,10 @@ output::ResolvedItem ItemOf(const word::Item& it) {
     r.tokenIndex = it.tokenIndex;
     r.offset = it.start;
     r.length = it.length;
-    if (it.group != nullptr) r.surface = it.group->surface;
+    if (it.group != nullptr) {
+        r.surface = it.group->surface;
+        r.keyLength = it.group->length;
+    }
     r.selected = it.selected;
     r.selectionFlag = it.selectionFlag;
     r.detailClass = static_cast<output::DetailClass>(it.detail->cls);

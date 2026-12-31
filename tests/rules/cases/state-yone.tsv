@@ -1,0 +1,23 @@
+# 규칙: GRM-8208
+rule	input	expected	kind	layer
+cx:yone-after-state:15	今すごく困ってるのよね	지금 정말 곤란하지	fix	rewrites
+cx:yone-after-state:15	君は間違ってるのよね	너는 틀리지	keep	rewrites
+cx:yone-after-state:17	窓が開いてるのよね	창이 열려 있지	fix	rewrites
+cx:yone-after-state:17	窓を開けてるのよね	창을 열고 있지	keep	rewrites
+cx:yone-after-state:18	隣に座ってるのよね	옆에 앉아 있지	fix	rewrites
+cx:yone-after-state:18	もう始まってるのよね	이제 시작되고 있지	keep	rewrites
+cx:yone-after-state:10	少し足りてないけど、待ってんだよねぇ。	조금 충분하지 않지만, 기다리고 있지.	fix	rewrites
+cx:yone-after-state:10	ずっと見てんだよねぇ。	계속 보고 있지.	fix	rewrites
+cx:yone-after-state:10	ずっと待ってるんだ。	계속 기다리고 있어.	keep	rewrites
+cx:yone-after-state:15	ちょっと困ってんだよねぇ。	조금 곤란하지.	fix	rewrites
+cx:yone-after-state:15	最近、疲れてんだよねぇ。	최근, 지쳐 있지.	fix	rewrites
+cx:yone-after-state:15	ねじが一本欠けてんだよねぇ。	나사가 한 개 빠져 있지.	fix	rewrites
+cx:yone-after-state:15	ちょっと困ってるんだ。	조금 곤란해.	keep	rewrites
+cx:yone-after-state:17	窓が開いてんだよねぇ。	창이 열려 있지.	fix	rewrites
+cx:yone-after-state:17	窓が開いてるんだ。	창이 열려 있어.	keep	rewrites
+cx:yone-after-state:18	隣に座ってんだよねぇ。	옆에 앉아 있지.	fix	rewrites
+cx:yone-after-state:18	明かりがついてんだよねぇ。	불이 켜져 있지.	fix	rewrites
+cx:yone-after-state:18	隣に座ってるんだ。	옆에 앉아 있어.	keep	rewrites
+cx:yone-after-state:20	ずっと待ってんだよねぇ。	계속 기다리고 있지.	fix	rewrites
+cx:yone-after-state:20	毎日走ってんだよねぇ。	매일 달리고 있지.	fix	rewrites
+cx:yone-after-state:20	ずっと待ってるんだ。	계속 기다리고 있어.	keep	rewrites

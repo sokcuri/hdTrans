@@ -1,4 +1,4 @@
-# 규칙: MNG-2
+# 규칙: MNG-2, GRM-8201, GRM-21
 rule	input	expected	kind	layer
 dict:jisjk:121099	高圧的だった。	고압적이었다.	fix	lookup
 dict:jisjk:121099	高圧的でした。	고압적이었습니다.	fix	lookup
@@ -60,3 +60,14 @@ sound:exasperated	「もう、読んだってば」	has:벌써	keep	sound
 sound:exasperated	「もう、飲んだってば」	has:벌써	keep	sound
 sound:exasperated	「あーもう、帰ったのか」	has:벌써	keep	sound
 sound:exasperated	「ああもう、終わったの？」	has:벌써	keep	sound
+cx:neg-done:30	「誰も一人でなんて言ってない」	has:말하지 않았	fix	rewrites
+cx:neg-done:30	「まだ選挙は終わっていないわ」	has:끝나지 않았	fix	rewrites
+cx:neg-done:81	俺たちは仲間を見捨てない。	has:버리지 않는다	keep	rewrites
+cx:neg-done:82	声が届かないとは、思っていなかった。	has:생각하지 않았다	keep	rewrites
+cx:neg-done:82	自分はそんな展開を望んでいない。	has:바라지 않는다	fix	rewrites
+cx:neg-done:81	「もう使ってない」	lacks:않았	keep	rewrites
+cx:neg-done:30	「肉は食べてないから」	lacks:않았	keep	rewrites
+cx:neg-done:81	「恨んでない」	lacks:않았	keep	rewrites
+cx:neg-done:28	もう何も残ってない。	has:남지 않았다	fix	rewrites
+cx:neg-done:28	煙は上がってないわ	has:않았	fix	rewrites
+rewrite:result-state	全員そろってんだよ。	lacks:모이는	keep	rewrites

@@ -1,0 +1,5 @@
+#! layer=pack-classes
+# 한 낱말로 읽는 요리(@dish)와 고기 부위, 재료(@ingredient). 차리다(並べる)를 고르는 @food와 달리 차리다와는 짝짓지 않음 (LEX-8900)
+class	parent
+@dish	@entity
+@ingredient	@entity

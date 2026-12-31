@@ -1,6 +1,7 @@
 // Grammar passes of the text path: the readings of a verb's られ, and the conjugating
 // targets of passive verbs that have no static family.
 #include <algorithm>
+#include <charconv>
 #include <optional>
 #include <span>
 #include <string>
@@ -715,6 +716,50 @@ bool AfterCallReply(const Worker& w, const Item* it, bool puzzled) {
         if (rest.empty() || std::ranges::any_of(kOpens, [&](std::string_view o) { return rest.ends_with(o); })) return true;
     }
     return false;
+}
+
+namespace {
+
+// The end of the line's text up to the word where a question mark ends it, without its closing marks; else empty. Only
+// the last kReach bytes of the line and of its tokens are read: what the word costs does not grow with the line.
+std::string QuestionBefore(const Worker& w, const Item* it) {
+    static constexpr std::size_t kReach = 96;
+    const auto tail = [](std::string_view s) { return s.substr(s.size() - std::min(s.size(), kReach)); };
+    std::string before(tail(it->text.substr(0, static_cast<std::size_t>(std::max(it->start, 0)))));
+    for (int token = it->tokenIndex - 1; token >= 0 && before.size() < kReach; token--) before.insert(0, tail(w.Tok(token).text));
+    if (before.size() < kReach) before.insert(0, tail(w.settings.lineBefore));
+    bool asked = false;
+    while (!before.empty()) {
+        const text::Rune mark = DecodeLastRune(before);
+        if (!RuneIn(mark.cp, "？?！!…‥ 　")) break;
+        asked = asked || RuneIn(mark.cp, "？?");
+        before.resize(before.size() - mark.size);
+    }
+    return asked ? before : std::string();
+}
+
+}  // namespace
+
+bool AnswersAct(const Worker& w, const Item* it) {
+    const std::string question = QuestionBefore(w, it);
+    std::string_view s = question;
+    if (!s.ends_with("の")) return false;
+    s.remove_suffix(std::string_view("の").size());
+    const std::string_view verb = it->group->surface;
+    const std::size_t at = s.rfind(verb);
+    if (at == std::string_view::npos) return false;
+    // What stands between the verb and の is its dictionary ending or a ている: む, する, んでる, っている.
+    s = s.substr(at + verb.size());
+    const std::size_t kana = text::RuneCount(s);
+    if (kana <= 2 && s.ends_with("する")) return true;
+    if (kana == 1) return RuneIn(DecodeLastRune(s).cp, "うくぐすつぬぶむる");
+    return kana <= 4 && (s.ends_with("てる") || s.ends_with("でる") || s.ends_with("ている") || s.ends_with("でいる"));
+}
+
+bool AfterHowQuestion(const Worker& w, const Item* it) {
+    const std::string question = QuestionBefore(w, it);
+    const std::size_t how = dict::EndsWithMember(HDTRANS_CLASS("question.how-is-it"), question);
+    return how > 0 && TrimSpace(std::string_view(question).substr(0, question.size() - how)).ends_with("は");
 }
 
 bool SelectLemma(Flusher& f, Item* it, std::string_view lemma) {
@@ -2165,6 +2210,7 @@ bool ResultVerbStem(std::string_view stem) {
 }
 
 std::string ExistentialToVerb(Flusher& f, std::string_view rest);
+bool PassiveStem(std::string_view stem);
 
 // The past of a verb ending written for the existential 있 (A니까 → 5으니까, 0 → 8,
 // 0 것 같다 → 8 것 같다, 0데 → 5는데); "" for an ending it does not cover.
@@ -2184,6 +2230,16 @@ std::string PastOfVerbEnding(std::string_view ending) {
         case '8': return "8" + after;
         default: return {};
     }
+}
+
+// The ending with 고 있다 of a contracted ている that explains or guesses, which e gives as the plain present (何やってんだ 뭐 하는 거야,
+// 寝てんだろうな 자겠지); "" for any other ending (寝るんだ) and for a verb whose ている is the plain present (Xj: 気に入ってんだ 마음에 드는 거야).
+std::string OngoingEnding(const Item* it, const Entry& e) {
+    const std::string_view te = it->DirectSurface();
+    if (e.code != "570" || (!te.starts_with("ん") && !te.starts_with("るん")) || GrammarCode(it->GAttr(it->selected), "Xj")) return {};
+    if (e.dst.starts_with("0 거") || e.dst.starts_with("0 것")) return "1고 있는" + e.dst.substr(1);
+    if (e.dst.starts_with("1겠지")) return "1고 있" + e.dst.substr(1);
+    return {};
 }
 
 // Whether an adverb of gradual change stands before it in its sentence.
@@ -2519,7 +2575,15 @@ void ResultState(Flusher& f) {
             e = it->DirectEntry(it->DirectIndex());
             if (e == nullptr) continue;
         }
-        const std::string lemma = output::Lemma(e->dst, f.families);
+        const bool ownExistence = it->selected >= 0 && it->EntryText(it->selected).ends_with("&HN@");
+        const bool potential = (verb == "でき" || verb == "出来") && ownExistence;
+        // A state keeps its 있다 in a contraction that explains (財布が落ちてんだ 떨어져 있는 거야). A passive, a move in てくる and what is
+        // done again and again (毎日生きてんだ) may as well be going on, and a row with an 있다 of its own needs no other.
+        std::string lemma = OngoingEnding(it, *e);
+        if (lemma.empty() || v->detail->record != 0 || ownExistence != potential || PassiveStem(stem) || AfterTeForm(v) || stem.ends_with(kJaTe) ||
+            HabitBefore(v)) {
+            lemma = output::Lemma(e->dst, f.families);
+        }
         if (!lemma.starts_with("1고")) continue;
         const std::string_view rest = std::string_view(lemma).substr(std::string_view("1고").size());
         // the honoured ている of a finished change (結婚してはる 결혼하고 계시다) keeps its 계시다
@@ -2527,7 +2591,6 @@ void ResultState(Flusher& f) {
         // できる read as the potential (할 수 있다) after a noun of getting ready (noun.ready-dekiru) is the
         // readiness that is there, 다 되다 (準備できてる 준비 다 됐어; spec GRM-21); after another noun or verb it
         // stays the ability (集中できてる 집중할 수 있다).
-        const bool potential = (verb == "でき" || verb == "出来") && it->selected >= 0 && it->EntryText(it->selected).ends_with("&HN@");
         if (potential) {
             if (v != it || v->prev == nullptr || !dict::InClass(HDTRANS_CLASS("noun.ready-dekiru"), v->prev->group->surface) ||
                 !rest.starts_with(" 있")) {
@@ -2641,6 +2704,14 @@ bool SecondOfCompound(const Item* it) {
     return !te.ends_with("て") && !te.ends_with("で");
 }
 
+// Whether it is すぎる after an adjective or an adjectival noun, which writes both: its ている is that adjective (高すぎてる 너무 높다), unless
+// that is a verb in Korean (Av: 知らなすぎてる 너무 모르고 있다).
+bool ExcessOfAdjective(const Item* it) {
+    const Item* p = it->prev;
+    return (it->group->surface == "すぎ" || it->group->surface == "過ぎ") && p != nullptr && p->detail != nullptr && p->tokenIndex == it->tokenIndex &&
+           p->selected >= 0 && (p->detail->cls == kDetailKeiyo || p->detail->cls == kDetailDakeiyo) && !GrammarCode(p->GAttr(p->selected), "Av");
+}
+
 }  // namespace
 
 void SimpleAspect(Flusher& f) {
@@ -2648,7 +2719,9 @@ void SimpleAspect(Flusher& f) {
         if (!it->detail->Yougo() || it->DirectIndex() < 0 || it->detail->cls != kDetailVerb || it->detail->record != 0) {
             continue;
         }
-        const Aspect aspect = SimpleAspectOf(it->group->surface, it->EntryText(it->selected), GrammarCode(it->GAttr(it->selected), "Sv") && !SecondOfCompound(it));
+        const bool excess = ExcessOfAdjective(it);
+        const bool state = (GrammarCode(it->GAttr(it->selected), "Sv") && !SecondOfCompound(it)) || excess;
+        const Aspect aspect = SimpleAspectOf(it->group->surface, it->EntryText(it->selected), state);
         Entry* e = it->DirectEntry(it->DirectIndex());
         if (aspect == Aspect::None || e == nullptr) continue;
         const std::string_view te = it->DirectSurface();
@@ -2678,6 +2751,7 @@ void SimpleAspect(Flusher& f) {
             !ItemLemma(f, n, n->selected).starts_with("있") || n->DirectSurface().ends_with("っけ")) {
             continue;
         }
+        if (excess && GrammarCode(n->GAttr(n->selected), "Da")) continue;  // the composer reads the adjective with this いる
         const Entry* d = n->DirectEntry(n->DirectIndex());
         if (d == nullptr || d->dst.empty() || KeepsProgressive(aspect, d->dst)) continue;
         // An adjective target has no verb form 0 or 4 (있는, 있다); the composer reads it with its
@@ -4870,13 +4944,103 @@ bool AngleAfter(std::string_view after) {
     return dict::StartsWithMember(HDTRANS_CLASS("word.do-angle"), after) > 0;
 }
 
+// The text after 度 past the words of particle.do-about.
+std::string_view PastAbout(std::string_view t) {
+    for (std::size_t n = 0; (n = dict::StartsWithMember(HDTRANS_CLASS("particle.do-about"), t)) > 0;) t.remove_prefix(n);
+    return t;
+}
+
+// Whether the text after 度 names a step or a level of it (２度高い, ９度止まり), not the stops a verb counts (３度止まりました).
+bool StepAfter(std::string_view after) {
+    return dict::StartsWithMember(HDTRANS_CLASS("word.do-step"), after) > 0 && dict::StartsWithMember(HDTRANS_CLASS("word.do-stop"), after) == 0;
+}
+
+// Whether the text after 度 lets it state a level beside another one (北は７度、南は, ２度下がり８度、; not ３８度の熱).
+bool StatesLevel(std::string_view after) {
+    after = PastAbout(after);
+    return after.empty() || StepAfter(after) ||
+           (!after.starts_with("の") && dict::StartsWithMember(HDTRANS_CLASS("word.do-value"), after) > 0);
+}
+
+// Whether a place and the next number follow 度 as before the number itself (山形で６度札幌で４度, 北の町６度南の町４度).
+bool NextPlace(std::string_view before, std::string_view after) {
+    std::size_t to = 0;
+    bool noun = false;
+    while (to < after.size()) {
+        const text::Rune r = text::DecodeRune(after.substr(to));
+        if (text::IsDigit(r.cp)) break;
+        const bool hiragana = r.cp >= U'ぁ' && r.cp <= U'ゖ';
+        if (!text::IsLetter(r.cp) || (hiragana && (to == 0 || !RuneIn(r.cp, "ではのがも")))) return false;
+        noun = noun || !hiragana;
+        to += r.size;
+    }
+    return noun && to < after.size() && !before.empty() && after.substr(0, to).ends_with(before.substr(before.size() - DecodeLastRune(before).size));
+}
+
+// A count of times is as likely as a degree after 0 to 9 (7度の優勝, 7度の予想), so one reads as the degree only
+// beside what times never have: zero, a sign, a range, a step or a level, a word of temperature in the sentence.
+bool SingleDegree(std::string_view number, std::string_view before, std::string_view after) {
+    if (dict::StartsWithMember(HDTRANS_CLASS("word.do-ordinal"), after) > 0 ||
+        dict::EndsWithMember(HDTRANS_CLASS("word.do-count"), before) > 0) {
+        return false;
+    }
+    if (number == "0" || dict::EndsWithMember(HDTRANS_CLASS("word.do-sign"), before) > 0) return true;
+    if (StepAfter(PastAbout(after))) return true;
+    // 5度から10度, 2度〜6度: from here on or up to here, the range a value (週に2度から3度 and 2度から3度は会った are times)
+    const auto value = [&](std::string_view t) {
+        t = PastAbout(t);
+        return t.empty() || StepAfter(t) || dict::StartsWithMember(HDTRANS_CLASS("word.do-value"), t) > 0;
+    };
+    const auto digit = [](std::string_view t) { return !t.empty() && text::IsDigit(text::DecodeRune(t).cp); };
+    if (const std::size_t n = dict::StartsWithMember(HDTRANS_CLASS("particle.do-range"), after); n > 0 && digit(after.substr(n))) {
+        std::string_view to = after.substr(n);
+        while (digit(to)) to.remove_prefix(text::DecodeRune(to).size);
+        if (to.starts_with("度")) return value(to.substr(std::string_view("度").size()));
+    }
+    if (const std::size_t n = dict::EndsWithMember(HDTRANS_CLASS("particle.do-range"), before);
+        n > 0 && before.substr(0, before.size() - n).ends_with("度")) {
+        std::string_view from = before.substr(0, before.size() - n - std::string_view("度").size());
+        const std::size_t length = from.size();
+        while (!from.empty() && text::IsDigit(DecodeLastRune(from).cp)) from.remove_suffix(DecodeLastRune(from).size);
+        if (from.size() < length) return value(after) && dict::EndsWithMember(HDTRANS_CLASS("word.do-count"), from) == 0;
+    }
+    for (const std::string_view end : {"。", "！", "？", "!", "?", "\n"}) {
+        if (const std::size_t at = before.rfind(end); at != std::string_view::npos) before.remove_prefix(at + end.size());
+    }
+    const bool warm = std::ranges::any_of(dict::ClassMembers(HDTRANS_CLASS("noun.do-warmth")),
+                                          [&](std::string_view w) { return before.find(w) != std::string_view::npos; });
+    return warm && (after.empty() || dict::StartsWithMember(HDTRANS_CLASS("word.do-value"), after) > 0);
+}
+
 }  // namespace
 
 void DegreeAfterNumber(Flusher& f) {
-    for (Item* it = f.w.chain.head; it != nullptr; it = it->next) {
+    Item* first = f.w.chain.head;
+    while (first != nullptr && first->group->surface != "度") first = first->next;
+    if (first == nullptr) return;
+    // The 度 of the line that state a level, by sentence: where one is a degree the others are too.
+    struct Level {
+        Item* item;
+        std::size_t sentence;
+        bool degree;
+        bool opens;    // the first of its clause
+        bool comma;    // the next number right after a 、
+        bool reached;  // a temperature reached or passed (４０度を記録した)
+        int value;
+    };
+    std::vector<Level> levels;
+    std::size_t sentence = 0;
+    for (Item* it = first; it != nullptr; it = it->next) {
+        const std::string_view surface = it->group->surface;
+        if (surface != "度") {
+            if (surface.find_first_of("!?\n") != std::string_view::npos || surface.find("。") != std::string_view::npos ||
+                surface.find("！") != std::string_view::npos || surface.find("？") != std::string_view::npos) {
+                sentence++;
+            }
+            continue;
+        }
         const Item* p = it->prev;
-        if (it->group->surface != "度" || it->selected < 0 || p == nullptr || p->selected < 0 ||
-            ItemLemma(f, it, it->selected) != "번" || p->tokenIndex != it->tokenIndex) {
+        if (it->selected < 0 || p == nullptr || p->selected < 0 || ItemLemma(f, it, it->selected) != "번" || p->tokenIndex != it->tokenIndex) {
             continue;
         }
         const std::string_view number = p->EntryText(p->selected);
@@ -4884,20 +5048,53 @@ void DegreeAfterNumber(Flusher& f) {
             return (c >= '0' && c <= '9') || c == '.' || c == ',';
         });
         if (!digits || !IsDigit(number[0])) continue;
-        if (number.find('.') == std::string_view::npos && (number.size() < 2 || number[0] == '0')) continue;
         const std::string_view after = From(it->text, it->start + it->length);
-        if (dict::StartsWithMember(HDTRANS_CLASS("word.do-times"), after) > 0) {
-            continue;
-        }
         // Arabic digits (180度, ４５度) read as the degree; a kanji numeral only before a word
         // of angle or temperature or after a noun of one in the sentence, and the bare 十 never
         // (十度 열 번).
         const std::string_view source = p->group->surface;
-        if (!text::IsDigit(text::DecodeRune(source).cp) &&
-            (source == "十" || (!AngleAfter(after) && !AngleBefore(p->text.substr(0, static_cast<std::size_t>(std::max(p->start, 0))))))) {
-            continue;
+        const bool arabic = text::IsDigit(text::DecodeRune(source).cp);
+        const bool single = number.find('.') == std::string_view::npos && (number.size() < 2 || number[0] == '0');
+        if (single && number.size() != 1) continue;
+        // ASCII digits start a token of their own: the words before and after are read over it, 240 bytes each way.
+        constexpr std::size_t kNear = 240;
+        std::string before;
+        for (const Item* b = p->prev; b != nullptr && before.size() < kNear; b = b->prev) before.insert(0, b->group->surface);
+        std::string rest(after.substr(0, kNear));
+        if (rest.size() < kNear) rest += it->detail->nextText.substr(0, kNear);
+        bool degree = false;
+        if (single) {
+            degree = SingleDegree(number, before, rest);
+        } else {
+            degree = dict::StartsWithMember(HDTRANS_CLASS("word.do-times"), after) == 0 &&
+                     (arabic || (source != "十" && (AngleAfter(after) || AngleBefore(p->text.substr(0, static_cast<std::size_t>(std::max(p->start, 0)))))));
         }
-        SelectLemma(f, it, "도");
+        if (degree) SelectLemma(f, it, "도");
+        if (!arabic || (!StatesLevel(rest) && !NextPlace(before, rest)) || dict::StartsWithMember(HDTRANS_CLASS("word.do-ordinal"), rest) > 0) continue;
+        // What opens its clause counts the times of what follows (２度、３８度の熱を出した), but not after another 度, nor before the
+        // next number up (８度、９度、１０度); so does one with a comma before a temperature reached (過去に３度、４０度を記録した).
+        const std::string_view ahead = before;
+        const bool follows = ahead.ends_with("度、") || ahead.ends_with("度・") || (!ahead.empty() && text::IsLetter(DecodeLastRune(ahead).cp));
+        if (!degree && dict::EndsWithMember(HDTRANS_CLASS("word.do-count"), ahead) > 0) continue;
+        const bool comma = rest.starts_with("、") && text::IsDigit(text::DecodeRune(std::string_view(rest).substr(std::string_view("、").size())).cp);
+        int value = 0;  // stays 0 past the range of int
+        std::from_chars(number.data(), number.data() + number.size(), value);
+        levels.push_back({it, sentence, degree, !degree && !follows, comma,
+                          dict::StartsWithMember(HDTRANS_CLASS("word.do-reached"), PastAbout(rest)) > 0, value});
+    }
+    std::vector<bool> known(sentence + 1);
+    for (const Level& level : levels) {
+        if (level.degree) known[level.sentence] = true;
+    }
+    for (std::size_t i = levels.size(); i-- > 0;) {
+        Level& level = levels[i];
+        if (level.degree) continue;
+        const Level* next = i + 1 < levels.size() && levels[i + 1].degree && levels[i + 1].sentence == level.sentence ? &levels[i + 1] : nullptr;
+        const int step = next != nullptr ? next->value - level.value : 0;
+        const bool counts = level.opens || (level.comma && next != nullptr && next->reached && step != 1 && step != -1);
+        if (counts ? step != 1 : !known[level.sentence]) continue;
+        level.degree = true;
+        SelectLemma(f, level.item, "도");
     }
 }
 
@@ -4953,6 +5150,37 @@ void PluralPronoun(Flusher& f) {
     }
 }
 
+namespace {
+
+// Whether a casual first person keeps 나 in a polite sentence (spec REG-64): the sentence ends in the wish ますように
+// (ボクだけど元気になれますように), or an earlier plain statement of the same quote says it (ボクは怖れない。それがボクの
+// 正義です).
+bool CasualPersonStays(const Flusher& f, const Item* it) {
+    if (!dict::InClass(HDTRANS_CLASS("pronoun.casual-first-person"), it->group->surface)) return false;
+    const Item* last = it;
+    for (const Item* q = it->After(); q != nullptr; q = q->next)
+        if (!MarkItem(q)) last = q;
+    if (last->DirectSurface().ends_with("ますように")) return true;
+    if (f.w.QuoteDepth(it->tokenIndex) == 0) return false;
+    bool statement = false, start = false;
+    for (int t = it->tokenIndex - 1; t >= 0 && !start; t--) {
+        std::string_view s = f.w.Typed(t);
+        for (const std::string_view mark : {"「", "『", "」", "』"}) {
+            const std::size_t at = s.rfind(mark);
+            if (at == std::string_view::npos) continue;
+            s.remove_prefix(at + mark.size());
+            start = true;
+        }
+        if (Has(s, "。")) statement = true;
+        if (!statement) continue;
+        if (PoliteSurface(s)) return false;
+        if (Has(s, it->group->surface)) return true;
+    }
+    return false;
+}
+
+}  // namespace
+
 // The first person of a polite sentence in its humble form: 나 저, 내 제, 우리 저희
 // (私はそう思います 저는 그렇게 생각합니다).
 void HumbleFirstPerson(Flusher& f) {
@@ -4974,7 +5202,7 @@ void HumbleFirstPerson(Flusher& f) {
         else continue;
         // a word whose 우리 is a group or a home (うちの学園 우리 학원) is humbled only where it reads the speaker
         if (target.starts_with("저희") && dict::InClass(HDTRANS_CLASS("pronoun.humble-singular"), it->group->surface)) continue;
-        if (!PoliteAfter(f, it)) continue;
+        if (!PoliteAfter(f, it) || CasualPersonStays(f, it)) continue;
         if (target == "저" && it->After() != nullptr && it->After()->selected >= 0 &&
             ItemLemma(f, it->After(), it->After()->selected).starts_with("(이)가")) {
             target = "제";

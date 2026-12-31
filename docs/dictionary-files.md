@@ -25,6 +25,8 @@
 | `names-places.tsv` | `names` | 일본 지명: 역, 노선, 도도부현, 시정촌, 명소 |
 | `kana.tsv` | `kana` | 한자 단어의 히라가나 표기 |
 | `kana-equivalents.tsv` | `kana` | 사전에 없던 가나 표기를 한자 단어에 잇는 손으로 적은 행(LEX-93). 넷째 열은 행 id, 규칙, 출처 |
+| `kana-readings.tsv` | `kana-fallback` | 자주 쓰는 한자 명사의 가나 표기. 다른 행으로 읽은 자리에 흠이 있을 때만 읽음(LEX-8371) |
+| `kana-text.tsv` | `kana-text` | 가나로 띄어 쓴 줄에서만 읽는 가나 표기(LEX-8372) |
 
 `pos`, `sem`, `gram` 열의 코드 뜻과 예는 [dictionary-codes.md](dictionary-codes.md), 사전 행을 고쳐 오역을 바로잡는 방법은
 [fixing-translations.md](fixing-translations.md#사전-행-고치기)에 있습니다.
@@ -39,7 +41,7 @@
 `cmake/builtin_tables.cmake`가 이 파일들을 C++ 소스로 바꿔 라이브러리에 넣으므로, 표를 고칠 때는
 TSV만 고칩니다. `extra/kanji_on.tsv`(한자의 첫 음독, Unihan에서 `tools/kanji-on.py`)와
 `extra/name_heads.tsv`(이름 사전의 이름들이 첫 한자에 주는 읽기, `tools/name-heads.py`)는 한자 하나와 郎으로 된
-이름(LEX-29)을 읽는 표로, 엔진이 파일 이름으로 찾아 읽습니다. 이름 사전을 바꾸면 `tools/name-heads.py`를 다시 돌립니다. `extra/verb_nominals.tsv`는 명사 행의 번역 끝에 오는, 동사를 명사로 만든 말과 그 동사의 표(버림 버리다, LEX-40)로, 사전의 동사 행에서 `tools/verb-nominals.py`가 만듭니다. 사전을 바꾸면 이것도 다시 돌립니다. 내장 표의 행은 모두 같은 파일 번호로 컴파일되므로, 키가 같은 행끼리는 `prio`가 같으면
+이름(LEX-29)을 읽는 표로, 엔진이 파일 이름으로 찾아 읽습니다. `extra/kanji_readings.tsv`(한자의 음과 훈, Unihan의 kJapanese 줄을 뽑은 `tools/unihan-kjapanese.txt`에서 `tools/kanji-readings.py`. `ctest`의 `dicts.kanji-readings`가 둘이 같은지 봅니다)와 `extra/word_readings.tsv`(통째로 읽는 낱말과 한자 표에 없는 읽기, 손으로 적음)는 루비가 바탕의 독음인지 가리는 표(LAY-70)입니다. 이름 사전을 바꾸면 `tools/name-heads.py`를 다시 돌립니다. `extra/verb_nominals.tsv`는 명사 행의 번역 끝에 오는, 동사를 명사로 만든 말과 그 동사의 표(버림 버리다, LEX-40)로, 사전의 동사 행에서 `tools/verb-nominals.py`가 만듭니다. 사전을 바꾸면 이것도 다시 돌립니다. 내장 표의 행은 모두 같은 파일 번호로 컴파일되므로, 키가 같은 행끼리는 `prio`가 같으면
 파일과 상관없이 줄 번호가 작은 행이 이깁니다. 컴파일되지 않는 행이 하나라도 있으면 사전을 불러오지
 못하므로 단위 테스트가 모든 내장 표를 컴파일해 봅니다.
 
@@ -154,13 +156,15 @@ TSV만 고칩니다. `extra/kanji_on.tsv`(한자의 첫 음독, Unihan에서 `to
 | `names` | 열 파일 | 이름 계층. 앞 이름 파일은 가리지만 기본 사전의 의미는 가리지 않습니다. `、`나 `。`가 든 키, 활용형 키, 너무 긴 한국어의 의미는 버립니다. 일본어 글자로 끝나는 키의 한국어 끝에 붙은 제목 기호(`!`, `？`, `☆` 등)는 떼고, 원문의 기호를 씁니다. `replace`는 키의 표기를 다시 정합니다 |
 | `user` | 열 파일 | 열 형식 사용자 사전. 기본 사전보다 먼저 맞춰 보며 기본 사전을 가리지 않습니다 |
 | `kana` | 일반 파일 | `가나<TAB>한자 키<TAB>부류` 줄. 기본 사전 단어의 가나 표기 |
+| `kana-text` | 일반 파일 | `가나<TAB>한자 키<TAB>부류<TAB>뜻` 줄. 가나로 띄어 쓴 줄(LEX-8370)에서만 읽는 가나 표기. 뜻은 그 키의 여러 뜻 가운데 쓸 한국어이고, 비우면 첫 뜻 |
+| `kana-fallback` | 일반 파일 | `가나<TAB>한자 키<TAB>부류` 줄. 이 줄 없이 읽은 자리에 흠이 남을 때만 읽는 가나 표기(LEX-8371) |
 | `readings` | 일반 파일 | `일본어<TAB>읽기` 줄. 이름 읽기 표 (가나 또는 한글) |
 | `prefilter`, `postfilter` | 일반 파일 | 번역 전 일본어와 번역 후 한국어를 고치는 필터 행. Ehnd 필터 형식([필터와 Ehnd 사전](#필터와-ehnd-사전)) |
 | `pack`, `pack-classes` | 일반 파일 | 단어 단계가 끝난 뒤 단어의 결정 한 칸을 덮는 행과 그 단서의 명사 부류([packs.md](packs.md)) |
 | `seg-costs` | 일반 파일 | `이름<TAB>값<TAB>이유` 줄. 나눔 격자의 변 비용(spec/words.md LEX-6721). 없으면 격자는 꺼집니다 |
 
 열 파일인지는 내용으로 정합니다. 빈 줄과 `#` 주석이 아닌 첫 줄이 `key`로 시작하는 머리글이면 열
-파일입니다. `kana`, `readings`, `prefilter`, `postfilter`, `pack`, `pack-classes`, `seg-costs`는 일반 파일만, `base`가 아닌 나머지는 열
+파일입니다. `kana`, `readings`, `prefilter`, `postfilter`, `pack`, `pack-classes`, `seg-costs`, `kana-text`, `kana-fallback`은 일반 파일만, `base`가 아닌 나머지는 열
 파일만 가능합니다.
 정의: `src/core/dict/snapshot.h`.
 
@@ -168,7 +172,7 @@ TSV만 고칩니다. `extra/kanji_on.tsv`(한자의 첫 음독, Unihan에서 `to
 
 탭으로 구분하며 따옴표나 이스케이프는 없습니다. 첫 줄(머리줄, 주석 제외)은 열 이름이고, 열은 이름으로 찾으므로
 순서는 자유입니다. `dicts/`의 열 파일은 다음 순서이고, `base.tsv`와 `lexical-benefactive.tsv`는
-`key ko pos sem gram dict rule ctx note id raw prio` 순서입니다.
+`key ko pos sem gram dict rule ctx note id raw prio reading` 순서입니다.
 
 ```
 key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
@@ -191,8 +195,10 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
   해당하지 않습니다. 구(직장 구하기)는 그대로 둡니다. する 앞에서는 `하기`를 떼고 する의 하다와 붙여 씁니다(직장 구한다).
 - 모든 계층에서 `ko`에 가나(장음 부호 ー 포함)나 한자가 있는 행(오보로改, 스ィ르)은 불러오되 `--verify-dicts`가 실패로
   보고, 한국어로 고칩니다. `・`와 다른 문장 부호는 해당하지 않습니다.
+- `reading`: 키의 읽기(히라가나). 키에 한자가 있으면 루비가 이 읽기로 행을 고릅니다(LAY-74). 읽기가 여럿이면 `/`로 잇고(`つかう/やる`),
+  동사와 형용사는 사전형(`あおぐ`)으로 적습니다. 동사와 い형용사의 읽기는 같은 품사의 행 가운데서만 고릅니다(止《や》める 그만두다, 止《と》める 멈추다). `flags`에 `kana`가 있으면 이 읽기도 키가 되므로 그 행에는 `/`를 쓰지 않습니다.
 - `raw`: 원본 사전 레코드(16진수). 읽지 않습니다.
-- `flags`: 공백으로 구분한 `xxx`, `kana`, `hidden`, `replace`, `llm`(효과 없음)
+- `flags`: 공백으로 구분한 `xxx`, `kana`, `hidden`, `replace`, `ruby`(루비가 `reading`대로 읽을 때만 쓰는 행, LAY-74), `llm`(효과 없음)
 
 ## 사용자 사전
 
@@ -376,8 +382,9 @@ UTF-8(BOM 허용), 한 줄에 이름 하나:
 - 목록과 함께 문서가 보이는 이름도 그대로 배웁니다. `hdtrans --propose-names`는 입력 문서가 보이는 이름 가운데 목록에 없는 것을
   같은 형식으로 한국어와 함께 출력합니다. 문서의 단서가 확인한 사전의 사람 이름(한 줄로는 낱말이나 한자 읽기로 읽히는 것)도
   그 사람 행의 한국어로 내고, 흔한 명사이기도 한 것에는 `hon`을 붙입니다. 사람 이름이 아닌 모양(흔한 가타카나 명사의 합성어,
-  한국 한자음으로 읽은 직함, 앞 낱말의 끝이 붙은 가나 이름, 동사 어간)은 내지 않습니다(spec LEX-8152, LEX-8154). 검토해 고친 뒤
-  `--names`로 다시 넘기면 됩니다.
+  한국 한자음으로 읽은 직함, 앞 낱말의 끝이 붙은 가나 이름, 동사 어간)과 사람의 자리에 선 적이 없는 말은 내지 않습니다(spec LEX-8152, LEX-8154, LEX-8403).
+  읽기를 한자로 짐작한 이름은 목록 끝의 주석 아래에 모읍니다(LEX-8404). 이름이 뒤에야 나오는 글이 많으므로 작품 전체를 한 번에
+  넣으세요. 검토해 고친 뒤 `--names`로 다시 넘기면 됩니다.
 - 히라가나 이름은 경칭 앞에서 이름이 시작할 수 있는 자리(가나가 이어지는 첫머리, 앞의 가나가 낱말과 조사로 읽힐 때, 또는 꾸미는
   동사 뒤)에서만 목록의 이름으로 읽고, 별명의 거름(くんだ 앞의 동사, 친족어, 동물)도 똑같이 받습니다. 목록의 ゆき는
   みゆきちゃん, ともゆきくん을 가르지 않습니다.

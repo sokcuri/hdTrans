@@ -323,6 +323,14 @@ void TakeTarget(Item* it, char cls, std::string_view target, Selection source) {
     it->choice = source;
 }
 
+// The reading ruby in the line gives surface; null for none.
+const dict::RubyReading* RubyOver(const Flusher& f, std::string_view surface) {
+    const dict::RubyReadings* read = f.w.lookupContext.read;
+    if (read == nullptr) return nullptr;
+    const auto at = read->find(surface);
+    return at == read->end() ? nullptr : &at->second;
+}
+
 void ChooseSenses(Flusher& f) {
     const dict::Snapshot& snapshot = f.w.snapshot;
     for (Item* it = f.w.chain.head; it != nullptr; it = it->next) {
@@ -330,6 +338,9 @@ void ChooseSenses(Flusher& f) {
         if (it->group->At(it->selected)->neighbourAssigned) continue;
         const auto senses = snapshot.Senses().find(it->group->surface);
         if (senses == snapshot.Senses().end()) continue;
+        // The senses of a word are of its common reading, but for those of rows known to have another.
+        const dict::RubyReading* ruby = RubyOver(f, it->group->surface);
+        if (ruby != nullptr && ruby->rare) continue;
         // A verb sense is of the verb of its dictionary form: a stem whose verbs in the word are all of
         // another conjugation takes none of it (転がす is no 転がる).
         const auto otherVerb = [&](const userdict::Sense& s) {
@@ -347,7 +358,8 @@ void ChooseSenses(Flusher& f) {
             return verb;
         };
         for (const userdict::Sense& s : senses->second) {
-            if (At(it->Code(it->selected), 0) == s.classDigit && !otherVerb(s) && Triggered(f, it, s)) {
+            if (At(it->Code(it->selected), 0) == s.classDigit && !otherVerb(s) && Triggered(f, it, s) &&
+                (ruby == nullptr || !snapshot.ReadOtherwise(*ruby, s.target))) {
                 TakeTarget(it, s.classDigit, s.target, {s.triggers.empty() ? Provenance::SenseDefault : Provenance::Sense, s.row});
                 it->adjectival = s.adjective;
                 break;

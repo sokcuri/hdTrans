@@ -1,7 +1,7 @@
 # 규칙: LEX-154
 rule	input	expected	kind	layer
 cx:coll-verb:50	「……流石に悪いと思ってる……」	has:미안하다고 생각해	fix	rewrites
-cx:coll-verb:50	悪いとは思ってるよ？　ただ、わかってても止まれないだけで。	has:미안하다고는 생각해	fix	rewrites
+cx:coll-verb:50	悪いとは思ってるよ？　ただ、わかってても止まれないだけで。	has:미안하다고는 생각하는데?	fix	rewrites
 cx:coll-verb:50	「うん……私も悪いと思うんだけど……」	has:나도 미안하다고 생각하는데	fix	rewrites
 cx:coll-verb:50	「周防さん達を置いていくのは悪いと思って、ここで待ってたのよ」	has:미안하다고 생각해	fix	rewrites
 cx:coll-verb:50	悪いと思っているのなら、説明してくれればいいんじゃないか	has:미안하다고 생각한다면	fix	rewrites

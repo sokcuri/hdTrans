@@ -13,6 +13,10 @@
 
 namespace hdTrans::dict {
 
+// The source index of the plain entries of listed names (Session::SetNames): later than every
+// dictionary file, so that a listed name replaces a plain row of its key.
+inline constexpr int kListedFile = 1 << 30;
+
 // One record compiled from a plain-text dictionary line; a line may compile to
 // several records, numbered by order. Name-layer senses take part in lookups as
 // entries of this kind too (nameLayer).
@@ -133,6 +137,8 @@ private:
     std::vector<uint32_t> lengths_;
     uint32_t otherLengths_ = 0;
     void NoteKey(std::string_view key);
+    // The entries of key here or in the nearest index below that has it, null for none.
+    const std::vector<const UserEntry*>* ListOf(std::string_view key) const;
     uint32_t LengthsFrom(char32_t first) const;
     std::vector<const UserEntry*> honorifics_;
 };

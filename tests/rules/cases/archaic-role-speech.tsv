@@ -10,7 +10,7 @@ cx:archaic-speech:10	衛兵は何をしておった？	위병은 무엇을 하�
 cx:archaic-speech:10	どこに行っておった！	어디에 가 있었느냐!	fix	rewrites
 cx:archaic-speech:10	例の物は？ できておるか？	그 물건은? 되어 있느냐?	fix	rewrites
 cx:archaic-speech:10	いつまで遊んでおる？	언제까지 놀고 있느냐?	fix	rewrites
-cx:archaic-speech:10	それだけの力 どこに秘めておった？	그것만의 힘 어디에 간직하고 있었느냐?	fix	rewrites
+cx:archaic-speech:10	それだけの力 どこに秘めておった？	그만큼의 힘 어디에 간직하고 있었느냐?	fix	rewrites
 cx:archaic-speech:10	スー坊は ガー坊をどう思っておる？	스방은 가방을 어떻게 생각하느냐?	fix	rewrites
 cx:archaic-speech:10	分かっておる！ 主砲の準備を！	알고 있다! 주포 준비를!	keep	rewrites
 cx:archaic-speech:10	実をいうとな 早い話 みんな 生きておる！	사실을 말하자면 빠른 이야기 모두 살아 있다!	keep	rewrites
@@ -48,7 +48,7 @@ cx:archaic-speech:40	ビネガー･カーンに 復しゅうしたいと申す�
 cx:archaic-speech:40	お主 先ほど 抜け道があると申したか？	그대 방금 전 샛길이 있다고 말했나?	fix	rewrites
 cx:archaic-speech:40	ふんっ！ アヤトリオと申す｡	흥! 아야 트리오라고 한다.	keep	rewrites
 cx:archaic-speech:40	「拙者が申す」	「소인이 말씀드린다」	keep	rewrites
-cx:archaic-speech:40	殿下 その呼び方はおやめくださいと何度申せば…	전하 그 부르는 법은 어라인 듯하는이다 세로 몇 번 말씀드리면…	keep	rewrites
+cx:archaic-speech:40	殿下 その呼び方はおやめくださいと何度申せば…	전하 그 부르는 법은 그만해 주세요 하고 몇 번 말씀드리면…	keep	rewrites
 cx:archaic-speech:40	ついに シェラどのの剣が見られ申すな	마침내 쉐라님의 검을 볼 수 있고 말씀드리는구나	keep	rewrites
 cx:archaic-speech:40	はじめまして、私は、大島と申します	처음 뵙겠습니다, 저는, 오오시마라고 합니다	keep	rewrites
 cx:archaic-speech:45	戯れ言を申すな！	장난말을 말하지 마라!	fix	rewrites
@@ -233,7 +233,7 @@ dict:archaic-speech	泥深くてやたらともぐり込むそうでござるか
 normalize:old-negative	うむ 贅沢な暮らしを知らぬわらわは メイドを雇うのも性に合わんでな	음 사치스러운 생활을 모르는 이 몸은 메이드를 고용하는 것도 성미에 맞지 말고	keep	normalize
 normalize:old-negative	現在 行方が分からぬ	현재 행방을 알 수 없다	keep	normalize
 normalize:old-negative	まさか、知らぬわけではあるまい	설마, 모르는 것일 리 없다	keep	normalize
-cx:archaic-speech:2	長久保それがしという男なんぞ、僕は、君の夫だなんて思つてやしなかつたくらいさ。	나가쿠보 모라는 남자 따위, 나는, 네 남편이라니 사연줄이나 하고이기는 정도.	fix	rewrites
+cx:archaic-speech:2	長久保それがしという男なんぞ、僕は、君の夫だなんて思つてやしなかつたくらいさ。	has:나가쿠보 모라는 남자	fix	rewrites
 cx:archaic-speech:2	歩哨下妻の物持で戸山それがし――。	보초 시모츠마의 부자로 도야마 모――.	fix	rewrites
 cx:archaic-speech:2	それがしは天下の武士だぞ	나는 천하의 무사다	keep	rewrites
 cx:archaic-speech:2	うむ。 それがしも賛成だ。	음. 나도 찬성이다.	keep	rewrites

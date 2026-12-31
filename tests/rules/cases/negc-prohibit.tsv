@@ -6,7 +6,7 @@ cx:neg-clause-prohibit:10	見てはなりません	has:봐서는 안 됩니다	f
 cx:neg-clause-prohibit:10	廊下を走ってはいけません!	has:달려서는 안 됩니다	keep	rewrites
 cx:neg-clause-prohibit:10	書き直さなくてはなりません。	has:고쳐 써야 합니다	keep	rewrites
 cx:neg-clause-prohibit:10	有名にはなりません	!rule:cx:neg-clause-prohibit:10	keep	rewrites
-cx:neg-clause-prohibit:20	それに触れてはなりませんよ	has:접해서는 안 돼요	fix	rewrites
+cx:neg-clause-prohibit:20	それに触れてはなりませんよ	has:닿아서는 안 돼요	fix	rewrites
 cx:neg-clause-prohibit:20	それはなりませんよ	!rule:cx:neg-clause-prohibit:20	keep	rewrites
 cx:neg-clause-prohibit:30	何も持ち出してはなりませんでした	has:꺼내서는 안 되었습니다	fix	rewrites
 cx:neg-clause-prohibit:30	雨にはなりませんでした	!rule:cx:neg-clause-prohibit:30	keep	rewrites

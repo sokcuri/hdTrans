@@ -25,3 +25,12 @@ cx:colloc-verb-partner:330	夕食に間に合った。	lacks:포함	keep	rewrite
 cx:colloc-verb-partner:340	食事中に気がついた。	lacks:포함	keep	rewrites
 cx:colloc-verb-partner:320	温泉がついた部屋	has:온천이 딸린 방	fix	rewrites
 cx:colloc-verb-partner:320	トイレがついてる部屋	lacks:딸리고 있	keep	rewrites
+cx:colloc-verb-partner:317	おまけがついてくる。	덤이 딸려 온다.	fix	rewrites
+cx:colloc-verb-partner:345	朝食がついてくる。	아침 식사가 포함된다.	fix	rewrites
+cx:colloc-verb-partner:345	セットにはドリンクがついてきます。	세트에는 드링크가 포함됩니다.	fix	rewrites
+cx:colloc-verb-partner:317	トイレにもついてくるの？	화장실에도 따라오는 거야?	keep	rewrites
+cx:colloc-verb-partner:317	おまけに弟までついてきた。	게다가 남동생까지 따라왔다.	keep	rewrites
+cx:colloc-verb-partner:318	おまけが付いてくる。	덤이 딸려 온다.	keep	rewrites
+cx:colloc-verb-partner:345	結果がついてくる。	결과가 따라온다.	keep	rewrites
+cx:colloc-verb-partner:318	特典がついてくる。	특전이 따라온다.	keep	rewrites
+cx:colloc-verb-partner:317	トイレはついてこないで。	화장실은 따라오지 마.	keep	rewrites

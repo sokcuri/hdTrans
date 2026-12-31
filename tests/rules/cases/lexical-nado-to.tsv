@@ -8,7 +8,7 @@ lookup:nado-to	友達などと遊んだ。	has:친구 등과	keep	lookup
 lookup:nado-to	なぜモテないのかと考えた。	has:인기 없는 건가 하고	keep	lookup
 lookup:taiaux	寝ていたいが、無理だ。	has:자고 싶지만	fix	lookup
 lookup:taiaux	ずっと見ていたい。	has:계속 보고 싶	fix	lookup
-lookup:wake-dewanai	言い訳してる訳ではないよ？	has:있는 것은 아니야	fix	lookup
+lookup:wake-dewanai	言い訳してる訳ではないよ？	has:있는 것은 아닌데?	fix	lookup
 lookup:wake-dewanai	嫌いな訳ではない。	has:싫은 것은 아니다	fix	lookup
 lookup:nasasou	縁の無さそうな話だ。	has:없을 것 같은	fix	lookup
 lookup:sasshiro	察しろっての。	has:눈치 좀 채라니까	fix	lookup

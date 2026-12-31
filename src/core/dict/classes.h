@@ -77,6 +77,13 @@ bool InClassRune(ClassId set, char32_t cp);
 std::size_t StartsWithMember(ClassId set, std::string_view s);
 // The size in bytes of the first member in table order that s ends with, 0 for none.
 std::size_t EndsWithMember(ClassId set, std::string_view s);
+// The first member in table order that s starts or ends with: its size in bytes, 0 for none, and its note.
+struct ClassHit {
+    std::size_t size = 0;
+    std::string_view note;
+};
+ClassHit MemberAtStart(ClassId set, std::string_view s);
+ClassHit MemberAtEnd(ClassId set, std::string_view s);
 // The members of class set in table order.
 std::span<const std::string_view> ClassMembers(ClassId set);
 // The notes of the members of class set, in the order of ClassMembers ("" for a row without one).

@@ -175,8 +175,8 @@ bool WriteCompiled(const Snapshot& s, const std::string& path) {
         const std::string label = std::to_string(f.folder) + "/" + base;
         const std::string_view text = hdTrans::dict::internal::WithoutHeader(f.text);
         if (f.layer == hdTrans::dict::FileLayer::Readings) continue;
-        if (f.layer == hdTrans::dict::FileLayer::Kana) {
-            sources.emplace_back(label, ud::KanaSpellings(text, s.Base(), codes));
+        if (f.layer == hdTrans::dict::FileLayer::Kana || f.layer == hdTrans::dict::FileLayer::KanaText || f.layer == hdTrans::dict::FileLayer::KanaFallback) {
+            sources.emplace_back(label, ud::KanaSpellings(text, s.Base(), codes, f.layer == hdTrans::dict::FileLayer::KanaText));
             continue;
         }
         if (!compile(label, text, file++, ctx)) return false;

@@ -152,10 +152,7 @@ std::vector<PreItem> ItemsOfTarget(const Reader& d, const std::u32string& t, con
             if (cls == "B" && (f->flags & output::internal::kBieupWa)) cls = "BWA";
             std::u32string lemma = head + stem + d.lemmaEnd;
             if (cls == "COP") {
-                if (!head.empty()) {
-                    out.push_back(Item(K::N, ToU8(head)));
-                    out.back().noun = true;
-                }
+                if (!head.empty()) out.push_back(Item(K::N, ToU8(head)));
                 lemma = d.copulaLemma;
                 pos = "C";
             }
@@ -214,7 +211,6 @@ std::vector<PreItem> ItemsOfTarget(const Reader& d, const std::u32string& t, con
 struct Row {
     int sent = 0, seg = 0;
     std::u32string surf, target, ending;
-    bool noun = false;
 };
 
 // A verb in its 아/어 form (row prev) and a 가다 or 오다 after it (read as its) that the output
@@ -317,8 +313,7 @@ std::vector<PreItem> ConvertLine(const Reader& d, const std::u32string& ja, cons
                 }
             if (ri < runs.size() && (next < 0 || runs[ri].first < static_cast<std::size_t>(next))) out.push_back(runs[ri++].second);
         }
-        std::vector<PreItem> its = ItemsOfTarget(d, r.target, r.ending, r.surf);
-        if (r.noun && !its.empty() && (its.back().kind == K::N || its.back().kind == K::Raw)) its.back().noun = true;
+        const std::vector<PreItem> its = ItemsOfTarget(d, r.target, r.ending, r.surf);
         if (p < 0) {
             // a mark the chain wrote itself (? for ？) stands for the next uncovered mark of its kind
             for (const PreItem& it : its) {
@@ -415,6 +410,21 @@ bool ImperativeVerb(const std::vector<Capture::Item>& items, std::size_t i) {
     return next.empty() || !Kana(next[0]);
 }
 
+// Whether the last word of the line but marks is な on the verb stem before it (自分で払いな), a command as なさい is.
+bool StemNa(const std::vector<Capture::Item>& items) {
+    std::size_t i = items.size();
+    const auto clipped = [](char32_t c) { return std::u32string_view(U"っッー").find(c) != std::u32string_view::npos; };
+    const auto word = [&](const std::u32string& s) {
+        return std::any_of(s.begin(), s.end(), [&](char32_t c) { return (Kana(c) && !clipped(c)) || Kanji(c); });
+    };
+    while (i > 0 && !word(ToU32(items[i - 1].surface))) i--;
+    constexpr int kStem = 10;  // the conjugation branch of the 連用形
+    if (i < 2) return false;
+    std::u32string na = ToU32(items[i - 1].surface);
+    while (na.size() > 1 && clipped(na.back())) na.pop_back();
+    return na == U"な" && items[i - 1].ending.empty() && items[i - 2].verb && items[i - 2].kind == kStem;
+}
+
 // The keigo and command checks of a dialogue line: reader.tsv's keigo, keigo-prefix and command-form rows
 // as keigo.tsv spells them in the source, and the verbs the word stage read in the imperative.
 void KeigoAndCommand(const Data& d, std::u32string_view text, const std::vector<Capture::Item>& items, bool& keigo,
@@ -493,7 +503,6 @@ void Capture::Add(std::size_t l, const Item& item) {
     p.at = static_cast<uint32_t>(line.text.size());
     p.kind = static_cast<int16_t>(item.kind);
     p.verb = item.verb;
-    p.noun = item.noun;
     for (const auto& [text, length] : {std::pair{&item.surface, &p.surface}, {&item.target, &p.target},
                                        {&item.ending, &p.ending}, {&item.sourceEnding, &p.sourceEnding}}) {
         line.text += *text;
@@ -513,7 +522,6 @@ std::vector<Capture::Item> Capture::Items(std::size_t l) const {
         x.token = p.token;
         x.kind = p.kind;
         x.verb = p.verb;
-        x.noun = p.noun;
         std::size_t at = p.at;
         for (const auto& [text, length] : {std::pair{&x.surface, p.surface}, {&x.target, p.target},
                                            {&x.ending, p.ending}, {&x.sourceEnding, p.sourceEnding}}) {
@@ -546,7 +554,6 @@ void Capture::Resolved(int sentence, const word::Chain& chain) {
             x.kind = it->DetailKind();
             x.sourceEnding = std::string(it->DirectSurface());
         }
-        x.noun = !x.verb && it->selected >= 0 && it->Code(it->selected).starts_with("1");
         Add(static_cast<std::size_t>(line_), x);
     }
 }
@@ -607,8 +614,9 @@ PreLine ReadLine(const Data& data, std::size_t i, const std::string& ja, const s
     std::vector<Row> rows;
     if (i < capture.Lines()) {
         const std::vector<Capture::Item> items = capture.Items(i);
-        for (const auto& x : items) rows.push_back({x.sentence, x.token, ToU32(x.surface), ToU32(x.target), ToU32(x.ending), x.noun});
+        for (const auto& x : items) rows.push_back({x.sentence, x.token, ToU32(x.surface), ToU32(x.target), ToU32(x.ending)});
         KeigoAndCommand(data, ja32, items, line.keigo, line.command);
+        line.stemNa = StemNa(items);
     }
     line.items = ConvertLine(d, ja32, rows);
     line.imp = Imperative(d, ja32);

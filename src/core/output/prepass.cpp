@@ -212,9 +212,10 @@ bool Blank(std::string_view s) {
 
 // An item that no dictionary word reads its text as: its surface is the text, and the
 // text is one kana or none of its entries holds Hangul. A word a collocation row read is read
-// even when the row leaves it empty (ホーマーを打つ 홈런을 치다).
+// even when the row leaves it empty (ホーマーを打つ 홈런을 치다), and so is one whose Korean a rewrite moved to another word
+// (プレーさせてもらった 플레이했다).
 bool Unread(const ResolvedItem& it, std::string_view text) {
-    if (it.surface != text || it.packed) return false;
+    if (it.surface != text || it.packed || (it.reread && WordStartKatakana(text::DecodeRune(text).cp))) return false;
     if (text::RuneCount(text) == 1) return true;
     if (internal::HasSyllable(it.first.text)) return false;
     if (it.selected > 0 && internal::HasSyllable(it.entry.text)) return false;
@@ -1598,11 +1599,13 @@ std::pair<std::string, bool> Composer::Spacing(int i, std::string t, std::string
         // the word after it.
         // So does a verb whose stem and ending the rules emptied (行こうと思って 가려고), and the
         // clipping っ of a copy (ClippedCopy: 痛い|っ|…… 아팟……), and a polite お or ご the rules
-        // emptied before a word (田中さん お一人で 타나카 씨 혼자서).
+        // emptied before a word (田中さん お一人で 타나카 씨 혼자서), and a particle that writes nothing
+        // after one of these (使わせ|ていただいたら|ね|その 쓰면 그).
         while (nextIndex < count && EntryText(items[nextIndex]).empty() &&
                (dict::InClass(HDTRANS_CLASS("honorific.prepass"), items[nextIndex].surface) ||
                 (nextIndex == i + 1 && EmptiedPrefix(items, nextIndex)) ||
                 (nextIndex == i + 1 && ClippedCopy(items, i)) ||
+                (nextIndex > i + 1 && First(Code(items[nextIndex])) == '2') ||
                 (items[nextIndex].detailClass == DetailClass::Yougo && items[nextIndex].directIndex >= 0 &&
                  items[nextIndex].ending.text.empty()))) {
             nextIndex++;
@@ -1661,6 +1664,14 @@ std::pair<std::string, bool> Composer::Spacing(int i, std::string t, std::string
     }
     const ResolvedItem& next = items[nextIndex];
     if (item.spaceAfter && (nextKind != '2' || Contains(nextTags, "Z0"))) return Result(std::move(t), true);
+    // A な that closes a phrase writes nothing: the word after it stands apart from the word before it (帰ってたからな 唐揚げ
+    // 돌아가고 있었으니까 닭튀김).
+    if (nextIndex == i + 1 && nextIndex + 1 < count && EntryText(next).empty() &&
+        dict::InClass(HDTRANS_CLASS("particle.closing-na"), next.surface) && items[nextIndex + 1].tokenIndex == item.tokenIndex) {
+        const char after = First(Code(items[nextIndex + 1]));
+        const std::string_view text = EntryText(items[nextIndex + 1]);  // a row of a particle and a verb starts with the particle (と分かる)
+        if (after != '2' && after != '6' && !text.empty() && !text.starts_with('(')) return Result(std::move(t), !t.ends_with(' '));
+    }
     // A word that starts with a sign (+10, ①, Ⅳ, α) written straight on to a noun stays joined to it
     // (방패+10, 스테이지Ⅳ, 재빠름+2); after a particle or an ending it stands apart (레벨이 +1,
     // 이것은 ①입니다, 있기 때문에 α).

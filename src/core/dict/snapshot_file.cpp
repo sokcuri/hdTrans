@@ -35,7 +35,7 @@ using internal::FileStamp;
 using Digest = std::array<std::byte, 32>;
 using Bytes = std::span<const std::byte>;
 constexpr uint32_t kFormatVersion = 1;
-constexpr uint32_t kDataVersion = 4;
+constexpr uint32_t kDataVersion = 5;
 constexpr std::size_t kHeaderSize = 256;
 constexpr std::size_t kDescriptorSize = 64;
 constexpr std::size_t kSegmentSize = 256 * 1024;
@@ -958,7 +958,8 @@ public:
                 (layer != static_cast<unsigned>(FileLayer::Base) && layer != static_cast<unsigned>(FileLayer::Kana) &&
                  layer != static_cast<unsigned>(FileLayer::Readings) && layer != static_cast<unsigned>(FileLayer::PreFilter) &&
                  layer != static_cast<unsigned>(FileLayer::PostFilter) && layer != static_cast<unsigned>(FileLayer::Pack) &&
-                 layer != static_cast<unsigned>(FileLayer::PackClasses) && layer != static_cast<unsigned>(FileLayer::SegCosts)) ||
+                 layer != static_cast<unsigned>(FileLayer::PackClasses) && layer != static_cast<unsigned>(FileLayer::SegCosts) &&
+                 layer != static_cast<unsigned>(FileLayer::KanaText) && layer != static_cast<unsigned>(FileLayer::KanaFallback)) ||
                 !ReadLayer(f.text, actualLayer) || static_cast<unsigned>(actualLayer) != layer) { Fail(); return false; }
             f.layer = actualLayer;
             f.name = RestoredSourcePath(folders, static_cast<std::size_t>(f.folder), name);

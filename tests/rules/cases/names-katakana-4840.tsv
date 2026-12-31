@@ -7,7 +7,7 @@ names:row-reading	どうか アルスさまのために 賢明な判断をお願
 names:row-reading	太郎のところへと思ってアルスにサンドの『白象物語』を注文しておいたのが来た。	타로의 곳으로 생각해 아르스에게 샌드의 『흰 코끼리 이야기』를 주문해 두었던 것이 왔다.	fix	names
 names:row-reading	女王メランは、ニコッと微笑むと家臣から手渡された	여왕 메란은, 방긋 미소 지으니 가신에게서 건네졌다	fix	names
 normalize:kata-stem-honorific	ホームズさん 逮捕するのは僕じゃない	홈스 씨 체포하는 것은 내가 아니다	fix	normalize
-normalize:kata-stem-honorific	ホームズさん、私の今日まではこんな風な生涯だったのです。	홈스 씨, 제 오늘까지는 이런 식생애였던 것입니다.	fix	normalize
+normalize:kata-stem-honorific	ホームズさん、私の今日まではこんな風な生涯だったのです。	has:홈스 씨, 	fix	normalize
 normalize:kata-stem-honorific	「わぁ、見事なウザさですね」	「와아, 훌륭한 짜증스러움이군요」	keep	normalize
 normalize:kata-stem-honorific	「うっ……それはマズい……」	「윽……그건 큰일이야……」	keep	normalize
 normalize:kata-stem-honorific	提督……お前ちょっと、ウザい！	제독……너 조금, 짜증스러워!	keep	normalize

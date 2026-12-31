@@ -1,0 +1,120 @@
+# 규칙: LAY-53
+rule	input	expected	kind	layer
+wrapped:line-words	依然として弱い\nままだと話しています	has:약한 채	fix	driver
+wrapped:line-words	何も知らない\nままだと危険だ	has:모르는 채	fix	driver
+wrapped:line-words	工場が建設中であること\nに加え、さらに広がる	lacks:가세	keep	driver
+wrapped:line-words	兄がいてさ➡\nまっ もう出ていった	has:있어	fix	driver
+wrapped:line-words	白い箱に➡\nせんが あるよ	has:상자	fix	driver
+wrapped:line-words	磁石の力で\nはっけんするんだ	has:힘으로	keep	driver
+wrapped:line-words	外で待ってい\nるんだそうです	has:고 합니다	fix	driver
+wrapped:line-words	出会った時は\nまるで天使のようだった	has:마치	fix	driver
+wrapped:line-words	家が燃えていると\nこの家に住む男性から	has:이 집에	fix	driver
+wrapped:line-words	報告書によると\nこの年の収入は	has:의하면	fix	driver
+wrapped:line-words	どうなると\nこうなっちゃうのかな	has:이렇게	fix	driver
+wrapped:line-words	このフックを使うと\nこういうふうに	has:쓰면	fix	driver
+wrapped:line-words	乗った時から\nすでに酔っていて	has:이미	fix	driver
+wrapped:line-words	短い分➡\n水分が抜けにくい	has:수분이	fix	driver
+wrapped:line-words	予約が取れた日➡\n進藤さんは休みで	has:날	fix	driver
+wrapped:line-words	なんか面白くて\nはまりました	has:재미있어서	fix	driver
+wrapped:line-words	ショップで\nすすめて頂いた品	has:숍에서	fix	driver
+wrapped:line-words	人が苦しむのは➡\nこの先もずっと続く	has:이 앞도	fix	driver
+wrapped:line-words	ぷにぷにも\nなかなか楽しかった	has:꽤	fix	driver
+wrapped:line-words	とてもきれいな\nしわのない布	has:예쁜	fix	driver
+wrapped:line-words	取れてしまうので\nある程度 細かく切る	has:어느 정도	fix	driver
+wrapped:line-words	そのことを言うと\nきらわれるかと思って	has:싫어	fix	driver
+wrapped:line-words	警察から聞き取り\nはしごをかけて入り	has:사다리를	fix	driver
+wrapped:line-words	道を歩くと\nころんだ	has:넘어졌다	fix	driver
+wrapped:line-words	問題に\nならない	has:되지	keep	driver
+wrapped:line-words	病気に\nなってしまった	has:병이	keep	driver
+wrapped:line-words	調査に\nよると増えた	has:의하면	keep	driver
+wrapped:line-words	笑顔を引き\n出してほしいです	has:끌어	keep	driver
+wrapped:line-words	重傷を負わせた事\n故について	has:사고	keep	driver
+wrapped:line-words	目\n的だといいます	has:목적	keep	driver
+wrapped:line-words	無理やり食べ\nさせられた。	lacks:。\n	keep	driver
+wrapped:line-words	変な噂が立って\nしまうかもしれない。	has:버릴지도	keep	driver
+wrapped:line-words	人気が出るとかも➡\nとにかく優しいから	has:어쨌든	fix	driver
+wrapped:line-words	円安などに\nより原価が上がって	has:의해	keep	driver
+wrapped:line-words	代表\nとして話す	has:로서	keep	driver
+wrapped:line-words	物価の上昇が緩やかになっている➡\nという数値を示しました	has:수치를	fix	driver
+wrapped:line-words	においを\nかいだりする	has:맡	keep	driver
+wrapped:line-words	ライブ配信を行うと\nしていましたが	has:실시한다고	keep	driver
+wrapped:line-words	これを薄切りに\nしていきます	has:갑니다	keep	driver
+wrapped:line-words	叩くと\nこわれる	has:두드리면	keep	driver
+wrapped:line-words	知らないで\nすずしい顔	has:모르고	keep	driver
+wrapped:line-words	見ると\nころころ転がった	has:보니	fix	driver
+wrapped:line-words	当たることにして\nただ、ほかにも影響が	has:다만	keep	driver
+wrapped:line-words	用事があって\nてんごくに いった。	has:천국에	fix	driver
+wrapped:line-words	てんけんをするとき➡\nてつどうの人が	has:철도	fix	driver
+wrapped:line-words	段階からも\nうそんな球なんですか	lacks:거짓말	keep	driver
+wrapped:line-words	求めてしまいが\nちなのかなって思います。	has:십상인	keep	driver
+wrapped:line-words	彼は来る\nとみるべきだ	lacks:토미루	keep	driver
+wrapped:line-words	モデルの隊員とも\nう１人いました	has:1명 더	keep	driver
+wrapped:line-words	行儀よくなっちゃったの\nかもしれないけどね	lacks:일지도	keep	driver
+wrapped:line-words	支援をつなぎ止めるうえ\nでも重要だ	has:도 중요	keep	driver
+wrapped:line-words	自分のことをやっても\nらったり、休んだり	lacks:라 충분	keep	driver
+wrapped:line-words	四年ということだ\nとすると	has:하면	keep	driver
+wrapped:line-words	大ぶりのエビをぜいた\nくに使った	has:사치스럽게	keep	driver
+wrapped:line-words	なかなか手が出\nせない人もいる。	has:댈 수	fix	driver
+wrapped:line-words	高くて手が出\nせない。	has:없다	fix	driver
+wrapped:line-words	絶対に許\nせない。	has:용서할 수	fix	driver
+wrapped:line-words	声が届\nかない。	has:닿지	fix	driver
+wrapped:line-words	今年は雪が降\nらない。	has:내리지	keep	driver
+wrapped:line-words	約束を守ること\nはしてほしいですね。	has:지키는 것은	fix	driver
+wrapped:line-words	準備できること\nはしておきたいです。	has:준비할 수 있는 것은	fix	driver
+wrapped:line-words	毎日続けること\nはしていません。	has:계속하는 것은	fix	driver
+wrapped:line-words	この主張に\n対して反論しました。	lacks:라고	fix	driver
+wrapped:line-words	この発言に\n対して罰金が出ました。	lacks:라고	fix	driver
+wrapped:line-words	今年の法案に\nあわせて会議を開きます。	has:맞추어	fix	driver
+wrapped:line-words	音楽に\nあわせて踊ります。	has:맞추어	fix	driver
+wrapped:line-words	違うんですよと\nこういう話でした。	has:이런	fix	driver
+wrapped:line-words	高いんですよと\nこういう説明でした。	has:이런	fix	driver
+wrapped:line-words	もう戦うこと\nになる。	has:싸우게	fix	driver
+wrapped:line-words	来月開かれること\nになりました。	has:열리게	fix	driver
+wrapped:line-words	そうなると\nうれしいです。	has:그렇게 되면	keep	driver
+wrapped:line-words	いいですねと\nうなずきました。	has:끄덕	keep	driver
+wrapped:line-words	家族に\n会いに行きます。	has:만나러	keep	driver
+wrapped:line-words	対応の検討を進める\nとしています。	대응 검토를 진행시킨다고\n하고 있습니다.	keep	driver
+wrapped:line-words	少し安全策をと\nっていますが	has:취하고	keep	driver
+wrapped:line-words	今日のためにと\nっておいた。	has:위해 취해	keep	driver
+wrapped:line-words	被害の状況\nに応じて判断する。	피해의 상황\n에 따라 판단한다.	keep	driver
+wrapped:line-words	お金を出すということ\nになると困る。	has:것\n이 되면	keep	driver
+wrapped:line-words	敗北から一夜明け\nようやく報道陣の前に姿を現した。	패배로부터 하룻밤 지나 드디어\n보도진 앞에 모습을 드러냈다.	fix	driver
+wrapped:line-words	苦しんでいる方が\nたくさん来院してきます。	has:분이	keep	driver
+wrapped:line-words	鶏肉をこんがりと焼いたら\n下ゆでした根菜を加えます。	has:구우면\n초벌로 삶은	keep	driver
+wrapped:line-words	すばらし\nいきれいなまとまりでした。	has:훌륭한	fix	driver
+wrapped:line-words	その考えは正し\nいんですかね。	그 생각은\n올바릅니까.	fix	driver
+wrapped:line-words	拍手の準備もよろし\nいですか。	has:좋습니까	fix	driver
+wrapped:line-words	重労働とかはちょっ\nとできないですね。	중노동이라든지는 조금\n할 수 없네요.	fix	driver
+wrapped:line-words	すごくいい大会だっ\nたなと思いました。	has:대회였다	fix	driver
+wrapped:line-words	もうだめだっ\nたすけてくれ。	이제 안 된다\n살려 줘.	keep	driver
+wrapped:line-words	来場は日時指定制だっ\nたわけですね。	입장은 일시 지정제였던\n것이군요.	fix	driver
+wrapped:line-words	太郎もよく言うわ\nもうほんとに (花子)もめるな もめるな	has:옥신각신하지 마 옥신각신하지 마	fix	driver
+wrapped:line-words	雲が広がっていて、も\nうかすんでますね。	has:이제	fix	driver
+wrapped:line-words	一生いらないですね、も\nうね。	has:이제	fix	driver
+wrapped:line-words	どうしても地域に必要なも\nのであれば続けます。	has:필요한 것	fix	driver
+wrapped:line-words	味の料理のほう、そうい\nうお店があったほうがいい。	has:그런	fix	driver
+wrapped:line-words	ああい\nうふうに持っていける。	has:저런	fix	driver
+wrapped:line-words	どうい\nううわさですか。	어떤\n소문입니까.	fix	driver
+wrapped:line-words	何回か笑っていただ\nいて。	몇 번인가 웃어\n주시고.	fix	driver
+wrapped:line-words	お話を聞いていただ\nき、ありがとうございます。	이야기를 들어 주셔서,\n감사합니다.	fix	driver
+wrapped:line-words	最後まで見守っていただ\nきたいと思います。	lacks:오고 싶	fix	driver
+wrapped:line-words	最高のぜいた\nくだなと思います。	최고의 사치스럽다\n고 생각합니다.	fix	driver
+wrapped:line-words	お酒を飲むと長居しちゃ\nいそうです。	has:머물러버릴	fix	driver
+wrapped:line-words	全部飲んじゃ\nいそうだよ。	전부 마셔버릴\n것 같아.	fix	driver
+wrapped:line-words	いい守備をしている\nからだと思います。	좋은 수비를 하고 있기 때문\n이라고 생각합니다.	fix	driver
+wrapped:line-words	９日水曜日\nから元気がなく、	9일 수요일\n부터 기운이 없고,	fix	driver
+wrapped:line-words	家族をも\nとに考えました。	가족을 기초로\n생각했습니다.	fix	driver
+wrapped:line-words	これを進めていくうえ\nでは、どういったことが課題ですか。	lacks:에서는	fix	driver
+wrapped:line-words	前に置いた棚のせ\nいで扉が開かず、	has:탓	fix	driver
+wrapped:line-words	お勧めの商品って何なん\nですか？	has:뭐예요	fix	driver
+wrapped:line-words	もう食べられない\nていうのは本当ですか。	이제 먹을 수 없다\n라고 말하는 것은 정말입니까.	fix	driver
+wrapped:line-words	最初は今入って\nいるニュースです。	처음은 지금 들어가 있는\n뉴스입니다.	fix	driver
+wrapped:line-words	そこも\nうるさいです。	lacks:이제	keep	driver
+wrapped:line-words	昨日確認し\nいつも通り寝た。	lacks:확인할	keep	driver
+wrapped:line-words	友だちと\nかねてから行きたかった店です。	친구와\n전부터 가고 싶었던 가게입니다.	keep	driver
+wrapped:line-words	その方に\nから揚げを出した。	has:닭튀김	keep	driver
+wrapped:line-words	それをやっても\nのどを痛める。	has:목을	keep	driver
+wrapped:line-words	間違いを正し\nいえに帰った。	실수를 바로잡아\n집에 돌아갔다.	keep	driver
+wrapped:line-words	おかし\nいただきます。	과자\n잘 먹겠습니다.	keep	driver
+wrapped:line-words	人が大ぜい\nたくさん来た。	has:많이 왔다	keep	driver
+wrapped:line-words	人を愛し\nいのちを守る。	사람을 사랑해\n생명을 지킨다.	keep	driver

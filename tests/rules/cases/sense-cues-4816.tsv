@@ -23,7 +23,7 @@ cx:sense-cues-1:94	わかっているわ。兄上を止めるために、わた�
 cx:sense-cues-1:94	お母さんは水を止め、ハンドタオルで手を拭く。	엄마는 물을 멈추어, 핸드타월로 손을 닦는다.	keep	rewrites
 cx:sense-cues-1:94	ピカチュウ あのメカを止めるぞ	피카츄 그 메카를 멈추겠어	keep	rewrites
 cx:sense-cues-1:94	まるで時を止めてしまったように。	마치 때를 멈추어버린 것처럼.	keep	rewrites
-cx:sense-cues-1:101	それでも最後の方は太平洋よ？	그래도 마지막 무렵은 태평양이야?	fix	rewrites
+cx:sense-cues-1:101	それでも最後の方は太平洋よ？	그래도 마지막 무렵은 태평양인데?	fix	rewrites
 cx:sense-cues-1:101	あたしも最後の方は、さすがに普通じゃなかったから	나도 마지막 무렵은, 아무래도 보통이 아니었으니까	fix	rewrites
 cx:sense-cues-1:101	最後のページを開いた	마지막 페이지를 폈다	keep	rewrites
 cx:sense-cues-1:14	最後の一人になった	마지막 한 사람이 되었다	keep	rewrites

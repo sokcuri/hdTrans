@@ -62,7 +62,7 @@ sound:stutter-kanji	午前六時、夜通し、さ……作戦を立てていた
 sound:stutter-kanji	「う…美味いな！」	「마…맛있네!」	fix	sound
 sound:stutter-kanji	「う、上手いね」	「느, 능숙하네」	fix	sound
 sound:stutter-kanji	ちょ…直撃！？	지…직격!?	fix	sound
-sound:stutter-kanji	「ちょ……直してくる」	「잠깐……고쳐 와」	keep	sound
+sound:stutter-kanji	「ちょ……直してくる」	「잠깐……고쳐 올게」	keep	sound
 sound:stutter-kanji	「む…、むっ 先輩さぁ！」	「무…, 뭇 선배!」	keep	sound
 sound:stutter-kanji	先輩、え…笑って、くれるの？	선배, 어…웃어, 주는 거야?	fix	normalize
 sound:stutter-kanji	「ちょ…直撃！？」	「지…직격!?」	fix	sound

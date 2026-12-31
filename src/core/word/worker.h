@@ -49,6 +49,10 @@ struct SegEdge;
 struct SegRunMemo;
 struct SegTokenPaths;
 struct SegWindow;
+struct KanaTextPhrase;
+
+// The codes of a given name of the name layer (一郎), or null when no name layer is loaded.
+const dict::Codes* GivenNameCodes(const dict::Snapshot& snapshot);
 
 class Worker {
 public:
@@ -134,6 +138,16 @@ public:
     const char* kanaAfterAt = nullptr;
     // Whether KanaAfterWord held during the lookup DoLookup makes (the word before changed what it read).
     mutable bool kanaAfterHeld_ = false;
+    // The rows of the layer kana-fallback that this reading may use, each where the reading without them left a defect:
+    // the token and the text from the key to its end (FallbackKeys; spec LEX-8371).
+    struct KanaLicense {
+        int token = 0;
+        std::string rest;
+        const dict::UserEntry* row = nullptr;
+    };
+    std::vector<KanaLicense> kanaLicenses;
+    // Whether a word of the token before runs into token, with no space between them (デレデレ|すな, 11|がつの).
+    bool JoinsBefore(int token) const;
     // The candidates of the last general lookup that the word before did not change, by its query, token and surface:
     // LatticeKana reads the rows at the search's own cursor from them instead of looking the same text up again.
     struct GeneralLookup {
@@ -207,6 +221,9 @@ public:
     Item* InsertLateCandidate(std::string_view text, int offset, int token, Record* records);
     Item* QueryPrefixTable(std::string_view text, int offset, int token);
     bool MatchDictionary(std::string_view following, std::string_view source, char first, char second);
+    // MatchDictionary; with kLines, rows no longer than lineWord bytes reject nothing (LineWordAt).
+    template <bool kLines>
+    bool MatchRules(std::string_view following, std::string_view source, char first, char second, std::size_t lineWord);
     bool GodanImperative(std::string_view form) const;
     bool VerbFormSpelling(std::string_view form) const;
     // Whether ending starts with the す of a clipped っす that stem, in kana, takes as a verb of the dictionary
@@ -219,7 +236,23 @@ public:
     bool CausativeOfShorter(std::string_view stem) const;
     bool SentenceFinal(std::string_view rest, int token, bool comma) const;
     bool EndingApplies(const Entry& e, std::string_view rest, int token) const;
-    bool CutsWord(std::string_view before, std::string_view ending, std::string_view after) const;
+    // Whether the text of the current token from byte start to byte end, read as one word, crosses a break of
+    // joined lines and starts or ends inside a word that a line beside the break has on its own
+    // (settings.lineBreaks): 時は / まるで holds no はまる. A row of a particle and a verb (gram Pj) may end inside
+    // a word (問題に / ならない, 身支度に / 合わせて) and start inside a compound particle (などに / より), and the
+    // start of an ending is not read; its stem ends at stemEnd.
+    enum class LineCut : uint8_t { Word, Verb, ParticleVerb, Ending };
+    bool CutsLineWord(std::size_t start, std::size_t end, LineCut cut, std::size_t stemEnd = 0) const;
+    // Whether the stem of a verb, from byte start to stemEnd, is the と of a quotation that ends a line before a break
+    // of joined lines (違いますよと / こういう話: no 溶こう), not one before a form of する (と / して) or before a っ
+    // (対策をと / っています: 取って).
+    bool QuotationStem(std::size_t start, std::size_t stemEnd) const;
+    // The bytes of the word that the line after a break of joined lines starts with, read alone, where text starts
+    // at that break; 0 elsewhere, and with content for a word that is no BreakWord::content. A validity rule rejects
+    // no ending before the break for a text no longer than that word (燃えていると / この: と before こ; 面白くて /
+    // はまりました).
+    std::size_t LineWordAt(std::string_view text, bool content = false) const;
+    bool CutsWord(std::string_view before, std::string_view ending, std::string_view after, int start, bool shortStem = false) const;
     bool WordAfterAdnominal(std::string_view after) const;
     uint8_t Register(const dict::UserEntry& u) const;
     Record* CreateSyntheticRecord(int token, std::string_view source, bool emptyTarget);
@@ -268,6 +301,8 @@ private:
     // The lattice of the katakana run LatticeKatakana reads (one at a time).
     const SegWindow& SegWindowFor(std::string_view s, int start, int end, int token);
     std::shared_ptr<SegWindow> segWindow_;
+    // The phrase LatticeKanaText read last.
+    std::shared_ptr<KanaTextPhrase> kanaPhrase_;
     // At the start of a katakana run: the run read whole by its sound first, where the lattice says so.
     Record* LatticeKatakana(Record* records, std::string_view full, int cursor, int token);
     // Inside a kanji run: the first word of the lattice's path first, where the lattice says so.
@@ -275,6 +310,11 @@ private:
     Record* SurnameBeforeTitle(Record* records, std::string_view run);
     // Inside a hiragana stretch: the first word of the lattice's path first, where the search breaks a kana word.
     Record* LatticeKana(Record* records, std::string_view full, int cursor, int token, const Item* parent);
+    // The rows of the layer kana-text whose key text starts with; none where a name of the document that is as long
+    // starts there too (spec LEX-8372).
+    std::vector<const dict::UserEntry*> KanaTextAt(std::string_view text) const;
+    // In a line written in kana (Settings::kanaText): the first word of the cheapest path to the end of the phrase first.
+    Record* LatticeKanaText(Record* records, std::string_view full, int cursor, int token, const Item* parent);
     // The spans of the current token whose record LatticeKatakana or LatticeKanji put first; SegReport says
     // "lattice" where the search's path keeps one of them as a word.
     std::vector<std::pair<int, int>> segDecided_;

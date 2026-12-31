@@ -68,3 +68,7 @@ cx:to-final:74	プロじゃないと。	프로가 아니면.	keep	rewrites
 cx:to-final:30	お迎えにいきませんと。	has:않으면	keep	rewrites
 cx:to-final:55	姉と。	언니와.	keep	rewrites
 cx:to-final:55	いいですねと。	좋네요.	keep	rewrites
+cx:to-final:71	やらざるをえないと➡	하지 않을 수 없다고 ➡	fix	rewrites
+cx:to-final:71	値上げせざるを得ないと。	가격 인상하지 않을 수 없다고.	fix	rewrites
+cx:to-final:71	行かざるを得ないと言った。	가지 않을 수 없다고 말했다.	keep	rewrites
+cx:to-final:71	仕方がないと困る。	어쩔 수 없으면 곤란하다.	keep	rewrites

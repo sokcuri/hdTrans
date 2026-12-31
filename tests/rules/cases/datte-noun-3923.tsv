@@ -33,7 +33,7 @@ cx:datte-noun:20	こういうのは結婚生活に付き物よ。 修復だっ�
 cx:datte-noun:20	言うと思った絶対言うと思った。高嶺君だって譲らなかったくせに	말한다고 생각한 절대 말한다고 생각했다. 타카네 군도 양보하지 않았으면서	fix	rewrites
 cx:datte-noun:20	私はいやよ クラスの準備だってあるのに	나는 싫어 반 준비도 있는데	fix	rewrites
 cx:datte-noun:10	あの2人n同期入社だって知ってた?	그 2명 n동기 입사라고 알았어?	fix	rewrites
-cx:datte-noun:20	「わけもなく攻撃されちゃうし……負の感情だって{rb}湧{/rb}{rt}わ{/rt}くよね」	「까닭없이 공격받아버리고……부정적인 감정도 {rb}솟아나지{/rb}{rt}끓지{/rt}」	fix	rewrites
+cx:datte-noun:20	「わけもなく攻撃されちゃうし……負の感情だって{rb}湧{/rb}{rt}わ{/rt}くよね」	「까닭없이 공격받아버리고……부정적인 감정도 솟아나지」	fix	rewrites
 cx:datte-noun:20	人間だって変わるんじゃないかしら じゃ お前 種馬なの?	인간도 바뀌지 않을까는 너 종마야?	fix	rewrites
 cx:datte-noun:20	『じゃなくても、婚約者はあの腹黒王子だし、主人公と結ばれるために、邪魔になった私を貶める可能性だってあるわよ』	『가 아니어도, 약혼자는 그 복흑왕자이고, 주인공과 맺어지기 위해, 방해가 된 나를 깎아내릴 가능성도 있어』	fix	rewrites
 cx:datte-noun:20	石川五右衛門だって知るめえからな」	이시카와 고에몬도 아는 네로부터」	fix	rewrites
@@ -81,14 +81,14 @@ cx:datte-noun:10	ウンソンはパパだって言ってました	운손은 아�
 cx:datte-noun:10	オレだって知ってるぞ	나도 알고 있어	keep	rewrites
 cx:datte-noun:10	そよ風だって感じるだろ	미풍도 느끼지	keep	rewrites
 cx:datte-noun:10	ああいうのが居るなら、きっと作戦だって考えられると思うの	저런의가 있다면, 분명 작전도 생각된다고 생각해	keep	rewrites
-cx:datte-noun:5	俺にはな どうしてもお前が そんなに悪い人間だって思えないんだよ	나에게는아무래도 네가 그렇게 나쁜 인간이라고 생각되지 않아	fix	rewrites
+cx:datte-noun:5	俺にはな どうしてもお前が そんなに悪い人間だって思えないんだよ	나에게는 아무래도 네가 그렇게 나쁜 인간이라고 생각되지 않아	fix	rewrites
 cx:datte-noun:5	(春斗) 何か変えなきゃダメだって潤平だって思ってんだろ？	(춘두) 뭔가 바꾸지 않으면 안 된다고 준페이도 생각하는 거지?	keep	rewrites
 cx:datte-noun:20	戦争だってなくなるの	전쟁도 없어져	fix	rewrites
 cx:datte-noun:20	声色だって違ってる	음색도 다르다	fix	rewrites
 cx:datte-noun:10	もう限界だって思うことがあるだろう	이제 한계라고 생각하는 일이 있을 것이다	fix	rewrites
 cx:datte-noun:10	友達だって思ってた	친구라고 생각했다	fix	rewrites
 cx:datte-noun:5	兄さんだって知ってるよね？	형님도 알고 있지?	keep	rewrites
-cx:datte-noun:10	もう友達だって思ってるんだよね	이제 친구라고 생각해지	fix	rewrites
+cx:datte-noun:10	もう友達だって思ってるんだよね	이제 친구라고 생각하고 있지	fix	rewrites
 cx:datte-noun:10	友達だって思ってた！ 黙れ 女！	친구라고 생각했다! 입을 다물어라 여자!	fix	rewrites
 cx:datte-noun:5	パパのこと 友達だって 思ってる?	아빠친구라고 생각해?	fix	rewrites
 cx:datte-noun:5	先生だって知ってるでしょ!?	선생님도 알고 있지!?	keep	rewrites
@@ -98,7 +98,7 @@ cx:datte-noun:15	雨だって降るさ。	비도 내리지.	keep	rewrites
 cx:datte-noun:15	嵐だって平気だ。	폭풍우도 괜찮다.	keep	rewrites
 cx:datte-noun:16	夜だって働く。	밤에도 일한다.	fix	rewrites
 cx:datte-noun:16	夜だって装備や艦載機体によってはいけちゃうから。まあ、太陽が出てる時間のほうが好きだけどね！	밤에도 장비나 함재기체에 따라서는 갈 수 있어버리니까. 뭐, 태양이 나오고 있는 시간 쪽을 좋아하지만!	fix	rewrites
-cx:datte-noun:16	レーダー射撃用意！夜だって私ぜんぜんへっちゃら！むしろ経験豊富よ？んっ安心して。	레이더 사격 준비! 밤에도 나 전혀 줄으면들! 오히려 경험 풍부해? 읏 안심해.	fix	rewrites
+cx:datte-noun:16	レーダー射撃用意！夜だって私ぜんぜんへっちゃら！むしろ経験豊富よ？んっ安心して。	레이더 사격 준비! 밤에도 나 전혀 줄으면들! 오히려 경험 풍부한데? 읏 안심해.	fix	rewrites
 cx:datte-noun:16	「昨日の夜だって、興奮しながら話してたよね？　最近仲良くなった先輩の手伝いができて、すごくうれしかったって」	「어제 밤에도, 흥분하면서 이야기했지? 최근 사이가 좋아진 선배의 도움이 생겨서, 정말 기뻤다고」	fix	rewrites
 cx:datte-noun:16	お母さんだって未来といる時間は許容してくれるし、そうすれば夏休みだってもっと会える。	엄마도 미래와 있는 시간은 허용해 주고, 그러면 여름 방학에도 좀 더 만날 수 있다.	fix	rewrites
 cx:datte-noun:16	この改装、いけてるよ！夜だって、もうあんな連中には負けるかってんの。	이 개장, 갈 수 있어! 밤에도, 이제 그런 무리에게는 질까라는 의.	fix	rewrites

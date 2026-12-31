@@ -18,10 +18,10 @@ voice:respectful	先生が苦戦されている	선생님이 고전하고 계신
 voice:respectful	月城家に戻られたら いかがですか？	츠키시로가로 돌아오시면 어떻습니까?	fix	voice
 voice:respectful	行かれたら困る。	갈 수 있으면 곤란하다.	keep	voice
 voice:respectful	川に入られると手が出ない。	강에 들어가지면 엄두를 낼 수 없다.	keep	voice
-voice:respectful	また置いて行かれるんじゃないかって心配になって	또 남겨지지 않은가는 걱정이 되어	keep	voice
+voice:respectful	また置いて行かれるんじゃないかって心配になって	또 남겨지지 않은가 하고 걱정이 되어	keep	voice
 voice:respectful	私でも極楽へ行かれますわ	저라도 극락에 갈 수 있어요	keep	voice
 voice:respectful	教室に一人だけ残された。	교실에 한 사람만 남겨졌다.	keep	voice
-voice:respectful	絢香さんがそんなこと言われるの 嫌なんですもん	아야카 씨가 그런 말 듣는 것 싫습니다 것	keep	voice
+voice:respectful	絢香さんがそんなこと言われるの 嫌なんですもん	아야카 씨가 그런 말 듣는 것 싫은걸요	keep	voice
 voice:respectful	小野さんは、両脇をがっちり確保されていた。	오노 씨는, 양쪽 겨드랑이를 단단히 확보되어 있었다.	keep	voice
 cx:honorific-nasareru:25	村民はこの凍結が力によってなされていると信じた	촌민은 이 동결이 힘에 의해 되고 있다고 믿었다	fix	rewrites
 cx:honorific-nasareru:25	「………では、あなたは先生と生活なされていたのですか」	「………그럼, 당신은 선생님과 생활 하고 계셨습니까」	keep	rewrites

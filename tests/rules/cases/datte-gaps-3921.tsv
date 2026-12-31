@@ -7,7 +7,7 @@ cx:datte-quote:47	「あたし？　あたしは逆。すっごく楽しいし�
 cx:datte-quote:47	俺も あのとき真琴がいてくれてよかったって思ってるよ	나도 그 때 마코토가 있어 주어서 좋았다고 생각해	fix	rewrites
 cx:datte-quote:47	勇太　生きててよかったって思う日は	유타 살아서 좋았다고 생각하는 날은	fix	rewrites
 cx:datte-quote:20	その会社社長ずっと好きだった人と　キスしたって自分から奥さんに話したの。	그 회사 사장 계속 좋아했던 사람과 키스했다고 스스로 부인에게 이야기했어.	fix	rewrites
-cx:datte-quote:20	なんか この辺で 道場破りが出たって ＳＮＳで 今 話題になってるみたいです。	뭔가 이 근처에 무예 겨루기가 나왔다고 SNS에서 지금 화제가 되고 있는 것 같습니다.	fix	rewrites
+cx:datte-quote:20	なんか この辺で 道場破りが出たって ＳＮＳで 今 話題になってるみたいです。	왠지 이 근처에서 무예 겨루기가 나왔다고 SNS에서 지금 화제가 되고 있는 것 같습니다.	fix	rewrites
 cx:datte-quote:45	後で母親が、ミドリさんとお話したら体が軽くなったってぼそっと言ってた	나중에 어머니가, 미도리 씨와 이야기 하면 몸이 가벼워졌다고 툭 말했다	keep	rewrites
 cx:datte-quote:45	まだ八月だっていうのにね	아직 8월이라고 말하는데	keep	rewrites
 cx:datte-quote:45	ダメだダメだって、まるで自分に言い聞かせるみたいに	안 된다 안 된다고, 마치 자신에게 타이르는 것 같이	keep	rewrites
@@ -82,13 +82,13 @@ lookup:verb-before-te-form	ヒトサンマルマル。握り飯美味かった�
 lookup:verb-before-te-form	あの人、クールでぶっきらぼうを装ってるが、実は気配りができて面倒見もいい。	그 사람, 쿨해 무뚝뚝함을 가장하고 있지만, 실은 배려를 할 수 있어 돌보기도 좋다.	keep	lookup
 cx:stem-noun-object:10	「それはお互い様よ。ミサキの面倒見てくれてありがとう。助かったわ、色々とね」	「그건 피차일반이야. 미사키를 돌봐 줘서 고마워. 살았어, 여러모로」	fix	rewrites
 cx:stem-noun-object:10	夕飯作ってる時くらい子どもの面倒見ててよ…	저녁 만들고 있을 때 정도 아이를 돌보고 있어…	fix	rewrites
-cx:stem-noun-object:10	だから 捜してください 兄はずっと僕の面倒見てくれて...	그러니까 찾아 주세요 형은 계속 나를 돌봐 줘...	fix	rewrites
+cx:stem-noun-object:10	だから 捜してください 兄はずっと僕の面倒見てくれて...	그러니까 찾아 주세요 형은 계속 나를 돌봐 주어서...	fix	rewrites
 cx:stem-noun-object:10	母親が子供の面倒見るのは 当然じゃないか。	어머니가 아이를 돌보는 것은 당연하잖아.	fix	rewrites
 cx:stem-noun-object:10	でも 何万って靴の面倒見てきた人 そうは いないと思いますよ。	하지만 몇만은 신발을 돌봐 온 사람 그렇게는 없다고 생각해요.	fix	rewrites
 cx:stem-noun-object:10	物心ついた頃から ずっと 肇の面倒見てきて 仕送りもして	철이 들었을 무렵부터 계속 조를 돌봐 와 송금도 해	fix	rewrites
 cx:stem-noun-object:10	あいつの面倒見てあげられるのも 俺ぐらいしか いないからさ。	저 녀석을 돌봐 줄 수 있는 것도 나 정도밖에 없으니까.	fix	rewrites
 cx:stem-noun-object:10	相葉君は　あれでなかなか人望が厚いのですよ。スタッフにも愛されていますし後輩への面倒見もいいです	아이바 군은 그것으로 꽤 덕망이 두터운 것이에요. 스태프에게도 사랑받고 있고 후배에 대한 돌보기도 좋습니다	keep	rewrites
-cx:datte-listing:10	俺のこと バカだバカだって言うけど 俺だって考えてんだぞ ちゃんと	나바보다 바보라고 말하는데 나도 생각이라고 다 제대로	keep	rewrites
+cx:datte-listing:10	俺のこと バカだバカだって言うけど 俺だって考えてんだぞ ちゃんと	has:나도 생각하고 있는 거야	keep	rewrites
 cx:datte-listing:10	ワルだ ワルだって聞いてたけど・	악당이다 악당이라고 들었지만·	keep	rewrites
 cx:datte-listing:10	父親だ父親だっていう前に やることあるだろう。	아버지다 아버지라고 말하기 전에 할 것 있을 것이다.	keep	rewrites
 cx:datte-listing:10	ちょいと 壺だ壺だって言ってっけど この壺のことじゃないのか？	조금 항아리다 항아리라고 말하고 있지만 이 항아리가 아닌 건가?	keep	rewrites

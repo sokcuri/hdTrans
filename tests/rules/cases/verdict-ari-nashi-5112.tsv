@@ -2,7 +2,7 @@
 rule	input	expected	kind	layer
 dict:w:34810	「それもありですね。」	「그것도 괜찮네요.」	fix	lookup
 dict:w:34810	「そっか。真帆なら留学ってのもありだよな」	has:유학이라는 것도 괜찮지	fix	lookup
-dict:w:34810	このNevadaの秘書艦、ありだよ？	has:비서함, 괜찮아?	fix	lookup
+dict:w:34810	このNevadaの秘書艦、ありだよ？	has:비서함, 괜찮은데?	fix	lookup
 dict:w:34810	手段の一つとしてはありなのではないかと考える	has:괜찮지 않을까	fix	lookup
 dict:w:34810	客観的な意見としては、ありだと思いますし……	has:괜찮다고 생각하고	fix	lookup
 dict:w:34810	…もう何でもありだな。	…이제 뭐든 괜찮네.	fix	lookup

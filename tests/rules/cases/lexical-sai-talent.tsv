@@ -1,6 +1,6 @@
 # 규칙: LEX-2906
 rule	input	expected	kind	layer
-dict:jisjk:184126	魔法の才はあるよ？	has:마법의 재능은 있어	fix	lookup
+dict:jisjk:184126	魔法の才はあるよ？	has:마법의 재능은 있는데?	fix	lookup
 dict:jisjk:184126	剣の才は周りの騎士と比するほどに。	has:검의 재능은	fix	lookup
 dict:jisjk:184126	如何に非凡な才があろうと、逃れられない道理だ。	has:비범한 재능이	fix	lookup
 dict:jisjk:184126	むしろ実力と才がある。	has:실력과 재능이 있다	fix	lookup

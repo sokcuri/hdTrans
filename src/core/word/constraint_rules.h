@@ -11,6 +11,7 @@ namespace hdTrans::word {
 enum class ConstraintWord : uint8_t {
     Katakana,  // a whole katakana run of two or more characters
     Hiragana,  // a hiragana run of two or more characters outside a kana or kanji word
+    HiraganaPart,  // a hiragana word of two or more characters, also right after hiragana or a kanji
     Kanji,     // a kanji word not after another kanji or the prefixes お and ご
     Source,    // the word whose source is the rule's source
     EndsInSource,  // a word whose source ends in the rule's source (していただけ, いただけ)
@@ -20,6 +21,10 @@ enum class ConstraintWord : uint8_t {
     EndsInKu,  // a word of two or more characters whose source ends in く (したく, きたく)
     IruForm,   // a word of word.iru-form: spelled like a form of いる and more (いろ 色, いよう 異様)
     KansaiNegative,  // a word of copula.kansai-negative: the Kansai ちゃう of a negative copula (ちゃうわ)
+    TeVerbWord,  // a word of word.te-verb-word: an adverb or a particle phrase spelled as the て form of a verb (改めて, に向けて)
+    SuruCausative,  // a word whose source is a noun of two kanji or more, or を, and させ (失望させ, 味見をさせ)
+    TeVerbStem,  // a word of word.te-verb-stem: an adverb or a particle phrase spelled as the stem of a verb (に比べ, とりわけ)
+    LiarRetort,  // a word of word.liar-retort: the retort "liar!" (嘘つけ, ウソつけ, 嘘こけ)
     Cued,      // a word whose source a cue of the line or its document names (LookupContext::cued)
     WithKanji, // a word of two or more characters with a kanji
     Any,       // any word
@@ -43,6 +48,12 @@ enum class ConstraintContext : uint8_t {
     AfterPredicate,     // right after た, だ, る, う, い, す, ん or a drawn-out え, ー in the token or the
                         // token before (だったわ, ですわ, 知らねーわ)
     NotAfterQuantity,   // no numeral among the three characters before the word (化け物め, not 三回め or 5人め)
+    PassedCountBeforeListed,  // right after a count of time or age (a numeral, or a numeral and a member of
+                        // noun.passed-unit) or a point of time (noun.passed-time), BeforeListed (２時過ぎ|だ, 40歳過ぎ|に;
+                        // not ２時過ぎ|た, 十分過ぎ|だ, 食べ過ぎ|だ)
+    NotAfterPassedCount,  // no such count right before the word (食べ過ぎ, 言い過ぎ)
+    PassedTimeBeforeNoun,  // such a count, but of no age, right before the word and a kanji or katakana right after it
+                        // (３時過ぎ|店に, 正午過ぎ|人が; not 四十歳過ぎ|男性)
     NotBeforeNoun,      // no kanji or katakana right after the word (そう言った。, そう言ったが)
     BeforeStem,         // a kanji or a hiragana that starts no particle, copula or auxiliary of the
                         // continuative right after the word, and no kanji or katakana word right before
@@ -122,9 +133,11 @@ enum class ConstraintContext : uint8_t {
                         // ている aspect: an い or none and then a member of contraction.te-iru that no longer
                         // kana word of the dictionary spans (この曲って: the topic; not 道を曲って, 曲ってる, 曲っていた;
                         // この曲ってたしか: たしか)
-    BeforeListed,       // one of the rule's follows, |-separated, starts the text after the word
+    BeforeListed,       // one of the rule's follows, |-separated, starts the text after the word, and none before it that
+                        // ! excludes (ここにきて|います, not ここにきて|ますます: !ますます)
                         // (ことなどできない: など + できない, not などで + きない); a follow that ends in $ is the
                         // whole text after it (部屋においで: で$)
+    NotBeforeListed,    // none of the rule's follows does (かった|そうだ, かった|くつを; not かった|い, かった|くない)
     BeforeListedOrAfterObject,  // BeforeListed, or a を in the text right before the word with no が, は, と, て
                                 // or 、 after it (ゴミを明日出そう; not 目を閉じると涙が出そう)
     AfterNounBeforeListed,  // BeforeListed, right after a noun as NotAfterNoun tells it, in its token or at the
@@ -134,10 +147,14 @@ enum class ConstraintContext : uint8_t {
                         // adjective (見, バレ), or a word in hiragana alone (荒れ, かい); not after a
                         // noun, a word the dictionary lacks, the ん of a nominalizer or at a token start
                         // (マザコン|ちゃう, 行くん|ちゃう)
+    BeforeKunOfName,    // くん follows and then a particle, the copula, a mark or nothing (あおくんは, 蒼くんなんだし; not
+                        // 高くんない, 赤くんなる, 近くんとこ)
     ParticleSplit,      // right after a kanji or katakana word, the word is a hiragana noun that starts
                         // with a one-kana particle of particle.split-lead, and the kana after that particle
                         // start a dictionary word of two characters or more that goes on past the word's
                         // end (刺身|にわ|さび: に + わさび, not 庭 + さび)
+    CutsFunctionWord,   // a member of segment.function-word starts inside the word, after a shorter word of the
+                        // list, and reaches past its end (しめ|っちゃ: し + めっちゃ)
 };
 
 // The senses a rule rejects.
@@ -175,9 +192,15 @@ enum class ConstraintReject : uint8_t {
     // The verb senses (M) of the word and of the shorter words it starts with, when a sense
     // of the word that is no verb remains.
     Verbs,
+    // The same for the senses of a verb alone, not of an adjective or an adjectival noun (感じなんだ; not 馬鹿なんだ).
+    ActionVerbs,
     // Every verb sense (M) of the word, even when no other sense remains: the text falls back to the
     // shorter words or the reading of its characters.
     AllVerbs,
+    // The senses that are an adjective in い (H), even when no other sense remains, unless a user entry reads the word:
+    // its く goes with くん. A name replaces them: the person sense of the word (then every sense), the name layer's or
+    // the sound of the kana.
+    AdjectiveForName,
     // Every sense, when the word has a name: a person sense among the candidates or in the
     // name layer (for a kana word one that sounds like the kana) that is no Korean word of
     // its other senses; that name replaces them. Not when a person noun, a user entry or a
@@ -193,8 +216,15 @@ struct ConstraintRule {
     ConstraintReject reject;
     std::string_view note;    // the rule in Korean
     std::string_view target;  // ConstraintReject::OtherTargets and Target only
-    std::string_view follows = {};  // ConstraintContext::BeforeListed and AfterNounBeforeListed only
+    std::string_view follows = {};  // the contexts that end in BeforeListed, and BeforeListedOrAfterObject, only
 };
+
+// Whether after starts with a member of segment.function-word, which any ending may stand before.
+bool BeforeFunctionWord(std::string_view after);
+
+// Whether a member of segment.function-word starts at from in text and reaches past its end into after, the text that
+// follows: an ending or a word that ends there cuts it (曇り|も|しくは for もしくは; spec LEX-8471).
+bool CutsFunctionWord(std::string_view text, std::size_t from, std::string_view after);
 
 // In table order; each rule runs on the candidates the earlier ones left.
 std::span<const ConstraintRule> ConstraintRules();

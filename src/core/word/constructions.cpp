@@ -350,6 +350,12 @@ bool SpeechGoesOn(Worker& w, const Item* it) {
     return false;
 }
 
+// Whether only a space parts the word from more of its line.
+bool BeforeBlank(Flusher& f, const Item* it) {
+    return f.w.settings.blankAhead && it->After() == nullptr && From(it->text, it->start + it->length).empty() &&
+           (it->tokenIndex + 1 >= f.w.TokenCount() || f.w.Tok(it->tokenIndex + 1).type == tokenizer::kTypeEnd);
+}
+
 bool Narrated(Flusher& f, const Item* it) {
     if (it->InQuote()) return false;
     const Item* tail = it;
@@ -482,6 +488,11 @@ constexpr NamedFeature kFeatures[] = {
          return false;
      }, 0},
     {"opens-line", [](Flusher& f, const Item* it) { return OpensLine(f.w, it); }, 0},
+    // A note of mark.note opens the line: its words are sung (♬「ぼくは あるく」).
+    {"sung-line",
+     [](Flusher& f, const Item*) {
+         return f.w.tokens.size() > 0 && dict::InClassRune(HDTRANS_CLASS("mark.note"), text::DecodeRune(f.w.tokens.Canonical(0)).cp);
+     }, 0},
     // Nothing but spaces, ……-like marks and a stutter of the word stands before it on its line (StartsLine).
     {"starts-line", [](Flusher& f, const Item* it) { return StartsLine(f.w, it); }},
     // The line uses the tic ぽい (PoiLine).
@@ -497,7 +508,7 @@ constexpr NamedFeature kFeatures[] = {
     {"set-line", [](Flusher& f, const Item*) { return f.w.settings.setLine; }},
     {"formal-line", [](Flusher& f, const Item*) { return f.w.settings.formalLine; }},
     // The line speaks of food or drink (word.taste-cue): what お試し asks for is a taste.
-    {"taste-line", [](Flusher& f, const Item*) { return f.w.settings.tasteLine; }},
+    {"taste-line", [](Flusher& f, const Item*) { return f.w.settings.tasteLine != nullptr && f.w.settings.tasteLine->Held(); }},
     // The line holds a mark of old speech that makes a 妾 the speaker (speech.old-self-cue).
     {"old-self-line", [](Flusher& f, const Item*) { return f.w.settings.oldSelfLine; }},
     // The line opens with a word of wonder and a pause (へえ、): what follows is admired, not forbidden.
@@ -506,6 +517,10 @@ constexpr NamedFeature kFeatures[] = {
     {"after-call-reply", [](Flusher& f, const Item* it) { return AfterCallReply(f.w, it); }},
     // The same with a word that is no answer and a question mark (え？): AfterCallReply with puzzled.
     {"after-puzzled-question", [](Flusher& f, const Item* it) { return AfterCallReply(f.w, it, true); }},
+    // The question before the word on its line asks whether one does the same act (飲んでるの？飲むよ): AnswersAct.
+    {"answers-act", [](Flusher& f, const Item* it) { return AnswersAct(f.w, it); }},
+    // The question before the word on its line asks how it is with its topic (英語はどうなの？しゃべるよ): AfterHowQuestion.
+    {"after-how-question", [](Flusher& f, const Item* it) { return AfterHowQuestion(f.w, it); }},
     // An ellipsis or a dash stands right before the word (……そうだ).
     {"after-pause", [](Flusher&, const Item* it) { return it->AfterPause(false); }, 0},
     {"after-space", [](Flusher& f, const Item* it) {
@@ -517,6 +532,10 @@ constexpr NamedFeature kFeatures[] = {
          const int type = f.w.Tok(it->tokenIndex - 1).type;
          return type == tokenizer::kTypeAsciiSpace || type == tokenizer::kTypeWideSpace;
      }, 0},
+    // Only a space parts the word from more of its line (それだけ　欲しい).
+    {"before-blank", [](Flusher& f, const Item* it) { return BeforeBlank(f, it); }, 0},
+    // As before-blank, with a call to a person and a question mark after the space (聞きました 先生？).
+    {"person-asked-past-space", [](Flusher& f, const Item* it) { return f.w.settings.personAsked && BeforeBlank(f, it); }, 0},
     {"filler", [](Flusher&, const Item* it) {
          return (it->Code(it->selected).starts_with("32") ||
                  (it->detail->cls == kDetailInfo &&
@@ -747,6 +766,19 @@ constexpr NamedFeature kFeatures[] = {
              (k->flags & oi::kBareDeclarative) != 0) {
              return true;
          }
+         const std::string stem = std::string(t.substr(0, t.size() - 4)) + std::string(k->stem);
+         return dict::EndsWithMember(HDTRANS_CLASS("ko-adjective.stem-end"), stem) > 0;
+     }},
+    // The Korean of the chosen candidate is an adjective (배고프다, 생생하다) or ends like one of ko-adjective.stem-end, not
+    // 있다, 없다 or a verb.
+    {"ko-adjective",
+     [](Flusher&, const Item* it) {
+         namespace oi = output::internal;
+         const std::string_view t = it->EntryText(it->selected);
+         if (t.size() < 4 || t.back() != '@') return false;
+         const oi::KoreanFamily* k = oi::FindKoreanFamily(t.substr(t.size() - 4));
+         if (k == nullptr) return false;
+         if (k->partOfSpeech == oi::KoreanPartOfSpeech::Adjective) return true;
          const std::string stem = std::string(t.substr(0, t.size() - 4)) + std::string(k->stem);
          return dict::EndsWithMember(HDTRANS_CLASS("ko-adjective.stem-end"), stem) > 0;
      }},

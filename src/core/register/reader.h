@@ -24,7 +24,6 @@ struct Capture {
         bool verb = false;
         int kind = -1;
         std::string sourceEnding;
-        bool noun = false;  // the dictionary reads the word as a noun or a pronoun
     };
     // The items of line l, in order; none for a line without items.
     std::vector<Item> Items(std::size_t l) const;
@@ -50,7 +49,7 @@ private:
         uint32_t at = 0;
         uint32_t surface = 0, target = 0, ending = 0, sourceEnding = 0;  // lengths, in this order from at
         int16_t kind = -1;
-        bool verb = false, noun = false;
+        bool verb = false;
     };
     struct LineItems {
         std::string text;
@@ -70,7 +69,6 @@ struct PreItem {
     std::string lemma, pos, cls, rest;  // V: the lemma, V A X C, the class, the ending's text after its row
     bool gap = false;                    // a mark of the source the word stage did not write as a word
     std::string kase;                    // N: the case the source item ends in after a focus word (なんかが: subj)
-    bool noun = false;                   // N, Raw: the last word of a noun or a pronoun of the source
 };
 
 // A line as the regeneration reads it.
@@ -83,6 +81,7 @@ struct PreLine {
     bool imp = false;        // the source ends in a request or command (て, ろ, なさい, ください …)
     bool keigo = false;      // the source holds an honorific or humble form (reader.tsv keigo rows)
     bool command = false;    // a word of the source is in the imperative (命令形)
+    bool stemNa = false;     // the source commands with な on a verb stem at its end (払いな), no exclamation
 };
 
 // Whether a line is speech by its shape: a quote opens it, after white space and an optional speaker tag.

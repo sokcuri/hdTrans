@@ -1,0 +1,38 @@
+# 규칙: GRM-8271, GRM-8272
+rule	input	expected	kind	layer
+cx:koto-ga-dekiru:10	助けることができれば、それでいい。	has:도울 수 있으면,	fix	rewrites
+cx:koto-ga-dekiru:10	仕入れることができれば、得をします。	has:매입할 수 있으면,	fix	rewrites
+cx:koto-ga-dekiru:10	無事に迎えることができれば……	has:맞이할 수 있으면……	fix	rewrites
+cx:koto-ga-dekiru:20	中の様子を見ることができ	has:볼 수 있어	fix	rewrites
+cx:koto-wa-aru:20	歌を聞くことはあったが、これは違う。	has:일은	fix	rewrites
+cx:koto-ga-dekiru:10	仕事ができれば雇う。	!rule:cx:koto-ga-dekiru:10	keep	rewrites
+cx:koto-ga-dekiru:20	料理ができれば助かる。	!rule:cx:koto-ga-dekiru:20	keep	rewrites
+cx:koto-ga-dekiru:10	勉強ができればいい。	!rule:cx:koto-ga-dekiru:10	keep	rewrites
+cx:koto-ga-dekiru:20	英語ができなくてもいい。	!rule:cx:koto-ga-dekiru:20	keep	rewrites
+cx:koto-ga-dekiru:10	子供ができれば変わる。	!rule:cx:koto-ga-dekiru:10	keep	rewrites
+cx:koto-ga-dekiru:20	友達ができました。	!rule:cx:koto-ga-dekiru:20	keep	rewrites
+cx:koto-ga-dekiru:10	出来のことが気になる。	!rule:cx:koto-ga-dekiru:10	keep	rewrites
+cx:koto-ga-dekiru:20	できればそうしたい。	!rule:cx:koto-ga-dekiru:20	keep	rewrites
+cx:koto-ga-dekiru:10	できれば会いたい。	!rule:cx:koto-ga-dekiru:10	keep	rewrites
+cx:koto-ga-dekiru:20	できることが少ない。	!rule:cx:koto-ga-dekiru:20	keep	rewrites
+cx:koto-ga-dekiru:10	にきびができ、困った。	!rule:cx:koto-ga-dekiru:10	keep	rewrites
+cx:koto-ga-dekiru:20	新しい店ができ、にぎわう。	!rule:cx:koto-ga-dekiru:20	keep	rewrites
+cx:koto-wa-aru:20	急ぐことはありません。	!rule:cx:koto-wa-aru:20	keep	rewrites
+cx:koto-wa-aru:20	慌てることはありません。	!rule:cx:koto-wa-aru:20	keep	rewrites
+cx:koto-wa-aru:20	焦ることはありませんよ。	!rule:cx:koto-wa-aru:20	keep	rewrites
+cx:koto-wa-aru:20	わざわざ行くことはありません。	!rule:cx:koto-wa-aru:20	keep	rewrites
+cx:koto-wa-aru:20	わざわざ来ることはありませんよ。	!rule:cx:koto-wa-aru:20	keep	rewrites
+cx:koto-wa-aru:20	そんなに怒ることはありません。	!rule:cx:koto-wa-aru:20	keep	rewrites
+cx:koto-wa-aru:20	無理に食べることはありません。	!rule:cx:koto-wa-aru:20	keep	rewrites
+cx:koto-wa-aru:20	言うことはありません。	!rule:cx:koto-wa-aru:20	keep	rewrites
+cx:koto-wa-aru:20	言いたいことはありません。	!rule:cx:koto-wa-aru:20	keep	rewrites
+cx:koto-wa-aru:20	聞くことはありません。	!rule:cx:koto-wa-aru:20	keep	rewrites
+cx:koto-wa-aru:20	知っていることはありますか。	!rule:cx:koto-wa-aru:20	keep	rewrites
+cx:koto-wa-aru:20	教えることはありません。	!rule:cx:koto-wa-aru:20	keep	rewrites
+cx:koto-wa-aru:20	私にできることはありません。	!rule:cx:koto-wa-aru:20	keep	rewrites
+cx:koto-wa-aru:20	することはありません。	!rule:cx:koto-wa-aru:20	keep	rewrites
+cx:koto-wa-aru:20	やることはありますか。	!rule:cx:koto-wa-aru:20	keep	rewrites
+cx:koto-wa-aru:20	考えることはある。	!rule:cx:koto-wa-aru:20	keep	rewrites
+cx:koto-wa-aru:20	学ぶことはあります。	!rule:cx:koto-wa-aru:20	keep	rewrites
+cx:koto-wa-aru:20	覚えることはありますか。	!rule:cx:koto-wa-aru:20	keep	rewrites
+cx:koto-wa-aru:20	書くことはありません。	!rule:cx:koto-wa-aru:20	keep	rewrites

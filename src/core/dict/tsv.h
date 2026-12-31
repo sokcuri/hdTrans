@@ -11,7 +11,7 @@
 // header naming the columns; key, ko, pos and id are required, sem, gram, dict,
 // rule, flags, prio and reading are read and other columns are ignored. A row may
 // have fewer fields than the header (the missing ones are empty), not more. flags
-// is a list separated by white space of xxx, kana, hidden, replace and llm (no
+// is a list separated by white space of xxx, kana, ruby, hidden, replace and llm (no
 // effect).
 #include <cstddef>
 #include <cstdint>
@@ -81,6 +81,7 @@ struct Sense {
     // The second key the flag kana files the sense under (the reading column when
     // it differs from key); empty for none.
     std::string_view reading;
+    std::string_view read;  // the reading column as written; empty for none
     std::string_view ko;
     std::string_view pos;  // a PartCode or a part-of-speech tag, as written
     std::string_view sem;  // empty: the codes of pos
@@ -96,6 +97,7 @@ struct Sense {
     int32_t id = 0;
     bool xxx = false;      // flag xxx: append XXX to the semantic codes unless present
     bool replace = false;  // flag replace
+    bool ruby = false;     // flag ruby: a sense only where ruby gives its reading
 };
 
 class SenseReader {

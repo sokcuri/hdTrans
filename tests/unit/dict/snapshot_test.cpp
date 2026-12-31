@@ -190,7 +190,7 @@ HD_TEST(SnapshotFolderLayers) {
     HD_CHECK(s.PlainFiles()[0].text.starts_with("// A plain dictionary"));
     HD_REQUIRE(s.Warnings().size() == 1);
     HD_CHECK(s.Warnings()[0].ends_with("names.tsv: name senses dropped: 1 keys with 、 or 。, 1 inflected keys, 1 long Korean"));
-    HD_CHECK_EQ(s.Base().Len(), size_t{17});
+    HD_CHECK_EQ(s.Base().Len(), size_t{18});  // one row a second time for its reading
     HD_REQUIRE(s.User() != nullptr);
     HD_CHECK_EQ(s.User()->Len(), size_t{2});
 
@@ -487,6 +487,14 @@ HD_TEST(UserTextSparseOverlay) {
         for (const UserEntry* e : entries) s += (s.empty() ? "" : " | ") + e->target;
         return s;
     };
+    // An index over an overlay finds the keys of both below it.
+    std::vector<UserEntry> lineEntries;
+    add(lineEntries, "三弦", "미츠루", "N130", 2, 1);
+    const UserText line(overlay, lineEntries);
+    HD_CHECK_EQ(line.Len(), overlay.Len() + 1);
+    HD_CHECK_EQ(targets(line.Search("三弦", LookupMode::General)), std::string("미츠루"));
+    HD_CHECK_EQ(targets(line.Search("学ぶ", LookupMode::General)), std::string("학"));
+    HD_CHECK_EQ(targets(line.Search("学生です", LookupMode::General)), targets(overlay.Search("学生です", LookupMode::General)));
     struct SearchCase {
         std::string_view text;
         LookupMode mode;
@@ -711,8 +719,8 @@ HD_TEST(SnapshotCompiledPlainDictionaries) {
     // The text path adds the kana spellings, the phrases but the 355 interjections in
     // kana, and the patterns.
     HD_CHECK_EQ(EntriesOf(s.TextPlain(), -2), "あい 사랑 N110 @3.0");
-    HD_CHECK_EQ(CountFile(s.TextPlain(), -1), size_t{3261});
-    HD_CHECK_EQ(s.TextPlain().Entries().size(), size_t{3265});
+    HD_CHECK_EQ(CountFile(s.TextPlain(), -1), size_t{3258});
+    HD_CHECK_EQ(s.TextPlain().Entries().size(), size_t{3262});
     HD_CHECK(s.Senses().contains("腕"));
     const auto better = s.Senses().find("マシ");
     HD_REQUIRE(better != s.Senses().end());
@@ -1061,6 +1069,32 @@ HD_TEST(SnapshotLayerHeaders) {
         HD_CHECK_EQ(failed.errors[0].line, 1);
         HD_CHECK(!failed.errors[0].message.empty());
     }
+}
+
+// The rows of the layer kana-text stay out of the other lookups; the fourth field picks a sense of the key.
+HD_TEST(SnapshotKanaTextLayer) {
+    const std::string base = kHeader + "口\t구\tN110\t\t\tGN\t1\n口\t입\tN110\t\t\tGN\t2\n音\t소리\tN110\t\t\tGN\t3\n";
+    const LoadResult loaded = Load({MakeFile("x/base.tsv", base), MakeFile("x/kana-text.tsv", "#! layer=kana-text\nくち\t口\t1\t입\nおと\t音\t1\t\n")});
+    HD_REQUIRE(loaded.snapshot != nullptr);
+    HD_REQUIRE(loaded.snapshot->KanaText() != nullptr);
+    HD_CHECK_EQ(loaded.snapshot->KanaText()->Entries().size(), std::size_t{2});
+    HD_CHECK_EQ(loaded.snapshot->KanaText()->Search("くちを", LookupMode::General).at(0)->target, "입");
+    HD_CHECK_EQ(loaded.snapshot->KanaText()->Search("おとが", LookupMode::General).at(0)->target, "소리");
+    HD_CHECK_EQ(EntriesOf(loaded.snapshot->TextPlain(), -2), "");
+    const LoadResult none = Load({MakeFile("x/base.tsv", base)});
+    HD_REQUIRE(none.snapshot != nullptr);
+    HD_CHECK(none.snapshot->KanaText() == nullptr);
+}
+
+// The rows of the layer kana-fallback stay out of every lookup but that of a reading with a defect (word::Analyze).
+HD_TEST(SnapshotKanaFallbackLayer) {
+    const std::string base = kHeader + "太陽\t태양\tN110\t\t\tGN\t1\n";
+    const LoadResult loaded = Load({MakeFile("x/base.tsv", base), MakeFile("x/kana-readings.tsv", "#! layer=kana-fallback\nたいよう\t太陽\t\n")});
+    HD_REQUIRE(loaded.snapshot != nullptr);
+    HD_REQUIRE(loaded.snapshot->KanaFallback() != nullptr);
+    HD_CHECK_EQ(loaded.snapshot->KanaFallback()->Search("たいようが", LookupMode::General).at(0)->target, "태양");
+    HD_CHECK_EQ(EntriesOf(loaded.snapshot->TextPlain(), -2), "");
+    HD_CHECK_EQ(loaded.snapshot->GetWordInfo("たいようが", LookupMode::General, {}).count, 0);
 }
 
 // testdata/renamed is testdata/folder with every file of a layer other than base

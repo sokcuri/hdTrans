@@ -1,0 +1,16 @@
+# 규칙: LEX-8375 LEX-8376
+rule	input	expected	kind	layer
+dict:w:45630	小洒落た店に入る。	세련된 가게에 들어간다.	fix	defaults
+dict:w:45630	こじゃれた名前だ。	세련된 이름이다.	fix	defaults
+dict:base	小汚い部屋だ。	꾀죄죄한 방이다.	keep	defaults
+dict:base	小賢しい真似をするな。	영악한 흉내를 내지 마.	fix	defaults
+constraint:daiji-itaru	幸い大事には至らなかった。	다행히 큰일에는 이르지 않았다.	fix	lookup
+constraint:daiji-itaru	大事に至る前に止めた。	큰일에 이르기 전에 세웠다.	fix	lookup
+constraint:daiji-itaru	大事にいたわる。	소중하게 돌본다.	keep	lookup
+constraint:daiji-itaru	大事にしてください。	소중히 해 주세요.	keep	lookup
+dict:w:45641	掛け詞になっている。	동음이의어가 되어 있다.	fix	defaults
+dict:w:45641	喧々囂々と議論する。	떠들썩하게 논의한다.	fix	defaults
+dict:w:45641	訥々と語る。	어눌하게 말한다.	fix	defaults
+dict:w:45653	一見に値する景色だ。	한 번 볼 가치가 있는 경치다.	fix	defaults
+dict:w:45653	一見の価値がある。	한 번 볼 가치가 있다.	fix	defaults
+dict:w:45653	一見して分かる。	언뜻 보고 안다.	keep	defaults

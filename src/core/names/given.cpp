@@ -1,5 +1,7 @@
 #include "core/names/given.h"
 
+#include <algorithm>
+#include <functional>
 #include <map>
 #include <string>
 #include <string_view>
@@ -158,6 +160,36 @@ std::string GuessedName(std::string_view kanji, bool fallback, bool boxed) {
     if (fallback && boxed && tail.empty()) tail = OnReading(b.cp);
     if (head.empty() || tail.empty()) return {};
     return text::FromKana(std::string(head) + std::string(tail), text::Preset::FanShort, true);
+}
+
+const Part* NamePart(std::string_view kanji) {
+    static const std::map<std::string, Part, std::less<>> table = [] {
+        std::map<std::string, Part, std::less<>> out;
+        const std::string text = dict::ExtraBuiltinText("name_parts.tsv");
+        for (std::size_t at = 0; at < text.size();) {
+            const std::size_t end = std::min(text.find('\n', at), text.size());
+            const std::string_view line = std::string_view(text).substr(at, end - at);
+            at = end + 1;
+            const std::size_t a = line.find('\t'), b = a == std::string_view::npos ? a : line.find('\t', a + 1);
+            if (line.starts_with("#") || b == std::string_view::npos) continue;
+            out[std::string(line.substr(0, a))] = {std::string(line.substr(a + 1, b - a - 1)), line.substr(b + 1).starts_with("surname"), line.ends_with("\tone")};
+        }
+        return out;
+    }();
+    const auto it = table.find(kanji);
+    return it == table.end() ? nullptr : &it->second;
+}
+
+std::string GuessedGiven(std::string_view kanji) {
+    if (text::RuneCount(kanji) == 2) return GuessedName(kanji);
+    if (text::RuneCount(kanji) != 3) return {};
+    const text::Rune a = text::DecodeRune(kanji), b = text::DecodeRune(kanji.substr(a.size));
+    const text::Rune c = text::DecodeRune(kanji.substr(a.size + b.size));
+    const std::string_view head = NameKana(a.cp, false), tail = NameKana(c.cp, true);
+    std::string_view middle = NameKana(b.cp, true);
+    if (middle.empty()) middle = NameKana(b.cp, false);
+    if (head.empty() || middle.empty() || tail.empty()) return {};
+    return text::FromKana(std::string(head) + std::string(middle) + std::string(tail), text::Preset::FanShort, true);
 }
 
 std::string_view OnReading(char32_t kanji) {

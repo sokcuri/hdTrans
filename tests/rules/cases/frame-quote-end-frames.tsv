@@ -1,0 +1,38 @@
+# 규칙: GRM-8287, GRM-8288
+rule	input	expected	kind	layer
+cx:nante-exclaim:10	彼が犯人だったなんて。	has:범인이었다니.	fix	rewrites
+cx:nante-exclaim:10	二人が姉妹だったなんて……	has:자매였다니……	fix	rewrites
+cx:nante-exclaim:20	辞めるなんて… 嘘ですよね？	has:그만두다니…	fix	rewrites
+cx:nante-exclaim:20	こんなに自由に回せるなんて… 何だ？	has:있다니…	fix	rewrites
+cx:ka-tte-noun:10	勝てるんじゃないかって気分になる。	has:않은가 하는	fix	rewrites
+cx:ka-tte-noun:10	言っておいた方がいいかなって話を思い出した。	has:좋을까 하는	fix	rewrites
+cx:ka-tte-noun:10	来るか来ないかって話をしてたんだ。	has:않을까 하는	fix	rewrites
+cx:ka-tte-noun:20	嫌われてるんじゃないかって心配してるんだ。	has:아닌가 하고	fix	rewrites
+cx:ka-tte-noun:20	難しいかなって僕の中で思ってて。	has:어려울까 하고	fix	rewrites
+cx:nante-exclaim:10	今日はなんていい日だ。	!rule:cx:nante-exclaim:10	keep	rewrites
+cx:nante-exclaim:20	なんてことだ。	!rule:cx:nante-exclaim:20	keep	rewrites
+cx:nante-exclaim:10	彼なんて知らない。	!rule:cx:nante-exclaim:10	keep	rewrites
+cx:nante-exclaim:20	嘘なんて言わない。	!rule:cx:nante-exclaim:20	keep	rewrites
+cx:nante-exclaim:10	勉強なんて嫌いだ。	!rule:cx:nante-exclaim:10	keep	rewrites
+cx:nante-exclaim:20	行くなんて言ってない。	!rule:cx:nante-exclaim:20	keep	rewrites
+cx:nante-exclaim:10	泣くなんて君らしくない。	!rule:cx:nante-exclaim:10	keep	rewrites
+cx:nante-exclaim:20	なんて言ったの？	!rule:cx:nante-exclaim:20	keep	rewrites
+cx:nante-exclaim:10	死ぬなんて考えるな。	!rule:cx:nante-exclaim:10	keep	rewrites
+cx:nante-exclaim:20	雨なんて降らない。	!rule:cx:nante-exclaim:20	keep	rewrites
+cx:nante-exclaim:10	負けるなんて思わなかった。	!rule:cx:nante-exclaim:10	keep	rewrites
+cx:nante-exclaim:20	なんて素敵なの。	!rule:cx:nante-exclaim:20	keep	rewrites
+cx:ka-tte-noun:20	賃貸がいいかって永遠のテーマだ。	!rule:cx:ka-tte-noun:20	keep	rewrites
+cx:ka-tte-noun:20	好きかって本人の問題だ。	!rule:cx:ka-tte-noun:20	keep	rewrites
+cx:ka-tte-noun:20	行くべきかって難しい問題だ。	!rule:cx:ka-tte-noun:20	keep	rewrites
+cx:ka-tte-noun:10	来るかって聞いた。	!rule:cx:ka-tte-noun:10	keep	rewrites
+cx:ka-tte-noun:20	だからって泣くな。	!rule:cx:ka-tte-noun:20	keep	rewrites
+cx:ka-tte-noun:10	明日かって思った。	!rule:cx:ka-tte-noun:10	keep	rewrites
+cx:ka-tte-noun:20	向かって右。	!rule:cx:ka-tte-noun:20	keep	rewrites
+cx:ka-tte-noun:10	これかって？	!rule:cx:ka-tte-noun:10	keep	rewrites
+cx:ka-tte-noun:20	行くのかって？	!rule:cx:ka-tte-noun:20	keep	rewrites
+cx:ka-tte-noun:10	何かって言うと怒る。	!rule:cx:ka-tte-noun:10	keep	rewrites
+cx:ka-tte-noun:20	勝手に決めるな。	!rule:cx:ka-tte-noun:20	keep	rewrites
+cx:ka-tte-noun:10	買って帰る。	!rule:cx:ka-tte-noun:10	keep	rewrites
+cx:ka-tte-noun:20	猫って動物だ。	!rule:cx:ka-tte-noun:20	keep	rewrites
+cx:ka-tte-noun:10	来るって話だ。	!rule:cx:ka-tte-noun:10	keep	rewrites
+cx:ka-tte-noun:20	嘘つきって意味だ。	!rule:cx:ka-tte-noun:20	keep	rewrites

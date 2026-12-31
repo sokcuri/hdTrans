@@ -168,7 +168,9 @@ SOFTWARE.
 Unicode Character Database, Unihan 18.0.0
 https://www.unicode.org/reports/tr38/
 Used for: src/core/dict/builtin/extra/kanji_on.tsv (first on readings of kanji,
-written by tools/kanji-on.py)
+written by tools/kanji-on.py) and src/core/dict/builtin/extra/kanji_readings.tsv
+(readings of kanji, written by tools/kanji-readings.py from its lines in
+tools/unihan-kjapanese.txt)
 
 UNICODE LICENSE V3
 

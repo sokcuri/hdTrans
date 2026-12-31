@@ -1,19 +1,19 @@
 # 규칙: REG-42, REG-43, REG-44, REG-45, REG-46
 rule	input	expected	kind	layer
-register:REG-42	「遅れちゃいますよ？」	「늦어버려요?」	fix	register
-register:REG-42	「怒られちゃいますよ？」	「혼나버려요?」	fix	register
-register:REG-42	「期待……しちゃいますよ……？」	「기대……해버려요……?」	fix	register
-register:REG-42	「ほらほら、もっとしっかりダンスしないと、沢山当たっちゃいますよ？」	has:많이 맞아버려요?」	fix	register
+register:REG-42	「遅れちゃいますよ？」	「늦어버리는데요?」	fix	register
+register:REG-42	「怒られちゃいますよ？」	「혼나버리는데요?」	fix	register
+register:REG-42	「期待……しちゃいますよ……？」	「기대……해버리는데요……?」	fix	register
+register:REG-42	「ほらほら、もっとしっかりダンスしないと、沢山当たっちゃいますよ？」	has:많이 맞아버리는데요?」	fix	register
 register:REG-42	「わ、エッチな音がしちゃってますよ？」	has:나버리고 있어요?」	fix	register
 register:REG-42	「いえいえ、誰もそんな無体なことは言ってませんよ？」	has:말하지 않았어요?」	fix	register
-register:REG-42	「先に帰っちゃいますよ？」	「먼저 돌아가버려요?」	fix	register
-register:REG-42	「消えちゃいますよ…？」	「사라져버려요…?」	fix	register
-register:REG-42	「食べちゃいますよ？いいんですか？」	「먹어버려요? 좋아요?」	fix	register
+register:REG-42	「先に帰っちゃいますよ？」	「먼저 돌아가버리는데요?」	fix	register
+register:REG-42	「消えちゃいますよ…？」	「사라져버리는데요…?」	fix	register
+register:REG-42	「食べちゃいますよ？いいんですか？」	「먹어버리는데요? 좋아요?」	fix	register
 register:REG-42	「戻ります？」	「돌아와요?」	fix	register
-register:REG-42	「書いちゃいましたよ？」	「써버렸어요?」	fix	register
-register:REG-42	「遅れますよ？」	「늦어요?」	keep	register
-register:REG-42	「すぐ壊れますよ？」	「바로 망가져요?」	keep	register
-register:REG-42	「大丈夫ですよ？」	「괜찮아요?」	keep	register
+register:REG-42	「書いちゃいましたよ？」	「써버렸는데요?」	fix	register
+register:REG-42	「遅れますよ？」	「늦는데요?」	keep	register
+register:REG-42	「すぐ壊れますよ？」	「바로 망가지는데요?」	keep	register
+register:REG-42	「大丈夫ですよ？」	「괜찮은데요?」	keep	register
 register:REG-42	「先に帰っちゃいますよ」	「먼저 돌아가버립니다」	keep	register
 register:REG-42	「すぐ戻ります」	「바로 돌아옵니다」	keep	register
 register:REG-42	「うん、深雪ちゃんと同級生だからね。将太くんと深雪ちゃんは幼馴染でしょう？　小さい頃から一緒に遊んでいたの？」	has:소꿉친구지? 어렸을 적부터 함께 놀고 있었어?」	keep	register

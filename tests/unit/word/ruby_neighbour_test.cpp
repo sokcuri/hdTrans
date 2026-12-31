@@ -13,10 +13,10 @@ HD_TEST(word_ruby_base_reads_the_word_after_its_reading) {
          "key\tko\tpos\tsem\tgram\tdict\trule\tid\tctx\n"
          "犬\t가\tN110\tXXX\t\tGN\t0\t1\t\n"
          "犬\t나\tN110\t\t\tGN\t2\t2\t||1 S+1== \"猫\"\n"
-         "いぬ\t다\tN110\tXXX\t\tGN\t0\t3\t\n"
-         "いぬ\t라\tN110\t\t\tGN\t4\t4\t||1 S-1== \"犬\"\n"
+         "とり\t다\tN110\tXXX\t\tGN\t0\t3\t\n"
+         "とり\t라\tN110\t\t\tGN\t4\t4\t||1 S-1== \"犬\"\n"
          "猫\t마\tN110\tXXX\t\tGN\t0\t5\t\n"
-         "猫\t바\tN110\t\t\tGN\t6\t6\t||1 S-1== \"いぬ\"\n"},
+         "猫\t바\tN110\t\t\tGN\t6\t6\t||1 S-1== \"とり\"\n"},
     };
     const auto loaded = hdTrans::dict::Load(files);
     HD_REQUIRE(loaded.snapshot != nullptr && loaded.errors.empty());
@@ -26,9 +26,9 @@ HD_TEST(word_ruby_base_reads_the_word_after_its_reading) {
         const char* want;
     };
     const Case cases[] = {
-        {"{rb}犬{/rb}{rt}いぬ{/rt}猫", "{rb}나{/rb}{rt}라{/rt}바"},
+        {"{rb}犬{/rb}{rt}とり{/rt}猫", "{rb}나{/rb}{rt}라{/rt}바"},
         {"犬猫", "나마"},
-        {"いぬ猫", "다바"},
+        {"とり猫", "다바"},
     };
     for (const Case& c : cases) {
         const std::vector<std::string> lines = {c.in};
@@ -46,8 +46,8 @@ HD_TEST(word_ruby_base_boundary_after_its_reading) {
          "key\tko\tpos\tsem\tgram\tdict\trule\tid\tctx\n"
          "犬\t가\tN110\tXXX\t\tGN\t0\t1\t\n"
          "犬\t나\tN110\t\t\tGN\t2\t2\t||1 G+0== \"Ow\"\n"
-         "いぬ\t다\tN110\tXXX\t\tGN\t0\t3\t\n"
-         "いぬ\t라\tN110\t\t\tGN\t4\t4\t||1 G+0== \"Ow\"\n"
+         "とり\t다\tN110\tXXX\t\tGN\t0\t3\t\n"
+         "とり\t라\tN110\t\t\tGN\t4\t4\t||1 G+0== \"Ow\"\n"
          "猫\t마\tN110\t\t\tGN\t0\t5\t\n"},
     };
     const auto loaded = hdTrans::dict::Load(files);
@@ -58,9 +58,9 @@ HD_TEST(word_ruby_base_boundary_after_its_reading) {
         const char* want;
     };
     const Case cases[] = {
-        {"{rb}犬{/rb}{rt}いぬ{/rt}", "{rb}나{/rb}{rt}라{/rt}"},
-        {"{rb}犬{/rb}{rt}いぬ{/rt}猫", "{rb}가{/rb}{rt}다{/rt}마"},
-        {"犬いぬ", "가라"},
+        {"{rb}犬{/rb}{rt}とり{/rt}", "{rb}나{/rb}{rt}라{/rt}"},
+        {"{rb}犬{/rb}{rt}とり{/rt}猫", "{rb}가{/rb}{rt}다{/rt}마"},
+        {"犬とり", "가라"},
     };
     for (const Case& c : cases) {
         const std::vector<std::string> lines = {c.in};
@@ -77,7 +77,7 @@ HD_TEST(word_ruby_base_alone_keeps_its_reading_on_the_line) {
          "key\tko\tpos\tsem\tgram\tdict\trule\tid\tctx\n"
          "犬\t가\tN110\tXXX\t\tGN\t0\t1\t\n"
          "犬\t나\tN110\t\t\tGN\t2\t2\t||1 G+0== \"Td\"\n"
-         "いぬ\t다\tN110\tXXX\t\tGN\t0\t3\t\n"},
+         "とり\t다\tN110\tXXX\t\tGN\t0\t3\t\n"},
     };
     const auto loaded = hdTrans::dict::Load(files);
     HD_REQUIRE(loaded.snapshot != nullptr && loaded.errors.empty());
@@ -87,7 +87,7 @@ HD_TEST(word_ruby_base_alone_keeps_its_reading_on_the_line) {
         const char* want;
     };
     const Case cases[] = {
-        {"{rb}犬{/rb}{rt}いぬ{/rt}", "{rb}가{/rb}{rt}다{/rt}"},
+        {"{rb}犬{/rb}{rt}とり{/rt}", "{rb}가{/rb}{rt}다{/rt}"},
         {"犬", "나"},
     };
     for (const Case& c : cases) {

@@ -35,3 +35,12 @@ wrapped:particle-start	ロシアだった\nという見方	러시아였다\n라�
 wrapped:particle-start	次回もお楽しみに\nということで	다음번도 기대하세요\n그래서	keep	driver
 wrapped:particle-start	お互いが尊敬できてる\nっていうのが奇跡	서로를 존경할 수 있다\n라는 것이 기적	keep	driver
 wrapped:particle-start	考えることがありました\nという感じです。	생각하는 일이 있었습니다\n라는 느낌입니다.	keep	driver
+wrapped:particle-start	お母さん手作りの煮物があったじゃないですか\nとなると やっぱり この	엄마 손수 만든 조림이 있었잖아요\n그렇게 되면 역시 이	fix	driver
+wrapped:particle-start	雨の見通しですので\nとなると、中止です。	비의 전망이므로\n그렇게 되면, 중지입니다.	fix	driver
+wrapped:particle-start	もう無理ですね\nとなると、中止ですか	이제 무리네요\n그렇게 되면, 중지입니까	fix	driver
+wrapped:particle-start	雨が降りました\nとなると、中止です。	비가 왔습니다\n그렇게 되면, 중지입니다.	fix	driver
+wrapped:particle-start	するかしないか\nとなると、難しい。	할까 하지 않는가\n그렇게 되면, 어렵다.	fix	driver
+wrapped:particle-start	やはり冬\nとなると寒いですね。	역시 겨울\n이 되면 춥겠네요.	keep	driver
+wrapped:particle-start	100人\nとなると、部屋が足りない。	100명\n이 되면, 방이 부족하다.	keep	driver
+wrapped:particle-start	結婚する\nとなると、お金がかかる。	결혼\n하게 되면, 돈이 든다.	keep	driver
+wrapped:particle-start	わからない\nとなると、どうなるのか。	모른다면,\n어떻게 되는 건가.	keep	driver

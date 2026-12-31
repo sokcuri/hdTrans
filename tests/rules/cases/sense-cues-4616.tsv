@@ -2,7 +2,7 @@
 rule	input	expected	kind	layer
 cx:sense-cues-1:170	そんな気するよね	그런 생각이 들지	fix	rewrites
 cx:sense-cues-1:171	そんな気しない？	그런 생각이 들지 않아?	fix	rewrites
-cx:sense-cues-1:171	むっくんはそんなに気しなくても平気だよ？	뭇 군은 그렇게 기분 하지 않아도 괜찮아?	keep	rewrites
+cx:sense-cues-1:171	むっくんはそんなに気しなくても平気だよ？	뭇 군은 그렇게 기분 하지 않아도 괜찮은데?	keep	rewrites
 cx:sense-cues-1:170	気にしないで	신경 쓰지 마	keep	rewrites
 cx:sense-cues-1:172	だからよぉ、嫌な予感すんだって	그러니까, 불길한 예감 든대	fix	rewrites
 cx:sense-cues-1:172	嫌な予感がする	불길한 예감이 든다	keep	rewrites

@@ -11,13 +11,13 @@ cx:lc3h-tamono:41	システム的に、動けたものじゃないと。	has:수
 cx:lc3h-tamono:10	味なんてわかったもんじゃない。	has:알 수 없다	fix	rewrites
 cx:lc3h-tamono:11	「いつ我々を殺そうとするか、分かったものじゃないな」	has:알 수 없네	fix	rewrites
 cx:lc3h-tamono:20	もし愛美に被害が起きたら溜まったもんじゃない。	has:견딜 수 없다	fix	rewrites
-cx:lc3h-tamono:21	期待される方は、堪ったものではないが・・・	has:견딜 수 없겠지만···	fix	rewrites
+cx:lc3h-tamono:21	期待される方は、堪ったものではないが・・・	has:견딜 수 없지만···	fix	rewrites
 cx:lc3h-tamono:30	情緒も何もあったもんじゃないわ！	has:없어	fix	rewrites
 cx:lc3h-tamono:31	緊張して雰囲気も何もあったものじゃなかった。	has:없었다	fix	rewrites
 cx:lc3h-tamono:40	未舗装の道は走れたもんじゃないね。	has:수 있는 것이 아니	fix	rewrites
 cx:lc3h-tamono:41	「キンは大丈夫かもしれんがユリとかは耐えられたものじゃないだろうな。」	has:수 있는 것이 아니	fix	rewrites
 cx:lc3h-tamono:10	龍にするか知れたもんじゃないわ」と由良が口を挟む。	has:알 수 없어	fix	rewrites
-cx:lc3h-tamono:11	……どこまで話を信じていいのか分かったものではないが。	has:알 수 없겠지만	fix	rewrites
+cx:lc3h-tamono:11	……どこまで話を信じていいのか分かったものではないが。	has:알 수 없지만	fix	rewrites
 cx:lc3h-tamono:20	「それですと、遥様は溜まったもんじゃなかったでしょうね」	has:견딜 수 없었겠죠	fix	rewrites
 cx:lc3h-tamono:21	一撃でも食らったらたまったものじゃないだろう	has:견딜 수 없을	fix	rewrites
 cx:lc3h-tamono:30	救いもなにもあったもんじゃなかった。	has:없었다	fix	rewrites
@@ -27,7 +27,7 @@ cx:lc3h-tamono:41	温いジュースなんて飲めたものじゃない。	has:
 cx:lc3h-tamono:10	それに、白一人だと何やらかすかわかったもんじゃないからな。	has:알 수 없으니까	fix	rewrites
 cx:lc3h-tamono:11	妹のカナだって病気がいつ悪化するか分かったものではないのだ。	has:알 수 없는	fix	rewrites
 cx:lc3h-tamono:20	作者本人から盗作の疑いをかけられるなんて堪ったもんじゃない。	has:견딜 수 없다	fix	rewrites
-cx:lc3h-tamono:21	巻き込まれた側としては堪ったものではないが。	has:견딜 수 없겠지만	fix	rewrites
+cx:lc3h-tamono:21	巻き込まれた側としては堪ったものではないが。	has:견딜 수 없지만	fix	rewrites
 cx:lc3h-tamono:10	「いいさ、大したものではない」	!rule:cx:lc3h-tamono:10	keep	rewrites
 cx:lc3h-tamono:11	「そんな大したものじゃない」	!rule:cx:lc3h-tamono:11	keep	rewrites
 cx:lc3h-tamono:20	服も大したものではない。	!rule:cx:lc3h-tamono:20	keep	rewrites

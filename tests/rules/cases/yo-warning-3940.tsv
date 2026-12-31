@@ -31,11 +31,11 @@ cx:yo-intent:15	やっと寝たみたい 一旦 着替えに家に帰るよ	드�
 cx:yo-intent:15	多分あと数日したら家に帰るよ	아마 앞으로 며칠 하면 집에 돌아가	keep	rewrites
 cx:yo-intent:20	次があれば お前を呼ぶよ。	다음이 있으면 너를 부를 거야.	fix	rewrites
 cx:yo-intent:10	で、これからどうするよ？	그래서, 지금부터 어떻게 해?	keep	rewrites
-cx:yo-intent:15	感じるよ？君のが、私の膣内でどんどん硬さを取り戻していくのを。	느껴? 너의 것이, 내 질내에서 점점 딱딱함을 되찾아 가는 것을.	keep	rewrites
+cx:yo-intent:15	感じるよ？君のが、私の膣内でどんどん硬さを取り戻していくのを。	느끼는데? 너의 것이, 내 질내에서 점점 딱딱함을 되찾아 가는 것을.	keep	rewrites
 cx:yo-intent:20	「うん……そう言ってもらえると、少し心が軽くなるよ」	「응……그렇게 말해 주면, 조금 마음이 가벼워져」	keep	rewrites
 cx:yo-intent:20	今度は夢じゃなくて 本当に頼むよ	이번에는 꿈이 아니고 정말 부탁해	keep	rewrites
 cx:yo-intent:20	でもさぁ、本当に霊能力者的な人はいるよ！	하지만, 정말 영능력자적인 사람은 있어!	keep	rewrites
-cx:yo-intent:20	そしたらカケルはミナトを殴れるよ！？	그랬더니 카케루는 미나토를 때릴 수 있어!?	keep	rewrites
+cx:yo-intent:20	そしたらカケルはミナトを殴れるよ！？	그랬더니 카케루는 미나토를 때릴 수 있는데!?	keep	rewrites
 cx:yo-intent:15	連装砲ちゃん、一緒に行くよ。	연장포짱, 함께 가.	keep	rewrites
 cx:yo-intent:20	僕もそう思うよ。	나도 그렇게 생각해.	keep	rewrites
 cx:yo-intent:15	もう寝るよ	이제 잘게	fix	rewrites
@@ -74,3 +74,9 @@ cx:yo-intent:15	それじゃ、ボク達は職員室に行くよ	그럼, 우리�
 cx:yo-intent:15	1時だよ。鬼怒もそろそろ寝るよ。	1시야. 키누도 슬슬 잘게.	fix	rewrites
 cx:yo-intent:15	俺はもう寝るよ。	나는 이제 잘게.	fix	rewrites
 cx:yo-intent:15	今日は早く寝るよ。	오늘은 빨리 잘게.	fix	rewrites
+cx:yo-intent:14	もう帰るよ？	이제 돌아갈게?	fix	rewrites
+cx:yo-intent:14	じゃあ、行くよ？	그럼, 갈게?	fix	rewrites
+cx:yo-intent:14	誰と行くよ？	lacks:갈게	keep	rewrites
+cx:yo-intent:8	「怒るよ？」	「화낼 건데?」	fix	rewrites
+cx:yo-intent:8	怒るよ？	화낸다?	keep	rewrites
+cx:yo-intent:14	「じゃあ、行くよ？」	「그럼, 갈게?」	fix	rewrites

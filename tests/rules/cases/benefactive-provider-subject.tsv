@@ -1,3 +1,4 @@
+# 규칙: GRM-3
 rule	input	expected	kind	layer
 cx:benefactive-provider:10	そして同い年の第三王子様に王宮の庭園を案内してもらう予定だった。	그리고 동갑의 제3왕자님이 왕궁의 정원을 안내해 줄 예정이었다.	fix	rewrites
 cx:benefactive-provider:10	味方に壁役をやってもらって敵を受けてもらう	아군이 탱커를 해 주어 적을 받아 주어야겠다	fix	rewrites
@@ -8,3 +9,29 @@ cx:benefactive-provider:10	俺にノートを見せてもらった。	내가 노
 cx:benefactive-provider:10	誰にノートを見せてもらった？	누가 노트를 보여 줬어?	fix	rewrites
 cx:benefactive-provider:20	先生にはノートを見せてもらった。	선생님은 노트를 보여 주었다.	fix	rewrites
 cx:benefactive-provider:20	先生には本を見せた。	선생님에게는 책을 보였다.	keep	rewrites
+dict:jisjk:265376	この曲から教えていただいて	이 곡으로부터 가르쳐 주시고	fix	local
+dict:jisjk:265376	基礎から教えていただいて、助かりました。	기초로부터 가르쳐 주셔서, 살았습니다.	fix	local
+dict:jisjk:265376	基礎から教えていただきました。	기초로부터 가르쳐 주셨습니다.	fix	local
+dict:jisjk:265376	次から気をつけていただいて。	다음부터 조심해 주시고.	fix	local
+dict:jisjk:265376	冒頭から歌っていただきます。	서두로부터 노래해 주셔야겠습니다.	fix	local
+dict:jisjk:265376	歌詞の続きから読んでもらいます。	가사의 계속으로부터 읽어 주어야겠습니다.	fix	local
+dict:jisjk:265376	低い温度から入れてもらったほうがいい。	낮은 온도로부터 넣어 주는 편이 좋다.	fix	local
+dict:jisjk:265376	実際に根元から引き抜いていただく。	실제로 밑동으로부터 뽑아 내 주신다.	fix	local
+dict:jisjk:265376	画面のコードから読み取っていただくと	화면의 코드로부터 읽어내 주시면	fix	local
+dict:jisjk:265376	このスマホから奪わせてもらうぞ！	이 스마트폰으로부터 빼앗겠어!	fix	local
+dict:jisjk:265376	家賃は給料から引かせてもらうから。	방세는 급료로부터 깎으니까.	fix	local
+dict:jisjk:265376	１号車から伝えてもらいました。	1호차로부터 전해 주었습니다.	fix	local
+dict:jisjk:265376	雷獣から助けてもらいました。	뇌수로부터 도와 주었습니다.	fix	local
+dict:jisjk:265376	トップ５から歌っていただきます。	톱 5부터 노래해 주셔야겠습니다.	fix	local
+dict:jisjk:265376	好きなものから食べていただいて大丈夫です。	좋아하는 것으로부터 먹어 주셔도 괜찮습니다.	fix	local
+dict:jisjk:265376	お豆腐屋さんから譲ってもらったりして	두부 장수가 양보해 주거나 해	keep	local
+dict:jisjk:265376	技をプロから教えてもらうお話です。	기술을 프로가 가르쳐 주는 이야기입니다.	keep	local
+dict:jisjk:265376	横綱から教えてもらった。	요코즈나가 가르쳐 주었다.	keep	local
+dict:jisjk:265376	黒竜から教えてもらいました。	흑룡이 가르쳐 주었습니다.	keep	local
+dict:jisjk:265376	先生から教えていただいて、助かりました。	선생님이 가르쳐 주셔서, 살았습니다.	keep	local
+dict:jisjk:265376	獣医から教えてもらった。	수의사가 가르쳐 주었다.	keep	local
+dict:jisjk:265376	王から与えてもらった。	왕이 주었다.	keep	local
+dict:jisjk:265376	編集部から送っていただいて、	편집부가 보내 주시고,	keep	local
+dict:jisjk:265376	メーカーから貸していただいて、	메이커가 빌려 주시고,	keep	local
+dict:jisjk:265376	会社から貸していただいて、	회사에서 빌려 주시고,	keep	local
+dict:jisjk:265376	一から教えていただいて、	처음부터 가르쳐 주시고,	keep	local

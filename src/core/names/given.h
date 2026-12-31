@@ -44,6 +44,21 @@ std::string_view NameKana(char32_t kanji, bool tail);
 // kanji may take a reading names start with or its on reading (綺衣 키이; spec LEX-6060).
 std::string GuessedName(std::string_view kanji, bool fallback = false, bool boxed = false);
 
+// The Korean of a surname or given name of two or three kanji that the dictionaries have only inside full
+// names (name_parts.tsv: 稜平 료헤이), nullptr for none. It is a name only where the line or the document shows the person
+// (spec LEX-8401).
+struct Part {
+    std::string ko;
+    bool surname = false;
+    bool one = false;  // in one full name only: weaker than any other name reading
+};
+const Part* NamePart(std::string_view kanji);
+
+// The Korean guessed for a given name of two or three kanji after a surname (美瑠香 미루카): the first kanji as names
+// start with it, the last as they end in it, one between them as they end in it or start with it; "" when one has
+// no such reading (spec LEX-8401).
+std::string GuessedGiven(std::string_view kanji);
+
 }  // namespace internal
 
 }  // namespace hdTrans::names

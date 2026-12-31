@@ -6,7 +6,7 @@ lookup:kana-da-stem-copula	いい考えだそうで、採用された。	좋은 
 lookup:kana-da-stem-copula	それも一つの考えだし。	그것도 하나의 생각이고.	keep	lookup
 lookup:kana-da-stem-copula	「いい考えだし、乗った」	「좋은 생각이고, 탔어」	keep	lookup
 lookup:kana-da-stem-copula	せめてもの救いだし、良かった。	has:구원이고	keep	lookup
-lookup:kana-da-stem-copula	それは彼なりの救いだしね。	그것은 그나름의 구원이고.	keep	lookup
+lookup:kana-da-stem-copula	それは彼なりの救いだしね。	그것은 그 나름의 구원이고.	keep	lookup
 lookup:kana-da-stem-copula	自然な流れだそうです。	자연스러운 흐름이라고 합니다.	keep	lookup
 lookup:kana-da-stem-copula	これで貸しだし、文句はないな。	has:대여이고	keep	lookup
 lookup:kana-da-stem-copula	今日は釣りだし、早く寝る。	오늘은 낚시이고, 빨리 잔다.	keep	lookup

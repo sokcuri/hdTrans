@@ -614,7 +614,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 濡れ手であわ	땀 안 흘리고 얻는 이익	N110			GN				llm			i:609
 閨秀作家	여류 작가	N110			GN				llm			i:610
 乱射乱撃	난사	N110			GN				llm			i:611
-聞き捨てならない	그냥 넘길 수 없는 말이야	A9D0			GN				llm			i:612
 軽妙洒脱	경묘쇄탈	N110			GN				llm			i:613
 軽薄短小	경박단소	N110			GN				llm			i:614
 難行苦行	난행고행	N110			GN				llm			i:615
@@ -1353,7 +1352,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 珍中の珍	희귀 중의 희귀	N110			GN				llm			i:1348
 序でがあ	기회가 &HN@	M428			GN				llm			i:1349
 序でが有	기회가 &HN@	M428			GN				llm			i:1350
-対にな	짝이 &C6@	M428		Dx	GN				llm			i:1351
+対にな	짝이 &C6@	M428		Dx	GN				llm		ついにな	i:1351
 通勤の足	출근 수단	N110			GN				llm			i:1352
 通を気取	전문가인 척&AV@	M428		Pn	GN				llm			i:1353
 杖を携え	지팡이를 &L4@	M427		Pn	GN				llm			i:1354
@@ -2793,7 +2792,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 傷を縫	상처를 꿰&CC@	M420		Pn	GN				llm			i:2782
 目を合わせ	눈을 맞&CL@	M427		Pn	GN				llm			i:2783
 健康そのもの	건강 그 자체	N110			GN				llm			i:2784
-やらざるを得ない	하지 않을 수 없어	A9D0			GN				llm			i:2785
 家族同然	가족 같은 사이	N110			GN				llm			i:2786
 合理的疑い	합리적 의심	N110			GN				llm			i:2787
 気を持た	기대하게 만&L4@	M423		Pn	GN				llm			i:2788
@@ -6741,7 +6739,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 馬鹿を言え	헛소리 하지 마	A9D0			GN				llm			i:6737
 バカを言え	바보 같은 소리 하지 마	A9D0			GN				llm			i:6738
 人生の先輩	인생 선배	N110			GN				llm			i:6739
-人気があ	인기가 &HN@	M428			GN				llm			i:6740
+人気があ	인기가 &HN@	M428			GN				llm		にんきがあ	i:6740
 身を尽く	헌신&AV@	M423		Pn	GN				llm			i:6741
 思うところがあ	생각하는 바가 &HN@	M428			GN				llm			i:6742
 思う所があ	생각하는 바가 &HN@	M428			GN				llm			i:6743
@@ -7695,7 +7693,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 お幸せに	행복하세요	A9D0			GN				llm			i:7694
 受け入れ態勢	수용 태세	N110			GN				llm			i:7695
 口をつ	입에서 튀어나&AH@	M421		Pn	GN				llm			i:7696
-ざるを得ません	할 수밖에 없습니다	A9D0			GN				llm			i:7697
 栄光あれ	영광이 있으라	E320			GN				llm			i:7698
 猫っかわいがり	무작정 귀여워함	N110			GN				llm			i:7699
 猫っ可愛がり	무작정 귀여워함	N110			GN				llm			i:7700

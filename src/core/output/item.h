@@ -27,6 +27,7 @@ struct ResolvedItem {
     int tokenIndex = 0;
     int offset = 0;  // bytes into its token's text
     int length = 0;  // bytes of the token text the item covers
+    int keyLength = 0;  // bytes of its dictionary key, a verb or adjective without its conjugation
     std::string surface;
 
     int selected = -1;       // the selected entry, -1 none

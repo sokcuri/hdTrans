@@ -3,6 +3,7 @@
 // the item chain of each sentence, up to the end-of-sentence passes.
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <span>
 #include <string_view>
 #include <vector>
@@ -58,6 +59,20 @@ struct Improvements {
     }
 };
 
+// Whether a line holds one of cues (LineHolds), read when a rule first asks: the scan for a long list costs
+// nothing in the lines that no rule asks about, and a line that asks many times is read once.
+class LineCue {
+public:
+    // line and cues outlive the object.
+    LineCue(std::string_view line, std::span<const std::string_view> cues) : line_(line), cues_(cues) {}
+    bool Held() const;
+
+private:
+    std::string_view line_;
+    std::span<const std::string_view> cues_;
+    mutable std::optional<bool> held_;
+};
+
 // The switches the word stage reads.
 struct Settings {
     Improvements improvements;
@@ -78,6 +93,8 @@ struct Settings {
     bool verse = false;
     // Lines may break in the middle of a sentence: the end of the text ends no sentence.
     bool wrapped = false;
+    // The words beside each break of joined wrapped lines (tokenizer::ControlMarker::lineBreak).
+    std::span<const tokenizer::LineBreak> lineBreaks;
     // Text path: the last character of the line's text before the chunk, white space
     // aside; empty for the first chunk.
     std::string_view before;
@@ -103,6 +120,11 @@ struct Settings {
     // with no cue at all (bare), and the line answers with no polite はい or いいえ.
     bool casualCue = false;
     std::span<const LineLevel> quoteLevels;
+    // Text path: a space parts the chunk from more of its line, read by the construction feature before-blank.
+    bool blankAhead = false;
+    // Text path, with blankAhead: a call to a person and a question mark follow the space (pipeline::internal::AskedPerson).
+    // Read by the construction feature person-asked-past-space.
+    bool personAsked = false;
     // Text path: the line uses the tic ぽい (PoiTicLine).
     bool poiTic = false;
     // Text path: the line speaks humbly to a superior, or threatens or commands an inferior
@@ -119,9 +141,12 @@ struct Settings {
     // Text path: the line holds a mark of old speech that makes a 妾 the speaker (speech.old-self-cue: わらわ,
     // じゃ, ておる, おぬし, そなた), read by the construction feature old-self-line.
     bool oldSelfLine = false;
-    // Text path: the line speaks of food or drink (word.taste-cue: 料理, 食べ, 飲), read by the construction
-    // feature taste-line.
-    bool tasteLine = false;
+    // Text path: whether the line speaks of food or drink (word.taste-cue: 料理, 食べ, 飲), read by the
+    // construction feature taste-line; null for no.
+    const LineCue* tasteLine = nullptr;
+    // Text path: the line is written in kana with its phrases spaced apart (KanaTextLine; spec LEX-8370): the word
+    // search reads each phrase by the segmentation lattice, with the kana spellings of the layer kana-text.
+    bool kanaText = false;
     // Text path: the document writes its speech in 「」, so its text outside them is narration.
     bool narrated = false;
     // Text path: the name rows of the document's name list, applied with the snapshot's packs; null
@@ -207,5 +232,8 @@ bool PoiTicLine(std::string_view line);
 
 // Whether line holds a member of cues outside the members of skip (the 様 of 貴様 is no address in 様).
 bool LineHolds(std::string_view line, std::span<const std::string_view> cues, std::span<const std::string_view> skip);
+// Whether line is written in kana with its phrases spaced apart (きょうは いい てんきですね): it has no kanji and one
+// space, half or full width, stands between two hiragana or katakana.
+bool KanaTextLine(std::string_view line);
 
 }  // namespace hdTrans::word

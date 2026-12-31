@@ -1996,6 +1996,8 @@ void NicknamesIn(std::string_view text, bool spanBefore, const LineContext& ctx,
         const std::string_view name = text.substr(start, end - start);
         const std::string_view rest = text.substr(i);
         if (name.starts_with("お") || name.starts_with("ご") || name.starts_with("ー")) continue;
+        // No name starts with a small っ: the kana before it goes on into the run (上|がっていくんだ).
+        if (name.starts_with("っ")) continue;
         const bool kin = dict::InClass(HDTRANS_CLASS("kana.kin-before-chan"), name);
         if (kin || (honorific == "ちゃん" && rest.starts_with("と") &&
                     ChantoAdverb(name, text.substr(end), snap, !listed.empty()))) {

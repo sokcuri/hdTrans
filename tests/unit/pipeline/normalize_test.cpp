@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <atomic>
 #include <cstdlib>
+#include <initializer_list>
 #include <set>
 #include <string>
 #include <string_view>
@@ -32,6 +33,9 @@ template <size_t N>
 void Check(std::string (*rewrite)(std::string_view), const Case (&cases)[N]) {
     for (const Case& c : cases) HD_CHECK_EQ(rewrite(c.in), std::string(c.want));
 }
+
+// Whether text is one of words, for the dictionary lookups of a test.
+bool OneOfWords(std::string_view text, std::initializer_list<std::string_view> words) { return std::find(words.begin(), words.end(), text) != words.end(); }
 
 }  // namespace
 
@@ -526,6 +530,103 @@ HD_TEST(pipeline_spoken_forms_rebuke_verb) {
     HD_CHECK_EQ(SpokenForms("あら、おーしまくんじゃない。", false, false, runs), std::string("あら、おーしまくんじゃない。"));
     HD_CHECK_EQ(SpokenForms("気を抜くんじゃないぞ！", false, false, runs), std::string("気を抜くなよ！"));
     HD_CHECK_EQ(SpokenForms("邪魔すんじゃねえ！", false, false, runs), std::string("邪魔するなよ！"));  // する, no lookup
+}
+
+// A quoted な after ている and てる is left out before a word that quotes, for it is what one notices, but not where a word that scolds or
+// orders follows; after いる alone it is left out before a thought. What is left goes to the word stage, てる written out.
+HD_TEST(pipeline_spoken_forms_noticed_na) {
+    RunLookup runs;
+    runs.verbForm = [](const void*, std::string_view form) { return OneOfWords(form, {"捨てる", "慌てる", "勝つ", "はいる", "悩む", "泳ぐ", "抜きんでる", "斜めってる", "踊る", "つなぐ", "這いでる", "経つ", "年が離れてる", "疲れはてる", "ツイてる"}); };
+    runs.ichidanVerb = [](const void*, std::string_view form) { return OneOfWords(form, {"経る", "離れる"}); };
+    const auto spoken = [&](std::string_view text) { return SpokenForms(text, false, false, runs); };
+    HD_CHECK_EQ(spoken("誰かいるなって思う。"), std::string("誰かいるって思う。"));
+    HD_CHECK_EQ(spoken("ここにいるなって言われた。"), std::string("ここにいるなって言われた。"));
+    HD_CHECK_EQ(spoken("はいるなって思う。"), std::string("はいるなって思う。"));
+    HD_CHECK_EQ(spoken("捨てるなって言う。"), std::string("捨てるなって言う。"));
+    HD_CHECK_EQ(spoken("勝てるなって思う。"), std::string("勝てるなって思う。"));
+    HD_CHECK_EQ(spoken("疲れているなって言われた。"), std::string("疲れているって言われた。"));
+    HD_CHECK_EQ(spoken("疲れているなっていう印象だ。"), std::string("疲れているっていう印象だ。"));
+    HD_CHECK_EQ(spoken("寝ているなっていう命令だ。"), std::string("寝ているなっていう命令だ。"));
+    HD_CHECK_EQ(spoken("寝てるなって怒られた。"), std::string("寝ているなって怒られた。"));
+    HD_CHECK_EQ(spoken("寝ているなって命じられた。"), std::string("寝ているなって命じられた。"));
+    HD_CHECK_EQ(spoken("寝ているなって聞いて止めた。"), std::string("寝ているって聞いて止めた。"));
+    HD_CHECK_EQ(spoken("踊ってるなって言う。"), std::string("踊ってるって言う。"));
+    HD_CHECK_EQ(spoken("踊ってるなって言われて先生に怒られた。"), std::string("踊ってるって言われて先生に怒られた。"));
+    HD_CHECK_EQ(spoken("踊ってるなって言う。先生に怒られた。"), std::string("踊ってるって言う。先生に怒られた。"));
+    HD_CHECK_EQ(spoken("踊ってるなって先生に頼まれた。"), std::string("踊っているなって先生に頼まれた。"));
+    HD_CHECK_EQ(spoken("踊ってるなって先生に止められた。"), std::string("踊っているなって先生に止められた。"));
+    HD_CHECK_EQ(spoken("踊ってるなと思った。"), std::string("踊ってると思った。"));
+    HD_CHECK_EQ(spoken("踊ってるなと頼まれた。"), std::string("踊っているなと頼まれた。"));
+    HD_CHECK_EQ(spoken("慌てるなと怒られた。"), std::string("慌てるなと怒られた。"));
+    HD_CHECK_EQ(spoken("一人でいるなって言われた。"), std::string("一人でいるなって言われた。"));
+    HD_CHECK_EQ(spoken("たくさんでいるなって言われた。"), std::string("たくさんでいるなって言われた。"));
+    HD_CHECK_EQ(spoken("寝ないでいるなって言われた。"), std::string("寝ないでいるなと言われた。"));
+    HD_CHECK_EQ(spoken("泳いでいるなって言われた。"), std::string("泳いでいるって言われた。"));
+    HD_CHECK_EQ(spoken("抜きんでるなって言われた。"), std::string("抜きんでるなって言われた。"));
+    HD_CHECK_EQ(spoken("斜めってるなって言われた。"), std::string("斜めってるなって言われた。"));
+    HD_CHECK_EQ(spoken("手をつないでるなって言われた。"), std::string("手をつないでるって言われた。"));
+    HD_CHECK_EQ(spoken("這いでるなって言われた。"), std::string("這いでるなって言われた。"));
+    HD_CHECK_EQ(spoken("皮を這いでるなって言われた。"), std::string("皮を這いでるって言われた。"));
+    HD_CHECK_EQ(spoken("時を経てるなって言われた。"), std::string("時を経てるって言われた。"));
+    HD_CHECK_EQ(spoken("年が離れてるなって言われた。"), std::string("年が離れてるって言われた。"));
+    HD_CHECK_EQ(spoken("疲れはてるなって言われた。"), std::string("疲れはてるなって言われた。"));
+    HD_CHECK_EQ(spoken("ツイてるなって思う。"), std::string("ツイてるなって思う。"));
+    HD_CHECK_EQ(spoken("ガッツイてるなって言われた。"), std::string("ガッツイてるって言われた。"));
+    HD_CHECK_EQ(spoken("忘れちゃってるなって思う。"), std::string("忘れちゃったって思う。"));
+    HD_CHECK_EQ(spoken("忘れちゃってるなって話だ。"), std::string("忘れちゃったという話だ。"));
+    HD_CHECK_EQ(spoken("忘れちゃってるなって怒られた。"), std::string("忘れちゃってるなって怒られた。"));
+}
+
+// Kana before ん are a noun of the dictionary where they spell no て form, and where a noun stands for the few that spell one too.
+HD_TEST(pipeline_spoken_forms_noun_before_n) {
+    RunLookup runs;
+    runs.verbForm = [](const void*, std::string_view form) { return OneOfWords(form, {"さく", "ける", "かす", "あさる", "いう", "入る"}); };
+    runs.ichidanVerb = [](const void*, std::string_view form) { return OneOfWords(form, {"おきる", "たてる", "うてる", "組みたてる", "見る"}); };
+    runs.plainNoun = [](const void*, std::string_view key) { return OneOfWords(key, {"がいでん", "けってん", "さいてん", "かしてん", "しあさって", "あさって", "おきて", "きまりて", "こういってん", "手立て", "旗を撃て", "一目見て"}); };
+    const auto spoken = [&](std::string_view text) { return SpokenForms(text, false, false, runs); };
+    HD_CHECK_EQ(spoken("がいでんなら読む。"), std::string("がいでんなら読む。"));
+    HD_CHECK_EQ(spoken("しあさってんなら空いてる。"), std::string("しあさってなら空いてる。"));
+    HD_CHECK_EQ(spoken("きまりてんなら使う。"), std::string("きまりてなら使う。"));
+    HD_CHECK_EQ(spoken("おきてんなら言え。"), std::string("おきてるなら言え。"));
+    HD_CHECK_EQ(spoken("けってんなら直す。"), std::string("けってんなら直す。"));
+    HD_CHECK_EQ(spoken("ボールをけってんなら止めろ。"), std::string("ボールをけってるなら止めろ。"));
+    HD_CHECK_EQ(spoken("けってんだろ。"), std::string("けってるんだろ。"));
+    HD_CHECK_EQ(spoken("けってんだから。"), std::string("けってるんだから。"));
+    HD_CHECK_EQ(spoken("花がさいてんなら見る。"), std::string("花がさいてるなら見る。"));
+    HD_CHECK_EQ(spoken("かしてんなら使う。"), std::string("かしてるなら使う。"));
+    HD_CHECK_EQ(spoken("このかしてんなら知ってる。"), std::string("このかしてんなら知ってる。"));
+    HD_CHECK_EQ(spoken("そそのかしてんなら許さない。"), std::string("そそのかしてるなら許さない。"));
+    HD_CHECK_EQ(spoken("それはけってんなら直す。"), std::string("それはけってんなら直す。"));
+    HD_CHECK_EQ(spoken("おれはけってんなら止めろ。"), std::string("おれはけってるなら止めろ。"));
+    HD_CHECK_EQ(spoken("入れってんなら入る。"), std::string("入れっていうなら入る。"));
+    HD_CHECK_EQ(spoken("こういってんなら帰れ。"), std::string("こういってるなら帰れ。"));
+    HD_CHECK_EQ(spoken("いい手立てんなら使う。"), std::string("いい手立てなら使う。"));
+    HD_CHECK_EQ(spoken("旗を撃てんなら撃つ。"), std::string("旗を撃てるなら撃つ。"));
+    HD_CHECK_EQ(spoken("一目見てんなら。"), std::string("一目見てるなら。"));
+    HD_CHECK_EQ(spoken("声をたてんだろ。"), std::string("声をたてるんだろ。"));
+    HD_CHECK_EQ(spoken("組みたてんです。"), std::string("組みたてるんです。"));
+    HD_CHECK_EQ(spoken("しょうてんです。"), std::string("しょうてんです。"));
+    HD_CHECK_EQ(spoken("入たてんです。"), std::string("入たてんです。"));
+    HD_CHECK_EQ(spoken("腹たてんです。"), std::string("腹たてるんです。"));
+}
+
+HD_TEST(pipeline_spoken_forms_name_in_tan) {
+    RunLookup runs;
+    runs.verbForm = [](const void*, std::string_view) { return false; };
+    runs.vowelStem = [](const void*, std::string_view stem) { return OneOfWords(stem, {"のび", "き", "み", "おき"}); };
+    runs.word = [](const void*, std::string_view word) { return OneOfWords(word, {"もう", "よく"}); };
+    const auto spoken = [&](std::string_view text) { return SpokenForms(text, false, false, runs); };
+    // The たん after a name keeps its ん.
+    HD_CHECK_EQ(spoken("ゆずきたんなら来ない。"), std::string("ゆずきたんなら来ない。"));
+    HD_CHECK_EQ(spoken("もりたんなら来ない。"), std::string("もりたんなら来ない。"));
+    // The past of a verb does not.
+    HD_CHECK_EQ(spoken("のびたんなら切る。"), std::string("のびたなら切る。"));
+    HD_CHECK_EQ(spoken("おきたんなら言え。"), std::string("おきたなら言え。"));
+    HD_CHECK_EQ(spoken("きたんなら言え。"), std::string("きたなら言え。"));
+    HD_CHECK_EQ(spoken("もうみたんなら返せ。"), std::string("もうみたなら返せ。"));
+    HD_CHECK_EQ(spoken("やってみたんなら分かる。"), std::string("やってみたなら分かる。"));
+    HD_CHECK_EQ(spoken("起きたんなら言え。"), std::string("起きたなら言え。"));
+    HD_CHECK_EQ(spoken("食べたんなら言え。"), std::string("食べたなら言え。"));
 }
 
 HD_TEST(pipeline_rewrite_interjections) {
@@ -1314,6 +1415,8 @@ HD_TEST(pipeline_kansai_finals) {
         {"なんやそれ、ワシは知らない。"sv, "なんだそれ、ワシは知らない。"sv, "なんやそれ、ワシは知らない。"sv},
         {"なんや、お前か。"sv, "なんだ、お前か。"sv, "なんや、お前か。"sv},
         {"なんやねん！"sv, "なんだよ！"sv, "なんやねん！"sv},
+        {"お前なんやねん"sv, "お前何だよ"sv, "お前なんやねん"sv},
+        {"せやかて、行けない"sv, "だって、行けない"sv, "せやかて、行けない"sv},
         {"なんやなんや？"sv, "なんだなんだ？"sv, "なんやなんや？"sv},
         {"なんやろ？"sv, "なんだろ？"sv, "なんやろ？"sv},
         {"何や、これ"sv, "何だ、これ"sv, "何や、これ"sv},
@@ -1326,6 +1429,9 @@ HD_TEST(pipeline_kansai_finals) {
         {"もうええわ"sv, "もういいわ"sv, "もうええわ"sv},
         {"選んでもええけど"sv, "選んでもいいけど"sv, "選んでもええけど"sv},
         {"準備はええか？"sv, "準備はいいか？"sv, "準備はええか？"sv},
+        {"ええの？"sv, "いいの？"sv, "ええの？"sv},
+        {"入ってええ？"sv, "入っていい？"sv, "入ってええ？"sv},
+        {"やめてええ！"sv, "やめてええ！"sv, "やめてええ！"sv},
         {"ええ感じやのう"sv, "いい感じやのう"sv, "ええ感じやのう"sv},
         {"ええ、そうです"sv, "ええ、そうです"sv, "ええ、そうです"sv},  // the ええ of yes
         {"ええと…"sv, "ええと…"sv, "ええと…"sv},

@@ -1,0 +1,31 @@
+# 규칙: GRM-8209, GRM-8210, GRM-8211, GRM-8213
+rule	input	expected	kind	layer
+dict:jisjk:362276	身に覚えはないが。	has:없지만	fix	local-ending
+dict:jisjk:362276	「私は構わないが」	has:상관없지만	fix	local-ending
+dict:jisjk:362276	「俺も詳しくないが」	has:않지만	fix	local-ending
+dict:jisjk:362276	行かなくてはならないが……	has:가야 하지만	fix	local-ending
+dict:jisjk:362276	いつ帰るかは知らないが。	has:모르겠지만	keep	local-ending
+dict:jisjk:362276	変化がわからないが。	has:모르겠지만	keep	local-ending
+dict:jisjk:362276	来ないかもしれないが。	has:모르겠지만	keep	local-ending
+cx:supposed-iga:10	着てくれたら嬉しいが。	has:기쁘겠지만	fix	rewrites
+cx:supposed-iga:10	気持ちは嬉しいが。	has:기쁘지만	keep	rewrites
+cx:supposed-iga:20	「今度は有意義なメールだといいが」	has:좋겠지만	fix	rewrites
+cx:supposed-iga:20	「それはいいが」	lacks:겠지만	keep	rewrites
+cx:past-before-pause:5	「わかりました……今度こそ、約束を守ります」	lacks:알았던	fix	rewrites
+cx:past-before-pause:5	「わかりました」	lacks:알았던	keep	rewrites
+cx:past-before-pause:10	「楽しかった……でも疲れた」	has:즐거웠	fix	rewrites
+cx:past-before-pause:10	「楽しかった……また来よう」	lacks:즐거웠던	fix	rewrites
+cx:past-before-pause:10	楽しかった……日々は終わった。	has:즐거웠던	keep	rewrites
+cx:past-before-pause:10	幸せだった……時間は戻らない。	has:행복했던	keep	rewrites
+cx:past-before-pause:10	知ってた……わけではないわよね。	has:있었던	keep	rewrites
+cx:past-before-pause:10	好きだった……人。	has:좋아했던	keep	rewrites
+cx:tto-end:10	「荷物到着っと」	has:도착」	fix	rewrites
+cx:tto-end:10	「君と」	has:너와	keep	rewrites
+dict:jisjk:263479	「問題はないんだよな？」	has:없는 거지?	fix	local-ending
+dict:jisjk:263479	「先に帰りたいんだよな？」	has:싶은 거지?	fix	local-ending
+dict:jisjk:263479	「みんな悪気はないんだよな」	lacks:것 같아	fix	local-ending
+dict:jisjk:263479	「行くんだよな？」	has:가는 거지?	keep	local-ending
+dict:jisjk:263479	悪い夢みたいだよな。	lacks:거지	keep	local-ending
+word:state-teiru	決して技術で劣っているわけじゃない。	has:뒤떨어지는	fix	word
+word:state-teiru	「水を飲んでる」	has:마시고 있	keep	word
+dict:jisjk:263479	古いんだよなぁ ネｰミングが。	has:거지 네이밍	keep	local-ending

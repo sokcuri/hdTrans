@@ -43,10 +43,16 @@ namespace internal {
 // Japanese (そうだね そうじゃない, すきだよ すきだよ), or between hiragana and a kanji
 // when the hiragana ends neither a particle nor a dictionary or attributive form
 // (ひろい集め 彼は, ほら 上も). A dictionary or past form before a personal pronoun that opens a
-// phrase ends it too (分かってる 僕と, あった 俺は; not 彼女の, or after という, よう, なく and んだ).
+// phrase ends it too (分かってる 僕と, あった 俺は; not 彼女の, or after という, よう, なく and んだ), and so does
+// a predicate that cannot describe what follows (分かります イヤホンで, 何だ あれ, わかった ご苦労).
 // Spaces of text written word by word (おなかが すきました, かがやく おでこ, 美しい 花) and
-// between kanji or katakana words (大見 健) are not.
-bool KanaSpace(std::string_view s, size_t i);
+// between kanji or katakana words (大見 健) are not. snap tells a person who is introduced (横浜から参りました 佐藤です)
+// from another noun.
+bool KanaSpace(std::string_view s, size_t i, const dict::Snapshot* snap = nullptr);
+
+// Whether text, a chunk after a space, is a call to a person up to a question mark, which then asks the predicate before
+// the space (どうします 先生？, 聞きました 田中さん？).
+bool AskedPerson(std::string_view text);
 
 // Whether s ends in a conjunctive form that ends a clause before 、: て ば たら だら ても
 // でも けど けれど けれども から ので のに ながら on their own; で after ん or い, し

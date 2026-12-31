@@ -14,7 +14,7 @@ normalize:drawn-ja-predicate	そこまでやらなくても、いいんじゃあ
 normalize:drawn-ja-predicate	まぁまぁ。どっちを選んだっていいじゃあないですか。	lacks:구멍	fix	normalize
 normalize:drawn-ja-predicate	それじゃあな！	has:그럼	keep	normalize
 normalize:te-inee	針なんて絶対に入っていねえ。	has:들어가 있지 않다	fix	normalize
-normalize:te-inee	まだ読んでいねえよ。	has:읽지 않아	fix	normalize
+normalize:te-inee	まだ読んでいねえよ。	has:읽지 않았어	fix	normalize
 normalize:te-inee	丁寧に書いてある。	has:정중하게	keep	normalize
 normalize:request-kunne	消してくんね？	has:지워 주지 않	fix	normalize
 normalize:request-kunne	貸してくんね?	has:빌려 주지 않을래	fix	normalize

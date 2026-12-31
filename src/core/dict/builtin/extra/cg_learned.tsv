@@ -14,7 +14,7 @@
 10	SELECT	!chosen	kept st=|1고 b=「	E13 5/1/6
 10	SELECT	!chosen	kept st=同じく|같은	E14 3/0/3
 10	SELECT	!chosen	kept st=なんで|이니까	E15 3/0/3
-10	SELECT	!chosen	kept st=戻|돌아&AH@ np=H7	E16 3/0/3
+10	SELECT	!chosen	kept st=戻|돌아&AH@ np=H7 !ns={この時期らし,今の時期らし,春らし,夏らし,秋らし,冬らし}	E16 3/0/3
 10	SELECT	!chosen	kept st=ら|들 pp=H7	E17 3/0/3
 10	SELECT	!chosen	kept st=は|(은)는 ps=は	E18 3/0/3
 10	SELECT	!chosen t=쪽으로	kept st=の方へ|에	E19 3/0/3

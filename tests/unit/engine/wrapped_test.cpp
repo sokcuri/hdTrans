@@ -110,6 +110,13 @@ HD_TEST(engine_wrapped_goes_on) {
     HD_CHECK(GoesOn("遅い", Edges({cold}), "って言いたい", Edges({Word("って", "200")})));
     HD_CHECK(!GoesOn("なってくる", comes, "と、その時", Edges({Word("と", "200")})));
     HD_CHECK(!GoesOn("なってくる", comes, "で 決まったの？", Edges({Word("で", "221")})));
+    // となると after a noun or a bare predicate, not after another end of the line.
+    const WrapEdges becomes = Edges({Verb("となる", "と", "4면")});
+    HD_CHECK(GoesOn("やはり冬", Edges({Word("やはり", "300"), Word("冬", "110")}), "となると寒い", becomes));
+    HD_CHECK(GoesOn("なってくる", comes, "となると寒い", becomes));
+    HD_CHECK(!GoesOn("降ります", Edges({Word("雨", "110"), Verb("降", "ります", "7니다", 10)}), "となると、中止", becomes));
+    HD_CHECK(!GoesOn("するかしないか", Edges({Verb("する", "", "4다"), Word("か", "200")}), "となると、難しい", becomes));
+    HD_CHECK(GoesOn("降ります", Edges({Word("雨", "110"), Verb("降", "ります", "7니다", 10)}), "といいます", Edges({Verb("といい", "ます", "7니다")})));
     // という and the like, and a case particle before a letter, after a word of a clause.
     const WrapEdges none = Edges({Word("誰", "120"), Verb("いなか", "った", "5다", 6)});
     WrapWord say = Word("とい", "4U0");
@@ -146,6 +153,35 @@ HD_TEST(engine_wrapped_split) {
     HD_CHECK(SplitAtBreaks("가야 &#CS한다&#CS.", 2).empty());
     HD_CHECK(SplitAtBreaks("먹었다&#CS", 2).empty());
     HD_CHECK(SplitAtBreaks("&#CS 먹었다", 2).empty());
+    // A break inside a word that leaves a line empty shares the word: its last word, or half of a lone word.
+    const char cut[] = {1};
+    const auto last = SplitAtBreaks("지금 가요&#CS", 2, cut);
+    HD_REQUIRE(last.size() == 2);
+    HD_CHECK_EQ(last[0], "지금");
+    HD_CHECK_EQ(last[1], "가요");
+    const auto half = SplitAtBreaks("모릅니다&#CS", 2, cut);
+    HD_REQUIRE(half.size() == 2);
+    HD_CHECK_EQ(half[0], "모릅");
+    HD_CHECK_EQ(half[1], "니다");
+    const auto first = SplitAtBreaks("&#CS사토 씨가 왔다", 2, cut);
+    HD_REQUIRE(first.size() == 2);
+    HD_CHECK_EQ(first[0], "사토");
+    HD_CHECK_EQ(first[1], "씨가 왔다");
+    HD_CHECK(SplitAtBreaks("&#CS가", 2, cut).empty());
+    // A line of marks alone between two breaks takes the word back.
+    const char both[] = {1, 0};
+    const auto marks = SplitAtBreaks("계속되고 있었는데요&#CS,&#CS왜", 3, both);
+    HD_REQUIRE(marks.size() == 3);
+    HD_CHECK_EQ(marks[0], "계속되고");
+    HD_CHECK_EQ(marks[1], "있었는데요,");
+    // So does a last line of marks, but not one after a break between words.
+    const auto end = SplitAtBreaks("집이 전소되었습니다&#CS.", 2, cut);
+    HD_REQUIRE(end.size() == 2);
+    HD_CHECK_EQ(end[0], "집이");
+    HD_CHECK_EQ(end[1], "전소되었습니다.");
+    const auto whole = SplitAtBreaks("집이 전소되었습니다&#CS.", 2);
+    HD_REQUIRE(whole.size() == 2);
+    HD_CHECK_EQ(whole[1], ".");
 }
 
 // Context lines give their cues and are not returned; nothing is kept from one call to the next.
@@ -237,6 +273,70 @@ output::ResolvedItem Item(std::string surface, std::string code, std::string gat
 
 }  // namespace
 
+// The words of the two lines beside a break, in bytes from it (WordsAt).
+HD_TEST(engine_wrapped_line_words) {
+    using internal::AddWrapEdges;
+    using internal::GoesOn;
+    using internal::WordsAt;
+    using internal::WrapEdges;
+    const auto at = [](output::ResolvedItem it, int offset) {
+        it.offset = offset;
+        it.length = it.keyLength = static_cast<int>(it.surface.size());
+        return it;
+    };
+    WrapEdges when, just;
+    AddWrapEdges({at(Item("時", "110"), 0), at(Item("は", "200"), 3)}, when);
+    AddWrapEdges({at(Item("まるで", "300"), 0), at(Item("夢", "110"), 9)}, just);
+    const tokenizer::LineBreak words = WordsAt("時は", when, "まるで夢", just);
+    HD_REQUIRE(words.before.size() == 2);
+    HD_CHECK_EQ(words.before[0].start, 3);
+    HD_CHECK_EQ(words.before[0].keyEnd, 0);
+    HD_CHECK_EQ(words.before[1].start, 6);
+    HD_REQUIRE(words.after.size() == 2);
+    HD_CHECK_EQ(words.after[0].start, 0);
+    HD_CHECK_EQ(words.after[0].keyEnd, 9);
+    HD_CHECK(words.after[1].content);
+    // None where a mark stands at the break.
+    HD_CHECK(WordsAt("時は。", when, "まるで夢", just).before.empty());
+
+    // None where the line ends in a piece of a word: っ, the い of いう, a も after a comma or after a word that needs a noun.
+    const auto edgesOf = [&](std::vector<output::ResolvedItem> items) {
+        WrapEdges e;
+        AddWrapEdges(items, e);
+        return e;
+    };
+    const auto verb = [&](std::string surface, std::string ending, int offset) {
+        output::ResolvedItem it = at(Item(std::move(surface), "417"), offset);
+        it.detailClass = output::DetailClass::Yougo;
+        it.length += static_cast<int>(ending.size());
+        it.endingSurface = std::move(ending);
+        return it;
+    };
+    const WrapEdges can = edgesOf({at(Item("とで", "110"), 0), at(Item("きる", "110"), 6)});
+    HD_CHECK(WordsAt("ちょっ", edgesOf({at(Item("ちょ", "110"), 0), at(Item("っ", "110"), 6)}), "とできる", can).after.empty());
+    HD_CHECK(!WordsAt("だめだっ", edgesOf({at(Item("だめ", "110"), 0), at(Item("だっ", "110"), 6)}), "たすけて", edgesOf({verb("たすけ", "て", 0)})).after.empty());
+    const WrapEdges fish = edgesOf({at(Item("うお", "110"), 0), at(Item("店", "110"), 6)});
+    HD_CHECK(WordsAt("そうい", edgesOf({at(Item("そう", "300"), 0), verb("い", "", 6)}), "うお店", fish).after.empty());
+    const WrapEdges float_ = edgesOf({at(Item("うね", "110"), 0)});
+    WrapEdges comma = edgesOf({at(Item("時", "110"), 0), at(Item("、", "6"), 3), at(Item("も", "200"), 6)});
+    HD_CHECK(WordsAt("時、も", comma, "うね", float_).after.empty());
+    HD_CHECK(!WordsAt("時も", edgesOf({at(Item("時", "110"), 0), at(Item("も", "200"), 3)}), "うね", float_).after.empty());
+    output::ResolvedItem needed = at(Item("必要", "8U0"), 0);
+    needed.detailClass = output::DetailClass::Dakeiyo;
+    needed.length += 3;
+    needed.endingSurface = "な";
+    const WrapEdges noDe = edgesOf({at(Item("ので", "110"), 0)});
+    HD_CHECK(WordsAt("必要なも", edgesOf({needed, at(Item("も", "200"), 9)}), "のであれば", noDe).after.empty());
+    // A name before the break keeps no word from starting inside it.
+    HD_CHECK_EQ(WordsAt("今入って", edgesOf({at(Item("今入", "130"), 0), at(Item("って", "210"), 6)}), "うね", float_).before.size(), 1u);
+
+    // A noun and や end a line of the copula as well as one of a list.
+    WrapEdges rain, snow;
+    AddWrapEdges({at(Item("雨", "110"), 0), at(Item("や", "221"), 3)}, rain);
+    AddWrapEdges({at(Item("雪", "110"), 0), at(Item("が", "211"), 3)}, snow);
+    HD_CHECK(!GoesOn("雨や", rain, "雪が降る", snow));
+}
+
 HD_TEST(engine_wrapped_cut_word) {
     using internal::AddWrapEdges;
     using internal::CutStem;
@@ -266,6 +366,11 @@ HD_TEST(engine_wrapped_cut_word) {
     HD_CHECK(CutRun("もう逃", none, "「げるしかない」", cut).run.empty());
     HD_CHECK(CutRun("もう逃", none, "げるしかない。", read).run.empty());
     HD_CHECK(CutRun("もう逃", none, "しかない。", cut).run.empty());
+    // The kana of a verb before its negative, after the kanji of the verb (許 / せない).
+    WrapEdges kanji, negative;
+    AddWrapEdges({Item("絶対", "110"), Item("許", "110")}, kanji);
+    AddWrapEdges({Item("せ", "110"), Item("ない", "7U0")}, negative);
+    HD_CHECK_EQ(CutRun("絶対許", kanji, "せないと思う", negative).run, "せ");
     // A word of one kanji after a kanji, or a line that ends in a word of one kanji: the first word of next.
     WrapEdges tech;
     AddWrapEdges({Item("術", "110"), Item("の", "201")}, tech);

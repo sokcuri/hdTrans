@@ -8,3 +8,26 @@ compose:action	最後の判を押し終わると、壬氏は部屋を後にし�
 compose:action	ゲームのことが気になりすぎて会社でミスを連発した。	has:너무 신경 쓰여	keep	compose
 compose:action	これは何かがあったに違いないと、問題に巻き込まれ過ぎて冴え渡る勘が嫌な気配を告げていた。	has:너무 말려 들어가	keep	compose
 compose:action	アキラは全力で階段を駆け上がり続けた。	has:계속 뛰어	keep	compose
+compose:action	やりすぎていると言われた。	너무 하고 있다는 말을 들었다.	fix	compose
+compose:action	やりすぎている人が多い。	has:너무 하고 있는 사람	fix	compose
+compose:action	最近、太りすぎている。	has:너무 살찌고 있다	fix	compose
+compose:action	みんなで助けあっている。	has:돕고 있다	fix	compose
+compose:action	値段が高すぎているから買わない。	has:너무 비싸니까	fix	compose
+compose:action	値段が高すぎている。	가격이 너무 비싸다.	fix	compose
+compose:action	値段が高すぎていると言われた。	가격이 너무 비싸다는 말을 들었다.	fix	compose
+compose:action	部屋が静かすぎているので怖い。	has:너무 조용하므로	fix	compose
+compose:action	値段が高過ぎている。	가격이 너무 비싸다.	fix	compose
+compose:action	値段が高すぎていた。	가격이 너무 비쌌다.	fix	compose
+compose:action	値段が高すぎてる店が多い。	가격이 너무 비싼 가게가 많다.	fix	compose
+compose:action	手紙が長すぎていますね。	편지가 너무 기네요.	fix	compose
+compose:action	みんな規則を知らなすぎている。	모두 규칙을 너무 모르고 있다.	fix	compose
+compose:action	荷物が重すぎるから。	짐이 너무 무거우니까.	fix	compose
+compose:action	部屋が静かすぎるから。	방이 너무 조용하니까.	fix	compose
+compose:action	駅から遠すぎるのですから。	has:너무 머니까요	fix	compose
+compose:action	話が長すぎますね。	이야기가 너무 기네요.	fix	compose
+compose:action	高すぎるにもかかわらず売れた。	has:높음에도 불구하고	keep	compose
+compose:action	やりすぎるから。	너무 하니까.	keep	compose
+compose:action	度がすぎていると言われた。	has:지나치고 있다는	keep	compose
+compose:action	やりすぎています。	너무 하고 있습니다.	keep	compose
+compose:action	やり過ぎていた。	너무 하고 있었다.	keep	compose
+compose:action	みんな規則を知らなすぎてる！	모두 규칙을 너무 모르고 있다!	keep	compose

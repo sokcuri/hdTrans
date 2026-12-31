@@ -1,0 +1,20 @@
+# 규칙: GRM-8231
+rule	input	expected	kind	layer
+normalize:kansai-copula-clause	今はみんなに愛される存在やけど	지금은 모두에게 사랑받는 존재이지만	fix	normalize
+normalize:kansai-copula-clause	これは最強やん こんなの。	이것은 최강이잖아 이런 건.	fix	normalize
+normalize:kansai-copula-clause	何の話やけど聞いてくれ。	무슨 이야기이지만 들어 줘.	fix	normalize
+normalize:kansai-copula-clause	悪い話やけどな。	나쁜 이야기이지만.	fix	normalize
+normalize:kansai-copula-clause	幸せやけど、寂しい。	행복하지만, 외롭다.	fix	normalize
+normalize:kansai-copula-clause	仕事やもん。	일인걸.	fix	normalize
+normalize:kansai-copula-clause	行くとか行かへんやから、	간다든가 가지 않으니까,	fix	normalize
+normalize:kansai-copula-clause	宿題やったんじゃない？	숙제 한 거 아니야?	keep	normalize
+normalize:kansai-copula-clause	りんごやみかんを買う。	사과나 귤을 산다.	keep	normalize
+normalize:kansai-copula-clause	本や雑誌を読む。	책이나 잡지를 읽는다.	keep	normalize
+normalize:kansai-copula-clause	今度やったら許さない。	이번에 하면 용서하지 않는다.	keep	normalize
+normalize:kansai-copula-clause	坊やはどこ？	아가는 어디?	keep	normalize
+normalize:kansai-copula-clause	宿題やった？	숙제 했어?	keep	normalize
+normalize:kansai-copula-clause	学生やったんやろ？	학생이었던 것이지?	keep	normalize
+normalize:kansai-copula-clause	ちょっと先やけど、具体的に	조금 앞이지만, 구체적으로	fix	normalize
+normalize:kansai-copula-clause	やくざやから	야쿠자니까	keep	normalize
+normalize:kansai-copula-clause	くだものやけど	과일 가게지만	keep	normalize
+normalize:kansai-copula-clause	あへんやから、	아편이니까,	keep	normalize

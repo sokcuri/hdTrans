@@ -13,7 +13,7 @@ cx:caption-fixes-1:120	忘れない 忘れない ずっと…	has:잊지 않는 
 cx:caption-fixes-1:122	暑かった 意外と。	더웠다 의외로.	fix	rewrites
 cx:caption-fixes-1:122	よくやった ほんとに	has:잘 했다 정말	fix	rewrites
 cx:caption-fixes-1:122	ヤッベ 来た 逃げろ 逃げろ	has:왔다 도망쳐라	fix	rewrites
-cx:caption-fixes-1:122	いい仲間だなと思いました 楽しそう	has:생각했다 즐거울	fix	rewrites
+cx:caption-fixes-1:122	いい仲間だなと思いました 楽しそう	has:생각했습니다 즐거	fix	rewrites
 cx:caption-fixes-1:122	腹立ってきた 今。	has:왔다 지금.	fix	rewrites
 cx:caption-fixes-1:122	昨日行った 店	!rule:cx:caption-fixes-1:122	keep	rewrites
 cx:caption-fixes-1:122	笑ったね 泣いたよね 君がいた いろいろな軌跡	!rule:cx:caption-fixes-1:122	keep	rewrites

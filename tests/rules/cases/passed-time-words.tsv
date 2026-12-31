@@ -1,0 +1,10 @@
+# 규칙: GRM-8280, LEX-8332
+rule	input	expected	kind	layer
+constraint:sugi-passed-count	２０分過ぎに終わる	20분 지나서 끝난다	fix	lookup
+constraint:sugi-passed-count	正午過ぎに出発する	정오 지나서 출발한다	fix	lookup
+constraint:sugi-kana-passed-count	朝の六時すぎに出る	아침 6시 지나서 나온다	fix	lookup
+constraint:sugi-no-count	今日食べ過ぎだ	오늘 과식이다	keep	lookup
+constraint:sugi-no-count	十分過ぎだ	너무 충분하다	keep	lookup
+constraint:sugi-kana-no-count	なにか言いすぎだろう	뭔가 심한 말일 것이다	keep	lookup
+constraint:dai-before-te	相談していただいてもちろんだ	상담해 주시고 물론이다	fix	lookup
+constraint:dai-before-te	だいたい分かった	대체로 알았다	keep	lookup

@@ -308,7 +308,136 @@ dict::Candidates Worker::WordInfo(std::string_view query, int mode) const {
             ctx.before = own.substr(0, static_cast<std::size_t>(query.data() - own.data()));
         }
     }
-    return snapshot.GetWordInfo(query, static_cast<dict::LookupMode>(mode), ctx);
+    dict::Candidates found = snapshot.GetWordInfo(query, static_cast<dict::LookupMode>(mode), ctx);
+    // From the last to the first, so that the rows of one key keep their order at its place.
+    for (std::size_t i = mode == kModeGeneral ? kanaLicenses.size() : 0; i-- > 0;) {
+        const KanaLicense& l = kanaLicenses[i];
+        if (l.token != current || l.rest != query || Skip(*l.row, query)) continue;
+        dict::Candidate c;
+        c.source = query.substr(0, l.row->key.size());
+        c.target = l.row->target;
+        c.codes = l.row->codes;
+        c.user = l.row;
+        const auto at = std::find_if(found.list.begin(), found.list.end(), [&](const dict::Candidate& o) { return o.source.size() <= c.source.size(); });
+        found.list.insert(at, c);
+        found.count++;
+    }
+    if (mode == kModeGeneral && !settings.lineBreaks.empty() && current >= 0 && current < TokenCount()) {
+        const std::string_view own = Tok(current).text;
+        if (!query.empty() && own.ends_with(query)) {
+            const std::size_t start = own.size() - query.size();
+            const std::size_t lineWord = LineWordAt(query, true);
+            std::erase_if(found.list, [&](const dict::Candidate& c) {
+                // A particle that only starts the first word of the line (聞き取り / はしごを).
+                if (c.source.size() < lineWord && c.codes != nullptr && c.codes->part.Tag() == 'P') return true;
+                return query.starts_with(c.source) && CutsLineWord(start, start + c.source.size(),
+                                    c.codes == nullptr                ? LineCut::Word
+                                    : c.codes->gram.HasCode("Pj")         ? LineCut::ParticleVerb
+                                    : c.codes->part.ClassDigit() == '4' ||
+                                              c.codes->part.ClassDigit() == '7' ? LineCut::Verb
+                                                                                : LineCut::Word);
+            });
+            found.count = static_cast<int>(found.list.size());
+        }
+    }
+    return found;
+}
+
+std::size_t Worker::LineWordAt(std::string_view text, bool content) const {
+    if (text.empty() || current < 0 || current >= TokenCount()) return 0;
+    const std::string_view own = Tok(current).text;
+    if (!own.ends_with(text)) return 0;
+    for (const tokenizer::ControlMarker& m : tokens.markers) {
+        if (m.tokenIndex != current || m.lineBreak < 0 || static_cast<std::size_t>(m.lineBreak) >= settings.lineBreaks.size() ||
+            static_cast<std::size_t>(m.textLength) != own.size() - text.size()) {
+            continue;
+        }
+        const tokenizer::LineBreak& lines = settings.lineBreaks[static_cast<std::size_t>(m.lineBreak)];
+        if (!lines.after.empty() && lines.after.front().start == 0 && text.starts_with(lines.after.front().text) &&
+            (!content || lines.after.front().content)) {
+            return static_cast<std::size_t>(std::max(0, lines.after.front().keyEnd));
+        }
+    }
+    return 0;
+}
+
+bool Worker::QuotationStem(std::size_t start, std::size_t stemEnd) const {
+    const std::string_view own = Tok(current).text;
+    if (own.substr(std::min(start, own.size()), stemEnd - std::min(start, stemEnd)) != "と") return false;
+    if (own.substr(std::min(stemEnd, own.size())).starts_with("っ")) return false;
+    for (const tokenizer::ControlMarker& m : tokens.markers) {
+        if (m.tokenIndex != current || static_cast<std::size_t>(m.textLength) != stemEnd || m.lineBreak < 0 ||
+            static_cast<std::size_t>(m.lineBreak) >= settings.lineBreaks.size()) {
+            continue;
+        }
+        const tokenizer::LineBreak& lines = settings.lineBreaks[static_cast<std::size_t>(m.lineBreak)];
+        return !lines.before.empty() && lines.before.front().particle && (lines.after.empty() || !lines.after.front().suru);
+    }
+    return false;
+}
+
+bool Worker::CutsLineWord(std::size_t start, std::size_t end, LineCut cut, std::size_t stemEnd) const {
+    const std::string_view own = Tok(current).text;
+    // A word starts at a kanji after a kana, and ends at a kana after a kanji, whatever word the line has there
+    // (笑顔を引き / 出して: 引き出す; 事 / 故に: 事故).
+    const auto toKanji = [&](std::size_t at) {
+        return at > 0 && at < own.size() && text::IsKanji(text::DecodeRune(own.substr(at)).cp) &&
+               !text::IsKanji(DecodeLastRune(own.substr(0, at)).cp);
+    };
+    const auto fromKanji = [&](std::size_t at) {
+        return at > 0 && at < own.size() && !text::IsKanji(text::DecodeRune(own.substr(at)).cp) &&
+               text::IsKanji(DecodeLastRune(own.substr(0, at)).cp);
+    };
+    for (const tokenizer::ControlMarker& m : tokens.markers) {
+        if (m.tokenIndex != current || m.lineBreak < 0 || static_cast<std::size_t>(m.lineBreak) >= settings.lineBreaks.size()) continue;
+        const std::size_t at = static_cast<std::size_t>(m.textLength);
+        if (start >= at || end <= at) continue;
+        const tokenizer::LineBreak& lines = settings.lineBreaks[static_cast<std::size_t>(m.lineBreak)];
+        const int past = static_cast<int>(end - at), left = static_cast<int>(at - start);
+        // The object of a set phrase stands before the break (においを / かいだり: においを嗅ぐ), however the line
+        // reads its verb.
+        const bool object = cut != LineCut::Word && own.substr(0, at).ends_with("を");
+        for (const tokenizer::BreakWord& w : lines.after) {
+            // The line read alone was another text to the word stage (対して優しい as 反面優しい).
+            if (!own.substr(std::min(own.size(), at + static_cast<std::size_t>(w.start))).starts_with(w.text)) continue;
+            if (cut == LineCut::ParticleVerb || object || w.start >= past || past >= w.keyEnd || fromKanji(end)) continue;
+            // A verb across the break is read from the verb of the line (行うと / していました, 問題では / なくなって),
+            // or from the kanji its adverb is spelled with (役割を / 果たして).
+            const bool verb = w.conjugates || text::IsKanji(text::DecodeRune(own.substr(at + static_cast<std::size_t>(w.start))).cp);
+            // The verb whose て form the line alone reads as an adverb (音楽に / あわせて: に合わせる), not an adverb with the
+            // particle (状況 / に応じて).
+            if (cut == LineCut::Verb && w.start == 0 && !lines.before.empty() && lines.before.front().particle && own.substr(end).starts_with("て") &&
+                past + static_cast<int>(std::string_view("て").size()) == w.keyEnd) {
+                continue;
+            }
+            // An ending with the particle that a compound one of the line starts with (あること / に加え: ことに + 加え,
+            // 戦うこと / になる); the こと of what is said stays a noun (出すということ / になる).
+            const bool said = own.substr(std::min(stemEnd, at), at - std::min(stemEnd, at)).find("という") != std::string_view::npos;
+            if (cut == LineCut::Ending && w.start == 0 && (toKanji(end) || (w.particle && !said)) &&
+                dict::InClass(HDTRANS_CLASS("wrap.case-start"), own.substr(at, static_cast<std::size_t>(past)))) {
+                continue;
+            }
+            // A word that only a stage before the dictionary reads (まっ 뭐, せん 센) is not read in the joined text, and
+            // the text up to it would be lost with it.
+            if (!w.conjugates && w.start == 0) {
+                const dict::Candidates read = WordInfo(own.substr(at), kModeGeneral);
+                if (std::none_of(read.list.begin(), read.list.end(), [&](const dict::Candidate& c) {
+                        // The text may spell a word shorter than its line does (はっけん, はけん).
+                        const std::size_t least = std::min<std::size_t>(static_cast<std::size_t>(w.keyEnd), std::string_view("せん").size());
+                        return c.source.size() >= least && (!w.content || c.codes == nullptr || c.codes->part.ClassDigit() == '1');
+                    })) {
+                    continue;
+                }
+            }
+            if (verb && (cut == LineCut::Verb || (cut == LineCut::Ending && (w.suru || stemEnd > at)))) continue;
+            return true;
+        }
+        if (cut == LineCut::ParticleVerb || cut == LineCut::Ending) continue;
+        for (const tokenizer::BreakWord& w : lines.before) {
+            if (w.keyEnd < left && left < w.start && !toKanji(start)) return true;
+        }
+    }
+    return false;
 }
 
 Lookup Worker::DoLookup(std::string_view query, int mode) {
@@ -812,7 +941,8 @@ bool Worker::KanaWord(const dict::UserEntry& u, std::string_view query) const {
     case kClassHiragana:
     case kClassKanji:
     case kClassKatakana:
-        if (!Has(kKanaBefore, prev) && !adnominal &&
+        // The first word of a joined line (用事があって / てんごくに) starts one as well.
+        if (!Has(kKanaBefore, prev) && !adnominal && (settings.lineBreaks.empty() || LineWordAt(query) == 0) &&
             !(pc.size() > 1 && pc[1] == '4' && (DoubledSoundBefore(query) || KanaModifierBefore(query))) &&
             !KanaAfterWord(u, query)) {
             return false;
@@ -1591,8 +1721,17 @@ bool Worker::EndingApplies(const Entry& e, std::string_view rest, int token) con
 // An ending in か before ら gives its か to the particle から (疲れただろうから: だろう + から,
 // いいでしょうから, 渡してるんですから), and one in もので or わけで gives its で to the copula after it
 // (CopulaAfterNominal).
-bool Worker::CutsWord(std::string_view before, std::string_view ending, std::string_view after) const {
+bool Worker::CutsWord(std::string_view before, std::string_view ending, std::string_view after, int start, bool shortStem) const {
     if (!settings.text) return false;
+    if (!settings.lineBreaks.empty() && current >= 0 && current < TokenCount()) {
+        const std::string_view own = Tok(current).text;
+        const std::size_t stemEnd = own.size() - std::min(own.size(), after.size() + ending.size() + before.size());
+        if (start >= 0 && own.ends_with(after) &&
+            (QuotationStem(static_cast<std::size_t>(start), stemEnd) ||
+             CutsLineWord(static_cast<std::size_t>(start), own.size() - after.size(), LineCut::Ending, stemEnd))) {
+            return true;
+        }
+    }
     if (ending.ends_with("ため") && after.starts_with("息")) return true;
     // An ending that ends in a kanji (度, 際, 他, 暇, 訳 after a verb) gives that kanji to a common noun of the dictionary
     // that starts with it and reaches at least as far as the kanji and the word after it (辞める度胸 그만둘 배짱, 戦う際限,
@@ -1619,27 +1758,55 @@ bool Worker::CutsWord(std::string_view before, std::string_view ending, std::str
         }
     }
     if (ending.ends_with("か") && after.starts_with("ら")) return true;
+    if (after.starts_with('\xE3')) {  // a function word goes on in kana
+        for (std::size_t k = 0; k < ending.size(); k += FirstChar(ending.substr(k)).size()) {
+            if (CutsFunctionWord(ending, k, after)) return true;
+        }
+    }
     if (CopulaAfterNominal(ending, after)) return true;
     // An ending in けども or とも gives its も, and one in と its と, to an adverb that starts with it and
     // reaches further than the words after the ending do (分からないけどもう一度: けど + もう一度, けどもしかしたら,
     // 笑われるともはや: 笑われると + もはや, 分からないとても: 分からない + とても, とにかく; not けども + うん).
-    const auto givesToAdverb = [&](std::string_view kana) {
+    const auto givesToAdverb = [&](std::string_view kana, std::size_t shortest, std::size_t beyond) {
         if (after.empty()) return false;
         const std::string_view rest = after.substr(0, std::min<std::size_t>(after.size(), 24));
-        std::size_t word = 0;
-        for (const dict::Candidate& c : snapshot.GetWordInfo(rest, dict::LookupMode::General, lookupContext).list) {
-            if (c.user == nullptr || !c.user->nameLayer) word = std::max(word, text::RuneCount(c.source));
-        }
         std::string query(kana);
         query += rest;
+        std::size_t adverb = 0;
         for (const dict::Candidate& c : snapshot.GetWordInfo(query, dict::LookupMode::General, lookupContext).list) {
             const std::string_view part = c.codes != nullptr ? std::string_view(c.codes->partText) : std::string_view();
-            const std::size_t n = text::RuneCount(c.source);
-            if ((c.user == nullptr || !c.user->nameLayer) && At(part, 0) == 'E' && n >= 2 && n >= word + 1) return true;
+            if ((c.user == nullptr || !c.user->nameLayer) && (At(part, 0) == 'E' || (beyond > 1 && part.starts_with("F31")))) {
+                adverb = std::max(adverb, text::RuneCount(c.source));
+            }
         }
-        return false;
+        if (adverb < shortest) return false;
+        for (const dict::Candidate& c : snapshot.GetWordInfo(rest, dict::LookupMode::General, lookupContext).list) {
+            if ((c.user == nullptr || !c.user->nameLayer) && adverb < text::RuneCount(c.source) + beyond) return false;
+        }
+        return adverb >= beyond;
     };
-    if ((ending.ends_with("けども") || ending.ends_with("とも")) && givesToAdverb("も")) return true;
+    if ((ending.ends_with("けども") || ending.ends_with("とも")) && givesToAdverb("も", 2, 1)) return true;
+    // A て form in ては gives its は to the answer はい before a mark or the end of the text (持っていただいてはい、どうぞ).
+    if (ending.ends_with("は") && after.starts_with("い")) {
+        const std::string te = std::string(before) + std::string(ending);
+        const std::string_view rest = after.substr(std::string_view("い").size());
+        const char32_t next = rest.empty() ? U'。' : text::DecodeRune(rest).cp;
+        if ((te.ends_with("ては") || te.ends_with("では")) && !te.ends_with("ではでは") &&
+            std::u32string_view(U"。、，,！？!?…♪　 ").find(next) != std::u32string_view::npos) {
+            return true;
+        }
+    }
+    // So does a て form in ても or てた its も or た, to an adverb of three kana or more that reaches further by two
+    // (使っていただいてもちろん: いただいて + もちろん, 食べてたくさん寝た: 食べて + たくさん; not 食べてもし, 見てたぶん).
+    // A stem of one kana (shortStem) is as easily another word (撮ってよってたまに: よ + って).
+    if (!shortStem && !after.empty()) {
+        for (const std::string_view kana : {"も", "た"}) {
+            if (!ending.ends_with(kana)) continue;
+            const std::string_view rest = ending.substr(0, ending.size() - kana.size());
+            const std::string_view te = rest.empty() ? before : rest;
+            if ((te.ends_with("て") || te.ends_with("で")) && givesToAdverb(kana, 3, 2)) return true;
+        }
+    }
     // An ending in ての or での (来ての) gives its の to a verb or an adverb that starts with it and reaches further than the
     // words after the ending do (倒れてのたうち回った: 倒れて + のたうち回った, 走ってのぞいた: のぞく; spec GRM-4002).
     const std::string teNo = std::string(before) + std::string(ending);
@@ -1678,11 +1845,11 @@ bool Worker::CutsWord(std::string_view before, std::string_view ending, std::str
         }
     }
     // An ending in か gives it to かなり (してしまうかなり: してしまう + かなり).
-    if (ending.ends_with("か") && after.starts_with("なり") && givesToAdverb("か")) return true;
+    if (ending.ends_with("か") && after.starts_with("なり") && givesToAdverb("か", 2, 1)) return true;
     static constexpr std::string_view kToAdverbRests[] = {"ても", "っても", "もかく", "にかく"};
     if (ending.ends_with("と") &&
         std::any_of(std::begin(kToAdverbRests), std::end(kToAdverbRests), [&](std::string_view r) { return after.starts_with(r); }) &&
-        givesToAdverb("と")) {
+        givesToAdverb("と", 2, 1)) {
         return true;
     }
     if (ending.ends_with("です") && !after.empty()) {
@@ -1788,6 +1955,13 @@ const ValidityIndex& Validity() {
 // Whether no validity rule rejects the text that follows source (a word of class first,
 // followed by class second).
 bool Worker::MatchDictionary(std::string_view following, std::string_view source, char first, char second) {
+    // ところで before す is ところ and the copula (いうところで / すごく).
+    const std::size_t lineWord = !settings.lineBreaks.empty() && (first == '5' || first == '6') && !source.ends_with("ところで") ? LineWordAt(following) : 0;
+    return lineWord == 0 ? MatchRules<false>(following, source, first, second, 0) : MatchRules<true>(following, source, first, second, lineWord);
+}
+
+template <bool kLines>
+bool Worker::MatchRules(std::string_view following, std::string_view source, char first, char second, std::size_t lineWord) {
     std::string query;
     const ValidityIndex& index = Validity();
     const auto own = std::ranges::equal_range(index.bySource, source, {}, [](const auto& e) { return e.first; });
@@ -1810,7 +1984,7 @@ bool Worker::MatchDictionary(std::string_view following, std::string_view source
                 continue;
             }
             if (open == std::string_view::npos || token.find(']') == std::string_view::npos) {
-                if (following.starts_with(token)) return false;
+                if (following.starts_with(token) && (!kLines || token.size() > lineWord)) return false;
                 continue;
             }
             const char kind = At(token, static_cast<long>(open + 1));
@@ -1820,6 +1994,8 @@ bool Worker::MatchDictionary(std::string_view following, std::string_view source
             const Lookup l = DoLookup(query, kModeGeneral);
             if (l.count <= 0) continue;
             for (const Record* rec = l.records; rec != nullptr; rec = rec->child) {
+                // Not a word that only starts the first word of the next line (があって / てんごく).
+                if (kLines && rec->source.size() > open && rec->source.size() - open < lineWord) continue;
                 if (kind == At(rec->partCode, 1) && std::string_view(query).starts_with(rec->source)) return false;
             }
         }

@@ -1,5 +1,5 @@
 rule	input	expected	kind	layer
-dict:novel-idioms:8	一度目だけでも醜聞どころの話じゃないレベルだよ？	첫 번째만으로도 추문 정도가 아닌 레벨이야?	fix	local
+dict:novel-idioms:8	一度目だけでも醜聞どころの話じゃないレベルだよ？	첫 번째만으로도 추문 정도가 아닌 레벨인데?	fix	local
 dict:novel-idioms:8	不味いどころの話ではない。	곤란한 정도가 아니다.	fix	local
 dict:novel-idioms:8	無理ゲーどころの話じゃない	불가능한 도전 정도가 아니다	fix	local
 dict:novel-idioms:8	痛いどころの話じゃない。	아픈 정도가 아니다.	fix	local

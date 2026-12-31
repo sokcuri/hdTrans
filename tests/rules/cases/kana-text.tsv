@@ -1,0 +1,111 @@
+# 규칙: LEX-8370, LEX-8372, LAY-50
+rule	input	expected	kind	layer
+segmentation:kana-text	おもしろい おとに びっくりした	has:소리에	fix	lookup
+segmentation:kana-text	とっても おおきな くさだったから。	has:풀이었으니까	fix	lookup
+segmentation:kana-text	ときには たいこのおとを	has:소리를	fix	lookup
+segmentation:kana-text	きれいな おそらを みせてね	has:하늘을	fix	lookup
+segmentation:kana-text	この てをいれる あな。	has:손을	fix	lookup
+segmentation:kana-text	てで こう もってさ	has:손으로	fix	lookup
+segmentation:kana-text	なんか てが つめたい	has:손이	fix	lookup
+segmentation:kana-text	つぎは めを あけて	has:눈을	fix	lookup
+segmentation:kana-text	じゃまな すなを よけて	has:모래를	fix	lookup
+segmentation:kana-text	あつあつの すなだらけ！	has:모래투성이	fix	lookup
+segmentation:kana-text	うみのそこの いわは おおきい	has:바위는	fix	lookup
+segmentation:kana-text	とおい いわには とべないよ！	has:바위에는	fix	lookup
+segmentation:kana-text	いろの きれいな むしを みつけた	has:벌레를	fix	lookup
+segmentation:kana-text	くきが のびたぞ！ すごい	has:줄기가	fix	lookup
+segmentation:kana-text	きいろの たね	has:노란색 씨앗	fix	lookup
+segmentation:kana-text	ひだりめは みえていないけど	has:왼쪽 눈은	fix	lookup
+segmentation:kana-text	ついたら おとを けす。	has:소리를	fix	lookup
+segmentation:kana-text	あたらしい おとに して	has:소리로	fix	lookup
+segmentation:kana-text	なんかいも きかいを つかって	has:기계를	fix	lookup
+segmentation:kana-text	おにわの くさを とる	has:정원의 풀을	fix	lookup
+segmentation:kana-text	みんなで げきを みよう	has:극을	fix	lookup
+segmentation:kana-text	ふたりで たいいくの じゅぎょう	has:체육	fix	lookup
+segmentation:kana-text	おそらを とんで いこう	has:하늘을	fix	lookup
+segmentation:kana-text	まごが うまれた そうです	has:손자가	fix	lookup
+segmentation:kana-text	（店員）もういちど おとを きいてください	has:소리를	fix	lookup
+segmentation:kana-text	やりたいことを やろう	has:하고 싶은 것	keep	lookup
+segmentation:kana-text	つたえたいことが あるんだ	has:전하고 싶은 것	keep	lookup
+segmentation:kana-text	みんなに いいたいことは わかった	lacks:북	keep	lookup
+segmentation:kana-text	それ、 みんなも てつだって	lacks:빗나	keep	lookup
+segmentation:kana-text	なにを すればいいかを きく	has:무엇을	keep	lookup
+segmentation:kana-text	あのひとに たのもう！	has:그 사람에게	keep	lookup
+segmentation:kana-text	もっと しったら たのしい	has:알면	keep	lookup
+segmentation:kana-text	たまご さとうを いれたら	has:달걀	keep	lookup
+segmentation:kana-text	きた きた きた！	has:왔다 왔다 왔다	keep	lookup
+segmentation:kana-text	ても いいですか	lacks:손	keep	lookup
+segmentation:kana-text	では また あした	has:그럼	keep	lookup
+segmentation:kana-text	でも だいじょうぶ	has:하지만	keep	lookup
+segmentation:kana-text	こっちにくると おおきくなる。	has:이쪽에 오면	keep	lookup
+segmentation:kana-text	あいて いますか	lacks:상대	keep	lookup
+segmentation:kana-text	おかえり おかあさん	has:어머니	keep	lookup
+segmentation:kana-text	うん そうだね	has:그러게	keep	lookup
+segmentation:kana-text	あ、 そうだ	has:맞다	keep	lookup
+segmentation:kana-text	えっ なに？	has:뭐	keep	lookup
+segmentation:kana-text	たまたま あった	has:우연히	keep	lookup
+segmentation:kana-text	たまには いいね	has:가끔	keep	lookup
+segmentation:kana-text	すずちゃん こっち	has:스즈	keep	lookup
+segmentation:kana-text	だから いったでしょ ねえ	has:그러니까	keep	lookup
+segmentation:kana-text	ころころ ころがる	has:떼굴떼굴	keep	lookup
+segmentation:kana-text	やめて やめて	has:그만해 그만해	keep	lookup
+segmentation:kana-text	じんせいはつの できごと	lacks:뿔	keep	lookup
+segmentation:kana-text	じんせい はつの たいけん	lacks:뿔	keep	lookup
+segmentation:kana-text	ほして おいて	lacks:별	keep	lookup
+segmentation:kana-text	おとて ない	lacks:소리	keep	lookup
+segmentation:kana-text	どうぞ おとおり ください	has:통과해	keep	lookup
+segmentation:kana-text	おとおりを ねがいます	lacks:소리	keep	lookup
+segmentation:kana-text	やだ やーね	lacks:지붕	keep	lookup
+segmentation:kana-text	たまやー かぎやー	lacks:구슬	keep	lookup
+segmentation:kana-text	すずが わらった	has:스즈가	keep	lookup
+segmentation:kana-text	みこが きた	has:미코가	keep	lookup
+segmentation:kana-text	はやし まさこ です	has:하야시	keep	lookup
+segmentation:kana-text	たまは ねこ	has:타마는	keep	lookup
+segmentation:kana-text	たまが ないた	has:타마가	keep	lookup
+segmentation:kana-text	ほら デレデレすな	lacks:모래	keep	lookup
+segmentation:kana-text	11がつの ついたち	lacks:뿔	keep	lookup
+segmentation:kana-text	ふたりとも ありがとち！	lacks:땅	keep	lookup
+segmentation:kana-text	おとを きいて(笑)	has:소리를	fix	lookup
+segmentation:kana-text	（笑）おとを きいて（笑）	has:소리를	fix	lookup
+segmentation:kana-text	母≫おとが きこえる	has:소리가	fix	lookup
+segmentation:kana-text	母》おとを きいて	has:소리를	fix	lookup
+segmentation:kana-text	もりの ようせいが いた	has:요정이	fix	lookup
+segmentation:kana-text	１ぽんで ひょうげんしてみた	has:표현해	fix	lookup
+segmentation:kana-text	たけが いった	has:타케가	keep	lookup
+segmentation:kana-text	たけが きたよ	has:타케가	keep	lookup
+segmentation:kana-text	たけは もう ねた	has:타케는	keep	lookup
+segmentation:kana-text	たけと あそぶ	has:타케와	keep	lookup
+segmentation:kana-text	くろが ほえてる	has:쿠로가	keep	lookup
+segmentation:kana-text	くろが にげた	has:쿠로가	keep	lookup
+segmentation:kana-text	くろは いいこ	has:쿠로는	keep	lookup
+segmentation:kana-text	しまが わらった	has:시마가	keep	lookup
+segmentation:kana-text	しまは つよい	has:시마는	keep	lookup
+segmentation:kana-text	くりは ねてる	has:쿠리는	keep	lookup
+segmentation:kana-text	すみが ないた	has:스미가	keep	lookup
+segmentation:kana-text	むぎが ほえた	has:무기가	keep	lookup
+segmentation:kana-text	あさひが わらった	has:아사히가	keep	lookup
+segmentation:kana-text	おとなりさんが きた	has:이웃이	keep	lookup
+segmentation:kana-text	はたと きづいた	lacks:깃발	keep	lookup
+segmentation:kana-text	うみの むしに びっくりした	has:벌레에	fix	lookup
+segmentation:kana-text	おおきな おとが した	has:소리가	fix	lookup
+segmentation:kana-text	おとに おどろいた	has:소리에	fix	lookup
+segmentation:kana-text	ドアの おとが きこえる	has:소리가	fix	lookup
+segmentation:kana-text	たねを まいた	has:씨앗을	fix	lookup
+segmentation:kana-text	たねは ちいさい	has:씨앗은	fix	lookup
+segmentation:kana-text	おとちゃん おはよう	lacks:소리	keep	lookup
+segmentation:kana-text	たねさま どうぞ	lacks:씨앗	keep	lookup
+segmentation:kana-text	おとなりの いえ	has:옆	keep	lookup
+segmentation:kana-text	おとがめは ない	has:비난은	keep	lookup
+segmentation:kana-text	おとなに なりたい	lacks:소리	keep	lookup
+segmentation:kana-text	また きたね	lacks:씨앗	keep	lookup
+segmentation:kana-text	はらに さわる	lacks:배	keep	lookup
+segmentation:kana-text	せきさんが きた	lacks:자리	keep	lookup
+segmentation:kana-text	おもちを やく	has:굽는다	keep	lookup
+segmentation:kana-text	おようふくを きる	has:입는다	keep	lookup
+segmentation:kana-text	さるを かう	has:기른다	keep	lookup
+segmentation:kana-text	つちだ さんが きた	has:츠치다 씨가	keep	lookup
+segmentation:kana-text	かどだ さんが きた	has:카도다 씨가	keep	lookup
+segmentation:kana-text	おゆびを さす	has:가리킨다	keep	lookup
+segmentation:kana-text	もじだ さんが きた	lacks:문자	keep	lookup
+segmentation:kana-text	よいしょっと。 おととととっとっと。	lacks:소리	keep	lookup
+segmentation:kana-text	おとと ひかり	has:소리와	fix	lookup

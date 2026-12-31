@@ -1,0 +1,45 @@
+# 규칙: GRM-8264, GRM-8265
+rule	input	expected	kind	layer
+cx:te-sou:30	もっと速く泳げそう。	has:있을 것 같다.	fix	rewrites
+cx:te-sou:30	このまま飲めそう！	has:있을 것 같아!	fix	rewrites
+cx:te-sou:30	これなら倒せそう。	has:있을 것 같다.	fix	rewrites
+cx:te-sou:10	もう席に座ってそう。	has:있을 것 같다.	fix	rewrites
+cx:te-sou:12	もう入ってそうだ。	has:있을 것 같다.	fix	rewrites
+cx:te-sou:12	雨が残ってそうで、傘を持った。	has:있을 것 같아,	fix	rewrites
+cx:te-sou:20	何か隠してそう。	has:숨기고 있을 것 같다.	fix	rewrites
+cx:te-sou:20	舞台で主役をやってそう。	has:하고 있을 것 같다.	fix	rewrites
+cx:te-sou:22	もう寝てそうだね。	has:자고 있을 것 같네.	fix	rewrites
+cx:te-sou:22	家で遊んでそうだよね。	has:놀고 있을 것 같지.	fix	rewrites
+cx:te-sou:22	いろいろ知ってそうな人に聞く。	has:알고 있을 것 같은	fix	rewrites
+cx:te-sou:30	勝てそう？	has:있을 것 같아?	fix	rewrites
+cx:ari-sou:10	よくありそうな話だ。	has:것 같은	fix	rewrites
+cx:ari-sou:10	何かありそうな顔だ。	has:것 같은	fix	rewrites
+cx:ari-sou:10	その部屋に何かありそうか？	has:것 같은가?	fix	rewrites
+cx:te-sou:12	同期が揃ってそうなんです。	!rule:cx:te-sou:12	keep	rewrites
+cx:te-sou:22	みんなにそう聞いてそうなんですよ。	!rule:cx:te-sou:22	keep	rewrites
+cx:te-sou:22	それも含めてそうだねって。	!rule:cx:te-sou:22	keep	rewrites
+cx:te-sou:22	寝てそうなんです。	!rule:cx:te-sou:22	keep	rewrites
+cx:te-sou:10	どうしてそう思うの？	!rule:cx:te-sou:10	keep	rewrites
+cx:te-sou:12	見てそう言った。	!rule:cx:te-sou:12	keep	rewrites
+cx:te-sou:20	はっきり言ってそうだ。	!rule:cx:te-sou:20	keep	rewrites
+cx:te-sou:22	だってそうだろ。	!rule:cx:te-sou:22	keep	rewrites
+cx:te-sou:30	そしてそう決めた。	!rule:cx:te-sou:30	keep	rewrites
+cx:te-sou:10	聞いてそう答えた。	!rule:cx:te-sou:10	keep	rewrites
+cx:te-sou:12	彼に対してそうだった。	!rule:cx:te-sou:12	keep	rewrites
+cx:te-sou:20	なんでそうなる。	!rule:cx:te-sou:20	keep	rewrites
+cx:te-sou:22	決してそうではない。	!rule:cx:te-sou:22	keep	rewrites
+cx:te-sou:30	私に関してそうだ。	!rule:cx:te-sou:30	keep	rewrites
+cx:te-sou:10	考えてそうした。	!rule:cx:te-sou:10	keep	rewrites
+cx:te-sou:12	昔からしてそうだ。	!rule:cx:te-sou:12	keep	rewrites
+cx:ari-sou:10	雨でありそうだ。	!rule:cx:ari-sou:10	keep	rewrites
+cx:ari-sou:10	問題がありそうだ。	!rule:cx:ari-sou:10	keep	rewrites
+cx:ari-sou:10	体力がありそうな人。	!rule:cx:ari-sou:10	keep	rewrites
+cx:ari-sou:10	自信ありそうに笑う。	!rule:cx:ari-sou:10	keep	rewrites
+cx:ari-sou:10	彼は怪我がありそうだ。	!rule:cx:ari-sou:10	keep	rewrites
+cx:ari-sou:10	時間はありそうですか。	!rule:cx:ari-sou:10	keep	rewrites
+cx:ari-sou:10	何でもありそうだった。	!rule:cx:ari-sou:10	keep	rewrites
+cx:ari-sou:10	お金がありそうに見える。	!rule:cx:ari-sou:10	keep	rewrites
+cx:ari-sou:10	意味ありげな顔。	!rule:cx:ari-sou:10	keep	rewrites
+cx:ari-sou:10	そこにありそうだった。	!rule:cx:ari-sou:10	keep	rewrites
+cx:ari-sou:10	あり得そうな話。	!rule:cx:ari-sou:10	keep	rewrites
+cx:ari-sou:10	なさそうな話だ。	!rule:cx:ari-sou:10	keep	rewrites

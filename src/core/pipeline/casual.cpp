@@ -4,6 +4,7 @@
 #include <unordered_map>
 
 #include "core/dict/classes.h"
+#include "core/dict/pair_filter.h"
 #include "core/output/pieces.h"
 #include "core/pipeline/normalize.h"
 #include "core/pipeline/pattern.h"
@@ -1961,7 +1962,26 @@ constexpr Respelling kRespellings[] = {
 };
 
 bool SpokenSpelling(std::string_view s, size_t pos, Match& m) {
+    static constexpr std::size_t kTwoCharacters = std::string_view("とい").size();
     // The pairs of spelling.slurred where no hiragana but a particle stands before, and of spelling.slurred-inner anywhere.
+    // Where the characters at pos start no pair of any of the three, the lists are not read.
+    static const dict::PairFilter kFirst = [] {
+        dict::PairFilter first;
+        for (const dict::ClassId set : {HDTRANS_CLASS("spelling.slurred"), HDTRANS_CLASS("spelling.slurred-inner"), HDTRANS_CLASS("spelling.slurred-initial")}) {
+            for (const std::string_view pair : dict::ClassMembers(set)) first.Add(pair.substr(0, pair.find('=')));
+        }
+        return first;
+    }();
+    // The third and the fourth character of the pairs of spelling.slurred-inner, which start with common kana (とい, ては, こと).
+    static const dict::PairFilter kInnerThen = [] {
+        dict::PairFilter then;
+        for (const std::string_view pair : dict::ClassMembers(HDTRANS_CLASS("spelling.slurred-inner"))) {
+            const std::string_view from = pair.substr(0, pair.find('='));
+            then.Add(from.substr(std::min(from.size(), kTwoCharacters)));
+        }
+        return then;
+    }();
+    const bool starts = kFirst.May(s.substr(pos));
     const auto pairAt = [&](std::span<const std::string_view> pairs) {
         for (const std::string_view pair : pairs) {
             const size_t eq = pair.find('=');
@@ -1972,8 +1992,13 @@ bool SpokenSpelling(std::string_view s, size_t pos, Match& m) {
         }
         return false;
     };
-    if ((pos == 0 || !IsHiraganaClass(Before(s, pos)) || In(Before(s, pos), U"はがをにでともへや")) && pairAt(dict::ClassMembers(HDTRANS_CLASS("spelling.slurred")))) return true;
-    if (pairAt(dict::ClassMembers(HDTRANS_CLASS("spelling.slurred-inner")))) return true;
+    if (starts && (pos == 0 || !IsHiraganaClass(Before(s, pos)) || In(Before(s, pos), U"はがをにでともへや")) && pairAt(dict::ClassMembers(HDTRANS_CLASS("spelling.slurred")))) return true;
+    if (starts && kInnerThen.May(s.substr(std::min(s.size(), pos + kTwoCharacters))) &&
+        pairAt(dict::ClassMembers(HDTRANS_CLASS("spelling.slurred-inner")))) {
+        return true;
+    }
+    // The pairs of spelling.slurred-initial where a clause starts.
+    if (starts && (pos == 0 || In(Before(s, pos), U" 　「『（(、。，．！？!?…‥")) && pairAt(dict::ClassMembers(HDTRANS_CLASS("spelling.slurred-initial")))) return true;
     for (const Respelling& r : kRespellings) {
         if (!s.substr(pos).starts_with(r.from)) continue;
         if (!r.before.empty()) {
@@ -2091,6 +2116,8 @@ bool JaneeStem(std::string_view s, size_t pos, const RunLookup& runs) {
             if (text::RuneCount(stem) < 2 || In(text::DecodeRune(stem).cp, U"ぁぃぅぇぉゃゅょゎっん")) continue;
             // The causative させる follows a noun of doing whatever kana ends it (横取りさせんじゃねえ).
             if (IsHiraganaRune(lead) && !In(lead, U"にでがはもへをとて") && stem != "させ") continue;
+            // A stem in す right after a kanji is the end of that kanji's own verb in す (泣かす, 動かす, 笑かす).
+            if (IsKanjiClass(lead) && stem.ends_with("す")) continue;
         }
         // A past before the ん (いたんじゃねえの, 来たんじゃねえか) is no stem (至る, 来たる).
         if (stem.ends_with("た") || stem.ends_with("だ")) return false;

@@ -1,0 +1,24 @@
+# 규칙: LEX-8400
+rule	input	expected	kind	layer
+names:ruby-sounds	{rb}珠凪{/rb}{rt}みな{/rt}は笑った。\n「珠凪、待って」\n{rb}綾凪{/rb}{rt}あやな{/rt}もいる。\n綾凪が来た。	has:「미나, 기다려」	fix	fixed
+names:ruby-sounds	「[ウチ,1]三浜で待つ」\n三浜さんが来た。\n三浜さんは笑った。	lacks:우치	fix	fixed
+names:ruby-sounds	「[なぞのおくすり,3]ヘルモナが効いた」\nヘルモナの瓶。\nヘルモナを飲んだ。	lacks:나조	fix	fixed
+names:ruby-sounds	隊長《カピターノ》が来た。\n隊長、おはようございます。	lacks:카피타노	fix	fixed
+names:ruby-sounds	[かげぬ,1]影縫いの術だ。\n影縫いは強い。	lacks:카게누	fix	fixed
+names:ruby-sounds	{rb}病葉{/rb}{rt}わくらば{/rt}が落ちた。\n病葉を拾う。	lacks:와쿠라바	keep	fixed
+names:ruby-sounds	{rb}悶々{/rb}{rt}もんもん{/rt}としていた。\n悶々とする。	lacks:몬몬	keep	fixed
+names:ruby-sounds	灰狼《ハイロウ》が吠えた。\n灰狼は去った。	has:하이로우는	keep	fixed
+names:ruby-sounds	聖夜《のえる》は笑った。\n「聖夜、待って」\n聖夜の声だ。	has:노에루의	keep	fixed
+names:ruby-sounds	未来《とわ》は笑った。\n「未来、待って」\n未来の声だ。	has:토와의	keep	fixed
+names:ruby-sounds	美海《まりん》は笑った。\n「美海、待って」\n美海の声だ。	has:마린의	keep	fixed
+names:ruby-sounds	星空《キララ》は笑った。\n「星空、待って」\n星空の声だ。	has:키라라의	keep	fixed
+names:ruby-sounds	桜花《さくら》は笑った。\n「桜花、待って」\n桜花の声だ。	has:사쿠라의	keep	fixed
+names:ruby-sounds	緑風《みどり》は笑った。\n「緑風、待って」\n緑風の声だ。	has:미도리의	keep	fixed
+names:ruby-sounds	七音《どれみ》は笑った。\n「七音、待って」\n七音の声だ。	has:도레미의	keep	fixed
+names:ruby-sounds	美空《そら》は笑った。\n「美空、待って」\n美空の声だ。	has:소라의	keep	fixed
+names:ruby-sounds	本気《マジ》は笑った。\n「本気、待って」\n本気の声だ。	lacks:마지	keep	fixed
+names:ruby-sounds	相棒《バディ》は笑った。\n「相棒、待って」\n相棒の声だ。	lacks:바디	keep	fixed
+names:ruby-sounds	運命《さだめ》は笑った。\n「運命、待って」\n運命の声だ。	lacks:사다메	keep	fixed
+names:ruby-sounds	彼女《あいつ》は笑った。\n「彼女、待って」\n彼女の声だ。	lacks:저 녀석의	keep	fixed
+names:ruby-sounds	名前《・・》は笑った。\n「名前、待って」\n名前の声だ。	lacks:・	keep	fixed
+names:ruby-sounds	佐藤《さとう》聖夜《のえる》です。\n聖夜は笑った。	has:사토 노에루	keep	fixed

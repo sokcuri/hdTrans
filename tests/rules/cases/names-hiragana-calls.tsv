@@ -11,7 +11,7 @@ constraint:cued-name	「みちる様……」	「미치루 님……」	fix	look
 constraint:cued-name	「ここをタップするんですよ、みちる様」	「여기를 탭하는 거예요, 미치루 님」	fix	lookup
 constraint:cued-name	「山本琴音さんに松田ひかるさん。それと山田若菜さんと小川優子さんですよね？」	「야마모토 코토네 씨에게 마츠다 히카루 씨. 그것과 야마다 와카나 씨와 오가와 유우코 씨군요?」	fix	lookup
 constraint:cued-name	「さより、学校はもう慣れた？」	「사요리, 학교는 벌써 익숙해졌어?」	fix	lookup
-constraint:cued-name	ん？しおん、行けます、よ？	응? 시온, 갈 수 있어요?	fix	lookup
+constraint:cued-name	ん？しおん、行けます、よ？	응? 시온, 갈 수 있는데요?	fix	lookup
 constraint:cued-name	秘めたる力をつむぎ出す！！	은밀한인 힘을 뽑기 시작한다!!	keep	lookup
 constraint:cued-name	糸をつむぎ、布を織る。	실을 뽑고, 천을 짠다.	keep	lookup
 constraint:cued-name	「じゃあ……いくよ、美穂……」	「그럼……가, 미호……」	keep	lookup

@@ -4,7 +4,7 @@ normalize:contracted-teiru	鍵も開いてるんだし。	열쇠도 열려 있�
 normalize:contracted-teiru	もういいわよ。あんたがどう受け取ろうと、姫野は感謝してるんだし。お礼ぐらい素直に聞いたら？	이제 돼. 네가 어떻게 받든, 히메노는 감사하고 있으니까. 감사 인사 정도 솔직하게 들으면?	fix	normalize
 normalize:contracted-teiru	な、ならないよ。だから断ってるんだし	아, 안 돼. 그러니까 거절하고 있으니까	fix	normalize
 normalize:contracted-teiru	「もう寝てるんだし、そっと離せば起こさないって」	「이미 자고 있으니까, 살며시 떼어 놓으면 깨우지 않는다고」	fix	normalize
-normalize:contracted-teiru	「ただ、ライブのためにこんだけ頑張ってるんだし、何かあってもいいんじゃないかと思ってさ」	「다만, 라이브를 위해만 힘내고 있으니까, 뭔가 있어도 괜찮지 않을까 생각해」	fix	normalize
+normalize:contracted-teiru	「ただ、ライブのためにこんだけ頑張ってるんだし、何かあってもいいんじゃないかと思ってさ」	「다만, 라이브를 위해 이만큼 힘내고 있으니까, 뭔가 있어도 괜찮지 않을까 생각해」	fix	normalize
 normalize:contracted-teiru	せっかくこんな格好してるんだし まとめて今日やっちゃいましょう	모처럼 이런 차림을 하고 있으니까 정리해 오늘 해 치웁시다	fix	normalize
 normalize:contracted-teiru	たまたま戸境も壊れてるんだし、利用しない手はないわ」	우연히 호경도 망가져 있으니까, 이용하지 않는 손은 없어」	fix	normalize
 normalize:contracted-teiru	もう結婚してるんだし	벌써 결혼했으니까	fix	normalize
@@ -94,3 +94,8 @@ dict:w:34535	行かないでくれて、嬉しかった	가지 않아 줘서, �
 dict:w:34535	泣かないでくれ	울지 말아 줘	keep	local
 cx:late-present:10	「ダメ、ここからじゃ間に合わないっ！	!rule:cx:late-present:10	keep	rewrites
 cx:late-present:10	「もう間に合わない。急いで」	has:이제 늦는다.	fix	rewrites
+dict:jisjk:92837	黙ってると思った。	입을 다물고 있다고 생각했다.	fix	local
+dict:jisjk:92837	黙ってるなら帰れ。	입을 다물고 있다면 돌아가라.	fix	local
+dict:jisjk:92837	黙ってるから怒られた。	has:입을 다물고 있	fix	local
+dict:jisjk:92837	黙って出ていった。	lacks:다물고 있	keep	local
+dict:jisjk:92837	黙ってたって言った。	has:입을 다물고 있었다고	keep	local

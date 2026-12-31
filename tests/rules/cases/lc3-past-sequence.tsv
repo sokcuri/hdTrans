@@ -25,7 +25,7 @@ rewrite:past-sequence	役所を出ると執事の瀬川が立っていた。	has
 rewrite:past-sequence	イリスを救うと決めた。	has:구한다고	keep	rewrites
 rewrite:past-sequence	この景色は見覚えがあると気が付いた智深は、辺りを見回した。	has:익는다고	fix	rewrites
 rewrite:past-sequence	さらなる快感を求めていると自覚していた。	has:있다고	fix	rewrites
-rewrite:past-sequence	なんとなく触れるとこちらがダメージを喰らいそうであった。	has:접하면	keep	rewrites
+rewrite:past-sequence	なんとなく触れるとこちらがダメージを喰らいそうであった。	has:닿으면	keep	rewrites
 rewrite:past-sequence	加えると三千の大所帯だった。	has:더하면	keep	rewrites
 rewrite:past-sequence	ボタンを押すと壊れてしまいそうだった。	has:누르면	keep	rewrites
 rewrite:past-sequence	離れすぎると信号が拾えないという欠点があった。	has:떨어지면	keep	rewrites

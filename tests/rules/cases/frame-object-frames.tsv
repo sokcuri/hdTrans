@@ -1,0 +1,104 @@
+# 규칙: GRM-8277, GRM-8278, GRM-8290, GRM-8291
+rule	input	expected	kind	layer
+cx:ni-kawatte:10	社長に代わって挨拶した。	has:사장을	fix	rewrites
+cx:ni-kawatte:10	母に代わり、姉が答えた。	has:어머니를	fix	rewrites
+cx:ni-kawatte:10	紙に代わる素材だ。	has:종이를	fix	rewrites
+cx:ni-sawaru:10	気に触ることを言った。	has:비위를 건드리는	fix	rewrites
+cx:ni-sawaru:20	そのボタンに触るな。	has:버튼을	fix	rewrites
+cx:ni-sawaru:20	素手で箱に触りました。	has:상자를	fix	rewrites
+cx:ni-sawaru:22	子供に触るな。	has:아이를	fix	rewrites
+cx:ga-wakaranai:10	行方がわからなくなっています。	has:행방을	fix	rewrites
+cx:ga-wakaranai:10	意味がわからんね。	has:의미를	fix	rewrites
+cx:ga-wakaranai:10	価値が分かんないんだよ。	has:가치를	fix	rewrites
+cx:ga-wakaranai:20	自分の気持ちがわからなくなってくる。	has:마음을	fix	rewrites
+cx:wo-hajime:10	家族をはじめとした皆さん。	has:비롯한	fix	rewrites
+cx:wo-hajime:20	社長をはじめ、多くの人が来た。	has:비롯해,	fix	rewrites
+cx:wo-hajime:20	映画をはじめ様々な作品がある。	has:비롯해	fix	rewrites
+cx:ni-kawatte:10	待ち合わせ場所に代わりに現れたのは彼だった。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-kawatte:10	その日に代わりに出席した。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-kawatte:10	会場に代わりに弟が来た。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-kawatte:10	彼の家に代わりに行った。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-kawatte:10	困った時に代わりにやってくれる。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-kawatte:10	母に代わってください。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-kawatte:10	息子に代わってもいいですか。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-kawatte:10	電話を母に代わります。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-kawatte:10	雨が雪に変わった。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-kawatte:10	信号が赤に変わる。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-kawatte:10	この席に代わって。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-kawatte:10	日が変わりました。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-kawatte:10	お変わりありませんか。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-kawatte:10	彼が私の代わりに行く。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-kawatte:10	その代わりに払う。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-kawatte:10	電話を代わります。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-kawatte:10	母の代わりに作る。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-kawatte:10	昔に変わらず元気だ。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-kawatte:10	趣味に変わった。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-kawatte:10	風向きが南に変わって寒い。	!rule:cx:ni-kawatte:10	keep	rewrites
+cx:ni-sawaru:22	彼に触ってほしい。	!rule:cx:ni-sawaru:22	keep	rewrites
+cx:ni-sawaru:22	子供に触ってほしくない。	!rule:cx:ni-sawaru:22	keep	rewrites
+cx:ni-sawaru:20	体に触るから寝なさい。	!rule:cx:ni-sawaru:20	keep	rewrites
+cx:ni-sawaru:22	子供に触ってもらいたい。	!rule:cx:ni-sawaru:22	keep	rewrites
+cx:ni-sawaru:10	法に触れる。	!rule:cx:ni-sawaru:10	keep	rewrites
+cx:ni-sawaru:20	手が触れた。	!rule:cx:ni-sawaru:20	keep	rewrites
+cx:ni-sawaru:22	怒りに触れた。	!rule:cx:ni-sawaru:22	keep	rewrites
+cx:ni-sawaru:10	体に触られた。	!rule:cx:ni-sawaru:10	keep	rewrites
+cx:ni-sawaru:20	空気に触れると固まる。	!rule:cx:ni-sawaru:20	keep	rewrites
+cx:ni-sawaru:22	彼の体に触らせる。	!rule:cx:ni-sawaru:22	keep	rewrites
+cx:ni-sawaru:10	外の世界に触れる。	!rule:cx:ni-sawaru:10	keep	rewrites
+cx:ni-sawaru:20	癇に障る。	!rule:cx:ni-sawaru:20	keep	rewrites
+cx:ni-sawaru:22	気に障った？	!rule:cx:ni-sawaru:22	keep	rewrites
+cx:ni-sawaru:10	肌ざわりがいい。	!rule:cx:ni-sawaru:10	keep	rewrites
+cx:ni-sawaru:20	耳障りな音。	!rule:cx:ni-sawaru:20	keep	rewrites
+cx:ni-sawaru:22	心に触れる話。	!rule:cx:ni-sawaru:22	keep	rewrites
+cx:ga-wakaranai:10	私がわからないことを聞く。	!rule:cx:ga-wakaranai:10	keep	rewrites
+cx:ga-wakaranai:20	彼がわからないと言った。	!rule:cx:ga-wakaranai:20	keep	rewrites
+cx:ga-wakaranai:10	大人がわからない言葉。	!rule:cx:ga-wakaranai:10	keep	rewrites
+cx:ga-wakaranai:20	田中さんがわからなかった。	!rule:cx:ga-wakaranai:20	keep	rewrites
+cx:ga-wakaranai:10	子供がわからない話。	!rule:cx:ga-wakaranai:10	keep	rewrites
+cx:ga-wakaranai:20	誰もがわからない。	!rule:cx:ga-wakaranai:20	keep	rewrites
+cx:ga-wakaranai:10	先生がわからない問題。	!rule:cx:ga-wakaranai:10	keep	rewrites
+cx:ga-wakaranai:20	君がわからないなら聞け。	!rule:cx:ga-wakaranai:20	keep	rewrites
+cx:ga-wakaranai:10	俺が分からないとでも？	!rule:cx:ga-wakaranai:10	keep	rewrites
+cx:ga-wakaranai:20	親がわからないうちに。	!rule:cx:ga-wakaranai:20	keep	rewrites
+cx:ga-wakaranai:10	みんながわからない。	!rule:cx:ga-wakaranai:10	keep	rewrites
+cx:ga-wakaranai:20	お前がわからないんだよ。	!rule:cx:ga-wakaranai:20	keep	rewrites
+cx:wo-hajime:20	ダンスをはじめ、痩せた。	!rule:cx:wo-hajime:20	keep	rewrites
+cx:wo-hajime:20	ピアノをはじめ、上達した。	!rule:cx:wo-hajime:20	keep	rewrites
+cx:wo-hajime:20	絵をはじめ、楽しくなった。	!rule:cx:wo-hajime:20	keep	rewrites
+cx:wo-hajime:20	店をはじめ、成功した。	!rule:cx:wo-hajime:20	keep	rewrites
+cx:wo-hajime:20	ブログをはじめ、人気が出た。	!rule:cx:wo-hajime:20	keep	rewrites
+cx:wo-hajime:20	カフェをはじめ、今では五店舗ある。	!rule:cx:wo-hajime:20	keep	rewrites
+cx:wo-hajime:20	ヨガをはじめ、よく眠れる。	!rule:cx:wo-hajime:20	keep	rewrites
+cx:wo-hajime:20	さあ、パーティーをはじめ。	!rule:cx:wo-hajime:20	keep	rewrites
+cx:wo-hajime:20	さあ、宴をはじめ。	!rule:cx:wo-hajime:20	keep	rewrites
+cx:wo-hajime:20	会社をはじめ、成功した。	!rule:cx:wo-hajime:20	keep	rewrites
+cx:wo-hajime:20	ピアノをはじめ、全く上達しない。	!rule:cx:wo-hajime:20	keep	rewrites
+cx:wo-hajime:10	仕事をはじめ、すぐやめた。	!rule:cx:wo-hajime:10	keep	rewrites
+cx:wo-hajime:20	勉強をはじめ、三年になる。	!rule:cx:wo-hajime:20	keep	rewrites
+cx:wo-hajime:10	話をはじめた。	!rule:cx:wo-hajime:10	keep	rewrites
+cx:wo-hajime:20	それをはじめて見た。	!rule:cx:wo-hajime:20	keep	rewrites
+cx:wo-hajime:10	彼をはじめて見た。	!rule:cx:wo-hajime:10	keep	rewrites
+cx:wo-hajime:20	店をはじめたい。	!rule:cx:wo-hajime:20	keep	rewrites
+cx:wo-hajime:10	ピアノをはじめた。	!rule:cx:wo-hajime:10	keep	rewrites
+cx:wo-hajime:20	旅をはじめよう。	!rule:cx:wo-hajime:20	keep	rewrites
+cx:wo-hajime:10	準備をはじめ、昼に終えた。	!rule:cx:wo-hajime:10	keep	rewrites
+cx:wo-hajime:20	生活をはじめ、慣れた。	!rule:cx:wo-hajime:20	keep	rewrites
+cx:wo-hajime:10	仕事をはじめる。	!rule:cx:wo-hajime:10	keep	rewrites
+cx:wo-hajime:20	作業をはじめ、終わらせた。	!rule:cx:wo-hajime:20	keep	rewrites
+cx:ni-sawaru:20	夜に触ると冷たい。	has:밤에 만지면	keep	rewrites
+cx:ni-sawaru:20	朝に触った。	has:아침에 만졌다	keep	rewrites
+cx:ni-sawaru:20	その日に触った。	has:그날에 만졌다	keep	rewrites
+cx:ni-sawaru:20	前日に触った。	has:전날에 만졌다	keep	rewrites
+cx:ni-sawaru:20	週末に触らないで。	has:주말에 만지지	keep	rewrites
+cx:ni-sawaru:20	授業中に触った。	has:수업 중에 만졌다	keep	rewrites
+cx:ni-sawaru:20	途中に触った人は誰だ。	has:도중에 만진	keep	rewrites
+cx:ni-sawaru:20	寝てる間に触った。	has:동안 만졌다	keep	rewrites
+cx:ni-sawaru:20	いない隙に触った。	has:틈에 만졌다	keep	rewrites
+cx:ni-sawaru:20	棚の上に触るものがない。	has:위에 만지는	keep	rewrites
+cx:ni-kawatte:10	夜中に代わって見張った。	has:한밤중에 대신해	keep	rewrites
+cx:ni-kawatte:10	週末に代わって働いた。	has:주말에 대신해	keep	rewrites
+cx:ni-kawatte:10	途中に代わる人がいない。	has:도중에 대신하는	keep	rewrites
+cx:ni-kawatte:10	夜に代わって寝た。	has:밤에 대신해	keep	rewrites
+cx:ni-sawaru:20	ガラスに触るな。	has:유리를	fix	rewrites
+cx:ni-sawaru:20	髪に触った。	has:머리카락을	fix	rewrites
+cx:ni-sawaru:20	ここに触ると危ない。	has:여기를	fix	rewrites

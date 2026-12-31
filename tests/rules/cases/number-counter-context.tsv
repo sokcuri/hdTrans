@@ -2,7 +2,7 @@
 rule	input	expected	kind	layer
 sense:時	この後１１時３０分からのｄａｙｓでも	이 후 11시 30분부터의 days라도	fix	senses
 sense:時	だってあの８時	그치만 그 8시	fix	senses
-sense:時	そんな１６時過ぎ。	그런 16시 지나고.	fix	senses
+sense:時	そんな１６時過ぎ。	그런 16시 지난 시각.	fix	senses
 sense:時	「この７時４７分の新快速敦賀行き。」	「이 7시 47분의 신쾌속 츠루가행.」	fix	senses
 sense:時	その時は私の学友だったはずだ！！	그 때는 내 학우였을 것이다!!	keep	senses
 sense:時	夜７時に	밤 7시에	keep	senses
@@ -14,7 +14,7 @@ dict:jisjk:275022	春休みも残りあと２日。	봄방학도 남은 앞으�
 constraint:karada-counter	３体の中で老人の『副館長』	3체 중에서 노인의 『부관장』	fix	lookup
 constraint:karada-counter	１０体の中から	10체 중에서	fix	lookup
 constraint:karada-counter	7体の中鬼	7마리의 중귀	fix	lookup
-constraint:karada-counter	カッと体の中が熱を発した。	딱 몸속이 열을 발했다.	keep	lookup
+constraint:karada-counter	カッと体の中が熱を発した。	딱 몸속이 열을 냈다.	keep	lookup
 dict:lex:ittai-counter	「待って、今度は一体だけだ」	「기다려, 이번에는 한 체 뿐이다」	fix	local
 dict:lex:ittai-counter	「一体だけですよぅ！	「한 체 뿐이에요!	fix	local
 dict:lex:ittai-counter	一体ずつとどめを刺す。	한 마리씩 결정타를 날린다.	fix	local

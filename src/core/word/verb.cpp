@@ -8,6 +8,7 @@
 #include "core/text/utf8.h"
 #include "core/tokenizer/token.h"
 #include "core/word/conjugation.h"
+#include "core/word/constraint_rules.h"
 #include "core/word/strings.h"
 #include "core/word/worker.h"
 
@@ -1145,12 +1146,13 @@ bool Item::AcceptVerbContinuation(Record* following) {
                 if ((Has(e.gattr, "Sh") && Classify(afterGroup) != 0) ||
                     (Byte(At(e.code, 1)) != base.kind + '0' && !potentialForm) ||
                     !w->EndingApplies(e, afterGroup, tokenIndex) ||
-                    w->CutsWord(tail.substr(0, tail.size() - endingText.size()), endingText.substr(0, std::min<std::size_t>(static_cast<std::size_t>(g->length), endingText.size())), afterGroup)) {
+                    w->CutsWord(tail.substr(0, tail.size() - endingText.size()), endingText.substr(0, std::min<std::size_t>(static_cast<std::size_t>(g->length), endingText.size())), afterGroup, start, OneKana(surface))) {
                     base.enabled[index] = false;
                     continue;
                 }
                 base.group = g;
-                if (g->length <= 0 || w->MatchDictionary(afterGroup, g->surface, '5', '4') || takesLonger(g->surface, afterGroup)) {
+                if (g->length <= 0 || w->MatchDictionary(afterGroup, g->surface, '5', '4') || takesLonger(g->surface, afterGroup) ||
+                    (w->settings.text && BeforeFunctionWord(afterGroup))) {
                     accepted = true;
                 }
                 else keepScanning = false;
@@ -1329,6 +1331,11 @@ bool Item::AcceptVerbContinuation(Record* following) {
         return false;
     }
     if (ending == nullptr) {
+        if (!w->settings.lineBreaks.empty() && start >= 0 &&
+            w->QuotationStem(static_cast<std::size_t>(start), static_cast<std::size_t>(start + sourceLength))) {
+            base.group = nullptr;
+            return false;
+        }
         if (following != nullptr && base.patternKind == 7 && base.kind == 8) {
             if (Has(GAttr(0), "Ke") && !(!two.Empty() && Classify(two) != 0)) return false;
             for (const Record* r = following; r != nullptr; r = r->child) {

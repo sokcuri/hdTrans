@@ -1,4 +1,4 @@
-# 규칙: MNG-4, GRM-9, GRM-3401, GRM-8112, GRM-10
+# 규칙: MNG-4, GRM-3, GRM-9, GRM-3401, GRM-8112, GRM-10, LEX-8401, GRM-8292, GRM-8474
 rule	input	expected	kind	layer
 verb:synthetic-causative-potential	私は先生に練習を続けさせられた。	has:선생님 때문에 억지로	keep	analysis
 verb:synthetic-causative-potential	先生に書かされる。	has:선생님 때문에 억지로	keep	analysis
@@ -87,3 +87,58 @@ voice:ability-scope	ここなら誰にも見られる心配はない	lacks:볼 �
 cx:receive-potential:10	褒めてもらえたことは一度もない	has:칭찬해 주었던	fix	rewrites
 cx:receive-potential:10	助けてもらえたことは事実だ	lacks:줄 수	fix	rewrites
 cx:receive-potential:12	手伝ってもらえることは、もうありません	has:받을 수 있는	keep	rewrites
+cx:te-request:3	「ありがとう、残ってくれて」	has:줘서	fix	rewrites
+cx:te-request:3	「それ、貸してくれ」	has:빌려 줘	keep	rewrites
+cx:te-request:9	「安心して」	has:안심해	keep	rewrites
+cx:te-request:20	「友達になって」	lacks:돼서	keep	rewrites
+cx:te-request:20	「二人が行って」	lacks:서	keep	rewrites
+cx:te-request:9	「もっと興奮して」	lacks:서	keep	rewrites
+cx:te-request:20	「お願い、火がついて」	lacks:서」	keep	rewrites
+cx:te-request:20	「頼む、時間があって」	lacks:서」	keep	rewrites
+cx:te-request:20	「お願い、手が届いて」	lacks:서」	keep	rewrites
+cx:te-request:20	「神様、火がついて」	lacks:서」	keep	rewrites
+cx:te-request:20	「早く火がついて」	lacks:서」	keep	rewrites
+cx:te-request:20	「そっちが折れて」	lacks:서」	keep	rewrites
+cx:te-request:20	「両方が折れて」	lacks:서」	keep	rewrites
+cx:te-request:20	「そちらが遅れて」	lacks:서」	keep	rewrites
+cx:te-request:20	「一刻も早く傷が治って」	lacks:서」	keep	rewrites
+cx:te-request:20	「一刻も早く雨が降って」	lacks:서」	keep	rewrites
+cx:te-request:20	「一日も早く傷が治って」	lacks:서」	keep	rewrites
+cx:te-request:20	「なるべく早く傷が治って」	lacks:서」	keep	rewrites
+cx:te-request:20	「今すぐ雨が降って」	lacks:서」	keep	rewrites
+cx:te-request:20	「今度こそ夢が叶って」	lacks:서」	keep	rewrites
+cx:te-request:20	「絶対に夢が叶って」	lacks:서」	keep	rewrites
+cx:te-request:20	「次こそ手が届いて」	lacks:서」	keep	rewrites
+cx:te-request:20	「必ず声が届いて」	lacks:서」	keep	rewrites
+cx:te-request:20	「いつか夢が叶って」	lacks:서」	keep	rewrites
+cx:te-request:20	「なんとか手が届いて」	lacks:서」	keep	rewrites
+cx:te-request:20	「どうしても手が届いて」	lacks:서」	keep	rewrites
+cx:te-request:20	「一度でいいから夢が叶って」	lacks:서」	keep	rewrites
+cx:te-request:20	「お祈りします。夢が叶って」	lacks:서」	keep	rewrites
+cx:te-request:20	「頑張れ、手が届いて」	lacks:서」	keep	rewrites
+cx:te-request:20	「動け、火がついて」	lacks:서」	keep	rewrites
+cx:te-request:1	「ボタンを押していただいて、番号を入力してください」	lacks:주셔서	keep	rewrites
+cx:te-request:1	ここに名前を書いていただいて。	lacks:주셔서	keep	rewrites
+cx:te-request:1	まず靴を脱いでいただいて。	lacks:주셔서	keep	rewrites
+cx:te-request:1	「すみません、ここに名前を書いていただいて」	lacks:주셔서	keep	rewrites
+cx:te-request:9	「悪いけど、待たせて」	has:기다리게 해」	keep	rewrites
+names:parts	鬼人「殺す」	has:귀인 「	keep	names
+names:parts	【鬼人】「殺す」	has:【귀인】	keep	names
+cx:yo-promise:10	手伝うよ	has:도울게	fix	rewrites
+cx:yo-promise:10	「じゃあ、手伝うよ！」	lacks:도와	fix	rewrites
+cx:yo-promise:10	手伝ってよ	lacks:도울게	keep	rewrites
+cx:favour-recipient:40	皆さんに配らせていただいています。	has:여러분에게	fix	rewrites
+cx:favour-recipient:40	先生に書かせていただいています。	has:선생님에게	fix	rewrites
+cx:favour-recipient:40	皆さんに配っていただいています。	has:여러분이	keep	rewrites
+segmentation:final-predicate	東京から参りました 田中です。	has:온 타나카	fix	segment
+dict:jisjk:265376	この曲から教えていただいて	lacks:곡이	fix	local
+dict:jisjk:265376	基礎から教えていただいて、助かりました。	lacks:기초가	fix	local
+dict:jisjk:265376	雷獣から助けてもらいました。	lacks:뇌수가	fix	local
+dict:jisjk:265376	先生から教えていただいて、助かりました。	has:선생님이	keep	local
+dict:jisjk:265376	技をプロから教えてもらうお話です。	has:프로가	keep	local
+cx:yo-promise:10	「初めて聞くよ」	lacks:들을게	fix	rewrites
+cx:yo-promise:20	「放っておく」が正解だ。	lacks:둘게	fix	rewrites
+cx:yo-promise:10	故障が多いって聞くよ。	lacks:들을게	fix	rewrites
+cx:yo-promise:10	それ 先輩見るよ。	lacks:볼게	fix	rewrites
+cx:yo-promise:10	こちらでみんな使うよ。	lacks:쓸게	fix	rewrites
+cx:yo-promise:10	彼が塗り直すよ。	lacks:바를게	fix	rewrites

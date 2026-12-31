@@ -1,0 +1,45 @@
+# 규칙: REG-16
+rule	input	expected	kind	layer
+cx:gives-now:10	手伝ってくれてるんですか？	도와 주고 있습니까?	fix	rewrites
+cx:gives-now:10	手伝ってくれてるのですか？	도와 주고 있습니까?	fix	rewrites
+cx:gives-now:10	「手伝ってもらってるんですか？」	「도움을 받고 있어요?」	fix	rewrites
+cx:gives-now:10	「手伝ってあげてるんですか？」	「도와 주고 있어요?」	fix	rewrites
+cx:gives-now:10	「弟に本を読んでやってるんですか？」	has:읽어 주고 있어요?	fix	rewrites
+cx:gives-now:10	「先生が教えてくださってるんですか？」	has:가르쳐 주고 계십니까?	fix	rewrites
+cx:gives-now:10	「友達に本を貸してますか？」	has:빌려 주고 있어요?	fix	rewrites
+cx:gives-now:10	「聞いてくれてますか？」	「들어 주고 있어요?」	fix	rewrites
+cx:gives-now:10	「手伝ってくれてんですか？」	「도와 주고 있어요?」	fix	rewrites
+cx:gives-now:10	「お弁当を作ってくれているんですか？」	「도시락을 만들어 주고 있어요?」	fix	rewrites
+cx:gives-now:10	「お弁当を作ってくれていますか？」	「도시락을 만들어 주고 있어요?」	fix	rewrites
+cx:gives-now:10	「お弁当を作ってくれますか？」	!rule:cx:gives-now:10	keep	rewrites
+cx:gives-now:10	「手伝ってくれているんですか？」	「도와 주고 있어요?」	keep	rewrites
+cx:gives-now:10	「手伝ってくれるんですか？」	「도와 주는 거예요?」	keep	rewrites
+cx:gives-now:10	「何を食べてるんですか？」	!rule:cx:gives-now:10	keep	rewrites
+cx:gives-now:10	「何をやってるんですか？」	!rule:cx:gives-now:10	keep	rewrites
+cx:gives-now:10	「お金をもらってるんですか？」	!rule:cx:gives-now:10	keep	rewrites
+cx:gives-now:20	弟に本を読んであげてるのです。	남동생에게 책을 읽어 주고 있습니다.	fix	rewrites
+cx:gives-now:20	「みんなが手伝ってくれてるのです」	has:도와 주고 있어요	fix	rewrites
+cx:gives-now:20	「みんなが手伝ってくれるのです」	!rule:cx:gives-now:20	keep	rewrites
+cx:gives-now:20	「みんなが待ってるのです」	!rule:cx:gives-now:20	keep	rewrites
+cx:gives-now:30	「誰か手伝ってくれてませんか？」	has:도와 주고 있지 않아요?	fix	rewrites
+cx:gives-now:30	「誰か手伝ってくれませんか？」	!rule:cx:gives-now:30	keep	rewrites
+cx:gives-now:30	「誰か待ってませんか？」	!rule:cx:gives-now:30	keep	rewrites
+cx:gives-now:40	「手伝ってくれてるのも知ってる」	「도와 주고 있는 것도 알고 있어」	fix	rewrites
+cx:gives-now:40	「手伝ってくれてるのに気づいた」	「도와 주고 있는 걸 눈치챘어」	fix	rewrites
+cx:gives-now:40	「手伝ってくれてるのに、どうして」	「도와 주고 있는데, 왜」	keep	rewrites
+cx:gives-now:40	「手伝ってくれてるの、私は知ってる」	!rule:cx:gives-now:40	keep	rewrites
+cx:gives-now:45	「大事に思ってくれてるの、わかってる」	has:주고 있는 거,	fix	rewrites
+cx:gives-now:45	「手伝ってくれてるの、みんな嬉しいよ」	「도와 주고 있는 거, 모두 기뻐」	fix	rewrites
+cx:gives-now:45	「手伝ってくれてるの、嬉しい」	「도와 줘서, 기뻐」	keep	rewrites
+cx:gives-now:45	「手伝ってくれてるの、お兄ちゃん？」	「도와 주고 있어, 오빠?」	fix	rewrites
+cx:gives-now:50	「お弁当を作ってあげてるのよ」	has:만들어 주고 있어	fix	rewrites
+cx:gives-now:50	「お弁当を作ってくれているのよ」	「도시락을 만들어 주고 있어」	fix	rewrites
+cx:gives-now:50	「お弁当を作ってくれていたもの」	!rule:cx:gives-now:50	keep	rewrites
+cx:gives-now:50	「手伝ってくれてるわね」	「도와 주고 있어」	fix	rewrites
+cx:gives-now:50	「先生が教えてくださってるの？」	has:가르쳐 주고 계셔?	fix	rewrites
+cx:gives-now:50	「手伝ってくれてるわね、あの子」	「도와 주고 있어, 그 아이」	fix	rewrites
+cx:gives-now:50	「手伝ってくれてるわね、ありがとう」	「도와 줘서, 고마워」	keep	rewrites
+cx:gives-now:50	「手伝ってくれてるの……ありがとう」	「도와 줘서……고마워」	keep	rewrites
+cx:gives-now:50	「手伝ってくれてるの、本当に嬉しい」	「도와 줘서, 정말 기뻐」	keep	rewrites
+cx:gives-now:50	「手伝ってくれるの？」	!rule:cx:gives-now:50	keep	rewrites
+cx:gives-now:50	「待ってるの？」	!rule:cx:gives-now:50	keep	rewrites

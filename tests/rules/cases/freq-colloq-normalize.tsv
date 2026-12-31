@@ -1,6 +1,6 @@
 # 규칙: LEX-7300
 rule	input	expected	kind	layer
-normalize:toku-kana-stem	ま、ありがたくいただいとくよ。	has:받아 둬	fix	normalize
+normalize:toku-kana-stem	ま、ありがたくいただいとくよ。	has:받아 둘게	fix	normalize
 normalize:toku-kana-stem	いただいといた。	has:받아 두었다	fix	normalize
 normalize:toku-kana-stem	いただいときます。	has:받아 둡니다	fix	normalize
 normalize:toku-kana-stem	なめときゃ治るだろ	has:두면 낫지	fix	normalize
@@ -84,8 +84,8 @@ normalize:toku-kana-stem	俺のペニスをしっかりとくわえ込む。	lac
 normalize:toku-kana-stem	「今日はよしとくよ」	lacks:둬	keep	normalize
 normalize:toku-kana-stem	「伝言あれば、預かっとくわよ」	has:맡아 둘 거야	fix	normalize
 normalize:toku-kana-stem	「じゃあ、ドアに鍵かけとこう」	has:잠가 두자	fix	normalize
-normalize:toku-kana-stem	「わかった、気をつけとく」	has:조심해 둬	fix	normalize
-normalize:toku-kana-stem	「ああ、声かけとくよ」	has:말을 걸어 둬	fix	normalize
+normalize:toku-kana-stem	「わかった、気をつけとく」	has:조심해 둘게	fix	normalize
+normalize:toku-kana-stem	「ああ、声かけとくよ」	has:말을 걸어 둘게	fix	normalize
 normalize:toku-kana-stem	まあもらっとくけど……	has:받아 두	fix	normalize
 normalize:chai-mashite	私の部屋の給湯器が壊れちゃいまして。	has:고장나버려서	fix	normalize
 normalize:chai-mashite	お化粧直しに時間をかけちゃいまして！	has:들여버려서	fix	normalize

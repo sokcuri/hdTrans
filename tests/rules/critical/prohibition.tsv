@@ -1,4 +1,4 @@
-# 규칙: MNG-3, GRM-8, MNG-15, MNG-17, GRM-52, GRM-53, GRM-35, GRM-61, MNG-6, GRM-8100
+# 규칙: MNG-3, GRM-8, MNG-15, MNG-17, GRM-52, GRM-53, GRM-35, GRM-61, MNG-6, GRM-8100, LAY-74, GRM-8331, SPC-12, GRM-8470
 rule	input	expected	kind	layer
 cx:omou-na:10	お前ごときが私に勝てると思うな	has:생각하지 마	fix	rewrites
 cx:omou-na:10	貴様ごときが私に勝てると思うな！	has:생각하지 마	fix	rewrites
@@ -127,3 +127,25 @@ lookup:lone-iru	無にしていいんだろうか	has:해도 될까	fix	lookup
 lookup:lone-iru	「ほら……もっと、感じていいのよ」	has:느껴도 돼	fix	lookup
 lookup:lone-iru	飲んでいいよ	has:마셔도 돼	keep	lookup
 lookup:lone-iru	入っている	has:들어가 있다	keep	lookup
+normalize:ruby-reading	笑《わら》うな！	웃지 마!	keep	normalize
+normalize:ruby-reading	<R わら>笑</R>うな！	웃지 마!	fix	normalize
+normalize:ruby-reading	もう{rb}止{/rb}{rt}や{/rt}めてくれ。	has:그만	fix	normalize
+cx:potential-na-quote:10	これなら行けるなと思った	lacks:말라	fix	rewrites
+cx:potential-na-quote:12	生活しているなということ	lacks:말라	fix	rewrites
+cx:potential-na-quote:12	騙されるなってことよ	has:속지 말라	keep	rewrites
+cx:potential-na-quote:12	ここにいるなって言われた。	has:있지 말라	keep	rewrites
+cx:potential-na-quote:12	そばにいるなと言われた。	has:있지 말라	keep	rewrites
+cx:potential-na-quote:10	寝ているなと命じられた。	has:있지 말라	fix	rewrites
+cx:potential-na-quote:12	平気でいるなと言われた。	has:있지 말라	keep	rewrites
+cx:potential-na-quote:12	親を困らせるなと言われた。	has:하지 말라	keep	rewrites
+cx:potential-na-quote:22	問題を解くなと言われた。	has:풀지 말라	keep	rewrites
+cx:potential-na-quote:12	客を入れるなと言われた。	has:들이지 말라	keep	rewrites
+normalize:quoted-particle-tte	捨てるなって言う。	has:버리지 말라	keep	normalize
+dict:w:45661	行くなってば。	has:가지 말라	fix	words
+cx:tte-final:145	気にするなってば。	has:말라니까	fix	rewrites
+cx:potential-na-quote:12	疲れているなと言われた。	lacks:말라	fix	rewrites
+cx:potential-na-quote:12	行けるなって言われた。	lacks:말라	fix	rewrites
+cx:potential-na-quote:12	またここにいるなと言われた。	lacks:말라	fix	rewrites
+cx:potential-na-quote:12	まだ寝ているなと言われた。	lacks:말라	fix	rewrites
+cx:potential-na-quote:12	見ることが出来るなと言われた。	lacks:말라	keep	rewrites
+cx:put-in:10	誰も入れるなって言われた。	has:넣지 말라	fix	rewrites

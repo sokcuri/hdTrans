@@ -21,7 +21,9 @@ const dict::Snapshot* Dictionary() {
          "時雨\t늦가을 비\tN110\tUMe\t\tGN\t8\n"
          "ランチ\t런치\tN110\tVFd\t\tGN\t9\n"
          "タイム\t타임\tN110\tUMe\t\tGN\t10\n"
-         "武士\t무사\tN110\tUAqVHn\t\tGN\t11\n"},
+         "武士\t무사\tN110\tUAqVHn\t\tGN\t11\n"
+         "まつ\t소나무\tN110\tVPl\t\tGN\t20\n"
+         "リヨン\t리옹\tN110\tVPl\t\tGN\t22\n"},
         {0, "names.tsv",
          "#! layer=names\n"
          "key\tko\tpos\tsem\tgram\tdict\tid\n"
@@ -34,7 +36,13 @@ const dict::Snapshot* Dictionary() {
          "鎌倉\t카마쿠라\tN130\tQPNVHn\tWa\tGN\t13\n"
          "学園長\t학원장\tN130\tQPNVHn\tWb\tGN\t14\n"
          "ゆき\t유키\tN130\tQPNVHn\tWb\tGN\t15\n"
-         "マチルダ\t마틸다\tN130\tQPNVHn\tWb\tGN\t16\n"},
+         "マチルダ\t마틸다\tN130\tQPNVHn\tWb\tGN\t16\n"
+         "ハオリ\t하오리\tN130\tQPNVHn\tWb\tGN\t17\n"
+         "マツ\t마츠\tN130\tQPNVHn\tWb\tGN\t21\n"
+         "くぼ\t쿠보\tN130\tQPNVHn\tWb\tGN\t23\n"
+         "リヨン\t리옹\tN130\tQCTVPl\t\tGN\t24\n"
+         "三浜\t미하마\tN130\tQPNVHn\tWa\tGN\t18\n"
+         "水野\t미즈노\tN130\tQPNVHn\tWa\tGN\t19\n"},
     });
     return loaded.snapshot.get();
 }
@@ -156,4 +164,57 @@ HD_TEST(document_proposed_names) {
                 std::string("みゆき\t미유키\tgiven\nゆき\t유키\tgiven\n"));
     HD_CHECK_EQ(propose({"マチルダ「おはよう」", "マチルダ「うん」", "マチルダさんが来た。", "マチルダーっ！"}),
                 std::string("マチルダ\t마틸다\tgiven\n"));
+}
+
+// A ruby gives a name its reading only where it may be its sound (spec LEX-8400): a brace ruby over a base no
+// dictionary has, read as a person, names it; a gloss over a katakana term, a person or a verb stem does not.
+HD_TEST(document_proposed_ruby_names) {
+    const dict::Snapshot* snap = Dictionary();
+    HD_REQUIRE(snap != nullptr);
+    const auto propose = [&](std::vector<std::string> lines) { return pipeline::ProposeNames(*snap, lines); };
+    HD_CHECK_EQ(propose({"{rb}羽織子{/rb}{rt}はおり{/rt}は笑った。", "「羽織子、待って」"}), std::string("羽織子\t하오리\tgiven\n"));
+    HD_CHECK_EQ(propose({"{rb}真津{/rb}{rt}まつ{/rt}は笑った。", "「真津、待って」"}), std::string("真津\t마츠\tgiven\n"));
+    HD_CHECK_EQ(propose({"「[なぞのおくすり,3]ヘルモナが効いた」", "ヘルモナの瓶。", "ヘルモナを飲んだ。"}), std::string());
+    HD_CHECK(propose({"「[ウチ,1]三浜で待つ」", "三浜さんが来た。", "三浜さんは笑った。"}).find("우치") == std::string::npos);
+    HD_CHECK_EQ(propose({"[かげぬ,1]影縫いの術だ。", "影縫いは強い。"}), std::string());
+    // A name's irregular reading, but no gloss (spec LEX-8400).
+    HD_CHECK_EQ(propose({"美海《まりん》は笑った。", "「美海、待って」", "美海の声だ。"}), std::string("美海\t마린\tgiven\n"));
+    HD_CHECK_EQ(propose({"聖夜《のえる》は笑った。", "「聖夜、待って」", "聖夜の声だ。"}), std::string("聖夜\t노에루\tgiven\n"));
+    HD_CHECK_EQ(propose({"相棒《バディ》は笑った。", "「相棒、待って」", "相棒の声だ。"}), std::string());
+}
+
+// Words the lines never treat as a person are not proposed (spec LEX-8402, LEX-8403).
+HD_TEST(document_proposed_phrases) {
+    const dict::Snapshot* snap = Dictionary();
+    HD_REQUIRE(snap != nullptr);
+    const auto propose = [&](std::vector<std::string> lines) { return pipeline::ProposeNames(*snap, lines); };
+    HD_CHECK_EQ(propose({"てへと笑う。", "てへと舌を出す。", "てへと頭をかく。", "てへの顔。"}), std::string());
+    HD_CHECK_EQ(propose({"みぽが笑った。", "みぽは黙っていた。", "みぽが泣いた。", "みぽは「うん」と言った。"}), std::string("みぽ\t미포\tgiven\n"));
+    HD_CHECK_EQ(propose({"ランチ・ニャンフル", "ニャンフルの箱。"}), std::string());
+    HD_CHECK(propose({"ロンディ・ニャンフル", "ニャンフルの箱。"}).find("ロンディ・ニャンフル\t") != std::string::npos);
+}
+
+// A place in the name of a person who stays is the person; the end of a longer hiragana name is no use of its own; a
+// text without names proposes none (spec LEX-8403).
+HD_TEST(document_proposed_parts) {
+    const dict::Snapshot* snap = Dictionary();
+    HD_REQUIRE(snap != nullptr);
+    const auto propose = [&](std::vector<std::string> lines) { return pipeline::ProposeNames(*snap, lines); };
+    HD_CHECK_EQ(propose({"ハオリ・リヨンが来た。", "ハオリ「うん」", "リヨンさんが来た。", "リヨンさんは笑った。", "リヨンさん、待って。", "リヨンさんの声。"}), std::string("ハオリ\t하오리\tgiven\nハオリ・リヨン\t하오리 리욘\tfull\nリヨン\t리욘\tgiven\n"));
+    HD_CHECK(("\n" + propose({"おおくぼくんが来た。", "おおくぼくんは笑った。", "おおくぼくん、待って。"})).find("\nくぼ\t") == std::string::npos);
+    HD_CHECK_EQ(propose({"夕空に虹が出ていた。", "和猫が一匹、顔を出した。", "和猫は私を見て逃げた。", "夕空が目に残っている。", "鰻屋は満席だ。"}), std::string());
+}
+
+// A name whose Korean is only guessed from its kanji comes last, under a comment (spec LEX-8404), and the list reads back.
+HD_TEST(document_proposed_guesses) {
+    const dict::Snapshot* snap = Dictionary();
+    HD_REQUIRE(snap != nullptr);
+    const std::vector<std::string> lines = {"水野美瑠香さんが来た。", "美瑠香は笑った。", "「美瑠香、待って」", "水野さんもいる。", "水野さん、こっち。"};
+    const std::string out = pipeline::ProposeNames(*snap, lines);
+    const std::size_t mark = out.find("# ");
+    HD_REQUIRE(mark != std::string::npos);
+    HD_CHECK(out.find("水野\t") < mark && out.find("美瑠香\t") > mark);
+    names::List list;
+    HD_CHECK(names::ParseList(out, list));
+    HD_CHECK(!list.names.empty());
 }

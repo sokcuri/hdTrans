@@ -2,7 +2,7 @@
 rule	input	expected	kind	layer
 lookup:lone-kanji-name	栞が机に落ちた。	책갈피가 책상에 떨어졌다.	fix	fixed
 lookup:lone-kanji-name	ガキの頃から使っている古びた栞だ。	어릴 때부터 쓰고 있는 오래된 책갈피다.	fix	fixed
-lookup:lone-kanji-name	机の上の栞に軽く触れた。	책상 위의 책갈피에 가볍게 접했다.	fix	fixed
+lookup:lone-kanji-name	机の上の栞に軽く触れた。	책상 위의 책갈피에 가볍게 닿았다.	fix	fixed
 lookup:lone-kanji-name	彼は栞を挟んで本を閉じた。	그는 책갈피를 사이에 두어 책을 덮었다.	fix	fixed
 lookup:lone-kanji-name	栞は要らない。	책갈피는 필요하지 않다.	fix	fixed
 lookup:lone-kanji-name	春の宵に月を見た。	봄의 초저녁에 달을 보았다.	fix	fixed
@@ -20,7 +20,7 @@ lookup:lone-kanji-name	海が凪いでいる。	바다가 잔잔해져 있다.	k
 lookup:lone-kanji-name	蒼い空だ。	푸른 하늘이다.	keep	fixed
 lookup:lone-kanji-name	「ここだな。寮のＡ棟」	「여기네. 기숙사의 A동」	keep	fixed
 lookup:lone-kanji-name	事務棟だよ。	사무동이야.	keep	fixed
-lookup:lone-kanji-name	路電が来た。	노전이 왔다.	keep	fixed
+lookup:lone-kanji-name	路電が来た。	노면 전차가 왔다.	keep	fixed
 lookup:lone-kanji-name	その政が乱れない。	그 정이 흐트러지지 않는다.	keep	fixed
 lookup:lone-kanji-name	「呉」である	「오」이다	keep	fixed
 lookup:lone-kanji-name	寶を見た。	보물을 보았다.	keep	fixed

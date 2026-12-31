@@ -1,0 +1,7 @@
+# 규칙: LEX-8402
+rule	input	expected	kind	layer
+names:phrase-runs	そうなると、困る。\nそうなるの。\nそうなると、終わりだ。\nそうなると、早い。\nそうなるは、嘘だ。	lacks:소우나루	fix	fixed
+names:phrase-runs	それはそういうことだ。\nいうこと。\nいうことを聞け。\nいうことは一つだ。\nいうことが違う。\nいうことに従え。	lacks:이우코토	fix	fixed
+names:phrase-runs	あんたらは誰だ。\nあんたらが悪い。\nあんたらの仲間。\nあんたらに用はない。\nあんたらを許さない。	lacks:안타라	fix	fixed
+names:phrase-runs	だがそれは違う。\nだがそれが答えだ。\nだがそれを見た。\nだがそれは昔だ。\nだがそれに触れた。	lacks:다가소레	fix	fixed
+names:phrase-runs	みぽが笑った。\nみぽは黙っていた。\nみぽの声だ。	has:미포는	keep	fixed

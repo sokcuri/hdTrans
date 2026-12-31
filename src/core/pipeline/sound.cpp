@@ -544,6 +544,7 @@ private:
         return text_.substr(offsets_[from], offsets_[to] - offsets_[from]);
     }
     bool UtteranceStart(size_t p) const;
+    bool AfterCaptionMark(size_t p) const;
     bool AfterInterjection(size_t p) const;
     bool PauseAt(size_t p) const;
     size_t LaughterEnd(size_t p) const;
@@ -668,6 +669,19 @@ bool SoundText::UtteranceStart(size_t p) const {
     if (p == 0 || p == stutterEnd_) return true;
     if (AfterInterjection(p)) return true;
     return In(rs_[p - 1], U"\n「『（(。！？!?♪♡♥❤ 　―");
+}
+
+// Whether speech opens at character p after a mark of a caption: an opening mark (≫おーっと), two ＞ (＞＞おーっと), or a label in
+// brackets that opens its line ((父)おーっと; not 彼氏（仮）っていうか, whose bracket belongs to the word before it).
+bool SoundText::AfterCaptionMark(size_t p) const {
+    if (p == 0) return false;
+    const std::u32string_view rs = rs_;
+    if (In(rs[p - 1], U"《≫〈⚟")) return true;
+    if (In(rs[p - 1], U"＞>")) return p >= 2 && In(rs[p - 2], U"＞>");
+    if (!In(rs[p - 1], U")）")) return false;
+    const size_t line = rs.rfind(U'\n', p - 1);
+    const size_t first = rs.find_first_not_of(U" 　", line == std::u32string_view::npos ? 0 : line + 1);
+    return In(rs[first], U"(（") && rs.find_first_of(U")）", first) == p - 1;
 }
 
 size_t SoundText::FinalParticleAt(size_t i) const {
@@ -917,7 +931,8 @@ bool SoundText::MatchAt(size_t p, SoundMatch& best, bool inChain, bool afterPart
             }
             // No word starts with っ, so a key in っ (ったく, ってか) also starts a clause after a
             // comma (なんだよ、ったく…).
-            bool start = UtteranceStart(from) || (s.key.front() == U'ッ' && from > 0 && In(rs_[from - 1], U"、，,")),
+            bool start = UtteranceStart(from) || (s.open && AfterCaptionMark(from)) ||
+                         (s.key.front() == U'ッ' && from > 0 && In(rs_[from - 1], U"、，,")),
                  pause = PauseAt(end) || (In(rs_[end - 1], U"？?") && p != stutterEnd_);  // a key that asks ends in its own pause (ね？)
             // After an interjection a ね agrees (まぁ、ね、), it calls no one; only a bare ね？ asks.
             if (s.key == U"ネ" && AfterInterjection(from) && (end != p + s.key.size() || !(end < rs_.size() && In(rs_[end], U"？?")))) {
@@ -3685,6 +3700,7 @@ std::string CompleteCutOffs(std::string_view text, const LineContext& ctx, const
 }
 
 std::string RewriteContractedIku(std::string_view text, const LineContext& ctx, const dict::Snapshot& snap) {
+    constexpr int kPrefixSuruTe = 57;  // して, the て form of the する of word::PrefixForm
     constexpr std::string_view kI = "い";
     constexpr std::string_view kTe = "て", kDe = "で";  // the end of a て form
     if (!HoldsMember(text,
@@ -3730,7 +3746,11 @@ std::string RewriteContractedIku(std::string_view text, const LineContext& ctx, 
         size_t start = i;
         while (start > 0 && i - start < kLongestStem && (IsKanjiRune(rs[start - 1]) || IsHiraganaRune(rs[start - 1]))) start--;
         size_t from = start;
-        while (from + 1 < i && !TeForm(rs, from, i, ctx, snap)) from++;
+        // して of する too (勉強してく 勉強していく), but not where the dictionary holds the verb with ていく only.
+        const auto teForm = [&](size_t f) {
+            return TeForm(rs, f, i, ctx, snap) || (!compound && EncodeText(std::u32string_view(rs).substr(f, i - f)) == word::PrefixForm(kPrefixSuruTe));
+        };
+        while (from + 1 < i && !teForm(from)) from++;
         if (from + 1 >= i) continue;
         if (repeatAt > 0 && !std::string_view(s).substr(repeatAt).starts_with(std::string_view(s).substr(byte[from], formEnd - byte[from]))) {
             continue;
@@ -4157,7 +4177,7 @@ namespace {
 // The verb kinds and form branches of word::Conjugation that a contracted ん or っ stands in.
 constexpr int kIchidan = 7, kRaGodan = 8, kSuru = 9, kKuru = 11, kKuruKanji = 13;
 constexpr int kPrefixSuru = 50, kPrefixKuru = 100, kPrefixKuruKanji = 150;  // the groups of word::PrefixForm
-constexpr int kDictionaryForm = 0, kPassive = 1, kPotential = 4, kPastBranch = 6, kNegativeStem = 8, kStemForm = 10;
+constexpr int kDictionaryForm = 0, kPassive = 1, kCausative = 2, kPotential = 4, kPastBranch = 6, kTeBranch = 7, kNegativeStem = 8, kStemForm = 10;
 
 // Filters of the verbs that VerbFormIs counts, by kind and codes (none for する and くる).
 bool Godan(int kind, const dict::Codes*) { return kind >= 0 && kind <= kRaGodan && kind != kIchidan; }
@@ -4230,12 +4250,15 @@ enum class Says {
     PotentialEnd,   // the negative ない after a potential stem, ending the sentence
     PotentialPast,  // the な of the negative past なかった after a potential stem
     GodanNen,       // the negative ない after the negative stem of a godan verb, before Kansai ねん
+    RuNoda,         // the る of the dictionary form and the ん of んだ, before its だ
+    RuNo,           // the る of the dictionary form of a verb of no ability, before の
+    RuNoAbility,    // the same of any verb
 };
 
 // The kana that the ん or っ says after stem, a verb's text before it, or "" for none.
 std::string_view ContractedKana(Says says, std::string_view stem, const std::u32string& rs, size_t from,
                                 size_t i, const LineContext& ctx, const dict::Snapshot& snap) {
-    constexpr std::string_view kRu = "る", kRa = "ら", kRe = "れ", kNai = "ない";
+    constexpr std::string_view kRu = "る", kRa = "ら", kRe = "れ", kNai = "ない", kRun = "るん";
     const std::string s(stem);
     // A stem of two kana or more without kanji is too often a word of its own (もがみん, せつぶん);
     // only the て form before the contracted いられる is read there (やってらんねえ).
@@ -4243,6 +4266,18 @@ std::string_view ContractedKana(Says says, std::string_view stem, const std::u32
                                                        rs.begin() + static_cast<std::ptrdiff_t>(i), IsKanjiRune);
     if (kanaOnly) {
         if (says == Says::Nai && stem.ends_with(kRa) && from + 2 < i && TeForm(rs, from, i - 1, ctx, snap)) return kRe;
+        // The され and させ of する after its noun (入部させんの？, オーディションされんの？).
+        const bool suru = s == word::PrefixForm(kPrefixSuru + kPassive) || s == word::PrefixForm(kPrefixSuru + kCausative);
+        if (suru && from > 0 && (IsKanjiRune(rs[from - 1]) || IsKatakanaRune(rs[from - 1])) &&
+            (says == Says::RuNoda || says == Says::RuNo || says == Says::RuNoAbility)) {
+            return says == Says::RuNoda ? kRun : kRu;
+        }
+        // An ichidan verb of three kana or more (くっつけんのよ).
+        if ((says == Says::RuNoda || says == Says::RuNo || says == Says::RuNoAbility) && i - from >= 3 &&
+            RuneIn(rs[i - 1], U"えけせてねへめれげぜでべぺ") && VerbFormIs(s + std::string(kRu), kDictionaryForm, IchidanKind, ctx, snap)) {
+            return says == Says::RuNoda ? kRun : kRu;
+        }
+        if (says == Says::RuTsu && TeForm(rs, from, i, ctx, snap)) return kRu;
         return {};
     }
     switch (says) {
@@ -4258,8 +4293,34 @@ std::string_view ContractedKana(Says says, std::string_view stem, const std::u32
             if (VerbFormIs(s, kPotential, Godan, ctx, snap)) return kNai;
             return {};
         case Says::RuTsu:
-            if (VerbFormIs(s + std::string(kRu), kDictionaryForm, AnyKind, ctx, snap)) return kRu;
+            if (s == "で") return {};  // でっけど, a slurred ですけど
+            if (VerbFormIs(s + std::string(kRu), kDictionaryForm, AnyKind, ctx, snap) || VerbFormIs(s, kPassive, AnyKind, ctx, snap) ||
+                TeForm(rs, from, i, ctx, snap)) {
+                return kRu;
+            }
             return {};
+        case Says::RuNoda:
+        case Says::RuNo:
+        case Says::RuNoAbility: {
+            const bool own = VerbFormIs(s + std::string(kRu), kDictionaryForm, IchidanOrKuru, ctx, snap);
+            // The slurred い of an adjective (臭えんだよ 臭いんだよ), not the potential of 臭う.
+            if (!own && rs[i - 1] == U'え') {
+                const std::string adjective = EncodeText(std::u32string_view(rs).substr(from, i - 1 - from));
+                for (const dict::Candidate& c : snap.GetWordInfo(adjective, dict::LookupMode::General, ctx.lookup).list) {
+                    if (c.codes != nullptr && c.source == adjective && c.codes->part.ClassDigit() == '7') return {};
+                }
+            }
+            const bool passive = VerbFormIs(s, kPassive, AnyKind, ctx, snap) || VerbFormIs(s, kCausative, AnyKind, ctx, snap);  // or causative
+            const bool potential = VerbFormIs(s, kPotential, Godan, ctx, snap) || VerbFormIs(s, kPotential, IchidanOrKuru, ctx, snap);
+            if (!own && !passive && !potential) return {};
+            if (says == Says::RuNoda) return kRun;
+            // What is seen or known denies itself before の (そうは見えんのよ, かもしれんの).
+            if (dict::InClass(HDTRANS_CLASS("verb.observed-state"), s)) return {};
+            const bool ability = potential || VerbFormIs(s + std::string(kRu), kDictionaryForm, AbilityVerb, ctx, snap);
+            // The られ of an ichidan verb is as often the negative of what one cannot do (信じられんの？).
+            if (potential && VerbFormIs(s, kPotential, IchidanOrKuru, ctx, snap)) return {};
+            return ability && says == Says::RuNo ? std::string_view() : kRu;
+        }
         case Says::Nai:
             // The られ of an ichidan or くる verb, or of the いる after a て form (信じらんない,
             // やってらんない); the ら of a godan verb in る (分かんない); the れ ending the stem of an
@@ -4328,6 +4389,8 @@ std::string RewriteKansaiNegativeKana(std::string_view text, const LineContext& 
         if (rs[h - 1] == U'ま' || head.ends_with("ここら") || head.ends_with("そこら") || head.ends_with("どこら")) continue;
         // The へんな of 変な before a noun in kanji or katakana (またへんな奴).
         if (h + 3 < rs.size() && rs[h + 2] == U'な' && (IsKanjiRune(rs[h + 3]) || IsKatakanaRune(rs[h + 3]))) continue;
+        // The へんだ of 変だ (またへんだ): だ or です never follows the negative, but だけ, だろ and でしょ do (見せへんだけ).
+        if (dict::MemberAtStart(HDTRANS_CLASS("dialect.after-hen-word"), std::string_view(s).substr(byte[h + 2])).note == "word") continue;
         size_t hs = h;
         while (hs > 0 && h - hs < 12 && IsHiraganaRune(rs[hs - 1])) hs--;
         if (hs == h) continue;
@@ -4381,6 +4444,26 @@ bool IzaBefore(std::string_view s, size_t pos) {
         if (IsKanjiRune(next) || RuneIn(next, U"、，, 　")) return true;
     }
     return false;
+}
+
+// Whether the ん at i ends a noun of the dictionary of three kana or more, which the kana stem at from only cuts: one that starts before the
+// stem (かいじけん 怪事件, no いじける) or, before だ, after the は of これは or それは that the stem takes (これは|じけんだ 事件だ, no はじける).
+// There a row of dicts/kana.tsv does not count, for the word stage reads the verb (これはじめんだよ 始めるんだよ, no 地面).
+bool NounOverStem(const std::string& s, const std::u32string& rs, const std::vector<size_t>& byte, size_t from, size_t i, bool beforeDa,
+                  const LineContext& ctx, const dict::Snapshot& snap) {
+    constexpr size_t kLongestNoun = 12, kShortestNoun = 3;  // runes
+    const auto nounFrom = [&](size_t at, bool kanaRows) {
+        const dict::Candidates rd = snap.GetWordInfo(std::string_view(s).substr(byte[at]), dict::LookupMode::General, ctx.lookup);
+        return std::any_of(rd.list.begin(), rd.list.end(), [&](const dict::Candidate& c) {
+            return c.codes != nullptr && c.codes->part.TagIn("NI") && (kanaRows || c.user == nullptr || !c.user->kana) &&
+                   c.source.size() == byte[i + 1] - byte[at] && std::string_view(s).substr(byte[at]).starts_with(c.source);
+        });
+    };
+    for (size_t at = from; at > 0 && i - at < kLongestNoun && IsHiraganaRune(rs[at - 1]);) {
+        if (nounFrom(--at, true)) return true;
+    }
+    return beforeDa && rs[from] == U'は' && i - from >= kShortestNoun && nounFrom(from + 1, false) &&
+           dict::EndsWithMember(HDTRANS_CLASS("pronoun.demonstrative"), std::string_view(s).substr(0, byte[from])) > 0;
 }
 
 // Whether the せ before the ん or ぬ at i of rs (s, with the byte offsets byte) is the old negative stem of する:
@@ -4605,6 +4688,12 @@ std::string RewriteContractedN(std::string_view text, const LineContext& ctx, co
         } else if (dict::StartsWithMember(HDTRANS_CLASS("contraction.n-ru"), rest) > 0 ||
                    (dict::StartsWithMember(HDTRANS_CLASS("contraction.n-ru-final"), rest) > 0 && ends(rest.substr(dict::StartsWithMember(HDTRANS_CLASS("contraction.n-ru-final"), rest))))) {
             says = Says::Ru;
+        } else if (dict::StartsWithMember(HDTRANS_CLASS("contraction.n-ru-noda"), rest) > 0) {
+            says = Says::RuNoda;
+        } else if (dict::StartsWithMember(HDTRANS_CLASS("contraction.n-ru-no-ability"), rest) > 0) {
+            says = Says::RuNoAbility;
+        } else if (dict::StartsWithMember(HDTRANS_CLASS("contraction.n-ru-no"), rest) > 0) {
+            says = Says::RuNo;
         } else if (dict::StartsWithMember(HDTRANS_CLASS("contraction.n-nai"), rest) > 0 || dict::StartsWithMember(HDTRANS_CLASS("contraction.n-nee"), rest) > 0) {
             says = Says::Nai;
         } else if (dict::StartsWithMember(HDTRANS_CLASS("contraction.n-negative"), rest) > 0 && dict::StartsWithMember(HDTRANS_CLASS("contraction.n-negative-not"), rest) == 0) {
@@ -4621,6 +4710,8 @@ std::string RewriteContractedN(std::string_view text, const LineContext& ctx, co
             says = Says::GodanNen;
         }
         if (says == Says::None) continue;
+        // These take a stem in a kana of the え row, which ends no past in んだ (読んだ, 死んだ).
+        if ((says == Says::RuNoda || says == Says::RuNo || says == Says::RuNoAbility) && !RuneIn(rs[i - 1], U"えけせてねへめれげぜでべぺ")) continue;
         if (says == Says::Negative && rest.starts_with("と") && IzaBefore(s, byte[i])) continue;
         const bool nai = says == Says::Nai && dict::StartsWithMember(HDTRANS_CLASS("contraction.n-nai"), rest) > 0;
         size_t start = i;
@@ -4694,11 +4785,16 @@ std::string RewriteContractedN(std::string_view text, const LineContext& ctx, co
             // ん (練習になんない is no なん; かかるとみんないい人 is みんな).
             if (spanned && !afterTe && !(nai && i - from == 1 && !spannedPast)) continue;
             kana = ContractedKana(says, stem, rs, from, i, ctx, snap);
+            const bool kanaOnly = i - from > 1 && std::none_of(rs.begin() + static_cast<std::ptrdiff_t>(from),
+                                                               rs.begin() + static_cast<std::ptrdiff_t>(i), IsKanjiRune);
+            if (kanaOnly && !kana.empty() && (says == Says::RuNoda || says == Says::RuNo || says == Says::RuNoAbility) &&
+                NounOverStem(s, rs, byte, from, i, says == Says::RuNoda, ctx, snap)) {
+                kana = {};
+                break;
+            }
             // A verb's stem that takes none of these readings ends the search: the kana inside it
             // start no stem (でき of 想像できんな is no き). A stem of kana only, which is read only as a
             // て form, does not (になる of 練習になんない leaves the な after に).
-            const bool kanaOnly = i - from > 1 && std::none_of(rs.begin() + static_cast<std::ptrdiff_t>(from),
-                                                               rs.begin() + static_cast<std::ptrdiff_t>(i), IsKanjiRune);
             if (kana.empty() && !kanaOnly && (VerbFormIs(std::string(stem) + "る", kDictionaryForm, AnyKind, ctx, snap) ||
                                  VerbFormIs(stem, kNegativeStem, AnyKind, ctx, snap))) {
                 break;
@@ -4733,7 +4829,8 @@ std::string RewriteContractedOru(std::string_view text, const LineContext& ctx, 
     size_t done = 0;
     for (size_t i = 1; i + 1 < rs.size(); i++) {
         if (rs[i] != U'と' && rs[i] != U'ど') continue;
-        if (dict::StartsWithMember(HDTRANS_CLASS("contraction.te-oru"), std::string_view(s).substr(byte[i + 1])) == 0) continue;
+        const std::string_view rest = std::string_view(s).substr(byte[i + 1]);
+        if (dict::StartsWithMember(HDTRANS_CLASS("contraction.te-oru"), rest) == 0) continue;
         // The て form whose て or で the と or ど stands for, with the お of おる after it (聞いとる
         // 聞いておる, 読んどった 読んでおった, 苦労しとる 苦労しておる).
         const std::string_view te = rs[i] == U'と' ? kTe : kDe;
@@ -4741,16 +4838,71 @@ std::string RewriteContractedOru(std::string_view text, const LineContext& ctx, 
         while (start > 0 && i - start < kLongestStem && (IsKanjiRune(rs[start - 1]) || IsHiraganaRune(rs[start - 1]))) start--;
         std::u32string spoken(rs.substr(0, i));
         spoken += DecodeText(te);
+        // Whether a word of the dictionary starts at from and spans the と (見とれる, やっと).
+        const auto spans = [&](size_t from) {
+            const dict::Candidates rd = snap.GetWordInfo(std::string_view(s).substr(byte[from]), dict::LookupMode::General, ctx.lookup);
+            return std::any_of(rd.list.begin(), rd.list.end(), [&](const dict::Candidate& c) {
+                return c.codes != nullptr && byte[from] + c.source.size() > byte[i] &&
+                       std::string_view(s).substr(byte[from]).starts_with(c.source);
+            });
+        };
+        // Whether an adverb takes the head of a noun at from and leaves the stem of a て form (ちょっと見とかなきゃ, もう|ひとつ覚えとかなきゃ).
+        // One character is chance (大事な|お知らせ has なお), but for a row bound to the word before it (先に引き換え has に引き換え).
+        const auto adverb = [&](size_t from, bool bound) {
+            for (size_t at = start; at <= from; at++) {
+                const std::string_view key = std::string_view(s).substr(byte[at]);
+                for (const dict::Candidate& c : snap.GetWordInfo(key, dict::LookupMode::General, ctx.lookup).list) {
+                    if (c.codes == nullptr || !key.starts_with(c.source)) continue;
+                    if (c.codes->part.Tag() != 'E' && !(bound && c.codes->part.ClassDigit() == '3')) continue;
+                    const size_t end = at + text::RuneCount(c.source);
+                    if (end > from + (bound ? 0 : 1) && end < i && TeForm(spoken, end, i + 1, ctx, snap)) return true;
+                }
+            }
+            return false;
+        };
+        // Whether a noun lies between from and the と of とか or ときたら (お知らせとかなきゃ, 送り迎えとかな). One that is also the
+        // stem of a verb before て (差し入れ, 取り出し; not 戦い, for 戦う has 戦って) is a noun after の (お菓子の差し入れとかな),
+        // and with no を before it (薬を出しとかない) where the dictionary has it before an ichidan verb (売り上げとかな; not
+        // 片付けとかな); as one kanji with its kana only before what no ておく has after it (話しとかなら; not 先に話しとかな). Before
+        // what one must do it is the stem (明日の仕入れとかなきゃ, 次の決めとかないと), and neither the name layer nor a row bound to
+        // the word before makes a noun (ゴミ捨てとかないと, 期限まで|に引き換えとかなきゃ).
+        const bool must = dict::StartsWithMember(HDTRANS_CLASS("contraction.te-oku-must"), rest) > 0;
+        const bool other = dict::StartsWithMember(HDTRANS_CLASS("contraction.te-oku-not"), rest) > 0;
+        const auto listed = [&](size_t from) {
+            if (rs[i] != U'と' || (rs[i + 1] != U'か' && !other)) return false;
+            const std::string_view key = std::string_view(s).substr(byte[from], byte[i] - byte[from]);
+            bool noun = false, verb = false, verbFirst = false, bound = false;
+            for (const dict::Candidate& c : snap.GetWordInfo(key, dict::LookupMode::General, ctx.lookup).list) {
+                if (c.codes == nullptr || !key.starts_with(c.source) || (must && c.user != nullptr && c.user->nameLayer)) continue;
+                const dict::PartCode part = c.codes->part;
+                const std::string_view ending = key.substr(c.source.size());
+                if (ending.empty() && part.ClassDigit() == '1') {
+                    const bool tied = c.codes->gram.HasCode("Tu");
+                    noun = noun || !(must && tied);
+                    bound = bound || tied;
+                }
+                if (part.ClassDigit() != '4' || part.Tag() == 'N') continue;
+                const bool stem = ending == word::Conjugation(part.VerbKind(), kStemForm) &&
+                                  word::Conjugation(part.VerbKind(), kTeBranch) == std::string(ending) + std::string(kTe);
+                // A causative before the noun is read first (噛み合わせ, of 噛み合う).
+                const bool causative = !noun && !ending.empty() && ending == word::Conjugation(part.VerbKind(), kCausative);
+                verb = verb || stem || causative;
+                verbFirst = verbFirst || causative || (stem && part.VerbKind() == kIchidan && !noun);
+            }
+            if (!noun || !verb) return noun && !adverb(from, bound);
+            if (must) return false;
+            if (from > 0 && rs[from - 1] == U'の') return true;
+            const std::u32string_view before = std::u32string_view(rs).substr(0, i);
+            const bool oneKanji = IsKanjiRune(rs[from]) && std::all_of(before.begin() + static_cast<std::ptrdiff_t>(from) + 1, before.end(), IsHiraganaRune);
+            return before.find(U'を', start) == std::u32string_view::npos && (other || !oneKanji) && !(verbFirst && rs[i + 1] == U'か');
+        };
+        // Nor is the end of a noun whose first letters are in katakana a stem (テコ入れとかない).
+        bool noun = false;
+        for (size_t from = start; !noun && from > 0 && i - from < kLongestStem && IsKatakanaRune(rs[from - 1]);) noun = listed(--from);
+        if (noun) continue;
         bool found = false;
         for (size_t from = start; from < i && !found; from++) {
-            // No word of the dictionary that starts there and spans the と (見とれる, やっと).
-            bool spanned = false;
-            const dict::Candidates rd = snap.GetWordInfo(std::string_view(s).substr(byte[from]), dict::LookupMode::General, ctx.lookup);
-            for (const dict::Candidate& c : rd.list) {
-                spanned = spanned || (c.codes != nullptr && byte[from] + c.source.size() > byte[i] &&
-                                      std::string_view(s).substr(byte[from]).starts_with(c.source));
-            }
-            if (spanned) break;
+            if (spans(from) || listed(from)) break;
             if (from > 0 && IsKanjiRune(rs[from - 1]) && InsideWord(s, byte, start, from, ctx, snap)) continue;
             const std::string form = EncodeText(std::u32string_view(spoken).substr(from, i + 1 - from));
             // A stem without kanji is no verb but し, the て form of する (でとれた is で and とれた,
@@ -4758,8 +4910,9 @@ std::string RewriteContractedOru(std::string_view text, const LineContext& ctx, 
             found = std::any_of(rs.begin() + static_cast<std::ptrdiff_t>(from), rs.begin() + static_cast<std::ptrdiff_t>(i),
                                 IsKanjiRune) &&
                     TeForm(spoken, from, i + 1, ctx, snap);
-            // Nor a stem that is also a noun of the dictionary (天下とらして: 天下, not 天下る).
-            if (found) {
+            // Nor a stem that is also a noun of the dictionary (天下とらして: 天下, not 天下る), but one in kana before the
+            // forms of ておく (出しとくか, 決めとかないと).
+            if (found && (IsKanjiRune(rs[i - 1]) || !RuneIn(rs[i + 1], U"いかきくけこ"))) {
                 const std::string_view stem = std::string_view(s).substr(byte[from], byte[i] - byte[from]);
                 for (const dict::Candidate& c : snap.GetWordInfo(stem, dict::LookupMode::General, ctx.lookup).list) {
                     found = found && !(c.codes != nullptr && c.codes->part.Tag() == 'N' && c.source == stem);
@@ -4768,6 +4921,10 @@ std::string RewriteContractedOru(std::string_view text, const LineContext& ctx, 
             }
             found = found || form == word::PrefixForm(kPrefixSuru + 7) ||
                     form == word::PrefixForm(kPrefixKuruKanji + 7);
+            // Nor one from a later kanji before the forms of ておく (あと言っとくけど: 言っとくけど, not と言って).
+            for (size_t later = from + 1; found && later < i && RuneIn(rs[i + 1], U"いかきくけこ"); later++) {
+                if (IsKanjiRune(rs[later]) && !IsKanjiRune(rs[later - 1]) && spans(later)) found = false;
+            }
         }
         if (!found) continue;
         out.append(s, byte[done], byte[i] - byte[done]);

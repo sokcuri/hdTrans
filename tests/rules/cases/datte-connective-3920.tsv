@@ -25,8 +25,8 @@ segment:datte-space	どっちにしたって 間違いなく怒られちゃう�
 segment:datte-space	今すぐと言ったって 家内を連れてこなくちゃ…	당장이라고 해도 아내를 데려와야 한다…	fix	segment
 segment:datte-space	なあﾃﾂﾔ 魔王竜っつったって 大した防御力ね～んだから ｻｸｯと倒しちまおうぜ｡	저기 테츠야 마왕용이라고 말해도 대단한 방어력이네 니까 싹둑 쓰러뜨려버리자.	fix	segment
 segment:datte-space	なくなったって 警察には届けられねえんだから	없어져도 경찰에게는 도착되지 않을 거니까	fix	segment
-segment:datte-space	何やったって 無駄だもん！ 事実上の敗北ですよ？	뭐 해도 쓸데없는걸! 사실상의 패배예요?	fix	segment
-segment:datte-space	こんな難しい手術 僕に代われって言われたって 無理ですよ｡	이런 어려운 수술 저에 대신하라고 해도 무리예요.	fix	segment
+segment:datte-space	何やったって 無駄だもん！ 事実上の敗北ですよ？	뭐 해도 쓸데없는걸! 사실상의 패배인데요?	fix	segment
+segment:datte-space	こんな難しい手術 僕に代われって言われたって 無理ですよ｡	has:고 해도 무리예요.	fix	segment
 segment:datte-space	チアだって 全国優勝して 私の欲しいもの全部 かなたが 持ってっちゃった気がしたんだ。	치어도 전국 우승해 내 갖고 싶은 것 전부 저쪽이 가져가버렸다 생각이 든 거야.	fix	segment
 segment:datte-space	安心してください！ 何が出たって 俺が やっつけてやりますよ。 う… うん。	안심해 주세요! 무엇이 나와도 내가 해치워 줘요. 으… 응.	fix	segment
 segment:datte-space	あっしにだって 孫の１人や２人 いても おかしくはねえやなあ｡	저에도 손자의 1명이나 2명 있어도 이상하지는 이구나.	fix	segment
@@ -54,7 +54,7 @@ segment:datte-space	ぬれぎぬだって 言ってるだろ。	누명이라고 
 segment:datte-space	この名刺があったって 言ったんじゃないですか?	이 명함이 있었다고 한 거 아니에요?	fix	segment
 sense:initial-datte	「だって、それは自分のことを守るためで{k=-5.0}―――{/k} 」	「그치만, 그건 자신을 지키기 때문에{k=-5.0}―――{/k} 」	fix	senses
 sense:initial-datte	だって、社交界デビューすら嫌でしかたないのに……	그치만, 사교계 데뷔조차 싫어서 어쩔 수 없는데……	fix	senses
-sense:initial-datte	だって、この状況から穴熊なんて崩し方わかんないよ。角も、香車も、桂馬もないのに	그치만, 이 상황에서 오소리 같은 건 무너뜨리는 방법 몰라. 모퉁이도, 향차도, 계마도 없는데	fix	senses
+sense:initial-datte	だって、この状況から穴熊なんて崩し方わかんないよ。角も、香車も、桂馬もないのに	그치만, 이 상황에서 오소리 같은 건 무너뜨리는 방법 몰라. 각도, 향차도, 계마도 없는데	fix	senses
 sense:initial-datte	だって お兄ちゃんが違うって言ってるだもん	그치만 오빠가 다르다고 하는인걸	fix	senses
 sense:initial-datte	だって そうでもしないと 娯楽とか楽しめないじゃん｡	그치만 그래도 하지 않으면 오락이라든지 즐길 수 없잖아.	fix	senses
 sense:initial-datte	だって、その……そんなの……」	그치만, 그……그런 것……」	fix	senses
@@ -99,7 +99,7 @@ cx:datte-quote:5	それだって君が言う 人の命を弄んだ結果だろ�
 cx:datte-quote:5	先生 こっちだって	선생님 나도 마찬가지야	keep	rewrites
 cx:datte-quote:5	蒔奈が帰り道はこっちだって言うから信用したのに	시내가 돌아가는 길은 이쪽이라고 말하니까 신용했는데	keep	rewrites
 cx:datte-quote:5	それだって思い出に変わりはないでしょう	그것도 추억에 변함은 없을 거예요	keep	rewrites
-cx:datte-quote:5	こっちだってな 毎日 我慢してんだ お前に！	이쪽도매일 참는 거야 너에게!	keep	rewrites
+cx:datte-quote:5	こっちだってな 毎日 我慢してんだ お前に！	이쪽도 매일 참는 거야 너에게!	keep	rewrites
 cx:datte-quote:5	ここだって自由な学校に見えても みんな何かに縛られてる	여기도 자유로운 학교로 보여도 모두 무언가에 속박되어 있다	fix	rewrites
 cx:datte-quote:5	これだって入ったの ５話からだし	이것도 들어간 것 5화로부터이고	fix	rewrites
 cx:datte-quote:5	あそこだって昔は賑やかだった	저기도 옛날은 떠들썩했다	keep	rewrites
@@ -109,7 +109,7 @@ segment:datte-space	わたしたち だって こんな コソコソ したく �
 segment:datte-space	あんた だって 昨日は 自分の机もロッカーも 忘れたっていって	너도 어제는 자신의 책상도 로커도 잊었다고 해	fix	segment
 segment:datte-space	バカだよ あんた だって こうなるじゃん...	바보야 너도 이렇게 되잖아...	fix	segment
 segment:datte-space	あたし だって ちゃんと しゃべれてないし	나도 제대로 말하지 못하고	fix	segment
-segment:datte-space	大体 あなた だって あれだもんね	애초에 당신도 그것이군	fix	segment
+segment:datte-space	大体 あなた だって あれだもんね	애초에 당신도 그것이잖아	fix	segment
 segment:datte-space	店 ほっといていいんか？ おまえ。 おまえ だって 今… 客少ねえだろ 今。	has:내버려	fix	segment
 segment:datte-space	《これは あなた だって そりゃ もう この香りだよ》	《이것은 당신도 그야 이제 이 향기야》	fix	segment
 segment:datte-space	社長殺されたんですよ あんた だって しょうがないでしょう	사장 살해당한 거예요 너도 어쩔 수 없을 거예요	fix	segment
@@ -117,7 +117,7 @@ segment:datte-space	えっ？あんた だって さっき 裏千家とか何か
 segment:datte-space	あなた だって エールワン？	당신도 에일 원?	fix	segment
 segment:datte-space	お茶 買ったの？ あんた だって 佐藤さん 来たから	차 샀어? 너도 사토 씨 왔으니까	fix	segment
 segment:datte-space	あらっ あなた だって 完成版しか見てないでしょう？	어머나 당신도 완성판밖에 보지 않을 거예요?	fix	segment
-segment:datte-space	本気で言ってる？ あんた だって 踊り子だよ？	진심으로 말해? 너도 무희야?	fix	segment
+segment:datte-space	本気で言ってる？ あんた だって 踊り子だよ？	진심으로 말해? 너도 무희인데?	fix	segment
 segment:datte-space	でも だって ほら あたしだけ事件とかそういうの関係ないじゃないですか	하지만 그치만 자 저만 사건이라든지 그런 것 관계없잖아요	keep	segment
 segment:datte-space	だって だって 近いよ…	그치만 그치만 가까워…	keep	segment
 segment:datte-space	いいでしょ 何でも こんな時間に わざわざ何でもええもん買いに行かんでも だって ないんだもん	좋지 뭐든 이런 시간에 일부러 뭐든지 좋은 걸 사러 가지 않아도 그치만 없는걸	keep	segment
@@ -138,19 +138,19 @@ dict:jisjk:260890	何度だって言うぜ	몇 번이라도 말한다	fix	local
 dict:jisjk:260890	何度だって言うけど 私は貴方の…。	몇 번이라도 말하는데 나는 당신의….	fix	local
 dict:jisjk:260890	何度だって言うけど 私は あなたの…	몇 번이라도 말하는데 나는 당신의…	fix	local
 dict:jisjk:260890	何遍だって言っちゃうよ	몇 번이라도 말해버릴 거야	fix	local
-cx:datte-quote:15	何度だって 言わせてもらうさ	몇 번이라도 말하게 해 주지	fix	rewrites
+cx:datte-quote:15	何度だって 言わせてもらうさ	몇 번이라도 말하지	fix	rewrites
 dict:jisjk:260890	何度だって言うわよ	몇 번이라도 말할 거야	fix	local
 cx:datte-quote:20	そんなん考えてたって答えは出ないし	그런 생각하고 있어도 대답은 나오지 않고	fix	rewrites
 cx:datte-quote:20	正解なくても なくたって答えは僕らの胸の中に 沸騰した思いて掴むんだ	정답 없어도 않아도 대답은 우리의 가슴속에 비등한 생각이라고 잡는 거야	fix	rewrites
 cx:datte-quote:20	考えなくたって答えは出てる	생각하지 않아도 대답은 나오고 있다	fix	rewrites
 cx:datte-quote:20	そうやって かいがいしく 世話を焼いたって答えは出ないわよ	그렇게 바지런하게 보살펴 주어도 대답은 나오지 않아	fix	rewrites
 cx:datte-quote:20	正解なんてもうなくたって 答えは僕らの胸の中にある	정답 같은 건 이제 없어도 대답은 우리의 가슴속에 있다	fix	rewrites
-cx:datte-quote:20	そんなこと聞かれたって 答えは １つしかないよ	그런 것 질문을 받아도 대답은 1개밖에 없어	fix	rewrites
+cx:datte-quote:20	そんなこと聞かれたって 答えは １つしかないよ	그런 질문을 받아도 대답은 1개밖에 없어	fix	rewrites
 cx:datte-quote:20	[TEL] あんなこと いくらやったって答えは同じだ。	[TEL] 그런 일 아무리 해도 대답은 같다.	fix	rewrites
 cx:datte-quote:20	誰に何を聞いたって 答えは同じですよ？	누구에게 무엇을 들어도 대답은 같아요?	fix	rewrites
 cx:datte-quote:20	話し合ったって 答えは同じよ。	서로 이야기해도 대답은 같아.	fix	rewrites
 cx:datte-quote:20	あいつの了解 得なくたって 答えは わかってたし	저 녀석의 이해 유리한 이라고 해도 대답은 알고 있었고	fix	rewrites
-cx:datte-quote:20	何べん来たって答えは同じだ｡ ここいらは養蚕業で成り立ってんだ｡	몇 번 와도 대답은 같다. 이 근처는 양잠으로 성립되는 거야.	fix	rewrites
+cx:datte-quote:20	何べん来たって答えは同じだ｡ ここいらは養蚕業で成り立ってんだ｡	몇 번 와도 대답은 같다. 이 근처는 양잠으로 성립되어 있는 거야.	fix	rewrites
 cx:datte-quote:20	逆に 考え方を知らなければ １年たったって答えは出せないぞ｡	반대로 생각을 모르면 1년 지나도 대답은 낼 수 없어.	fix	rewrites
 cx:datte-quote:20	殴ったって答えは同じだ。	때려도 대답은 같다.	fix	rewrites
 cx:datte-quote:20	わかったって答えると思う?	알았다고 대답한다고 생각해?	keep	rewrites

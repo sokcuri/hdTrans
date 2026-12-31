@@ -1,0 +1,20 @@
+# 규칙: GRM-8231
+rule	input	expected	kind	layer
+cx:ya-lists:20	防衛省や自衛隊の組織体質や	방위성이나 자위대 조직 체질이나	fix	rewrites
+cx:ya-lists:10	気象庁は強風のほか、落雷や	has:벼락이나	fix	rewrites
+cx:ya-lists:20	店内改装などに対する補助や	has:보조나	fix	rewrites
+cx:ya-lists:20	今日は雨や	오늘은 비야	keep	rewrites
+cx:ya-lists:20	お前や	너야	keep	rewrites
+cx:ya-lists:20	これは猫や犬の餌や	has:먹이야	keep	rewrites
+cx:ya-lists:20	猫や犬の餌や！	has:먹이야	keep	rewrites
+cx:ya-lists:20	「りんごやみかんの山や」	has:산이야	keep	rewrites
+cx:ya-lists:10	今日は雨や	오늘은 비야	keep	rewrites
+cx:ya-lists:20	ホンマや ホンマや	has:진짜야	keep	rewrites
+cx:ya-lists:20	牛だけじゃないんや確かに ホンマや	has:진짜야	keep	rewrites
+cx:ya-lists:20	父や母が好きなのは山本や	has:야마모토야	fix	rewrites
+cx:ya-lists:20	ここに犬や猫がいたのは昨日や	여기에 개나 고양이가 있던 것은 어제야	fix	rewrites
+cx:ya-lists:20	本や服を買ったのは姉や	책이나 옷을 산 것은 언니야	fix	rewrites
+cx:ya-lists:20	机や椅子を運ぶのは明日や	책상이나 의자를 옮기는 것은 내일이야	fix	rewrites
+cx:ya-lists:20	市役所や学校の古い建物や	시청이나 학교의 오래된 건물이나	keep	rewrites
+cx:ya-lists:20	山や川は誰のもんや	산이나 강은 누구의 것이야	keep	rewrites
+cx:ya-lists:20	父や母は元気や	아버지나 어머니는 건강해	keep	rewrites

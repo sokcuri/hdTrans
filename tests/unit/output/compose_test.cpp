@@ -20,6 +20,9 @@ struct Word {
     const char* ending = "";
     const char* firstTarget = nullptr;
     const char* appended = "";
+    const char* endingCode = "500";
+    int detailKind = -1;
+    bool emptied = false;  // an ending that a rewrite left empty
 };
 
 struct CompositionCase {
@@ -46,11 +49,12 @@ void CheckComposition(const CompositionCase& c, bool literal = false, bool clean
             item.selected = 1;
             item.first.text = word.firstTarget;
         }
-        if (*word.ending != '\0') {
+        if (*word.ending != '\0' || word.emptied) {
             item.directIndex = 0;
-            item.ending = {"500", "", word.ending};
+            item.ending = {word.endingCode, "", word.ending};
         }
         item.appended = word.appended;
+        item.detailKind = word.detailKind;
         tokens[0].text += item.surface;
         items.push_back(std::move(item));
     }
@@ -474,6 +478,18 @@ HD_TEST(compose_auxiliary_beorida_join) {
         {{{"捨て", "437", "", "버&AA@", "6"}, {"捨て", "437", "", "버&AA@", "6"}}, {1, 2}, "버려 버려."},
     };
     for (const auto& c : cases) CheckComposition(c);
+}
+
+// The いる after a state is written with it, whose own ending holds once a rewrite emptied that of いる; after an auxiliary that the verb
+// before it writes, いる is a word.
+HD_TEST(compose_iru_after_state) {
+    const CompositionCase cases[] = {
+        {{{"足り", "417", "Va", "충분&Mf@", "1고", nullptr, "", "571"}, {"い", "428", "DaVa", "&HN@", "1다"}}, {1, 2}, "충분하다."},
+        {{{"足り", "417", "Va", "충분&Mf@", "1다고", nullptr, "", "571"}, {"い", "428", "DaVa", "", "", nullptr, "", "500", -1, true}}, {1, 2}, "충분하다고."},
+        {{{"食べ", "417", "", "&HU@", "6", nullptr, "", "500", 10}, {"すぎ", "457", "Va", "지&A5@", "1고", nullptr, "", "571"}, {"い", "428", "DaVa", "&HN@", "1다"}},
+         {1, 2, 3}, "너무 먹고 있다."},
+    };
+    for (const CompositionCase& c : cases) CheckComposition(c);
 }
 
 // A gloss that ends in a space joins what attaches to its last syllable, and keeps the

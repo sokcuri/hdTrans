@@ -12,7 +12,7 @@ HD_TEST(output_text_gate_stops_at_a_tag) {
         {0, "base.tsv",
          "key\tko\tpos\tsem\tgram\tdict\trule\tid\tctx\n"
          "割\t&C2@\tM448\t\t\tGN\t0\t1\t\n"
-         "わ\t&C2@\tM448\t\t\tGN\t0\t2\t\n"
+         "き\t&C2@\tM448\t\t\tGN\t0\t2\t\n"
          "V\t6\tS571\tXXX\t\tGN\t0\t3\t\n"},
     };
     const auto loaded = hdTrans::dict::Load(files);
@@ -23,8 +23,8 @@ HD_TEST(output_text_gate_stops_at_a_tag) {
         const char* want;
     };
     const Case cases[] = {
-        {"{rb}割って{/rb}{rt}わって{/rt}", "{rb}깨어{/rb}{rt}깨어{/rt}"},
-        {"割ってわって", "깨어"},
+        {"{rb}割って{/rb}{rt}きって{/rt}", "{rb}깨어{/rb}{rt}깨어{/rt}"},
+        {"割ってきって", "깨어"},
     };
     for (const Case& c : cases) {
         const std::vector<std::string> lines = {c.in};

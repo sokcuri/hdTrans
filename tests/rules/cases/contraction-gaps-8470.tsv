@@ -1,0 +1,245 @@
+# 규칙: LEX-8470, LEX-5076
+rule	input	expected	kind	layer
+sound:contracted-iku	「あ、商店街に寄ってくんだ？」	lacks:군	fix	sound
+sound:contracted-iku	「あ、俺は本を探してくんで、もう少しいるわ」	has:찾아 가기 때문에	fix	sound
+sound:contracted-iku	「……一緒にやってこう」	has:해 나가자	fix	sound
+sound:contracted-iku	「じゃあ、帰りに買ってこうよ」	has:사 가자	fix	sound
+sound:contracted-iku	≫巻いてこう！	has:감아 가자	fix	sound
+sound:contracted-iku	⚟すごい！難しくなってくんだな。	has:되어 가는	fix	sound
+sound:contracted-iku	これから勉強してくしかない。	has:공부해 갈 수밖에	fix	sound
+sound:contracted-iku	このまま黙ってくつもりだ。	lacks:구두	fix	sound
+sound:contracted-iku	すぐ買ってきます。	has:사 옵니다	keep	sound
+sound:contracted-iku	こうしてこう。	lacks:나가자	keep	sound
+sound:contracted-oru	「バター、出しとかないとね」	has:내 둬야지	fix	sound
+sound:contracted-oru	「あるわけないと思うけど、一応見とくか」	has:봐 둘까	fix	sound
+sound:contracted-oru	もう崩しといたほうがいいな。	has:무너뜨려 두는 편이	fix	sound
+sound:contracted-oru	ちょいと くぎを刺しとくか。	has:박아 둘까	fix	sound
+sound:contracted-oru	ほかに聞いといたほうがいいことあるかな？	has:들어 두는 편이	fix	sound
+sound:contracted-oru	荷物を受けとる。	has:받는다	keep	sound
+sound:contracted-oru	賞をかけとる。	lacks:둔다	keep	sound
+sound:contracted-n	「んじゃ、競争すっか」	has:경쟁할까	fix	sound
+sound:contracted-n	「俺も今日は近接格闘のトレーニングにすっかな」	has:할까	fix	sound
+sound:contracted-n	参ったな…オラ ちょっと負けてっぞ。	has:지고 있어	fix	sound
+sound:contracted-n	あっ ご存じですか？ああ 知ってっぞ。	has:알고 있어	fix	sound
+sound:contracted-n	「おっし、そんじゃお疲れさんっ」	has:좋아	keep	sound
+sound:contracted-n	腹が… すっからかんだ！》	lacks:하니까	keep	sound
+sound:contracted-n	なっかなか22cmは持っていないと思うので	has:좀처럼	keep	sound
+sound:contracted-n	押しかけんだよ。	lacks:않	fix	sound
+sound:contracted-n	なんでそんなに負けんだよ こら！	lacks:않	fix	sound
+sound:contracted-n	おれね よ〜くほめられんだよ。	has:칭찬받아	fix	sound
+sound:contracted-n	殺されんだぞ。	lacks:않	fix	sound
+sound:contracted-n	何で くっつけんのよ。	has:붙이는	fix	sound
+sound:contracted-n	何で条件に入ってないって決めつけんの？	has:단정하는	fix	sound
+sound:contracted-n	「そうだけど……あんた飲めんの？」	has:마실 수 있는 거야	fix	sound
+sound:contracted-n	この人にオーディションされんの？ 俺。	lacks:되지 않	fix	sound
+sound:contracted-n	そうは見えんのか。	has:않	keep	sound
+sound:contracted-n	なぜ来れんのか。	has:없	keep	sound
+sound:contracted-n	それは許せんのだ。	has:없	fix	sound
+sound:contracted-n	本を読んだよ。	has:읽었	keep	sound
+sound:contracted-n	猫が死んだから。	has:죽었	keep	sound
+sound:contracted-n	かいじけんだ。	괴사건이다.	fix	sound
+sound:contracted-n	くされえんだよ。	악연이야.	fix	sound
+sound:contracted-n	しゅどうけんだ。	has:주도권	fix	sound
+sound:contracted-n	これはじけんだ！	이것은 사건이야!	fix	sound
+sound:contracted-n	だいじけんだ！	큰 사건이야!	fix	sound
+sound:contracted-n	これはじめんだよ。	이것 시작해.	keep	sound
+sound:contracted-n	おれがいじけんだよ。	내가 주눅들어.	keep	sound
+sound:contracted-n	なんでおしえんだよ！	왜 가르쳐!	keep	sound
+normalize:contracted-teru	そんなに疑ってるんなら	has:의심하고 있다면	fix	normalize
+normalize:contracted-teru	「いたんなら、声かけてよっ！」	has:있었다면	fix	normalize
+normalize:contracted-teru	「……血が止まったんなら、仕事に戻りなさいよ……」	has:멈추었다면	fix	normalize
+normalize:contracted-teru	怒りの色ってんなら、まだちょっとは理解できるけど……	has:색이라고 한다면	fix	normalize
+normalize:contracted-teru	みんな一生懸命やってんのに	has:하고 있는데	fix	normalize
+normalize:contracted-teru	「知ってんだぞ、今日は応援に行ったことくらい」	has:알고 있	fix	normalize
+normalize:contracted-teru	手 止まってんだけど 新人君？	has:멈추어 있	fix	normalize
+normalize:casual-negative-nee	おい 早くしねえと…。	lacks:죽	fix	normalize
+normalize:casual-negative-nee	下りる気は ねえぞ！》	has:없어	fix	normalize
+normalize:casual-negative-nee	空島は もう いねえんだ。	has:없다	fix	normalize
+normalize:casual-negative-nee	決着つけねえと… ダメだな こりゃ。	has:않으면	fix	normalize
+normalize:casual-negative-nee	くそっ！ びくともしねぇ。	has:하지 않는다	fix	normalize
+normalize:casual-negative-nee	私はねえ、思うんだ。	lacks:없	keep	normalize
+normalize:casual-negative-nee	「死ねえ！」	lacks:않	keep	normalize
+normalize:slurred-spelling	「こんだけ広いんだから、もう何でもできるよな」	has:이만큼	fix	normalize
+normalize:slurred-spelling	「座ってるよ。そんだけだ」	has:그것뿐	fix	normalize
+normalize:slurred-spelling	「んだよ、その顔」	has:뭐야	fix	normalize
+normalize:slurred-spelling	「んじゃーね」	has:그럼	fix	normalize
+normalize:slurred-spelling	「うはっ、余計なこと言わなきゃよかった」	has:하지 않았더라면	fix	normalize
+normalize:slurred-spelling	でっか！ うわっ！	has:커!	fix	normalize
+normalize:slurred-spelling	そこ段差でっかい。	lacks:커!	keep	normalize
+normalize:kana-name-before-honorific	物価がどんどん上がっていくんだ。	has:점점 올라	fix	normalize
+normalize:kana-name-before-honorific	噂が広がっていくんです。	lacks:군	fix	normalize
+normalize:contracted-te-iku	階段を駆け上がってくんだなあ。	has:뛰어 올라가	fix	normalize
+normalize:quote-tten	できねえってんなら帰れ。	has:할 수 없다고	fix	normalize
+normalize:quote-tten	高いってんなら買うな。	has:비싸다고	fix	normalize
+normalize:quote-tten	行くってんなら俺も行く。	has:간다고	fix	normalize
+normalize:quote-tten	頑張ってんなら応援する。	has:노력하고 있다면	fix	normalize
+normalize:contracted-teru	まんてんだぞ。	has:만점	keep	normalize
+normalize:contracted-teru	げんてんなら。	has:감점	keep	normalize
+normalize:contracted-teru	りてんだな。	has:이점	keep	normalize
+normalize:contracted-n-nara	さいだんなら。	has:재단	keep	normalize
+normalize:contracted-te-oru	あと言っとくけど。	has:말해두는데	keep	normalize
+normalize:slurred-spelling	初めてなんでも怖い。	has:뭐든	keep	normalize
+normalize:slurred-spelling	ざるをえらぶ。	has:바구니	keep	normalize
+normalize:slurred-spelling	声がすんだあとは静かだ。	lacks:들린다	keep	normalize
+normalize:kansai-nen	これでええねんな。	has:되는구나	fix	normalize
+normalize:kansai-nen	入れといたらええねんな。	has:넣어 두면 좋	fix	normalize
+normalize:contracted-n-na	もう寝んな。	has:자지 마	keep	normalize
+dict:w:45474	骨折れてるんだぞ。	has:뼈가 부러져	fix	words
+dict:w:45474	骨折しました。	has:골절	keep	words
+normalize:quote-tten	できねえってんなら考えがあるぞ。	has:말한다면 생각이	fix	normalize
+normalize:contracted-n-nara	行ったんなら教えて。	has:갔다면	fix	normalize
+normalize:contracted-n-nara	読んでんなら。	has:읽고 있다면	fix	normalize
+normalize:contracted-n-nara	行くとこんなら言え。	가는 곳이라면 말해라.	fix	normalize
+normalize:contracted-n-nara	ゆきたんなら知ってる。	유키짱이라면 알고 있다.	fix	normalize
+normalize:contracted-n-nara	のびたんなら切る。	뻗었다면 자른다.	keep	normalize
+normalize:contracted-n-nara	もうみたんなら言え。	has:보았다면	keep	normalize
+normalize:contracted-n-nara	もってきたんなら出せ。	has:가져왔다면	keep	normalize
+normalize:contracted-teru	きょてんです。	has:거점	fix	normalize
+normalize:kansai-nen	そうやねんな。	has:그렇구나	keep	normalize
+normalize:contracted-teru	惜しんでんだろ？	has:아끼는	keep	normalize
+normalize:contracted-teru	食べちゃってんなら仕方ない。	has:먹어버렸	keep	normalize
+normalize:quote-tten	入ってんなら出ろ。	has:들어가 있다면	fix	normalize
+normalize:slurred-spelling	もう行かんといけんの？	이제 가야 하는 거야?	fix	normalize
+normalize:slurred-spelling	部屋を掃除せんといけんの？	방을 청소하지 않으면 안 되는 거야?	fix	normalize
+normalize:slurred-spelling	もう起きんといけんの？	이제 일어나야 하는 거야?	fix	normalize
+normalize:slurred-spelling	明日も働かんといけんの？	내일도 일해야 하는 거야?	fix	normalize
+normalize:slurred-spelling	早く寝んといけんのよ。	빨리 잠을 자지 않으면 안 돼.	keep	normalize
+normalize:slurred-spelling	ちゃんと言わんといけんのだ。	제대로 말해야 하는 것이다.	keep	normalize
+normalize:slurred-spelling	歩かんといけんのに	걸어야 하는데	keep	normalize
+normalize:slurred-spelling	薬を飲まんといけんので	약을 먹어야 하기 때문에	keep	normalize
+normalize:slurred-spelling	俺が行かなきゃいけんの？	내가 가야 하는 거야?	keep	normalize
+normalize:slurred-spelling	片付けんといけんのじゃ。	정리해야 하는 게야.	keep	normalize
+normalize:slurred-spelling	入れんのか。	넣지 않는가.	keep	normalize
+normalize:slurred-spelling	もう行けんの？	이제 갈 수 있는 거야?	keep	normalize
+normalize:slurred-spelling	いけんなあ。	lacks:갈 수	keep	normalize
+normalize:slurred-spelling	いけん、忘れてた。	안 된다, 잊었다.	keep	normalize
+normalize:slurred-spelling	嘘つけねえよ。	거짓말 할 수 없어.	fix	normalize
+normalize:slurred-spelling	そんな嘘はつけねえ。	has:지 않는다	fix	normalize
+normalize:slurred-spelling	俺は嘘なんかつけねぇ。	has:지 않는다	keep	normalize
+normalize:slurred-spelling	ごまかしはつけねーな。	has:지 않네	fix	normalize
+normalize:slurred-spelling	見分けがつけねえ。	has:없다	fix	normalize
+normalize:slurred-spelling	火をつけねえと寒い。	불붙이지 않으면 춥다.	keep	normalize
+normalize:slurred-spelling	嘘つけ！	거짓말하지 마!	keep	normalize
+normalize:slurred-spelling	気をつけねえと危ない。	조심하지 않으면 위험하다.	keep	normalize
+normalize:slurred-spelling	何がいけんの？	뭐가 안 되는 거야?	fix	normalize
+normalize:slurred-spelling	電車ではいけんの？	전철에서는 안 되는 거야?	fix	normalize
+normalize:slurred-spelling	先に帰るといけんの？	먼저 돌아가면 안 되는 거야?	fix	normalize
+normalize:slurred-spelling	組み合わせてもいけんの？	lacks:안 되는	keep	normalize
+normalize:slurred-spelling	一人でいけんの？	혼자서 갈 수 있는 거야?	keep	normalize
+normalize:slurred-spelling	どこまでいけんの？	어디까지 갈 수 있는 거야?	keep	normalize
+sound:contracted-oru	店の売り上げとかな。	가게의 매출이라든지.	fix	sound
+sound:contracted-oru	お菓子の差し入れとかな。	과자 간식이라든지.	fix	sound
+sound:contracted-oru	朝の受け付けとかな。	아침 접수라든지.	fix	sound
+sound:contracted-oru	家の片付けとかな。	집의 정리라든지.	fix	sound
+sound:contracted-oru	子どもの送り迎えとかな。	아이의 송영이라든지.	fix	sound
+sound:contracted-oru	店の飾り付けとかな。	has:라든지	fix	sound
+sound:contracted-oru	庭の手入れとかな。	뜰의 손질이라든지.	keep	sound
+sound:contracted-oru	荷物の受け取りとかさ。	짐 수취라든지.	keep	sound
+sound:contracted-oru	お茶を入れとかな。	차를 넣어 두는 거야.	keep	sound
+sound:contracted-oru	先に言うとかな。	먼저 말한다든가.	keep	sound
+sound:contracted-oru	ちゃんと見とかな。	제대로 봐 두는 거야.	keep	sound
+sound:contracted-oru	鍵を閉めとかな。	열쇠를 잠가 두는 거야.	keep	sound
+sound:contracted-oru	こういうの調べとかなきゃ。	이런 것 조사해 두어야 한다.	keep	sound
+sound:contracted-oru	そういうの決めとかないと。	그런 것 결정해 두어야 한다.	keep	sound
+sound:contracted-oru	俺の届けとかなくちゃ。	내가 전달해 두어야 한다.	keep	sound
+sound:contracted-oru	店の売り上げとかない。	가게의 매출이라든지 없다.	fix	sound
+sound:contracted-oru	次の決めとかないとまずい。	has:결정해 두지 않으면	keep	sound
+sound:contracted-oru	勝ち負けとかないんだけどな。	승부라든지 없는데.	fix	sound
+sound:contracted-oru	やり直しとかないんで。	재시도라든지 없어서.	fix	sound
+sound:contracted-oru	番組のダメ出しとかないですけど。	프로그램 지적이라든지 없지만.	fix	sound
+sound:contracted-oru	手直しとかないんですか。	수정이라든지 없습니까.	fix	sound
+sound:contracted-oru	お知らせとかないんで。	알림이라든지 없어서.	fix	sound
+sound:contracted-oru	お知らせとかなくなった。	알림이라든지 없어졌다.	fix	sound
+sound:contracted-oru	店のテコ入れとかなかった。	가게 특별조처라든지 없었다.	fix	sound
+sound:contracted-oru	やり直しとかなかったら困る。	재시도라든지 없으면 곤란하다.	fix	sound
+sound:contracted-oru	売り上げとかなくて困る。	매출이라든지 없어서 곤란하다.	fix	sound
+sound:contracted-oru	勝ち負けとかなくていい。	승부라든지 없어도 된다.	fix	sound
+sound:contracted-oru	薬を出しとかないで。	약을 내 두지 마.	keep	sound
+sound:contracted-oru	手紙をちゃんと返しとかなかった。	has:두지 않았다	keep	sound
+sound:contracted-oru	これ聞いとかなかったら困る。	이것 들어 두지 않으면 곤란하다.	keep	sound
+sound:contracted-oru	先に出しとかないとね。	먼저 내 두어야지.	keep	sound
+sound:contracted-oru	見直しとかないといけない。	다시 봐 두어야 한다.	keep	sound
+sound:contracted-oru	話しとかないと怒られる。	이야기해 두지 않으면 혼난다.	keep	sound
+sound:contracted-oru	先に話しとかなかったの？	먼저 이야기해 두지 않았어?	keep	sound
+sound:contracted-oru	薬は出しとかない。	약은 내 두지 않는다.	keep	sound
+sound:contracted-oru	ゴミ出しとかなかった。	쓰레기 내 두지 않았다.	keep	sound
+sound:contracted-oru	宿題を片付けとかなかったせいだ。	숙제를 정리해 두지 않았던 탓이다.	keep	sound
+sound:contracted-oru	片付けとかなくていいよ。	정리해 두지 않아도 돼.	keep	sound
+sound:contracted-oru	考えとかなかった俺が悪い。	생각해 두지 않았던 내가 나쁘다.	keep	sound
+sound:contracted-oru	悩みとかない？	고민이라든지 없어?	keep	sound
+sound:contracted-oru	ちょっと開けとかな。	조금 열어 두는 거야.	keep	sound
+sound:contracted-oru	この結び目をとかないで。	이 매듭을 풀지 마.	keep	sound
+sound:contracted-oru	お知らせとかなら任せて。	알림이라든지라면 맡겨.	fix	sound
+sound:contracted-oru	送り迎えとかな。	송영이라든지.	fix	sound
+sound:contracted-oru	貸し借りとかな。	대차라든지.	fix	sound
+sound:contracted-oru	売り上げとかなの？	매출이라든지야?	fix	sound
+sound:contracted-oru	売り上げとかなんて知らない。	매출이라든지는 모른다.	fix	sound
+sound:contracted-oru	お供えとかなんですけど。	공양이라든지인데요.	fix	sound
+sound:contracted-oru	見直しとかなんだけど。	재검토라든지이지만.	fix	sound
+sound:contracted-oru	送り迎えとかなしで。	송영이라든지 없음으로.	fix	sound
+sound:contracted-oru	送り迎えとかなった時。	송영이라든지 되었을 때.	fix	sound
+sound:contracted-oru	話しとかなら聞くよ。	이야기라든지라면 들을게.	fix	sound
+sound:contracted-oru	お知らせとかないと困る。	알림이라든지 없으면 곤란하다.	fix	sound
+sound:contracted-oru	結果をお知らせとかなら助かる。	결과를 알림이라든지라면 도움이 된다.	fix	sound
+sound:contracted-oru	日焼け止めとかないと困る。	자외선 차단제라든지 없으면 곤란하다.	fix	sound
+sound:contracted-oru	テコ入れとかなきゃ始まらない。	특별조처라든지 없으면 시작되지 않는다.	fix	sound
+sound:contracted-oru	もう戦いとかないし。	이제 싸움이라든지 없고.	fix	sound
+sound:contracted-oru	子ども扱いとかな。	아이 취급이라든지.	fix	sound
+sound:contracted-oru	父の受け答えときたら。	아버지의 대답이라고 하면.	fix	sound
+sound:contracted-oru	店の受け付けときたら、もう。	has:접수라고 하면	fix	sound
+sound:contracted-oru	大事なお知らせとかな。	중요한 알림이라든지.	fix	sound
+sound:contracted-oru	話しとかなきゃ。	이야기해 두어야 한다.	keep	sound
+sound:contracted-oru	知らせとかないと。	알려 두어야 한다.	keep	sound
+sound:contracted-oru	見直しとかなあかんで。	다시 봐 두어야 해.	keep	sound
+sound:contracted-oru	ゴミ出しとかないと。	쓰레기 내 두어야 한다.	keep	sound
+sound:contracted-oru	先に話しとかな。	먼저 이야기해 두는 거야.	keep	sound
+sound:contracted-oru	先に売っとかな。	먼저 팔아 두는 거야.	keep	sound
+sound:contracted-oru	あの子に見せとかな。	그 아이에게 보여 두는 거야.	keep	sound
+sound:contracted-oru	片付けとかな。	정리해 두는 거야.	keep	sound
+sound:contracted-oru	薬を出しとかな。	약을 내 두는 거야.	keep	sound
+sound:contracted-oru	先に書いとかな。	먼저 적어 두는 거야.	keep	sound
+sound:contracted-oru	相談しとかな。	상담해 두는 거야.	keep	sound
+sound:contracted-oru	恩に報いとかないと。	은혜에 보답해 두어야 한다.	keep	sound
+sound:contracted-oru	先に取り出しとかないと。	먼저 꺼내 두어야 한다.	keep	sound
+sound:contracted-oru	ゴミ捨てとかないと。	쓰레기 버려 두어야 한다.	keep	sound
+sound:contracted-oru	ちょっと見とかなきゃ。	조금 봐 두어야 한다.	keep	sound
+sound:contracted-oru	もうひとつ覚えとかなきゃ。	또 하나 기억해 두어야 한다.	keep	sound
+sound:contracted-oru	先に引き換えとかないと。	먼저 바꾸어 두어야 한다.	keep	sound
+sound:contracted-oru	話しとかなんだ。	이야기해 두지 않았다.	keep	sound
+sound:contracted-oru	歯車を噛み合わせとかないと。	톱니바퀴를 서로 맞물리게 해 두어야 한다.	keep	sound
+sound:contracted-oru	後で見せときたい。	나중에 보여 두고 싶다.	keep	sound
+sound:contracted-oru	旅とくれば酒だ。	여행이라면 술이다.	keep	sound
+constraint:to-before-kana	夏の打ち上げとかな。	has:라든지	fix	lookup
+constraint:to-before-kana	冬の備えとかな。	겨울의 준비라든지.	fix	lookup
+constraint:to-before-kana	機械の組み立てとかな。	기계 조립이라든지.	fix	lookup
+constraint:to-before-kana	うちの取り決めとかな。	우리 결정이라든지.	fix	lookup
+constraint:to-before-kana	問題をとかなきゃ。	문제를 풀어야 한다.	keep	lookup
+constraint:to-before-kana	謎をとかなければ。	수수께끼를 풀어야 한다.	keep	lookup
+constraint:to-before-kana	髪をとかないとな。	머리카락을 풀어야지.	keep	lookup
+constraint:to-before-kana	友達とかな。	친구라든지.	keep	lookup
+constraint:to-before-kana	お茶とかなら好きだ。	has:차라든지	keep	lookup
+constraint:to-before-kana	水とかない？	물이라든지 없어?	keep	lookup
+normalize:contracted-teru	せってんなら。	has:접점이라면	fix	normalize
+normalize:contracted-teru	けってんなら直せばいい。	has:결점이라면	fix	normalize
+normalize:contracted-teru	あさってんなら空いてる。	has:모레라면	fix	normalize
+normalize:contracted-teru	しあさってんなら空いてる。	글피라면 비어 있다.	fix	normalize
+normalize:contracted-teru	きまりてんなら使う。	승부수라면 쓴다.	keep	normalize
+normalize:contracted-teru	すべてんなら使う。	모두라면 쓴다.	fix	normalize
+normalize:contracted-teru	手立てんなら使う。	수단이라면 쓴다.	fix	normalize
+normalize:contracted-teru	子育てんなら任せろ。	육아라면 맡겨라.	fix	normalize
+normalize:contracted-teru	応援して育てんなら任せる。	has:기른다면	keep	normalize
+normalize:contracted-teru	どうせあわてんだろ。	어차피 당황하는 거지.	fix	normalize
+normalize:contracted-teru	旗をたてんでしょ。	기를 세우는 거지.	fix	normalize
+normalize:contracted-teru	まんてんでしょ。	has:만점	keep	normalize
+normalize:contracted-teru	はいてんだろ。	입는 거지.	fix	normalize
+normalize:contracted-teru	さいてんです。	has:채점	keep	normalize
+normalize:contracted-teru	けってんだから痛いよ。	has:차고 있으니까	keep	normalize
+normalize:quote-tten	こういってんなら帰れ。	has:이렇게 말하고 있다면	keep	normalize
+normalize:contracted-teru	このかしてんなら知っている。	has:과자점이라면	fix	normalize
+normalize:contracted-teru	がいでんです。	has:외신	fix	normalize
+normalize:quote-tten	くれってんならやるよ。	has:라고 한다면	fix	normalize
+normalize:contracted-teru	もうおきてんなら来い。	has:일어나고 있다면	keep	normalize
+normalize:contracted-teru	ボールをけってんなら止めろ。	has:차고 있다면	keep	normalize
+normalize:contracted-teru	けってんだろ。	lacks:결점	keep	normalize
+normalize:contracted-teru	そそのかしてんなら許さない。	has:부추기고 있다면	keep	normalize
+normalize:contracted-teru	このへんでんなら帰る。	has:쯤에서라면	fix	normalize

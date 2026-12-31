@@ -66624,7 +66624,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 芹園みや	세리조노 미야	N130	QPNVHn		GN							names.694237
 芹夏	세리카	N130	QPNVHn	Wb	GN						せりか	names.694238
 芹奈	세나	N130	QPNVHn	Wb	GN						せな	names.694239
-芹崎愛	세리자와 아이	N130	QPNVHn		GN							names.694240
+芹崎愛	세리자키 아이	N130	QPNVHn		GN							names.694240
 芹川	세리카와	N130	QPNVHn	Wa	GN							names.694241
 芹川ゆかり	세리카와 유카리	N130	QPNVHn		GN							names.694242
 芹川レイラ	세리카와 레이라	N130	QPNVHn		GN							names.694243
@@ -114752,7 +114752,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 隊員4号	대원 4호	N130	QPNVHn		GN							names.743071
 隊商	대상	N110			GN							names.743072
 隊商長ディエーラ	대상장 디에라	N130	VGt		GN							names.743073
-隊長	카피타노	N130	QPNVHn	Wb	GN							names.743074
 隊長キム・チャンス	대장 김창수	N130	QWK		GN							names.743075
 隊長ブランク	대장 블랭크	N110			GN						たいちょうぶらんく	names.743076
 隊長ブーリバ	대장 부리바	N130	QWK		GN							names.743077
