@@ -938,3 +938,16 @@ dict:LEX-8600	監督は続投を選んだ。	감독은 유임을 선택했다.	k
 dict:LEX-8600	会長の続投だ。	회장의 유임이다.	keep	lookup
 dict:LEX-8600	続投か、それとも辞任か。	유임인가, 아니면 사임인가.	keep	lookup
 dict:LEX-8600	関大臣を続投させる方針です。	has:유임시킬 방침	keep	lookup
+dict:LEX-8604	少女とともに荷馬車にのせられ、運搬された。	소녀와 함께 짐마차에 태워져, 운반되었다.	fix	lookup
+dict:LEX-8604	子羊をふねにのせて つれてかえる。	has:배에 태워	fix	lookup
+dict:LEX-8604	羊を ふねにのせること。	양을 배에 태우는 것.	fix	lookup
+dict:LEX-8604	イルカさんの せなかにのせてもらえばいいとおもいます！	has:등에 태워	fix	lookup
+dict:LEX-8604	怪我人を荷馬車にのせ、町へ向かった。	부상자를 짐마차에 태워, 마을로 향했다.	fix	lookup
+dict:LEX-8604	くるまにのせて。	차에 태워.	fix	lookup
+dict:LEX-8604	太郎をくるまにのせた。	타로를 차에 태웠다.	fix	lookup
+dict:LEX-8604	ロバにのせた。	당나귀에 태웠다.	fix	lookup
+dict:LEX-8604	荷物を荷馬車にのせた。	짐을 짐마차에 올렸다.	keep	lookup
+dict:LEX-8604	荷物をふねにのせた。	짐을 배에 올렸다.	keep	lookup
+dict:LEX-8604	野菜は荷馬車にのせられ、運ばれた。	야채는 짐마차에 올려져, 옮겨졌다.	keep	lookup
+dict:LEX-8604	これをのせていきます。	이것을 올려 갑니다.	keep	lookup
+dict:LEX-8604	あたまのうえに のせてみて！	lacks:태워	keep	lookup
