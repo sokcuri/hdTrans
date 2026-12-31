@@ -8396,6 +8396,14 @@ spelling.slurred	こーすっと=こうすると
 spelling.slurred	こんだけど=こんだけど
 spelling.slurred	こんだけ=これだけ
 spelling.slurred	そんだけ=それだけ
+spelling.slurred	そんぐらい=そのぐらい
+spelling.slurred	そんくらい=そのくらい
+spelling.slurred	こんぐらい=このぐらい
+spelling.slurred	こんくらい=このくらい
+spelling.slurred	どんぐらい=どのぐらい
+spelling.slurred	どんくらい=どのくらい
+spelling.slurred	あんぐらい=あのぐらい
+spelling.slurred	あんくらい=あのくらい
 spelling.slurred	いけんの？=いけるの？
 spelling.slurred	なれんの？=なれるの？
 spelling.slurred	できんの？=できるの？
@@ -12663,6 +12671,10 @@ word.kana-before-word	ねんど
 word.kana-before-word	ぱんつ
 word.kana-before-word	あやとり
 word.kana-before-word	がん
+word.kana-before-word	しじみ
+word.kana-before-word	かんきつ
+word.kana-before-word	ざんげ
+word.kana-before-word	さといも
 word.adnominal-before-noun	この
 word.adnominal-before-noun	その
 word.adnominal-before-noun	あの
