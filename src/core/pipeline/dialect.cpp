@@ -3774,6 +3774,38 @@ static std::string WithoutSpaces(std::string_view text) {
     return joined;
 }
 
+// The てん PastTen asked about last during a scan, and whether a question word comes before it in its sentence.
+struct TenMemo {
+    unsigned long long scan = 0;
+    size_t pos = 0;
+    bool question = false;
+};
+static thread_local TenMemo gTen;
+
+// Whether w never goes on into a てん.
+static constexpr bool EndsBeforeTen(std::string_view w) { return !w.ends_with("て") && w.find("てん") == std::string_view::npos; }
+
+// QuestionBefore with asking for the てん at pos, over the text without its spaces, which part no sentence and no word there
+// (何 してん). During a scan it goes on from the てん asked about last: no question word or indefinite spans one.
+static_assert(std::ranges::all_of(kQuestionWords, EndsBeforeTen) && std::ranges::all_of(kIndefiniteAfter, EndsBeforeTen));
+static bool QuestionBeforeTen(std::string_view s, size_t pos) {
+    const unsigned long long scan = ScanOver(s);
+    const bool known = scan != 0 && gTen.scan == scan && gTen.pos <= pos;
+    size_t start = pos;
+    while (start > 0 && !(known && start == gTen.pos)) {
+        const text::Rune r = LastRune(s.substr(0, start));
+        if (In(r.cp, U"。！？!?」『「")) break;
+        start -= r.size;
+    }
+    bool question = known && start == gTen.pos && gTen.question;
+    if (!question) {
+        const std::string joined = WithoutSpaces(s.substr(start, pos - start));
+        question = QuestionBefore(joined, joined.size(), true);
+    }
+    if (scan != 0) gTen = {scan, pos, question};
+    return question;
+}
+
 // The Kansai てん of a past that explains at the end of a sentence or before けど (入れててん 入れてたんだ, 気付いてんけど
 // 気付いたんだけど, 冷たかってん 冷たかったんだ): たんだ, and ました after a polite stem (ぶつけてしまいましてん). After a stem in kanji, a
 // て form, the かっ of an adjective or a negative, and おっ, あっ, なっ after what they follow; other kana may spell a noun (がってん, かいてん). After a question word it is the ている of
@@ -3794,14 +3826,15 @@ static bool PastTen(std::string_view s, size_t pos, Match& m) {
     const bool donai = dict::EndsWithMember(HDTRANS_CLASS("dialect.asks-past-ten"), head) != 0;
     bool asked = false;
     for (size_t q = p; q < s.size() && In(At(s, q).cp, U"！!？?"); q += At(s, q).size) asked = asked || In(At(s, q).cp, U"？?");
-    const std::string_view sentence = SentenceBefore(head);
-    const bool asksWhy = asked && std::ranges::any_of(dict::ClassMembers(HDTRANS_CLASS("dialect.asks-why")),
-                                                      [&](std::string_view w) { return sentence.find(w) != std::string_view::npos; });
-    if (!donai) {
-        // A question is as likely about now (怒ってん？), but for one that asks why, and a question word counts across a space.
-        const std::string joined = WithoutSpaces(head);
-        if (QuestionBefore(joined, joined.size(), true) && !asksWhy) return false;
-        if (asked && !asksWhy) return false;
+    if (!donai && asked) {
+        // A question is as likely about now (怒ってん？), but for one that asks why.
+        const std::string_view sentence = SentenceBefore(head);
+        if (std::ranges::none_of(dict::ClassMembers(HDTRANS_CLASS("dialect.asks-why")),
+                                 [&](std::string_view w) { return sentence.find(w) != std::string_view::npos; })) {
+            return false;
+        }
+    } else if (!donai && QuestionBeforeTen(s, pos)) {
+        return false;
     }
     bool past = donai || dict::EndsWithMember(HDTRANS_CLASS("dialect.past-ten-stem"), head) != 0;
     if (head.ends_with("て")) past = TeOfTen(head);

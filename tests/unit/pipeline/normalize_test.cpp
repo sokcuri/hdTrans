@@ -610,6 +610,19 @@ HD_TEST(pipeline_spoken_forms_noun_before_n) {
     HD_CHECK_EQ(spoken("腹たてんです。"), std::string("腹たてるんです。"));
 }
 
+// A question word before the Kansai てん counts across a space, in its sentence alone, and for each てん after it.
+HD_TEST(pipeline_dialect_forms_ten_after_question) {
+    RunLookup runs;
+    runs.verbForm = [](const void*, std::string_view form) { return OneOfWords(form, {"怒る"}); };
+    const auto forms = [&](std::string_view text) { return DialectForms(text, runs); };
+    HD_CHECK_EQ(forms("怒ってんけど、怒ってんけど"), std::string("怒ったんだけど、怒ったんだけど"));
+    HD_CHECK_EQ(forms("何 怒ってんけど、怒ってんけど。怒ってんけど"), std::string("何 怒ってんけど、怒ってんけど。怒ったんだけど"));
+    HD_CHECK_EQ(forms("怒ってんけど、な んで怒ってんけど"), std::string("怒ったんだけど、な んで怒ってんけど"));
+    HD_CHECK_EQ(forms("怒ってんけど、何 も怒ってんけど"), std::string("怒ったんだけど、何 も怒ったんだけど"));
+    HD_CHECK_EQ(forms("怒ってんけど、あ いつ怒ってんけど"), std::string("怒ったんだけど、あ いつ怒ったんだけど"));
+    HD_CHECK_EQ(forms("怒ってんけどいつ怒ってんけど"), std::string("怒ったんだけどいつ怒ってんけど"));
+}
+
 HD_TEST(pipeline_spoken_forms_name_in_tan) {
     RunLookup runs;
     runs.verbForm = [](const void*, std::string_view) { return false; };

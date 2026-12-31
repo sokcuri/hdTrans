@@ -172,8 +172,8 @@ public:
     // and the raw text of the tokens before it; computed once for all tokens.
     int QuoteDepth(int j);
     // The depth of quotes open before byte start of text, the text a word of token j was found
-    // in: QuoteDepth(j) and the 「」『』 of text before start. When text is the raw text of token j,
-    // its marks are found with QuoteDepth, once for all tokens.
+    // in: QuoteDepth(j) and the 「」『』 of text before start. When text is the raw text of token j
+    // or the start of it, its marks are found with QuoteDepth, once for all tokens.
     int QuoteDepthAt(int j, std::string_view text, int start);
     // The quotes before byte start of text as QuoteDepthAt reads them, with the number of quotes
     // opened from depth 0 (settings.quoteCount before the first token): output::QuotesAfter of the
