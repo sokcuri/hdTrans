@@ -140,7 +140,7 @@ dict:jisjk:260890	何度だって言うけど 私は あなたの…	몇 번이�
 dict:jisjk:260890	何遍だって言っちゃうよ	몇 번이라도 말해버릴 거야	fix	local
 cx:datte-quote:15	何度だって 言わせてもらうさ	몇 번이라도 말하지	fix	rewrites
 dict:jisjk:260890	何度だって言うわよ	몇 번이라도 말할 거야	fix	local
-cx:datte-quote:20	そんなん考えてたって答えは出ないし	그런 생각하고 있어도 대답은 나오지 않고	fix	rewrites
+cx:datte-quote:20	そんなん考えてたって答えは出ないし	그런 것 생각하고 있어도 대답은 나오지 않고	fix	rewrites
 cx:datte-quote:20	正解なくても なくたって答えは僕らの胸の中に 沸騰した思いて掴むんだ	정답 없어도 않아도 대답은 우리의 가슴속에 비등한 생각이라고 잡는 거야	fix	rewrites
 cx:datte-quote:20	考えなくたって答えは出てる	생각하지 않아도 대답은 나오고 있다	fix	rewrites
 cx:datte-quote:20	そうやって かいがいしく 世話を焼いたって答えは出ないわよ	그렇게 바지런하게 보살펴 주어도 대답은 나오지 않아	fix	rewrites
