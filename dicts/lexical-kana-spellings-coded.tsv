@@ -41,3 +41,4 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 あぶり出	색출&AV@	M443			GN	20814	||1 &&2 S-1== "を" ||3 A-2== "VHn" S-2== "犯罪" S-2== "敵"	사람이나 범죄를 목적어로 하는 あぶり出す는 색출하다다. LEX-8701				w:46547
 そんたく	눈치 보기	N110			GN			LEX-8700				w:46548
 どういうように	어떻게	C0H0			GN			LEX-8701				w:46549
+忖度	추측&AV@	M449			GN			LEX-8700 뜻은 verb-object-senses:18, 19가 고른다				w:46550

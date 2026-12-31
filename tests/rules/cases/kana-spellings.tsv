@@ -111,3 +111,8 @@ lookup:tsukuru	兵士を造る	병사를 양성한다	keep	lookup
 lookup:tsukuru	人材を造る	인재를 양성한다	keep	lookup
 lookup:tsukuru	酒を造る	술을 빚는다	keep	lookup
 lookup:tsukuru	祇園造です	기온조입니다	keep	lookup
+pack:verb-object-senses:18	通報者の気持ちを忖度する	신고자의 마음을 헤아린다	fix	packs
+pack:verb-object-senses:18	社長の意向をそんたくした	사장의 의향을 헤아렸다	fix	packs
+pack:verb-object-senses:19	議員に忖度する	의원에게 눈치를 본다	fix	packs
+pack:verb-object-senses:19	議員にそんたくする組織風土	의원에게 눈치를 보는 조직 풍토	keep	packs
+lookup:kana-spelling	そばともつ煮を食べた。	메밀국수와 곱창 조림을 먹었다.	keep	lookup
