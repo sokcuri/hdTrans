@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.25)
+# Fails when a C++ file names a word class (HDTRANS_CLASS("NAME")) that classes.tsv lacks, else writes STAMP.
+# tests/word_classes.cmake checks the rest: classes without rows and classes nothing names.
+#   cmake -DSOURCE=<repository> -DSTAMP=<file> -P class_names.cmake
+file(READ "${SOURCE}/src/core/dict/builtin/classes.tsv" table)
+string(REGEX MATCHALL "\n//= [a-z][a-z0-9.-]*" classes "\n${table}")
+file(GLOB_RECURSE sources "${SOURCE}/src/*.cpp" "${SOURCE}/src/*.h" "${SOURCE}/tests/*.cpp" "${SOURCE}/tests/*.h")
+set(failures "")
+foreach(path IN LISTS sources)
+    file(READ "${path}" code)
+    string(REGEX MATCHALL "HDTRANS_CLASS\\([ \t\r\n]*\"[^\"]*" calls "${code}")
+    foreach(call IN LISTS calls)
+        string(REGEX REPLACE ".*\"" "" name "${call}")
+        if(NOT "\n//= ${name}" IN_LIST classes)
+            string(APPEND failures "${path}: classes.tsv has no class ${name}\n")
+        endif()
+    endforeach()
+endforeach()
+if(NOT failures STREQUAL "")
+    message(FATAL_ERROR "${failures}")
+endif()
+file(TOUCH "${STAMP}")

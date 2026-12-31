@@ -88,8 +88,8 @@ TSV만 고칩니다. `extra/kanji_on.tsv`(한자의 첫 음독, Unihan에서 `to
 `//= 부류<TAB>설명` 줄이 부류마다 하나씩 쓰임새를 적습니다. 코드는 부르는 곳마다 한 번 찾아 두는
 `HDTRANS_CLASS("부류")`로 부류를 대고 `dict::InClass(HDTRANS_CLASS("부류"), 단어)`, 한 글자를 보는
 `dict::InClassRune`, 글의 앞과 끝에 오는 단어를 보는 `dict::StartsWithMember`와 `dict::EndsWithMember`(파일 순서로
-첫 단어의 바이트 길이), 단어를 차례로 보는 `dict::ClassMembers`로 읽습니다. 표에 없는 부류 이름은 컴파일되지 않고,
-어느 코드도 부르지 않는 부류는 ctest `dicts.classes`가 찾습니다.
+첫 단어의 바이트 길이), 단어를 차례로 보는 `dict::ClassMembers`로 읽습니다. 표에 없는 부류 이름을 대면 빌드가
+실패하고(`cmake/class_names.cmake`), 어느 코드도 부르지 않는 부류는 ctest `dicts.classes`가 찾습니다.
 사전으로 불러오지 않는 내장 표라서 고치면 사전 캐시도 다시 만듭니다.
 
 ### 구문 표 (constructions.tsv)
