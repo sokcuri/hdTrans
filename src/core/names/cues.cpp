@@ -17,6 +17,7 @@
 #include "core/names/registry.h"
 #include "core/names/name_cues.h"
 #include "core/pipeline/sound.h"
+#include "core/text/hangul.h"
 #include "core/text/unicode.h"
 #include "core/text/utf8.h"
 #include "core/word/conjugation.h"
@@ -1202,6 +1203,26 @@ bool CreditNameAt(std::string_view before, std::string_view after) {
 
 }  // namespace
 
+const dict::UserEntry* Registry::KanaSpelling(std::string_view t) {
+    if (snap_ == nullptr) return nullptr;
+    for (const dict::UserEntry* e : snap_->TextPlain().Search(t, dict::LookupMode::General)) {
+        if (e->key == t && e->kana && !e->nameLayer) return e;
+    }
+    return FallbackWord(t);
+}
+
+const dict::UserEntry* Registry::FallbackWord(std::string_view t) {
+    if (snap_ == nullptr || snap_->KanaFallback() == nullptr) return nullptr;
+    for (const dict::UserEntry* e : snap_->KanaFallback()->Search(t, dict::LookupMode::General)) {
+        if (e->key != t || Flags(t).records > 0) continue;
+        const std::string sound = text::FromKana(t, text::Preset::Fan);
+        const std::vector<dict::Record> names = snap_->NameRecords(t);
+        const bool name = std::any_of(names.begin(), names.end(), [&](const dict::Record& r) { return text::SameSound(r.target, sound); });
+        return name ? nullptr : e;
+    }
+    return nullptr;
+}
+
 bool Registry::KanaWordRun(std::string_view t) {
     if (snap_ == nullptr || t.empty()) return false;
     const DictFlags f = Flags(t);
@@ -1221,10 +1242,8 @@ bool Registry::KanaWordRun(std::string_view t) {
         i += r.size == 0 ? 1 : r.size;
     }
     if (pipeline::internal::IsSoundKey(katakana)) return true;
-    // A kana spelling of a word of the base dictionary (おとこ 男, ははおや 母親, てんいん 店員).
-    for (const dict::UserEntry* e : snap_->TextPlain().Search(t, dict::LookupMode::General)) {
-        if (e->key == t && e->kana && !e->nameLayer) return true;
-    }
+    // A kana spelling of a word of the base dictionary (おとこ 男, ははおや 母親, はくしゅ 拍手).
+    if (KanaSpelling(t) != nullptr) return true;
     dict::LookupContext ctx;
     ctx.plain = &snap_->Plain();
     for (const dict::Candidate& c : snap_->GetWordInfo(t, dict::LookupMode::General, ctx).list) {
@@ -1411,7 +1430,8 @@ std::string Registry::ReadKanaLabels(std::string_view line, int* kana) {
         // work (おきゃくさん, おまわりさん).
         if (const std::size_t h = dict::EndsWithMember(HDTRANS_CLASS("honorific.name"), run); h > 0 && h < run.size()) {
             const DictFlags whole = Flags(run);
-            if (whole.common || whole.role || whole.human || whole.pronoun || run.starts_with("お") || run.starts_with("ご")) {
+            if (whole.common || whole.role || whole.human || whole.pronoun || KanaSpelling(run) != nullptr || run.starts_with("お") ||
+                run.starts_with("ご")) {
                 i = end;
                 continue;
             }
@@ -1441,11 +1461,15 @@ std::string Registry::ReadKanaLabels(std::string_view line, int* kana) {
         const bool bracketed = voice || BracketLabelAt(before, after) || SquareLabelAt(before, after);
         // Kana that ≫ closes after ≪ is speech (≪わかりました≫).
         const bool quoted = internal::AngleQuoteAt(before, after);
-        if (credit || (!field && !copula && !quoted && (voice ? !snap_->DictionaryWord(run) && KanaLabelName(run, bracketed) : SpeakerLabelAt(*snap_, before, after) && KanaLabelName(run, bracketed)))) {
+        const bool label = !field && !copula && !quoted && (voice ? !snap_->DictionaryWord(run) : SpeakerLabelAt(*snap_, before, after));
+        // A word that the engine reads in kana only where the line would be cut otherwise is written as that word (ようせい 요정).
+        const dict::UserEntry* word = label ? FallbackWord(run) : nullptr;
+        if (word != nullptr && !IsHangulText(word->target)) word = nullptr;
+        if (credit || word != nullptr || (label && KanaLabelName(run, bracketed))) {
             // A person row's reading (ゆうこ 유우코), else the kana as the names of the document are read, one long
             // vowel pair dropped (ゆう 유, しどう 시도).
             const DictFlags f = Flags(run);
-            std::string written = f.person || f.layerSurname || f.layerGiven ? RenderPart(run, true) : std::string();
+            std::string written = word != nullptr && !credit ? word->target : f.person || f.layerSurname || f.layerGiven ? RenderPart(run, true) : std::string();
             if (!IsHangulText(written)) written = Written(run);
             if (!written.empty()) {
                 if (kana != nullptr && !credit) {

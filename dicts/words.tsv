@@ -29078,3 +29078,5 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 どっちもどっち	피차일반	N110			GN			LEX-8327				w:45473
 骨折れ	뼈가 부러&AL@	M427			GN			LEX-8470				w:45474
 パク	박	N130	QPN	Wa	GN			LEX-8480				w:48900
+かあちゃん	엄마	N110	VHn		GN							w:48901
+パクつ	덥석 &L5@	M421			GN							w:48902

@@ -252,6 +252,12 @@ private:
     bool KanaLabelName(std::string_view t, bool bracketed);
     // Whether the dictionaries have the hiragana run t as a word whole (KanaLabelName).
     bool KanaWordRun(std::string_view t);
+    // The row by which the hiragana t spells a word of the base dictionary (とうさん 父さん), that of the layer kana-fallback
+    // too (FallbackWord); null for none.
+    const dict::UserEntry* KanaSpelling(std::string_view t);
+    // The row of the layer kana-fallback of the hiragana t (はくしゅ 拍手), unless the name layer has the kana as a name of that
+    // sound (にぼし 니보시); null for none.
+    const dict::UserEntry* FallbackWord(std::string_view t);
     // Whether the hiragana t is a word of the dictionary and a particle after it (どこまで: どこ まで,
     // それから), which is no name however often the document writes it (spec LEX-4828).
     bool WordThenParticle(std::string_view t);

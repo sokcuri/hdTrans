@@ -55,3 +55,16 @@ names:mid-line-label	そうか。 (徳田)はい。	has:(토쿠다)	fix	names
 names:mid-line-label	くるみは どうする？ (くるみ)もう入れたよ。	has:쿠루미는	fix	names
 names:mid-line-label	そうだ。 (アズサ)来たね。	has:(아즈사)	keep	names
 names:mid-line-label	くるみを食べた。	호두를 먹었다.	keep	names
+names:mid-line-label	(とうさん)はい、そうです。	(아버지) 네, 그렇습니다.	fix	names
+names:mid-line-label	そうか。 (とうさん)はい、そうです。	그런가. (아버지) 네, 그렇습니다.	keep	names
+names:mid-line-label	(ぼうさん)はい、そうです。	has:(스님)	fix	names
+names:mid-line-label	(はくしゅ)知りたくなりました。	(박수) 알고 싶어졌습니다.	fix	names
+names:mid-line-label	すごい！ (はくしゅ)え〜 すごい！	has:(박수)	keep	names
+names:mid-line-label	(ようせい)はい、そうです。	has:(요정)	fix	names
+names:mid-line-label	そうか。 (はかせ)はい、そうです。	has:(박사)	keep	names
+names:mid-line-label	(きつね)はい、そうです。	has:(여우)	fix	names
+names:mid-line-label	そうか。 (にぼし)はい、そうです。	has:(니보시)	fix	names
+names:mid-line-label	そうか。 (こころ)はい、そうです。	has:(코코로)	fix	names
+names:mid-line-label	(リスト)直ったの？	has:(리스트)	fix	names
+names:mid-line-label	(パフ)うわっ！	(퍼프) 우왓!	fix	names
+names:mid-line-label	そのままサクっとパクついた。	그대로 싹둑 덥석 물었다.	fix	names
