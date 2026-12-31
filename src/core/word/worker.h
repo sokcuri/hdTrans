@@ -279,6 +279,7 @@ private:
     // The candidates endings_ was made from: the same candidates make the same records again (an empty query drops
     // none by the text around), so DoLookup gives endings_ without making them.
     std::vector<dict::Candidate> endingsFound_;
+    std::vector<uint32_t> constraintKinds_;  // ApplyConstraints, by candidate
     int endingsFoundCount_ = -1;
 
     void Insert(Item* it);
