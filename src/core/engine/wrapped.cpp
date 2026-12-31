@@ -214,7 +214,13 @@ std::string_view LongestStart(dict::ClassId set, std::string_view s) {
 
 // Whether s, what follows the と that starts a line, is a verb in a form that is read with the
 // clause before it: a member of wrap.quote-verb that no longer member of wrap.quote-verb-apart covers.
-bool QuoteVerb(std::string_view s) {
+// となると takes only a noun or a bare predicate (冬 / となると); after any other end it opens a sentence,
+// 그렇게 되면 (無理ですね / となると).
+bool QuoteVerb(const WrapEdges& edges, std::string_view s) {
+    if (s.starts_with("なると") && edges.last &&
+        !(edges.last->detail == output::DetailClass::None ? edges.last->code.starts_with('1') : BareEnd(*edges.last))) {
+        return false;
+    }
     return LongestStart(HDTRANS_CLASS("wrap.quote-verb"), s).size() > LongestStart(HDTRANS_CLASS("wrap.quote-verb-apart"), s).size();
 }
 
@@ -237,7 +243,7 @@ bool QuoteStart(std::string_view line, const WrapEdges& edges, std::string_view 
                           LongestStart(HDTRANS_CLASS("wrap.quote-verb-apart"), rest).size();
     const bool verb = n.detail == output::DetailClass::Yougo && text::RuneCount(word) >= 2 &&
                       (word.size() < q.size() ? q.starts_with(word)
-                                              : word.starts_with(q) && q != "って" && (q != "と" || QuoteVerb(rest) || wish));
+                                              : word.starts_with(q) && q != "って" && (q != "と" || QuoteVerb(edges, rest) || wish));
     if (!particle && !verb) return false;
     const char32_t after = FirstRune(rest);
     if (In(after, kCommas) || In(after, U"…‥。｡！？!?")) return false;
@@ -476,7 +482,7 @@ tokenizer::LineBreak WordsAt(std::string_view line, const WrapEdges& edges, std:
         // The particle of a quotation that closes the line before (離れない / といいます, 柔らかい / という数値) may
         // belong to its ending.
         if (next.starts_with("という") || next.starts_with("って") ||
-            (next.starts_with("と") && QuoteVerb(next.substr(std::string_view("と").size()))) || QuoteStart(line, edges, next, *nextEdges.first)) {
+            (next.starts_with("と") && QuoteVerb(edges, next.substr(std::string_view("と").size()))) || QuoteStart(line, edges, next, *nextEdges.first)) {
             head.start = std::min(head.keyEnd, static_cast<int>(std::string_view(next.starts_with("と") ? "と" : "って").size()));
             head.text.remove_prefix(std::min(head.text.size(), static_cast<std::size_t>(head.start)));
         } else if (bound > 0) {

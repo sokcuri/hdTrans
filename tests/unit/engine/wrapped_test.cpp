@@ -110,6 +110,13 @@ HD_TEST(engine_wrapped_goes_on) {
     HD_CHECK(GoesOn("遅い", Edges({cold}), "って言いたい", Edges({Word("って", "200")})));
     HD_CHECK(!GoesOn("なってくる", comes, "と、その時", Edges({Word("と", "200")})));
     HD_CHECK(!GoesOn("なってくる", comes, "で 決まったの？", Edges({Word("で", "221")})));
+    // となると after a noun or a bare predicate, not after another end of the line.
+    const WrapEdges becomes = Edges({Verb("となる", "と", "4면")});
+    HD_CHECK(GoesOn("やはり冬", Edges({Word("やはり", "300"), Word("冬", "110")}), "となると寒い", becomes));
+    HD_CHECK(GoesOn("なってくる", comes, "となると寒い", becomes));
+    HD_CHECK(!GoesOn("降ります", Edges({Word("雨", "110"), Verb("降", "ります", "7니다", 10)}), "となると、中止", becomes));
+    HD_CHECK(!GoesOn("するかしないか", Edges({Verb("する", "", "4다"), Word("か", "200")}), "となると、難しい", becomes));
+    HD_CHECK(GoesOn("降ります", Edges({Word("雨", "110"), Verb("降", "ります", "7니다", 10)}), "といいます", Edges({Verb("といい", "ます", "7니다")})));
     // という and the like, and a case particle before a letter, after a word of a clause.
     const WrapEdges none = Edges({Word("誰", "120"), Verb("いなか", "った", "5다", 6)});
     WrapWord say = Word("とい", "4U0");
