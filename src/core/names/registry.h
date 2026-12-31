@@ -162,7 +162,8 @@ public:
     // line with each hiragana name of a speaker label at its start written in Hangul by its sound
     // ((のぼる)うん 노보루, ［たまお］はい, ゆう：うん, ひかる「待って」): a run of two to six kana that the
     // dictionaries have as no whole common word, role or sound, read as the katakana names are (spec LEX-5800).
-    std::string ReadKanaLabels(std::string_view line);
+    // So is one inside the line where a turn starts (LEX-8480); kana, when given, gets the count of its characters.
+    std::string ReadKanaLabels(std::string_view line, int* kana = nullptr);
     // line with each given name of two hiragana and one kanji of name.kana-given-tail-reading before an honorific
     // written in Hangul by its sound (とみ子さん 토미코, なつ美ちゃん 나츠미): the name layer has the whole reading
     // as a given name and the dictionaries have no word written so (いい子ちゃん; spec LEX-8312).

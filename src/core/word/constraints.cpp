@@ -1115,6 +1115,22 @@ bool SpellingVariant(std::string_view a, std::string_view b) {
     return a.substr(text::DecodeRune(a).size) == b.substr(text::DecodeRune(b).size);
 }
 
+// Whether three kanji or more follow in which no word or name of two characters, title or honorific starts: one kanji
+// before them is a part of a compound (光 in 光衝招撃), where a surname has a given name or a title after it.
+bool InOpaqueCompound(const dict::Snapshot& snapshot, std::string_view after) {
+    int run = 0;
+    for (std::string_view rest = after; NameClassOf(FirstChar(rest)) == kClassKanji; run++) {
+        const std::size_t one = FirstChar(rest).size();
+        const std::vector<std::size_t> names = snapshot.PersonKeysAt(rest);
+        if (snapshot.WordAt(rest) > one || (!names.empty() && names.back() > one) ||
+            (run > 0 && dict::StartsWithMember(HDTRANS_CLASS("honorific.name"), rest) > 0)) {
+            return false;
+        }
+        rest.remove_prefix(one);
+    }
+    return run >= 3;
+}
+
 struct CuedReading {
     const dict::Codes* codes = nullptr;
     std::string_view target;
@@ -1132,6 +1148,7 @@ CuedReading CuedName(const dict::Snapshot& snapshot, const std::vector<dict::Can
                    (c.source.size() > source.size() ||
                     (c.source.size() == source.size() && InflectsAfter(after, c.codes->part.ClassDigit() == '8')));
         }) ||
+        (text::RuneCount(source) == 1 && AllOfClass(source, kClassKanji) && InOpaqueCompound(snapshot, after)) ||
         // Nor in a longer kanji word that starts with it (光子 미츠코 beside 光ちゃん; spec LEX-5175).
         std::any_of(list.begin(), list.end(), [&](const dict::Candidate& c) {
             return c.codes != nullptr && c.source.size() > source.size() && c.source.starts_with(source) &&

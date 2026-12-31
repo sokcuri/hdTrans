@@ -15553,7 +15553,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 山ヒダ	산 주름	N110	VPl		GN				llm		やまひだ	w:15466
 山ビーバー	산비버	N110			GN						やまビーバー	w:15467
 山中	야마나카	N110			GN				xxx llm	1		w:15468
-山内	야마우치	N110			GN				xxx llm	1		w:15469
+山内	야마우치	N130	QPN	Wa	GN				xxx llm	1		w:15469
 山分け	똑같이 나눔	I110			GN				xxx llm	1		w:15470
 山口三菱ふそう自動車販売	야마구치 미츠비시후소자동차판매	I110			GN				xxx llm	1		w:15471
 山口県経済農業協同組合連合	야마구치현 경제농업협동조합연합	I110			GN				xxx llm	1		w:15472

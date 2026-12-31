@@ -15,7 +15,7 @@ constraint:cued-name	(こころ)は〜い	(코코로) 네에~	fix	lookup
 constraint:cued-name	（わかば）怖いって	(와카바) 무섭다고	fix	lookup
 constraint:cued-name	⚟（大志）大丈夫ですか？	⚟(타이시) 괜찮습니까?	fix	lookup
 constraint:cued-name	[無線](武)06 了解｡	[무선](타케시) 06 알았어.	fix	lookup
-constraint:cued-name	(ｽﾀｼﾞｵ:山内) 何だ？ これ｡	(스튜디오:야마노우치) 뭐야? 이것.	fix	lookup
+constraint:cued-name	(ｽﾀｼﾞｵ:山内) 何だ？ これ｡	(스튜디오:야마우치) 뭐야? 이것.	fix	lookup
 constraint:cued-name	（大柳　えつ子）できましたよ	(오오야나기 에츠코) 할 수 있었어요	keep	lookup
 constraint:cued-name	（瑠璃　紫苑）おかえり。	(루리 시온) 어서 와.	fix	lookup
 constraint:cued-name	(しずか･高原)ん？	(시즈카·타카하라) 응?	fix	lookup

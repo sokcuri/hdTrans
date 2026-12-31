@@ -1,0 +1,49 @@
+# 규칙: LEX-8480
+rule	input	expected	kind	layer
+names:mid-line-label	失格です。 (春日)えっ？	실격입니다. (카스가) 어?	fix	names
+names:mid-line-label	雨だ。 (葉月)帰ろう。	비다. (하즈키) 돌아가자.	fix	names
+names:mid-line-label	逆だよ！ (猪狩)えっ 逆？	반대야! (이가리) 어 반대?	fix	names
+names:mid-line-label	そうなんです。 (平野)そっか。	그렇습니다. (히라노) 그렇구나.	fix	names
+names:mid-line-label	誰だ？ (弥生)私よ。	누구야? (야요이) 나야.	fix	names
+names:mid-line-label	行くぞ！千里≫うん。	가겠어! 치사토≫응.	fix	names
+names:mid-line-label	できましたか。大吉≫できました。	할 수 있었습니까. 다이키치≫할 수 있었습니다.	fix	names
+names:mid-line-label	出てこない。安住》英語にしたの？	나오지 않는다. 아즈미》영어로 했어?	fix	names
+names:mid-line-label	そう…林》得意な分野だ。	그렇게…하야시》자신 있는 분야다.	fix	names
+names:mid-line-label	わかったでしょ？ (たける)わかった。	알았잖아? (타케루) 알았다.	fix	names
+names:mid-line-label	よしと。 (たくや)少ねえ！	좋아. (타쿠야) 적어!	fix	names
+names:mid-line-label	めっちゃいい。 (せいや)うん。	엄청 좋다. (세이야) 응.	fix	names
+names:mid-line-label	心地いい。 (金子・村上)え〜。	has:(카네코	fix	names
+names:mid-line-label	違うんですけど (基)えっ	has:(모토이) 어	fix	names
+names:mid-line-label	「あれで？」 (小手)「はい」	「그걸로?」 (코테) 「네」	fix	names
+names:mid-line-label	失格‼ (春日)ないんですって！	has:(카스가)	fix	names
+names:mid-line-label	もう わかった！ (なおと)はい。	has:(나오토) 네	fix	names
+names:mid-line-label	(海・光・風)行くぞ！ 光衝招撃！	lacks:미츠루충	fix	names
+names:mid-line-label	≪わかりました≫	≪알겠습니다≫	fix	names
+names:mid-line-label	≪しないわよ≫	lacks:시나이	fix	names
+names:mid-line-label	ここからは「はい」	여기에서는 「네」	fix	names
+names:mid-line-label	いいんですよ≫もっと近くで	has:좋아요≫	fix	names
+names:mid-line-label	(たたくおと)カン！	lacks:타타쿠	fix	names
+names:mid-line-label	(ふうせんが われるおと)あ〜！	has:(풍선이 깨지는	fix	names
+names:mid-line-label	(左)はい。	(왼쪽) 네.	fix	names
+names:mid-line-label	(完)はい。	(완) 네.	fix	names
+names:mid-line-label	東京 (左)晴れ	도쿄 (왼쪽) 맑음	keep	names
+names:mid-line-label	彼は笑った。(右)こっちだ。	has:(오른쪽)	keep	names
+names:mid-line-label	今日は(水)です。	오늘은 (수)입니다.	keep	names
+names:mid-line-label	と言った。(笑)そうですね。	이렇게 말했다. (웃음) 그렇네요.	keep	names
+names:mid-line-label	そうか。 (スタッフ)はい。	그런가. (스태프) 네.	keep	names
+names:mid-line-label	そうだ。 (拍手)ありがとう。	그래. (박수) 고마워.	keep	names
+names:mid-line-label	そうか。(菅谷)はい。	그런가. (스가야) 네.	keep	names
+names:mid-line-label	次の場所。公園「緑の丘」	다음 장소. 공원 「초록 언덕」	keep	names
+names:mid-line-label	次の場所。【公園】「緑の丘」	다음 장소. 【공원】「초록 언덕」	keep	names
+names:mid-line-label	今日の【速報】大雨のため運休	오늘의 【속보】큰 비 때문에 운휴	keep	names
+names:mid-line-label	《そっか…未来》と言った。	《그렇구나…미래》라고 말했다.	keep	names
+names:mid-line-label	「ええっ！？（くらり）」	「에엣!? (어질)」	keep	names
+names:mid-line-label	昨日は (たぶん)晴れだった。	어제는 (아마) 맑음이었다.	keep	names
+names:mid-line-label	≪桜≫の城は遠い。	≪사쿠라≫의 성은 멀다.	keep	names
+names:mid-line-label	(社 美彌子)同感。	(야시로 미야코) 동감.	keep	names
+names:mid-line-label	(新)さすが新兄！	(아라타) 역시 아라타형!	keep	names
+names:mid-line-label	そうだ。 (公園)行こう。	그래. (공원) 가자.	keep	names
+names:mid-line-label	対立は解消されないと述べました。	대립은 해소되지 않는다고 말했습니다.	fix	names
+names:mid-line-label	(林)さすが林嶺亜選手！	has:하야시	keep	names
+names:mid-line-label	見るからにな。 (山内)ほな 行くよ。	has:(야마우치)	keep	names
+names:mid-line-label	山内さんが来た。	야마우치 씨가 왔다.	fix	names

@@ -134159,7 +134159,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 下成佐登子	시모나리 사토코	N130	QPNVHn		GN							names.433718
 下成駅	하성역	N130	QCTVPl		GN							names.433719
 下所駅	하소역	N130	QCTVPl		GN							names.433720
-下手	시모테	N130	QPNVHn	Wa	GN							names.433721
 下手人	하수인	N110			GN						げしゅにん	names.433722
 下手大輔	시모테 다이스케	N130	QPNVHn		GN							names.433723
 下手渡藩	시모테도번	N130	QCTVPl		GN							names.433724
@@ -154486,7 +154485,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 住吉神社	스미요시 신사	N130	QWK		GN						すみよしじんじゃ	names.454316
 住吉美紀	스미요시 미키	N130	QPNVHn		GN							names.454317
 住吉鳥居前停留場	스미요시토리이마에 정류장	N130	QCTVPl		GN							names.454318
-住宅	스미타쿠	N130	QPNVHn	Wa	GN							names.454319
 住宅地	주택지	N110			GN							names.454320
 住宅正人	스미타쿠 마사토	N130	QPNVHn		GN							names.454321
 住宅街	주택지	N110			GN							names.454322
@@ -164656,7 +164654,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 公営競技	공영경기	N110			GN							names.464689
 公団ゴシック	공단 고딕	N110			GN							names.464690
 公国	공국	N130	QCTVPl		GN						こうこく	names.464691
-公園	코엔	N130	QPNVHn	Wb	GN							names.464692
 公園	공원	N110			GN							names.464693
 公園のトイレ	공원 화장실	N110			GN							names.464694
 公園の革命	공원 혁명	N130	VGt		GN							names.464696
@@ -166578,7 +166575,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 内路村	나이로촌	N130	QCTVPl		GN							names.466629
 内輪	내부	N110			GN						うちわ	names.466630
 内辺山	내변산	N130	QCTVPl		GN							names.466631
-内部	우치베	N130	QPNVHn	Wb	GN						うちべ	names.466633
 内部マケドニア革命組織	내부 마케도니아 혁명 기구	N130	VGt		GN							names.466634
 内部マケドニア革命組織・ブルガリア国民運動	내부 마케도니아 혁명 기구-불가리아 국민운동	N130	VGt		GN							names.466635
 内部マケドニア革命組織・マケドニア国家統一民主党	내부 마케도니아 혁명 기구-마케도니아 국민통합민주당	N130	VGt		GN							names.466636
@@ -169441,7 +169437,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 利為	토시나리	N130	QPNVHn	Wb	GN						としなり	names.469575
 利物浦	리버풀	N110			GN							names.469576
 利生	리쇼	N130	QPNVHn	Wb	GN						りしょう	names.469577
-利用	도시모치	N130	QPNVHn	Wb	GN							names.469578
 利用規約に同意したい	이용약관에 동의하고 싶어	N130	QWK		GN							names.469579
 利田	카가타	N130	QPNVHn	Wa	GN						かがた	names.469580
 利田優子	카가타 유코	N130	QPNVHn		GN							names.469581
@@ -180724,7 +180719,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 印籠	인롱	N110			GN							names.481005
 印紙法会議	인지세법 회의	N130	VGt		GN							names.481006
 印虎ひかる	인코 히카루	N130	QPNVHn		GN						いんこ ひかる	names.481007
-印象	인쇼	N130	QPNVHn	Wb	GN							names.481008
 印象・日の出	인상, 해돋이	N130	QWK		GN							names.481009
 印象主義	인상주의	N110			GN							names.481010
 印象主義音楽	인상주의 음악	N130	VGt		GN							names.481011
@@ -227592,7 +227586,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 対空機関砲	대공기관포	N110			GN							names.528831
 対空砲	대공포	N110			GN							names.528832
 対空砲火	대공포화	N110			GN							names.528833
-対立	타이리츠	N130	QPNVHn	Wb	GN							names.528834
 対等	대등	N110			GN							names.528835
 対策	대응조치	N110			GN							names.528836
 対策委員会	대책위원회	N110			GN							names.528837

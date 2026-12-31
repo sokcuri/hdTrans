@@ -16758,6 +16758,9 @@ name.kana-given-tail-reading	美=み
 name.kana-given-tail-reading	江=え
 name.kana-given-tail-reading	代=よ
 name.kana-given-tail-reading	枝=え
+//= name.kana-label-sound	Nouns in hiragana that end a sound caption after the verb it describes (たたくおと): such a run in a label is no name (spec LEX-8480).
+name.kana-label-sound	おと
+name.kana-label-sound	こえ
 //= name.place-tail	Kana and kanji after a kanji run that make it the name of a place (桜台が丘, 緑ヶ丘), no person (spec LEX-8403).
 name.place-tail	が丘
 name.place-tail	ヶ丘

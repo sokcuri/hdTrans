@@ -46939,7 +46939,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 突発性難聴	돌발성 난청	N110			GN							names.674147
 突発的	돌발적	N110			GN							names.674148
 突破	돌파	N110			GN							names.674149
-突破	톳파	N130	QPNVHn	Wb	GN							names.674150
 突破CALL119	돌파 CALL119	N110			GN							names.674151
 突破交番	돌파 파출소	N110			GN						とっぱこうばん	names.674152
 突破交番特別編	돌파 파출소 특별편	N130	QWK		GN							names.674153
@@ -70649,7 +70648,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 菌活	균활	N110			GN						きんかつ	names.698314
 菌狗	균구	N110			GN							names.698315
 菌類	균계	N110			GN							names.698316
-菓子	카시	N130	QPNVHn	Wb	GN						かし	names.698318
 菓子屋	과자 가게	N110			GN							names.698319
 菓子永里那	카시 에리나	N130	QPNVHn		GN						かしえりな	names.698320
 菓彩	카사이	N130	QPNVHn	Wb	GN						かさい	names.698321
@@ -84317,7 +84315,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 課長とモリ君	과장과 모리 군	N110			GN						かちょうともりくん	names.712201
 課長バカ一代	과장 바보 일대	N130	QWK		GN						かちょうばかいちだい	names.712202
 課長王子	과장 왕자	N130	QWK		GN							names.712204
-課題	문제	N130	QPNVHn	Wb	GN							names.712205
 課題絵	과제 그림	N110			GN							names.712206
 誹謗中傷サイト	비방 중상 사이트	N110			GN							names.712207
 誼	요시미	N130	QPNVHn	Wb	GN							names.712208

@@ -1585,7 +1585,7 @@ output::Pieces KataSpeech(const output::Pieces& text, const LineContext& ctx, co
             }
             label = std::min(names::internal::CaptionLabelEnd(head), line[0].text.size());
         }
-        int kata = 0, japanese = 0, hira = 0;
+        int kata = 0, japanese = ctx.labelKana, hira = ctx.labelKana;
         for (const output::Piece& p : line) {
             const std::string_view t = TextOf(p);
             kata += CountRunes(t, IsKatakanaRune);

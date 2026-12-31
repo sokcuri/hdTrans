@@ -1175,7 +1175,7 @@ LineFacts ReadLine(DocumentContext& doc, std::string_view line) {
     std::string cueText;
     const std::string kin = pipeline::internal::WriteKinTerms(line, doc.female, KanjiWordHolds, doc.snap);
     facts.text = r.DropReadings(names::StripRuby(kin), &cueText, &facts.cued);
-    facts.text = r.ReadKanaLabels(facts.text);
+    facts.text = r.ReadKanaLabels(facts.text, &facts.labelKana);
     facts.text = r.ReadKanaGivens(facts.text);
     facts.text = r.ReadBoxNames(facts.text);
     const std::string_view cues = cueText.empty() ? std::string_view(facts.text) : std::string_view(cueText);
@@ -1371,6 +1371,7 @@ LineLookup LookupOf(DocumentContext& doc, const LineFacts& facts) {
     }
     for (const std::string& t : facts.uncued) out.cued.erase(t);
     out.prose = facts.prose;
+    out.labelKana = facts.labelKana;
     return out;
 }
 
@@ -1388,6 +1389,7 @@ LineContext ContextOf(const DocumentContext& doc, const LineLookup& lookup) {
     ctx.lookup.named = &doc.named;
     ctx.prose = &doc.prose;
     ctx.lineProse = &lookup.prose;
+    ctx.labelKana = lookup.labelKana;
     if (doc.names != nullptr && !doc.names->persons.empty()) ctx.listed = &doc.names->persons;
     return ctx;
 }
