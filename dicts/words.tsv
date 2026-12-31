@@ -29080,7 +29080,5 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 パク	박	N130	QPN	Wa	GN			LEX-8480				w:48900
 かあちゃん	엄마	N110	VHn		GN							w:48901
 パクつ	덥석 &L5@	M421			GN							w:48902
-玉川	타마카와	N130	QPNVPl	Wa	GN			LEX-8480		1		w:48990
+玉川	타마가와	N130	QPNVPl	Wa	GN			LEX-8480		1		w:48990
 田上	타가미	N130	QPNVPl	Wa	GN			LEX-8480		1		w:48991
-玉川太福	타마가와 다이후쿠	N130	QPNVHn		GN			LEX-8480				w:48992
-玉川祐子	타마가와 유우코	N130	QPNVHn		GN			LEX-8480				w:48993
