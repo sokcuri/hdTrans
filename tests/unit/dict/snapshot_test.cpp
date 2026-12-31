@@ -235,12 +235,12 @@ HD_TEST(SnapshotFolderLayers) {
                 "[走] 달리&AD@ M428|||GN r0 id13\n"
                 "[走] 뛰&AH@ M428|||GN r0 id3\n"
                 "[走る] 달리다 N110|||GN r0 id21");
-    // Hidden and comment lines are not loaded; the key D is the sentinel of mode 1.
+    // Hidden and comment lines are not loaded; the key D is the sentinel of mode 1, which no text finds.
     HD_CHECK_EQ(Show(s.GetWordInfo("隠", LookupMode::General, none)), "count 0");
     HD_CHECK_EQ(Show(s.GetWordInfo("#注", LookupMode::General, none)), "count 0");
     HD_CHECK_EQ(Show(s.GetWordInfo("", LookupMode::AdjectivalNounEnding, none)), "count 1\n[] 1고 U5I1|||GN r0 id12");
     HD_CHECK_EQ(Show(s.GetWordInfo("Dragon", LookupMode::General, none)), "count 0");
-    HD_CHECK_EQ(Show(s.GetWordInfo("Dragon", LookupMode::AdjectivalNounEnding, none)), "count 1\n[] 1고 U5I1|||GN r0 id12");
+    HD_CHECK_EQ(Show(s.GetWordInfo("Dragon", LookupMode::AdjectivalNounEnding, none)), "count 0");
 
     // Exact lookups return the stored records: tags resolved by the part-of-speech table.
     HD_CHECK_EQ(Show(s.RetrieveRecords("山田", LookupMode::General)), "[山田] 야마다 N130|QPN|Wa|GN r0 id14");
