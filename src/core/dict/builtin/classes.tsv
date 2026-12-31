@@ -1348,14 +1348,6 @@ casual.nna-word	あり得んな
 casual.nna-word	見えんな
 casual.nna-word	聞こえんな
 casual.nna-word	ええねんな
-casual.nna-word	言えんな
-casual.nna-word	食えんな
-casual.nna-word	行けんな
-casual.nna-word	笑えんな
-casual.nna-word	来れんな
-casual.nna-word	見れんな
-casual.nna-word	寝れんな
-casual.nna-word	食べれんな
 casual.ni-naru-stem	嫌
 casual.ni-naru-stem	いや=嫌
 casual.ni-naru-stem	イヤ=嫌
@@ -17647,6 +17639,9 @@ noun.trouble	骨折
 //= follower.quoting-noun	Nouns after such a って that the quotation describes, before which it is という (こいよって感じだ, かなって気持ち).
 //= follower.noda-noun	Nouns after んだなって that the quotation describes, besides follower.quoting-noun (行くんだなってことは 가는구나라는 것은, んだなって時); any other word there takes と.
 //= adjective.act-judged	Starts of the words that judge an act named by a clause in って, which is their topic, (다)는 건 (生きるって素晴らしい 산다는 건 훌륭하다; not うるさい or しつこい, said of one who keeps saying it).
+//= adverb.ability-given	Adverbs with which a potential says that one can, not that one cannot (もう一度会えんな, やっと眠れんな): the ん of the potential before な is る unless は or も follows the adverb (もう一度は会えんな; spec LEX-5073).
+//= adverb.marvel	Adverbs by which one marvels at what another can do or dares to (よくそんなこと言えんな, よう 横で踊れんな): the ん of a potential before な after one is る (말할 수 있군; spec LEX-5073).
+//= casual.nna-potential	Potentials with んな whose ん is the negative although the dictionary has the spelling with る or not the verb (言えんな 말할 수 없네), but where the sentence gives the ability (adverb.marvel, adverb.ability-given; spec LEX-5073).
 //= contraction.n-janai-scold	The ends of a scolding after a ん that stands for るん after a verb stem in the え row (ふざけんじゃないよ, 心配させんじゃないわよ; spec LEX-5070), as the rough じゃねえ is.
 //= segment.bound-follower	Words that go on from the predicate before a space, which does not end its phrase there (行きます から, 話します よう).
 //= segment.no-predicate	Words that end like a predicate and are none, before a space.
@@ -19055,6 +19050,38 @@ adjective.act-judged	変だ
 adjective.act-judged	変で
 adjective.act-judged	変よ
 adjective.act-judged	変じゃ
+adverb.ability-given	もう一度
+adverb.ability-given	もう一回
+adverb.ability-given	もう１度
+adverb.ability-given	もう１回
+adverb.ability-given	もう1度
+adverb.ability-given	もう1回
+adverb.ability-given	もういちど
+adverb.ability-given	もういっかい
+adverb.ability-given	やっと
+adverb.ability-given	ようやく
+adverb.ability-given	今度こそ
+adverb.ability-given	いつでも
+adverb.ability-given	どこでも
+adverb.ability-given	これで
+adverb.ability-given	これなら
+adverb.marvel	よく
+adverb.marvel	よくも
+adverb.marvel	良く
+adverb.marvel	良くも
+adverb.marvel	よう
+adverb.marvel	ようも
+adverb.marvel	よお
+adverb.marvel	よぉ
+adverb.marvel	よー
+casual.nna-potential	言えんな
+casual.nna-potential	食えんな
+casual.nna-potential	行けんな
+casual.nna-potential	笑えんな
+casual.nna-potential	来れんな
+casual.nna-potential	見れんな
+casual.nna-potential	寝れんな
+casual.nna-potential	食べれんな
 contraction.n-janai-scold	じゃないよ
 contraction.n-janai-scold	じゃないわよ
 contraction.n-janai-scold	じゃないぞ

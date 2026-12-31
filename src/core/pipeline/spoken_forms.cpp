@@ -2885,8 +2885,9 @@ std::string SpokenForms(std::string_view in, bool exclamationNa, bool dialectFor
             if (runs.verb != nullptr && m.group[1] != "する") {
                 // group 1 is the last kana of the verb, at the start of the match
                 const std::string_view verb = source.substr(0, m.begin + m.group[1].size());
-                // What one can do is not forbidden: いけるんじゃない says it seems to work.
-                if (dict::EndsWithMember(HDTRANS_CLASS("verb.can-do"), verb) > 0) {
+                // What one can do is not forbidden: いけるんじゃない, 住めるんじゃない say it seems to work.
+                if (dict::EndsWithMember(HDTRANS_CLASS("verb.can-do"), verb) > 0 ||
+                    (m.group[1] == "る" && !stem.empty() && PotentialStem(source, stem.size() - LastRune(stem).size, runs))) {
                     return paused && At(source, m.end).cp == U' ' ? std::string(m.group[0]) : Group1Plus(m, "んじゃないの");
                 }
                 // A verb spelled in katakana is the verb in hiragana (ナメるんじゃねえ なめる).
@@ -2895,18 +2896,21 @@ std::string SpokenForms(std::string_view in, bool exclamationNa, bool dialectFor
                     return std::string(m.group[0]);
                 }
             }
-            if (!m.group[3].empty()) return Cat({m.group[1], "な", m.group[3], m.group[2]});
+            // Two kanji that spell a verb of the dictionary with the す are that verb, not する said short (見逃すんじゃねえぞ; not 自殺すんじゃねえぞ).
+            std::string_view end = m.group[1];
+            if (end == "する" && runs.verbForm != nullptr) {
+                std::string_view head = stem;
+                for (int k = 0; k < 2; k++) head.remove_suffix(LastRune(head).size);
+                if (runs.verbForm(runs.context, Cat({stem.substr(head.size()), "す"}))) end = "す";
+            }
+            if (!m.group[3].empty()) return Cat({end, "な", m.group[3], m.group[2]});
             if (paused) {
-                // A verb of the dictionary in す is no する said short (見逃すんじゃねえぞ 絶対だ).
-                if (At(source, m.end).cp == U' ' && m.group[1] == "する" && DictionaryVerbEnds(source.substr(0, m.begin), "す", runs)) {
-                    return std::string(m.group[0]);
-                }
                 // With よ, as な alone is a remark after a subject (お前が泣くな、 우는구나) and after て (見てるな 보고 있네).
-                std::string out = Cat({m.group[1], "なよ、"});
+                std::string out = Cat({end, "なよ、"});
                 text::AppendRune(out, output::kSilentComma);
                 return out;
             }
-            return Group1Plus(m, "なよ");
+            return Cat({end, "なよ", m.group[2]});
         });
         text = ReplaceAll(text, AppealJanai, [](const Match& m) {
             const Match g = Rematch(m, AppealJanai);

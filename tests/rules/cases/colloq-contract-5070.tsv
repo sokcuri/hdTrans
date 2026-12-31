@@ -183,3 +183,24 @@ normalize:ru-contraction	ナメんじゃないよ この世界。	얕보지 마 
 normalize:ru-contraction	あばれんじゃないよ。	날뛰지 마.	fix	normalize
 normalize:ru-contraction	きけんじゃないよ。	위험하지 않아.	keep	normalize
 normalize:ru-contraction	しけんじゃねえよ。	시험이 아니야.	keep	normalize
+normalize:prohibition-nna	血は争えんな。	피는 부정할 수 없네.	fix	normalize
+normalize:prohibition-nna	年には勝てんな。	나이는 어쩔 수 없네.	fix	normalize
+normalize:prohibition-nna	なかなか会えんな。	좀처럼 만날 수 없네.	fix	normalize
+normalize:prohibition-nna	気持ちよく眠れんな。	기분 좋게 잘 수 없네.	fix	normalize
+normalize:prohibition-nna	体によくない酒は飲めんな。	몸에 좋지 않은 술은 마실 수 없네.	fix	normalize
+normalize:prohibition-nna	よく寝たけど、まだ動けんな。	잘 잤지만, 아직 움직일 수 없네.	fix	normalize
+normalize:prohibition-nna	よくそんなこと言えんな ドラムに	잘 그런 일 말할 수 있군 드럼에	fix	normalize
+normalize:prohibition-nna	よく正気でいられんな お前	잘 제정신으로 있을 수 있는구나 너	fix	normalize
+normalize:prohibition-nna	よう 横で踊れんな。	요우 옆에서 춤출 수 있군.	keep	normalize
+normalize:prohibition-nna	お前よくそんなこと言えんな。	너 잘 그런 일 말할 수 있군.	keep	normalize
+normalize:prohibition-nna	よくそんなこと言えんなお前	잘 그런 일 말할 수 있군 너	keep	normalize
+normalize:prohibition-nna	よくこんな寒い中で遊べんな。	잘 이런 추운 가운데 놀 수 있군.	keep	normalize
+normalize:prohibition-nna	よくもまあ、そんなことが言えんな。	잘도 뭐, 그런 일을 말할 수 있군.	keep	normalize
+normalize:prohibition-nna	よくこんな奴に勝てんな。	잘 이런 녀석을 이길 수 있군.	keep	normalize
+normalize:prohibition-nna	よく見えんな。	잘 보이지 않지.	keep	normalize
+normalize:prohibition-nna	悪口言うてくんな 腹立つから	욕 말해 오지 마 화가 나니까	fix	normalize
+normalize:prohibition-nna	もう１回 会えんな。	1회 더 만날 수 있군.	keep	normalize
+normalize:prohibition-nna	今度こそ勝てんな！	이번에야말로 이길 수 있군!	keep	normalize
+normalize:prohibition-nna	もう一度は会えんな。	한번 더는 만날 수 없네.	fix	normalize
+normalize:prohibition-nna	やっと着いたけど、もう動けんな。	드디어 도착했지만, 이제 움직일 수 없네.	fix	normalize
+normalize:prohibition-nna	もう二度と会えんな。	이제 두 번 다시 만날 수 없네.	fix	normalize

@@ -13,6 +13,32 @@
 
 namespace hdTrans::pipeline::internal {
 
+bool PotentialStem(std::string_view s, size_t pos, const RunLookup& runs) {
+    static constexpr std::u32string_view kERow = U"えけげせてねべめれ";
+    static constexpr std::u32string_view kURow = U"うくぐすつぬぶむる";
+    if (runs.verbForm == nullptr) return false;
+    const text::Rune kana = At(s, pos);
+    const size_t row = kERow.find(kana.cp);
+    if (row == std::u32string_view::npos) return false;
+    std::string_view head = s.substr(0, pos);
+    if (kana.cp == U'せ' && !head.empty() && In(LastRune(head).cp, U"かがさただなばまらわ")) return false;
+    std::string stem;
+    bool potential = false;
+    for (int k = 0; k < 2 && !head.empty(); k++) {
+        const text::Rune r = LastRune(head);
+        if (!IsKanjiClass(r.cp) && !IsHiraganaClass(r.cp)) break;
+        stem.insert(0, std::string(head.substr(head.size() - r.size)));
+        head.remove_suffix(r.size);
+        // An ichidan verb of the stem and the kana (止める, 詰める) is no potential, though 止む is a verb too; nor is one that a longer
+        // stem spells (the 泣かせる of 泣かせんな, though かす is a verb).
+        if (runs.verbForm(runs.context, stem + std::string(s.substr(pos, kana.size)) + "る")) return false;
+        std::string verb = stem;
+        text::AppendRune(verb, kURow[row]);
+        potential = potential || runs.verbForm(runs.context, verb);
+    }
+    return potential;
+}
+
 namespace {
 
 // group[k] = s[from:to], m.end = to; returns true.
@@ -377,32 +403,62 @@ bool NaTsu(std::string_view s, size_t pos, Match& m) {
     });
 }
 
-// Whether the e-row kana at pos of s ends the potential of a godan verb of the dictionary, whose ん is a negative (勝てん,
-// 読めん, 食えん): the kana in the u row after up to two characters before it spells a verb (勝つ, 読む, 食う). Only with the
-// lookups of RewriteCasual (casualRuns) set.
+// The lookups of RewriteCasual while it reads the contracted forms.
 thread_local const RunLookup* casualRuns = nullptr;
-bool PotentialStem(std::string_view s, size_t pos) {
-    static constexpr std::u32string_view kERow = U"えけげせてねべめれ";
-    static constexpr std::u32string_view kURow = U"うくぐすつぬぶむる";
-    if (casualRuns == nullptr || casualRuns->verbForm == nullptr) return false;
-    const size_t row = kERow.find(At(s, pos).cp);
-    if (row == std::u32string_view::npos) return false;
-    std::string_view head = s.substr(0, pos);
-    std::string stem;
-    bool potential = false;
-    for (int k = 0; k < 2 && !head.empty(); k++) {
-        const text::Rune r = LastRune(head);
-        if (!IsKanjiClass(r.cp) && !IsHiraganaClass(r.cp)) break;
-        stem.insert(0, std::string(head.substr(head.size() - r.size)));
-        head.remove_suffix(r.size);
-        // An ichidan verb of the stem and the kana (止める, 詰める) takes the prohibition, though 止む is a verb too; so does
-        // one that a longer stem spells (the 泣かせる of 泣かせんな, though かす is a verb).
-        if (casualRuns->verbForm(casualRuns->context, stem + std::string(s.substr(pos, At(s, pos).size)) + "る")) return false;
-        std::string verb = stem;
-        text::AppendRune(verb, kURow[row]);
-        potential = potential || casualRuns->verbForm(casualRuns->context, verb);
+
+// Whether after, the text between an adverb and a verb, has no comma that ends the clause of the adverb (よく寝たけど、まだ動けんな); one after
+// the adverb or its まあ does not (よくもまあ、あんな嘘が言えんな).
+bool InAdverbClause(std::string_view after) {
+    size_t p = 0;
+    if (!Lit(after, p, "まあ")) Lit(after, p, "まぁ");
+    Lit(after, p, "、");
+    return text::Find(after.substr(p), "、") == std::string_view::npos;
+}
+
+// Whether adverb, a word of adverb.marvel with before in front of it and after between it and a verb, starts a word and is an adverb of that verb.
+// Not the よく of a word of the dictionary (仲よく) or of a noun of noun.attribute (気持ちよく眠れんな), nor that of よくない, よくなる, よくて or
+// よくも悪くも; a よう neither after a word (見よう) nor going on in kana (ように, ようやく).
+bool MarvelAdverb(std::string_view before, std::string_view adverb, std::string_view after) {
+    const char32_t b = before.empty() ? 0 : LastRune(before).cp;
+    const char32_t a = At(after, 0).cp;
+    constexpr std::string_view kYoku = "よく";
+    if (adverb.starts_with(kYoku) || adverb.starts_with("良く")) {
+        if (In(a, U"てはも悪") || (a == U'な' && !after.starts_with("なん") && !after.starts_with("なに"))) return false;
+        if (dict::EndsWithMember(HDTRANS_CLASS("noun.attribute"), before) > 0) return false;
+        std::string word(adverb.substr(0, kYoku.size()));
+        std::string_view head = before;
+        for (int k = 0; k < 4 && !head.empty() && casualRuns != nullptr && casualRuns->word != nullptr; k++) {
+            const text::Rune r = LastRune(head);
+            if (!IsJapaneseRune(r.cp)) break;
+            word.insert(0, head.substr(head.size() - r.size));
+            head.remove_suffix(r.size);
+            if (casualRuns->word(casualRuns->context, word)) return false;
+        }
+    } else {
+        if (IsJapaneseRune(b) && dict::EndsWithMember(HDTRANS_CLASS("pronoun.listener"), before) == 0 &&
+            dict::EndsWithMember(HDTRANS_CLASS("pronoun.third-person"), before) == 0) {
+            return false;
+        }
+        if (!IsKanjiRune(a) && !IsKatakanaRune(a) && (!In(a, U" 　そこあど") || after.starts_with("こそ"))) return false;
     }
-    return potential;
+    return InAdverbClause(after);
+}
+
+// Whether the sentence of the verb whose stem ends at pos says that one can: by an adverb of adverb.marvel (よくそんなこと言えんな, よう 横で踊れんな)
+// or one of adverb.ability-given without は or も (もう一度会えんな; not もう一度は会えんな).
+bool AbilityGiven(std::string_view s, size_t pos) {
+    constexpr int kReach = 40;  // characters
+    std::string_view head = s.substr(0, pos);
+    for (int n = 0; n < kReach && !head.empty(); n++) {
+        const text::Rune last = LastRune(head);
+        if (In(last.cp, U"。！？!?「」『』…‥\n")) return false;
+        const std::string_view after = s.substr(head.size(), pos - head.size());
+        const size_t len = dict::EndsWithMember(HDTRANS_CLASS("adverb.marvel"), head);
+        if (len > 0 && MarvelAdverb(head.substr(0, head.size() - len), head.substr(head.size() - len), after)) return true;
+        if (dict::EndsWithMember(HDTRANS_CLASS("adverb.ability-given"), head) > 0 && !In(At(after, 0).cp, U"はも") && InAdverbClause(after)) return true;
+        head.remove_suffix(last.size);
+    }
+    return false;
 }
 
 // What the dictionary has of the hiragana that ends with the kana at pos: its verb in る (わすれ of わすれんな), or a word in ん
@@ -431,13 +487,14 @@ KanaStem KanaStemAt(std::string_view s, size_t pos) {
 }
 
 // ([えけげてねへべめれすくエケゲテネヘベメレ]|a stem of casual.nna-prohibition-stem)んな(よ|[っッ]*[！!、。？?…‥・」]|$), or before a space
-// other than after て, ね or へ (決めてんな　お前 says what is so, ねんな and へんな are also the ねん and へん
-// of Kansai); a half-width space, which joins words too, not after られ (いられんな is mostly the potential), the くん
-// of an address (太郎くんな 特に) or a する of what is sensed (変な音がすんな あの部屋). Not where the んな ends a word of casual.nna-word, nor with contracted forms read after
-// the まへん of Kansai ません (いきまへんな). After a stem other than て, ね or へ a run of ぁ, ー, ～ or ― with one of the
+// other than after て, ね or へ (決めてんな　お前 says what is so, ねんな and へんな are also the ねん and へん of Kansai); a half-width
+// space, which joins words too, not after られ (いられんな is mostly the potential), the くん of an address (太郎くんな 特に) or a する
+// of what is sensed (変な音がすんな あの部屋). Not where the んな ends a word of casual.nna-word, nor with contracted forms read after
+// the まへん of Kansai ません (いきまへんな). Not after the potential of a godan verb or one of casual.nna-potential, whose ん is the
+// negative (勝てんなお前, 会えんな。, 食えんな), but where the sentence gives the ability (よくそんなこと言えんな, もう一度会えんな) and the ん is る.
+// After a stem other than て, ね or へ a run of ぁ, ー, ～ or ― with one of the
 // last three in it draws the prohibition out, as group 2 (邪魔すんなぁーー); ぁ alone stays the なぁ of wonder (無茶すんなぁ……).
-// Before a word of follower.prohibition-pause (ふざけんなこんな話) or a half-width space group 3 is set and group 2 is empty. Not after the
-// potential of a godan verb, whose ん is the negative (勝てんなお前, 会えんな。).
+// Before a word of follower.prohibition-pause (ふざけんなこんな話) or a half-width space group 3 is set and group 2 is empty.
 template <bool kContracted>
 bool Nna(std::string_view s, size_t pos, Match& m) {
     m.group[3] = {};
@@ -454,6 +511,9 @@ bool Nna(std::string_view s, size_t pos, Match& m) {
     if (dict::EndsWithMember(HDTRANS_CLASS("casual.nna-word"), s.substr(0, p)) > 0) return false;
     size_t q = p;
     const bool te = In(At(m.group[1], 0).cp, U"てねへ");
+    const bool can = AbilityGiven(s, pos);
+    if (!can && dict::EndsWithMember(HDTRANS_CLASS("casual.nna-potential"), s.substr(0, p)) > 0) return false;
+    const bool negative = (!te || m.group[1] == "て") && !can && casualRuns != nullptr && PotentialStem(s, pos, *casualRuns);
     if (!te && OneOf(s, q, U"ぁー～―")) {
         bool dash = false;
         for (size_t r = p; r < s.size() && In(At(s, r).cp, U"ぁー～―"); r += At(s, r).size) {
@@ -464,15 +524,15 @@ bool Nna(std::string_view s, size_t pos, Match& m) {
         q = p;
     }
     if (OneOf(s, q, U"よぁー")) return Done(s, m, p, q, 2);
-    if (!te && dict::StartsWithMember(HDTRANS_CLASS("follower.prohibition-pause"), s.substr(p)) > 0 && !PotentialStem(s, pos)) {
+    if (!te && !negative && dict::StartsWithMember(HDTRANS_CLASS("follower.prohibition-pause"), s.substr(p)) > 0) {
         m.group[3] = Span(s, p, p);
         return Done(s, m, p, p, 2);
     }
-    if (!te && PotentialStem(s, pos)) return false;
+    if (negative) return false;
     const KanaStem kana = !te && In(At(s, p).cp, U" 　") ? KanaStemAt(s, pos) : KanaStem::Verb;
     if (kana == KanaStem::WordInN) return false;
     const std::string_view head = s.substr(0, pos);
-    const bool halfWidth = kana == KanaStem::Verb && !(m.group[1] == "れ" && head.ends_with("ら")) &&
+    const bool halfWidth = kana == KanaStem::Verb && (can || !(m.group[1] == "れ" && head.ends_with("ら"))) &&
                            !(m.group[1] == "く" && !head.empty() && IsKanjiClass(LastRune(head).cp)) &&
                            !(m.group[1] == "す" && (head.ends_with("が") || dict::EndsWithMember(HDTRANS_CLASS("noun.sensed"), head) > 0));
     const bool ok = Repeat(s, p, InSet(U"っッ"), 0, kUnbounded, [&](size_t r) {

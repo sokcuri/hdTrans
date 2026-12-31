@@ -2814,6 +2814,20 @@ static bool RequestKunne(std::string_view s, size_t pos, Match& m) {
     return true;
 }
 
+// The request くれ said くんな after the って of ていって (見てってくんな, 飲んでってくんな), before the end, a mark, a space or よ. After
+// another て form くんな is the prohibition 来るな (入ってくんな, 悪口言うてくんな).
+static bool RequestKunna(std::string_view s, size_t pos, Match& m) {
+    const std::string_view head = s.substr(0, pos);
+    if (!head.ends_with("てって") && !head.ends_with("でって")) return false;
+    size_t p = pos;
+    if (!Lit(s, p, "くんな")) return false;
+    size_t q = p;
+    if (!EndAt(s, p) && !OneOf(s, q, U"。、！!？?…‥・」』 　よ")) return false;
+    m.group[1] = "くれ";
+    m.end = p;
+    return true;
+}
+
 // A verb of the dictionary whose stem (the 連用形) ends head at a kana of the i or e row, read from two or three characters
 // back, longest first: a godan verb in the u row of that kana or an ichidan verb in る (戻り 戻る, 笑い 笑う, おり おる, 降り
 // 降る, 見え 見える), and する after a kanji noun (失礼し する). Sets plain to its dictionary form, te to its て form (戻って,
@@ -3950,6 +3964,7 @@ std::string DialectForms(std::string_view in, const RunLookup& runs) {
     if (text::Contains(text, "じゃあ")) text = ReplaceAll(text, DrawnJaNegative, group1);
     if (text::Contains(text, "うん")) text = ReplaceAll(text, ContractedShimauN, group1);
     if (text::Contains(text, "くんね")) text = ReplaceAll(text, RequestKunne, group1);
+    if (text::Contains(text, "ってくんな")) text = ReplaceAll(text, RequestKunna, group1);
     if (text::Contains(text, "やし") || text::Contains(text, "やす") || text::Contains(text, "やせ")) {
         text = ReplaceAll(text, RoughPoliteYasu, group1);
     }
