@@ -4845,19 +4845,32 @@ std::string RewriteContractedOru(std::string_view text, const LineContext& ctx, 
                        std::string_view(s).substr(byte[from]).starts_with(c.source);
             });
         };
-        // Whether what の makes a noun lies between it and a とか (お菓子の差し入れとかな, 店の売り上げとかない);
-        // before what one must do the と may be ておく (明日の仕入れとかなきゃ, 次の決めとかないと).
+        // Whether a noun lies between from and a とか: one that の makes a noun (お菓子の差し入れとかな), and before the ない that
+        // says there is none one that the dictionary has before an ichidan verb of its letters (勝ち負けとかない, やり直しとかない;
+        // not 片付けとかない), unless an を asks for a verb (薬を出しとかない). Before what one must do the と is of ておく
+        // (明日の仕入れとかなきゃ, 次の決めとかないと).
+        const bool none = i + 3 < rs.size() && rs[i + 2] == U'な' && RuneIn(rs[i + 3], U"いくかさ") &&
+                          rs.substr(start, i - start).find(U'を') == std::u32string::npos;
         const auto listed = [&](size_t from) {
-            if (from == 0 || rs[from - 1] != U'の' || rs[i + 1] != U'か' ||
+            const bool ofNoun = from > 0 && rs[from - 1] == U'の';
+            if (rs[i + 1] != U'か' || (!ofNoun && !none) ||
                 dict::StartsWithMember(HDTRANS_CLASS("contraction.te-oku-must"), std::string_view(s).substr(byte[i + 1])) > 0) {
                 return false;
             }
             const std::string_view word = std::string_view(s).substr(byte[from], byte[i] - byte[from]);
-            const dict::Candidates rd = snap.GetWordInfo(word, dict::LookupMode::General, ctx.lookup);
-            return std::any_of(rd.list.begin(), rd.list.end(), [&](const dict::Candidate& c) {
-                return c.codes != nullptr && c.source == word && c.codes->part.ClassDigit() == '1';
-            });
+            for (const dict::Candidate& c : snap.GetWordInfo(word, dict::LookupMode::General, ctx.lookup).list) {
+                if (c.codes == nullptr || c.source != word) continue;
+                if (c.codes->part.ClassDigit() == '1') return true;
+                if (!ofNoun && c.codes->part.ClassDigit() == '4' && c.codes->part.VerbKind() == kIchidan) return false;
+            }
+            return false;
         };
+        // Nor is the end of a noun whose first letters are in katakana a stem (テコ入れとかない).
+        bool noun = false;
+        for (size_t from = start; !noun && rs[i + 1] == U'か' && from > 0 && i - from < kLongestStem && IsKatakanaRune(rs[from - 1]);) {
+            noun = listed(--from);
+        }
+        if (noun) continue;
         bool found = false;
         for (size_t from = start; from < i && !found; from++) {
             if (spans(from) || listed(from)) break;

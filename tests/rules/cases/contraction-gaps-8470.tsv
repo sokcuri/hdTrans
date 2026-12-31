@@ -144,6 +144,28 @@ sound:contracted-oru	そういうの決めとかないと。	그런 것 결정�
 sound:contracted-oru	俺の届けとかなくちゃ。	내가 전달해 두어야 한다.	keep	sound
 sound:contracted-oru	店の売り上げとかない。	가게의 매출이라든지 없다.	fix	sound
 sound:contracted-oru	次の決めとかないとまずい。	has:결정해 두지 않으면	keep	sound
+sound:contracted-oru	勝ち負けとかないんだけどな。	승부라든지 없는데.	fix	sound
+sound:contracted-oru	やり直しとかないんで。	재시도라든지 없어서.	fix	sound
+sound:contracted-oru	番組のダメ出しとかないですけど。	프로그램 지적이라든지 없지만.	fix	sound
+sound:contracted-oru	手直しとかないんですか。	수정이라든지 없습니까.	fix	sound
+sound:contracted-oru	お知らせとかないんで。	알림이라든지 없어서.	fix	sound
+sound:contracted-oru	お知らせとかなくなった。	알림이라든지 없어졌다.	fix	sound
+sound:contracted-oru	店のテコ入れとかなかった。	가게 특별조처라든지 없었다.	fix	sound
+sound:contracted-oru	やり直しとかなかったら困る。	재시도라든지 없으면 곤란하다.	fix	sound
+sound:contracted-oru	売り上げとかなくて困る。	매출이라든지 없어서 곤란하다.	fix	sound
+sound:contracted-oru	勝ち負けとかなくていい。	승부라든지 없어도 된다.	fix	sound
+sound:contracted-oru	薬を出しとかないで。	약을 내 두지 마.	keep	sound
+sound:contracted-oru	手紙をちゃんと返しとかなかった。	has:두지 않았다	keep	sound
+sound:contracted-oru	これ聞いとかなかったら困る。	이것 들어 두지 않으면 곤란하다.	keep	sound
+sound:contracted-oru	先に出しとかないとね。	먼저 내 두어야지.	keep	sound
+sound:contracted-oru	見直しとかないといけない。	다시 봐 두어야 한다.	keep	sound
+sound:contracted-oru	話しとかないと怒られる。	이야기해 두지 않으면 혼난다.	keep	sound
+sound:contracted-oru	宿題を片付けとかなかったせいだ。	숙제를 정리해 두지 않았던 탓이다.	keep	sound
+sound:contracted-oru	片付けとかなくていいよ。	정리해 두지 않아도 돼.	keep	sound
+sound:contracted-oru	考えとかなかった俺が悪い。	생각해 두지 않았던 내가 나쁘다.	keep	sound
+sound:contracted-oru	悩みとかない？	고민이라든지 없어?	keep	sound
+sound:contracted-oru	ちょっと開けとかな。	조금 열어 두는 거야.	keep	sound
+sound:contracted-oru	この結び目をとかないで。	이 매듭을 풀지 마.	keep	sound
 constraint:to-before-kana	夏の打ち上げとかな。	has:라든지	fix	lookup
 constraint:to-before-kana	冬の備えとかな。	겨울의 준비라든지.	fix	lookup
 constraint:to-before-kana	機械の組み立てとかな。	기계 조립이라든지.	fix	lookup
