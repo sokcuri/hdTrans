@@ -357,6 +357,8 @@ aux.stem-only	たい
 //= ending.copies-plain	The Korean endings of that last copy that the copies may recast: the plain 1다 and the exclamative 6.
 //= ending.nominal	The ending rows, as key=ko, that make the word before them a noun (素早さ 재빠름, 重さ 무게): a word that starts with a sign is written on to it as to a noun (素早さ+2 재빠름+2).
 //= adjective.character	Stems of adjectives and adjectival nouns of a trait or an attitude of a person, after which ところ is a side of that person, 면 (傲慢なところ 오만한 면, 優しいところ 다정한 면).
+//= adjective.busy-state	Stems of adjectives of being busy or worn, after which ところ before an apology, thanks or 悪い is the time, 중에 (忙しいところ悪いが 바쁜 중에 미안하지만), not a place (遠いところすみません; spec LEX-8914).
+//= adjective.side-shown	Stems of adjectives and adjectival nouns after which a ところ or とこ that one shows or is seen in is how one looks, 모습 (見苦しいところを見せる 보기 흉한 모습을 보이다), not a place 곳 (spec LEX-8915).
 //= adjective.degree-stem	Stems of すごい and its spoken forms, which in the plain form before a predicate are the degree adverb 엄청 (すっごいおいしかった 엄청 맛있었다).
 //= adjective.ku-greeting	く forms of adjectives that are a greeting of their own, after which ね？ asks for agreement and is no cut negative くない (よろしくね？ 잘 부탁해?; ヤバくね？ 위험하지 않아?).
 //= adjective.ku-request	く forms of adjectives that make a request of their own with ね？ where no topic or subject comes before them in the sentence (そっと、優しくね？ 부드럽게 해?, みんなで楽しくね？); after one they are the cut negative くない (あいつ、優しくね？ 다정하지 않아?).
@@ -13632,6 +13634,47 @@ adjective.character	怠惰
 adjective.character	勤勉
 adjective.character	献身的
 adjective.character	幼
+adjective.busy-state	忙し
+adjective.busy-state	お忙し
+adjective.busy-state	いそがし
+adjective.busy-state	おいそがし
+adjective.busy-state	眠
+adjective.busy-state	辛
+adjective.busy-state	つら
+adjective.busy-state	苦し
+adjective.busy-state	しんど
+adjective.side-shown	い
+adjective.side-shown	にもい
+adjective.side-shown	でもい
+adjective.side-shown	良
+adjective.side-shown	かっこい
+adjective.side-shown	カッコい
+adjective.side-shown	格好い
+adjective.side-shown	かっこ良
+adjective.side-shown	カッコ良
+adjective.side-shown	格好良
+adjective.side-shown	かっこ悪
+adjective.side-shown	カッコ悪
+adjective.side-shown	格好悪
+adjective.side-shown	みっともな
+adjective.side-shown	見っともな
+adjective.side-shown	見苦し
+adjective.side-shown	お見苦し
+adjective.side-shown	情けな
+adjective.side-shown	なさけな
+adjective.side-shown	恥ずかし
+adjective.side-shown	お恥ずかし
+adjective.side-shown	だらしな
+adjective.side-shown	不甲斐な
+adjective.side-shown	ふがいな
+adjective.side-shown	無様
+adjective.side-shown	ぶざま
+adjective.side-shown	ダサ
+adjective.side-shown	ださ
+adjective.side-shown	弱
+adjective.side-shown	変
+adjective.side-shown	ヘン
+adjective.side-shown	へん
 adjective.degree-stem	すご
 adjective.degree-stem	すっご
 adjective.degree-stem	すんご
@@ -17476,10 +17519,10 @@ noun.trouble	ミス
 noun.trouble	後遺症
 noun.trouble	骨折
 //= noun.excess-quality	Katakana nouns of a quality or a kind of person that one can have too much of: right after them すぎる is 지나치다 (イケメンすぎて 미남이 지나쳐), not the 지나다 of a place or a time (spec GRM-8282).
-//= segment.function-word	Adverbs, conjunctions and demonstratives in kana that no ending of a verb or an adjective and no word before them cuts (曇りもしくは 흐림 혹은, 開けるとこんな; constraint function-word-cut, spec LEX-8471).
+//= segment.function-word	Adverbs, conjunctions, demonstratives and everyday nouns and adjectives in kana that no ending of a verb or an adjective and no word before them cuts (曇りもしくは 흐림 혹은, 開けるとこんな, 大きいのですごい 크기 때문에 대단한; constraint function-word-cut, spec LEX-8471). A member that is an entry of segment.function-word-not too cuts nothing and only keeps the words that begin with it whole (ものすごい, which すごい would cut; 人生|とはなにか|を).
 //= adverb.manner-of-saying	The adverbs of そういった, こういった, whose いった starts no いったい (どういったいみ).
-//= particle.before-function-word	Particles that a word of segment.function-word may follow with their kana read into a noun (降る|とこ|んな: と + こんな).
-//= segment.function-word-not	Starts of a longer reading at a member of segment.function-word (しかしない, もしもし), which it leaves alone.
+//= particle.before-function-word	Particles that a word of segment.function-word may follow with their kana read into a noun (降る|とこ|んな: と + こんな; ほら|ねこ|うして: ね + こうして).
+//= segment.function-word-not	Starts of a longer reading at a member of segment.function-word, which it leaves alone: longer words (しかしない, もしもし), the western とる of ている after a verb in も (思っている as おもっ|とります is no もっと), and members that are only to stay whole (ものすご, とはなにか).
 //= follower.quoting-verb	Starts of the verbs of saying, thinking and feeling after a って that quotes a clause ending in a final particle (いいなって思う, 今はっていう).
 //= follower.quoting-noun	Nouns after such a って that the quotation describes, before which it is という (こいよって感じだ, かなって気持ち).
 //= follower.noda-noun	Nouns after んだなって that the quotation describes, besides follower.quoting-noun (行くんだなってことは 가는구나라는 것은, んだなって時); any other word there takes と.
@@ -18609,6 +18652,70 @@ segment.function-word	いったい
 segment.function-word	ちなみに
 segment.function-word	めっちゃ
 segment.function-word	たとえば
+segment.function-word	もっと
+segment.function-word	なんて
+segment.function-word	なんとか
+segment.function-word	なにかを
+segment.function-word	なにかは
+segment.function-word	なにかがあ
+segment.function-word	なにかがな
+segment.function-word	なにかがお
+segment.function-word	なにかがち
+segment.function-word	なにかだっ
+segment.function-word	なにかだろ
+segment.function-word	なにかです
+segment.function-word	とはなにか
+segment.function-word	ぜいたくに
+segment.function-word	ぜいたくだ
+segment.function-word	ぜいたくで
+segment.function-word	ぜいたくを
+segment.function-word	ぜいたくが
+segment.function-word	ぜいたくの
+segment.function-word	ぜいたく三昧
+segment.function-word	すごい
+segment.function-word	すごかっ
+segment.function-word	すごすご
+segment.function-word	ものすご
+segment.function-word	物すご
+segment.function-word	もったいない
+segment.function-word	もったいなく
+segment.function-word	もったいなかっ
+segment.function-word	もったいなさ
+segment.function-word	もったいねえ
+segment.function-word	もったいねぇ
+segment.function-word	もったいねー
+segment.function-word	とんでもない
+segment.function-word	とんでもなく
+segment.function-word	とんでもなかっ
+segment.function-word	とんでもなさ
+segment.function-word	とんでもねえ
+segment.function-word	とんでもねぇ
+segment.function-word	とんでもねー
+segment.function-word	かっこい
+segment.function-word	かっこよ
+segment.function-word	かっこつ
+segment.function-word	かっこ悪
+segment.function-word	かっこわ
+segment.function-word	かっこし
+segment.function-word	みんな
+segment.function-word	でっかい
+segment.function-word	かばんの中
+segment.function-word	かばんの持ち
+segment.function-word	みかんを
+segment.function-word	みかんって
+segment.function-word	みかん、
+segment.function-word	こうして
+segment.function-word	こうしよ
+segment.function-word	こういう
+segment.function-word	こういっ
+segment.function-word	おいしい
+segment.function-word	おいしく
+segment.function-word	おいしかっ
+segment.function-word	おいしけれ
+segment.function-word	おいしさ
+segment.function-word	わたくし
+segment.function-word	ばっちり
+segment.function-word	かんきつ類
 adverb.manner-of-saying	そう
 adverb.manner-of-saying	こう
 adverb.manner-of-saying	どう
@@ -18625,6 +18732,7 @@ particle.before-function-word	や
 particle.before-function-word	の
 particle.before-function-word	て
 particle.before-function-word	へ
+particle.before-function-word	ね
 segment.function-word-not	いったいい
 segment.function-word-not	いったいっ
 segment.function-word-not	いったいや
@@ -18654,6 +18762,23 @@ segment.function-word-not	これま
 segment.function-word-not	これた
 segment.function-word-not	こんなら
 segment.function-word-not	できるだけの
+segment.function-word-not	すごいっし
+segment.function-word-not	ものすご
+segment.function-word-not	すごすご
+segment.function-word-not	物すご
+segment.function-word-not	とはなにか
+segment.function-word-not	もっとる
+segment.function-word-not	もっとっ
+segment.function-word-not	もっとん
+segment.function-word-not	もっとりま
+segment.function-word-not	もっとりゃ
+segment.function-word-not	もっとらな
+segment.function-word-not	もっとらん
+segment.function-word-not	もっとらへ
+segment.function-word-not	もっとられ
+segment.function-word-not	もっとれば
+segment.function-word-not	もっとれよ
+segment.function-word-not	もっとろう
 follower.quoting-verb	思
 follower.quoting-verb	感じる
 follower.quoting-verb	感じた

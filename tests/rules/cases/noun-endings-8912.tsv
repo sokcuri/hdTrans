@@ -1,0 +1,35 @@
+# 규칙: LEX-8912
+rule	input	expected	kind	layer
+dict:w:48166	しゃべって こたえるのだけが とくい…？	has:대답하는 것만이	fix	lookup
+dict:w:48167	人から聞いたのだけが頼りだ。	has:들은 것만이	fix	lookup
+dict:w:48168	おやつを盗むのだけはほんとにやめろ。	has:훔치는 것만은	fix	lookup
+dict:w:48169	テーマ合わせたのだけはいまだに許さない。	has:맞춘 것만은	fix	lookup
+dict:w:48170	ただ不安だけが今ここにあるって思った	has:불안만이	fix	lookup
+dict:w:48171	言うてない！本人やなんて！	has:본인이라니	fix	lookup
+dict:w:48174	あいつにもいいところがある。	has:에게도 좋은	fix	lookup
+dict:w:48170	君だけが頼りだ。	has:너만이	keep	lookup
+dict:w:48169	歩いたのだけは覚えている。	has:걸은 것만은	keep	lookup
+dict:w:48168	それだけはやめろ。	has:그것만은	keep	lookup
+dict:w:48174	どこにもいない。	has:어디에도 없	keep	lookup
+dict:w:48174	私にもいい考えがある。	has:나에게도 좋은	fix	lookup
+dict:w:48171	嘘なんて言わない。	lacks:라니	keep	lookup
+dict:w:48173	あんたが好きやなんて。	has:좋아한다니	fix	lookup
+dict:w:48171	たつやなんて知らない。	lacks:끊다	keep	lookup
+dict:w:48171	へやなんてどこでもいい。	has:방	keep	lookup
+dict:w:48178	怖いなんて言うな。	무섭다고 말하지 마.	fix	lookup
+dict:w:48178	高いなんて思わない。	높다고 생각하지 않는다.	fix	lookup
+dict:w:48178	食べないなんて言った。	먹지 않는다고 말했다.	fix	lookup
+dict:w:48178	今日はサボるかもしれないなんて言って	has:게으름 피울지도 모른다고 말	fix	lookup
+dict:w:48179	誰も同じなんて言ってない。	has:같다고 말하	fix	lookup
+dict:w:48179	彼が好きなんて言えない。	has:좋아한다고 말할 수 없	fix	lookup
+dict:w:48179	ひとりが平気なんて考えたこともない。	has:괜찮다고 생각	fix	lookup
+dict:w:48180	自由やなんて言った。	has:자유롭다고 말	fix	lookup
+dict:w:48181	本人やなんて言うてない。	has:본인이라고 말하	fix	lookup
+dict:w:48178	高いなんてうそだ。	높다니 거짓말이다.	keep	lookup
+dict:w:48178	こんなに高いなんて、知らなかった。	has:높다니,	keep	lookup
+dict:w:48178	もう会えないなんて。	has:만날 수 없다니	keep	lookup
+dict:w:48179	嫌いなんていわないで。	has:싫다고 말	fix	lookup
+dict:w:48179	あの人がこんなに静かなんて。	has:조용하다니	keep	lookup
+dict:w:48179	花なんて言葉は知らない。	lacks:다고	keep	lookup
+dict:w:48178	怖いなんて言えない。	무섭다고 말할 수 없다.	fix	lookup
+dict:w:48178	面白いなんて思えない。	has:재미있다고 생각	fix	lookup

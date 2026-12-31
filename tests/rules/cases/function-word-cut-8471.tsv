@@ -53,3 +53,114 @@ dict:jisjk:264174	彼が言う考えはいい。	has:말하는 생각	keep	local
 constraint:function-word-cut	どんなとこのまま	has:어떤 곳	keep	lookup
 constraint:function-word-cut	あるとこんなら使う。	있는 곳이라면 쓴다.	keep	lookup
 constraint:function-word-cut	みちこんなら来ない。	미치코라면 오지 않는다.	fix	lookup
+constraint:function-word-cut	細かく見ていくとこういうことが分かります。	has:봐 가면 이런	fix	lookup
+constraint:function-word-cut	悪いことをするとこういう厄介な目に遭う。	has:하면 이런	fix	lookup
+constraint:function-word-cut	どうしてもっと早く止めなかった。	has:왜 더 빨리	fix	lookup
+constraint:function-word-cut	スポンサーじゃなくてもっと違うお金の取り方	has:좀 더 다른	fix	lookup
+constraint:function-word-cut	俺が感じているよりももっと大ダメージだったんだろうな。	has:것보다도 좀 더	fix	lookup
+constraint:function-word-cut	どう思っているかなんて、ある程度把握しているはずだ。	lacks:까 라고	fix	lookup
+constraint:function-word-cut	まだメドが立ってないなんて どうしてなの？	has:서지 않다니	fix	lookup
+constraint:function-word-cut	カフェかなにかの人になるのがいい。	has:카페나 뭔가의	fix	lookup
+constraint:function-word-cut	銀紙に包まれたなにかを差し出した。	has:싸인 뭔가를	fix	lookup
+constraint:function-word-cut	当然なんとかできるはずもなく	has:당연히 어떻게든	fix	lookup
+constraint:function-word-cut	思う存分楽しめるぜいたく三昧セット	has:즐길 수 있는 사치	fix	lookup
+constraint:function-word-cut	チキンも大きいのですごい食べ応えがあります。	has:크기 때문에	fix	lookup
+constraint:function-word-cut	イルミネーションみたいですごかったですね。	has:대단했	fix	lookup
+constraint:function-word-cut	開いちゃってるから、飲まないともったいないし	has:마시지 않으면 아깝	fix	lookup
+constraint:function-word-cut	比べものにならないとんでもないことをしでかしている。	has:터무니 없는 것	fix	lookup
+constraint:function-word-cut	やっぱ、並ぶとかっこいいわ。	has:늘어서면 근사	fix	lookup
+constraint:function-word-cut	意識とかもみんな違うから、	has:모두 다르	fix	lookup
+constraint:function-word-cut	なんかすごいでっかいのが出来てる	has:큰 것이	fix	lookup
+constraint:function-word-cut	４０個から５０個のみかんを	has:50개의 귤을	fix	lookup
+constraint:function-word-cut	ほらねこうして気軽に来る所なんです。	has:이렇게 부담없이	fix	lookup
+constraint:function-word-cut	どっちかというとこうしようっていうよりは	has:이렇게 하자	fix	lookup
+constraint:function-word-cut	より多くの人においしいご飯を提供しようと	has:사람에게 맛있는 밥	fix	lookup
+constraint:function-word-cut	戦場にいるわたくしを気づかって	has:있는 저를	fix	lookup
+constraint:function-word-cut	やり取りがあったらばっちりです。	has:완벽합니다	fix	lookup
+constraint:function-word-cut	食卓には欠かせないかんきつ類だそうです。	has:감귤류	fix	lookup
+constraint:function-word-cut	いつもっとたのしくなるの。	has:언제 좀 더	fix	lookup
+constraint:function-word-cut	まあなんとかなるさ。	뭐 어떻게든 될 거야.	fix	lookup
+constraint:function-word-cut	このＳ字フックを使うとこういうふうに…。	has:쓰면 이런	fix	lookup
+constraint:function-word-cut	あなたとこうして話せてうれしい。	has:당신과 이렇게	fix	lookup
+dict:crit-function-words:5	すっごいかわいい！	엄청 귀여워!	fix	lookup
+dict:crit-function-words:4	すごいかわいかった。	엄청 귀여웠다.	fix	lookup
+dict:crit-function-words:28	十分かわいいよ。	충분히 귀여워.	fix	lookup
+dict:crit-function-words:3	まあとにかく、届けてくるわ	has:뭐 어쨌든	fix	lookup
+dict:crit-function-words:2	どんなんなの？	어떤 거야?	fix	lookup
+dict:crit-function-words:2	どんなんて言われても。	has:어떤 것이라는	fix	lookup
+dict:w:48184	その９割が土砂にのみ込まれたのです。	has:토사에 삼켜	fix	lookup
+dict:w:48176	だから それぞれねいろんなデザインで。	has:여러 가지 디자인으로	fix	lookup
+dict:w:48177	本当かどうかなんてわからない。	has:어떤지는 모른다	fix	lookup
+constraint:function-word-cut	友達とこっそり会う。	has:친구와 몰래	keep	lookup
+constraint:function-word-cut	組み上げるとこちらのお茶席の	has:이쪽	keep	lookup
+constraint:function-word-cut	食べ始めたとこやないの。	has:먹기 시작한 참	keep	lookup
+constraint:function-word-cut	彼女ととこやに行く。	has:이발소	keep	lookup
+constraint:function-word-cut	どんなにつらくても続ける。	has:아무리 괴로	keep	lookup
+constraint:function-word-cut	かぜひいた。	lacks:꼭	keep	lookup
+constraint:function-word-cut	自分でかいに行く。	lacks:큰	keep	lookup
+constraint:function-word-cut	壁のところどころに穴がある。	has:군데군데	keep	lookup
+constraint:function-word-cut	もっともらしい話だ。	lacks:좀 더	keep	lookup
+constraint:function-word-cut	いったいどこまで行くの。	has:도대체	keep	lookup
+constraint:function-word-cut	なにからなにまでありがとう。	lacks:뭔가	keep	lookup
+constraint:function-word-cut	すごくいいとこだよ。	has:좋은 데	keep	lookup
+constraint:function-word-cut	好きな子にいいとこ見せたいんだよな。	has:멋진 모습을 보이고	keep	lookup
+constraint:function-word-cut	いいとこ取りしたい。	has:좋은 점만 취하	keep	lookup
+constraint:function-word-cut	いいところに来たな。	has:좋은 곳에	keep	lookup
+constraint:function-word-cut	目をしっかりとこする。	has:비빈다	keep	lookup
+constraint:function-word-cut	母とこごとを言う。	has:잔소리	keep	lookup
+constraint:function-word-cut	この前見たものすごくよかった。	has:본 것 정말	keep	lookup
+constraint:function-word-cut	昨日買ったものすごく気に入ってる。	has:산 것 정말	keep	lookup
+constraint:function-word-cut	もうすごすご帰る。	has:맥없이	keep	lookup
+constraint:function-word-cut	ちゃんとおもっとります。	has:생각하고 있습니다	keep	lookup
+constraint:function-word-cut	ずっとそうおもっとるから。	has:생각하고 있으니까	keep	lookup
+constraint:function-word-cut	今日はくもっとりますね。	has:흐려	keep	lookup
+constraint:function-word-cut	せいぜいたくさん食べな。	has:기껏해야 많이	keep	lookup
+constraint:function-word-cut	どんどんなにもできなくなる。	has:점점 아무것도	keep	lookup
+constraint:function-word-cut	おもったいみがない。	has:생각한 의미	keep	lookup
+constraint:function-word-cut	いいにおいしそうだね。	has:좋은 냄새	keep	lookup
+constraint:function-word-cut	店に行くとこぢんまりしていた。	has:가게에 가면	keep	lookup
+constraint:function-word-cut	笑うとこじわが出る。	has:웃으면 잔주름	keep	lookup
+constraint:function-word-cut	馬鹿でかいやつだ。	has:별나게 큰	keep	lookup
+constraint:function-word-cut	彼の向こうみずが災いした。	has:경솔함이	keep	lookup
+constraint:function-word-cut	きれいだねこのままでいよう。	has:이대로 있자	keep	lookup
+constraint:function-word-cut	そうこうしているうちに日が暮れた。	has:이럭저럭	keep	lookup
+constraint:function-word-cut	どうこういうつもりはない。	has:이러쿵저러쿵	keep	lookup
+constraint:function-word-cut	りょこうしてきた。	has:여행	keep	lookup
+constraint:function-word-cut	このしずかなにかいで。	lacks:뭔가	keep	lookup
+constraint:function-word-cut	つばをのみ込む。	has:침을 삼킨다	keep	lookup
+constraint:function-word-cut	人生とはなにかを考える。	has:인생이란 무엇인가를	keep	lookup
+constraint:function-word-cut	愛とはなにかです。	has:사랑이란 무엇인가	keep	lookup
+constraint:function-word-cut	平気だぜいたくないからな。	has:아프지 않	keep	lookup
+constraint:function-word-cut	平気だぜいたくもかゆくもない。	has:아픈 것도	keep	lookup
+constraint:function-word-cut	このはなにか、あのはなにか、みずをやる。	has:이 꽃	keep	lookup
+constraint:function-word-cut	ほんとにかく、かくからね。	has:정말 쓴다	keep	lookup
+constraint:function-word-cut	さあとにかく、行こう。	has:어쨌든	keep	lookup
+constraint:function-word-cut	そうかわいいよね。	has:귀엽	keep	lookup
+constraint:function-word-cut	おれとつぜん泣きだした。	has:갑자기 울	keep	lookup
+constraint:function-word-cut	えーとこういう人。	has:음 이런	keep	lookup
+constraint:function-word-cut	えーとこんな感じかな。	has:음 이런 느낌	keep	lookup
+constraint:function-word-cut	選ばれたいろんな人。	lacks:선거	keep	lookup
+constraint:function-word-cut	だからさありありと見える。	has:또렷이 보인다	keep	lookup
+constraint:function-word-cut	はいはいはいいろんな人。	has:여러 사람	keep	lookup
+constraint:function-word-cut	会議のときにはっきり言った。	has:분명히 말했다	keep	lookup
+constraint:function-word-cut	限界を感じのみ込んだ。	has:삼켰다	keep	lookup
+constraint:function-word-cut	土日にのみ込んでいます。	has:붐비고 있습니다	keep	lookup
+constraint:function-word-cut	まだ食べられますぜひぜひ来て。	has:먹을 수 있습니다	keep	lookup
+constraint:function-word-cut	何度もたのみ込んだ。	has:부탁했다	keep	lookup
+dict:w:48183	味はどうかなんて言った。	has:맛은 어떨까	keep	lookup
+dict:w:48182	飲みまするなんて言った。	has:마시옵니다	keep	lookup
+dict:crit-function-words:1	うちのねこのままがいい。	has:고양이인 채	keep	lookup
+dict:kanaeq:48918	お二人がいろんな意味で	has:두 사람이 여러 가지	fix	lookup
+dict:kanaeq:48918	スターがいろんな世界で	has:스타가 여러 가지	fix	lookup
+dict:kanaeq:48918	がいろんを読む。	개론을 읽는다.	keep	lookup
+dict:kanaeq:48918	がいろん	개론	keep	lookup
+dict:jisjk:802	私はあなたとこうしたい。	has:당신과 이렇게 하고 싶다	fix	lookup
+dict:jisjk:802	父とこう話した。	has:아버지와 이렇게	fix	lookup
+dict:jisjk:802	人とこう向き合う。	has:사람과 이렇게	fix	lookup
+dict:jisjk:802	とこうしているうちに日が暮れた。	has:이럭저럭 하고 있는 동안에	keep	lookup
+dict:jisjk:802	とこう言うな。	이럭저럭 말하지 마.	keep	lookup
+dict:jisjk:802	とこうして日が過ぎた。	has:이럭저럭	keep	lookup
+dict:jisjk:802	結果とこうなった。	has:결과와 이렇게	keep	lookup
+dict:w:48185	本当かどうかなんてことは知らない。	has:어떤지 하는 것은 모른다	fix	lookup
+dict:w:48183	人間かどうかなんて言うな。	has:어떨까 라고 말하지 마	keep	lookup
+dict:w:48177	怪しいかどうかなんて、本を読めばわかる。	has:수상한지 어떤지는, 책을	keep	lookup
