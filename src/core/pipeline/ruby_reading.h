@@ -5,6 +5,14 @@
 
 namespace hdTrans::pipeline {
 
+// What the kana over a base may name.
+enum class RubyName {
+    None,
+    Being,  // an animal, a spirit or a god, by the usual reading of its word (狐《きつね》, not 狐《こん》)
+    Kana,   // a person, by the kana alone
+    Listed  // a person: a name of the base sounds so
+};
+
 // What DropRubyReadings asks of the dictionary.
 struct RubyWords {
     // Whether base, one kanji, and the kana after it are a verb or an adjective of the base that inflects in
@@ -21,12 +29,15 @@ struct RubyWords {
     // Whether the text without the ruby reads base, before after, as reading does: the dictionary has one sense
     // of it or a row with that reading, which the lookup then takes (LAY-74).
     bool (*settles)(void* context, std::string_view base, std::string_view reading, std::string_view after);
-    // Whether the kana are a person's name, or the name of base as it is spelled.
-    bool (*person)(const void* context, std::string_view base, std::string_view kana);
+    // Whether base ends a word or a name of the dictionary that the kanji at the end of before start, so that its ruby reads a
+    // part of that word (花|壇|だん).
+    bool (*ends)(const void* context, std::string_view before, std::string_view base);
+    RubyName (*person)(const void* context, std::string_view base, std::string_view kana);
     // Whether the kanji are a person's name.
     bool (*named)(const void* context, std::string_view kanji);
-    // Whether after starts with an honorific that is no word with base before it (空|くん, not 神|様).
-    bool (*addressed)(const void* context, std::string_view base, std::string_view after);
+    // Whether base, read as reading between before and after, is a person's name there: before an honorific (空|くん) or after a
+    // surname (田中|誠).
+    bool (*called)(const void* context, std::string_view before, std::string_view base, std::string_view reading, std::string_view after);
     // Whether base stands more than once in the line.
     bool (*repeats)(void* context, std::string_view base);
     // Makes the lookup read base as the name reading spells.
@@ -61,6 +72,11 @@ std::string_view HiraganaStart(std::string_view s);
 
 // Whether after goes on from reading as the okurigana of a kun reading of base, one kanji (笑|わら|う).
 bool OkuriganaOf(std::string_view base, std::string_view reading, std::string_view after);
+
+// What the kana that after starts with may be to base read as reading: okurigana of a verb (離|はな|さん, 仕舞|しま|った) or of an
+// adjective in しい (美|うつく|しさ), of another adjective (高|たか|さ), or する or じる after an on reading (愛|あい|した, 成功|せいこう|した).
+enum class Okurigana { None, Verb, Adjective, Suru };
+Okurigana OkuriganaAfter(std::string_view base, std::string_view reading, std::string_view after);
 
 // Whether the kana after kanji that start with next can be the okurigana of one of its kun readings, or
 // word_readings.tsv lists its stems.

@@ -27,9 +27,12 @@ bool Common(const void*, std::string_view base) { return base == "漢字" || bas
 
 bool KanaAlone(const void*, std::string_view base, std::string_view, std::string_view) { return base == "翔"; }
 bool Settles(void*, std::string_view base, std::string_view reading, std::string_view) { return base != "生物" || reading != "なまもの"; }
-bool Person(const void*, std::string_view, std::string_view kana) { return kana == "そら" || kana == "まこと"; }
+bool Ends(const void*, std::string_view before, std::string_view base) { return before.ends_with("漢") && base == "字"; }
+RubyName Person(const void*, std::string_view, std::string_view kana) { return kana == "そら" || kana == "まこと" ? RubyName::Kana : RubyName::None; }
 bool Named(const void*, std::string_view kanji) { return kanji == "田中"; }
-bool Addressed(const void*, std::string_view, std::string_view after) { return after.starts_with("くん"); }
+bool Called(const void*, std::string_view before, std::string_view, std::string_view, std::string_view after) {
+    return after.starts_with("くん") || before.ends_with("田中");
+}
 
 // The line under test.
 std::string_view tested;
@@ -42,7 +45,7 @@ void Name(void* context, std::string_view base, std::string_view reading) {
 
 std::string Drop(std::string_view line, std::string* names = nullptr) {
     tested = line;
-    return DropRubyReadings(line, {Inflects, Spells, Common, KanaAlone, Settles, Person, Named, Addressed, Repeats, Name, names});
+    return DropRubyReadings(line, {Inflects, Spells, Common, KanaAlone, Settles, Ends, Person, Named, Called, Repeats, Name, names});
 }
 
 }  // namespace
@@ -124,6 +127,10 @@ HD_TEST(pipeline_ruby_the_dictionary_cannot_follow) {
     const Case cases[] = {
         {"{rb}生物{/rb}{rt}なまもの{/rt}だ"sv, "{rb}生物{/rb}{rt}なまもの{/rt}だ"sv},
         {"{rb}生物{/rb}{rt}せいぶつ{/rt}だ"sv, "生物だ"sv},
+        // The ruby over the end of a longer word.
+        {"漢{rb}字{/rb}{rt}じ{/rt}を"sv, "漢字を"sv},
+        {"漢[じ]字を"sv, "漢字を"sv},
+        {"文[じ]字を"sv, "文[じ]字を"sv},
         // A value after kanji, katakana or kana that the base does not go on from.
         {"番号[に]二階"sv, "番号[に]二階"sv},
         {"答え[あ]青い鳥"sv, "答え[あ]青い鳥"sv},
@@ -140,6 +147,8 @@ HD_TEST(pipeline_ruby_names) {
         {"{rb}空{/rb}{rt}そら{/rt}くんが"sv, "空くんが"sv, "空=そら;"sv},
         {"田中[まこと]誠だ"sv, "田中誠だ"sv, "誠=まこと;"sv},
         {"{rb}空{/rb}{rt}そら{/rt}が"sv, "空が"sv, ""sv},
+        // A name after a surname only by hiragana.
+        {"田中{rb}誠{/rb}{rt}マコト{/rt}だ"sv, "田中{rb}誠{/rb}{rt}マコト{/rt}だ"sv, ""sv},
         // Alone on its line, in the form the names read.
         {"{rb}空{/rb}{rt}そら{/rt}"sv, "｜空《そら》"sv, ""sv},
         // Twice in a line it may be the word.
@@ -156,6 +165,33 @@ HD_TEST(pipeline_okurigana_of) {
     HD_CHECK(internal::OkuriganaOf("笑", "わら", "う"));
     HD_CHECK(internal::OkuriganaOf("降", "くだ", "した"));
     HD_CHECK(!internal::OkuriganaOf("方", "かた", "が"));
+}
+
+HD_TEST(pipeline_okurigana_after) {
+    using internal::Okurigana;
+    using internal::OkuriganaAfter;
+    struct After {
+        Ruby ruby;
+        Okurigana want;
+    };
+    const After cases[] = {
+        {{"離"sv, "はな"sv, "さんか"sv}, Okurigana::Verb},
+        {{"帰"sv, "かえ"sv, "っちゃった"sv}, Okurigana::Verb},
+        {{"仕舞"sv, "しま"sv, "った"sv}, Okurigana::Verb},
+        // The last kanji of a compound may be voiced (つく づく).
+        {{"気付"sv, "きづ"sv, "くんだ"sv}, Okurigana::Verb},
+        {{"高"sv, "たか"sv, "さまで"sv}, Okurigana::Adjective},
+        {{"愛"sv, "あい"sv, "した"sv}, Okurigana::Suru},
+        {{"成功"sv, "せいこう"sv, "した"sv}, Okurigana::Suru},
+        {{"愛"sv, "あい"sv, "が"sv}, Okurigana::None},
+        {{"二刃"sv, "ふたば"sv, "ちゃん"sv}, Okurigana::None},
+        {{"方"sv, "かた"sv, "が"sv}, Okurigana::None},
+        {{"離"sv, "はなし"sv, "さん"sv}, Okurigana::None},
+        {{"離"sv, "はな"sv, ""sv}, Okurigana::None},
+        {{"離れ"sv, "はなれ"sv, "た"sv}, Okurigana::None},
+        {{""sv, "はな"sv, "す"sv}, Okurigana::None},
+    };
+    for (const After& c : cases) HD_CHECK(OkuriganaAfter(c.ruby.base, c.ruby.reading, c.ruby.after) == c.want);
 }
 
 HD_TEST(pipeline_has_ruby_markup) {
