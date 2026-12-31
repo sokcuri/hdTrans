@@ -3,10 +3,13 @@
 #include <array>
 #include <bit>
 #include <cstddef>
+#include <cstdint>
+#include <initializer_list>
 #include <optional>
 #include <span>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 #include "core/dict/char_readings.h"
@@ -505,51 +508,42 @@ bool PersonNoun(const dict::Codes& c) {
     return false;
 }
 
-// s.ends_with(tail) and s.starts_with(head), the last byte first: most Japanese characters share their first ones.
-bool EndsLike(std::string_view s, std::string_view tail) {
-    return !tail.empty() && s.size() >= tail.size() && s.back() == tail.back() && s.ends_with(tail);
-}
-bool StartsLike(std::string_view s, std::string_view head) {
-    return !head.empty() && s.size() >= head.size() && s[head.size() - 1] == head.back() && s.starts_with(head);
-}
+// A word as the kinds of word (ConstraintWord) read it.
+struct WordShape {
+    std::string_view source, before, after;  // the character right before it and the text after it in its token
+    int beforeClass = kClassOther;
+    std::size_t runes = 0;
+    unsigned classes = 0;  // of its characters, a bit for each NameClass
+    bool AllOf(int cls) const { return classes == 1u << cls; }
+};
 
-// Whether what WordFits reads of a rule is its kind of word alone.
-constexpr bool KindAlone(ConstraintWord word) { return word != ConstraintWord::Source && word != ConstraintWord::EndsInSource; }
-
-// Whether the word source, after the character before, is the kind of word rule is for.
-// beforeClass: NameClassOf(before).
-bool WordFits(const ConstraintRule& rule, std::string_view source, std::string_view before, int beforeClass,
-              const dict::KeySet* cued) {
-    switch (rule.word) {
+// Whether the word is of the kind kWord; Source and EndsInSource are told by the source of the rule.
+template <ConstraintWord kWord>
+bool OfKind(const WordShape& w, const dict::KeySet* cued) {
+    const std::string_view source = w.source;
+    switch (kWord) {
     case ConstraintWord::Cued:
         return cued != nullptr && cued->find(source) != cued->end();
     case ConstraintWord::WithKanji:
-        return text::RuneCount(source) >= 2 && HasKanji(source);
+        return w.runes >= 2 && (w.classes & 1u << kClassKanji) != 0;
     case ConstraintWord::Any:
         return true;
     case ConstraintWord::Katakana:
-        return text::RuneCount(source) >= 2 && AllOfClass(source, kClassKatakana) &&
-               beforeClass != kClassKatakana;
+        return w.runes >= 2 && w.AllOf(kClassKatakana) && w.beforeClass != kClassKatakana;
     case ConstraintWord::Hiragana:
-        return text::RuneCount(source) >= 2 && AllOfClass(source, kClassHiragana) &&
-               beforeClass != kClassHiragana && beforeClass != kClassKanji;
+        return w.runes >= 2 && w.AllOf(kClassHiragana) && w.beforeClass != kClassHiragana && w.beforeClass != kClassKanji;
     case ConstraintWord::HiraganaPart:
-        return text::RuneCount(source) >= 2 && AllOfClass(source, kClassHiragana);
+        return w.runes >= 2 && w.AllOf(kClassHiragana);
     case ConstraintWord::Kanji:
-        return AllOfClass(source, kClassKanji) && beforeClass != kClassKanji && FindHonorificPrefix(before) == -1;
-    case ConstraintWord::Source:
-        return source == rule.source;
-    case ConstraintWord::EndsInSource:
-        return EndsLike(source, rule.source);
+        return w.AllOf(kClassKanji) && w.beforeClass != kClassKanji && FindHonorificPrefix(w.before) == -1;
     case ConstraintWord::EndsInDe:
-        return text::RuneCount(source) >= 2 && source.ends_with("で");
-    case ConstraintWord::OStem: {
-        return source.starts_with("お") && text::RuneCount(source) >= 3 &&
+        return w.runes >= 2 && source.ends_with("で");
+    case ConstraintWord::OStem:
+        return source.starts_with("お") && w.runes >= 3 &&
                NameClassOf(source.substr(source.size() - std::string_view("い").size())) == kClassHiragana &&
                !dict::InClass(HDTRANS_CLASS("word.greeting-o"), source);
-    }
     case ConstraintWord::EndsInKu:
-        return text::RuneCount(source) >= 2 && source.ends_with("く");
+        return w.runes >= 2 && source.ends_with("く");
     case ConstraintWord::IruForm:
         return dict::InClass(HDTRANS_CLASS("word.iru-form"), source);
     case ConstraintWord::SuruCausative: {
@@ -564,13 +558,32 @@ bool WordFits(const ConstraintRule& rule, std::string_view source, std::string_v
     case ConstraintWord::TeVerbWord:
         return source.ends_with("て") && dict::InClass(HDTRANS_CLASS("word.te-verb-word"), source);
     case ConstraintWord::TeVerbStem:
-        return dict::InClass(HDTRANS_CLASS("word.te-verb-stem"), source);
+        return (w.after.starts_with("て") || w.after.starts_with("って")) && dict::InClass(HDTRANS_CLASS("word.te-verb-stem"), source);
     case ConstraintWord::LiarRetort:
         return source.ends_with("け") && dict::InClass(HDTRANS_CLASS("word.liar-retort"), source);
     case ConstraintWord::KansaiNegative:
         return dict::InClass(HDTRANS_CLASS("copula.kansai-negative"), source);
+    case ConstraintWord::Source:
+    case ConstraintWord::EndsInSource:
+        return false;
     }
     return false;
+}
+
+constexpr std::size_t kWordKinds = static_cast<std::size_t>(ConstraintWord::Any) + 1;
+constexpr uint32_t KindBit(ConstraintWord word) { return uint32_t{1} << static_cast<unsigned>(word); }
+
+// The kinds of word that source, which starts query, is: a bit for each.
+uint32_t KindsOf(std::string_view source, std::string_view query, std::string_view before, int beforeClass, const dict::KeySet* cued) {
+    WordShape w{source, before, From(query, static_cast<long>(source.size())), beforeClass};
+    for (std::string_view t = source; !t.empty(); w.runes++) {
+        const std::string_view c = FirstChar(t);
+        w.classes |= 1u << NameClassOf(c);
+        t.remove_prefix(c.size());
+    }
+    return [&]<std::size_t... kKind>(std::index_sequence<kKind...>) {
+        return ((OfKind<static_cast<ConstraintWord>(kKind)>(w, cued) ? KindBit(static_cast<ConstraintWord>(kKind)) : 0) | ...);
+    }(std::make_index_sequence<kWordKinds>{});
 }
 
 // Whether s starts with くん and what follows the honorific of a name: a particle, the copula, a mark or nothing. An adjective in
@@ -582,6 +595,11 @@ bool KunOfName(std::string_view s) {
     if (s.empty() || NameClassOf(FirstChar(s)) == kClassOther) return true;
     return !s.starts_with("とこ") && (dict::StartsWithMember(HDTRANS_CLASS("particle.after-name"), s) > 0 ||
                                     dict::StartsWithMember(HDTRANS_CLASS("follower.after-kun"), s) > 0);
+}
+
+// Whether adjacent, the character right before a word, is a numeral.
+bool AfterNumeral(std::string_view adjacent) {
+    return !adjacent.empty() && kNumerals.find(text::DecodeRune(adjacent).cp) != std::u32string_view::npos;
 }
 
 // Whether s starts with a numeral and has 前 within eight characters, before any break.
@@ -687,8 +705,10 @@ class Lead {
 bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>& list, std::string_view source,
                  std::string_view after, std::string_view before, std::string_view previous,
                  std::string_view adjacent, std::string_view preceding, Lead& lead) {
-    const bool exclamation = previous == "！" || previous == "？" || previous == "!" || previous == "?" ||
-                             (previous == "っ" && (lead.EndsWith("！っ") || lead.EndsWith("!っ")));
+    const auto exclamation = [&] {
+        return previous == "！" || previous == "？" || previous == "!" || previous == "?" ||
+               (previous == "っ" && (lead.EndsWith("！っ") || lead.EndsWith("!っ")));
+    };
     switch (rule.context) {
     case ConstraintContext::Honorific:
     case ConstraintContext::FamiliarHonorific:
@@ -700,9 +720,9 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
     case ConstraintContext::AfterMask:
         return !previous.empty() && kMasks.find(text::DecodeRune(previous).cp) != std::u32string_view::npos;
     case ConstraintContext::AfterExclamation:
-        return exclamation && !StartsWithAny(after, kDrawls);
+        return exclamation() && !StartsWithAny(after, kDrawls);
     case ConstraintContext::AfterPause:
-        return (exclamation || previous == "、" || previous == "…" || previous == "‥" || previous == ",") &&
+        return (exclamation() || previous == "、" || previous == "…" || previous == "‥" || previous == ",") &&
                dict::StartsWithMember(HDTRANS_CLASS("noun.quoted"), after) > 0;
     case ConstraintContext::BeforeNumeralAgo:
         return NumeralAgo(after);
@@ -817,10 +837,9 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
     case ConstraintContext::BeforeRassharu:
         return after.starts_with("らっしゃ");
     case ConstraintContext::AfterNumeral:
-        return !adjacent.empty() && kNumerals.find(text::DecodeRune(adjacent).cp) != std::u32string_view::npos;
+        return AfterNumeral(adjacent);
     case ConstraintContext::AfterNumeralBeforeKurai:
-        return !adjacent.empty() && kNumerals.find(text::DecodeRune(adjacent).cp) != std::u32string_view::npos &&
-               (after.starts_with("くらい") || after.starts_with("ぐらい"));
+        return AfterNumeral(adjacent) && (after.starts_with("くらい") || after.starts_with("ぐらい"));
     case ConstraintContext::AfterCountBeforeKanji: {
         if (after.empty() || NameClassOf(FirstChar(after)) != kClassKanji ||
             kNumerals.find(text::DecodeRune(after).cp) != std::u32string_view::npos) {
@@ -832,8 +851,7 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
         return !number.empty() && kNumerals.find(text::DecodeRune(number).cp) != std::u32string_view::npos;
     }
     case ConstraintContext::NameAfterNumeral:
-        return !adjacent.empty() && kNumerals.find(text::DecodeRune(adjacent).cp) != std::u32string_view::npos &&
-               std::all_of(list.begin(), list.end(), [&](const dict::Candidate& c) {
+        return AfterNumeral(adjacent) && std::all_of(list.begin(), list.end(), [&](const dict::Candidate& c) {
                    return c.source != source || c.codes == nullptr || (c.user != nullptr && c.user->nameLayer);
                }) &&
                std::any_of(list.begin(), list.end(), [&](const dict::Candidate& c) {
@@ -843,7 +861,7 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
     case ConstraintContext::TeruAfterStem:  // and Worker::NotAfterNoun, in ApplyConstraints
         return after.starts_with("る");
     case ConstraintContext::CounterCutsWord:  // and Worker::CounterCutsWord, in ApplyConstraints
-        return !adjacent.empty() && kNumerals.find(text::DecodeRune(adjacent).cp) != std::u32string_view::npos;
+        return AfterNumeral(adjacent);
     case ConstraintContext::BeforeTopicTte:  // and Worker::TeAspectAt, in ApplyConstraints
         return after.starts_with("って") && adjacent != "を";
     case ConstraintContext::BeforeKunOfName:
@@ -1385,23 +1403,49 @@ static bool HoldsFunctionWord(std::string_view query, const std::vector<dict::Ca
     return false;
 }
 
-// The rules that may fit a query, by the last byte of its first character: every rule but those whose source starts with
-// a character of another last byte. A query shorter than a kana takes all of them.
+// Rules as a bit for each in table order.
 using RuleSet = std::array<uint64_t, (std::size(kRules) + 63) / 64>;
-static const RuleSet& RulesFor(std::string_view query) {
-    constexpr std::size_t kLast = 64, kKana = 3;
-    static const std::array<RuleSet, kLast + 1> table = [] {
-        std::array<RuleSet, kLast + 1> t{};
+
+static constexpr void Add(RuleSet& to, const RuleSet& rules) {
+    for (std::size_t w = 0; w < to.size(); w++) to[w] |= rules[w];
+}
+
+// The rules by the word they apply to: those of each kind of word, and those of a source by a slot of its last character
+// (and its size, for the word that is the source), which few sources share.
+struct RuleIndex {
+    static constexpr std::size_t kSlots = 256;
+    std::array<RuleSet, kWordKinds> kinds{};
+    std::array<RuleSet, kSlots> sources{}, endings{};
+
+    static constexpr std::size_t Ending(std::string_view s) {
+        const auto low = [&](std::size_t back) { return static_cast<std::size_t>(static_cast<unsigned char>(s[s.size() - back])) & 63; };
+        return s.size() < 2 ? 0 : (low(2) << 6 | low(1)) % kSlots;
+    }
+    static constexpr std::size_t Source(std::string_view s) { return (Ending(s) + s.size() * 37) % kSlots; }
+
+    constexpr RuleIndex() {
         for (std::size_t r = 0; r < std::size(kRules); r++) {
             const ConstraintRule& rule = kRules[r];
-            const bool one = rule.word == ConstraintWord::Source && rule.source.size() >= kKana;
-            for (std::size_t last = 0; last <= kLast; last++) {
-                if (!one || last == kLast || last == (static_cast<unsigned char>(rule.source[kKana - 1]) & (kLast - 1))) t[last][r / 64] |= uint64_t{1} << (r % 64);
-            }
+            RuleSet& set = rule.word == ConstraintWord::Source         ? sources[Source(rule.source)]
+                           : rule.word == ConstraintWord::EndsInSource ? endings[Ending(rule.source)]
+                                                                       : kinds[static_cast<std::size_t>(rule.word)];
+            set[r / 64] |= uint64_t{1} << (r % 64);
         }
-        return t;
-    }();
-    return table[query.size() < kKana ? kLast : static_cast<unsigned char>(query[kKana - 1]) & (kLast - 1)];
+    }
+};
+static constexpr RuleIndex kRuleIndex{};
+// Ending reads two bytes, which a longer word has in common with the source it ends in.
+static_assert(std::ranges::all_of(kRules, [](const ConstraintRule& r) { return r.word != ConstraintWord::EndsInSource || r.source.size() >= 2; }));
+
+// The rules whose context is one of contexts.
+static constexpr RuleSet RulesOf(std::initializer_list<ConstraintContext> contexts) {
+    RuleSet set{};
+    for (std::size_t r = 0; r < std::size(kRules); r++) {
+        for (const ConstraintContext c : contexts) {
+            if (kRules[r].context == c) set[r / 64] |= uint64_t{1} << (r % 64);
+        }
+    }
+    return set;
 }
 
 // Text path, mode 0. For each rule and each source of the candidates that the rule's word
@@ -1427,47 +1471,54 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
     Lead lead(current > 0 ? Tok(current - 1).text : std::string_view(), head);
     std::vector<dict::Candidate>& list = found.list;
     const int beforeClass = NameClassOf(before);
-    // The kinds of word no source of the list is. The rules only take sources from the list: a name they put in it
-    // has the source of the candidates it replaces.
-    // Whether a くん may stand after a source of the list, read no farther than that.
+    // The kinds of word of each candidate, 0 for one no rule applies to, and the rules that apply to some candidate by
+    // its word. The rules only take sources from the list: a name they put in it has the source of the candidates it
+    // replaces.
+    std::vector<uint32_t>& kinds = constraintKinds_;
+    kinds.clear();
+    RuleSet rules{};
+    uint32_t anyKind = 0;
+    // A くん after a source of the list, which is read no farther than that.
     std::size_t reach = 0;
-    for (const dict::Candidate& c : list) reach = std::max(reach, c.source.size());
-    const bool kun = query.substr(0, reach + std::string_view("くん").size()).find("くん") != std::string_view::npos ||
-                     following.starts_with("くん");
-    // The four kinds told by the last kana of the source (け, て, せ), or by the て after it, are settled in one pass.
-    constexpr uint32_t kLiar = uint32_t{1} << static_cast<unsigned>(ConstraintWord::LiarRetort);
-    constexpr uint32_t kTe = uint32_t{1} << static_cast<unsigned>(ConstraintWord::TeVerbWord);
-    constexpr uint32_t kSuru = uint32_t{1} << static_cast<unsigned>(ConstraintWord::SuruCausative);
-    constexpr uint32_t kTeStem = uint32_t{1} << static_cast<unsigned>(ConstraintWord::TeVerbStem);
-    uint32_t unfit = kLiar | kTe | kSuru | kTeStem;
-    for (const dict::Candidate& c : list) {
-        if (c.source.empty()) continue;
-        const char last = c.source.back();
-        if (last == std::string_view("け").back()) unfit &= ~kLiar;
-        else if (last == std::string_view("て").back()) unfit &= ~kTe;
-        else if (last == std::string_view("せ").back()) unfit &= ~kSuru;
-        const std::string_view rest = From(query, static_cast<long>(c.source.size()));
-        if (rest.starts_with("て") || rest.starts_with("って")) unfit &= ~kTeStem;
+    for (std::size_t i = 0; i < list.size(); i++) {
+        const std::string_view source = list[i].source;
+        reach = std::max(reach, source.size());
+        if (source.empty() || list[i].codes == nullptr) {
+            kinds.push_back(0);
+        } else if (i > 0 && kinds[i - 1] != 0 && list[i - 1].source == source) {
+            kinds.push_back(kinds[i - 1]);
+        } else {
+            kinds.push_back(KindsOf(source, query, before, beforeClass, lookupContext.cued));
+            anyKind |= kinds.back();
+            Add(rules, kRuleIndex.sources[RuleIndex::Source(source)]);
+            Add(rules, kRuleIndex.endings[RuleIndex::Ending(source)]);
+        }
     }
-    const RuleSet& rules = RulesFor(query);
+    for (; anyKind != 0; anyKind &= anyKind - 1) Add(rules, kRuleIndex.kinds[static_cast<std::size_t>(std::countr_zero(anyKind))]);
+    const auto drop = [&](const RuleSet& set) {
+        for (std::size_t w = 0; w < rules.size(); w++) rules[w] &= ~set[w];
+    };
+    static constexpr RuleSet kBeforeKun = RulesOf({ConstraintContext::BeforeKunOfName});
+    if (query.substr(0, reach + std::string_view("くん").size()).find("くん") == std::string_view::npos && !following.starts_with("くん")) {
+        drop(kBeforeKun);
+    }
+    static constexpr RuleSet kAfterNumeral = RulesOf({ConstraintContext::AfterNumeral, ConstraintContext::AfterNumeralBeforeKurai,
+                                                      ConstraintContext::NameAfterNumeral, ConstraintContext::CounterCutsWord});
+    if (!AfterNumeral(adjacent)) drop(kAfterNumeral);
     for (std::size_t w = 0; w < rules.size(); w++) for (uint64_t bits = rules[w]; bits != 0; bits &= bits - 1) {
         const ConstraintRule& rule = kRules[w * 64 + static_cast<std::size_t>(std::countr_zero(bits))];
-        // Every candidate source is a prefix of the query, so a rule's source can only match one then.
-        if (rule.word == ConstraintWord::Source && !StartsLike(query, rule.source)) continue;
-        const uint32_t kind = KindAlone(rule.word) ? uint32_t{1} << static_cast<unsigned>(rule.word) : 0;
-        if ((unfit & kind) != 0) continue;
-        if (!kun && rule.context == ConstraintContext::BeforeKunOfName) continue;
+        // Every candidate source is a prefix of the query.
+        if (rule.word == ConstraintWord::Source && !query.starts_with(rule.source)) continue;
         if (rule.context == ConstraintContext::CutsFunctionWord && !HoldsFunctionWord(query, list)) continue;
-        bool fits = false;
         std::size_t i = 0;
         while (i < list.size()) {
             const std::string_view source = list[i].source;
-            // The cheap word test first: most rules name a word that most candidates are not.
-            if (source.empty() || list[i].codes == nullptr || !WordFits(rule, source, before, beforeClass, lookupContext.cued)) {
+            if (kinds[i] == 0 || !(rule.word == ConstraintWord::Source         ? source == rule.source
+                                   : rule.word == ConstraintWord::EndsInSource ? source.ends_with(rule.source)
+                                                                               : (kinds[i] & KindBit(rule.word)) != 0)) {
                 i++;
                 continue;
             }
-            fits = true;
             // Most words with a kanji have no なんだ after them.
             if (rule.reject == ConstraintReject::ActionVerbs &&
                 !(query.size() > source.size() ? query.substr(source.size()) : std::string_view(following)).starts_with(rule.follows)) {
@@ -1699,8 +1750,10 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
                 i++;
                 continue;
             }
+            const uint32_t kindsHere = kinds[i];
             for (auto k = rejected.rbegin(); k != rejected.rend(); ++k) {
                 list.erase(list.begin() + static_cast<std::ptrdiff_t>(*k));
+                kinds.erase(kinds.begin() + static_cast<std::ptrdiff_t>(*k));
             }
             found.count -= static_cast<int>(rejected.size());
             if (nameCodes == nullptr) continue;  // list[i] is the next source now
@@ -1722,10 +1775,10 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
             name.codes = e.codes;
             name.user = &e;
             list.insert(list.begin() + static_cast<std::ptrdiff_t>(rejected.front()), name);
+            kinds.insert(kinds.begin() + static_cast<std::ptrdiff_t>(rejected.front()), kindsHere);
             found.count++;
             i++;
         }
-        if (!fits) unfit |= kind;
     }
 }
 

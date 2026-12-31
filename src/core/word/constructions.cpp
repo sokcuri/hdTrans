@@ -2218,11 +2218,9 @@ bool MatchesLiteral(std::string_view v, std::string_view literal) {
 bool MatchesValue(const CxAtom& a, std::string_view v) {
     switch (a.match) {
         case CxMatch::Literal: return MatchesLiteral(v, a.value);
-        case CxMatch::Member: return a.set->index.contains(v);
-        case CxMatch::MemberStart:
-            return std::ranges::any_of(a.set->members, [&](std::string_view m) { return v.starts_with(m); });
-        case CxMatch::MemberEnd:
-            return std::ranges::any_of(a.set->members, [&](std::string_view m) { return v.ends_with(m); });
+        case CxMatch::Member: return dict::internal::IsMember(*a.set, v);
+        case CxMatch::MemberStart: return dict::internal::MemberAtStart(*a.set, v).size > 0;
+        case CxMatch::MemberEnd: return dict::internal::MemberAtEnd(*a.set, v).size > 0;
         case CxMatch::Feature: break;
     }
     return false;
