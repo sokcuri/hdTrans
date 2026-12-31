@@ -1,0 +1,45 @@
+# 규칙: SPC-4
+rule	input	expected	kind	layer
+ending:nsu-after-nai	何も知らないんすか？	아무것도 모르나요?	fix	builtin-ending
+ending:nsu-after-nai	よくわかんないんすよ。	잘 몰라요.	fix	builtin-ending
+ending:nsu-after-nai	わかんないんスか！？	모르나요!?	fix	builtin-ending
+ending:nsu-after-nai	まだ帰りたくないんすよ。	아직 돌아가고 싶지 않아요.	fix	builtin-ending
+ending:nsu-after-nai	一人では出ることができないんすよ。	혼자서는 나올 수가 없어요.	fix	builtin-ending
+ending:nsu-after-nai	聞いちゃいけないんすか？	들으면 안 되나요?	fix	builtin-ending
+ending:nsu-after-nai	今日は俺だけいないんすか？	오늘은 나만 없나요?	fix	builtin-ending
+ending:nsu-after-nai	犬は好きじゃないんすよ。	개는 좋아하지 않아요.	fix	builtin-ending
+ending:nsu-after-nai	今は何もやってないんすよ。	지금은 아무것도 하지 않아요.	fix	builtin-ending
+ending:nsu-after-nai	連鎖しないんすか？	연쇄하지 않나요?	fix	builtin-ending
+ending:nsu-after-nai	このパン、美味しくないんすか？	이 빵, 맛있지 않나요?	fix	builtin-ending
+ending:nsu-after-nai	鍵がないんすもん。	열쇠가 없는걸요.	fix	builtin-ending
+ending:nsu-after-nai	まだ眠いんすもん。	아직 졸린걸요.	fix	builtin-ending
+ending:nsu-after-nai	もったいないんすよ。	아까워요.	fix	builtin-ending
+ending:nsu-after-nai	つまんないんすよ。	재미없어요.	fix	builtin-ending
+ending:nsu-after-nai	違いないんすよ。	틀림없어요.	fix	builtin-ending
+ending:nsu-after-nai	ただのボケじゃないんすよ！	그냥 노망이 아니에요!	fix	builtin-ending
+ending:nsu-ja-nai	みんな忘れてるんじゃないんすか？	모두 잊고 있는 거 아닌가요?	fix	builtin-ending
+ending:nsu-ja-nai	もう行ったんじゃないんすか？	벌써 간 거 아닌가요?	fix	builtin-ending
+ending:nsu-ja-nai	これでいいんじゃないんすか。	이거면 되는 거 아닌가요.	fix	builtin-ending
+ending:nsu-ja-nai	夏が好きなんじゃないんすか？	여름을 좋아하는 거 아닌가요?	fix	builtin-ending
+ending:nsu-ja-nai	あの人は先生なんじゃないんすか？	그 사람은 선생님인 거 아닌가요?	fix	builtin-ending
+ending:nsu-slurred-adjective	味がすげえんすよ。	맛이 대단해요.	fix	builtin-ending
+ending:nsu-slurred-adjective	めんどくせえんすよ。	귀찮아요.	fix	builtin-ending
+ending:nsu-slurred-adjective	これ臭ぇんすから。	이것 구리니까요.	fix	builtin-ending
+normalize:nsu	寝てないんすよ、昨日から。	자고 있지 않습니다, 어제부터.	fix	normalize
+normalize:nsu	本当に知らないんすよ、俺。	정말 몰라요, 나.	fix	normalize
+ending:nsu-after-nai	明日は行かないんすか？	내일은 가지 않나요?	keep	builtin-ending
+ending:nsu-after-nai	鍵がないんすよ。	열쇠가 없어요.	keep	builtin-ending
+ending:nsu-after-nai	何もないんすか？	아무것도 없습니까?	keep	builtin-ending
+ending:nsu-after-nai	まだ来てないんすけど。	아직 오고 있지 않습니다만.	keep	builtin-ending
+ending:nsu-after-nai	ここは危ないんすよ。	여기는 위험해요.	keep	builtin-ending
+ending:nsu-after-nai	しょうがないんすよ。	어쩔 수 없어요.	keep	builtin-ending
+ending:nsu-after-nai	人が少ないんすよ。	사람이 적어요.	keep	builtin-ending
+ending:nsu-after-nai	まだ幼いんすよ。	아직 어려요.	keep	builtin-ending
+ending:nsu-after-nai	センスないんすよ。	센스 없어요.	keep	builtin-ending
+ending:nsu-after-nai	ハンスは来ないんすか？	한스는 오지 않습니까?	keep	builtin-ending
+ending:nsu-ja-nai	明日行くんじゃないんすか？	내일 가는 거 아닌가요?	keep	builtin-ending
+ending:nsu-ja-nai	あれは猫じゃないんすか？	그것은 고양이가 아닌가요?	keep	builtin-ending
+ending:nsu-slurred-adjective	この服、高いんすか？	이 옷, 비쌉니까?	keep	builtin-ending
+ending:nsu-slurred-adjective	それでいいんすよ。	그거면 돼요.	keep	builtin-ending
+ending:nsu-slurred-adjective	もう行くんすか？	이제 갑니까?	keep	builtin-ending
+ending:nsu-slurred-adjective	そうなんすよ。	그래요.	keep	builtin-ending
