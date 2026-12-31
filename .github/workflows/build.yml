@@ -38,9 +38,9 @@ concurrency:
 
 env:
   SCCACHE_DIR: ${{ github.workspace }}/.sccache
-  SCCACHE_CACHE_SIZE: 1G
+  SCCACHE_CACHE_SIZE: 300M
   CCACHE_DIR: ${{ github.workspace }}/build/ccache
-  CCACHE_MAXSIZE: 1G
+  CCACHE_MAXSIZE: 300M
   EMSDK_VERSION: 4.0.22
   HDTRANS_USER_FILES: hdtrans.config.example.yaml user/userdict.example.txt user/names.example.txt
 
@@ -221,16 +221,18 @@ jobs:
         with:
           disable_annotations: true
       # Only develop and pull requests save compiler caches; main and tags read develop's.
+      # A restore key matches by prefix and takes the newest cache, so no job's key may begin as
+      # another's does: a build that takes the sanitizer's cache compiles everything again.
       - name: Restore native compiler cache
         id: native-cache
         if: matrix.preset != 'wasm'
         uses: actions/cache/restore@v6
         with:
           path: ${{ env.SCCACHE_DIR }}
-          key: sccache-${{ runner.os }}-${{ runner.arch }}-${{ matrix.preset }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
+          key: sccache-${{ runner.os }}-${{ runner.arch }}-build-${{ matrix.preset }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
           restore-keys: |
-            sccache-${{ runner.os }}-${{ runner.arch }}-${{ matrix.preset }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
-            sccache-${{ runner.os }}-${{ runner.arch }}-${{ matrix.preset }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-build-${{ matrix.preset }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-build-${{ matrix.preset }}-
       - name: Restore WASM compiler cache
         id: wasm-cache
         if: matrix.preset == 'wasm'
@@ -509,10 +511,10 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: ${{ env.SCCACHE_DIR }}
-          key: sccache-${{ runner.os }}-${{ runner.arch }}-linux-asan-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
+          key: sccache-${{ runner.os }}-${{ runner.arch }}-asan-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
           restore-keys: |
-            sccache-${{ runner.os }}-${{ runner.arch }}-linux-asan-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
-            sccache-${{ runner.os }}-${{ runner.arch }}-linux-asan-
+            sccache-${{ runner.os }}-${{ runner.arch }}-asan-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-asan-
       - name: Configure
         run: |
           cmake --preset linux-asan -DCMAKE_CXX_COMPILER_LAUNCHER=sccache -DCMAKE_C_COMPILER_LAUNCHER=sccache
@@ -595,10 +597,10 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: ${{ env.SCCACHE_DIR }}
-          key: sccache-${{ runner.os }}-${{ runner.arch }}-linux-fuzz-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
+          key: sccache-${{ runner.os }}-${{ runner.arch }}-fuzz-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
           restore-keys: |
-            sccache-${{ runner.os }}-${{ runner.arch }}-linux-fuzz-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
-            sccache-${{ runner.os }}-${{ runner.arch }}-linux-fuzz-
+            sccache-${{ runner.os }}-${{ runner.arch }}-fuzz-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-fuzz-
       - name: Build the fuzzer
         id: build
         continue-on-error: true
@@ -728,10 +730,10 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: ${{ env.SCCACHE_DIR }}
-          key: sccache-${{ runner.os }}-${{ runner.arch }}-linux-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
+          key: sccache-${{ runner.os }}-${{ runner.arch }}-build-linux-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
           restore-keys: |
-            sccache-${{ runner.os }}-${{ runner.arch }}-linux-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
-            sccache-${{ runner.os }}-${{ runner.arch }}-linux-
+            sccache-${{ runner.os }}-${{ runner.arch }}-build-linux-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-build-linux-
       - name: Select parallelism
         if: steps.download.outcome == 'success'
         run: |
