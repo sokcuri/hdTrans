@@ -36,4 +36,9 @@ HD_TEST(word_degree_after_number) {
     // も, ほど and 目 after 度 count times.
     HD_CHECK(!Translate("10度も").starts_with("10도"));
     HD_CHECK(!Translate("10度ほど").starts_with("10도"));
+    // The noun 止まり names a level after a single digit, the verb 止まる counts its stops.
+    HD_CHECK(Translate("9度止まり").starts_with("9도"));
+    HD_CHECK(Translate("9度止まりか").starts_with("9도"));
+    HD_CHECK(!Translate("3度止まりました").starts_with("3도"));
+    HD_CHECK(!Translate("3度止まりかけた").starts_with("3도"));
 }

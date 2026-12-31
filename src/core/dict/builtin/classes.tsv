@@ -510,6 +510,7 @@ aux.stem-only	たい
 //= word.do-sign	Words right before a number that make 度 after it a degree (マイナス２度).
 //= particle.do-about	What may stand between 度 and a word of word.do-step (５度ほど高い, ８度までしか上がらず).
 //= word.do-step	Starts of the words after 度 that make 0 to 9 a degree: a level above or below, a forecast, a rounding (２度高い, ７度前後, ９度台).
+//= word.do-stop	Starts of the forms of the verb 止まる after 度, which counts the stops (３度止まりました), where the noun 止まり of word.do-step names a level (９度止まり).
 //= particle.do-range	What joins the two degrees of a range (２度から６度, ３度〜４度).
 //= word.do-ordinal	What follows 度 after 0 to 9 when it numbers an occasion (２度目).
 //= word.do-reached	What follows 度 when that temperature is reached or passed: a number of 度 and a comma right before it counts the times (過去に３度、４０度を記録した; spec NUM-6).
@@ -18191,6 +18192,14 @@ word.do-step	の見込
 word.do-step	の差
 word.do-step	の寒さ
 word.do-step	の冷え
+word.do-stop	止まりま
+word.do-stop	止まりそ
+word.do-stop	止まりかけ
+word.do-stop	止まりなが
+word.do-stop	止まりつつ
+word.do-stop	止まりた
+word.do-stop	止まり始
+word.do-stop	止まりはじ
 particle.do-range	から
 particle.do-range	〜
 particle.do-range	～

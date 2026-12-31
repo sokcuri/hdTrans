@@ -4906,10 +4906,15 @@ std::string_view PastAbout(std::string_view t) {
     return t;
 }
 
+// Whether the text after 度 names a step or a level of it (２度高い, ９度止まり), not the stops a verb counts (３度止まりました).
+bool StepAfter(std::string_view after) {
+    return dict::StartsWithMember(HDTRANS_CLASS("word.do-step"), after) > 0 && dict::StartsWithMember(HDTRANS_CLASS("word.do-stop"), after) == 0;
+}
+
 // Whether the text after 度 lets it state a level beside another one (北は７度、南は, ２度下がり８度、; not ３８度の熱).
 bool StatesLevel(std::string_view after) {
     after = PastAbout(after);
-    return after.empty() || dict::StartsWithMember(HDTRANS_CLASS("word.do-step"), after) > 0 ||
+    return after.empty() || StepAfter(after) ||
            (!after.starts_with("の") && dict::StartsWithMember(HDTRANS_CLASS("word.do-value"), after) > 0);
 }
 
@@ -4936,12 +4941,11 @@ bool SingleDegree(std::string_view number, std::string_view before, std::string_
         return false;
     }
     if (number == "0" || dict::EndsWithMember(HDTRANS_CLASS("word.do-sign"), before) > 0) return true;
-    if (dict::StartsWithMember(HDTRANS_CLASS("word.do-step"), PastAbout(after)) > 0) return true;
+    if (StepAfter(PastAbout(after))) return true;
     // 5度から10度, 2度〜6度: from here on or up to here, the range a value (週に2度から3度 and 2度から3度は会った are times)
     const auto value = [&](std::string_view t) {
         t = PastAbout(t);
-        return t.empty() || dict::StartsWithMember(HDTRANS_CLASS("word.do-step"), t) > 0 ||
-               dict::StartsWithMember(HDTRANS_CLASS("word.do-value"), t) > 0;
+        return t.empty() || StepAfter(t) || dict::StartsWithMember(HDTRANS_CLASS("word.do-value"), t) > 0;
     };
     const auto digit = [](std::string_view t) { return !t.empty() && text::IsDigit(text::DecodeRune(t).cp); };
     if (const std::size_t n = dict::StartsWithMember(HDTRANS_CLASS("particle.do-range"), after); n > 0 && digit(after.substr(n))) {
