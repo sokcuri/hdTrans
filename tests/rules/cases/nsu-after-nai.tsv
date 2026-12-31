@@ -43,3 +43,7 @@ ending:nsu-slurred-adjective	この服、高いんすか？	이 옷, 비쌉니�
 ending:nsu-slurred-adjective	それでいいんすよ。	그거면 돼요.	keep	builtin-ending
 ending:nsu-slurred-adjective	もう行くんすか？	이제 갑니까?	keep	builtin-ending
 ending:nsu-slurred-adjective	そうなんすよ。	그래요.	keep	builtin-ending
+ending:nsu-slurred-adjective	アゲインスト。	아게인스트.	keep	builtin-ending
+ending:nsu-slurred-adjective	ここからアゲインスト！	여기에서 아게인스트!	keep	builtin-ending
+ending:nsu-slurred-adjective	スゴインスヨ！	대단해요!	fix	builtin-ending
+ending:nsu-after-nai	シラナインスカ？	모르나요?	fix	builtin-ending
