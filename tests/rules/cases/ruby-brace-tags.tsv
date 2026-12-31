@@ -94,3 +94,9 @@ normalize:ruby-reading	パンを<R た>食</R>べて寝た。	빵을 먹고 잤�
 rewrite:ruby-idiom-verb	{rb}味{/rb}{rt}におい{/rt}がした。	{rb}맛{/rb}{rt}냄새{/rt}가 났다.	keep	rewrites
 normalize:ruby	{rb}店{/rb}{rt}ここ{/rt}にする。	{rb}가게{/rb}{rt}여기{/rt}로 한다.	keep	normalize
 word:ruby-neighbour	{rb}眺めて{/rb}{rt}みつめて{/rt}いる。	{rb}바라보고{/rb}{rt}응시하고{/rt} 있다.	keep	global-ending
+normalize:ruby-reading	もう{rb}帰{/rb}{rt}かえ{/rt}っちゃった。	벌써 돌아가버렸다.	fix	normalize
+normalize:ruby-reading	手を<R はな>離</R>さんか！	손을 놓지 못해!	fix	normalize
+normalize:ruby-reading	田中{rb}誠{/rb}{rt}まこと{/rt}が来た。	타나카 마코토가 왔다.	keep	normalize
+normalize:ruby-reading	庭の花{rb}壇{/rb}{rt}だん{/rt}に水をやる。	뜰의 화단에 물을 준다.	keep	normalize
+normalize:ruby-reading	もう{rb}渡{/rb}{rt}わた{/rt}さんと言った。	벌써 건네주지 않아라고 말했다.	fix	normalize
+normalize:ruby-reading	北条<R ひかる>光</R>が来た。	호조 히카루가 왔다.	keep	normalize

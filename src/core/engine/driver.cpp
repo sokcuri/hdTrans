@@ -434,6 +434,11 @@ std::string NewForms(std::string_view base) {
     return out;
 }
 
+// Whether kana start like a particle or だ.
+bool StartsLikeParticle(std::string_view kana) {
+    return !kana.empty() && std::u32string_view(U"はがをにのともやへかでだな").find(text::DecodeRune(kana).cp) != std::u32string_view::npos;
+}
+
 // Whether the dictionary knows the word of base and its okurigana, which after starts with, by its kana alone
 // (翔《と》ぶ), for pipeline::DropRubyReadings.
 bool KanaWordAlone(const void* context, std::string_view base, std::string_view reading, std::string_view after) {
@@ -443,9 +448,89 @@ bool KanaWordAlone(const void* context, std::string_view base, std::string_view 
     if (const std::string as = NewForms(base); as != base && TakesKana(snap, as, kana)) return false;
     // Kana that start like a particle or だ may be no okurigana (舎《や》です), and the table of readings lacks some (緋《あか》い).
     const bool okurigana = pipeline::internal::OkuriganaOf(base, reading, after);
-    const bool particle = std::u32string_view(U"はがをにのともやへかでだな").find(text::DecodeRune(kana).cp) != std::u32string_view::npos;
-    if (particle == okurigana) return InflectsIn(snap, reading, kana);
+    if (StartsLikeParticle(kana) == okurigana) return InflectsIn(snap, reading, kana);
     return okurigana && TakesKana(snap, reading, kana);
+}
+
+// Whether a person row of kanji, of any dictionary, passes test(codes, Korean).
+template <class Test>
+bool AnyPerson(const dict::Snapshot& snap, std::string_view kanji, Test test) {
+    const auto person = [&](const dict::Codes* codes, std::string_view korean) { return codes != nullptr && codes->sem.HasCode("QPN") && test(*codes, korean); };
+    const std::vector<dict::Record> rows = snap.NameRecords(kanji);
+    if (std::any_of(rows.begin(), rows.end(), [&](const dict::Record& r) { return person(r.codes, r.target); })) return true;
+    const std::vector<dict::Candidate> words = snap.RetrieveRecords(kanji, dict::LookupMode::General);
+    return std::any_of(words.begin(), words.end(), [&](const dict::Candidate& c) { return c.source == kanji && person(c.codes, c.target); });
+}
+
+// Whether さん before the kana rest is the honorific of a name of base read as reading, not the ん of a verb in す: before a
+// particle that hardly follows such a verb and before たち (諭《さと》さんが), or where nothing or only と, の or だ follows in kana and
+// a name of base sounds like reading or, where reading is a name itself, starts with it (諭《さと》さんと会った, not
+// 諭《さと》さんといかん nor 渡《わた》さんと言った).
+bool NameBeforeSan(const dict::Snapshot& snap, std::string_view base, std::string_view reading, std::string_view rest) {
+    const text::Rune next = text::DecodeRune(rest);
+    const auto in = [&](std::u32string_view set) { return !rest.empty() && set.find(next.cp) != std::u32string_view::npos; };
+    if (in(U"がはをにもへ") || rest.starts_with("たち")) return AnyPerson(snap, base, [](const dict::Codes&, std::string_view) { return true; });
+    if (!rest.empty() && (rest.size() != next.size || !in(U"とのだ"))) return false;
+    const std::string sound = text::FromKana(reading, text::Preset::Fan);
+    const bool named = snap.NamePerson(reading);
+    return AnyPerson(snap, base, [&](const dict::Codes&, std::string_view korean) { return named ? korean.starts_with(sound) : korean == sound; });
+}
+
+// Whether the kana after base are okurigana that reading leaves out, so the ruby is over a verb or an adjective and names nobody:
+// 前｜話《はな》した, and before what starts like an honorific 離《はな》さんか, 帰《かえ》っちゃった and 高《たか》さまで. Where reading is sure to
+// be a whole name, what starts like a particle or って goes on from it only as する does (武井｜渡《わたる》が, not 武井｜諦《あきら》めた).
+bool RubyOverStem(const dict::Snapshot& snap, std::string_view base, std::string_view reading, std::string_view after, bool sure = false) {
+    using pipeline::internal::Okurigana;
+    std::string_view kana = pipeline::internal::HiraganaStart(Near(after));
+    const Okurigana okurigana = pipeline::internal::OkuriganaAfter(base, reading, kana);
+    if (okurigana == Okurigana::None ||
+        (sure && okurigana != Okurigana::Suru && (StartsLikeParticle(kana) || kana.starts_with("っ")))) return false;
+    if (HonorificSize(kana) > 0) {
+        std::string_view said, form;
+        for (const std::string_view pair : dict::ClassMembers(HDTRANS_CLASS("honorific.okurigana"))) {
+            const std::size_t equals = pair.find('=');
+            const std::string_view start = pair.substr(0, equals);
+            if (start.size() > said.size() && kana.starts_with(start)) said = start, form = pair.substr(equals + 1);
+        }
+        // さまで is the さ of an adjective.
+        if (form.empty() || okurigana == Okurigana::Suru || (okurigana == Okurigana::Adjective) != (form == said)) return false;
+        if (said == "さん" && NameBeforeSan(snap, base, reading, kana.substr(said.size()))) return false;
+        kana = form;
+    }
+    if (okurigana == Okurigana::Suru) return InflectsIn(snap, base, kana);
+    const std::string as = NewForms(base);
+    return TakesKana(snap, base, kana) || (as != base && TakesKana(snap, as, kana));
+}
+
+pipeline::RubyName RubyPerson(const void* context, std::string_view base, std::string_view kana) {
+    using pipeline::RubyName;
+    const dict::Snapshot& snap = SnapOf(context);
+    bool being = false;
+    for (const dict::Candidate& c : snap.RetrieveRecords(base, dict::LookupMode::General)) {
+        if (c.source != base || c.codes == nullptr || c.codes->sem.HasCode("QPN")) continue;
+        // A word for a person is no name (村人).
+        if (c.codes->sem.HasCode("VHn")) return RubyName::None;
+        // One for a tool too is not sure to be a being (駒).
+        being = being || (word::Person(c.codes->sem.Text()) && !c.codes->sem.HasCode("VPe"));
+    }
+    const std::string sound = text::FromKana(kana, text::Preset::Fan);
+    if (AnyPerson(snap, base, [&](const dict::Codes&, std::string_view korean) { return korean == sound; })) return RubyName::Listed;
+    if (!snap.NamePerson(kana)) return RubyName::None;
+    if (!being) return RubyName::Kana;
+    const bool usual = text::RuneCount(base) == 1 ? pipeline::internal::KunReadingOf(base, kana) : pipeline::internal::ReadingOf(base, kana, {});
+    return usual ? RubyName::Being : RubyName::Kana;
+}
+
+// Whether the honorific that after starts with calls a person by base: it makes no word with it (神様), it is no okurigana
+// (離《はな》さんか), and base is no being (天使《てんし》様, 狐《きつね》さん) but before an honorific of persons alone (狐《きつね》殿, not
+// 狐《きつね》殿堂).
+bool Addressed(const RubyLookup& lookup, std::string_view base, std::string_view reading, std::string_view after) {
+    const dict::Snapshot& snap = lookup.snap;
+    const std::size_t honorific = HonorificSize(after);
+    if (honorific == 0 || snap.WordAt(std::string(base) + std::string(Near(after))) >= base.size() + honorific) return false;
+    if (RubyOverStem(snap, base, reading, after)) return false;
+    const std::size_t only = dict::StartsWithMember(HDTRANS_CLASS("honorific.person-only"), after);
+    return (only > 0 && !text::IsKanji(text::DecodeRune(after.substr(only)).cp)) || RubyPerson(&lookup, base, reading) != pipeline::RubyName::Being;
 }
 
 bool SettlesWord(RubyLookup& lookup, std::string_view base, std::string_view reading, std::string_view after, bool& inflects) {
@@ -454,9 +539,8 @@ bool SettlesWord(RubyLookup& lookup, std::string_view base, std::string_view rea
     // Before an honorific the lookup may take a name with another reading (桜樹《おうじゅ》さん), and one kanji may go
     // on into the honorific (重《え》さん is not 重さ).
     const std::size_t honorific = HonorificSize(after);
-    const std::size_t word = honorific == 0 ? 0 : snap.WordAt(std::string(base) + std::string(after));
-    const bool addressed = honorific > 0 && word < base.size() + honorific;  // not a word with it (神様)
-    if (addressed && (word > base.size() || text::RuneCount(base) == 1 || snap.NamePerson(base) ||
+    const bool addressed = honorific > 0 && Addressed(lookup, base, reading, after);
+    if (addressed && (snap.WordAt(std::string(base) + std::string(after)) > base.size() || text::RuneCount(base) == 1 || snap.NamePerson(base) ||
                       ReadBase(&snap, base, pipeline::internal::HiraganaStart(after)).inflected)) return false;
     inflects = RubyInflects(snap, base, reading, after);
     if (inflects) {
@@ -507,51 +591,86 @@ bool SettlesRuby(void* context, std::string_view base, std::string_view reading,
 
 bool KanjiPerson(const void* context, std::string_view kanji) { return SnapOf(context).NamePerson(kanji); }
 
-bool RubyPerson(const void* context, std::string_view base, std::string_view kana) {
-    const dict::Snapshot& snap = SnapOf(context);
-    const std::string sound = text::FromKana(kana, text::Preset::Fan);
-    bool spelled = false;  // a name of base sounds so
-    for (const dict::Candidate& c : snap.RetrieveRecords(base, dict::LookupMode::General)) {
-        if (c.source != base || c.codes == nullptr) continue;
-        const bool name = c.codes->sem.HasCode("QPN");
-        // A word for a person is no name (村人).
-        if (!name && c.codes->sem.HasCode("VHn")) return false;
-        spelled = spelled || (name && c.target == sound);
+// The kanji at the end of s, the last few of a longer run.
+std::string_view LastKanji(std::string_view s) {
+    constexpr int kFew = 4;
+    std::size_t start = s.size();
+    for (int n = 0; n < kFew && start > 0; n++) {
+        const text::Rune last = pipeline::internal::LastRune(s.substr(0, start));
+        if (!text::IsKanji(last.cp)) break;
+        start -= last.size;
     }
-    if (spelled || snap.NamePerson(kana)) return true;
-    const std::vector<dict::Record> rows = snap.NameRecords(base);
-    return std::any_of(rows.begin(), rows.end(), [&](const dict::Record& r) {
-        return r.codes != nullptr && r.codes->sem.HasCode("QPN") && r.target == sound;
-    });
+    return s.substr(start);
 }
 
-bool RubyAddressed(const void* context, std::string_view base, std::string_view after) {
-    const std::size_t honorific = HonorificSize(after);
-    return honorific > 0 && SnapOf(context).WordAt(std::string(base) + std::string(Near(after))) < base.size() + honorific;
+// Whether the kanji at the end of before make a word of the dictionary with base (花|壇), or a name where they are one too
+// (佐|藤, not 今|雪).
+bool EndsRubyWord(const void* context, std::string_view before, std::string_view base) {
+    const dict::Snapshot& snap = SnapOf(context);
+    const std::string_view kanji = LastKanji(before);
+    if (kanji.empty()) return false;
+    const std::string whole = std::string(kanji) + std::string(base);
+    if (CommonRubyBase(context, whole)) return true;
+    return snap.NamePerson(kanji) && (snap.WordAt(whole) == whole.size() || !snap.NameRecords(whole).empty());
 }
 
 bool AloneOnLine(std::string_view before, std::string_view after) {
     return pipeline::internal::OnlySpaces(before) && pipeline::internal::OnlySpaces(after);
 }
 
-// Whether before ends in kanji that are a person's name.
-bool EndsInSurname(const RubyLookup& lookup, std::string_view before) {
-    constexpr int kSurname = 4;
-    std::size_t start = before.size();
-    for (int n = 0; n < kSurname && start > 0; n++) {
-        const text::Rune last = pipeline::internal::LastRune(before.substr(0, start));
-        if (!text::IsKanji(last.cp)) break;
-        start -= last.size;
+// The surname that before ends in, or another name of the dictionary: few rows say which it is (宮野, 美咲).
+enum class Surname {
+    None,
+    Word,  // kanji that are another word too (森)
+    Only
+};
+Surname SurnameBefore(const dict::Snapshot& snap, std::string_view before) {
+    std::string_view name = LastKanji(before);
+    if (name.empty()) return Surname::None;
+    const bool ruby = before.substr(0, before.size() - name.size()).ends_with("]");
+    const auto surname = [](const dict::Codes& codes, std::string_view) { return codes.gram.HasCode("Wa"); };
+    bool person = snap.NamePerson(name);
+    // The end of a longer word is none (この前, お前) unless that is a surname (山ノ内).
+    constexpr int kKana = 3;
+    std::size_t start = before.size() - name.size();
+    for (int n = 0; n < kKana && start > 0; n++) {
+        start -= pipeline::internal::LastRune(before.substr(0, start)).size;
+        const std::string_view longer = before.substr(start);
+        if (snap.WordAt(longer) != longer.size()) continue;
+        person = AnyPerson(snap, longer, surname);
+        if (!person) return Surname::None;
+        name = longer;
     }
-    return start < before.size() && KanjiPerson(&lookup, before.substr(start));
+    bool word = false, city = false;
+    for (const dict::Candidate& c : snap.RetrieveRecords(name, dict::LookupMode::General)) {
+        if (c.source != name || c.codes == nullptr) continue;
+        const bool place = c.codes->sem.HasCode("QCT");
+        word = word || (!place && !c.codes->part.ProperNoun() && !c.codes->sem.HasCode("QPN"));
+        city = city || (place && c.codes->gram.HasCode("Qq"));
+    }
+    // A name that is another word (前｜話《はな》した) or a city (九州｜南部《なんぶ》) too needs a surname row; kanji with ruby of their own
+    // that are neither are the surname of a name written in two parts ([まさき,1]真崎[あらた]新).
+    if (word || city ? !person || !AnyPerson(snap, name, surname) : !person && !ruby) return Surname::None;
+    return word ? Surname::Word : Surname::Only;
+}
+
+bool RubyCalled(const void* context, std::string_view before, std::string_view base, std::string_view reading, std::string_view after) {
+    using pipeline::RubyName;
+    const RubyLookup& lookup = *static_cast<const RubyLookup*>(context);
+    const RubyName name = RubyPerson(context, base, reading);
+    if (name == RubyName::None) return false;
+    if (Addressed(lookup, base, reading, after)) return true;
+    // After a surname a being's word is a name too (田中｜兎《うさぎ》).
+    const Surname surname = SurnameBefore(lookup.snap, before);
+    return surname != Surname::None && !RubyOverStem(lookup.snap, base, reading, after, surname == Surname::Only && name == RubyName::Listed);
 }
 
 // Whether m, between before and after, reads a person's name: before an honorific, after a surname or alone.
 bool NamedByRuby(const RubyLookup& lookup, std::string_view before, const names::internal::RubyMatch& m, std::string_view after) {
     // A number before the base makes one word with it (５日《いつか》).
     if (!before.empty() && IsNumber(pipeline::internal::LastRune(before).cp)) return false;
-    return (AloneOnLine(before, after) || RubyAddressed(&lookup, m.base, after) || EndsInSurname(lookup, before)) &&
-           RubyPerson(&lookup, m.base, m.reading);
+    return AloneOnLine(before, after) ? RubyPerson(&lookup, m.base, m.reading) != pipeline::RubyName::None
+                                      : RubyCalled(&lookup, before, m.base, m.reading, after);
 }
 
 void NameRuby(void* context, std::string_view base, std::string_view reading) {
@@ -1826,7 +1945,7 @@ std::string TranslateBody(const dict::Snapshot& snap, pipeline::DocumentContext&
     RubyLookup ruby{snap, asWritten};
     const auto withoutReadings = [&](std::string_view text) {
         if (options.reference || !pipeline::HasRubyMarkup(text)) return std::string(text);
-        std::string out = pipeline::DropRubyReadings(text, {InflectsRubyBase, SpellsRubyBase, CommonRubyBase, KanaWordAlone, SettlesRuby, RubyPerson, KanjiPerson, RubyAddressed, RubyRepeats, NameRuby, &ruby});
+        std::string out = pipeline::DropRubyReadings(text, {InflectsRubyBase, SpellsRubyBase, CommonRubyBase, KanaWordAlone, SettlesRuby, EndsRubyWord, RubyPerson, KanjiPerson, RubyCalled, RubyRepeats, NameRuby, &ruby});
         // The forms whose reading StripRuby drops pick a row by it too.
         names::internal::RubyMatch m;
         for (std::size_t at = 0; names::internal::FindRuby(out, at, m); at = m.end) {

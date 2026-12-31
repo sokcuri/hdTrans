@@ -164,7 +164,7 @@ TSV만 고칩니다. `extra/kanji_on.tsv`(한자의 첫 음독, Unihan에서 `to
 | `seg-costs` | 일반 파일 | `이름<TAB>값<TAB>이유` 줄. 나눔 격자의 변 비용(spec/words.md LEX-6721). 없으면 격자는 꺼집니다 |
 
 열 파일인지는 내용으로 정합니다. 빈 줄과 `#` 주석이 아닌 첫 줄이 `key`로 시작하는 머리글이면 열
-파일입니다. `kana`, `readings`, `prefilter`, `postfilter`, `pack`, `pack-classes`, `seg-costs`, `kana-text`는 일반 파일만, `base`가 아닌 나머지는 열
+파일입니다. `kana`, `readings`, `prefilter`, `postfilter`, `pack`, `pack-classes`, `seg-costs`, `kana-text`, `kana-fallback`은 일반 파일만, `base`가 아닌 나머지는 열
 파일만 가능합니다.
 정의: `src/core/dict/snapshot.h`.
 

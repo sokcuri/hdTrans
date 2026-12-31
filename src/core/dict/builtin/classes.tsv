@@ -237,6 +237,8 @@ aux.stem-only	たい
 //= honorific.nickname	The honorifics that make the hiragana before them a nickname (みっちゃん, けんくん, しおいさん; さん only after kana that are no word, spec LEX-4821); the last one that starts the text wins.
 //= name.kanji-honorific	One-kanji given names, KANJI=KOREAN, that before さん, くん, ちゃん or 様 and a mark, the end or a particle are the name, not the ん negative of a verb in す that starts with the kanji (成さん？ 나루 씨, not 이루지 않아; spec LEX-4824). Not 許, 出, 返, whose さん is the negative (許さん！ 용서하지 않아).
 //= name.nickname-suffix	Endings of a nickname that follow a name of the name layer in the same run of kana, written as one name with it (ひよりん 히요린, かのちん 카노친, あゆやん 아유얀, トモすけ 토모스케; spec LEX-4821).
+//= honorific.okurigana	Okurigana that start like an honorific after a ruby over a stem, KANA=FORM with the form that looks the word up (離《はな》さんか 離さない, 疼《うず》くんだ 疼く, 帰《かえ》っちゃった 帰った); KANA=KANA is the さ of an adjective (高《たか》さまで), KANA= a name before the honorific all the same (悟《さと》っちゃん, 高《たか》さまです). The longest KANA counts.
+//= honorific.person-only	Honorifics that make a word for an animal or a spirit with ruby over it a person's name (狐《きつね》殿, 天使《てんし》君; not before another kanji, 狐《きつね》殿堂), as さん, 様 and the familiar ones do not (狐《きつね》さん).
 //= honorific.person-title	The titles that show a name to be a person when they follow it (霧島さん, 千歳お姉, 加賀改二).
 //= honorific.prepass	Honorifics that the rules left untranslated, which leave the spacing to the word after them (魔王ちゃんの 마왕의).
 //= honorific.prepass-spaced	Honorifics read 씨, 군 or 양 that are written apart from the noun before them (田中さん 다나카 씨, レイニ嬢 레이니 양), and those read 님 written apart after a person's name (おしづ様 오시즈 님).
@@ -3065,6 +3067,28 @@ name.nickname-suffix	ぴっぴ
 name.nickname-suffix	みん
 name.nickname-suffix	すけ
 name.nickname-suffix	ぽん
+
+honorific.okurigana	さん=さない
+honorific.okurigana	くん=く
+honorific.okurigana	たん=たない
+honorific.okurigana	っちゃ=った
+honorific.okurigana	っちゃん=
+honorific.okurigana	っちゅ=った
+honorific.okurigana	っちょ=った
+honorific.okurigana	っちまい=った
+honorific.okurigana	っちまう=った
+honorific.okurigana	っちまえ=った
+honorific.okurigana	っちまお=った
+honorific.okurigana	っちまっ=った
+honorific.okurigana	っちまわ=った
+honorific.okurigana	さまで=さまで
+honorific.okurigana	さまでし=
+honorific.okurigana	さまです=
+honorific.okurigana	さまでござ=
+
+honorific.person-only	君
+honorific.person-only	殿
+honorific.person-only	氏
 
 honorific.person-title	さん
 honorific.person-title	ちゃん

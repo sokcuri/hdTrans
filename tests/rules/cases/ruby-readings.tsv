@@ -208,3 +208,53 @@ normalize:ruby-reading	客が{rb}來{/rb}{rt}く{/rt}る。	손님이 온다.	ke
 normalize:ruby-reading	仕事を{rb}任{/rb}{rt}まか{/rt}す。	일을 맡긴다.	keep	normalize
 normalize:ruby-reading	ここは小さな{rb}舎{/rb}{rt}や{/rt}です。	lacks:{rt}	keep	normalize
 normalize:ruby-reading	太鼓を{rb}叩{/rb}{rt}たた{/rt}く。	북을 친다.	fix	normalize
+normalize:ruby-reading	いいから手を離《はな》さんか！	됐으니까 손을 놓지 못해!	fix	normalize
+normalize:ruby-reading	傷が疼《うず》くんだよ。	상처가 쑤셔.	fix	normalize
+normalize:ruby-reading	もう帰《かえ》っちゃった。	벌써 돌아가버렸다.	fix	normalize
+normalize:html-ruby	家に<ruby>帰<rt>かえ</rt></ruby>っちまった。	집에 돌아가버렸다.	fix	normalize
+normalize:paren-reading	もう帰(かえ)っちゃった。	벌써 돌아가버렸다.	fix	normalize
+normalize:bracket-reading	もう[かえ]帰っちゃった。	벌써 돌아가버렸다.	fix	normalize
+normalize:ruby-reading	鍵を譲《ゆず》っちゃった。	열쇠를 양보해버렸다.	fix	normalize
+normalize:ruby-reading	早く話《はな》さんか！	빨리 이야기하지 못해!	fix	normalize
+normalize:ruby-reading	突然言われて戸惑《とまど》っちゃった。	갑자기 듣고 당황해버렸다.	fix	normalize
+normalize:ruby-reading	柱の高《たか》さまで同じだ。	기둥의 높이까지 같다.	fix	normalize
+normalize:ruby-reading	夜｜眠《ねむ》れない。	밤에 잘 수 없다.	fix	normalize
+normalize:ruby-reading	私｜帰《かえ》るね。	나 돌아갈게.	fix	normalize
+normalize:ruby-reading	前｜愛《あい》した人だ。	has:사랑한 사람	fix	normalize
+normalize:ruby-reading	この前｜雪《ゆき》が降った。	일전에 눈이 내렸다.	fix	normalize
+normalize:ruby-reading	お前｜花《はな》が好きか？	너 꽃을 좋아하는가?	fix	normalize
+normalize:bracket-reading	私は[きのう]昨日[かえ]帰った。	has:어제 돌아갔다	fix	normalize
+normalize:ruby-reading	天使《てんし》様が来た。	천사님이 왔다.	fix	normalize
+normalize:ruby-reading	狐《きつね》さんが笑った。	여우 씨가 웃었다.	fix	normalize
+normalize:paren-reading	（狐（きつね））「こんにちは」	(여우) 「안녕하세요」	fix	normalize
+normalize:bracket-reading	今日は[さ]佐[とう]藤が来た。	오늘은 사토가 왔다.	fix	normalize
+normalize:ruby-reading	諭《さと》さんが来た。	사토 씨가 왔다.	keep	normalize
+normalize:ruby-reading	悟《さと》っちゃんが来た。	사토짱이 왔다.	keep	normalize
+normalize:ruby-reading	高《たか》さまです。	타카 님입니다.	keep	normalize
+normalize:ruby-reading	響《ひびき》くんが来た。	히비키 군이 왔다.	keep	normalize
+normalize:ruby-reading	夢《ゆめ》ちゃんが笑った。	유메짱이 웃었다.	keep	normalize
+normalize:ruby-reading	お花《はな》ちゃんが来た。	하나짱이 왔다.	keep	normalize
+normalize:ruby-reading	神《かみ》様に祈る。	신에게 빈다.	keep	normalize
+normalize:ruby-reading	田中｜誠《まこと》が来た。	타나카 마코토가 왔다.	keep	normalize
+normalize:ruby-reading	田中｜兎《うさぎ》が来た。	타나카 우사기가 왔다.	keep	normalize
+normalize:ruby-reading	林｜花《はな》が来た。	하야시 하나가 왔다.	keep	normalize
+normalize:ruby-reading	佐藤｜愛《あい》しかいない。	사토 아이밖에 없다.	keep	normalize
+normalize:ruby-reading	高橋｜渚《なぎさ》が来た。	타카하시 나기사가 왔다.	keep	normalize
+normalize:ruby-reading	朝｜起《お》きた。	아침에 일어났다.	keep	normalize
+normalize:bracket-reading	庭の花[だん]壇に水をやる。	뜰의 화단에 물을 준다.	keep	normalize
+normalize:ruby-reading	諭《さと》さんか！	타이르지 못해!	fix	normalize
+normalize:ruby-reading	諭《さと》さんといかん。	타이르지 않으면 안 돼.	fix	normalize
+normalize:ruby-reading	諭《さと》さん、おはよう。	사토 씨, 좋은 아침.	keep	normalize
+normalize:ruby-reading	諭《さと》さんと会った。	사토 씨와 만났다.	keep	normalize
+normalize:ruby-reading	諭《さと》さんの家だ。	사토 씨의 집이다.	keep	normalize
+normalize:ruby-reading	狐《きつね》殿が来た。	키츠네님이 왔다.	keep	normalize
+normalize:ruby-reading	武井｜誠《まこと》が来た。	타케이 마코토가 왔다.	keep	normalize
+normalize:ruby-reading	宮野｜空《そら》が来た。	미야노 소라가 왔다.	keep	normalize
+normalize:ruby-reading	山ノ内｜空《そら》が来た。	야마노우치 소라가 왔다.	keep	normalize
+normalize:ruby-reading	武井｜帰《かえ》った。	타케이 돌아갔다.	fix	normalize
+normalize:paren-reading	鷹（たか）が飛ぶ。	매가 난다.	fix	normalize
+normalize:paren-reading	（鷹（たか））「行こう」	(매) 「가자」	fix	normalize
+normalize:ruby-reading	九州｜南部《なんぶ》で雨が降る。	규슈 남부에서 비가 온다.	fix	normalize
+normalize:ruby-reading	健太｜諦《あきら》めるな。	켄타 포기하지 마.	fix	normalize
+normalize:ruby-reading	狐《きつね》殿堂に入る。	여우 전당에 들어간다.	fix	normalize
+normalize:ruby-reading	お釈迦様｜花《はな》をどうぞ。	석가님 꽃을 부탁합니다.	keep	normalize
