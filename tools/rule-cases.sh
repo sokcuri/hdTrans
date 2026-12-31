@@ -97,6 +97,8 @@ while [ "$p" -lt "$jobs" ]; do
     p=$((p + 1))
 done
 for q in $pids; do wait "$q" || { cat "$tmp"/err.* >&2 2> /dev/null; echo "CLI failed" >&2; exit 2; }; done
+# What a document run writes to stderr stays in the log of the test, as when each row was a run of its own.
+[ -z "$documents" ] || cat "$tmp"/err.* >&2 2> /dev/null || true
 p=0
 while [ "$p" -lt "$jobs" ]; do
     [ ! -f "$tmp/out.$p" ] || cat "$tmp/out.$p"
