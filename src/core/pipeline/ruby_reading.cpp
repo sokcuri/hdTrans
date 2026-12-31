@@ -1,9 +1,9 @@
 #include "core/pipeline/ruby_reading.h"
 
 #include <algorithm>
-#include <map>
 #include <set>
-#include <unordered_map>
+#include <span>
+#include <string>
 #include <vector>
 
 #include "core/dict/builtin.h"
@@ -64,62 +64,47 @@ struct KanjiReading {
     bool on = false;
 };
 
-using ReadingTable = std::unordered_map<char32_t, std::vector<KanjiReading>>;
-using WordTable = std::map<std::u32string, std::vector<Kana>>;
-
-// Calls row(key, readings) for each line of the builtin table name, KEY <TAB> readings with
-// spaces between them.
-template <class Row>
-void EachRow(std::string_view name, Row row) {
-    const std::string text = dict::ExtraBuiltinText(name);
-    for (size_t at = 0; at < text.size();) {
-        size_t end = text.find('\n', at);
-        if (end == std::string::npos) end = text.size();
-        const std::string_view line = std::string_view(text).substr(at, end - at);
-        at = end + 1;
-        const size_t tab = line.find('\t');
-        if (line.empty() || line.starts_with("#") || tab == std::string_view::npos) continue;
-        std::vector<std::string_view> readings;
-        for (std::string_view rest = line.substr(tab + 1); !rest.empty();) {
-            const size_t space = rest.find(' ');
-            readings.push_back(rest.substr(0, space));
-            rest = space == std::string_view::npos ? std::string_view() : rest.substr(space + 1);
-        }
-        row(line.substr(0, tab), readings);
+// Calls each with every reading of value, the readings of a row with spaces between them.
+template <class Each>
+void EachReading(std::string_view value, Each each) {
+    while (!value.empty()) {
+        const size_t space = value.find(' ');
+        each(value.substr(0, space));
+        value = space == std::string_view::npos ? std::string_view() : value.substr(space + 1);
     }
 }
 
-const std::vector<KanjiReading>* ReadingsOf(char32_t kanji) {
-    static const ReadingTable table = [] {
-        ReadingTable out;
-        EachRow("kanji_readings.tsv", [&](std::string_view key, const std::vector<std::string_view>& readings) {
-            std::vector<KanjiReading>& row = out[text::DecodeRune(key).cp];
-            for (const std::string_view r : readings) row.push_back({PlainKana(r), text::DecodeRune(r).cp >= U'ァ'});
-        });
-        return out;
-    }();
-    const auto it = table.find(kanji);
-    return it == table.end() ? nullptr : &it->second;
+// The readings of kanji (kanji_readings.tsv), none for a character it lacks.
+std::vector<KanjiReading> ReadingsOf(char32_t kanji) {
+    static const auto rows = dict::internal::SortedRows("kanji_readings.tsv");
+    std::string key;
+    text::AppendRune(key, kanji);
+    std::vector<KanjiReading> out;
+    EachReading(dict::internal::SortedValue(rows, key), [&](std::string_view r) { out.push_back({PlainKana(r), text::DecodeRune(r).cp >= U'ァ'}); });
+    return out;
 }
 
-const WordTable& Words() {
-    static const WordTable table = [] {
-        WordTable out;
-        EachRow("word_readings.tsv", [&](std::string_view key, const std::vector<std::string_view>& readings) {
-            const std::vector<char32_t> runes = Runes(key);
-            std::vector<Kana>& row = out[std::u32string(runes.begin(), runes.end())];
-            for (const std::string_view r : readings) row.push_back(PlainKana(r));
-        });
-        return out;
-    }();
-    return table;
+std::span<const std::string_view> WordRows() {
+    static const auto rows = dict::internal::SortedRows("word_readings.tsv");
+    return rows;
+}
+
+// The readings of the word of n characters at word (word_readings.tsv), none for a word it lacks.
+std::vector<Kana> WordReadings(const char32_t* word, size_t n) {
+    std::string key;
+    for (size_t i = 0; i < n; i++) text::AppendRune(key, word[i]);
+    std::vector<Kana> out;
+    EachReading(dict::internal::SortedValue(WordRows(), key), [&](std::string_view r) { out.push_back(PlainKana(r)); });
+    return out;
 }
 
 // The length of the longest key of word_readings.tsv.
 size_t LongestWord() {
     static const size_t longest = [] {
         size_t n = 0;
-        for (const auto& [word, readings] : Words()) n = std::max(n, word.size());
+        for (const std::string_view row : WordRows()) {
+            if (!row.starts_with('#')) n = std::max(n, text::RuneCount(row.substr(0, row.find('\t'))));
+        }
         return n;
     }();
     return longest;
@@ -208,18 +193,15 @@ struct Alignment {
 
     bool Step(size_t i, size_t p) {
         for (size_t n = onOnly ? 0 : std::min(base.size() - i, LongestWord()); n > 0; n--) {
-            const auto word = Words().find(std::u32string(base.begin() + static_cast<std::ptrdiff_t>(i),
-                                                          base.begin() + static_cast<std::ptrdiff_t>(i + n)));
-            if (word == Words().end()) continue;
-            for (const Kana& k : word->second) {
+            for (const Kana& k : WordReadings(base.data() + i, n)) {
                 if (FormAt(reading, p, k) && From(i + n, p + k.size())) return true;
             }
         }
         const char32_t c = i > 0 && base[i] == U'々' ? base[i - 1] : base[i];
-        if (const std::vector<KanjiReading>* readings = ReadingsOf(c)) {
+        if (const std::vector<KanjiReading> readings = ReadingsOf(c); !readings.empty()) {
             const char32_t next = i + 1 < base.size() ? base[i + 1] : after;
             std::set<Kana> forms;
-            for (const KanjiReading& r : *readings) {
+            for (const KanjiReading& r : readings) {
                 if (onOnly && !r.on) continue;
                 FormsBefore(r, IsBaseKana(next) ? Plain(next) : 0, i == 0, forms);
                 if (next != 0 && (i + 1 < base.size() || !IsBaseKana(next))) FormsInside(r, forms);
@@ -369,18 +351,15 @@ bool HasReadingBefore(std::string_view kanji, char32_t next) {
         return false;
     };
     const char32_t c = text::DecodeRune(kanji).cp;
-    if (Words().count(std::u32string(1, c)) != 0) return true;
-    const std::vector<KanjiReading>* readings = ReadingsOf(c);
-    return readings != nullptr &&
-           std::any_of(readings->begin(), readings->end(), [&](const KanjiReading& r) { return !r.on && stems(r.kana); });
+    if (!WordReadings(&c, 1).empty()) return true;
+    return std::ranges::any_of(ReadingsOf(c), [&](const KanjiReading& r) { return !r.on && stems(r.kana); });
 }
 
 bool OkuriganaOf(std::string_view base, std::string_view reading, std::string_view after) {
     if (text::RuneCount(base) != 1 || after.empty()) return false;
     const Kana mine = PlainKana(reading);
     const char32_t next = Plain(text::DecodeRune(after).cp);
-    const std::vector<KanjiReading>* readings = ReadingsOf(text::DecodeRune(base).cp);
-    return readings != nullptr && std::any_of(readings->begin(), readings->end(), [&](const KanjiReading& r) {
+    return std::ranges::any_of(ReadingsOf(text::DecodeRune(base).cp), [&](const KanjiReading& r) {
         return !r.on && r.kana.size() > mine.size() && r.kana.starts_with(mine) && Conjugates(r.kana.substr(mine.size()), next);
     });
 }
@@ -389,8 +368,8 @@ Okurigana OkuriganaAfter(std::string_view base, std::string_view reading, std::s
     std::vector<char32_t> kanji = Runes(base);
     if (kanji.empty() || after.empty()) return Okurigana::None;
     const char32_t last = kanji.back(), next = Plain(text::DecodeRune(after).cp);
-    const std::vector<KanjiReading>* readings = ReadingsOf(last);
-    if (readings == nullptr) return Okurigana::None;
+    const std::vector<KanjiReading> readings = ReadingsOf(last);
+    if (readings.empty()) return Okurigana::None;
     kanji.pop_back();
     const Kana mine = PlainKana(reading);
     // Whether mine is stem after what the kanji before the last read (戸惑|とまど|う, 気付|きづ|く).
@@ -402,7 +381,7 @@ Okurigana OkuriganaAfter(std::string_view base, std::string_view reading, std::s
     };
     const bool suru = In(next, U"しすせさじずぜ");
     Okurigana found = suru && OnReadingOf(base, reading) ? Okurigana::Suru : Okurigana::None;
-    for (const KanjiReading& r : *readings) {
+    for (const KanjiReading& r : readings) {
         if (r.on) {
             if (suru && kanji.empty() && r.kana == mine) found = Okurigana::Suru;
             continue;
@@ -437,9 +416,8 @@ bool ReadingOf(std::string_view base, std::string_view reading, std::string_view
 
 bool KunReadingOf(std::string_view base, std::string_view reading) {
     if (text::RuneCount(base) != 1) return false;
-    const std::vector<KanjiReading>* readings = ReadingsOf(text::DecodeRune(base).cp);
     const Kana kana = PlainKana(reading);
-    return readings != nullptr && std::any_of(readings->begin(), readings->end(), [&](const KanjiReading& r) { return !r.on && r.kana == kana; });
+    return std::ranges::any_of(ReadingsOf(text::DecodeRune(base).cp), [&](const KanjiReading& r) { return !r.on && r.kana == kana; });
 }
 
 bool OnReadingOf(std::string_view base, std::string_view reading) {

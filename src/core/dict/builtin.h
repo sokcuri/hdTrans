@@ -31,6 +31,12 @@ struct BuiltinTable {
 std::span<const BuiltinTable> BuiltinTables();
 std::span<const BuiltinTable> ExtraBuiltinFiles();
 
+// The lines of the extra table name, whose rows KEY <TAB> VALUE are in byte order of their keys, each key once, after
+// the comments (tests/unit/dict/builtin_test.cpp); empty when there is none.
+std::span<const std::string_view> SortedRows(std::string_view name);
+// The value of key in rows, found in them as they are compiled in; "" for none.
+std::string_view SortedValue(std::span<const std::string_view> rows, std::string_view key);
+
 }  // namespace internal
 
 }  // namespace hdTrans::dict

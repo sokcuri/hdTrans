@@ -2,6 +2,7 @@
 // Given names of one kanji and a 郎 core (凶一郎, 矢三郎) that the dictionaries lack, and the
 // same names written in kana (キョウイチロウ, きょういちろう).
 #include <cstddef>
+#include <optional>
 #include <span>
 #include <string>
 #include <string_view>
@@ -45,14 +46,14 @@ std::string_view NameKana(char32_t kanji, bool tail);
 std::string GuessedName(std::string_view kanji, bool fallback = false, bool boxed = false);
 
 // The Korean of a surname or given name of two or three kanji that the dictionaries have only inside full
-// names (name_parts.tsv: 稜平 료헤이), nullptr for none. It is a name only where the line or the document shows the person
+// names (name_parts.tsv: 稜平 료헤이), if any. It is a name only where the line or the document shows the person
 // (spec LEX-8401).
 struct Part {
-    std::string ko;
+    std::string_view ko;
     bool surname = false;
     bool one = false;  // in one full name only: weaker than any other name reading
 };
-const Part* NamePart(std::string_view kanji);
+std::optional<Part> NamePart(std::string_view kanji);
 
 // The Korean guessed for a given name of two or three kanji after a surname (美瑠香 미루카): the first kanji as names
 // start with it, the last as they end in it, one between them as they end in it or start with it; "" when one has
