@@ -221,6 +221,12 @@ jobs:
         with:
           disable_annotations: true
       # Only develop and pull requests save compiler caches; main and tags read develop's.
+      # A new runner image can bring another build of the same compiler, and no file of the old
+      # image's cache hits then. Two images run side by side while one is rolled out.
+      - name: Runner image
+        id: image
+        shell: bash
+        run: echo "version=${ImageOS:-none}-${ImageVersion:-none}" >> "$GITHUB_OUTPUT"
       # A restore key matches by prefix and takes the newest cache, so no job's key may begin as
       # another's does: a build that takes the sanitizer's cache compiles everything again.
       - name: Restore native compiler cache
@@ -229,9 +235,10 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: ${{ env.SCCACHE_DIR }}
-          key: sccache-${{ runner.os }}-${{ runner.arch }}-build-${{ matrix.preset }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
+          key: sccache-${{ runner.os }}-${{ runner.arch }}-build-${{ matrix.preset }}-${{ steps.image.outputs.version }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
           restore-keys: |
-            sccache-${{ runner.os }}-${{ runner.arch }}-build-${{ matrix.preset }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-build-${{ matrix.preset }}-${{ steps.image.outputs.version }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-build-${{ matrix.preset }}-${{ steps.image.outputs.version }}-
             sccache-${{ runner.os }}-${{ runner.arch }}-build-${{ matrix.preset }}-
       - name: Restore WASM compiler cache
         id: wasm-cache
@@ -506,14 +513,19 @@ jobs:
         uses: mozilla-actions/sccache-action@v0.0.11
         with:
           disable_annotations: true
+      - name: Runner image
+        id: image
+        shell: bash
+        run: echo "version=${ImageOS:-none}-${ImageVersion:-none}" >> "$GITHUB_OUTPUT"
       - name: Restore sanitizer compiler cache
         id: asan-cache
         uses: actions/cache/restore@v6
         with:
           path: ${{ env.SCCACHE_DIR }}
-          key: sccache-${{ runner.os }}-${{ runner.arch }}-asan-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
+          key: sccache-${{ runner.os }}-${{ runner.arch }}-asan-${{ steps.image.outputs.version }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
           restore-keys: |
-            sccache-${{ runner.os }}-${{ runner.arch }}-asan-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-asan-${{ steps.image.outputs.version }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-asan-${{ steps.image.outputs.version }}-
             sccache-${{ runner.os }}-${{ runner.arch }}-asan-
       - name: Configure
         run: |
@@ -592,14 +604,19 @@ jobs:
         uses: mozilla-actions/sccache-action@v0.0.11
         with:
           disable_annotations: true
+      - name: Runner image
+        id: image
+        shell: bash
+        run: echo "version=${ImageOS:-none}-${ImageVersion:-none}" >> "$GITHUB_OUTPUT"
       - name: Restore fuzzer compiler cache
         id: fuzz-cache
         uses: actions/cache/restore@v6
         with:
           path: ${{ env.SCCACHE_DIR }}
-          key: sccache-${{ runner.os }}-${{ runner.arch }}-fuzz-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
+          key: sccache-${{ runner.os }}-${{ runner.arch }}-fuzz-${{ steps.image.outputs.version }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
           restore-keys: |
-            sccache-${{ runner.os }}-${{ runner.arch }}-fuzz-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-fuzz-${{ steps.image.outputs.version }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-fuzz-${{ steps.image.outputs.version }}-
             sccache-${{ runner.os }}-${{ runner.arch }}-fuzz-
       - name: Build the fuzzer
         id: build
@@ -725,14 +742,19 @@ jobs:
         with:
           disable_annotations: true
       # Read only, for a base commit built here.
+      - name: Runner image
+        id: image
+        shell: bash
+        run: echo "version=${ImageOS:-none}-${ImageVersion:-none}" >> "$GITHUB_OUTPUT"
       - name: Restore native compiler cache
         if: steps.download.outcome == 'success'
         uses: actions/cache/restore@v6
         with:
           path: ${{ env.SCCACHE_DIR }}
-          key: sccache-${{ runner.os }}-${{ runner.arch }}-build-linux-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
+          key: sccache-${{ runner.os }}-${{ runner.arch }}-build-linux-${{ steps.image.outputs.version }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
           restore-keys: |
-            sccache-${{ runner.os }}-${{ runner.arch }}-build-linux-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-build-linux-${{ steps.image.outputs.version }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-build-linux-${{ steps.image.outputs.version }}-
             sccache-${{ runner.os }}-${{ runner.arch }}-build-linux-
       - name: Select parallelism
         if: steps.download.outcome == 'success'
