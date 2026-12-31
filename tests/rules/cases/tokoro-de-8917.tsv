@@ -1,0 +1,35 @@
+# 규칙: LEX-8917
+rule	input	expected	kind	layer
+dict:jisjk:201598	暖かい空気と冷たい空気がぶつかるところで発生するんですが	has:부딪치는 곳에서	fix	local-ending
+dict:jisjk:201598	どこの北風と南風がぶつかるところで雨雲が発生しやすくなる	has:부딪치는 곳에서	fix	local-ending
+dict:jisjk:201598	これは 違うところで買って…。	has:다른 곳에서	fix	local-ending
+dict:jisjk:201598	毎日違うところでの仕事じゃなくて	has:다른 곳에서의 일	fix	local-ending
+dict:jisjk:201598	次元の違うところで話されてる	has:차원이 다른 곳에서	fix	local-ending
+dict:jisjk:201598	隣り合うところで石が押し合ってる	has:이웃이 되는 곳에서	fix	local-ending
+dict:jisjk:201598	安全を確保できるところでやってほしい	has:확보할 수 있는 곳에서	fix	local-ending
+dict:jisjk:201598	人がたくさんいるところで	사람이 많이 있는 곳에서	fix	local-ending
+dict:jisjk:201598	川が海に注ぐところで できた	has:흘러 들어가는 곳에서	fix	local-ending
+dict:jisjk:201598	私は満州の奉天というところで終戦を聞いた。	has:심양이라는 곳에서 종전을	fix	local-ending
+dict:jisjk:201598	落語は寄席というところで やってるそうです。	has:연예장이라는 곳에서	fix	local-ending
+dict:jisjk:201598	「倉庫」っていうところで会った。	has:」라는 곳에서	fix	local-ending
+dict:jisjk:201598	基礎点が1.1倍になるところで	has:되는 곳에서	fix	local-ending
+dict:jisjk:201598	もう一回この押してくるところで	has:오는 곳에서	fix	local-ending
+dict:jisjk:201598	行くところ行くところで	has:가는 곳에서	fix	local-ending
+dict:w:48800	今取りまとめているところで、まだ言えない。	has:정리하고 있는 중에	keep	local-ending
+dict:w:48800	調査、確認を受けているところで	has:받고 있는 중에	keep	local-ending
+dict:w:48800	前線が通過しているところで	has:통과하고 있는 중에	keep	local-ending
+dict:w:48800	これから出産しようとしてるところで	has:하고 있는 중에	keep	local-ending
+dict:w:48800	帰ろうとするところで声をかけられた。	has:돌아가려고 하는 중에	keep	local-ending
+dict:w:48800	そろそろ帰ろうとかというところで、ドアがノックされた。	has:라는 중에,	keep	local-ending
+dict:w:48800	終わってうちへ帰るところでもって	has:돌아가는 중에	keep	local-ending
+dict:w:48800	長い時間 楽しめるっていうところですごい いい	has:즐길 수 있다고 하는 곳에서 엄청 좋	keep	local-ending
+dict:w:48800	書斎を出るところで立ち止まる。	서재를 나오는 중에 멈춰 선다.	keep	local-ending
+cx:tokoro-trait:95	もうすぐ終わるところで電話が鳴った。	has:끝나는 중에 전화가	fix	rewrites
+cx:tokoro-trait:95	もうすぐ冬だ。北風と南風がぶつかるところで雨雲ができる。	has:부딪치는 곳에서	keep	rewrites
+dict:jisjk:201598	ところで、名前は？	그런데, 이름은?	keep	local-ending
+dict:jisjk:201598	いいところですごいと思った。	has:좋은 곳으로	keep	local-ending
+dict:jisjk:201598	その電車に乗るところでした。	has:타려던 참이었	keep	local-ending
+dict:jisjk:201598	いくら嘆いたところで変わらない。	has:한탄해 봤자	keep	local-ending
+dict:w:48800	このように考えるところで	이와 같이 생각하는 중에	keep	lookup
+dict:w:48800	事情があるところで無理を言うな。	has:사정이 있는 중에	keep	lookup
+dict:w:48800	段差があるところで転んだ。	단차가 있는 곳에서 넘어졌다.	fix	lookup

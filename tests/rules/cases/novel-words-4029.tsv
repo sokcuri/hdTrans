@@ -2,8 +2,7 @@
 rule	input	expected	kind	layer
 cx:novel-fixes-2:610	（もう三か月かあ、おやじ、飯食ってんだろうか）	has:3개월인가	fix	rewrites
 cx:novel-fixes-2:610	行くか？	!rule:cx:novel-fixes-2:610	keep	rewrites
-cx:novel-fixes-2:620	部屋の主は、豪商の娘かなにかと予想される。	has:딸이나 뭔가로 예상된다	fix	rewrites
-cx:novel-fixes-2:620	いいかな。	!rule:cx:novel-fixes-2:620	keep	rewrites
+pattern:学生かなにか	部屋の主は、豪商の娘かなにかと予想される。	has:딸이나 뭔가로 예상된다	fix	builtin-pattern
 cx:novel-fixes-2:630	それが不幸かどうかは相手にもよるが、	has:상대에 따라서도 다르지만,	fix	rewrites
 cx:novel-fixes-2:630	夜になる。	!rule:cx:novel-fixes-2:630	keep	rewrites
 cx:novel-fixes-2:635	それは相手にもよる。	has:상대에 따라 다르다.	fix	rewrites

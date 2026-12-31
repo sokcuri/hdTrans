@@ -32,3 +32,10 @@ sense:arau-check	顔を洗う	얼굴을 씻는다	keep	senses
 sense:arau-check	シャツを洗う	셔츠를 빤다	keep	senses
 global:G260	床を震わせ、松田が段ボールを机の脇に下ろした。	바닥을 진동시켜, 마츠다가 골판지를 책상의 옆에 내렸다.	fix	global-stem
 global:G260	荷物を下ろす	짐을 내린다	keep	global-stem
+global:G30	これ家じゃない。	has:집이 아니	fix	global-stem
+global:G30	これ家で食べれるの	has:집에서 먹을	fix	global-stem
+global:G30	こんなん家じゃない。	has:집이 아니	fix	global-stem
+global:G30	角谷家のりんご。	가쿠타니가의 사과.	keep	global-stem
+global:G30	池辺家ではここに	이케베가에서는 여기에	keep	global-stem
+global:G30	彼は作曲家だ。	그는 작곡가다.	keep	global-stem
+global:G30	私流でやる。	has:나류로	keep	global-stem

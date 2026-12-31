@@ -36,3 +36,31 @@ cx:lc-quote-adnominal:20	早く来いって手を振った。	!rule:cx:lc-quote-
 cx:lc-quote-adnominal:10	「つまりそれは、確定した未来ってことですか？」	!rule:cx:lc-quote-adnominal:10	keep	rewrites
 cx:lc-quote-adnominal:30	「最近は弟だって料理くらいするよ」	!rule:cx:lc-quote-adnominal:30	keep	rewrites
 cx:lc-quote-adnominal:10	「それって、わがままを言うってこと？」	!rule:cx:lc-quote-adnominal:10	keep	rewrites
+dict:jisjk:265166	ここで終わるって俺に言ったんだよ。	여기서 끝난다고 나에게 말했어.	fix	local-ending
+dict:jisjk:265166	役に立つって彼には言うな。	도움이 된다고 그에게는 말하지 마.	fix	local-ending
+dict:jisjk:265166	こういうときに頼れるって君は思うのか。	has:의지할 수 있다고 너는	fix	local-ending
+dict:jisjk:264465	って 僕は見たことない	has:라고 나는	fix	local
+dict:jisjk:265166	役に立つって話だ。	has:된다는 이야기	keep	local-ending
+dict:jisjk:265166	車を借りるって方が効率もいいし。	has:빌린다는 편이	keep	local-ending
+dict:jisjk:265166	勝てるって奴だけ来い。	이길 수 있다는 녀석만 와라.	keep	local-ending
+dict:jisjk:265166	行くって子がいる。	간다는 아이가 있다.	keep	local-ending
+dict:jisjk:265166	次会ったら遊ぶって約束した。	has:논다고 약속했다	fix	local-ending
+dict:jisjk:265166	次会ったら遊ぶって約束を破った。	has:논다는 약속을	keep	local-ending
+dict:jisjk:265166	行くって気がする。	간다는 생각이 든다.	keep	local-ending
+dict:jisjk:264465	って方がいらっしゃるんですけど	has:라는 분이	keep	local
+dict:jisjk:264922	見てますって俺が言われたわ。	has:보고 있습니다라고 내가	fix	local
+dict:jisjk:264922	似てきたなって僕は感じてて。	has:닮아 왔군이라고 나는	fix	local
+dict:jisjk:264922	なんでそうなっちゃったんだろうってそれが大きい	has:걸까라는 그것이	keep	local
+dict:jisjk:265166	今言われたように批判があるってこれは財政危機だ。	has:비판이 있다는 이것은	keep	local-ending
+dict:jisjk:265166	生存率が高まるってそれだけですごい	has:높아진다는 그것만으로	keep	local-ending
+dict:jisjk:342968	やることって これですか	has:할 것은 이것입니까	fix	local
+cx:lc-quote-adnominal:60	勝てるって俺の気持ち	이길 수 있다는 내 기분	fix	rewrites
+cx:lc-quote-adnominal:60	必ず行くって自分の中で決めてます。	has:간다고 자신 안에서	keep	rewrites
+cx:lc-quote-adnominal:70	間に合うぞって俺の思い	늦지 않겠어라는 내 생각	fix	rewrites
+cx:lc-quote-adnominal:70	見てますって俺が言われたわ。	!rule:cx:lc-quote-adnominal:70	keep	rewrites
+dict:jisjk:264922	そっちを選ぶかなって気がしてた	has:선택할까라는 생각	keep	local
+dict:jisjk:264922	歌ったりダンスしたりってことになった	has:댄스하거나라는 것	keep	local
+dict:jisjk:342968	入れるのって私 異議があるんです。	has:넣는 것은 저	fix	local
+dict:jisjk:342968	本当に起きたことって誰かは知ってる	has:일어난 것은 누군가는	fix	local
+dict:jisjk:342968	お料理を作るところってどこですか？	has:만드는 곳은 어디	fix	local
+dict:jisjk:342968	足を運んだ時って僕も	has:옮겼을 때는 나도	fix	local

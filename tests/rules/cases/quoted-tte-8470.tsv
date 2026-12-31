@@ -177,3 +177,9 @@ dict:jisjk:342512	そうだったんだなって驚いた。	그랬었구나 하
 dict:jisjk:342512	昔は有名だったんだなって感じた。	옛날은 유명했었구나 하고 느꼈다.	fix	lookup
 dict:jisjk:342512	そうだったんだなって。	그랬었구나 하고.	keep	lookup
 dict:jisjk:342512	そうだったんだな。	그랬었지.	keep	lookup
+cx:act-judged:20	歌詞にするって自分と向き合うことだから。	가사로 한다는 건 자신과 마주보는 것이니까.	fix	rewrites
+cx:act-judged:20	全然ちゃんとするって自分の満足感だけのことだから	has:제대로 한다는 건 자신의	fix	rewrites
+cx:act-judged:20	生きるって自分と戦うことだ。	산다는 건 자신과 싸우는 것이다.	fix	rewrites
+cx:act-judged:20	出来るって自分を信じることです。	할 수 있다고 자신을 믿는 것입니다.	keep	rewrites
+cx:act-judged:20	行くって自分で決めたことだ。	간다고 스스로 결정한 것이다.	keep	rewrites
+cx:act-judged:20	必ず行くって自分に言い聞かせることだ。	has:간다고 자신에게	keep	rewrites
