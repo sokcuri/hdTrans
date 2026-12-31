@@ -293,10 +293,12 @@ bool RoleAfterLabel(const dict::Snapshot& snap, std::string_view before, std::st
 // 力：Ｂ　敏捷：Ａ) is no speaker (StatusFieldAt; spec LEX-5175).
 
 bool ClosedLabelAt(std::string_view before, std::string_view after) {
-    if (!internal::CaptionLead(before)) return false;
-    if (after.starts_with("≫")) return true;
-    if (after.starts_with("》")) return internal::SpeechAfterMark(after.substr(std::string_view("》").size()));
-    return (after.starts_with(":") || after.starts_with("：")) && !StatusFieldAt(after);
+    const bool colon = after.starts_with(":") || after.starts_with("："), angle = after.starts_with("》");
+    if (colon) return internal::CaptionLead(before) && !StatusFieldAt(after);
+    if (!angle && !after.starts_with("≫")) return false;
+    // ≫ and 》 are marks of a speaker alone, so words that trail off before the name need no space (そう…林》).
+    if (!before.ends_with("…") && !before.ends_with("‥") && !internal::TurnLead(before, false)) return false;
+    return !angle || internal::SpeechAfterMark(after.substr(std::string_view("》").size()));
 }
 
 // A speaker label: the word alone at the start of the line before 「, 『, a colon, ≫ or a role in
@@ -1541,7 +1543,7 @@ std::vector<NameCue> NameCues(const dict::Snapshot& snap, std::string_view text)
             i += step;
             continue;
         }
-        const bool closedLabel = bracketLabel || ClosedLabelAt(before, after);
+        const bool closedLabel = bracketLabel || (ClosedLabelAt(before, after) && !(hiragana && internal::AngleQuoteAt(before, after)));
         // A hiragana name introduces the speaker, also after a comma (わたし、つむぎです), or is
         // called at the start of an utterance (つむぎ、こっちに来て). Only these cues and a closed
         // label make a name of one that starts a verb or an adjective (つむぎ, つぐみ).
@@ -1568,11 +1570,15 @@ std::vector<NameCue> NameCues(const dict::Snapshot& snap, std::string_view text)
         // A single character after a title stands alone before a mark (駆逐艦、杉！; not 潜水艦等に).
         const bool single = text::RuneCount(key) < 2;
         const bool alone = UtteranceEnd(after) || after.starts_with("「") || after.starts_with("」") || after.starts_with("』");
+        // A character of a note or a side alone in brackets annotates the line ((左), (完)).
+        const bool note = single && (dict::InClass(HDTRANS_CLASS("noun.bracket-note"), key) || dict::InClass(HDTRANS_CLASS("name.side-word"), key));
+        const bool aside = note && bracketLabel && InRunes(last, "(（") && InRunes(next, ")）");
         if ((TitleBefore(before, katakana) && NameEnd(after) && CallableKey(snap, key, false) && (!single || alone)) ||
             (runStart && SuffixAfter(snap, after, key) && CallableKey(snap, key, false)) || ClassAfter(after, key, kanji) ||
             ((voice || LabelAt(snap, before, after)) &&
-             (!single || (bracketLabel && !dict::InClass(HDTRANS_CLASS("noun.bracket-note"), key)) || LabelNoun(snap, key) || (SingleNameKey(snap, key) && !dict::InClass(HDTRANS_CLASS("noun.bracket-note"), key)))) || (!single && ActionAt(snap, key, before, after))) {
-            add(key, true);
+             (!single || (!aside && ((bracketLabel && !note) || LabelNoun(snap, key) || (SingleNameKey(snap, key) && !note))))) || (!single && ActionAt(snap, key, before, after))) {
+            // An honorific or title in the label too ((菅谷さん)はい, (菅谷先生)はい) holds for the document as anywhere else.
+            add(key, true, runStart && !hiragana && (HonorificAfter(snap, after, key) || TitleAfter(snap, after, key)));
         } else if (runStart && !hiragana && HonorificAfter(snap, after, key)) {
             add(key, false, true);
         } else if (kanji && runStart && AloneCallAt(before, after, !OnlyNames(snap, key) || !single) &&

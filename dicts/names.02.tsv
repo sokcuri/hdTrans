@@ -580,7 +580,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 沢豊駅	아플루언스 역	N130	QCTVPl		GN							names.626903
 沢賀名	사와가 메이	N130	QPNVHn		GN							names.626904
 沢賢介	사와 켄스케	N130	QPNVHn		GN							names.626905
-沢辺	사와나베	N130	QPNVHn	Wa	GN						さわなべ	names.626906
+沢辺	사와베	N130	QPNVHn	Wa	GN						さわべ	names.626906
 沢辺りおん	사와베 리온	N130	QPNVHn		GN							names.626907
 沢辺村	사와베촌	N130	QCTVPl		GN							names.626908
 沢辺雪祈	사와베 유키노리	N130	QPNVHn		GN						さわべ ゆきのり	names.626909
@@ -20956,7 +20956,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 玉島市	다마시마시	N130	QCTVPl		GN							names.647646
 玉島愛造	타마시마 아이조	N130	QPNVHn		GN							names.647647
 玉島村	다마시마촌	N130	QCTVPl		GN							names.647648
-玉川	타마가와	N130	QPNVHn	Wa	GN							names.647649
+玉川	타마카와	N130	QPNVHn	Wa	GN							names.647649
 玉川よしお	타마가와 요시오	N130	QPNVHn		GN						たまかわ よしお	names.647650
 玉川カルテット	타마가와 콰르텟	N110			GN							names.647651
 玉川スミ	다마가와 스미	N130	QPNVHn		GN							names.647652
@@ -24350,7 +24350,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 田万清臣	타만 키요오미	N130	QPNVHn		GN							names.651103
 田万里村	다마리촌	N130	QCTVPl		GN							names.651104
 田万重	전만중	N130	QPNVHn	Wb	GN							names.651105
-田上	타우에	N130	QPNVHn	Wa	GN						たうえ	names.651106
+田上	타가미	N130	QPNVHn	Wa	GN						たがみ	names.651106
 田上ひろし	타가미 히로시	N130	QPNVHn		GN							names.651107
 田上よしえ	다노우에 요시에	N130	QPNVHn		GN							names.651108
 田上不二夫	다가미 후지오	N130	QPNVHn		GN							names.651109
@@ -46939,7 +46939,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 突発性難聴	돌발성 난청	N110			GN							names.674147
 突発的	돌발적	N110			GN							names.674148
 突破	돌파	N110			GN							names.674149
-突破	톳파	N130	QPNVHn	Wb	GN							names.674150
 突破CALL119	돌파 CALL119	N110			GN							names.674151
 突破交番	돌파 파출소	N110			GN						とっぱこうばん	names.674152
 突破交番特別編	돌파 파출소 특별편	N130	QWK		GN							names.674153
@@ -70649,7 +70648,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 菌活	균활	N110			GN						きんかつ	names.698314
 菌狗	균구	N110			GN							names.698315
 菌類	균계	N110			GN							names.698316
-菓子	카시	N130	QPNVHn	Wb	GN						かし	names.698318
 菓子屋	과자 가게	N110			GN							names.698319
 菓子永里那	카시 에리나	N130	QPNVHn		GN						かしえりな	names.698320
 菓彩	카사이	N130	QPNVHn	Wb	GN						かさい	names.698321
@@ -84317,7 +84315,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 課長とモリ君	과장과 모리 군	N110			GN						かちょうともりくん	names.712201
 課長バカ一代	과장 바보 일대	N130	QWK		GN						かちょうばかいちだい	names.712202
 課長王子	과장 왕자	N130	QWK		GN							names.712204
-課題	문제	N130	QPNVHn	Wb	GN							names.712205
 課題絵	과제 그림	N110			GN							names.712206
 誹謗中傷サイト	비방 중상 사이트	N110			GN							names.712207
 誼	요시미	N130	QPNVHn	Wb	GN							names.712208

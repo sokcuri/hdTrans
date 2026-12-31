@@ -87,8 +87,8 @@ cx:honoured-copula:20	ご苦労さまでございます	수고했습니다	keep	
 cx:honoured-copula:20	私が社長でございます	제가 사장입니다	keep	rewrites
 cx:honoured-copula:20	御用人様 何しろ 当時ご禁制のたばこの葉でございますから	용무 남 어쨌든 당시 금제의 담배의 잎이니까요	keep	rewrites
 cx:honoured-copula:30	右大臣信長様でございますな	우의정 노부나가 님이십니다	fix	rewrites
-cx:honoured-copula:30	田中様でございますか	타나카님이십니까	fix	rewrites
-cx:honoured-copula:30	田中様でございました	타나카님이셨습니다	fix	rewrites
+cx:honoured-copula:30	田中様でございますか	타나카 님이십니까	fix	rewrites
+cx:honoured-copula:30	田中様でございました	타나카 님이셨습니다	fix	rewrites
 cx:honoured-copula:30	中宮様でございます。	!rule:cx:honoured-copula:30	keep	rewrites
 cx:honoured-copula:10	今日はご主人様は、圧勝でございますね…。	오늘은 주인님은, 압승이시네요….	fix	rewrites
 cx:honoured-copula:10	何かこう勝負の神様が宿っているような そんな熱戦でございましたね	!rule:cx:honoured-copula:10	keep	rewrites

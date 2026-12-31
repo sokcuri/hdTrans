@@ -17,6 +17,7 @@
 #include "core/names/registry.h"
 #include "core/names/name_cues.h"
 #include "core/pipeline/sound.h"
+#include "core/text/hangul.h"
 #include "core/text/unicode.h"
 #include "core/text/utf8.h"
 #include "core/word/conjugation.h"
@@ -363,28 +364,61 @@ Run MakeRun(std::string_view s, std::size_t start, std::size_t end, bool kanji) 
 
 namespace internal {
 
-bool CaptionLead(std::string_view s) {
+namespace {
+
+// The offset that CaptionLead reads s back to: 0 or the last line start where only caption marks precede the end, or
+// the end of the character that stops it; npos for a bracket that does not close.
+std::size_t LeadStart(std::string_view s) {
     // Read backwards from the end, so a line of words fails at its last character; a bracketed
     // group is skipped over at most kMaxCaptionGroup characters.
     char32_t open = 0;
     int inside = 0;
     for (std::size_t i = s.size(); i > 0;) {
         const text::Rune r = RuneBefore(s, i);
+        if (r.cp == U'\n') return open == 0 ? i : std::string_view::npos;
         i -= r.size;
-        if (r.cp == U'\n') return open == 0;
         if (open != 0) {
             if (r.cp == open) open = 0;
-            if (++inside > kMaxCaptionGroup) return false;
+            if (++inside > kMaxCaptionGroup) return std::string_view::npos;
             continue;
         }
         inside = 0;
         if (r.cp == U')' || r.cp == U'）' || r.cp == U']' || r.cp == U'］') {
             open = r.cp == U')' ? U'(' : r.cp == U'）' ? U'（' : r.cp == U']' ? U'[' : U'［';
         } else if (text::IsLetter(r.cp) || text::IsDigit(r.cp) || InRunes(r.cp, "「」『』【】〈〉《｢｣(（[［、。，,")) {
-            return false;
+            return i + r.size;
         }
     }
-    return open == 0;
+    return open == 0 ? 0 : std::string_view::npos;
+}
+
+}  // namespace
+
+bool CaptionLead(std::string_view s) {
+    const std::size_t at = LeadStart(s);
+    return at == 0 || (at != std::string_view::npos && s[at - 1] == '\n');
+}
+
+bool TurnLead(std::string_view s, bool spaced) {
+    const std::size_t at = LeadStart(s);
+    if (at == std::string_view::npos) return false;
+    if (at == 0 || s[at - 1] == '\n' || s.substr(0, at).ends_with("。")) return true;
+    const std::string_view lead = s.substr(at);
+    if (AnyRuneOf(lead, [](char32_t c) { return InRunes(c, "！？!?‼⁉｡♪♬≫》＞｠"); })) return true;
+    // Before a space, words that trail off (そう… (林)), and in round brackets a closed quote or a word in hiragana, which
+    // may end a clause. What brackets after a noun hold is a note on it (東京 (左)).
+    const bool ends = lead.starts_with("…") || lead.starts_with("‥") ||
+                      (spaced && (IsHiragana(RuneBefore(s, at).cp) || InRunes(RuneBefore(s, at).cp, "」』〉")));
+    return ends && AnyRuneOf(lead, [](char32_t c) { return InRunes(c, " 　"); });
+}
+
+bool AngleQuoteAt(std::string_view before, std::string_view after) {
+    if (!after.starts_with("≫")) return false;
+    // A quote is no longer than a line of a caption.
+    constexpr std::size_t kReach = 8 * static_cast<std::size_t>(kMaxCaptionGroup);
+    before.remove_prefix(before.size() - std::min(before.size(), kReach));
+    const std::size_t open = before.rfind("≪"), close = before.rfind("≫");
+    return open != std::string_view::npos && (close == std::string_view::npos || close < open);
 }
 
 std::size_t CaptionLabelEnd(std::string_view line) {
@@ -470,7 +504,7 @@ bool LabelInBracketsAt(std::string_view before, std::string_view after, bool squ
     const std::string_view parts = before.substr(open);
     if (!parts.empty() && !InRunes(RuneBefore(parts, parts.size()).cp, kLabelSeparators)) return false;
     const std::string_view lead = before.substr(0, open - RuneBefore(before, open).size);
-    if (!CaptionLead(lead)) return false;
+    if (!(square || lenticularOnly ? CaptionLead(lead) : TurnLead(lead, true))) return false;
     // A name box holds the name alone and opens the speech in quotes (【千里】「おはよう」; not 【節分任務:柊】節分拡張作戦
     // nor a heading alone, 【中】).
     if (lenticularOnly) {
@@ -525,6 +559,8 @@ bool GivenAsName(std::string_view after) {
 bool SpeechAfterLabel(std::string_view rest) {
     while (rest.starts_with(" ") || rest.starts_with("　")) rest.remove_prefix(rest.starts_with(" ") ? 1 : std::string_view("　").size());
     if (rest.empty() || rest.starts_with("\n") || rest.starts_with("\r") || rest.starts_with("と") || rest.starts_with("って")) return false;
+    // Brackets that end a quote are an aside in it (「ええっ！？（くらり）」).
+    if (rest.starts_with("」") || rest.starts_with("』")) return false;
     // A particle of one kana that ends there attaches to the brackets ((人形)は、, (W)は西); one
     // that goes on in kana starts a word (はい, はっ, でも, では).
     const text::Rune first = RuneAt(rest, 0);
@@ -1167,6 +1203,26 @@ bool CreditNameAt(std::string_view before, std::string_view after) {
 
 }  // namespace
 
+const dict::UserEntry* Registry::KanaSpelling(std::string_view t) {
+    if (snap_ == nullptr) return nullptr;
+    for (const dict::UserEntry* e : snap_->TextPlain().Search(t, dict::LookupMode::General)) {
+        if (e->key == t && e->kana && !e->nameLayer) return e;
+    }
+    return FallbackWord(t);
+}
+
+const dict::UserEntry* Registry::FallbackWord(std::string_view t) {
+    if (snap_ == nullptr || snap_->KanaFallback() == nullptr) return nullptr;
+    for (const dict::UserEntry* e : snap_->KanaFallback()->Search(t, dict::LookupMode::General)) {
+        if (e->key != t || Flags(t).records > 0) continue;
+        const std::string sound = text::FromKana(t, text::Preset::Fan);
+        const std::vector<dict::Record> names = snap_->NameRecords(t);
+        const bool name = std::any_of(names.begin(), names.end(), [&](const dict::Record& r) { return text::SameSound(r.target, sound); });
+        return name ? nullptr : e;
+    }
+    return nullptr;
+}
+
 bool Registry::KanaWordRun(std::string_view t) {
     if (snap_ == nullptr || t.empty()) return false;
     const DictFlags f = Flags(t);
@@ -1186,18 +1242,17 @@ bool Registry::KanaWordRun(std::string_view t) {
         i += r.size == 0 ? 1 : r.size;
     }
     if (pipeline::internal::IsSoundKey(katakana)) return true;
-    // A kana spelling of a word of the base dictionary (おとこ 男, ははおや 母親, てんいん 店員).
-    for (const dict::UserEntry* e : snap_->TextPlain().Search(t, dict::LookupMode::General)) {
-        if (e->key == t && e->kana && !e->nameLayer) return true;
-    }
+    // A kana spelling of a word of the base dictionary (おとこ 男, ははおや 母親, はくしゅ 拍手).
+    if (KanaSpelling(t) != nullptr) return true;
     dict::LookupContext ctx;
     ctx.plain = &snap_->Plain();
     for (const dict::Candidate& c : snap_->GetWordInfo(t, dict::LookupMode::General, ctx).list) {
         if (c.codes == nullptr || c.source.size() > t.size()) continue;
         const std::string_view part = c.codes->partText;
         if (part.empty()) continue;
-        // A word the engine reads whole that is no verb: a noun, an adverb or an interjection (てか, ないしょ).
-        if (c.source == t && part[0] != 'M' && !c.codes->sem.HasPrefix("QPN")) return true;
+        // A word the engine reads whole that is no verb nor the stem of an adjective in three kana or more (よしな): a
+        // noun, an adverb or an interjection (てか, ないしょ).
+        if (c.source == t && part[0] != 'M' && !(part.starts_with("H7") && RuneCount(t) >= 3) && !c.codes->sem.HasPrefix("QPN")) return true;
         if (part.size() != 4) continue;
         const std::string_view tail = t.substr(c.source.size());
         // An adjective (いい, すごく).
@@ -1249,6 +1304,16 @@ bool Registry::KanaLabelName(std::string_view t, bool bracketed) {
     if (InRunes(last.cp, "よねぞぜわさなのか") && m >= 3) {
         const std::string_view head = core.substr(0, core.size() - last.size);
         if (KanaWordRun(head) || InflectedRun(head)) return false;
+    }
+    // So are a word and a case particle in brackets (ふうせんが, but よしなが), a run that ends as polite speech does (いますか,
+    // んです) and a verb with the sound or the voice it describes (たたくおと).
+    if (bracketed && InRunes(last.cp, "がをにはも") && m >= 4 && KanaWordRun(core.substr(0, core.size() - last.size))) return false;
+    std::string_view polite = core;
+    while (!polite.empty() && InRunes(RuneBefore(polite, polite.size()).cp, "かねよがと")) polite.remove_suffix(RuneBefore(polite, polite.size()).size);
+    if (dict::EndsWithMember(HDTRANS_CLASS("speech.polite"), polite) > 0) return false;
+    const std::size_t sound = dict::EndsWithMember(HDTRANS_CLASS("name.kana-label-sound"), core);
+    if (const std::string_view head = core.substr(0, core.size() - sound); sound > 0 && m >= 4 && (KanaWordRun(head) || InflectedRun(head))) {
+        return false;
     }
     // A run that ends in the て of a verb's て form is one (まって, よんで) though the dictionaries spell it otherwise.
     if ((core.ends_with("って") || core.ends_with("んで") || core.ends_with("いて") || core.ends_with("いで")) && m >= 3) return false;
@@ -1328,7 +1393,7 @@ bool Registry::Adnominal(std::string_view t) const {
     return false;
 }
 
-std::string Registry::ReadKanaLabels(std::string_view line) {
+std::string Registry::ReadKanaLabels(std::string_view line, int* kana) {
     if (snap_ == nullptr) return std::string(line);
     // The label stands in the first characters of the line, after caption marks (⚟, ≫) and asides.
     constexpr std::size_t kLabelReach = 4 * static_cast<std::size_t>(kMaxCaptionGroup);
@@ -1365,7 +1430,8 @@ std::string Registry::ReadKanaLabels(std::string_view line) {
         // work (おきゃくさん, おまわりさん).
         if (const std::size_t h = dict::EndsWithMember(HDTRANS_CLASS("honorific.name"), run); h > 0 && h < run.size()) {
             const DictFlags whole = Flags(run);
-            if (whole.common || whole.role || whole.human || whole.pronoun || run.starts_with("お") || run.starts_with("ご")) {
+            if (whole.common || whole.role || whole.human || whole.pronoun || KanaSpelling(run) != nullptr || run.starts_with("お") ||
+                run.starts_with("ご")) {
                 i = end;
                 continue;
             }
@@ -1393,13 +1459,25 @@ std::string Registry::ReadKanaLabels(std::string_view line) {
             }
         }
         const bool bracketed = voice || BracketLabelAt(before, after) || SquareLabelAt(before, after);
-        if (credit || (!field && !copula && (voice ? !snap_->DictionaryWord(run) && KanaLabelName(run, bracketed) : SpeakerLabelAt(*snap_, before, after) && KanaLabelName(run, bracketed)))) {
+        // Kana that ≫ closes after ≪ is speech (≪わかりました≫).
+        const bool quoted = internal::AngleQuoteAt(before, after);
+        const bool label = !field && !copula && !quoted && (voice ? !snap_->DictionaryWord(run) : SpeakerLabelAt(*snap_, before, after));
+        // A word that the engine reads in kana only where the line would be cut otherwise is written as that word (ようせい 요정).
+        const dict::UserEntry* word = label ? FallbackWord(run) : nullptr;
+        if (word != nullptr && !IsHangulText(word->target)) word = nullptr;
+        if (credit || word != nullptr || (label && KanaLabelName(run, bracketed))) {
             // A person row's reading (ゆうこ 유우코), else the kana as the names of the document are read, one long
             // vowel pair dropped (ゆう 유, しどう 시도).
             const DictFlags f = Flags(run);
-            std::string written = f.person || f.layerSurname || f.layerGiven ? RenderPart(run, true) : std::string();
+            std::string written = word != nullptr && !credit ? word->target : f.person || f.layerSurname || f.layerGiven ? RenderPart(run, true) : std::string();
             if (!IsHangulText(written)) written = Written(run);
             if (!written.empty()) {
+                if (kana != nullptr && !credit) {
+                    std::string_view lead = before;
+                    while (bracketed && !lead.empty() && !InRunes(RuneBefore(lead, lead.size()).cp, "(（[［")) lead.remove_suffix(RuneBefore(lead, lead.size()).size);
+                    if (bracketed && !lead.empty()) lead.remove_suffix(RuneBefore(lead, lead.size()).size);
+                    if (!CaptionLead(lead)) *kana += static_cast<int>(RuneCount(run));
+                }
                 out.append(line.substr(at, i - at));
                 out.append(written);
                 at = i + run.size();
@@ -1478,7 +1556,8 @@ bool Registry::WordThenParticle(std::string_view t) {
         for (const std::string_view d : kDeictic) {
             if (w == d) return true;
         }
-        if (Flags(w).pronoun || kanaWords_.count(std::string(w)) > 0) return true;
+        // One particle after another (ここからは).
+        if (Flags(w).pronoun || kanaWords_.count(std::string(w)) > 0 || WordThenParticle(w)) return true;
     }
     return false;
 }

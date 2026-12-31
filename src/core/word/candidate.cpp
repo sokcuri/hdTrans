@@ -313,6 +313,8 @@ Record* SuffixAfterNoun(const Item& parent, Record* records) {
     return records;
 }
 
+constexpr std::string_view kSan = "さん";
+
 bool SuffixHost(const Item* before, const dict::Snapshot& snapshot);
 
 // After a name or a noun of persons or animals (SuffixHost) read as a noun, the noun records of an
@@ -2938,6 +2940,10 @@ bool Worker::TranslateCandidateAt(std::string_view full, int cursor, int token, 
         Insert(hon);
         return true;
     }
+    if (settings.text) {
+        const Item* before = WordBefore(cursor, token, parent);
+        if (Record* san = Probing([&] { return SanBeforeWord(full, cursor, token, before); })) return ProcessCandidateRecord(full, cursor, token, san, parent);
+    }
     Lookup found;
     // 第 before a number of two or more kanji is a word of its own unless the dictionary
     // spells them together (第五十 제50, not 第五 제5 and 十).
@@ -3738,7 +3744,9 @@ Record* Worker::KanaWordFirst(std::string_view full, int cursor, int token, Reco
     char kind = 0;
     int stop = 0;
     for (Record* r = first->child; r != nullptr; r = r->child) {
-        if (r->user != nullptr || !text.starts_with(r->source) || !TwoKanaLead(r->source)) continue;
+        // A name that a cue gives a word (くるみは) stands for its row.
+        const bool cued = r->user != nullptr && r->user->name && !r->user->nameLayer;
+        if ((r->user != nullptr && !cued) || !text.starts_with(r->source) || !TwoKanaLead(r->source)) continue;
         int end = 0;
         if (lead == '3' || lead == '8') {
             if (At(r->partCode, 1) != '4' || read->length > static_cast<int>(r->source.size())) continue;
@@ -4430,6 +4438,45 @@ Item* Worker::WordBefore(int cursor, int token, Item* parent) const {
         return tail;
     }
     return nullptr;
+}
+
+// The noun rows of さん at full[cursor:] when before, the word it follows, is a person of the base dictionary written in kanji
+// and a longer noun (田中さんご夫妻 not さんご 산호, 今井さんいつも not さんいつ 산일) or a verb form (先生さんしっかり not
+// さんし) cuts the word after the honorific: a word that goes past it starts right after さん, or it ends in a polite prefix
+// before a kanji. Null when nothing is cut, when a row reads the honorific already (さんという方 씨라는 분, さんや 씨랑) and
+// when the longer noun has an honorific of its own (さんまさん).
+Record* Worker::SanBeforeWord(std::string_view full, int cursor, int token, const Item* before) {
+    const std::string_view text = From(full, cursor);
+    if (!text.starts_with(kSan) || before == nullptr || before->group->entries.empty()) return nullptr;
+    if (NameClassOf(LastChar(before->group->surface)) != kClassKanji) return nullptr;
+    const std::string_view attr = before->group->entries[0]->attr;
+    if (!Has(attr, "QPN") && !Has(attr, "VHn")) return nullptr;
+    const std::string_view rest = text.substr(kSan.size());
+    std::size_t end = kSan.size();
+    for (const Record* r = DoLookup(text, kModeGeneral).records; r != nullptr; r = r->child) {
+        if (At(r->partCode, 1) == '4' && r->source == kSan && Has("さしすせ", FirstChar(rest))) end = std::max(end, kSan.size() + FirstChar(rest).size());
+        if (r->source.size() <= kSan.size() || !r->source.starts_with(kSan)) continue;
+        if (At(r->partCode, 0) == 'P') return nullptr;
+        const bool noun = At(r->partCode, 1) == '1' && std::string_view("IKN").find(At(r->partCode, 0)) != std::string_view::npos;
+        if (noun && !std::string_view(r->target).starts_with("씨")) end = std::max(end, r->source.size());
+    }
+    if (end == kSan.size() || StartsWithHonorific(text.substr(end))) return nullptr;
+    const std::size_t part = end - kSan.size();
+    const bool prefix = FindHonorificPrefix(rest.substr(0, part)) != -1 && NameClassOf(FirstChar(text.substr(end))) == kClassKanji;
+    if (!prefix) {
+        const Lookup next = DoLookup(rest, kModeGeneral);
+        const Item* word = next.count == 0 ? nullptr : InsertLateCandidate(full, cursor + static_cast<int>(kSan.size()), token, next.records);
+        if (word == nullptr || word->length <= static_cast<int>(part)) return nullptr;
+    }
+    Record* nouns = nullptr;
+    Record** tail = &nouns;
+    for (Record* r = DoLookup(kSan, kModeGeneral).records; r != nullptr; r = r->child) {
+        if (At(r->partCode, 1) != '1') continue;
+        *tail = r;
+        tail = &r->child;
+    }
+    *tail = nullptr;
+    return nouns;
 }
 
 Item* Worker::HonorificItem(std::string_view full, int cursor, int token, Item* parent) {

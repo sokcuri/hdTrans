@@ -183,6 +183,15 @@ bool IsKanji(char32_t r) {
     return (r >= 0x4E00 && r <= 0x9FFF) || (r >= 0x3400 && r <= 0x4DBF) || (r >= 0xF900 && r <= 0xFAFF) || r == U'々';
 }
 
+bool HasKanji(std::string_view s) {
+    for (std::size_t i = 0; i < s.size();) {
+        const text::Rune r = text::DecodeRune(s.substr(i));
+        if (IsKanji(r.cp)) return true;
+        i += std::max<std::size_t>(1, r.size);
+    }
+    return false;
+}
+
 // Hiragana, katakana and ー.
 bool IsKanaRune(char32_t r) { return (r >= U'ぁ' && r <= U'ゖ') || (r >= U'ァ' && r <= U'ヺ') || r == U'ー'; }
 
@@ -1838,8 +1847,9 @@ std::pair<std::string, bool> Composer::Spacing(int i, std::string t, std::string
             return Result(std::move(t), true);
         }
         if (nextKind == '1' && WidthOf(nextEntry) > 2) return Result(std::move(t), true);
-        // A pronoun in kanji after a name is a word of its own, also of one syllable (ノガッパ 拙者 노갓파 나).
-        if (nextKind == '1' && Code(next).starts_with("12") && IsKanji(FirstRune(next.surface)) &&
+        // A pronoun with a kanji after a name is a word of its own, also of one syllable (ノガッパ 拙者 노갓파 나, 一本木お前が
+        // 잇폰기 네가).
+        if (nextKind == '1' && Code(next).starts_with("12") && HasKanji(next.surface) &&
             !Contains(nextTags, "Z7")) {
             return Result(std::move(t), true);
         }
@@ -1990,10 +2000,7 @@ std::pair<std::string, bool> Composer::Spacing(int i, std::string t, std::string
                 return Result(std::move(t), false);
             }
             if (nextFirst == ")") return Result(std::move(t), false);
-            if (Contains(tags, "Wa") || Contains(tags, "Wb")) {
-                const bool space = Contains(tags, "Wb") && nextKind != '1';
-                return Result(std::move(t), space);
-            }
+            if (Contains(tags, "Wa") || Contains(tags, "Wb")) return Result(std::move(t), nextKind != '1');
             // A number joins a counter after it (3개); a noun written on to it was joined above
             // (JoinsNoun), so before other nouns it stands apart.
             if (IsDigit(First(t))) {

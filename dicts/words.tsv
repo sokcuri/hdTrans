@@ -15553,7 +15553,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 山ヒダ	산 주름	N110	VPl		GN				llm		やまひだ	w:15466
 山ビーバー	산비버	N110			GN						やまビーバー	w:15467
 山中	야마나카	N110			GN				xxx llm	1		w:15468
-山内	야마우치	N110			GN				xxx llm	1		w:15469
+山内	야마우치	N130	QPN	Wa	GN				xxx llm	1		w:15469
 山分け	똑같이 나눔	I110			GN				xxx llm	1		w:15470
 山口三菱ふそう自動車販売	야마구치 미츠비시후소자동차판매	I110			GN				xxx llm	1		w:15471
 山口県経済農業協同組合連合	야마구치현 경제농업협동조합연합	I110			GN				xxx llm	1		w:15472
@@ -29077,3 +29077,10 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 はつたいけん	첫 체험	N110			GN			LEX-8327				w:45472
 どっちもどっち	피차일반	N110			GN			LEX-8327				w:45473
 骨折れ	뼈가 부러&AL@	M427			GN			LEX-8470				w:45474
+パク	박	N130	QPN	Wa	GN			LEX-8480				w:48900
+かあちゃん	엄마	N110	VHn		GN							w:48901
+パクつ	덥석 &L5@	M421			GN							w:48902
+玉川	타마카와	N130	QPNVPl	Wa	GN			LEX-8480		1		w:48990
+田上	타가미	N130	QPNVPl	Wa	GN			LEX-8480		1		w:48991
+玉川太福	타마가와 다이후쿠	N130	QPNVHn		GN			LEX-8480				w:48992
+玉川祐子	타마가와 유우코	N130	QPNVHn		GN			LEX-8480				w:48993

@@ -108,6 +108,7 @@ struct LineFacts {
     std::vector<std::string> prose;        // names::ProseRuns of the line
     std::vector<std::string> cued;         // the keys a cue of the line names, sorted
     std::vector<std::string> uncued;       // the keys the line writes as the word only (a status field)
+    int labelKana = 0;                     // the hiragana of the labels inside the line that text has in Hangul
 };
 
 // The lookups of a line: its plain entries, the names it confirms and its person places.
@@ -118,6 +119,7 @@ struct LineLookup {
     dict::KeySet persons;
     dict::KeySet cued;               // the keys the line or a strong cue of the document names
     std::vector<std::string> prose;  // LineFacts::prose
+    int labelKana = 0;               // LineFacts::labelKana
 };
 
 // Builds the context of the lines of a document (each may end in "\r"), with the names of

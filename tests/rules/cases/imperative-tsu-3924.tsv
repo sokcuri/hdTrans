@@ -29,7 +29,7 @@ dict:jisjk:114704	行けっ！ 何っ 伸びた！？	가라! 뭐 자랐어!?	fi
 dict:jisjk:114704	行けっ 掴め－	가라 잡아라－	fix	local-ending
 dict:jisjk:114704	早く言えっ 待って！	빨리 말해라 기다려!	fix	local-ending
 dict:jisjk:114704	それっ 景気良く行けっ‼	에잇 시원시원하게 가라!!	fix	local-ending
-dict:jisjk:114704	行けっ 岬！ （あづみ）岬く～ん！	가라 미사키! (아즈보고) 미사키 군~!	fix	local-ending
+dict:jisjk:114704	行けっ 岬！ （あづみ）岬く～ん！	가라 미사키! (아즈미) 미사키 군~!	fix	local-ending
 dict:jisjk:114704	ならば！ 行けっ 猟犬。	그러면! 가라 사냥개.	fix	local-ending
 lookup:imperative-before-tsu	「出て行け、ここから出て行け、早く行けったら！	「나와 갈 수 있어, 여기에서 나와 갈 수 있어, 빨리 갈 수 있고도 참!	keep	lookup
 lookup:imperative-before-tsu	うっ、あぁぁっ。やめっ、急に動いちゃ…はぅんっ	윽, 아아앗. 그만두고, 갑자기 움직이면…하우읏	keep	lookup

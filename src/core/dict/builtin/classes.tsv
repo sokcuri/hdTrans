@@ -553,7 +553,7 @@ aux.stem-only	たい
 //= noun.received-wo-act	Verbal nouns of what someone does to or for another, whose を される with an agent in に or the speaker as subject is what that other receives: 받다 (先生に質問をされた 선생님에게 질문을 받았다, 注意をされる 주의를 받다).
 //= noun.suffered-wo-act	Nouns of a harm someone does to another, whose を される is suffered: 당하다 (意地悪をされた 심술을 당했다, 無視をされる 무시를 당하다).
 //= noun.gossip-wo-act	Nouns of talk about someone behind their back, whose を される is being talked about: 소문에 오르내리다, or with the talkers in に their act 소문을 내다 (噂をされまくる 소문에 마구 오르내리다).
-//= noun.label-role	Speaker labels that name a group, a voice or a role, not a person (みんな, 声, アナウンス, 店員).
+//= noun.label-role	Speaker labels that name a group, a voice, a role, a creature or a sound, not a person (みんな, 声, アナウンス, 店員, きつね, たいこ).
 //= noun.manner-ni	Nouns that make an adverb of manner with に, after which いう is to say, not to go (一括りにいっても 말해도, 端的にいえば 말하면).
 //= noun.market-price	Ends of the nouns of prices, rates and markets: as the subject of 反発 they rebound, 반등 (株価が反発した 주가가 반등했다).
 //= noun.ni-not-goal	Ends of the nouns before に that tell a point in time or what else, not the place or state one goes back to (三時に戻る 3시에 돌아오다, 一時間後に戻る, それ以外に戻る理由).
@@ -6620,6 +6620,22 @@ noun.label-role	部員
 noun.label-role	生徒
 noun.label-role	教師
 noun.label-role	医者
+noun.label-role	はかせ
+noun.label-role	てんし
+noun.label-role	にんげん
+noun.label-role	あくま
+noun.label-role	きつね
+noun.label-role	ねずみ
+noun.label-role	からす
+noun.label-role	あひる
+noun.label-role	うぐいす
+noun.label-role	くじら
+noun.label-role	らくだ
+noun.label-role	そうりょ
+noun.label-role	せがれ
+noun.label-role	あにき
+noun.label-role	げんしじん
+noun.label-role	たいこ
 
 noun.manner-ni	一括り
 noun.manner-ni	ひとくくり
@@ -16758,6 +16774,9 @@ name.kana-given-tail-reading	美=み
 name.kana-given-tail-reading	江=え
 name.kana-given-tail-reading	代=よ
 name.kana-given-tail-reading	枝=え
+//= name.kana-label-sound	Nouns in hiragana that end a sound caption after the verb it describes (たたくおと): such a run in a label is no name (spec LEX-8480).
+name.kana-label-sound	おと
+name.kana-label-sound	こえ
 //= name.place-tail	Kana and kanji after a kanji run that make it the name of a place (桜台が丘, 緑ヶ丘), no person (spec LEX-8403).
 name.place-tail	が丘
 name.place-tail	ヶ丘
