@@ -26223,7 +26223,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 黒禿鷲	독수리	N110			GN						くろはげわし	w:26144
 黒種子草	니겔라	N110			GN						くろたねそう	w:26145
 黒種草	니겔라	N110			GN						くろたねそう	w:26146
-黒竜	흑룡	N110			GN						こくりゅう	w:26147
+黒竜	흑룡	N110	QAAVGn		GN						こくりゅう	w:26147
 黒竹	오죽	N110			GN						くろちく	w:26148
 黒米	흑미	N110			GN						くろごめ	w:26149
 黒細大蜥蜴	검은나무왕도마뱀	N110			GN						クロホソオオトカゲ	w:26150
@@ -26255,7 +26255,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 黒鶫	검은지빠귀	N110			GN						くろつぐみ	w:26176
 黒鶴	검은목두루미	N110			GN						くろづる	w:26177
 黒鷺	흑로	N110			GN						クロサギ	w:26178
-黒龍	흑룡	N110			GN						こくりゅう	w:26179
+黒龍	흑룡	N110	QAAVGn		GN						こくりゅう	w:26179
 黙	입을 다&L5@	M428			GN				xxx llm	1		w:26180
 黙り	침묵	N110	UTs		GN				xxx llm		だんまり	w:26181
 黙り	무단	N110			GN				llm		だんまり	w:26182

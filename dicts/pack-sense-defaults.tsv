@@ -123,7 +123,7 @@ sense-defaults:sabi:1	サビ	n	sense	frame	pred=落とす|落ちる|取る|取�
 sense-defaults:sabi:2	サビ	n	sense	frame	next=汚れ|よごれ|汚れを落とす	녹	50	LEX-8611	audit	サビ汚れ 녹 더러움	
 sense-defaults:sabi:3	サビ	n	sense	frame	next=の pred=汚れ|汚れを落とす|掃除|除去|手入れ|原因|予防|防止	녹	50	LEX-8611	audit	サビの汚れ 녹의 더러움	
 sense-defaults:kaku:1	角	n	sense	frame	after=飛車と|銀|桂|飛車|金|王手|四六の|同	각	50	LEX-8611	audit		
-sense-defaults:tokuto:1	続投	n	sense	frame	after=は|が|も|の next=だ	유임	70	LEX-8600	audit	首相は続投だ 총리는 유임이다	
+sense-defaults:tokuto:1	続投	n	sense	frame	after=は|が|も|の next=だ	-	70	LEX-8600	audit	首相は続投だ 총리는 유임이다; 야구 말이 있으면 계속 투구	
 sense-defaults:tokuto:2	続投	n	sense	frame	subj=- next=だ	계속 투구	50	LEX-8600	audit	続投だ！ 계속 투구야!	
 sense-defaults:agaru2:1	揚がる	v5	sense	frame	subj=- loc=- after=遺体|死体|旗|国旗|凧|帆|花火|歓声|幕|アドバルーン	-	70	LEX-8609	audit	遺体 揚がってまへん 시신 오르지 않았습니다	
 sense-defaults:agaru2:2	揚がる	v5	sense	frame	subj=- loc=- after=結構|けっこう|よく|たくさん|いっぱい|大量に|毎日|年中	-	70	LEX-8609	audit	結構揚がる 상당히 오르다	

@@ -35,3 +35,13 @@ cx:corpus-fixes-1:210	「槙さんって、最初の頃は女の子に興味が�
 cx:corpus-fixes-1:210	「昨日は何も食べませんでしたよね」	!rule:cx:corpus-fixes-1:210	keep	rewrites
 cx:corpus-fixes-1:210	初めまして……では、ありませんでしたね」	!rule:cx:corpus-fixes-1:210	keep	rewrites
 cx:corpus-fixes-1:210	「頬の上気を感じましたし、平静とは言えませんでしたね」	!rule:cx:corpus-fixes-1:210	keep	rewrites
+dict:jisjk:4058	その情報が本当なのかというのを確認する。	그 정보가 사실인가 하는 것을 확인한다.	fix	lookup
+dict:jisjk:4058	実際に何が起きているのか、どういう理由なのかというのを伝えて	has:이유인가 하는 것을	fix	lookup
+dict:jisjk:4058	この山がどういう山なのかというのを聞いた上で	이 산이 어떤 산인가 하는 것을 들은 다음	fix	lookup
+dict:jisjk:4058	なぜ記憶なのかというのも気になる。	왜 기억인가 하는 것도 신경 쓰인다.	fix	lookup
+dict:jisjk:4058	どこが自分の最高なのかというのは	어디가 자신의 최고인가 하는 것은	fix	lookup
+dict:jisjk:4058	どの区なのかというので予報が変わる。	has:하는 것으로	fix	lookup
+dict:jisjk:4058	これが高菜なのかというのが不思議ですね。	has:하는 것이	fix	lookup
+dict:jisjk:4058	温泉旅館というのも良いな。	온천 여관이라는 것도 좋네.	keep	lookup
+dict:jisjk:4058	誰が来るのかというのも聞いた。	누가 오는가 하는 것도 들었다.	keep	lookup
+dict:jisjk:4058	彼が犯人なのかという疑問が残る。	그가 범인인가 하는 의문이 남는다.	keep	lookup

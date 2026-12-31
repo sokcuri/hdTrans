@@ -1629,7 +1629,14 @@ HD_TEST(pipeline_contracted_oru) {
                                      "見\t&AY@\tM437\t3\n"
                                      "出\t나&A1@\tM437\t4\n"
                                      "とれ\t잡&AA@\tM437\t5\n"
-                                     "見とれ\t넋을 잃고 보&AA@\tM437\t6\n"}});
+                                     "見とれ\t넋을 잃고 보&AA@\tM437\t6\n"
+                                     "負け\t지&AO@\tM427\t7\n"
+                                     "負け\t패배\tN110\t8\n"
+                                     "勝ち負け\t승부\tN110\t9\n"
+                                     "入れ\t넣&AJ@\tM437\t10\n"
+                                     "テコ入れ\t보강\tN110\t11\n"
+                                     "返\t돌려&CJ@\tM443\t12\n"
+                                     "返し\t반환\tN110\t13\n"}});
     HD_REQUIRE(loaded.snapshot != nullptr && loaded.errors.empty());
     LineContext ctx;
     ctx.lookup.plain = &loaded.snapshot->TextPlain();
@@ -1643,6 +1650,15 @@ HD_TEST(pipeline_contracted_oru) {
         {"海でとれた", "海でとれた"},
         {"聞いと", "聞いと"},
         {"\xcd聞いとる", "\xcd聞いておる"},
+        // what there is none of, a noun before とかない
+        {"勝ち負けとかない", "勝ち負けとかない"},
+        {"返しとかなかった", "返しておかなかった"},    // the stem of a verb, one kanji with its kana
+        {"テコ入れとかなくて", "テコ入れとかなくて"},
+        {"本を返しとかない", "本を返しておかない"},    // the object of a verb
+        {"負けとかない", "負けておかない"},            // the stem of a verb as it stands
+        {"返しとかないと", "返しておかないと"},        // what one must do
+        {"返しとかなきゃ", "返しておかなきゃ"},
+        {"テコ入れとかないと", "テコ入れておかないと"},
     };
     for (const auto& c : cases) HD_CHECK_EQ(internal::RewriteContractedOru(c.in, ctx, *loaded.snapshot), std::string(c.want));
 }

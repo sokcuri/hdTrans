@@ -594,7 +594,7 @@ pack:sense-defaults:tane:1	悩みの種だ。	has:고민거리	keep	packs
 pack:sense-defaults:tane:2	３種を食べ比べ	has:3종	fix	packs
 pack:sense-defaults:tane:2	種を食べた。	has:씨앗	keep	packs
 pack:sense-defaults:kaku:1	次の角を右に曲がる。	has:모퉁이	keep	packs
-pack:sense-defaults:tokuto:1	僕だけが続投だ！	rule:pack:sense-defaults:tokuto:1=유임	fix	packs
+pack:sense-defaults:tokuto:1	僕だけが続投だ！	has:유임	fix	packs
 pack:sense-defaults:tokuto:1	まだ続投だ！	has:계속 투구	keep	packs
 pack:sense-defaults:tokuto:2	続投だ！	rule:pack:sense-defaults:tokuto:2=계속 투구	fix	packs
 pack:sense-defaults:tokuto:2	首相は続投だ。	has:유임	keep	packs
@@ -928,3 +928,47 @@ cx:sense-line:16	そんなうまいこと行くか。	has:잘 될까	keep	rewrit
 pack:sense-defaults:noseru:4	リズムに のせて いっていくゲームだよ。	rule:pack:sense-defaults:noseru:4=싣다	fix	packs
 pack:sense-defaults:noseru:4	曲に のせて歌う。	rule:pack:sense-defaults:noseru:4=싣다	fix	packs
 pack:sense-defaults:noseru:4	お皿に のせて食べる。	has:접시에 올려	keep	packs
+dict:LEX-8600	続投を志願し、678日ぶりの白星を手にしました。	계속 투구를 지원해, 678일 만의 승리를 손에 넣었습니다.	fix	senses
+dict:LEX-8600	勝利投手の権利、監督に続投直訴しましたよね。	has:계속 투구	fix	senses
+dict:LEX-8600	投手は八回も続投だ。	has:계속 투구다	fix	senses
+dict:LEX-8600	先発は続投だ。	선발은 계속 투구다.	fix	senses
+dict:LEX-8600	降板せずに続投した。	강판하지 않고 계속 투구했다.	fix	senses
+dict:LEX-8600	マウンドの彼は続投だ。	has:계속 투구다	fix	senses
+dict:LEX-8600	会長の続投だ。	회장의 유임이다.	keep	lookup
+dict:LEX-8600	続投か、それとも辞任か。	유임인가, 아니면 사임인가.	keep	lookup
+dict:LEX-8600	関大臣を続投させる方針です。	has:유임시킬 방침	keep	lookup
+dict:LEX-8604	少女とともに荷馬車にのせられ、運搬された。	소녀와 함께 짐마차에 태워져, 운반되었다.	fix	lookup
+dict:LEX-8604	子羊をふねにのせて つれてかえる。	has:배에 태워	fix	lookup
+dict:LEX-8604	羊を ふねにのせること。	양을 배에 태우는 것.	fix	lookup
+dict:LEX-8604	イルカさんの せなかにのせてもらえばいいとおもいます！	has:등에 태워	fix	lookup
+dict:LEX-8604	怪我人を荷馬車にのせ、町へ向かった。	부상자를 짐마차에 태워, 마을로 향했다.	fix	lookup
+dict:LEX-8604	くるまにのせて。	차에 태워.	fix	lookup
+dict:LEX-8604	太郎をくるまにのせた。	타로를 차에 태웠다.	fix	lookup
+dict:LEX-8604	ロバにのせた。	당나귀에 태웠다.	fix	lookup
+dict:LEX-8604	荷物を荷馬車にのせた。	짐을 짐마차에 올렸다.	keep	lookup
+dict:LEX-8604	荷物をふねにのせた。	짐을 배에 올렸다.	keep	lookup
+dict:LEX-8604	野菜は荷馬車にのせられ、運ばれた。	야채는 짐마차에 올려져, 옮겨졌다.	keep	lookup
+dict:LEX-8604	これをのせていきます。	이것을 올려 갑니다.	keep	lookup
+dict:LEX-8604	あたまのうえに のせてみて！	lacks:태워	keep	lookup
+cx:noun-tsuke-nai:10	さん付けへんわ。	‘씨’ 호칭 하지 않아.	fix	rewrites
+cx:noun-tsuke-nai:10	君付けへんの？	‘군’ 호칭 하지 않는 거야?	fix	rewrites
+cx:noun-tsuke-nai:10	さん付けへんかった。	‘씨’ 호칭 하지 않았다.	fix	rewrites
+cx:noun-tsuke-nai:10	さん付けへん人もいる。	‘씨’ 호칭 하지 않는 사람도 있다.	fix	rewrites
+cx:noun-tsuke-nai:5	名前にさん付けへん。	이름에 ‘씨’ 호칭 하지 않는다.	fix	rewrites
+cx:noun-tsuke-nai:10	さん付けはない。	has:없다	keep	rewrites
+cx:noun-tsuke-nai:10	さん付けなんてない。	lacks:하지 않	keep	rewrites
+cx:noun-tsuke-nai:5	さん付けがない。	has:없다	keep	rewrites
+cx:noun-tsuke-nai:10	時間ないわ。	has:없어	keep	rewrites
+cx:noun-tsuke-nai:5	部屋を片付けられない。	방을 정리할 수 없다.	keep	rewrites
+cx:noun-tsuke-nai:10	目を付けられないが、	주목할 수 없지만,	keep	rewrites
+cx:noun-tsuke-nai:10	おもちゃを片付けられないのは	장난감을 정리할 수 없는 것은	keep	rewrites
+cx:noun-tsuke-nai:5	身に付けられない。	has:수 없다	keep	rewrites
+cx:noun-tsuke-nai:10	片付けられなかった。	정리할 수 없었다.	keep	rewrites
+cx:noun-tsuke-nai:5	受け付けられない。	받아들일 수 없다.	keep	rewrites
+cx:noun-tsuke-nai:5	日付けない。	날짜 없다.	keep	rewrites
+cx:noun-tsuke-nai:5	気を付けようがない。	조심할 방법이 없다.	keep	rewrites
+dict:LEX-8617	何気ない優しさや、芯の強さなどに触れていく事で、惹かれて行く。	has:강함 등에 접해	fix	lookup
+dict:LEX-8617	先生の優しさにも触れておきたい。	has:다정함에도 접해	fix	lookup
+dict:LEX-8617	自然の美しさなどに触れる旅。	has:아름다움 등에 접하는	fix	lookup
+dict:LEX-8617	空気に触れる。	공기에 닿는다.	keep	lookup
+dict:LEX-8617	川の水などに触れないように。	has:닿지	keep	lookup

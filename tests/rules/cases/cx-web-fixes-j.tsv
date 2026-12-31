@@ -61,6 +61,13 @@ cx:web-fixes-j:80	「ほら、呼んでいるぞ」	has:「자, 부르고 있어
 cx:web-fixes-j:80	行くぞ。	!rule:cx:web-fixes-j:80	keep	rewrites
 cx:web-fixes-j:80	「どけ！殺すぞ！！！」	!rule:cx:web-fixes-j:80	keep	rewrites
 cx:web-fixes-j:80	「とにかく全力で隠蔽するぞ！」	!rule:cx:web-fixes-j:80	keep	rewrites
+cx:web-fixes-j:81	稽古の時間はとっくに過ぎとるぞ！	연습의 시간은 진작 지나고 있어!	fix	rewrites
+cx:web-fixes-j:81	もう起きとるぞ。	has:깨어 있어.	fix	rewrites
+cx:web-fixes-j:81	犯人が逃げとるぞ。	범인이 도망치고 있어.	fix	rewrites
+cx:web-fixes-j:81	なかよくスイスイ およいどるぞ〜！	has:헤엄치고 있어~!	fix	rewrites
+cx:web-fixes-j:81	写真を撮るぞ。	has:찍겠어	keep	rewrites
+cx:web-fixes-j:81	これはいけるぞ！	has:갈 수 있겠어	keep	rewrites
+cx:web-fixes-j:81	俺はここにいるぞ。	!rule:cx:web-fixes-j:81	keep	rewrites
 cx:web-fixes-j:90	空はまだ暗く、見たこともないほど美しい星空が広がっていた。	has:본 적도 없을 정도로 아름다운	fix	rewrites
 cx:web-fixes-j:90	しかも八歳とは思えないほど落ち着いてしっかりした子だった。	has:생각되지 않을 정도로 침착해	fix	rewrites
 cx:web-fixes-j:90	確かにやり直したいとは思ったが、電気代も支払えないほど貧乏な家に生まれるとは……。	has:지불할 수 없을 정도로 가난한	fix	rewrites

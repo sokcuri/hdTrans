@@ -62,3 +62,11 @@ rewrite:degree-after-number	家で２度学校で３度しかられた。	집에
 rewrite:degree-after-number	家で２度学校で３８度の熱を測った。	집에서 2번 학교에서 38도의 열을 재었다.	keep	rewrites
 rewrite:degree-after-number	今年２度京都１０度の寒さ。	올해 2번 교토 10도의 추위.	keep	rewrites
 rewrite:degree-after-number	去年２度京都で３８度の暑さになった。	작년 2번 교토에서 38도의 더위가 되었다.	keep	rewrites
+rewrite:degree-after-number	３度止まりましたが、また動き出した。	has:3번 멈추었	fix	rewrites
+rewrite:degree-after-number	やがて３度止まりました。	has:3번 멈추었습니다	fix	rewrites
+rewrite:degree-after-number	電車が2度も止まりました。	has:2번이나	fix	rewrites
+rewrite:degree-after-number	２度止まりかけた。	has:2번 멈출	fix	rewrites
+rewrite:degree-after-number	３度止まりそうになった。	has:3번 멈출	fix	rewrites
+rewrite:degree-after-number	気温は7度止まりです。	has:7도 정지	keep	rewrites
+rewrite:degree-after-number	昼間も８度止まりで、寒いです。	has:8도	keep	rewrites
+rewrite:degree-after-number	今日も5度止まりなどと言われた。	has:5도	keep	rewrites
