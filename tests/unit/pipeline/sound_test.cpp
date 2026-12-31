@@ -1636,7 +1636,16 @@ HD_TEST(pipeline_contracted_oru) {
                                      "入れ\t넣&AJ@\tM437\t10\n"
                                      "テコ入れ\t보강\tN110\t11\n"
                                      "返\t돌려&CJ@\tM443\t12\n"
-                                     "返し\t반환\tN110\t13\n"}});
+                                     "返し\t반환\tN110\t13\n"
+                                     "迎え\t맞이&AV@\tM437\t14\n"
+                                     "送り迎え\t송영\tN110\t15\n"
+                                     "戦\t전율&AV@\tM431\t16\n"
+                                     "戦い\t싸움\tN110\t17\n"
+                                     "報い\t응보\tN110\t18\n"
+                                     "報い\t보답&AV@\tM437\t19\n"
+                                     "ちょっと\t조금\tE300\t20\n"
+                                     "ちょっと見\t얼핏 봄\tN110\t21\n"
+                                     "見\t보&AJ@\tM437\t22\n"}});
     HD_REQUIRE(loaded.snapshot != nullptr && loaded.errors.empty());
     LineContext ctx;
     ctx.lookup.plain = &loaded.snapshot->TextPlain();
@@ -1658,7 +1667,23 @@ HD_TEST(pipeline_contracted_oru) {
         {"負けとかない", "負けておかない"},            // the stem of a verb as it stands
         {"返しとかないと", "返しておかないと"},        // what one must do
         {"返しとかなきゃ", "返しておかなきゃ"},
-        {"テコ入れとかないと", "テコ入れておかないと"},
+        // a noun that is no stem of a verb, before any とか and before ときたら
+        {"テコ入れとかないと", "テコ入れとかないと"},
+        {"送り迎えとかなきゃ", "送り迎えとかなきゃ"},
+        {"送り迎えとかな", "送り迎えとかな"},
+        {"子を送り迎えとかなら", "子を送り迎えとかなら"},
+        {"送り迎えときたら", "送り迎えときたら"},
+        {"送り迎えときたい", "送り迎えておきたい"},
+        {"戦いとかない", "戦いとかない"},              // of 戦う, not 戦く
+        {"報いとかない", "報いておかない"},            // of 報いる
+        {"もうちょっと見とかない", "もうちょっと見ておかない"},  // an adverb and 見る
+        // the stem of a verb, one kanji with its kana, but before what follows no ておく
+        {"返しとかな", "返しておかな"},
+        {"返しとかなら", "返しとかなら"},
+        {"返しとかならん", "返しておかならん"},
+        {"返しとかなんだ", "返しておかなんだ"},
+        {"返しとかなんだけど", "返しとかなんだけど"},
+        {"負けとかなら", "負けておかなら"},            // the verb first in the dictionary
     };
     for (const auto& c : cases) HD_CHECK_EQ(internal::RewriteContractedOru(c.in, ctx, *loaded.snapshot), std::string(c.want));
 }
