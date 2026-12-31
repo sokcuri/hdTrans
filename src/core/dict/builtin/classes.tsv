@@ -135,7 +135,8 @@ aux.stem-only	たい
 //= contraction.n-kana-stem-after	The kana after which a verb stem of one kana starts a contracted form (気にすんな, してくんない, かもしんない, 俺がやっから); elsewhere a lone kana is no stem.
 //= contraction.tsu-ru	Starts of the text after a っ that says the る of a verb's dictionary form or of a contracted ている (やっから やるから, 殺されっぞ 殺されるぞ, 競争すっか 競争するか, 知ってっぞ 知ってるぞ).
 //= contraction.te-oru	Starts of the text after the と or ど that a て form says for its て or で and the お of おる or おく (聞いとる 聞いておる, 読んどった 読んでおった, 聞いとらん 聞いておらん; 信じとく 信じておく, 殴られといて 殴られておいて, 見とかないと 見ておかないと).
-//= contraction.te-oku-must	The か of ておく said とか with the negative after it that says what one must do (明日の仕入れとかないと, 仕入れとかなきゃ); before another ない a とか after a noun that の makes lists it (店の売り上げとかない).
+//= contraction.te-oku-must	The か of ておく said とか with the negative after it that says what one must do (明日の仕入れとかないと, 仕入れとかなきゃ), but after a noun that is no stem of a verb (お知らせとかないと); before another ない a とか after a noun that の makes lists it (店の売り上げとかない).
+//= contraction.te-oku-not	Starts of the text after a と that no ておく has, so that a noun before the と is a noun: the か of とか before another word (話しとかなら, 話しとかなんて) and the くる of a topic (父の受け答えときたら, 受け付けとくれば).
 //= contraction.te-iku	Starts of the text after a て form that are the いく after it contracted, in a form (連れてった, 置いてかないで, 持ってかれた, 持ってってくれ, 食べてってね, 持ってけよ).
 //= contraction.ra-less-kuru	The forms of the potential of くる without its ら that follow a て form (帰ってこれた, ついてこれる, 戻ってこれました); not これなら or これまで, where これ is the pronoun.
 //= contraction.te-iru	Starts of the text after a て form that are the いる or いらっしゃる after it with its い dropped (見てる, 見てた, 見てて, 見てれば, 見てよう, 見てろ, 見てちゃ, 待ってられない, ついてらっしゃい).
@@ -1503,6 +1504,35 @@ contraction.te-oku-must	かなあかん
 contraction.te-oku-must	かなあきま
 contraction.te-oku-must	かないかん
 contraction.te-oku-must	かなならん
+contraction.te-oku-must	かならん
+contraction.te-oku-must	かなにゃ
+contraction.te-oku-must	かなのう
+contraction.te-oku-must	かなどう
+contraction.te-oku-must	かなどない
+contraction.te-oku-not	かなら
+contraction.te-oku-not	かなの
+contraction.te-oku-not	かなんて
+contraction.te-oku-not	かなんだか
+contraction.te-oku-not	かなんだけ
+contraction.te-oku-not	かなんだっ
+contraction.te-oku-not	かなんだね
+contraction.te-oku-not	かなんだよ
+contraction.te-oku-not	かなんだろ
+contraction.te-oku-not	かなんで
+contraction.te-oku-not	かなんか
+contraction.te-oku-not	かなんとか
+contraction.te-oku-not	かなど
+contraction.te-oku-not	かなにか
+contraction.te-oku-not	かなしで
+contraction.te-oku-not	かなしに
+contraction.te-oku-not	かなしの
+contraction.te-oku-not	かなり
+contraction.te-oku-not	かなる
+contraction.te-oku-not	かなれ
+contraction.te-oku-not	かなろ
+contraction.te-oku-not	かなった
+contraction.te-oku-not	きたら
+contraction.te-oku-not	くれば
 
 contraction.tsu-ru	から
 contraction.tsu-ru	ぞ
