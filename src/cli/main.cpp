@@ -1,4 +1,4 @@
-// UTF-8 CLI. The whole input is one session unless --each or --raw is given.
+// UTF-8 CLI. The whole input is one session unless --each, --raw or --documents is given.
 #include <cctype>
 #include <cstdint>
 #include <cstdio>
@@ -120,6 +120,7 @@ void Usage(std::FILE* file) {
                "  --reference, --misread, --no-cg, --cg-learned, --select-shadow\n"
                "  --verify-dicts, --compile-dicts, --compile-snapshot FILE, --no-cache\n"
                "  --stages DIR, --rule-counts FILE, --dump-rules FILE\n"
+               "  --documents            each input line is a document of its own; \\n in it breaks its lines\n"
                "  --show-eztrans         (Windows) show the ezTrans XP folder that host tools read from the registry\n"
                "  --register-eztrans     (Windows) point it at this folder, saving the old value; --force replaces\n"
                "                         another engine\n"
@@ -420,6 +421,7 @@ int RunMain(int argc, char** argv) {
     std::string stagesDir = dump ? dump : "";
     bool raw = false;
     bool each = false;
+    bool documents = false;
     bool why = false;
     std::string tracePath;
     bool selectShadow = false;
@@ -498,6 +500,7 @@ int RunMain(int argc, char** argv) {
         else if (option == "-dump-rules") dumpRulesPath = *value;
         else if (option == "-raw") raw = true;
         else if (option == "-each") each = true;
+        else if (option == "-documents") documents = true;
         else if (option == "-reference") reference = true;
         else if (option == "-verify-dicts") verifyDicts = true;
         else if (option == "-compile-dicts") compileDicts = true;
@@ -548,6 +551,11 @@ int RunMain(int argc, char** argv) {
     }
     if ((wrapped || !contextPath.empty()) && (each || raw)) {
         std::fputs("hdtrans: --wrapped and --context cannot be combined with --each or --raw\n", stderr);
+        return 2;
+    }
+    if (documents && (each || raw || !contextPath.empty() || proposeNames || !stagesDir.empty())) {
+        std::fputs("hdtrans: --documents cannot be combined with --each, --raw, --context, --propose-names or --stages\n",
+                   stderr);
         return 2;
     }
     if ((!namesPath.empty() && raw) || (proposeNames && (each || raw))) {
@@ -915,7 +923,7 @@ int RunMain(int argc, char** argv) {
         return std::fflush(stdout) == 0 ? 0 : 1;
     };
 
-    if (!raw && !each) {
+    if (!raw && !each && !documents) {
         std::vector<std::string> lines;
         const auto addLines = [&lines](const std::string& text) {
             size_t start = 0;
@@ -949,8 +957,26 @@ int RunMain(int argc, char** argv) {
         if (end == std::string::npos) end = input.size();
         const std::string_view line(input.data() + start, end - start);
         std::string out;
+        std::size_t count = 1;
         if (raw) {
             out = hdTrans::internal::TranslateRawLine(*snapshot, *generated, line, observer, options);
+        } else if (documents) {
+            // The line is a document of its own: a backslash and n break its lines, in the output too.
+            std::vector<std::string> lines;
+            for (size_t at = 0;;) {
+                const size_t next = line.find("\\n", at);
+                lines.emplace_back(line.substr(at, next == std::string_view::npos ? next : next - at));
+                if (next == std::string_view::npos) break;
+                at = next + 2;
+            }
+            const std::vector<std::string> translated =
+                hdTrans::internal::TranslateDocument(*snapshot, *generated, lines, observer, options);
+            reportChanges(static_cast<size_t>(whyContext.lineBase));
+            for (size_t i = 0; i < translated.size(); i++) {
+                if (i > 0) out += "\\n";
+                out += translated[i];
+            }
+            count = lines.size();
         } else {
             const std::string lines[] = {std::string(line)};
             out = hdTrans::internal::TranslateDocument(*snapshot, *generated, lines, observer, options).front();
@@ -962,8 +988,8 @@ int RunMain(int argc, char** argv) {
         }
         emit(out);
         emit("\n");
-        whyContext.lineBase++;
-        trace.lineBase++;
+        whyContext.lineBase += count;
+        trace.lineBase += static_cast<int>(count);
         trace.line = trace.lineBase;
         start = end + 1;
     }

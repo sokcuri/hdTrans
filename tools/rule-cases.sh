@@ -84,53 +84,34 @@ case $jobs in '' | *[!0-9]*) jobs=1 ;; esac
 [ "$jobs" -ge 1 ] || jobs=1
 : > "$tmp/why.txt"
 pids=
-if [ -n "$documents" ]; then
-    # Every document is a process of its own.
-    mkdir "$tmp/d"
-    awk -v d="$tmp/d" '{ f = d "/" NR ".in"; gsub(/\\n/, "\n"); printf "%s", $0 > f; close(f) }' "$tmp/in.txt"
-    w=1
-    while [ "$w" -le "$jobs" ]; do
-        (
-            i=$w
-            while [ "$i" -le "$n" ]; do
-                "$cli" -dicts "$dicts" "$@" -in "$tmp/d/$i.in" > "$tmp/d/$i.out" || exit 2
-                i=$((i + jobs))
-            done
-        ) &
+# A row is a line on its own, or with --documents a document on its own (\n breaks its lines).
+unit=-each
+[ -z "$documents" ] || unit=-documents
+[ "$n" -eq 0 ] || awk -v k="$jobs" -v n="$n" -v d="$tmp" '{ f = d "/in." int((NR - 1) * k / n); print > f }' "$tmp/in.txt"
+p=0
+while [ "$p" -lt "$jobs" ]; do
+    if [ -f "$tmp/in.$p" ]; then
+        "$cli" -dicts "$dicts" "$unit" "$@" -in "$tmp/in.$p" > "$tmp/out.$p" 2> "$tmp/err.$p" &
         pids="$pids $!"
-        w=$((w + 1))
-    done
-    for p in $pids; do wait "$p" || { echo "CLI failed" >&2; exit 2; }; done
-    i=1
-    while [ "$i" -le "$n" ]; do
-        awk 'NR > 1 { printf "\\n" } { printf "%s", $0 } END { print "" }' "$tmp/d/$i.out"
-        i=$((i + 1))
-    done > "$tmp/out.txt"
-else
+    fi
+    p=$((p + 1))
+done
+for q in $pids; do wait "$q" || { cat "$tmp"/err.* >&2 2> /dev/null; echo "CLI failed" >&2; exit 2; }; done
+# What a document run writes to stderr stays in the log of the test, as when each row was a run of its own.
+[ -z "$documents" ] || cat "$tmp"/err.* >&2 2> /dev/null || true
+p=0
+while [ "$p" -lt "$jobs" ]; do
+    [ ! -f "$tmp/out.$p" ] || cat "$tmp/out.$p"
+    p=$((p + 1))
+done > "$tmp/out.txt"
+if [ -z "$documents" ]; then
     # -why costs most of the run and only the rows that name a rule read it: those rows are translated
     # once more with it, and their output must be the same.
     tail -n +2 "$cases" | awk -F '\t' '$3 ~ /^!?rule:/ { print NR }' > "$tmp/why.rows"
     awk 'NR == FNR { want[$1] = 1; next } FNR in want' "$tmp/why.rows" "$tmp/in.txt" > "$tmp/why.in"
-    [ "$n" -eq 0 ] || awk -v k="$jobs" -v n="$n" -v d="$tmp" '{ f = d "/in." int((NR - 1) * k / n); print > f }' "$tmp/in.txt"
-    p=0
-    while [ "$p" -lt "$jobs" ]; do
-        if [ -f "$tmp/in.$p" ]; then
-            "$cli" -dicts "$dicts" -each "$@" -in "$tmp/in.$p" > "$tmp/out.$p" 2> "$tmp/err.$p" &
-            pids="$pids $!"
-        fi
-        p=$((p + 1))
-    done
-    for q in $pids; do wait "$q" || { cat "$tmp"/err.* >&2 2> /dev/null; echo "CLI failed" >&2; exit 2; }; done
     if [ -s "$tmp/why.in" ]; then
         "$cli" -dicts "$dicts" -each -why "$@" -in "$tmp/why.in" > "$tmp/why.out" 2> "$tmp/why.raw" ||
             { echo "CLI failed" >&2; exit 2; }
-    fi
-    p=0
-    while [ "$p" -lt "$jobs" ]; do
-        [ ! -f "$tmp/out.$p" ] || cat "$tmp/out.$p"
-        p=$((p + 1))
-    done > "$tmp/out.txt"
-    if [ -s "$tmp/why.in" ]; then
         awk 'NR == FNR { want[$1] = 1; next } FNR in want' "$tmp/why.rows" "$tmp/out.txt" | cmp -s - "$tmp/why.out" ||
             { echo "the output with -why differs from the output without it" >&2; exit 2; }
         # WHY lines carry the number of their input; put back the number it has among all rows.
