@@ -1,4 +1,4 @@
-# 규칙: LEX-8600 LEX-8601 LEX-8609 LEX-8612 LEX-8613 LEX-8614 LEX-8616
+# 규칙: LEX-8600 LEX-8601 LEX-8609 LEX-8612 LEX-8613 LEX-8614 LEX-8616 LEX-167
 rule	input	expected	kind	layer
 dict:LEX-8600	偽陰性になる。	has:위음성	fix	fixed
 dict:LEX-8600	偽陽性の人。	has:위양성	fix	fixed
@@ -20,3 +20,6 @@ dict:LEX-8614	音楽を聞きたい。	has:듣고	keep	local
 dict:LEX-8609	枝が折れてしまった。	has:부러	keep	lookup
 dict:LEX-8613	みんなと一緒に行こう。	has:함께	keep	lookup
 dict:LEX-8609	これは詐欺に当たる。	has:해당	keep	lookup
+cx:put-in:10	ちょっと… 入れんの？	조금… 들어갈 수 있는 거야?	fix	rewrites
+cx:put-in:10	ちょっと入れなくなった。	조금 들어갈 수 없게 되었다.	fix	rewrites
+cx:put-in:10	塩を少し入れるの？	소금을 조금 넣는 거야?	keep	rewrites
