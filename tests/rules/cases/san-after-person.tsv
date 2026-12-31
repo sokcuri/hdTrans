@@ -1,0 +1,16 @@
+# 규칙: LEX-8481
+rule	input	expected	kind	layer
+names:san-after-person	田中さんご夫妻が来た。	타나카 씨 부부가 왔다.	fix	names
+names:san-after-person	鈴木さんごめんなさい。	스즈키 씨 미안해요.	fix	names
+names:san-after-person	田中さんいつもありがとう。	타나카 씨 언제나 고마워.	fix	names
+names:san-after-person	田中さんまだ来ない。	타나카 씨 아직 오지 않는다.	fix	names
+names:san-after-person	先生さんしっかり	선생님 확실히	fix	names
+names:san-after-person	社長さんご一行が着いた。	사장님 일행이 도착했다.	fix	names
+names:san-after-person	店員さんごめんなさい。	점원 미안해요.	fix	names
+names:san-after-person	田中さんという方。	타나카 씨라는 분.	keep	names
+names:san-after-person	田中さんまで来た。	타나카 씨까지 왔다.	keep	names
+names:san-after-person	田中さんしつこい	타나카 씨 끈질기다	keep	names
+names:san-after-person	お客さんごとに違う。	손님마다 다르다.	keep	names
+names:san-after-person	お前 さんまさんに何てこと…。	너 꽁치 씨에게 무슨 일….	keep	names
+names:san-after-person	田中さんまを食べた。	has:꽁치를	keep	names
+names:san-after-person	さんごの海。	산호의 바다.	keep	names
