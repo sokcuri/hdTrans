@@ -546,7 +546,7 @@ bool Nsu(std::string_view s, size_t pos, Match& m) {
         const char32_t before = head.empty() ? 0 : LastRune(head).cp;
         const bool verb = IsHiraganaClass(before) && !In(before, U"はもがにとへやで");
         size_t r = q;
-        if (verb && (q == s.size() || OneOf(s, r, U"」』！？!?。…‥ー〜～ぁぃぅぇぉっ、"))) return false;
+        if (verb && (q == s.size() || OneOf(s, r, U"」』！？!?。…‥ー〜～ぁぃぅぇぉっ"))) return false;
     }
     return CharOrEnd(s, p, U"かけよねわ」』！？!?。…‥ー〜～ぉぇ、", m, 2);
 }

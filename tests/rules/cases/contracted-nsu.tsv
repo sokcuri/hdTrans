@@ -18,7 +18,7 @@ normalize:nsu	桃太郎機関と違って俺らは何の権限もないんすか
 normalize:nsu	じゃあ 来ないんすかね	그럼 오지 않습니까	fix	normalize
 normalize:nsu	いいんじゃないんすかね	좋지 않습니까	fix	normalize
 normalize:nsu	行かないんすか？	가지 않나요?	keep	normalize
-normalize:nsu	知らないんすか	알지 않나요	keep	normalize
+normalize:nsu	知らないんすか	모르나요	fix	normalize
 normalize:nsu	ん？なんすか？	응? 뭔데요?	keep	normalize
 normalize:nsu	何してるんすか？	뭐합니까?	keep	normalize
 normalize:nsu	了解っす。	알겠어요.	keep	normalize
