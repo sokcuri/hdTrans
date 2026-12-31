@@ -80,7 +80,7 @@ int Worker::QuoteDepthAt(int j, std::string_view text, int start) {
     const std::string_view head = text.substr(0, std::min(text.size(), static_cast<std::size_t>(std::max(start, 0))));
     const std::size_t t = static_cast<std::size_t>(j);
     if (j < 0 || t >= tokens.size() || t + 1 >= quoteMarkFirst_.size() || text.data() != tokens.Raw(t).data() ||
-        text.size() != tokens.Raw(t).size()) {
+        text.size() > tokens.Raw(t).size()) {
         return QuoteDepthAfter(head, depth);
     }
     // A mark the head cuts short is no mark in it either.
@@ -99,7 +99,7 @@ output::QuoteState Worker::QuotesAt(int j, std::string_view text, int start) {
                                             : output::QuoteState{quoteDepths_[token], quoteCounts_[token]};
     const std::string_view head = text.substr(0, std::min(text.size(), static_cast<std::size_t>(std::max(start, 0))));
     if (j < 0 || t >= tokens.size() || t + 1 >= quoteMarkFirst_.size() || text.data() != tokens.Raw(t).data() ||
-        text.size() != tokens.Raw(t).size()) {
+        text.size() > tokens.Raw(t).size()) {
         return output::QuotesAfter(before, head);
     }
     // A mark the head cuts short is no mark in it either.

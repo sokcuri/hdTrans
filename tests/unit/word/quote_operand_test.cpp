@@ -5,6 +5,8 @@
 
 #include "core/dict/snapshot.h"
 #include "core/engine/driver.h"
+#include "core/tokenizer/token.h"
+#include "core/word/worker.h"
 #include "hdtest.h"
 
 HD_TEST(word_quote_operand) {
@@ -37,4 +39,32 @@ HD_TEST(word_quote_operand) {
         HD_REQUIRE(out.size() == c.lines.size());
         HD_CHECK_EQ(out[c.at], std::string(c.want));
     }
+}
+
+// The quotes before a place are the same read from the text of a token, from the start of that text and from a copy.
+HD_TEST(word_quotes_before_a_place) {
+    const auto loaded = hdTrans::dict::Load({{0, "base.tsv", "key\tko\tpos\tsem\tgram\tdict\tid\n"}});
+    HD_REQUIRE(loaded.snapshot != nullptr);
+    hdTrans::tokenizer::Tokens tokens;
+    const std::string first = "「あ『い』", second = "う」え」「お『か";
+    tokens.text = first + second;
+    tokens.tokens.resize(2);
+    tokens.tokens[0].raw = {0, static_cast<uint32_t>(first.size())};
+    tokens.tokens[1].raw = {static_cast<uint32_t>(first.size()), static_cast<uint32_t>(second.size())};
+    hdTrans::word::Arena arena;
+    const hdTrans::word::Settings settings = hdTrans::word::Settings::Reference();
+    hdTrans::word::Worker worker(tokens, *loaded.snapshot, {}, settings, arena, {});
+    for (int j = 0; j < 2; j++) {
+        const std::string_view raw = tokens.Raw(static_cast<std::size_t>(j));
+        for (std::size_t end = 0; end <= raw.size(); end++) {
+            const std::string copy(raw.substr(0, end));
+            for (int at = 0; at <= static_cast<int>(end); at++) {
+                const auto want = worker.QuotesAt(j, copy, at), got = worker.QuotesAt(j, raw.substr(0, end), at);
+                HD_CHECK_EQ(got.depth, want.depth);
+                HD_CHECK_EQ(got.count, want.count);
+                HD_CHECK_EQ(worker.QuoteDepthAt(j, raw.substr(0, end), at), want.depth);
+            }
+        }
+    }
+    HD_CHECK_EQ(worker.QuoteDepthAt(1, tokens.Raw(1), static_cast<int>(second.size())), 2);
 }
