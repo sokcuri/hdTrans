@@ -34,7 +34,15 @@ std::string Utf8Of(char32_t cp) {
     return out;
 }
 
-// Fills the buckets and runes of c from its members.
+// The bit of WordClass::firsts and lasts for a character by its last byte, whose low bits tell the kana apart.
+std::uint64_t Bit(char last) { return std::uint64_t{1} << (static_cast<unsigned char>(last) & 63); }
+
+// The bit of the first character of s: of its third byte, or of the first where the character has fewer.
+std::uint64_t FirstBit(std::string_view s) {
+    return Bit(static_cast<unsigned char>(s[0]) >= 0xE0 && s.size() > 2 ? s[2] : s[0]);
+}
+
+// Fills the buckets, runes and character bits of c from its members.
 void Index(WordClass& c) {
     bool single = true;
     for (std::size_t k = 0; k < c.members.size(); k++) {
@@ -45,6 +53,8 @@ void Index(WordClass& c) {
             bucket = c.buckets.end() - 1;
         }
         bucket->members.emplace_back(m, k);
+        c.firsts |= FirstBit(m);
+        c.lasts |= Bit(m.back());
         const text::Rune r = text::DecodeRune(m);
         single = single && Utf8Of(r.cp) == m;
     }
@@ -56,6 +66,10 @@ void Index(WordClass& c) {
     }
 }
 
+// Whether a member may start or end s, told by the first and the last character of s alone.
+bool MayStart(const WordClass& c, std::string_view s) { return !s.empty() && (c.firsts & FirstBit(s)) != 0; }
+bool MayEnd(const WordClass& c, std::string_view s) { return !s.empty() && (c.lasts & Bit(s.back())) != 0; }
+
 // The place in table order of the member of bucket b that equals s, none for none.
 std::size_t PlaceIn(const ClassBucket& b, std::string_view s, std::size_t none) {
     const auto found = std::lower_bound(b.members.begin(), b.members.end(), s,
@@ -63,19 +77,16 @@ std::size_t PlaceIn(const ClassBucket& b, std::string_view s, std::size_t none) 
     return found != b.members.end() && found->first == s ? found->second : none;
 }
 
-// The size of the first member in table order equal to at(size), the piece of s of a member's size.
+// The first member in table order equal to at(size), the piece of s of a member's size.
 template <typename At>
-std::size_t FirstMember(const WordClass& c, std::string_view s, At at) {
-    std::size_t first = c.members.size(), size = 0;
+ClassHit FirstMember(const WordClass& c, std::string_view s, At at) {
+    const std::size_t none = c.members.size();
+    std::size_t first = none;
     for (const ClassBucket& b : c.buckets) {
         if (b.size > s.size()) break;
-        const std::size_t k = PlaceIn(b, at(b.size), c.members.size());
-        if (k < first) {
-            first = k;
-            size = b.size;
-        }
+        first = std::min(first, PlaceIn(b, at(b.size), none));
     }
-    return size;
+    return first == none ? ClassHit{} : ClassHit{c.members[first].size(), c.notes[first]};
 }
 
 }  // namespace
@@ -158,12 +169,14 @@ const ClassTable& BuiltinClasses() {
     return table;
 }
 
-std::size_t MemberAtStart(const WordClass& c, std::string_view s) {
-    return FirstMember(c, s, [&](std::size_t n) { return s.substr(0, n); });
+bool IsMember(const WordClass& c, std::string_view s) { return MayEnd(c, s) && MayStart(c, s) && c.index.contains(s); }
+
+ClassHit MemberAtStart(const WordClass& c, std::string_view s) {
+    return MayStart(c, s) ? FirstMember(c, s, [&](std::size_t n) { return s.substr(0, n); }) : ClassHit{};
 }
 
-std::size_t MemberAtEnd(const WordClass& c, std::string_view s) {
-    return FirstMember(c, s, [&](std::size_t n) { return s.substr(s.size() - n); });
+ClassHit MemberAtEnd(const WordClass& c, std::string_view s) {
+    return MayEnd(c, s) ? FirstMember(c, s, [&](std::size_t n) { return s.substr(s.size() - n); }) : ClassHit{};
 }
 
 bool RuneMember(const WordClass& c, char32_t cp) {
@@ -186,7 +199,7 @@ ClassId ClassId::Of(std::string_view name) {
     return {found->second, data};
 }
 
-bool InClass(ClassId set, std::string_view surface) { return set.data != nullptr && set.data->index.contains(surface); }
+bool InClass(ClassId set, std::string_view surface) { return set.data != nullptr && internal::IsMember(*set.data, surface); }
 
 bool InClass(std::string_view set, std::string_view surface) { return InClass(ClassId::Of(set), surface); }
 
@@ -202,28 +215,16 @@ std::span<const std::string_view> ClassNotes(ClassId set) {
 
 bool InClassRune(ClassId set, char32_t cp) { return set.data != nullptr && internal::RuneMember(*set.data, cp); }
 
-std::size_t StartsWithMember(ClassId set, std::string_view s) {
-    return set.data != nullptr ? internal::MemberAtStart(*set.data, s) : 0;
-}
-
-std::size_t EndsWithMember(ClassId set, std::string_view s) {
-    return set.data != nullptr ? internal::MemberAtEnd(*set.data, s) : 0;
-}
-
 ClassHit MemberAtStart(ClassId set, std::string_view s) {
-    const auto members = ClassMembers(set);
-    for (std::size_t k = 0; k < members.size(); k++) {
-        if (s.starts_with(members[k])) return {members[k].size(), ClassNotes(set)[k]};
-    }
-    return {};
+    return set.data != nullptr ? internal::MemberAtStart(*set.data, s) : ClassHit{};
 }
 
 ClassHit MemberAtEnd(ClassId set, std::string_view s) {
-    const auto members = ClassMembers(set);
-    for (std::size_t k = 0; k < members.size(); k++) {
-        if (s.ends_with(members[k])) return {members[k].size(), ClassNotes(set)[k]};
-    }
-    return {};
+    return set.data != nullptr ? internal::MemberAtEnd(*set.data, s) : ClassHit{};
 }
+
+std::size_t StartsWithMember(ClassId set, std::string_view s) { return MemberAtStart(set, s).size; }
+
+std::size_t EndsWithMember(ClassId set, std::string_view s) { return MemberAtEnd(set, s).size; }
 
 }  // namespace hdTrans::dict

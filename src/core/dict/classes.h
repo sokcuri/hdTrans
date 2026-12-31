@@ -105,6 +105,9 @@ struct WordClass {
     std::unordered_set<std::string_view> index;
     std::vector<ClassBucket> buckets;  // the members by size, smallest first
     std::u32string runes;              // sorted, when every member is one character; empty otherwise
+    // The first and the last characters of the members, a bit for each by the low bits of its last byte: most texts
+    // have another one and need no look at the members.
+    std::uint64_t firsts = 0, lasts = 0;
 };
 
 struct ClassError {
@@ -130,9 +133,10 @@ ClassTable ParseClasses(std::span<const std::string_view> lines);
 const WordClass* FindClass(const ClassTable& t, std::string_view name, std::uint64_t hash);
 // The parsed builtin classes.tsv.
 const ClassTable& BuiltinClasses();
-// StartsWithMember, EndsWithMember and InClassRune on class c.
-std::size_t MemberAtStart(const WordClass& c, std::string_view s);
-std::size_t MemberAtEnd(const WordClass& c, std::string_view s);
+// InClass, MemberAtStart, MemberAtEnd and InClassRune on class c.
+bool IsMember(const WordClass& c, std::string_view s);
+ClassHit MemberAtStart(const WordClass& c, std::string_view s);
+ClassHit MemberAtEnd(const WordClass& c, std::string_view s);
 bool RuneMember(const WordClass& c, char32_t cp);
 
 }  // namespace internal
