@@ -37609,7 +37609,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 ボグラ	보그라	N130	QCTVPl		GN							names.335936
 ボグラ県	보그라구	N130	QCTVPl		GN							names.335937
 ボケ	보케	N130	QPNVHn	Wb	GN						ぼけ	names.335938
-ボケて	보케테	N110			GN						ぼけて	names.335939
 ボケガエル	멍청개구리	N130	QPNVHn	Wb	GN						ぼけがえる	names.335940
 ボケナス	멍청이	N110			GN						ぼけなす	names.335941
 ボケナメコ	보케나메코	N110			GN						ぼけなめこ	names.335942
@@ -72951,7 +72950,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 モッロ・ドーロ	모로도로	N130	QCTVPl		GN							names.371736
 モッロ・レアティーノ	모로레아티노	N130	QCTVPl		GN							names.371737
 モッローネ・デル・サンニオ	모로네델산니오	N130	QCTVPl		GN							names.371738
-モツ	모츠	N130	QPNVHn	Wb	GN						もつ	names.371739
 モツォアハエ・トーマス・タバネ	톰 타바네	N130	QPNVHn		GN							names.371740
 モツオ	모츠오	N130	QPNVHn	Wb	GN						もつお	names.371741
 モツナベ	모츠나베	N110			GN						もつなべ	names.371742

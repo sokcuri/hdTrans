@@ -4,6 +4,7 @@
 #include <functional>
 
 #include "core/dict/classes.h"
+#include "core/output/pieces.h"
 #include "core/text/utf8.h"
 #include "core/text/unicode.h"
 #include "core/tokenizer/classify.h"
@@ -120,6 +121,9 @@ bool UtteranceEnds(std::string_view rest) {
     const std::string_view c = FirstChar(rest);
     return UtteranceBoundary(c) && !dict::InClass(HDTRANS_CLASS("mark.comma"), c) && !dict::InClass(HDTRANS_CLASS("mark.question"), c);
 }
+
+// The key of an end row with a closing particle (のう, the よ of a prohibition): a comma after it still ends the predicate.
+bool ClosesBeforeComma(std::string_view key) { return key.ends_with("のう") || key.ends_with("のぅ") || key.ends_with("なよ"); }
 
 // The first Hangul syllable of s, "" when it has none.
 std::string_view FirstHangul(std::string_view s) {
@@ -523,7 +527,15 @@ bool Worker::Skip(const dict::UserEntry& u, std::string_view query) const {
     return !EndRowFits(u, query) || (u.nameLayer && !KanaBounded(u.key, query)) ||
            (u.nameLayer && PhraseTitle(u) && !StandsApart(u.key, query)) || (u.kana && !KanaWord(u, query)) ||
            (settings.text && BoundImperative(u, query)) ||
-           (u.utteranceEnd && query.starts_with(u.key) && !UtteranceEnds(query.substr(u.key.size())));
+           (u.utteranceEnd && query.starts_with(u.key) && !UtteranceEnds(query.substr(u.key.size())) &&
+            !UnwrittenComma(query.substr(u.key.size())));
+}
+
+// rest is the comma with output::kSilentComma after it, which a prohibition gets before the next
+// sentence (一緒にすんな お前): the utterance ends there.
+bool Worker::UnwrittenComma(std::string_view rest) const {
+    return rest == kJaComma && current + 1 < TokenCount() &&
+           text::DecodeRune(Tok(current + 1).text).cp == output::kSilentComma;
 }
 
 // Notes in parentheses are dropped from the Korean of base nouns (아바타(Avatar) 아바타, 틈(간격)
@@ -642,8 +654,7 @@ bool Worker::EndRowFits(const dict::UserEntry& u, std::string_view query) const 
     if ((u.key.ends_with("って") || u.key.ends_with("ぜ")) && TrailsOff(after)) return false;
     // 気のせいじゃないか？ asks (탓 아니야?); 楽じゃないか…… and 楽じゃないか！ do not (편하잖아).
     if (u.key.ends_with("じゃないか") && Asks(after)) return false;
-    const bool closingParticle = u.key.ends_with("のう") || u.key.ends_with("のぅ");
-    return SentenceFinal(after, current, closingParticle);
+    return SentenceFinal(after, current, ClosesBeforeComma(u.key));
 }
 
 // An ellipsis or a question mark after rest (past small kana that lengthen it), or at
@@ -1697,13 +1708,12 @@ bool Worker::SentenceFinal(std::string_view rest, int token, bool comma) const {
     return false;
 }
 
-// An end row only applies to a sentence-final predicate of its register; a comma after
-// an ending in a closing particle (のう) still ends the predicate.
+// An end row only applies to a sentence-final predicate of its register.
 bool Worker::EndingApplies(const Entry& e, std::string_view rest, int token) const {
     const dict::UserEntry* u = e.user;
     if (u == nullptr || !u->end) return true;
     if (u->registerLevel != 0 && Register(*u) != u->registerLevel) return false;
-    return SentenceFinal(rest, token, u->key.ends_with("のう") || u->key.ends_with("のぅ"));
+    return SentenceFinal(rest, token, ClosesBeforeComma(u->key));
 }
 
 // Text input: an ending that would take the head of the word after it, ため before 息

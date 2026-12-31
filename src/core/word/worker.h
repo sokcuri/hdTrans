@@ -234,6 +234,7 @@ public:
     bool IchidanPartner(std::string_view stem, std::string_view kana) const;
     bool GodanBase(std::string_view stem) const;
     bool CausativeOfShorter(std::string_view stem) const;
+    bool UnwrittenComma(std::string_view rest) const;
     bool SentenceFinal(std::string_view rest, int token, bool comma) const;
     bool EndingApplies(const Entry& e, std::string_view rest, int token) const;
     // Whether the text of the current token from byte start to byte end, read as one word, crosses a break of

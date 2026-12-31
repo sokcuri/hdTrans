@@ -1,0 +1,36 @@
+# 규칙: GRM-8495, GRM-8496
+rule	input	expected	kind	layer
+cx:adjective-final:10	おいしい ホント止まらない。	맛있다 진짜 멈추지 않는다.	fix	rewrites
+cx:adjective-final:10	すごい本当に。	대단하다 정말.	fix	rewrites
+cx:adjective-final:10	かわいいマジで。	귀엽다 진짜로.	fix	rewrites
+cx:adjective-final:10	忘れられない本当に最高のおでんでした。	잊을 수 없는 정말 최고의 오뎅이었습니다.	keep	rewrites
+cx:adjective-final:10	誰も知らない本当の自分	아무도 모르는 진정한 자신	keep	rewrites
+cx:adjective-final:20	めちゃくちゃ気持ちいい、これ。	엄청 기분 좋다, 이것.	fix	rewrites
+cx:adjective-final:20	探しやすい、これだと。	찾기 쉽다, 이것이라고.	fix	rewrites
+cx:adjective-final:20	新しい、これの使い方	새로운, 이것의 사용법	keep	rewrites
+cx:adjective-final:22	可愛い、それ。	귀엽다, 그것.	fix	rewrites
+cx:adjective-final:22	ネックレスにしたい、私。	목걸이로 하고 싶다, 나.	fix	rewrites
+cx:adjective-final:22	美しい、それは見事な庭	아름답다, 그것은 훌륭한 뜰	keep	rewrites
+cx:adjective-final:30	かわいいまで。	귀엽다까지.	fix	rewrites
+cx:adjective-final:30	夜遅いまで起きてた	밤 늦은까지 일어났다	keep	rewrites
+cx:adjective-final:40	カッコイイ➡	멋지다 ➡	fix	rewrites
+cx:adjective-final:40	構成する数字が美しい➡	구성하는 숫자가 아름다운 ➡	keep	rewrites
+cx:adjective-mon:5	若いもんは前だけ見ておれ。	젊은이는 전만 보고 있어라.	fix	rewrites
+cx:adjective-mon:5	若いもんが集まって	젊은이가 모여	fix	rewrites
+cx:adjective-mon:5	まだ若いもんね	아직 젊은 걸	keep	rewrites
+cx:adjective-mon:10	忙しいもんだから。	바쁘니까.	fix	rewrites
+cx:adjective-mon:10	名前書いてないもんだから…。	이름 쓰여있지 않으니까….	fix	rewrites
+cx:adjective-mon:10	忙しいもんだ。	바쁜 것이다.	keep	rewrites
+cx:adjective-mon:12	かわいらしいもんだからつい	사랑스러우니까 무심코	fix	rewrites
+cx:adjective-mon:12	かわいらしいもんだよ	사랑스러운 것이야	keep	rewrites
+cx:adjective-mon:15	顔が見たいもんかね？	얼굴을 보고 싶은 건가?	fix	rewrites
+cx:adjective-mon:15	そんなにいいもんか。	그렇게 좋은 건가.	keep	rewrites
+cx:adjective-mon:20	使い方がわからないもんで…。	사용법을 모르기 때문에….	fix	rewrites
+cx:adjective-mon:20	忙しいもんで。	바쁘기 때문에.	fix	rewrites
+cx:adjective-mon:20	いいもんで作る	좋은 것으로 만든다	keep	rewrites
+cx:adjective-mon:30	いいもんだな、恋人って。	좋은 것이다, 애인은.	fix	rewrites
+cx:adjective-mon:30	うまいもんはたくさんありますから。	능숙한 것은 많이 있으니까요.	fix	rewrites
+cx:adjective-mon:30	そんないいもんじゃないですよ。	그렇게 좋은 것이 아니에요.	fix	rewrites
+cx:adjective-mon:30	いいもん食べた	좋은 걸 먹었다	keep	rewrites
+cx:adjective-mon:30	だってかわいいもん！	그치만 귀여운걸!	keep	rewrites
+cx:adjective-mon:30	面白いもんなあ	재미있는 걸	keep	rewrites

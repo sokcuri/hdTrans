@@ -59,3 +59,11 @@ normalize:prohibition-janai	わがままを言って、義姉を困らせるん�
 normalize:prohibition-janai	だから待てって！そう急ぐんじゃねぇよ。	has:서두르지 마.	keep	normalize
 normalize:prohibition-janai	へ、変なところ触るんじゃないっ！	has:만지지 마!	keep	normalize
 normalize:prohibition-janai	『ふかしこくんじゃねーよ!!	has:지 마!!	keep	normalize
+normalize:prohibition-janai	見せつけてんじゃねえぞ こら！	과시하지 마 이봐!	fix	normalize
+normalize:prohibition-janai	見てんじゃねえぞこの野郎！	보지 마 이 놈!	fix	normalize
+normalize:prohibition-janai	《斬るんじゃない 突き刺せ》	《베지 마 찔러라》	fix	normalize
+normalize:prohibition-janai	そこから動くんじゃねえ 探偵ども！	거기에서 움직이지 마 탐정들!	fix	normalize
+normalize:prohibition-janai	いや そういうんじゃない。	아니 그런 것이 아니다.	fix	normalize
+normalize:prohibition-janai	そういうんじゃない マジで。	그런 것이 아니다 진짜로.	keep	normalize
+normalize:prohibition-janai	詰まってるんじゃない ちょっと。	차 있는 것이 아닌 잠깐.	keep	normalize
+normalize:prohibition-janai	もう来るんじゃない かな	이제 오지 않을까	keep	normalize

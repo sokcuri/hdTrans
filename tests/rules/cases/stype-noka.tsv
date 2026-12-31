@@ -24,9 +24,9 @@ cx:stype-noka:30	「台所はそこまで苦しいものなのか？」	「부�
 cx:stype-noka:30	「台所はそこまで苦しいものなのか」	!rule:cx:stype-noka:30	keep	rewrites
 cx:stype-noka:35	「え？　まさか断るつもりなのか？」	「어? 설마 거절할 생각이야?」	fix	rewrites
 cx:stype-noka:35	「え？　まさか断るつもりなのか」	!rule:cx:stype-noka:35	keep	rewrites
-cx:stype-noka:40	「元々コッチだったんじゃないのか？」	「원래 콧치였던 거 아니야?」	fix	rewrites
-cx:stype-noka:40	「元々コッチだったんじゃないのか」	「원래 콧치였던 거 아니야」	fix	rewrites
-cx:stype-noka:40	「お待ちください。元々コッチだったんじゃないのか」	!rule:cx:stype-noka:40	keep	rewrites
+cx:stype-noka:40	「元々ホテルだったんじゃないのか？」	「원래 호텔이었던 거 아니야?」	fix	rewrites
+cx:stype-noka:40	「元々ホテルだったんじゃないのか」	「원래 호텔이었던 거 아니야」	fix	rewrites
+cx:stype-noka:40	「お待ちください。元々ホテルだったんじゃないのか」	!rule:cx:stype-noka:40	keep	rewrites
 cx:stype-noka:50	「で、１位は彼女だったのか？」	「그래서, 1위는 그녀였던 거야?」	fix	rewrites
 cx:stype-noka:50	「あそこは何だよ。ダムの工事現場だったのか？」	rule:cx:stype-noka:50=(이었)였던 거야	fix	rewrites
 cx:stype-noka:50	「あそこは何だよ。ダムの工事現場だったのか」	!rule:cx:stype-noka:50	keep	rewrites

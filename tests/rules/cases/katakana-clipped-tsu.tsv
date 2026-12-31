@@ -2,3 +2,6 @@ rule	input	expected	kind	layer
 katakana:clipped-tsu	バカッ！	바보!	fix	normalize
 katakana:clipped-tsu	アーッ！	아앗!	keep	normalize
 katakana:clipped-tsu	テメェッ！	네놈!	fix	normalize
+katakana:clipped-tsu	バカヤロウッ！	바보자식!	fix	normalize
+katakana:clipped-tsu	がんばれオトメッ！	힘내라 소녀!	fix	normalize
+katakana:clipped-tsu	実況＞＞これからセカンドショッ	실황>>지금부터 세칸드숏	keep	normalize

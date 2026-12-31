@@ -383,6 +383,8 @@ cx:caption-set-words:20	LEX-3844	&&3 ||2 S+0== "きり" S+0== "キリ" D+0== "�
 //= katakana-fragment	after Select 205	The アク that the cover of a longer katakana run cut out (アクリス, アクドル), or that stands before kana no word reads or an honorific (the name アクたん), is read by its sound, 아쿠, not as the word アク 거품 (spec LEX-4986); the stammered start of a longer katakana word that begins the same (アク・・・アクチニウム) echoes that loanword's sound, 악.
 cx:katakana-fragment:10	LEX-4986	&&2 S+0== "アク" ||4 &&2 F-1== "katakana" F+0== "touches-prev" &&2 F+1== "katakana" F+1== "touches-prev" &&2 F+1== "blank" F+1== "touches-prev" &&2 S+1== @Lhonorific.constraint F+1== "touches-prev"	set-target "아쿠    "	トップアクドル 톱 아쿠 (the piece アク only)
 cx:katakana-fragment:20	LEX-4986	&&3 S+0== "アク" !1 F+1== "touches-prev" S+1== "Lアク"	set-target "악"	アク・・・アクチニウム 악···악티늄
+cx:katakana-fragment:30	LEX-8904	&&3 S+0== "マス" D+0== "칸" ||2 &&2 F-1== "katakana" F+0== "touches-prev" &&2 F+1== "katakana" F+1== "touches-prev"	set-target "매스"	マスツリー 매스 트리 (the piece マス only)
+cx:katakana-fragment:34	LEX-8904	&&4 S+0== "ゾウ" D+0== "조우" ||3 S+1== "さん" S+1== "ちゃん" S+1== "くん" !1 &&2 F-1== "katakana" F+0== "touches-prev"	set-target "코끼리"	ゾウさんだよ 코끼리 씨야
 //= activity-go	after Select 208	guard S+0== "と"	A と between a noun and 行く, いく, 参る or まいる in a will, a suggestion, a question of what to do or a wish (行こう, 行きましょうか, いこうか, 行くか, 行きますか, 参りましょう, 行きたい) says what one sets out to do. A verbal noun with する (gram Hd) takes 하다 in the same ending (訪問と行きましょうか 방문할까요, 様子見といこうか 관망할까); another noun that is no person, pronoun, name or unknown word is the course one takes, (으)로 (雪辱戦と行こうか 설욕전으로 갈까). と洒落込む after a noun is treating oneself to it, (을)를 즐기다 (食事と洒落込もう 식사를 즐기자). A person stays the companion (彼と行こう 그와 가자), and so does a plain statement or a past (実験と行った).
 //: go-verb	||4 I+1== "L行" I+1== "Lい" I+1== "L参" I+1== "Lまい"	The word after is 行く, いく, 参る or まいる.
 //: plan-form	||12 I+1== "Rう" I+1== "Rうか" I+1== "Rうぜ" I+1== "Rうよ" I+1== "Rうじゃないか" I+1== "Rうではないか" I+1== "Rくか" I+1== "Rますか" I+1== "Rたい" I+1== "Rうかな" I+1== "Rくかな" I+1== "Rましょ"	The word after is in a will, a suggestion, a question of what to do or a wish.
@@ -492,6 +494,12 @@ cx:mimetic-cues:212	LEX-6080	&&3 S+0== "ぺらぺら" U+0== "な" ||2 S+1== @Rno
 cx:mimetic-cues:214	LEX-6080	&&3 S+0== "ぼこぼこ" U+0== "な" S+1== @Rnoun.rough-surface	set-target "울퉁불퉁%A1@"	ボコボコな道 울퉁불퉁한 길
 cx:mimetic-cues:216	LEX-6080	&&2 S+0== "ぼこぼこの" S+1== @Rnoun.rough-surface	set-target "울퉁불퉁한"	ボコボコの道 울퉁불퉁한 길
 cx:mimetic-cues:218	LEX-6080	&&2 S+0== "ぼこぼこの" S+1== @Rnoun.boiling-liquid	set-target "부글부글 끓는"	ボコボコのお湯 부글부글 끓는 물
+cx:mimetic-cues:220	LEX-8904	&&2 S+0== "가볍게" ||3 S+1== "食感" S+1== "感" S+1== "歯触り"	set-target "바삭한"	サクッと食感 바삭한 식감
+cx:mimetic-cues:222	LEX-8904	&&2 S+0== "가볍게" ||10 B+1== "揚げる" B+1== "揚がる" B+1== "あげる" B+1== "焼く" B+1== "焼ける" B+1== "焼き上げる" B+1== "焼き上がる" B+1== "香ばしい" B+1== "軽い" B+1== "おいしい"	set-target "바삭하게"	さくっと揚げた 바삭하게 튀긴
+cx:mimetic-cues:223	LEX-8904	&&2 S+0== "가볍게" ||4 B+1== "切る" B+1== "切れる" B+1== "斬る" B+1== "斬れる"	set-target "싹둑"	サクッと切った 싹둑 잘랐다
+cx:mimetic-cues:224	LEX-8904	&&2 ||3 S+0== "떼굴떼굴" S+0== "Lころころ" S+0== "Lコロコロ" ||5 B+1== "変わる" B+1== "変える" B+1== "替わる" B+1== "替える" B+1== "かわる"	set-target "수시로"	ころころと変わる 수시로 바뀐다
+cx:mimetic-cues:225	LEX-8904	&&2 S+0== "カツカツ" ||2 ||5 B+1== "鳴る" B+1== "鳴らす" B+1== "響く" B+1== "響かせる" B+1== "歩く" &&2 S+1== "と" !1 ||5 B+2== "言う" B+2== "いう" B+2== "思う" B+2== "なる" B+2== "聞く"	set-target "또각또각"	カツカツと靴音が響く 또각또각 구둣소리가 울린다
+cx:mimetic-cues:226	LEX-8904	&&2 S+0== "가볍게" ||2 <4 &&2 ||7 S+0== "外" S+0== "外側" S+0== "表面" S+0== "衣" S+0== "皮" S+0== "生地" S+0== "中" ||3 S+1== "は" S+1== "が" S+1== "も" ||0 >4 S+0== "食感" ||0	set-target "바삭하게"	外はサクッと、中は 밖은 바삭하게, 안은
 //= te-loss	after Select 209	guard ||4 S+0== "損" S+0== "損す" S+0== "損を" S+0== "損し"	A 損 right after a verb in て is the loss that doing it brings, so the て is -어서 (spec GRM-4010): with ない after it, past は, も, の or が, it is what one stands to lose, 손해 볼 것, also after ても (知っても損はない 알아도 손해 볼 것은 없다; 聞いて損のない内容 들어서 손해 볼 것이 없는 내용, 知って損はない 알아서 손해 볼 것은 없다); 損することはない keeps 손해 볼 일. A する after 損 and は or も is 보다 (買って損はしない 사서 손해는 보지 않는다).
 //~ te-reason	6=6서 있어=있어서 둬=둬서	The て endings in -어 and their -어서.
 //: te-before	&&2 F-1== "verb" ||2 U-1== "Rて" U-1== "Rで"	The word before is a verb in て or で.
@@ -910,6 +918,7 @@ cx:novel-fixes-2:2410	LEX-4039	&&3 S+0== "疲れ気味" S+1== "な" D+1== "아$A
 cx:novel-fixes-2:2420	LEX-4039	&&3 S+0== "頑張" I+0== "L頑張ろう" ||2 S+1== "?" S+1== "？"	set-target "힘&A6@"	一緒に頑張ろう？ 함께 힘내자?
 cx:novel-fixes-2:770	LEX-4030	&&3 S+0== "行" Y+0== "L8" ||8 S+1== "L非道" S+1== "L悪事" S+1== "L行為" S+1== "L仕打ち" S+1== "L嫌がらせ" S+1== "L所業" S+1== "L実験" S+1== "L罪"	set-target "행&AV@"	レイニへ行った非道の数々 레이니에게 행한 갖가지 악행
 cx:novel-fixes-2:775	LEX-4030	&&3 S+0== "へ" S+1== "行" ||4 S+2== "L非道" S+2== "L悪事" S+2== "L仕打ち" S+2== "L嫌がらせ"	set-target "에게"	レイニへ行った非道 레이니에게 행한 악행
+cx:novel-fixes-2:1128	LEX-8904	&&3 S+0== "格好い" U+0== "い" F+0== "exclaim-after"	set-target "멋지다    " set-ending ""	カッコイイ！ 멋지다!
 //= ka-to-ieba	after QuoteTo 44	A question in か with と before 言えば or 言うと, written in kanji, asks and answers itself: -냐 하면, the same as かというと (未練が無いかと言えば嘘になる 미련이 없는가 하면 거짓말이 된다, 年が近いかと言うと 나이가 가까운가 하면), not -을까 말하면.
 cx:ka-to-ieba:10	GRM-3466	&&5 S+0== "言" D+0== "말&AV@" Y+0== "L2면" Y-1== "3까" D-1== "~$"	set-ending@-1 "4가" set-target "&AV@"	未練が無いかと言えば 미련이 없는가 하면
 cx:ka-to-ieba:20	GRM-3466	&&4 S+0== "言" ||2 D+0== "말&AV@" D+0== "&AV@" Y+0== "L2면" Y-1== "R가 하고"	replace-ending-tail@-1 " 하고" "" set-target "&AV@"	何もなかったかと言えば 아무것도 없었는가 하면
@@ -4865,3 +4874,72 @@ cx:past-side:20	GRM-8479	&&4 Y+0== "6버렸다" ||2 S+1== "ほう" S+1== "方" S
 cx:past-side:30	GRM-8479	&&2 Y+0== "6버렸다" ||2 S+1== "ほう" S+1== "方"	set-ending "6버린"	負けちゃったほうの席 져버린 편의 자리
 //= dish-ready	after Select 2640	guard &&2 S+0== "が" D+0== "(을)를"	A dish that is a noun of action too (料理, 揚げ焼き) and stands with が before できた is what is ready: the subject of 다 되다 (料理ができました 요리가 다 되었습니다), not the object of 할 수 있다; できた before a noun it describes, before ほう, とき, こと and in a reason can also be what one was able to do and stays (spec LEX-8900).
 cx:dish-ready:10	LEX-8900	&&5 F+1== "conjugating" ||4 I+1== "Lできた" I+1== "Lできました" I+1== "L出来た" I+1== "L出来ました" ||2 S-1== "料理" S-1== @noun.food-compound !1 F+1== "described-noun" !1 ||14 I+1== "~ので" I+1== "~から" I+1== "~のに" I+1== "~けど" I+1== "~って" I+1== "~が" I+1== "~ほう" I+1== "~方" I+1== "~とき" I+1== "~時" I+1== "~頃" I+1== "~ころ" I+1== "~こと" I+1== "~事"	set-target "(이)가" set-verb@+1 "다 되다"	料理ができたら呼ぶ 요리가 다 되면 부른다
+//= kata-cry	after Select 2710	guard ||4 S+0== "フン" S+0== "カモ" S+0== "흥이다" S+0== "흥"	Katakana cries that are also nouns: フン before って, or before a だ that opens its line, is the snort 흥 (フンって言った 흥이라고 말했다), not 똥, the 흥 and 흥이다 the sound stage reads after の are the noun (犬のフンだ 개의 똥이다), and フン beside a 〜, a フ, another フン or joined to a katakana word is the snort or a sound, and カモ before 〜ン is come on, 컴온, not 오리 (spec LEX-8904).
+cx:kata-cry:10	LEX-8904	&&3 S+0== "フン" !1 S-1== "の" ||2 S+1== "Lって" &&3 S+1== "Lだ" !1 P-1== "2" !1 F+1== "sentence-end"	set-target "흥"	フンって言った 흥이라고 말했다
+cx:kata-cry:11	LEX-8904	&&2 S+0== "フン" ||9 S+1== "フン" S-1== "フン" S+1== "フ" S-1== "フ" S+1== "～" S-1== "～" S+1== "♪" S+1== "♬" &&2 F+1== "katakana" F+1== "touches-prev"	set-target "흥"	フン〜フ フン〜♪ 흥~후 흥~♪
+cx:kata-cry:12	LEX-8904	&&5 S+0== "フン" F+0== "touches-prev" !1 ||3 A-1== "QAA" A-1== "QAB" A-1== "QAE" !1 S-1== "の" ||3 F+0== "pause-after" F+0== "exclaim-after" S+1== "フン"	set-target "흥"	心の声フン… 마음의 소리 흥…
+cx:kata-cry:14	LEX-8904	&&2 S+0== "フン" ||2 S-1== "ー" H+0== "Rー"	set-target "훈"	ーフン。 -훈.
+cx:kata-cry:20	LEX-8904	&&3 S+0== "カモ" S+1== "～" S+2== "ン"	set-target "컴온"	カモ〜ン！ 컴온~!
+cx:kata-cry:30	LEX-8904	&&2 S+0== "흥이다" S-1== "Rの"	set-target "똥이다"	何のフンだ 무슨 똥이다
+cx:kata-cry:32	LEX-8904	&&3 S+0== "흥" S-1== "Rの" ||3 A-2== "QAA" A-2== "QAB" A-2== "QAE"	set-target "똥"	鳥のフンとか 새의 똥이라든지
+//: dare-who	||2 S+1== "か" &&2 ||2 S+1== "が" S+1== "と" >8 F+0== "question-after" ||0	だれか, or who does it or with whom in a question.
+//= sauce-dare	after Select 2722	guard &&4 ||2 S+0== "だれ" S+0== "ダレ" F+0== "touches-prev" !1 ||2 F+0== "after-space" F+0== "after-blank" ||2 S-1== @noun.sauce-kind &&2 S+0== "ダレ" A-1== "VFd"	だれ written onto a word of noun.sauce-kind (万能だれ, 塩だれ), and ダレ also onto a food, is the sauce, 소스, not the question word; after a space, a food, a person or a time だれ stays 누구 (料理　だれがする, ケーキだれが食べた, 犯人だれ), as before か and where a question asks who does it (spec LEX-8904).
+cx:sauce-dare:4	LEX-8904	&&3 !1 :dare-who S+1== "を" B+2== "かける"	set-target "소스" set-verb@+2 "뿌리다"	塩だれをかける 소금 소스를 뿌린다
+cx:sauce-dare:6	LEX-8904	&&3 !1 :dare-who S+1== "に" D+1== "에게"	set-target "소스" set-target@+1 "에"	特製だれに漬ける 특제 소스에 담근다
+cx:sauce-dare:10	LEX-8904	!1 :dare-who	set-target "소스"	万能だれで食べる 만능 소스로 먹는다
+//~ kata-noun-name	니라=부추 코리=결림 가세=헛소문 소리=썰매 홉페=볼 홋페=볼 구더기=마블링	The native noun that a katakana run read by its sound spells.
+//= kata-stem	after Select 2724	guard &&3 F+0== "conjugating" U+0== "" Y+0== "1고"	A katakana word that is a noun and the stem of a verb (コケ 이끼 and コケる 넘어지다) is the noun where the verb has no ending and nothing joins it as a verb (コケ好き, ハゲ〜！); コケ before a 〜 is a hen (spec LEX-8904).
+cx:kata-stem:10	LEX-8904	&&2 S+0== "コケ" ||4 S+1== "～" S+1== "ー" S+1== "ｰ" S+1== "-"	set-target "꼬꼬댁    " set-ending ""	コケ〜！ 꼬꼬댁~!
+cx:kata-stem:12	LEX-8904	S+0== "コケ"	set-target "이끼    " set-ending ""	コケ好きね 이끼 좋아하네
+cx:kata-stem:14	LEX-8904	S+0== "ハゲ"	set-target "대머리    " set-ending ""	このハゲ〜！ 이 대머리~!
+cx:kata-stem:16	LEX-8904	S+0== "ボケ"	set-target "개그    " set-ending ""	ボケお願いします 개그 부탁드립니다
+cx:kata-stem:18	LEX-8904	&&2 S+0== "キメ" !1 ||2 S+1== "た" S+1== "たい"	set-target "살결    " set-ending ""	キメ細かい 살결이 고운
+//= kata-boke	after Select 2726	guard S+0== "ボケ"	ボケ is a gag, but an insult where it closes the sentence, with が or not: 멍청이 after この, そこの or another insult (このボケが！, ゴミカスボケ), 멍청아 right after a finished predicate (死ねボケ！, 知るかボケ). このボケが新鮮だ and 間違えるボケ stay the gag (spec LEX-8904).
+//: boke-closes	||3 F+0== "sentence-end" F+0== "period-after" &&2 S+1== "が" ||5 F+1== "sentence-end" F+1== "period-after" F+1== "lengthened" F+1== "drawn" S+2== "～"	The word, or the が after it, closes the sentence.
+//: boke-scolded	||4 &&2 F-1== "conjugating" ||19 I-1== "Rか" I-1== "Rよ" I-1== "Rぞ" I-1== "Rぜ" I-1== "Rわ" I-1== "Rんだ" I-1== "Rじゃ" I-1== "Rるな" I-1== "Rんな" I-1== "Rねん" I-1== "Rろ" I-1== "Rれ" I-1== "Rね" I-1== "Rけ" I-1== "Rせ" I-1== "Rえ" I-1== "Rめ" I-1== "Rて" I-1== "Rこい" ||4 D-1== "(이)다" D-1== "(이)야" S-1== "待て" S-1== "いい加減にしろ" &&2 ||2 S-1== "や" S-1== "よ" ||2 F-2== "conjugating" S-2== "待て" &&2 S-1== "か" ||5 S-2== "アホ" S-2== "あほ" S-2== "バカ" S-2== "ばか" S-2== "馬鹿"	A finished predicate, an order or a question that scolds stands right before the word.
+cx:kata-boke:10	LEX-8904	&&2 ||2 :boke-closes S+1== "神" ||12 S-1== "この" S-1== "そこの" S-1== "クソ" S-1== "くそ" S-1== "カス" S-1== "ゴミ" S-1== "ゴミカス" S-1== "クズ" S-1== "アホ" S-1== "バカ" S-1== "ばか" S-1== "馬鹿"	set-target "멍청이"	このボケが！ 이 멍청이가!
+cx:kata-boke:20	LEX-8904	&&3 S+1== "が" :boke-closes ||3 F+0== "opens-line" S-1== "、" :boke-scolded	set-target "멍청이"	ボケが！ 멍청이가!
+cx:kata-boke:30	LEX-8904	&&2 :boke-closes :boke-scolded	set-target "멍청아"	知るかボケ 알까 멍청아
+//= kata-boke-order	after Select 2727	guard &&3 Y+0== "3 수 있는" F+0== "conjugating" S+1== "ボケ"	The order in the え row right before the insult ボケ is an order, not an ability (死ねボケ！ 죽어라 멍청아!) (spec LEX-8904).
+cx:kata-boke-order:10	LEX-8904	L+1== "L멍청"	set-ending "6라"	黙れボケ 입을 다물어라 멍청아
+//= kata-noun	after Select 2725	guard ||9 S+0== "コク" S+0== "サシ" S+0== "カブ" S+0== "ニラ" S+0== "コリ" S+0== "ガセ" S+0== "ソリ" S+0== "ホッペ" S+0== "ベタ"	A katakana run that no row holds and the sound stage spelled is the native noun of that kana, but not before an address nor alone in the brackets of a speaker or before the line they say. No row holds these words, so that the verb of the same kana keeps its hiragana spelling (カブる, 食ベタ). カブ is the turnip only with a word of word.turnip-cue in its sentence and none of word.motorcycle-cue; else it stays 카브, the motorcycle (spec LEX-8904).
+cx:kata-noun:10	LEX-8904	&&3 S+0== "ベタ" D+0== "베타" !1 &&3 F+1== "touches-prev" ||4 P+1== "1**" P+1== "4**" P+1== "7**" P+1== "8**" !1 S+1== "Lでは"	set-target "뻔한 것"	ベタだ 뻔한 것이다
+cx:kata-noun:12	LEX-8904	&&3 S+0== "コク" D+0== "코쿠" !1 &&2 F+1== "touches-prev" ||5 S+1== "Lる" S+1== "Lら" S+1== "Lり" S+1== "Lれ" S+1== "Lろ"	set-target "깊은 맛"	コクがある 깊은 맛이 있다
+cx:kata-noun:16	LEX-8904	&&3 S+0== "カブ" !1 ||2 <0 ||2 S+0== @word.motorcycle-cue B+0== @word.motorcycle-cue ||0 >0 ||2 S+0== @word.motorcycle-cue B+0== @word.motorcycle-cue ||0 ||2 <0 ||2 S+0== @word.turnip-cue B+0== @word.turnip-cue ||0 >0 ||2 S+0== @word.turnip-cue B+0== @word.turnip-cue ||0	set-target "순무"	カブの葉 순무의 잎
+cx:kata-noun:20	LEX-8904	&&3 !1 &&2 S-1== "00（(" S+1== "00）)" !1 &&2 F+0== "first" S+1== "「" !1 ||8 S+1== "さん" S+1== "ちゃん" S+1== "くん" S+1== "君" S+1== "様" S+1== "さま" S+1== "氏" S+1== "先生"	map-target @kata-noun-name	ニラの葉 부추의 잎
+//= kata-tare	after Select 2729	guard S+0== "たれ"	たれ is the sauce by itself, but the verb hang after a が that no demonstrative stands before (つららがたれ), and it is the sauce, not the verb, where it opens a list (たれ、薬味) (spec LEX-8904).
+cx:kata-tare:10	LEX-8904	&&4 D+0== "소스" S-1== "が" !1 ||6 S-2== "これ" S-2== "それ" S-2== "あれ" S-2== "ここ" S-2== "こちら" S-2== "の" ||2 F+0== "sentence-end" S+1== "00、"	set-target "늘어져"	つららがたれ 고드름이 늘어져
+cx:kata-tare:20	LEX-8904	&&3 F+0== "conjugating" U+0== "、" ||4 F+0== "first" S-1== "この" S-1== "その" S-1== "あの"	set-target "소스    " set-ending ","	たれ、薬味 소스, 양념
+cx:kata-tare:30	LEX-8904	&&3 F+0== "conjugating" F+0== "first" ||2 U+0== "" U+0== "に"	set-target "소스    " set-ending ""	たれかけて食べる 소스 뿌려 먹는다
+//= kata-masu-me	after Select 2730	guard &&3 S+0== "目" S-1== "マス" D+0== "눈"	The 目 of マス目 is no eye: the squares of a board, unless a number counts them (３マス目 3칸째) (spec LEX-8904).
+cx:kata-masu-me:10	LEX-8904	S+0== "目"	set-target ""	マス目を見て 칸을 보고
+//= kata-de	after Select 2731	guard &&2 ||3 S+1== "で" S+1== "での" S+1== "では" ||5 S+0== "サシ" S+0== "ソッコー" S+0== "ガチンコ" S+0== "シラフ" S+0== "素面"	These nouns with the particle で are adverbs (サシで 단둘이); as rows of their own they would swallow the で of でした and ですが. Sober in シラフで is a state, 맨정신으로, not a place (spec LEX-8904).
+cx:kata-de:10	LEX-8904	&&2 S+0== "サシ" S+1== "で"	set-target "단둘이" set-target@+1 " "	サシで飲む 단둘이 마신다
+cx:kata-de:12	LEX-8904	&&2 S+0== "サシ" S+1== "での"	set-target "일대일" set-target@+1 " "	サシでの話 일대일 이야기
+cx:kata-de:20	LEX-8904	&&2 S+0== "ソッコー" S+1== "で"	set-target "바로" set-target@+1 " "	ソッコーで帰る 바로 돌아간다
+cx:kata-de:30	LEX-8904	&&2 S+0== "ガチンコ" S+1== "で"	set-target "진지하게" set-target@+1 " "	ガチンコで挑む 진지하게 도전한다
+cx:kata-de:40	LEX-8904	&&2 ||2 S+0== "シラフ" S+0== "素面" S+1== "で"	set-target@+1 "으로"	素面で飲む 맨정신으로 마신다
+cx:kata-de:42	LEX-8904	&&2 ||2 S+0== "シラフ" S+0== "素面" S+1== "では"	set-target@+1 "으로는"	シラフではできない 맨정신으로는 할 수 없다
+//= unlike-self	after Select 2732	guard &&2 B+0== "する" S-1== "と"	The としたことが after a word by which the speaker names himself or herself is dismay at a slip of their own, 답지 않게 (俺としたことが、うっかり), unless あり or なし follows, which tells what was done (spec LEX-8904).
+cx:unlike-self:10	LEX-8904	&&3 ||2 I+0== "したことが" I+0== "した事が" ||3 S-2== @pronoun.first-person S-2== @pronoun.self-reference S-2== @pronoun.speaker !1 ||4 S+1== "Lあ" S+1== "な" S+1== "ない" S+1== "無"	set-target@-1 "답지" set-target "않게    " set-ending ""	俺としたことが 나답지 않게
+//= kata-miso	after Select 2733	guard &&2 S+0== "ミソ" ||2 S-1== "が" I-1== "Rのが"	ミソ after が with the copula is the point of the matter, 핵심, not the paste (そこがミソです) (spec LEX-8904).
+cx:kata-miso:10	LEX-8904	||4 S+1== "Lで" S+1== "Lだ" S+1== "Lな" S+1== "Lじゃ"	set-target "핵심"	そこがミソです 거기가 핵심입니다
+//= adjective-final	after Select 2734	guard &&4 F+0== "conjugating" U+0== "Rい" Y+0== "4" F+0!= "verb"	An い-adjective that would modify what follows ends its clause, 다, where nothing after it can be modified: a ホント, 本当 or マジ added to it, これ or あれ after a comma, a pronoun that closes the sentence (おいしい、これ) or a まで that closes it. A 本当に written on it belongs to what follows (忘れられない本当に最高のおでん), and so may what follows the ➡ of a caption, before which only カッコイイ is 멋지다 (spec GRM-8495).
+cx:adjective-final:10	GRM-8495	&&3 ||9 S+1== "ホント" S+1== "ホントに" S+1== "ほんと" S+1== "ほんとに" S+1== "本当" S+1== "本当に" S+1== "マジ" S+1== "マジで" S+1== "まじで" !1 ||2 S+2== "の" S+2== "な" !1 &&3 S+1== "本当に" !1 F+1== "after-space" !1 ||5 F+1== "last" F+1== "sentence-end" F+1== "period-after" F+1== "pause-after" F+1== "before-blank"	set-ending "1다"	おいしい ホント 맛있다 진짜
+cx:adjective-final:20	GRM-8495	&&3 S+1== "、" ||2 S+2== "これ" S+2== "あれ" !1 S+3== "の"	set-ending "1다"	これ大きい、これ大きい 이것 크다, 이것 크다
+cx:adjective-final:22	GRM-8495	&&3 S+1== "、" ||2 F+2== "sentence-end" F+2== "period-after" ||2 S+2== @pronoun.first-person ||5 S+2== "それ" S+2== "こいつ" S+2== "そいつ" S+2== "あいつ" S+2== "お前"	set-ending "1다"	うまい、それ。 맛있다, 그것.
+cx:adjective-final:30	GRM-8495	&&3 S+1== "まで" F+1== "touches-prev" ||2 F+1== "sentence-end" F+1== "period-after"	set-ending "1다"	かわいいまで。 귀엽다까지.
+cx:adjective-final:40	GRM-8495	&&3 S+0== "格好い" S+1== "➡" F+1== "last"	set-ending "1다"	カッコイイ➡ 멋지다 ➡
+//= adjective-mon	after Select 2735	guard &&3 F+0== "conjugating" Y+0== "4 걸" U+0== "Rもん"	もん after an adjective is 걸 only where it closes the clause (かわいいもん 귀여운걸) or a thing is taken without を (いいもん食べた 좋은 걸 먹었다); before the copula or a particle it is 것 (いいもんだな 좋은 것이네, うまいもんを 맛있는 것을), but 若いもん there are young people (젊은이), and in もんだから, もんですから and a もんで that closes its clause the reason (忙しいもんだから 바쁘니까, 知らないもんで。 모르기 때문에.) (spec GRM-8496).
+cx:adjective-mon:5	GRM-8496	&&3 S+0== "若" U+0== "いもん" ||8 S+1== "が" S+1== "は" S+1== "に" S+1== "を" S+1== "の" S+1== "と" S+1== "も" S+1== "って"	set-target "젊은이    " set-ending ""	若いもんは 젊은이는
+cx:adjective-mon:10	GRM-8496	&&2 ||3 S+1== "だから" S+1== "ですから" S+1== "でしたから" ||5 F+1== "last" F+1== "sentence-end" F+1== "period-after" F+1== "pause-after" F+1== "before-blank"	set-ending "2니까" set-target@+1 ""	忙しいもんだから 바쁘니까
+cx:adjective-mon:12	GRM-8496	||3 S+1== "だから" S+1== "ですから" S+1== "でしたから"	set-ending "2니까" set-target@+1 " "	忙しいもんだからつい 바쁘니까 무심코
+cx:adjective-mon:15	GRM-8496	||3 S+1== "かね" S+1== "かねえ" S+1== "かねぇ"	set-ending "4 건가" set-target@+1 ""	いいもんかね。 좋은 건가.
+cx:adjective-mon:20	GRM-8496	&&2 S+1== "で" ||6 S+0== "Rな" F+1== "sentence-end" F+1== "period-after" F+1== "pause-after" F+1== "before-blank" S+2== "00、，"	set-ending "1기 때문에" set-target@+1 ""	知らないもんで。 모르기 때문에.
+cx:adjective-mon:30	GRM-8496	&&2 !1 F+1== "after-space" ||3 &&2 ||6 S+1== "Lだ" S+1== "Lで" S+1== "Lじゃ" S+1== "Lや" S+1== "Lち" S+1== "Lな" !1 ||4 S+1== "な" S+1== "Lなあ" S+1== "Lなぁ" S+1== "Lなー" ||12 S+1== "が" S+1== "は" S+1== "も" S+1== "を" S+1== "に" S+1== "と" S+1== "の" S+1== "って" S+1== "より" S+1== "まで" S+1== "しか" S+1== "だけ" ||8 S+1== "か" S+1== "かな" S+1== "があ" S+1== "もあ" S+1== "には" S+1== "ばかり" S+1== "ばっかり" S+1== "さ"	set-ending "4 것"	いいもんだな 좋은 것이네
+//= sappari	after Select 2728	guard &&2 S+0== "さっぱり" ||2 D+0== "형편%B4@" D+0== "전혀"	さっぱり as a predicate: 산뜻하다 of a taste, before a noun and in さっぱりなんです (さっぱりな鶏肉, 後味がさっぱりで), 산뜻 where it closes the clause (後味さっぱり), 전혀 알 수 없다 after には, にも or のことは (俺にはさっぱりだ); 형편없다 stays beside a business, a score or the like of word.poor-showing (商売はさっぱりだ) and where nothing tells (spec LEX-8904).
+//: sappari-topic	||4 S-1== "には" S-1== "にも" S-1== "か" &&2 S-1== "は" S-2== "のこと"	Who cannot tell, or what, stands right before the word.
+//: sappari-poor	||2 <0 S+0== @word.poor-showing ||0 >0 S+0== @word.poor-showing ||0	What can go badly stands in the sentence.
+cx:sappari:10	LEX-8904	&&3 D+0== "형편%B4@" !1 :sappari-poor ||3 :sappari-topic &&2 Y+0== "4" S+1== "もん" &&3 Y+0== "4" S+1== "分" !1 F+0== "taste-line"	set-target "전혀 알 수 %B4@"	俺にはさっぱりだ 나에게는 전혀 알 수 없다
+cx:sappari:20	LEX-8904	&&3 D+0== "형편%B4@" !1 :sappari-poor ||4 F+0== "taste-line" Y+0== "4" &&2 I+0== "~なん" ||2 F+0== "question-after" !1 F+0== "first" <3 ||3 S+0== "後味" S+0== "味" S+0== "口当たり" ||0	set-target "산뜻%A1@"	さっぱりな鶏肉 산뜻한 닭고기
+cx:sappari:30	LEX-8904	&&4 D+0== "전혀" !1 :sappari-topic ||4 F+0== "sentence-end" F+0== "period-after" F+0== "pause-after" F+0== "last" ||2 F+0== "taste-line" <3 ||3 S+0== "後味" S+0== "味" S+0== "口当たり" ||0	set-target "산뜻"	後味さっぱり！ 뒷맛 산뜻!

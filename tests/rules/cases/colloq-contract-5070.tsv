@@ -165,3 +165,21 @@ normalize:contracted-teru	またビビってんだろ	lacks:라는	keep	normaliz
 normalize:contracted-teru	そこで何やってんだろ	lacks:라는	keep	normalize
 normalize:contracted-teru	がんばってんですよ	has:하고 있는	keep	normalize
 normalize:slurred-spelling	ふふ、秋月姉に自慢しなくっちゃ♪ いひひ♪	has:자랑해야	fix	normalize
+normalize:prohibition-nna	ふざけんな この野郎！	장난치지 마 이 놈!	fix	normalize
+normalize:prohibition-nna	暴れんな この野郎…。	날뛰지 마 이 놈….	fix	normalize
+normalize:prohibition-nna	報告すんな そんなもん。	보고하지 마 그런 것.	fix	normalize
+normalize:prohibition-nna	忘れんな このくだり	잊지 마 이 대목	fix	normalize
+normalize:prohibition-nna	うろたえんな てめえら！	당황하지 마 네 녀석들!	fix	normalize
+normalize:prohibition-nna	かれんな　花	가련한 꽃	fix	normalize
+normalize:prohibition-nna	もう踊れんな。	이제 춤출 수 없네.	fix	normalize
+normalize:prohibition-nna	いいかげんな きじばかり	적당한 꿩만	keep	normalize
+normalize:prohibition-nna	かれんな 花	가련한 꽃	keep	normalize
+normalize:prohibition-nna	ここは きけんな いきものだ	여기는 위험한 생물이다	keep	normalize
+normalize:prohibition-nna	変な音がすんな あの部屋	이상한 소리가 나네 그 방	keep	normalize
+normalize:prohibition-nna	居ても立っても いられんな 実際	있어도 서도 있을 수 없지 실제	keep	normalize
+normalize:prohibition-nna	一緒にすんな お前	똑같이 취급하지 마 너	keep	normalize
+normalize:ru-contraction	ふざけんじゃないよ！	장난치지 마!	fix	normalize
+normalize:ru-contraction	ナメんじゃないよ この世界。	얕보지 마 이 세계.	fix	normalize
+normalize:ru-contraction	あばれんじゃないよ。	날뛰지 마.	fix	normalize
+normalize:ru-contraction	きけんじゃないよ。	위험하지 않아.	keep	normalize
+normalize:ru-contraction	しけんじゃねえよ。	시험이 아니야.	keep	normalize

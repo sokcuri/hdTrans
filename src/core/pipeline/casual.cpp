@@ -389,27 +389,55 @@ bool PotentialStem(std::string_view s, size_t pos) {
     if (row == std::u32string_view::npos) return false;
     std::string_view head = s.substr(0, pos);
     std::string stem;
+    bool potential = false;
     for (int k = 0; k < 2 && !head.empty(); k++) {
         const text::Rune r = LastRune(head);
         if (!IsKanjiClass(r.cp) && !IsHiraganaClass(r.cp)) break;
         stem.insert(0, std::string(head.substr(head.size() - r.size)));
         head.remove_suffix(r.size);
-        // An ichidan verb of the stem and the kana (止める, 詰める) takes the prohibition, though 止む is a verb too.
+        // An ichidan verb of the stem and the kana (止める, 詰める) takes the prohibition, though 止む is a verb too; so does
+        // one that a longer stem spells (the 泣かせる of 泣かせんな, though かす is a verb).
         if (casualRuns->verbForm(casualRuns->context, stem + std::string(s.substr(pos, At(s, pos).size)) + "る")) return false;
         std::string verb = stem;
         text::AppendRune(verb, kURow[row]);
-        if (casualRuns->verbForm(casualRuns->context, verb)) return true;
+        potential = potential || casualRuns->verbForm(casualRuns->context, verb);
     }
-    return false;
+    return potential;
 }
 
-// ([えけげてねへべめれすくエケゲテネヘベメレ]|a stem of casual.nna-prohibition-stem)んな(よ|[っッ]*[！!、。？?…‥・」]|$), or before an ideographic space
+// What the dictionary has of the hiragana that ends with the kana at pos: its verb in る (わすれ of わすれんな), or a word in ん
+// whose な follows (いいかげんな きじ, かれんな 花, しんけんな 顔). An adjectival noun counts before a verb of the same kana (かれる),
+// a verb before a noun (しめる, 紙面), and the longest run first (つかれる, not かれん). A kana right after a kanji or katakana is
+// taken for a verb's.
+enum class KanaStem { Verb, WordInN, Unknown };
+
+KanaStem KanaStemAt(std::string_view s, size_t pos) {
+    if (casualRuns == nullptr || casualRuns->naStem == nullptr || casualRuns->plainNoun == nullptr || casualRuns->verbForm == nullptr) return KanaStem::Verb;
+    const size_t end = pos + At(s, pos).size;
+    size_t starts[8] = {pos};
+    int n = 1;
+    for (size_t from = pos; n < 8 && from > 0 && IsHiraganaRune(Before(s, from)); n++) {
+        from -= LastRune(s.substr(0, from)).size;
+        starts[n] = from;
+    }
+    if (n == 1) return KanaStem::Verb;
+    while (n-- > 0) {
+        const std::string stem(s.substr(starts[n], end - starts[n]));
+        if (n > 0 && casualRuns->naStem(casualRuns->context, stem + "ん")) return KanaStem::WordInN;
+        if (casualRuns->verbForm(casualRuns->context, stem + "る")) return KanaStem::Verb;
+        if (n > 0 && casualRuns->plainNoun(casualRuns->context, stem + "ん")) return KanaStem::WordInN;
+    }
+    return KanaStem::Unknown;
+}
+
+// ([えけげてねへべめれすくエケゲテネヘベメレ]|a stem of casual.nna-prohibition-stem)んな(よ|[っッ]*[！!、。？?…‥・」]|$), or before a space
 // other than after て, ね or へ (決めてんな　お前 says what is so, ねんな and へんな are also the ねん and へん
-// of Kansai); not where the んな ends a word of casual.nna-word, nor with contracted forms read after
+// of Kansai); a half-width space, which joins words too, not after られ (いられんな is mostly the potential), the くん
+// of an address (太郎くんな 特に) or a する of what is sensed (変な音がすんな あの部屋). Not where the んな ends a word of casual.nna-word, nor with contracted forms read after
 // the まへん of Kansai ません (いきまへんな). After a stem other than て, ね or へ a run of ぁ, ー, ～ or ― with one of the
 // last three in it draws the prohibition out, as group 2 (邪魔すんなぁーー); ぁ alone stays the なぁ of wonder (無茶すんなぁ……).
-// Before a word of follower.prohibition-pause (ふざけんなこんな話) group 3 is set and group 2 is empty; not after the
-// potential of a godan verb, whose ん is the negative (勝てんなお前).
+// Before a word of follower.prohibition-pause (ふざけんなこんな話) or a half-width space group 3 is set and group 2 is empty. Not after the
+// potential of a godan verb, whose ん is the negative (勝てんなお前, 会えんな。).
 template <bool kContracted>
 bool Nna(std::string_view s, size_t pos, Match& m) {
     m.group[3] = {};
@@ -440,9 +468,20 @@ bool Nna(std::string_view s, size_t pos, Match& m) {
         m.group[3] = Span(s, p, p);
         return Done(s, m, p, p, 2);
     }
+    if (!te && PotentialStem(s, pos)) return false;
+    const KanaStem kana = !te && In(At(s, p).cp, U" 　") ? KanaStemAt(s, pos) : KanaStem::Verb;
+    if (kana == KanaStem::WordInN) return false;
+    const std::string_view head = s.substr(0, pos);
+    const bool halfWidth = kana == KanaStem::Verb && !(m.group[1] == "れ" && head.ends_with("ら")) &&
+                           !(m.group[1] == "く" && !head.empty() && IsKanjiClass(LastRune(head).cp)) &&
+                           !(m.group[1] == "す" && (head.ends_with("が") || dict::EndsWithMember(HDTRANS_CLASS("noun.sensed"), head) > 0));
     const bool ok = Repeat(s, p, InSet(U"っッ"), 0, kUnbounded, [&](size_t r) {
         size_t t = r;
-        if (!OneOf(s, t, U"！!、。？?…‥・」") && (In(At(m.group[1], 0).cp, U"てねへ") || !OneOf(s, t, U"　"))) return false;
+        if (!te && halfWidth && OneOf(s, t, U" ")) {
+            m.group[3] = Span(s, p, p);
+            return Done(s, m, p, r, 2);
+        }
+        if (!OneOf(s, t, U"！!、。？?…‥・」") && (te || !OneOf(s, t, U"　"))) return false;
         return Done(s, m, p, t, 2);
     });
     if (ok) return true;
@@ -2118,6 +2157,8 @@ bool JaneeStem(std::string_view s, size_t pos, const RunLookup& runs) {
             if (IsHiraganaRune(lead) && !In(lead, U"にでがはもへをとて") && stem != "させ") continue;
             // A stem in す right after a kanji is the end of that kanji's own verb in す (泣かす, 動かす, 笑かす).
             if (IsKanjiClass(lead) && stem.ends_with("す")) continue;
+            // A noun in ん (きけんじゃないよ, しけんじゃねえ), but for させん, which is a noun too (左遷).
+            if (stem != "させ" && runs.plainNoun != nullptr && runs.plainNoun(runs.context, stem + "ん")) return false;
         }
         // A past before the ん (いたんじゃねえの, 来たんじゃねえか) is no stem (至る, 来たる).
         if (stem.ends_with("た") || stem.ends_with("だ")) return false;
@@ -2145,10 +2186,13 @@ bool RuContraction(std::string_view s, size_t pos, Match& m) {
     if (!no && !after.starts_with("だ") && !after.starts_with("じゃ") && !after.starts_with("です")) return false;
     // The rough じゃねえ after it (忘れんじゃねえ, しゃべんじゃねーぞ, 出来んじゃねえか): no negative ん of old or western speech
     // goes with it, so the ん is る after any verb stem.
-    const bool janee = after.starts_with("じゃね") && after.size() > std::string_view("じゃね").size() &&
-                       In(At(after, std::string_view("じゃね").size()).cp, U"ぇえー");
     const std::string_view head = s.substr(0, pos);
     const text::Rune last = LastRune(head);
+    const bool janee = (after.starts_with("じゃね") && after.size() > std::string_view("じゃね").size() &&
+                        In(At(after, std::string_view("じゃね").size()).cp, U"ぇえー")) ||
+                       // The scolding じゃないよ goes with it after the え row (ふざけんじゃないよ, ナメんじゃないわよ).
+                       (dict::StartsWithMember(HDTRANS_CLASS("contraction.n-janai-scold"), after) > 0 &&
+                        In(last.cp, U"えけげせてねべめれエケゲセテネベメレ"));
     const std::string_view rest = head.substr(0, head.size() - last.size);
     const char32_t before = rest.empty() ? 0 : LastRune(rest).cp;
     bool verb = false;

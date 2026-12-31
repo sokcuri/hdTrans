@@ -362,7 +362,7 @@ HD_TEST(pipeline_kata_native_words) {
         {"マルマルです", "マルマルです"},      // a unit said twice before the copula
         {"パラパラという", "パラパラという"},  // と that quotes
         {"ナメちゃん", "ナメちゃん"},          // an honorific
-        {"ナメくぅん", "ナメくぅん"},          // a drawn honorific
+        {"ビビくぅん", "ビビくぅん"},          // a drawn honorific
         {"ビビの", "ビビの"},                  // a particle
         {"クラスの皆", "クラスの皆"},          // the stem does not cover the run
         {"クロ・カブれない", "クロ・カブれない"},
@@ -540,8 +540,8 @@ HD_TEST(pipeline_katakana_dictionary) {
         {"ソレが問題なんだ。", "それが問題なんだ。"},
         {"まぁ、ココだけの話だが", "まぁ、ここだけの話だが"},
         {"アタシも行く。", "あたしも行く。"},
-        {"ヤバイか！？", "やばいか！？"},
-        {"カワイイだろ～？", "かわいいだろ～？"},
+        {"ヤバイか！？", "ヤバいか！？"},  // the spelling kana.native-katakana gives
+        {"カワイイだろ～？", "可愛いだろ～？"},
         {"アレちゃんが来た。", "アレちゃんが来た。"},
         {"アレに気をつけて。", "アレに気をつけて。"},
         {"アレだけは苦手。", "アレだけは苦手。"},  // あれだけ is another word

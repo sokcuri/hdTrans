@@ -1845,7 +1845,8 @@ bool SoundText::StateWord(const SoundMatch& m) const {
     }
     if (!na) return false;
     if (predicate || In(rs_[m.end], U"だでじな")) return true;
-    return rs_[m.end] == U'に' && m.end + 1 < rs_.size() && rs_[m.end + 1] == U'な';
+    // Its に before なる, or at the end of a clause whose なる or する is left unsaid (タオルがカチカチに).
+    return rs_[m.end] == U'に' && (m.end + 1 == rs_.size() || In(rs_[m.end + 1], U"な。！？!?」』）)＞>"));
 }
 
 // Whether the state mimetic m said as written stands as the predicate that closes its clause after
@@ -4373,7 +4374,7 @@ bool KansaiNegativeStem(std::string_view text, const LineContext& ctx, const dic
 }  // namespace
 
 // The Kansai negative へん after a kana stem the spoken forms leave (足りへん, ならへん, くれへん,
-// もらえへん, 合わせられへん, 格好がつかへん) as ない; KansaiNegativeTail after it reads with it.
+// もらえへん, 合わせられへん, 格好がつかへん) or a stem in katakana (バレへん) as ない; KansaiNegativeTail after it reads with it.
 std::string RewriteKansaiNegativeKana(std::string_view text, const LineContext& ctx, const dict::Snapshot& snap) {
     constexpr std::string_view kHen = "へん";
     if (!ctx.dialectForms || text.find(kHen) == std::string_view::npos) return std::string(text);
@@ -4393,12 +4394,18 @@ std::string RewriteKansaiNegativeKana(std::string_view text, const LineContext& 
         if (dict::MemberAtStart(HDTRANS_CLASS("dialect.after-hen-word"), std::string_view(s).substr(byte[h + 2])).note == "word") continue;
         size_t hs = h;
         while (hs > 0 && h - hs < 12 && IsHiraganaRune(rs[hs - 1])) hs--;
-        if (hs == h) continue;
         size_t ks = hs;
         while (ks > 0 && hs - ks < 3 && IsKanjiRune(rs[ks - 1])) ks--;
+        bool found = false;
+        if (ks == hs) {
+            // A run of katakana, alone or before the kana, spells the stem in the place of its hiragana (バレへん, ハマらへん).
+            size_t run = hs;
+            while (run > 0 && IsKatakanaRune(rs[run - 1])) run--;
+            found = run < hs && run + 1 < h &&
+                    KansaiNegativeStem(KatakanaToHiragana(std::string_view(s).substr(byte[run], byte[h] - byte[run])), ctx, snap);
+        }
         // The verb starts at a kanji before the kana, where the kana start, or after a particle or a て
         // form among them (脱いでくれへん, 格好がつかへん), and spans two characters or more.
-        bool found = false;
         for (size_t st = ks; st + 1 < h && !found; st++) {
             if (st > hs && !In(rs[st - 1], U"がをにはもてでと")) continue;
             found = KansaiNegativeStem(std::string_view(s).substr(byte[st], byte[h] - byte[st]), ctx, snap);

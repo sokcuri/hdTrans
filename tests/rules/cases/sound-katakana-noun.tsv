@@ -9,8 +9,8 @@ sound:katakana-noun	人生ガチャSSRでも死ぬ時は死ぬんだな	has:인�
 sound:katakana-noun	給与をガチャやら課金アイテムにつぎ込んできた	has:가챠든지	fix	sound
 sound:katakana-noun	落ち着いたトーンに変わっている。	차분한 톤으로 변해있다.	fix	sound
 sound:katakana-noun	監禁されてるみたいなトーンで話すのやめろ。	has:톤으로 이야기하는	fix	sound
-sound:katakana-noun	ウグイスのフンはよく聞く。	has:휘파람새의 분은	fix	sound
-sound:katakana-noun	猫のフンの実を	고양이의 분의 열매를	fix	sound
+sound:katakana-noun	ウグイスのフンはよく聞く。	has:휘파람새의 똥은	fix	sound
+sound:katakana-noun	猫のフンの実を	고양이의 똥의 열매를	fix	sound
 sound:katakana-noun	完全に格闘技のパクりですけどもね	lacks:덥석	fix	sound
 sound:katakana-noun	ピンポンあんだからピンポンで呼べよ	has:딩동으로	fix	sound
 sound:katakana-noun	ガチャを回した。	가챠를 돌렸다.	keep	sound

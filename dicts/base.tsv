@@ -9375,8 +9375,6 @@ ttt	ttt	K110			GN				jisjk:201744
 かだん	과단%A1@	G8U0			GN				jisjk:119606		
 かちいくさ	승전	N110	VTw		GN				jisjk:168741		-1
 かちいろ	승세	N110	VRw		GN				jisjk:168743		-1
-かちかち	째깍째깍	E301			GN				jisjk:196		
-かちかち	꽁꽁	E301			GN				jisjk:117183		
 かちぐり	황밤	N110	VPt		GN				jisjk:168747		-1
 かちっ	찰칵	E301			GN				jisjk:197		
 かちっぱなし	연승	N110	VRw		GN				jisjk:168749		-1
@@ -10919,7 +10917,7 @@ ttt	ttt	K110			GN				jisjk:201744
 が	(을)를	P211			GN	1253	||3 &&4 P-1== "1**" A-1!= "VHn" ||3 S+1== "好き" S+1== "すき" S+1== "お好き" P+1== "8**" &&4 P-1== "1**" S-1== "思い" P+1== "4**" S+1== "する" &&5 P-1== "1**" A-1!= "VHn" P+1== "3**" ||2 S+2== "好き" S+2== "すき" P+2== "8**"	が는 VHn 코드가 없는 명사 뒤의 好き·すき·お好き 문맥이나 思い와 する 사이에서 목적격 ‘(을)를’을 고른다.	jisjk:116812		
 が	(을)를	P200			GN	2362	||4 &&4 P-1== "1**" A-1!= "VHn" P+1== "4**7**" ||2 G+1== "Ke" G+1== "Ka" &&4 P-1== "1**" A-1!= "VHn" P+1== "4**" M+1== "54*" &&5 P-1== "1**" A-1!= "VHn" P+1== "3**" P+2== "4**7**" ||2 G+2== "Ke" G+2== "Ka" &&6 P-1== "1**" A-1!= "VHn" P+1== "1**" P+2== "2**" P+3== "4**7**" ||2 G+3== "Ka" G+3== "Ke"	が는 앞 명사에 VHn 코드가 없고 뒤에 가능·희망 계열 표현이나 특정 동사 활용형이 오면 을/를로 고른다.	jisjk:265614		
 が	(이)가	P211	XXX		GN	2447	||5 &&3 ||2 S-1== "私" S-1== "わたし" S+1== "好き" P+1== "8**" &&3 P-1== "4**" U-1== "こと" M-1== "50*" &&4 S-1== "だけ" P-1== "2**" P-2== "1**" P+1== "4**" &&3 S-1== "いずれか" D-1== "어느쪽이든" D+0= "가" &&4 P-1== "1**" ||2 S+1== "お好き" S+1== "好き" P+1== "8**" D+0= "(을)를"	が는 주격 후보를 고르되 いずれか 뒤에서는 ‘가’로 고정하고 일부 명사好き 구문에서는 목적격 ‘(을)를’로 바꾼다.	jisjk:265986		
-が	(을)를	P211			GN	2468	||5 &&4 A-1!= "VHn" P+1== "1**3**" ||2 S+2== "出来" S+2== "でき" P+2== "4**" &&3 ||2 S+1== "まだ" S+1== "よく" ||3 S+2== "わからな" S+2== "分らな" S+2== "分からな" P+2== "7**" ||2 S+1== "わからな" S+1== "分からな" &&2 S+1== "掴" P+1== "4**" &&4 P-1== "1**" A-1== "VFd" S+1== "L食" P+1== "4**"	가능·이해·파악·섭취 관련 지정 구문에서 が를 목적격 조사 '(을)를'로 고른다.	jisjk:266109		
+が	(을)를	P211			GN	2468	||5 &&4 A-1!= "VHn" P+1== "1**3**" ||2 S+2== "出来" S+2== "でき" P+2== "4**" &&3 ||2 S+1== "まだ" S+1== "よく" ||3 S+2== "わからな" S+2== "分らな" S+2== "分からな" P+2== "7**" ||2 S+1== "わからな" S+1== "分からな" &&2 S+1== "掴" P+1== "4**" &&5 P-1== "1**" A-1== "VFd" S+1== "L食" S+1!= "L食欲" P+1== "4**"	가능, 이해, 파악, 섭취 관련 지정 구문에서 が를 목적격 조사 '(을)를'로 고른다.	jisjk:266109		
 が	하지만	P200			GN	2960	||1 G+0== "Hz"	が는 문장 첫 단어이면 접속 표현 하지만으로 고른다.	jisjk:340868		
 が	(이)가	P211	XXX		GN	2961	||2 &&3 S+1== "大好き" P+1== "8**" D+0= "(을)를" &&5 S-1== "人け" P-2== "1**" G-2== "NjNd" D+0= "" D-1= "명 부상"	뒤에 大好き가 오면 が를 을를로 바꾸고 수량과 人け 뒤이면 が를 지우며 人け를 명 부상으로 바꾼다. (미발동: rare-context)	jisjk:340869		
 が	5지만	S560			GN				jisjk:341805		
@@ -16987,7 +16985,7 @@ ttt	ttt	K110			GN				jisjk:201744
 こぐら	나무가 우거져 어두침침$AB@	H7N0	VPl		GN				jisjk:120641		
 こぐらか	뒤얽&AW@	M428			GN				jisjk:119796		
 こぐんふんとう	고군 분투	N110		Hd	GN				jisjk:182037		-1
-こけ	&ED@	M417			GN				jisjk:90763		
+こけ	넘어&AL@	M417			GN				jisjk:90763		
 こけ	여&CH@	M427			GN				jisjk:119816		
 こけおどし	허세	I110			GN				jisjk:111705		
 こけし	목각 인형	I110			GN				jisjk:106526		
@@ -17156,7 +17154,6 @@ ttt	ttt	K110			GN				jisjk:201744
 こさ	진함	N110			GN				jisjk:100368		
 こさいがき	잔재주가 &HN@	M421		MaPn	GN	1377	||1 &&2 U+0== "Lません" D+0= "잔재주가 &M9@"	こさいがき의 어미가 ません으로 시작하면 잔재주가 없다 계열로 번역을 바꾼다. (미발동: rare-word)	jisjk:119414		
 こさいをろう	잔재주를 부&AA@	M429			GN				jisjk:119418		
-こさえ	혹이 &A5@	M417			GN				jisjk:90767		
 こさえ	만&L4@	M447			GN				jisjk:119890		
 こさくにん	소작인	N110	VHn		GN				jisjk:182185		-1
 こさくのう	소작농	N110	VHn		GN				jisjk:182186		-1
@@ -26698,7 +26695,7 @@ ttt	ttt	K110			GN				jisjk:201744
 すぱすぱ	싹둑싹둑	E301			GN				jisjk:545		
 すべ	방법	N110			GN				jisjk:196814		
 すべ	3 방법	S500			GN				jisjk:262377		
-すべ	미끄러 &AL@	M428			GN				jisjk:341501		
+すべ	미끄러&AL@	M428			GN				jisjk:341501		
 すべからく	모름지기	N110			GN				jisjk:346286		
 すべき	해야 %D1@	G8U0		AvSk	GN	1357	||1 P-1== "1**"	すべき는 앞말이 명사이면 ‘해야 하다’ 후보를 고른다.	jisjk:118956		
 すべき	해야 할	N110		BhSk	GN	3533	||2 &&4 S+1== "ではな" D+1== "안 $AE@" P+1== "7**" D+0= "해서는" &&5 S+1== "ではあ" P+1== "4**" U+1== "ません" M+1== "5:0" D+0= "해야할 것"	부정형 ではな 또는 ではありません 앞의 すべき 번역을 각각 '해서는' 또는 '해야할 것'으로 바꾼다. (미발동: rare-context)	jisjk:344072		
@@ -30877,8 +30874,8 @@ ttt	ttt	K110			GN				jisjk:201744
 たる木	서까래	N110			GN				jisjk:164619		
 たる木欠き	서까래 결여	N110			GN				jisjk:164620		
 たる酒	통술	N110	VFd		GN				jisjk:153183		
-たれ	축 늘어&AN@	M427			GN				jisjk:140847		
-たれ	늘어뜨림	N110			GN				jisjk:153186		
+たれ	축 늘어&AL@	M417			GN				jisjk:140847		
+たれ	소스	N110	VFd		GN				jisjk:153186		
 たれがみ	늘어뜨린 머리	N110	VAcVBp		GN				jisjk:153187		
 たれこ	밀고&AV@	M445			GN				jisjk:140833		
 たれこめ	낮게 깔&AA@	M427	VSs		GN				jisjk:140836		
@@ -37907,7 +37904,7 @@ ttt	ttt	K110			GN				jisjk:201744
 のれん代	상표 가치	I110			GN				jisjk:159951		
 のろ	느$A4@	H7U0			GN				jisjk:5249		
 のろくさ	몹시 느$A4@	H7N0	SFl		GN				jisjk:122333		
-のろけ	오입 이야기	I110			GN				jisjk:106298		
+のろけ	애정 자랑	I110			GN				jisjk:106298		
 のろし	봉화	I110	UXl		GN				jisjk:41451		
 のろのろ	느릿느릿	E311			GN				jisjk:1041		
 のろのろと	슬슬	E311			GN				jisjk:1042		
@@ -42363,7 +42360,7 @@ ttt	ttt	K110			GN				jisjk:201744
 もなにも	4 것보다도	S560			GN				jisjk:356237		
 もなも	$FA@	H7U0			GN				jisjk:5285		
 もぬけのから	허물	N110	VAm		GN				jisjk:155707		
-もぬけの殻	허물	N110	VAm		GN				jisjk:155706		
+もぬけの殻	텅 빈 상태	N110			GN				jisjk:155706		
 もの	0 것	S500			GN	229	||1 &&3 ||2 S+0== "たべ" S+0== "食べ" P+0== "4**" Y+0= "3 것"	もの는 현재 동사 어간이 たべ·食べ이면 현재 어미를 관형형 3을 쓰는 ‘3 것’으로 바꾸고 해당 후보를 고른다.	jisjk:4469		
 もの	것	N110		Z7Ha	GN				jisjk:4470		
 もの	4 것	U500			GN				jisjk:260748		
@@ -42940,7 +42937,6 @@ ttt	ttt	K110			GN				jisjk:201744
 やりたくな	 하고 싶지 $D7@	H7N0			GN				jisjk:138309		
 やりだ	시작&AV@	M433			GN				jisjk:91548		
 やりっぱなし	방치	I110			GN				jisjk:41793		
-やりと	주고&FD@	M438	VMo		GN				jisjk:91549		
 やりとげ	완수&AV@	M447			GN				jisjk:118870		
 やりとり	교환	N110		Hd	GN				jisjk:6571		
 やりとり	교환&AV@	M439		Pn	GN				jisjk:202390		
@@ -47378,7 +47374,7 @@ ttt	ttt	K110			GN				jisjk:201744
 アンソニー・ミンゲラ	안소니 밍겔라	N110	VHn		GN				jisjk:157093		
 アンソニー・レーク	안소니 레이크	N110	VHn		GN				jisjk:157094		
 アンソロジー	앤솔러지	N110			GN				jisjk:43210		
-アンタ	너	N110			GN				jisjk:97531		
+アンタ	너	N120	VHn		GN				jisjk:97531		
 アンタイド	언 타이드	N110			BZ				jisjk:347877		
 アンタイド ローン	불구속 융자	N110			EC				jisjk:43211		
 アンタイドローン	언타이드 론	N110			GN				jisjk:43212		
@@ -52505,7 +52501,7 @@ ttt	ttt	K110			GN				jisjk:201744
 オポチュニティーグループ	미국 복지활동 그룹	N110	VBl		GN				jisjk:152113		
 オポッサム	오포섬	N130	QAA		GN				jisjk:99005		
 オポネント	적수	N110	VHn		GN				jisjk:158314		
-オマエ	너	N120			GN				jisjk:99007		
+オマエ	너	N120	VHn		GN				jisjk:99007		
 オマケ	덤	N110			GN				jisjk:158316		
 オマハ	오마하	N110	VPl		GN				jisjk:45102		
 オマル	오마르	N130	QPN		GN				jisjk:371293		
@@ -54002,7 +53998,7 @@ ttt	ttt	K110			GN				jisjk:201744
 カポック	카폭	N110			GN				jisjk:99134		
 カポベルテ	카포베르데	N110	VPl		GN				jisjk:45517		
 カポベルデ	카포베르데	N110	VPl		GN				jisjk:45518		
-カマ	솥	N110	VCk		GN				jisjk:99135		
+カマ	낫	N110			GN				jisjk:99135		
 カマイユ	단채화	N110			GN				jisjk:158536		
 カマキリ	사마귀	N110	VHn		GN				jisjk:45519		
 カマディニ	카마디니	N130	QPN		GN				jisjk:366598		
@@ -54407,7 +54403,7 @@ ttt	ttt	K110			GN				jisjk:201744
 カンカン	캉캉	N110	UAr		GN				jisjk:158611		
 カンガ	칸가	N130	QPN		GN				jisjk:370622		
 カンガル	캥거루	N130	QAA		GN				jisjk:99191		
-カンガルー	캉가루	N110	QAA		GN				jisjk:45672		
+カンガルー	캥거루	N110	QAA		GN				jisjk:45672		
 カンガルーコート	캥거루 코트	N110			GN				jisjk:158612		
 カンキ	칸키	N110	VPl		GN				jisjk:45673		
 カンキョー	칸쿄	N110	VPl		GN				jisjk:45674		
@@ -55308,7 +55304,7 @@ ttt	ttt	K110			GN				jisjk:201744
 キメンティ	키멘티	N130	QPN		GN				jisjk:367331		
 キメ手	결정적인 근거	N110			GN				jisjk:158772		
 キメ細か	섬세%A1@	G8U0			BZ				jisjk:348937		
-キモノ	키모노	N110			GN				jisjk:202045		
+キモノ	기모노	N110			GN				jisjk:202045		
 キモノスリーブ	기모노 슬리브	N110	VCp		GN				jisjk:158774		
 キャ	캬	N110	UTsUHr		GN				jisjk:257474		
 キャサリン	캐서린	N130	QPN		GN				jisjk:99239		
@@ -58573,7 +58569,6 @@ ttt	ttt	K110			GN				jisjk:201744
 コフィディス	코피디스	N130	QPN		GN				jisjk:371969		
 コフツン	코프튼	N130	QPN		GN				jisjk:371333		
 コフロフ	코프로프	N130	QPN		GN				jisjk:371318		
-コブ	코브	N130	QPN	Wa	GN				jisjk:356251		
 コブタ	새끼 돼지	N110			GN				jisjk:100403		
 コブラ	코브라	N110	QAA		GN				jisjk:47072		
 コブ・ダグラス型生産関数	코브 더글라스형 생산함수	N110			BZ				jisjk:356252		
@@ -59728,7 +59723,7 @@ ttt	ttt	K110			GN				jisjk:201744
 ゴタゴタ	혼란	E310			GN				jisjk:104243		
 ゴタゴタ	분쟁	N110			GN				jisjk:128782		
 ゴタールトンネル	고타르 터널	N110			GN				jisjk:374869		
-ゴチ	고딕	N110			GN				jisjk:128783		
+ゴチ	한턱	N110			GN				jisjk:128783		
 ゴチック	고딕	N110			GN				jisjk:128784		
 ゴッタルディ	고딸디	N130	QPN		GN				jisjk:370426		
 ゴッデム	갓댐	N110	UTs		GN				jisjk:128785		
@@ -60537,8 +60532,6 @@ ttt	ttt	K110			GN				jisjk:201744
 サモラ	사모라	N130	QPN		GN				jisjk:368188		
 サモラーノ	사모라노	N130	QPN		GN				jisjk:370343		
 サモワール	사모바르	N110	VPe		GN				jisjk:129027		
-サヤ	차이	N110			BZ				jisjk:14002		
-サヤ	차액	N110			BZ				jisjk:356273		
 サヤ寄せ	가격차의 축소	N110			BZ				jisjk:352383		
 サユリ	사유리	N130	VHnQPN	Wb	GN				jisjk:339693		
 サヨナラゲー	끝내기 게임	N110			GN				jisjk:101714		
@@ -67164,7 +67157,7 @@ ttt	ttt	K110			GN				jisjk:201744
 タイ国	태국	N110	QNN		GN				jisjk:50013		
 タイ記録	타이기록	N110	VRw		GN				jisjk:373890		
 タイ記録	타이레코드	N110	VRw		GN				jisjk:373891		
-タイ語	타이어	N110			GN				jisjk:130615		
+タイ語	태국어	N110			GN				jisjk:130615		
 タウメント	타우멘트	N130	QPN		GN				jisjk:370212		
 タウン	타운	N110	VPl		GN				jisjk:50014		
 タウンウェア	외출복	N110	VCp		GN				jisjk:130651		
@@ -72740,7 +72733,7 @@ ttt	ttt	K110			GN				jisjk:201744
 ニシム電子工業	니시무 전자공업	N130	QIDVGt		GN				jisjk:52399		
 ニシヤマ	니시야마	N110	VPl		GN				jisjk:52400		
 ニシラク	니시라쿠	N110	VPl		GN				jisjk:52401		
-ニシン	니싱	N110			GN				jisjk:52402		
+ニシン	청어	N110	QAA		GN				jisjk:52402		
 ニジェール	니제르	N130	QNNVPl		GN				jisjk:52403		
 ニス	니스	N110	VPa		GN				jisjk:14077		
 ニスカ	니스카	N110	VPl		GN				jisjk:52404		
@@ -73689,7 +73682,7 @@ ttt	ttt	K110			GN				jisjk:201744
 ノルム	규범	N110	ULw		GN				jisjk:52898		
 ノレッジ	지식	N110	UTh		GN				jisjk:132153		
 ノレッジエンジニアリング	지식 공학	N110	UTh		GN				jisjk:152391		
-ノロ	우둔함	N110			GN				jisjk:14089		
+ノロ	노로	N110			GN				jisjk:14089		
 ノロケ	티&A6@	M447			GN				jisjk:344776		
 ノロジー	놀러지	N110			GN				jisjk:52899		
 ノロノロ	느릿느릿	E301			GN				jisjk:117430		
@@ -75653,7 +75646,7 @@ ttt	ttt	K110			GN				jisjk:201744
 バンゴ	반고	N130	QPN		GN				jisjk:367890		
 バンサン	반산	N130	QPN		GN				jisjk:366603		
 バンサンカン	25세	N110	UMe		GN				jisjk:132668		
-バンザイ	반자이	N130			GN				jisjk:53596		
+バンザイ	만세	N110			GN				jisjk:53596		
 バンジョ。 ボルト	반조 볼트	N110			GN				jisjk:114118		
 バンジョー	밴조	N110	USoQMU		GN				jisjk:132670		
 バンジョーボルト	반조 볼트	N110			GN				jisjk:114114		
@@ -76920,12 +76913,11 @@ ttt	ttt	K110			GN				jisjk:201744
 ヒップホップ	힙합	N110			GN				jisjk:114156		
 ヒップボーン	힙본	N110	VCp		GN				jisjk:132941		
 ヒツジ	양	N110	QAA		GN				jisjk:54025		
-ヒツジ	히츠지	N130	QPN	Wb	GN				jisjk:268278		
 ヒデ	히데	N130	QPN	Wb	GN				jisjk:367248		
 ヒディング	히딩크	N130	QPN		GN				jisjk:365076		
 ヒデブラント	힐데브란트	N130	QPN		GN				jisjk:369603		
 ヒデン	히덴	N130	QPN		GN				jisjk:366014		
-ヒト	사람	N110			GN				jisjk:103495		
+ヒト	사람	N110	VHn		GN				jisjk:103495		
 ヒトケタ	한 자릿수	N110			GN				jisjk:54026		
 ヒトゲノム	인간게놈	N110			GN				jisjk:267152		
 ヒトゲノム計画	인간 게놈 계획	N110			BZ				jisjk:348242		
@@ -80478,7 +80470,7 @@ ttt	ttt	K110			GN				jisjk:201744
 フロー制御	흐름 제어	N110			IT				jisjk:262703		
 フロ場	목욕탕	N110	VPl		GN				jisjk:55589		
 フワ建設	후와건설	N110	VPl		GN				jisjk:55590		
-フン	분	N110			GN				jisjk:105272		
+フン	똥	N110			GN				jisjk:105272		
 フンベ	훔베	N130	QCTVPl		GN				jisjk:327203		
 フンボルト	훔볼트	N110	VHn		GN				jisjk:55591		
 フン・セン	푼센	N110	VHn		GN				jisjk:133579		
@@ -83901,7 +83893,7 @@ ttt	ttt	K110			GN				jisjk:201744
 ボクシング	복싱	N110	VRw		GN				jisjk:56700		
 ボクスイブラウン	보크스이부라운	N110	VPl		GN				jisjk:56701		
 ボグダン	보그단	N130	QPN		GN				jisjk:371381		
-ボケ	노망	N110			GN				jisjk:257537		
+ボケ	개그	N110			GN				jisjk:257537		
 ボケ	명자나무	N130	VPt		GN				jisjk:264780		
 ボゴシアン	보고시안	N130	QPN		GN				jisjk:366574		
 ボゴール	보골	N110	VMo		GN				jisjk:134366		
@@ -85176,7 +85168,7 @@ ttt	ttt	K110			GN				jisjk:201744
 マジングーZ	마징가Z	N110			GN				jisjk:102175		
 マジー	머지	N130	QPN		GN				jisjk:369007		
 マジーニョ	마지뇨	N130	QPN		GN				jisjk:210270		
-マス	매스	N110	VPeVTw		GN				jisjk:14154		
+マス	칸	N110			GN				jisjk:14154		
 マス コミ	매스컴	N110	VCm		GN				jisjk:57159		
 マス メディア	매스미디어	N110	VCm		GN				jisjk:57160		
 マスカット	마스캇	N130	QCTVPl	Qq	GN				jisjk:257971		
@@ -88598,7 +88590,7 @@ ttt	ttt	K110			GN				jisjk:201744
 ヤマヨテクスタイル	야먀요테크스타이루	N110	VPl		GN				jisjk:58395		
 ヤマレン	야마렝	N110	VPl		GN				jisjk:58396		
 ヤマ食	야마식	N110	VPl		GN				jisjk:58397		
-ヤミ	암거래	N110	VMo		GN				jisjk:135253		
+ヤミ	야미	N110			GN				jisjk:135253		
 ヤミカルテル	암거래 기업연합	N110			GN				jisjk:103836		
 ヤミ価格協定	암거래 가격협정	N110			BZ				jisjk:351264		
 ヤミ献金問題	비밀헌금 문제	N110			BZ				jisjk:363044		
@@ -133439,7 +133431,6 @@ ttt	ttt	K110			GN				jisjk:201744
 凝	뻐근&Mf@	M428	VBpUTi		GN	3891	||1 &&3 P-1== "2**" P-2== "1**" A-2== "VBp"	凝는 신체 부위 의미의 명사와 조사 뒤에서 ‘뻐근하다’로 고른다.	jisjk:350435		
 凝ら	집중시&AQ@	M443	VBkVSw		GN				jisjk:120294		
 凝ら	응고시&AQ@	M443	QHPVBp		GN				jisjk:120297		
-凝り	응결	N110			GN				jisjk:182172		
 凝り	결림	N110	QHPVBp		GN				jisjk:183098		
 凝り	응어리	N110	SFl		GN				jisjk:187144		
 凝りよう	열심인 모습	N110			GN				jisjk:151100		
@@ -297805,7 +297796,7 @@ ttt	ttt	K110			GN				jisjk:201744
 総じて	일반적으로	P250		J1	GN				jisjk:6422		
 総じて	대체로	E300			GN				jisjk:123301		
 総なめ	휩쓺	N110	VTw		GN				jisjk:200425		
-総なめに	패배시&AQ@	M449			GN				jisjk:138614		
+総なめに	휩&L9@	M449			GN				jisjk:138614		
 総べ	총괄&AV@	M447			GN				jisjk:137652		
 総まくり	총폭로	N110		Hd	GN				jisjk:200478		
 総らん	총람	N110		Hd	GN				jisjk:200508		

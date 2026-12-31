@@ -5,7 +5,7 @@ normalize:ruby-reading	{rb}怪訝{/rb}{rt}けげん{/rt}な顔をした。	의�
 normalize:ruby-reading	「なんでそんなに、{rb}歪{/rb}{rt}ゆが{/rt}んでるんだよ……」	「왜 그렇게, 비뚤어져 있어……」	fix	normalize
 normalize:ruby	そうか……{rb}現実{/rb}{rt}ここ{/rt}に彼女はいないんだ……。	그런가……{rb}현실{/rb}{rt}여기{/rt}에 그녀는 없어…….	keep	normalize
 normalize:ruby	{k=-5.0}―――{/k}そこは海だった。	{k=-5.0}―――{/k}거기는 바다였다.	keep	normalize
-normalize:ruby-reading	カモがネギを{rb}背負{/rb}{rt}しょ{/rt}って……？	카모가 파를 짊어져……?	fix	normalize
+normalize:ruby-reading	カモがネギを{rb}背負{/rb}{rt}しょ{/rt}って……？	오리가 파를 짊어져……?	fix	normalize
 normalize:ruby-reading	なんとなく俺も{rb}安堵{/rb}{rt}あんど{/rt}する。	왠지 나도 안도한다.	fix	normalize
 normalize:ruby-reading	大事な皿を{rb}割って{/rb}{rt}わって{/rt}しまった。	소중한 접시를 깨어버렸다.	fix	normalize
 compose:text-gate	皿を割ってしまった。	접시를 깨어버렸다.	keep	compose

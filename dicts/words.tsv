@@ -1905,7 +1905,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 アンシャン・レジーム	앙시앵 레짐	N110			GN						アンシャン・レジーム	w:1896
 アンシールドのケーブル	비차폐 케이블	N110			GN				xxx llm	1		w:1897
 アンジオテンシン	앤지오텐신	N110			GN						アンジオテンシン	w:1898
-アンタ	너	N110			GN				xxx llm	1		w:1899
+アンタ	너	N120	VHn		GN				xxx llm	1		w:1899
 アンタナナリボ	안타나나리보	N110			GN						アンタナナリボ	w:1900
 アンタレス	안타레스	N110			GN						アンタレス	w:1901
 アンダンティーノ	안단티노	N110	QMU		GN						アンダンティーノ	w:1902
@@ -9565,7 +9565,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 ミート・パイ	미트 파이	N110	VFd		GN						ミート・パイ	w:9557
 ミート・ローフ	미트로프	N110			GN						ミート・ローフ	w:9558
 ミーノータウロス	미노타우르	N110			GN						ミーノータウロス	w:9559
-ミーハー	미하	N110	VHn		GN						ミーハー	w:9560
+ミーハー	유행 추종자	N110	VHn		GN						ミーハー	w:9560
 ミーム	밈	N110			GN				xxx llm	1		w:9561
 ミー・ゴレン	미고렝	N110	VFd		GN						ミー・ゴレン	w:9562
 ムイシェランガ	무이셰랑가	N110			GN						ムイシェランガ	w:9563
@@ -10664,9 +10664,9 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 ワガドゥーグー	와가두구	N110			GN						ワガドゥーグー	w:10656
 ワガママ	제멋대로%D4@	G8U0			GN				llm			w:10657
 ワクワク	두근두근	N110			GN				llm			w:10658
-ワシ	나	N110			GN				xxx llm			w:10659
+ワシ	나	N120	VHn		GN				xxx llm			w:10659
 ワシ	독수리	N110			GN						ワシ	w:10660
-ワシ	나	N120			GN						ワシ	w:10661
+ワシ	나	N120	VHn		GN						ワシ	w:10661
 ワシ鼻	매부리코	N110			GN						わしばな	w:10662
 ワッペン	와펜	N110			GN				xxx llm	1		w:10663
 ワニトカゲギス目	앨퉁이목	N110			GN						わにとかげぎすもく	w:10664
@@ -12243,8 +12243,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 儀刑	의형	N110			GN						ぎけい	w:12196
 儀型	의형	N110			GN						ぎけい	w:12197
 儀形	의형	N110			GN						ぎけい	w:12198
-儂	나	N110			GN				xxx llm			w:12199
-儂	나	N120			GN						わし	w:12200
+儂	나	N120	VHn		GN				xxx llm			w:12199
+儂	나	N120	VHn		GN						わし	w:12200
 儂等	우리	N120	VHn		GN				llm		わしら	w:12201
 儚げ	덧없는 듯%A1@	G8U0			GN				llm			w:12202
 償金	배상금	N110			GN				xxx llm	1		w:12203
@@ -25343,7 +25343,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 雎鳩	물수리	N110			GN						みさご	w:25264
 雑菜	잡채	N110	VFd		GN						チャプチェ	w:25265
 雑食動物	잡식동물	N110			GN						ざっしょくどうぶつ	w:25266
-雑魚	잔챙이	N110			GN			LEX-5014: 雑魚共 잔챙이들, この雑魚め 이 잔챙이	xxx llm	1		w:25267
+雑魚	잔챙이	N110	VHn		GN			LEX-5014: 雑魚共 잔챙이들, この雑魚め 이 잔챙이	xxx llm	1		w:25267
 雛罌粟	개양귀비	N110			GN						ひなげし	w:25268
 雛蝙蝠	안주애기박쥐	N110			GN						ひなこうもり	w:25269
 雛諸子	왜몰개	N110			GN						ひなもろこ	w:25270
@@ -27684,7 +27684,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 痛てて	아야야	E300			GN			LEX-4718: 痛てて 아야야			いてて	w:33449
 
 而して	그리고	E331			GN			LEX-4718: 而して 그리고			しかして	w:33450
-ワイ	나	N120			GN			LEX-4719: ワイ 나			わい	w:33460
+ワイ	나	N120	VHn		GN			LEX-4719: ワイ 나			わい	w:33460
 オラ	나	N120			GN			LEX-4719: オラ 나			おら	w:33461
 一寸	조금	E300			GN			LEX-4719: 一寸 조금			ちょっと	w:33462
 心して	명심해서	E300			GN			LEX-4719: 心して 명심해서			こころして	w:33463

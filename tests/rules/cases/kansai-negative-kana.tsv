@@ -2,7 +2,7 @@
 rule	input	expected	kind	layer
 sound:kansai-negative-kana	いや まだ足りへん	아니 아직 부족하다	fix	sound
 sound:kansai-negative-kana	教育では どうにもなれへん｡	교육에서는 어떻게도 될 수 없다.	fix	sound
-sound:kansai-negative-kana	古いもんしか入れとらんくせに まけてくれへんのんや！	낡은 걸밖에 넣고 있지 않아 주제에 져 주지 않는 것 이야!	fix	sound
+sound:kansai-negative-kana	古いもんしか入れとらんくせに まけてくれへんのんや！	낡은 것밖에 넣고 있지 않아 주제에 져 주지 않는 것 이야!	fix	sound
 sound:kansai-negative-kana	そうはさせへん！	그렇게는 시키지 않아!	fix	sound
 sound:kansai-negative-kana	どないも こないも ならへんわ。	어떻게도 오지 않는 것도 안 돼.	fix	sound
 sound:kansai-negative-kana	店辞めてくれへん？	가게 그만두어 주지 않겠어?	fix	sound
@@ -25,3 +25,6 @@ sound:kansai-negative-kana	大異はまたへんな奴がきやがったが	대�
 sound:kansai-negative-kana	なあ そんな つれへんこと言わんで。	그렇게 무정한 말 하지 않아.	fix	sound
 sound:kansai-negative-kana	ふっふーん。逃がさへんで！	훗흐응. 놓치지 않아!	fix	sound
 sound:kansai-negative-kana	で？ なんで のの子 見つからへんのに・	그래서? 왜의의 아이 발견되지 않는데·	fix	sound
+sound:kansai-negative-kana	絶対バレへんから。	절대 들키지 않으니까.	fix	sound
+sound:kansai-negative-kana	そんなにハマらへんかったんですけど	그렇게 빠지지 않았는데요	fix	sound
+sound:kansai-negative-kana	アヘンの密売	아편의 밀매	keep	sound
