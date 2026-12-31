@@ -16,7 +16,7 @@ ending:nsu-after-nai	まだ眠いんすもん。	아직 졸린걸요.	fix	builti
 ending:nsu-after-nai	もったいないんすよ。	아까워요.	fix	builtin-ending
 ending:nsu-after-nai	つまんないんすよ。	재미없어요.	fix	builtin-ending
 ending:nsu-after-nai	違いないんすよ。	틀림없어요.	fix	builtin-ending
-ending:nsu-after-nai	ただのボケじゃないんすよ！	그냥 노망이 아니에요!	fix	builtin-ending
+ending:nsu-after-nai	ただのボケじゃないんすよ！	그냥 개그가 아니에요!	fix	builtin-ending
 ending:nsu-ja-nai	みんな忘れてるんじゃないんすか？	모두 잊고 있는 거 아닌가요?	fix	builtin-ending
 ending:nsu-ja-nai	もう行ったんじゃないんすか？	벌써 간 거 아닌가요?	fix	builtin-ending
 ending:nsu-ja-nai	これでいいんじゃないんすか。	이거면 되는 거 아닌가요.	fix	builtin-ending

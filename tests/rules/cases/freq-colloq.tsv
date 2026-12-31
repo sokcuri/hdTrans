@@ -80,3 +80,9 @@ normalize:negative-n	後ろから3隻ズンズン来んよ。	lacks:오지 않	k
 normalize:negative-n	明日来ん？	lacks:오지 않	keep	normalize
 normalize:negative-n	せんかちゃんが来た。せんか、すまんかった。	has:센카,	keep	normalize
 normalize:negative-n	さっさとせんか！	lacks:전과	fix	normalize
+normalize:request-kunna	見てってくんな。	봐 가 줘.	fix	normalize
+normalize:request-kunna	寄ってってくんな！	다가가 줘!	fix	normalize
+normalize:request-kunna	飲んでってくんな お客さん	마셔 가 줘 손님	fix	normalize
+normalize:request-kunna	入ってくんな。	들어오지 마.	keep	normalize
+normalize:request-kunna	二度と戻ってくんな。	두 번 다시 돌아오지 마.	keep	normalize
+normalize:request-kunna	連れてってくんなかった	데려가 주지 않았다	keep	normalize

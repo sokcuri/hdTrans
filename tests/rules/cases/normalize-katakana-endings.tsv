@@ -34,14 +34,14 @@ normalize:katakana-endings	私、苦手デース！	저, 서투릅니다~!	fix	n
 normalize:katakana-endings	Supplyは大切ネー！	Supply는 중요하네~!	fix	normalize
 normalize:katakana-endings	朝は納豆ですカー。	아침은 낫토입니까~.	fix	normalize
 normalize:katakana-endings	混ぜたり、乗せたりするやつですネー！	섞거나, 싣거나 하는 녀석이군요~!	fix	normalize
-normalize:katakana-endings	あと一マス。	앞으로 1매스.	keep	normalize
-normalize:katakana-endings	一マス進む	1매스 나아간다	keep	normalize
+normalize:katakana-endings	あと一マス。	앞으로 1칸.	keep	normalize
+normalize:katakana-endings	一マス進む	1칸 나아간다	keep	normalize
 normalize:katakana-endings	デスゲームの開始だ	데스 게임 개시다	keep	normalize
 normalize:katakana-endings	サドンデス！	서든 데스!	keep	normalize
 normalize:katakana-endings	蚊だ！カ！	모기야! 카!	keep	normalize
 normalize:katakana-endings	新しいマイカー	새로운 마이카	keep	normalize
 normalize:katakana-endings	霧のデスマス	안개의 데스마스	keep	normalize
-normalize:katakana-endings	これがマスです	이것이 매스입니다	keep	normalize
+normalize:katakana-endings	これがマスです	이것이 칸입니다	keep	normalize
 sound:lengthening	綺麗ねー！	예쁘네~!	fix	sound
 normalize:katakana-endings	Tea timeは大事にしないとネー！	Tea time은 소중히 해야지~!	fix	normalize
 sound:lengthening	大事にしないとねー！	소중히 해야지~!	fix	sound

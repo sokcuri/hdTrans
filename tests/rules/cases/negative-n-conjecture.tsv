@@ -3,7 +3,7 @@ rule	input	expected	kind	layer
 normalize:negative-conjecture	女子には分からんだろう	여자는 모를 것이다	fix	normalize
 normalize:negative-conjecture	女子には分からんじゃろう	여자는 모르겠지	fix	normalize
 normalize:negative-conjecture	お前には分からんだろうな	너는 모르겠지	fix	normalize
-normalize:negative-conjecture	のぉ、鬼どもよ。お前らにはもう分からんだろうがな…ワシにはワシの役目がある	의, 무서운 들이야. 너희들은 이제 모를 테지만…나에는 나의 역할이 있다	fix	normalize
+normalize:negative-conjecture	のぉ、鬼どもよ。お前らにはもう分からんだろうがな…ワシにはワシの役目がある	의, 무서운 들이야. 너희들은 이제 모를 테지만…나에게는 나의 역할이 있다	fix	normalize
 normalize:negative-conjecture	そんなこと知らんだろう	그런 것 모를 것이다	fix	normalize
 normalize:negative-conjecture	何も知らんかっただろ？	아무것도 몰랐지?	fix	normalize
 normalize:negative-conjecture	何も知らんかったじゃろ？	아무것도 몰랐겠지?	fix	normalize

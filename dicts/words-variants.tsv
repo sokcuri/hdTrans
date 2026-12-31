@@ -101,9 +101,9 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 御話し中	말씀 도중	N110			GN							jisjk:165859
 御話中	말씀 도중	N110			GN							jisjk:165859
 御洒落	세련%D5@	G8U0			GN							jisjk:119535
-カチカチ	톡톡	E301			GN							jisjk:117256
+カチカチ	똑딱똑딱	N110			GN							jisjk:117256
 カチカチ	딱딱%A1@	G8U0			GN							jisjk:121414
-カチコチ	톡톡	E301			GN							jisjk:117256
+カチコチ	딱딱	E301			GN							jisjk:117256
 カチコチ	딱딱%A1@	G8U0			GN							jisjk:121414
 カッチカチ	톡톡	E301			GN							jisjk:117256
 カッチカチ	딱딱%A1@	G8U0			GN							jisjk:121414
@@ -10206,8 +10206,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 ヤジ馬	구경꾼	I110	VHn		GN							jisjk:41755
 野垂死	객사	I110			GN							jisjk:113158
 野曝し	해골	N110			GN							w:24894
-ヤボ用	사무적인 일	N110			GN							jisjk:254328
-やぼ用	사무적인 일	N110			GN							jisjk:254328
+ヤボ用	볼일	N110			GN							jisjk:254328
+やぼ用	볼일	N110			GN							jisjk:254328
 預かり人	보관인	N110	UQf		GN							jisjk:361776
 預かり人	수탁자	N110	UQf		BZ					-1		jisjk:361777
 かけ出し	신출내기	N110	VHn		GN							jisjk:7042

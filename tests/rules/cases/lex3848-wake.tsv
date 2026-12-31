@@ -10,7 +10,7 @@ dict:lex:3848:wake-eimon	訳のわからない裸踊りが再開される。	영
 dict:jisjk:325242	どうして こんなことをしたのか その訳を教えてくれ	왜 이런 일을 했는지 그 이유를 가르쳐 줘	fix	local
 dict:jisjk:325242	訳は 何も聞かないで。	이유는 아무것도 묻지 마.	fix	local
 dict:jisjk:325242	あっ いや… これには 訳が…	앗 아니… 이것에는 이유가…	fix	local
-dict:jisjk:325242	アンタにやれって言ってる訳じゃ．．．	너에 하라는 거야. . .	keep	local
+dict:jisjk:325242	アンタにやれって言ってる訳じゃ．．．	너에게 하라는 거야. . .	keep	local
 dict:jisjk:325242	そういう訳ではない	그런 것은 아니다	keep	local
 dict:lex:3848:wake-nai-mu	そんな訳無い クラウリーは嘘をついてる	그럴 리가 없는 크라울리는 거짓말하고 있다	fix	local
 dict:lex:3848:wake-nai-mu	これでfinish！？な訳無いデショ！	이것으로 finish!? 리가 없지!	fix	local

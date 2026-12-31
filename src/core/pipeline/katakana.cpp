@@ -965,10 +965,12 @@ std::string_view ClippedWord(std::string_view run, std::string_view rest, const 
     if (next != 0 && !RuneIn(next, kClippedEnd)) return {};
     const std::string_view bare = run.substr(0, run.size() - kTsu.size());
     if (ctx.named != nullptr && ctx.named->contains(std::string(run))) return {};
+    // A plain row that holds the run with its ッ is that word (コケッ, the cry of a hen, not コケ).
+    if (HasPlainSense(run, ctx, snap)) return {};
     for (const dict::Candidate& c : snap.RetrieveRecords(bare, dict::LookupMode::General)) {
         if (c.codes != nullptr && !c.codes->sem.HasPrefix("QPN")) return bare;
     }
-    return {};
+    return HasPlainSense(bare, ctx, snap) ? bare : std::string_view{};
 }
 
 // Whether the katakana run has the shape of a native adverb: two or more kana said twice

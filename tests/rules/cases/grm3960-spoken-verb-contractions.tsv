@@ -3,7 +3,7 @@ rule	input	expected	kind	layer
 normalize:ru-contraction	「え、じゃあなんでメヴィオンの中いんの俺」	「어, 자 왜 메비온 안 있는 거 나」	fix	normalize
 normalize:ru-contraction	昂晴はどうすんの？希望業種とかあんの？	앙청은 어떻게 하는 거야? 희망 업종이라든지 있는 거야?	fix	normalize
 normalize:ru-contraction	何か やってみたいこととかあんの？	뭔가 해 보고 싶은 것이라든지 있는 거야?	fix	normalize
-normalize:ru-contraction	分かんねえもんだね こんな面で モテんのか？	모르는 걸이구나 이런 면에서 인기를 끄는 건가?	fix	normalize
+normalize:ru-contraction	分かんねえもんだね こんな面で モテんのか？	모르는 것이구나 이런 면에서 인기를 끄는 건가?	fix	normalize
 normalize:ru-contraction	清めんのよ 全てを これで… 嫌い！	정화해 모든 것을 이것으로… 싫어!	fix	normalize
 normalize:ru-contraction	あんたなんかに 何が分かんのよ｡	너같은 것에 무엇을 알 수 있는 거야.	fix	normalize
 normalize:ru-contraction	寅さん 帰ってくんの？	토라 씨 돌아오는 거야?	fix	normalize

@@ -1,0 +1,301 @@
+# 규칙: LEX-8904
+rule	input	expected	kind	layer
+cx:katakana-fragment:30	マスツリー	매스 트리	fix	rewrites
+cx:mimetic-cues:220	サクッと食感	바삭한 식감	fix	rewrites
+cx:mimetic-cues:220	さくっと終わらせよう	가볍게 끝내자	keep	rewrites
+cx:mimetic-cues:222	サクッと揚げた	바삭하게 튀겼다	fix	rewrites
+cx:mimetic-cues:222	さくっと倒した	가볍게 쓰러뜨렸다	keep	rewrites
+cx:mimetic-cues:223	サクッと切った	싹둑 잘랐다	fix	rewrites
+cx:mimetic-cues:223	さくっと読める	가볍게 읽을 수 있다	keep	rewrites
+cx:mimetic-cues:224	ころころと変わる	수시로 바뀐다	fix	rewrites
+cx:mimetic-cues:224	ころころ転がる	떼굴떼굴 구른다	keep	rewrites
+cx:mimetic-cues:225	カツカツと靴音が響く。	또각또각 구둣 소리가 울린다.	fix	rewrites
+cx:mimetic-cues:225	給料カツカツと言いつつも	급료 빠듯하게라고 말하면서도	keep	rewrites
+cx:kata-cry:10	フンっていうのを使うと	흥이라는 것을 쓰면	fix	rewrites
+cx:kata-cry:10	犬のフンって臭い	개의 똥은 구리다	keep	rewrites
+cx:kata-cry:11	フンフンフン♪	흥흥흥♪	fix	rewrites
+cx:kata-cry:11	フンを拾う	똥을 줍는다	keep	rewrites
+cx:kata-cry:12	心の声フン…	마음의 소리 흥…	fix	rewrites
+cx:kata-cry:12	フン、くだらん	흥, 시시하다	keep	rewrites
+cx:kata-cry:32	鳥のフン…	새의 똥…	fix	rewrites
+cx:kata-cry:32	嫌よ 鳥のフンとか。	싫어 새의 똥이라든지.	fix	rewrites
+cx:kata-cry:32	彼女のフンという声	그녀의 흥 하는 목소리	keep	rewrites
+cx:kata-cry:20	カモ〜ン！	컴온~!	fix	rewrites
+cx:kata-cry:20	カモ〜！	오리~!	keep	rewrites
+cx:kata-cry:30	何のフンだ	무슨 똥이다	fix	rewrites
+cx:kata-cry:30	フンだ！	흥이다!	keep	rewrites
+cx:sauce-dare:4	塩だれをかける	소금 소스를 뿌린다	fix	rewrites
+cx:sauce-dare:4	だれを信じる	누구를 믿는다	keep	rewrites
+cx:sauce-dare:6	特製だれに漬ける	특제 소스에 담근다	fix	rewrites
+cx:sauce-dare:6	だれに聞く	누구에게 묻는다	keep	rewrites
+cx:kata-stem:10	コケ〜！	꼬꼬댁~!	fix	rewrites
+cx:kata-stem:10	コケた〜！	넘어졌어~!	keep	rewrites
+cx:kata-stem:12	コケ好きね	이끼 좋아하네	fix	rewrites
+cx:kata-stem:12	コケてしまった	넘어져버렸다	keep	rewrites
+cx:kata-stem:14	このハゲ〜！	이 대머리~!	fix	rewrites
+cx:kata-stem:14	ハゲてる	머리가 벗어져 있다	keep	rewrites
+cx:kata-stem:16	ボケお願いします	개그 부탁드립니다	fix	rewrites
+cx:kata-stem:16	ボケてる場合か	바보짓을 하고 있는 경우인가	keep	rewrites
+cx:kata-stem:18	キメ粗いね	살결 엉성하네	fix	rewrites
+cx:kata-stem:18	キメたい	해내고 싶다	keep	rewrites
+cx:kata-noun:10	ベタだ	뻔한 것이다	fix	rewrites
+cx:kata-noun:10	ベタでは駄目だ	뻔한 것에서는 안 된다	keep	rewrites
+cx:kata-noun:12	コクがある	깊은 맛이 있다	fix	rewrites
+cx:kata-noun:12	コクられた	고백받았다	keep	rewrites
+cx:kata-tare:10	つららがたれ	고드름이 늘어져	fix	rewrites
+cx:kata-tare:10	これがたれです	이것이 소스입니다	keep	rewrites
+cx:kata-tare:20	たれ、薬味	소스, 양념	fix	rewrites
+cx:kata-tare:20	頭をたれ、祈る	고개를 숙여, 빈다	keep	rewrites
+cx:kata-tare:30	たれかけて食べる	소스 걸어 먹는다	fix	rewrites
+cx:kata-tare:30	たれてきた	축 늘어져 왔다	keep	rewrites
+cx:kata-masu-me:10	マス目を見て	칸을 봐	fix	rewrites
+cx:kata-masu-me:10	３マス目	3칸째	keep	rewrites
+cx:kata-de:10	サシで飲む	단둘이 마신다	fix	rewrites
+cx:kata-de:10	サシでした	마블링이었습니다	keep	rewrites
+cx:kata-de:12	サシでの話	일대일 이야기	fix	rewrites
+cx:kata-de:12	サシのステーキ	마블링의 스테이크	keep	rewrites
+cx:kata-de:20	ソッコーで帰る	바로 돌아간다	fix	rewrites
+cx:kata-de:20	ソッコーですが	바로입니다만	keep	rewrites
+cx:kata-de:30	ガチンコで挑む	진지하게 도전한다	fix	rewrites
+cx:kata-de:30	ガチンコですが	진짜배기입니다만	keep	rewrites
+cx:kata-de:40	素面で飲む	맨정신으로 마신다	fix	rewrites
+cx:kata-de:40	シラフですか	맨정신입니까	keep	rewrites
+cx:kata-de:42	シラフではできない	맨정신으로는 할 수 없다	fix	rewrites
+cx:kata-de:42	シラフではない	맨정신이 아니다	keep	rewrites
+cx:kata-miso:10	そこがミソです。	거기가 핵심입니다.	fix	rewrites
+cx:kata-miso:10	合わせミソです	된장입니다	keep	rewrites
+cx:unlike-self:10	俺としたことが、うっかり	나답지 않게, 무심코	fix	rewrites
+cx:unlike-self:10	俺としたことがある	나로 했던 적이 있다	keep	rewrites
+cx:kata-noun:16	旬のカブと海鮮で作るサラダ	제철 순무와 해물로 만드는 샐러드	fix	rewrites
+cx:kata-noun:16	カブの葉のほどよい歯応え	순무의 잎의 알맞은 씹는 맛	fix	rewrites
+cx:kata-noun:16	カブに乗って来た	카브를 타고 왔다	keep	rewrites
+cx:kata-noun:16	カブのエンジンがかからない	카브의 엔진이 걸리지 않는다	keep	rewrites
+cx:kata-noun:20	ニラの葉を刻む	부추의 잎을 썬다	fix	rewrites
+cx:sauce-dare:10	ケーキだれが食べた？	케이크 누가 먹었어?	keep	rewrites
+cx:sauce-dare:10	料理 だれがするの	요리 누가 해	keep	rewrites
+cx:sauce-dare:4	肉だれを待つの？	고기 누구를 기다리는 거야?	keep	rewrites
+cx:kata-boke:10	ナニしてくれてんだこのボケ！	뭐해 주는 거야 이 멍청이!	fix	rewrites
+cx:kata-boke:10	ゴミカスボケ。	쓰레기 멍청이.	fix	rewrites
+cx:kata-boke:10	このボケが新鮮だった	이 개그가 신선했다	keep	rewrites
+cx:kata-boke:20	やってられるか、ボケが！	하고 있을 수 있다인가, 멍청이가!	fix	rewrites
+cx:kata-boke:20	ボケが濃い。	개그가 진하다.	keep	rewrites
+cx:kata-boke:30	分かっとんのかボケ！	알고 있는지 멍청아!	fix	rewrites
+cx:kata-boke:30	間違えるボケ	잘못하는 개그	keep	rewrites
+cx:kata-boke-order:10	死ねボケ！	죽어라 멍청아!	fix	rewrites
+cx:kata-boke-order:10	言えるボケ	말할 수 있는 개그	keep	rewrites
+cx:kata-cry:14	ーフン。	-훈.	fix	rewrites
+cx:kata-cry:14	フン、勝手にしろ	흥, 맘대로 해	keep	rewrites
+cx:mimetic-cues:226	外はサクッと、中はふんわり	밖은 바삭하게, 안은 폭신	fix	rewrites
+cx:mimetic-cues:226	中をサクッと見て帰る	안을 가볍게 봐 돌아간다	keep	rewrites
+cx:novel-fixes-2:1128	カッコイイ！	멋지다!	fix	rewrites
+cx:novel-fixes-2:1128	格好いいじゃないですか！	멋지잖아요!	keep	rewrites
+cx:sappari:10	専門知識ばかりで俺にはさっぱりだ。	전문 지식만으로 나에게는 전혀 알 수 없다.	fix	rewrites
+cx:sappari:10	話の流れがさっぱりな分 余計怖い	이야기의 흐름이 전혀 알 수 없는 만큼 더 무섭다	fix	rewrites
+cx:sappari:10	商売はさっぱりだ。	장사는 형편없다.	keep	rewrites
+cx:sappari:20	結構さっぱりなんですね。	상당히 산뜻하네요.	fix	rewrites
+cx:sappari:20	さっぱりな感じのスープ	산뜻한 느낌의 스프	fix	rewrites
+cx:sappari:20	さっぱりなんですよ。	형편없어요.	keep	rewrites
+cx:sappari:30	トマトで後味さっぱり！	토마토로 뒷맛 산뜻!	fix	rewrites
+cx:sappari:30	さっぱり分からない。	전혀 모른다.	keep	rewrites
+sense:カキ	渋いカキ	떫은 감	keep	senses
+sense:カキ	季節のフルーツのカキ	제철 과일의 감	keep	senses
+sense:カキ	こんな でかいカキ	이런 큰 굴	fix	senses
+sense:マス	市場をマスで取る	시장을 매스로 취한다	keep	senses
+sense:マス	マスを埋める	칸을 메운다	fix	senses
+sense:ボケ	味ボケしないので	맛이 흐려지지 않기 때문에	fix	senses
+sense:ボケる	とうとうボケた？	드디어 노망났어?	fix	senses
+sense:ボケる	年寄りはボケる	노인은 노망난다	fix	senses
+sense:ボケる	芸人がボケる	연예인이 바보짓을 한다	keep	senses
+lex:kata-word	たれ耳の犬	처진 귀의 개	fix	lookup
+lex:kata-word	たれこみがありました	제보가 있었습니다	fix	lookup
+lex:kata-word	共に来たれ	함께 오라	fix	lookup
+lex:kata-word	イヌビワっていうやつで	천선과나무라는 녀석으로	fix	lookup
+lex:kata-word	うちの子ゾウがね	우리 새끼 코끼리가	fix	lookup
+lex:kata-word	ヤキモチ焼きの彼女	질투쟁이의 그녀	fix	lookup
+lex:kata-word	みるくのお菓子	밀크의 과자	fix	lookup
+lex:kata-word	鼻チンして寝る	코를 풀어 잔다	fix	lookup
+lex:kata-word	キメポーズ	결정 포즈	fix	lookup
+lex:kata-word	さっきのサバフグっぽい	조금 전의 밀복 같다	fix	lookup
+lex:kata-word	ハチドリの舌は管を２本	벌새의 혀는 관을 2개	fix	lookup
+lex:kata-word	お土産のウツボ…。	선물의 곰치….	fix	lookup
+lex:kata-word	カワセミとカモノハシ。	물총새와 오리너구리.	fix	lookup
+lex:kata-word	トンビに奪われてしまいました。	솔개에게 빼앗겨버렸습니다.	fix	lookup
+lex:kata-word	カモは周囲の環境に驚き	오리는 주위의 환경에 놀라	fix	lookup
+lex:kata-word	日本伝統のカモ猟を体験する	일본 전통의 오리 사냥을 체험한다	fix	lookup
+lex:kata-word	このニラ玉はどこにもないよ。	이 부추 계란볶음은 어디에도 없어.	fix	lookup
+lex:kata-word	モツ以外の具材は一切なし。	곱창 이외의 재료는 일절 없음.	fix	lookup
+lex:kata-word	モツ煮だけだって。	곱창 조림뿐이래.	fix	lookup
+lex:kata-word	キクラゲとパクチーの	목이버섯과 고수의	fix	lookup
+lex:kata-word	あれがエゴマなんですエゴマ！	그것이 들깨입니다 들깨!	fix	lookup
+lex:kata-word	ビワの味が、和の味。	비파 맛이, 화의 맛.	fix	lookup
+lex:kata-word	ギンナン拾いだね。	은행 줍기구나.	fix	lookup
+lex:kata-word	ミズナラなども	물참나무 등도	fix	lookup
+lex:kata-word	森を黄色く染めるダケカンバ。	숲을 노랗게 물들이는 사스래나무.	fix	lookup
+lex:kata-word	イロハモミジ。	단풍나무.	fix	lookup
+lex:kata-word	ホウキで書いた時	빗자루로 썼을 때	fix	lookup
+lex:kata-word	ザラメがあります。	굵은 설탕이 있습니다.	fix	lookup
+lex:kata-word	マツの木といわれてるんですね。	소나무라고 하고 있어요.	fix	lookup
+lex:kata-word	まずは肉ダネづくり。	우선은 고기소 만들기.	fix	lookup
+lex:kata-word	コク旨だ	깊은 맛이다	fix	lookup
+lex:kata-word	よりコク深い味わいに	보다 깊은 맛에	fix	lookup
+lex:kata-word	コクの深い味わいに仕上がります。	깊은 맛으로 완성됩니다.	fix	lookup
+lex:kata-word	深いコクを加えます。	깊은 맛을 더합니다.	fix	lookup
+lex:kata-word	脂が乗った戻りガツオが絶品です。	기름기가 오른 가을 가다랑어가 일품입니다.	fix	lookup
+lex:kata-word	なんてバケモンだ！	이 무슨 괴물이야!	fix	lookup
+lex:kata-word	ニセモンが！	가짜가!	fix	lookup
+lex:kata-word	くどいようだがガイシャは	장황한 것 같지만 피해자는	fix	lookup
+lex:kata-word	旗本のセガレどもか	하타모토의 아들들인가	fix	lookup
+lex:kata-word	ボウヤの言う通りさ。	꼬마가 말하는 대로야.	fix	lookup
+lex:kata-word	ノロマどもォ！	느림보들!	fix	lookup
+lex:kata-word	アホウども！	바보들!	fix	lookup
+lex:kata-word	バカヤロウ。	바보자식.	fix	lookup
+lex:kata-word	ゾンビヤロウ！	좀비 자식!	fix	lookup
+lex:kata-word	素敵なイカダです！	멋진 뗏목입니다!	fix	lookup
+lex:kata-word	スキマ時間にも	자투리 시간에도	fix	lookup
+lex:kata-word	イケスの中	수조 안	fix	lookup
+lex:kata-word	きょうのギモンはこちら。	오늘의 의문은 이쪽.	fix	lookup
+lex:kata-word	ふくざつなダンドリ？	복잡한 준비?	fix	lookup
+lex:kata-word	どこがハッタリなんだ？	어디가 허세야?	fix	lookup
+lex:kata-word	ドロボー！	도둑!	fix	lookup
+lex:kata-word	テカリが命。	번들거림이 생명.	fix	lookup
+lex:kata-word	運転の技術はピカイチ。	운전의 기술은 최고.	fix	lookup
+lex:kata-word	白いバツ印がありました。	흰 가위표가 있었습니다.	fix	lookup
+lex:kata-word	タメ語はやめてください	반말은 그만해 주세요	fix	lookup
+lex:kata-word	チャラ男ですよ。	껄렁한 남자예요.	fix	lookup
+lex:kata-word	あみだくじみたいになってるけど	사다리 타기같이 되어 있지만	fix	lookup
+lex:kata-word	ヤミ金の取り立て屋か…。	불법 사채 징수가게인가….	fix	lookup
+lex:kata-word	ヤミ討ちに突っ走った。	기습에 폭주했다.	fix	lookup
+lex:kata-word	ハレの日のごちそう。	경사스러운 날의 맛좋은 음식.	fix	lookup
+lex:kata-word	今回のイチオシポイントは？	이번 강추 포인트는?	fix	lookup
+lex:kata-word	特製のつけダレに	특제의 양념장에	fix	lookup
+lex:kata-word	負けない漬けだれ	지지 않는 재움 양념	fix	lookup
+lex:kata-word	甘辛だれを加えて	매콤달콤한 소스를 더해	fix	lookup
+lex:kata-word	バカモン！	바보 녀석!	fix	lookup
+lex:kata-word	馬鹿もんが！	바보 녀석이!	fix	lookup
+lex:kata-word	バッカモーン！	바보 녀석!	fix	lookup
+lex:kata-word	頭のコブの借りを返すぜ。	머리의 혹의 빚을 갚는다.	fix	lookup
+lex:kata-word	力コブを作る。	알통을 만든다.	fix	lookup
+lex:kata-word	このしみったれ！	이 구두쇠!	fix	lookup
+lex:kata-word	カニみそおいしい。	게 내장 맛있다.	fix	lookup
+lex:kata-word	持ちつもたれつだろ？	상부상조지?	fix	lookup
+lex:kata-word	ハデに騒ごうぜ。	화려하게 떠들자구.	fix	lookup
+lex:kata-word	もうヤボなことは言わないよ。	이제 촌스러운 것은 말하지 않아.	fix	lookup
+lex:kata-word	やぼ用。	볼일.	fix	lookup
+lex:kata-word	カツカツじゃないです。	빠듯하지 않습니다.	fix	lookup
+lex:kata-word	コテコテの大阪人。	아주 진한 오사카인.	fix	lookup
+lex:kata-word	これ、レンジでチンするだけで	이것, 레인지로 데우는 것만으로	fix	lookup
+lex:kata-word	米…カチカチなんだけど。	미…딱딱한데.	fix	lookup
+lex:kata-word	カチカチのクッキーしかできなかった	딱딱한 쿠키밖에 할 수 없었다	fix	lookup
+lex:kata-word	カチコチになる前に	딱딱해지기 전에	fix	lookup
+lex:kata-word	ホンットにごめん！	정말로 미안!	fix	lookup
+lex:kata-word	カンパーイ。	건배.	fix	lookup
+lex:kata-word	そんなときに空っぽの腹に	그럴 때 텅 빈 배에	fix	lookup
+lex:kata-word	最初はグーでいいですか。	처음은 주먹이면 됩니까.	fix	lookup
+lex:kata-word	にわかには信じがたいな。	선뜻 믿기 어렵네.	fix	lookup
+lex:kata-word	いい決めぜりふ！	좋은 결정적 대사!	fix	lookup
+lex:kata-word	にらめっこしようよ。	눈싸움 하자.	fix	lookup
+lex:kata-word	タレコミ電話があった。	제보 전화가 있었다.	fix	lookup
+lex:kata-word	そのへたれた根性叩き直してあげますよ！	그 나약한 근성 뜯어고쳐 드릴게요!	fix	lookup
+lex:kata-word	その場にへたれ込む。	그 자리에 주저앉는다.	fix	lookup
+lex:kata-word	コケコケ〜！	꼬꼬댁~!	fix	lookup
+lex:kata-word	コケッ！	꼬꼬!	fix	lookup
+lex:kata-word	心をわしづかみにした	마음을 사로잡았다	fix	lookup
+lex:kata-word	衣もキメの細かいパン粉を使用することで	튀김옷도 결이 고운 빵가루를 사용함으로써	fix	lookup
+lex:kata-word	告るのって結構	고백하는 것은 상당히	fix	lookup
+lex:kata-word	カモン、来いよ	컴온, 와라	fix	lookup
+lex:kata-word	いうなれば物証が存在するんです。	말하자면 물증이 존재합니다.	fix	lookup
+lex:kata-word	自信の唐揚げでガチンコ勝負	자신감의 닭튀김으로 진검승부	fix	lookup
+lex:kata-word	ガチンコバトル	정면 대결	fix	lookup
+lex:kata-word	すっこんでろボケェ！	물러나라 멍청아!	fix	lookup
+lex:kata-word	キモノを見ていた	기모노를 보고 있었다	fix	lookup
+lex:kata-word	バンザイをして寝る	만세를 해 잔다	fix	lookup
+lex:kata-word	タイ語では	태국어에서는	fix	lookup
+lex:kata-word	ミーハーなんだな。	유행 추종자구나.	fix	lookup
+lex:kata-word	ハクション！	에취!	fix	lookup
+lex:kata-word	もぬけの殻か。	텅 빈 상태인가.	fix	lookup
+lex:kata-word	賞レースを総なめにした。	상레이스를 휩쓸었다.	fix	lookup
+lex:kata-word	コアラやカンガルー	코알라나 캥거루	fix	lookup
+lex:kata-word	今日はのろけを聞かされる日だった？	오늘은 애정 자랑을 듣는 날이었어?	fix	lookup
+lex:kata-word	熱いから火傷しないようにね。	뜨거우니까 화상을 입지 않도록.	fix	lookup
+lex:kata-word	ヤキモチ焼くなよ	질투하지 마	fix	lookup
+lex:kata-word	やきもちやいて	질투해	fix	lookup
+lex:kata-word	今日はかっこいいところ見せたい	오늘은 근사한 모습 보여 주고 싶다	fix	lookup
+lex:kata-word	アンタに心から服従する。	너에게 진심으로 복종한다.	fix	lookup
+lex:kata-word	オマエに用があるんじゃない。	너에게 용무가 있는 거 아니야.	fix	lookup
+cx:kata-stem:12	コケ好き	이끼 좋아	fix	rewrites
+lex:kata-word	一番最初にコケて	제일 처음에 넘어져	fix	lookup
+lex:kata-word	やっぱハゲてる人って	역시 머리가 벗어져 있는 사람은	fix	lookup
+lex:kata-word	こっちスベっていって。	이쪽 미끄러져 가.	fix	lookup
+lex:kata-word	そこら辺でこけちゃって。	그 근처로 넘어져서.	fix	lookup
+cx:kata-de:20	ソッコーで行ってくるっ！	바로 다녀올게!	fix	rewrites
+cx:kata-de:40	友情はシラフでいけるのよ。	우정은 맨정신으로 갈 수 있어.	fix	rewrites
+cx:kata-de:42	シラフでは	맨정신으로는	fix	rewrites
+cx:kata-noun:10	ベタに…。	뻔하게….	fix	rewrites
+cx:kata-noun:12	やっぱりコクがある	역시 깊은 맛이 있다	fix	rewrites
+cx:kata-noun:16	＜カブの葉のほどよい歯応え＞	<순무의 잎의 알맞은 씹는 맛>	fix	rewrites
+cx:kata-masu-me:10	マス目の内容が今風に。	칸의 내용이 유행으로.	fix	rewrites
+cx:kata-masu-me:10	これで５マス目ゲット！	이것으로 5칸째획득!	fix	rewrites
+lex:kata-word	犬のフンを踏みました。	개의 똥을 밟았습니다.	fix	lookup
+cx:kata-tare:20	たれ、おいしいですね。	소스, 맛있네요.	fix	rewrites
+lex:kata-word	たれがあるんじゃない。	소스가 있는 거 아니야.	fix	lookup
+cx:sauce-dare:10	極上だれで食べる	극상 소스로 먹는다	fix	rewrites
+sense:ボケ	夏休みボケしてんだな	여름 방학 후유증 하고 있구나	fix	senses
+sense:ボケる	ボケるじゃないですか。	바보짓을 하잖아요.	fix	senses
+sense:マクラ	マクラに取り入れて	도입부에 받아들여	fix	senses
+sense:カマ	カマの塩焼きです。	가마살의 소금구이입니다.	fix	senses
+sense:カキ	カキの木に登る	감나무에 오른다	fix	senses
+sense:カキ	カキは冬に食べる	굴은 겨울에 먹는다	fix	senses
+sense:モツ	牛モツを煮込む	소곱창을 삶는다	fix	senses
+sense:サヤ	刀をサヤに納める	칼을 칼집에 납부한다	fix	senses
+sense:サヤ	枝豆のサヤ	완두콩의 꼬투리	fix	senses
+lex:kata-word	深い愛情	깊은 애정	keep	lookup
+lex:kata-word	座ってるときもマスク	앉아 있을 때도 마스크	keep	lookup
+lex:kata-word	カブトムシ	장수풍뎅이	keep	lookup
+lex:kata-word	このハゲ！	이 대머리!	keep	lookup
+lex:kata-word	肌のキメ	피부의 살결	keep	lookup
+lex:kata-word	コケが生える	이끼가 난다	keep	lookup
+lex:kata-word	カキフライ	굴튀김	keep	lookup
+lex:kata-word	草をカマで刈る	풀을 낫으로 벤다	keep	lookup
+lex:kata-word	サッパリ分からん	전혀 모르겠어	keep	lookup
+lex:kata-word	赤ミソ	붉은 된장	fix	lookup
+lex:kata-word	ミソラーメン	미소라멘	keep	lookup
+lex:kata-word	ボケ老人	치매 노인	keep	lookup
+lex:kata-word	ヤミ市場	암시장	keep	lookup
+lex:kata-word	カモフラージュ	위장	keep	lookup
+lex:kata-word	ホウキ星	혜성	fix	lookup
+lex:kata-word	カマをかける	떠본다	keep	lookup
+lex:kata-word	フンと鼻を鳴らす	흥 콧방귀를 뀐다	keep	lookup
+lex:kata-word	フンッ！	흥!	keep	lookup
+lex:kata-word	カモさん、こんにちは	카모 씨, 안녕하세요	keep	lookup
+cx:kata-noun:20	カブさんが来た	카브 씨가 왔다	keep	rewrites
+lex:kata-word	サシミを食べる	사시미를 먹는다	keep	lookup
+cx:sauce-dare:10	犯人だれ	범인 누구	keep	rewrites
+cx:sauce-dare:10	次だれ	다음 누구	keep	rewrites
+cx:sauce-dare:10	これだれの？	이것 누구의?	keep	rewrites
+cx:katakana-fragment:30	クリスマス	크리스마스	keep	rewrites
+cx:katakana-fragment:34	ダイゾウさん	다이조우 씨	keep	rewrites
+cx:unlike-self:10	彼としたことが問題だ	그와 했던 것이 문제다	keep	rewrites
+sense:カキ	カキの貝殻	굴의 조가비	fix	senses
+sense:カマ	鎌とカマ	낫과 낫	keep	senses
+sense:マクラ	マクラを抱いて寝る	베개를 안아 잔다	fix	senses
+sense:サヤ	サヤちゃん	사야짱	keep	senses
+sense:モツ	モツ鍋	모츠나베	keep	senses
+sense:マス	マスを釣る	송어를 낚시한다	fix	senses
+sense:ヤミ	ヤミに葬る	어둠에 매장한다	fix	senses
+sense:ボケる	ボケた老人	노망난 노인	fix	senses
+sense:すべる	ギャグがすべる	개그가 썰렁해진다	fix	senses
+sense:たれる	文句をたれる	불평을 늘어놓는다	fix	senses
+lex:kata-word	ミソラーメンを食べる	미소라멘을 먹는다	keep	lookup
+lex:kata-word	警察にタレ込んだ	경찰에 밀고했다	fix	lookup
+lex:kata-word	アンタんちに泊めて	너희 집에 묵게 해	fix	lookup
+lex:kata-word	カモにされてさんざんだ	봉이 되어 형편없다	fix	lookup
+lex:kata-word	いいカモに見えるかしら？	봉으로 보일까?	fix	lookup
+lex:kata-word	いいカモメだ	좋은 갈매기다	keep	lookup
+lex:kata-word	ホウキ星が見える	혜성이 보인다	fix	lookup
+cx:kata-stem:12	「コケ好きね！」	「이끼 좋아하네!」	fix	rewrites
+lex:kata-word	コクられてさ	고백받아	fix	lookup
+lex:kata-word	天気がグズつく	날씨가 꾸물거린다	keep	lookup
+lex:kata-word	合わせミソ	된장	fix	lookup
+lex:kata-word	ミソカツ	미소카츠	keep	lookup
+cx:katakana-fragment:34	ゾウさんだよ	코끼리 씨야	fix	rewrites
+cx:katakana-fragment:34	ゾウくんは大きいね	코끼리 군은 크네	fix	rewrites

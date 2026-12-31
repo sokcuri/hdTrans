@@ -59,3 +59,25 @@ normalize:prohibition-janai	わがままを言って、義姉を困らせるん�
 normalize:prohibition-janai	だから待てって！そう急ぐんじゃねぇよ。	has:서두르지 마.	keep	normalize
 normalize:prohibition-janai	へ、変なところ触るんじゃないっ！	has:만지지 마!	keep	normalize
 normalize:prohibition-janai	『ふかしこくんじゃねーよ!!	has:지 마!!	keep	normalize
+normalize:prohibition-janai	見せつけてんじゃねえぞ こら！	과시하지 마 이봐!	fix	normalize
+normalize:prohibition-janai	見てんじゃねえぞこの野郎！	보지 마 이 놈!	fix	normalize
+normalize:prohibition-janai	《斬るんじゃない 突き刺せ》	《베지 마 찔러라》	fix	normalize
+normalize:prohibition-janai	そこから動くんじゃねえ 探偵ども！	거기에서 움직이지 마 탐정들!	fix	normalize
+normalize:prohibition-janai	いや そういうんじゃない。	아니 그런 것이 아니다.	fix	normalize
+normalize:prohibition-janai	そういうんじゃない マジで。	그런 것이 아니다 진짜로.	keep	normalize
+normalize:prohibition-janai	詰まってるんじゃない ちょっと。	차 있는 것이 아닌 잠깐.	keep	normalize
+normalize:prohibition-janai	もう来るんじゃない かな	이제 오지 않을까	keep	normalize
+normalize:prohibition-janai	お前が泣くんじゃねえ 男だろ	네가 울지 마 남자지	fix	normalize
+normalize:prohibition-janai	見逃すんじゃねえぞ 絶対だ	놓치지 마 절대다	fix	normalize
+normalize:prohibition-janai	もう飲めるんじゃない。	이제 마실 수 있는 거 아니야.	fix	normalize
+normalize:prohibition-janai	住めるんじゃない これね？	살 수 있지 않는다 이것이네?	keep	normalize
+normalize:prohibition-janai	待たせるんじゃない！	기다리게 하지 마!	keep	normalize
+normalize:prohibition-janai	騙されるんじゃない。	속지 마.	keep	normalize
+normalize:prohibition-janai	車を止めるんじゃない。	차를 세우지 마.	keep	normalize
+normalize:prohibition-janai	ここに入れるんじゃない！	여기에 넣지 마!	keep	normalize
+normalize:prohibition-janai	見下すんじゃねえぞ！	업신여기지 마!	fix	normalize
+normalize:prohibition-janai	大の男が 甘ったれた声出すんじゃないよ。	몸이 큰 남자가 응석부린 소리를 내지 마.	fix	normalize
+normalize:prohibition-janai	口出すんじゃねえ 黙れ	참견하지 마 입을 다물어라	fix	normalize
+normalize:prohibition-janai	退治すんじゃねえぞ！	퇴치하지 마!	keep	normalize
+normalize:prohibition-janai	邪魔すんじゃねえぞ コラ！	방해하지 마 이놈!	fix	normalize
+normalize:prohibition-janai	自殺すんじゃねえぞ お前	자살하지 마 너	fix	normalize

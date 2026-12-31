@@ -91,3 +91,5 @@ normalize:ichidan-ton	「出とんか」	has:나오고 있	fix	normalize
 normalize:ichidan-ton	見鏡耕治とんの。	has:미카가미 코지	keep	normalize
 normalize:ichidan-ton	未来とんの。	lacks:오고	keep	normalize
 normalize:ichidan-n-noun	ゆかりんこと、よろしく。	lacks:않는	keep	normalize
+normalize:ichidan-ton	《ナメとんのか》	《얕보고 있는 거야》	fix	normalize
+normalize:ichidan-ton	どこにキレとんねん！	어디에 이성을 잃고 있어!	fix	normalize
