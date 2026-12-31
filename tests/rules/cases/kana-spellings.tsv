@@ -1,4 +1,4 @@
-# 규칙: LEX-8700, LEX-8701, LEX-5076
+# 규칙: LEX-8700, LEX-8701, LEX-8703, LEX-5076
 rule	input	expected	kind	layer
 lookup:kana-spelling	指がかじかんで動かない	손가락이 얼어 움직이지 않는다	fix	lookup
 lookup:kana-spelling	大根のきんぴらを作る	무의 긴피라를 만든다	fix	lookup
@@ -69,6 +69,8 @@ lookup:kana-spelling-sensed	スパイをあぶり出す	스파이를 색출한�
 lookup:kana-spelling-sensed	厳しい現実をあぶり出した	어려운 현실을 드러냈다	fix	lookup
 lookup:kana-spelling-sensed	どういうような人ですか	어떤 사람입니까	fix	lookup
 lookup:kana-spelling-sensed	どういうように見えますか	어떻게 보입니까	fix	lookup
+lookup:tsukuru	祖父が造った家	조부가 만든 집	fix	lookup
+lookup:tsukuru	この橋は誰が造ったのか	이 다리는 누가 만든 건가	fix	lookup
 lookup:kana-spelling	悪寒が走る	오한이 퍼진다	keep	lookup
 lookup:kana-spelling	おかんじになります	느끼십니다	keep	lookup
 lookup:kana-spelling	知っておかんとな	알아 두어야지	keep	lookup
@@ -105,3 +107,7 @@ lookup:kana-spelling-sensed	なかなかよくできた	좀처럼 잘 되었다	
 lookup:kana-spelling-sensed	あぶり出しで遊ぶ	은현지로 논다	keep	lookup
 lookup:kana-spelling-sensed	丸暗記した	통째로 암기했다	keep	lookup
 lookup:kana-spelling-sensed	もうこんなくだらない話	이제 이런 시시한 이야기	keep	lookup
+lookup:tsukuru	兵士を造る	병사를 양성한다	keep	lookup
+lookup:tsukuru	人材を造る	인재를 양성한다	keep	lookup
+lookup:tsukuru	酒を造る	술을 빚는다	keep	lookup
+lookup:tsukuru	祇園造です	기온조입니다	keep	lookup
