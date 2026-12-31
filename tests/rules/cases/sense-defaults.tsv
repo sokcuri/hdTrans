@@ -951,3 +951,20 @@ dict:LEX-8604	荷物をふねにのせた。	짐을 배에 올렸다.	keep	looku
 dict:LEX-8604	野菜は荷馬車にのせられ、運ばれた。	야채는 짐마차에 올려져, 옮겨졌다.	keep	lookup
 dict:LEX-8604	これをのせていきます。	이것을 올려 갑니다.	keep	lookup
 dict:LEX-8604	あたまのうえに のせてみて！	lacks:태워	keep	lookup
+cx:noun-tsuke-nai:10	さん付けへんわ。	‘씨’ 호칭 하지 않아.	fix	rewrites
+cx:noun-tsuke-nai:10	君付けへんの？	‘군’ 호칭 하지 않는 거야?	fix	rewrites
+cx:noun-tsuke-nai:10	さん付けへんかった。	‘씨’ 호칭 하지 않았다.	fix	rewrites
+cx:noun-tsuke-nai:10	さん付けへん人もいる。	‘씨’ 호칭 하지 않는 사람도 있다.	fix	rewrites
+cx:noun-tsuke-nai:5	名前にさん付けへん。	이름에 ‘씨’ 호칭 하지 않는다.	fix	rewrites
+cx:noun-tsuke-nai:10	さん付けはない。	has:없다	keep	rewrites
+cx:noun-tsuke-nai:10	さん付けなんてない。	lacks:하지 않	keep	rewrites
+cx:noun-tsuke-nai:5	さん付けがない。	has:없다	keep	rewrites
+cx:noun-tsuke-nai:10	時間ないわ。	has:없어	keep	rewrites
+cx:noun-tsuke-nai:5	部屋を片付けられない。	방을 정리할 수 없다.	keep	rewrites
+cx:noun-tsuke-nai:10	目を付けられないが、	주목할 수 없지만,	keep	rewrites
+cx:noun-tsuke-nai:10	おもちゃを片付けられないのは	장난감을 정리할 수 없는 것은	keep	rewrites
+cx:noun-tsuke-nai:5	身に付けられない。	has:수 없다	keep	rewrites
+cx:noun-tsuke-nai:10	片付けられなかった。	정리할 수 없었다.	keep	rewrites
+cx:noun-tsuke-nai:5	受け付けられない。	받아들일 수 없다.	keep	rewrites
+cx:noun-tsuke-nai:5	日付けない。	날짜 없다.	keep	rewrites
+cx:noun-tsuke-nai:5	気を付けようがない。	조심할 방법이 없다.	keep	rewrites

@@ -4798,6 +4798,9 @@ cx:noun-dashi:15	LEX-8907	&&2 S-1== "お" ||10 S+1== "を" S+1== "が" S+1== "�
 cx:noun-dashi:17	LEX-8907	&&2 ||2 S-1== "あご" S-1== "アゴ" ||10 S+1== "を" S+1== "が" S+1== "の" S+1== "の味が" S+1== "に" S+1== "は" S+1== "だけ" S+1== "や" ||2 S+1== "で" S+1== "も" &&2 S+1== "と" P+2== "1"	set-target " 국물" set-target@-1 "날치"	あごだしの味 날치 국물의 맛
 cx:noun-dashi:20	LEX-8907	&&4 ||7 S-1== @noun.stock-kind S-1== "R昆布" S-1== "R節" S-1== "R風" A-1== "VFd" A-1== "QAC" A-1== "QAA" S-1!= "水" &&5 S-1!= "R茶" S-1!= "R酒" S-1!= "R弁当" S-1!= "餌" S-1!= "エサ" ||9 S+1== "を" S+1== "が" S+1== "の" S+1== "の味が" S+1== "に" S+1== "は" S+1== "だけ" S+1== "や" &&2 S+1== "と" P+2== "1"	set-target " 국물"	昆布だしを使う 다시마 국물을 쓴다
 cx:noun-dashi:30	LEX-8907	&&2 S-1== @noun.stock-kind ||2 S+1== "で" S+1== "も"	set-target " 국물"	和風だしで煮る 일본식 국물로 익힌다
+//= noun-tsuke-nai	after OfferPromise 20118	guard &&4 S+0== "な" S-1== "R付け" D-1== "R 호칭" F+0== "touches-prev"	The ない right after さん付け, 君付け and the like, with no particle, denies the verb 付ける in the noun (さん付けへん, さん付けない), 하지 않다, not 없다; after a noun that names a thing (日付けない) and after a verb (片付けられない) it stays.
+cx:noun-tsuke-nai:5	LEX-8600	&&2 D+0== "$FA@" Y+0== "1다"	set-target "하지 $DH@" set-ending "4다"	さん付けへん。 ‘씨’ 호칭 하지 않는다.
+cx:noun-tsuke-nai:10	LEX-8600	D+0== "$FA@"	set-target "하지 $DH@"	さん付けへんわ ‘씨’ 호칭 하지 않아
 //= noun-ake	after OfferPromise 20120	guard &&4 S+0== "明け" S+1== "に" P-1== "1" P+0== "4"	The 明け after a noun and before に is the time right after it, 직후에, before a verb of going or coming too, where the stem 明け would be the purpose of going (夏休み明けに行く 여름 방학 직후에 간다) (spec LEX-8906).
 cx:noun-ake:10	LEX-8906	S-1== @noun.recovered-from	set-target "" set-ending "" set-target@+1 " 회복 직후에"	病気明けに来た 병 회복 직후에 왔다
 cx:noun-ake:20	LEX-8906	S-1!= "一夜"	set-target "" set-ending "" set-target@+1 " 직후에"	夜勤明けに来た 야근 직후에 왔다
