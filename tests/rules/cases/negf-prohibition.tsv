@@ -63,7 +63,9 @@ normalize:prohibition-janai	見せつけてんじゃねえぞ こら！	과시�
 normalize:prohibition-janai	見てんじゃねえぞこの野郎！	보지 마 이 놈!	fix	normalize
 normalize:prohibition-janai	《斬るんじゃない 突き刺せ》	《베지 마 찔러라》	fix	normalize
 normalize:prohibition-janai	そこから動くんじゃねえ 探偵ども！	거기에서 움직이지 마 탐정들!	fix	normalize
+normalize:prohibition-janai	お前が泣くんじゃねえ 男だろ	네가 울지 마 남자지	fix	normalize
 normalize:prohibition-janai	いや そういうんじゃない。	아니 그런 것이 아니다.	fix	normalize
 normalize:prohibition-janai	そういうんじゃない マジで。	그런 것이 아니다 진짜로.	keep	normalize
 normalize:prohibition-janai	詰まってるんじゃない ちょっと。	차 있는 것이 아닌 잠깐.	keep	normalize
 normalize:prohibition-janai	もう来るんじゃない かな	이제 오지 않을까	keep	normalize
+normalize:prohibition-janai	見逃すんじゃねえぞ 絶対だ	놓치지 않아 절대다	keep	normalize

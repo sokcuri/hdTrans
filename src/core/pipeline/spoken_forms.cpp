@@ -2897,8 +2897,12 @@ std::string SpokenForms(std::string_view in, bool exclamationNa, bool dialectFor
             }
             if (!m.group[3].empty()) return Cat({m.group[1], "な", m.group[3], m.group[2]});
             if (paused) {
-                // てるな alone is a remark (見てるな 보고 있네).
-                std::string out = Cat({m.group[1], m.group[5].empty() && !teru ? "な、" : "なよ、"});
+                // A verb of the dictionary in す is no する said short (見逃すんじゃねえぞ 絶対だ).
+                if (At(source, m.end).cp == U' ' && m.group[1] == "する" && DictionaryVerbEnds(source.substr(0, m.begin), "す", runs)) {
+                    return std::string(m.group[0]);
+                }
+                // With よ, as な alone is a remark after a subject (お前が泣くな、 우는구나) and after て (見てるな 보고 있네).
+                std::string out = Cat({m.group[1], "なよ、"});
                 text::AppendRune(out, output::kSilentComma);
                 return out;
             }
