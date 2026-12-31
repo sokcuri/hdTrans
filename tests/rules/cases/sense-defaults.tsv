@@ -594,7 +594,7 @@ pack:sense-defaults:tane:1	悩みの種だ。	has:고민거리	keep	packs
 pack:sense-defaults:tane:2	３種を食べ比べ	has:3종	fix	packs
 pack:sense-defaults:tane:2	種を食べた。	has:씨앗	keep	packs
 pack:sense-defaults:kaku:1	次の角を右に曲がる。	has:모퉁이	keep	packs
-pack:sense-defaults:tokuto:1	僕だけが続投だ！	rule:pack:sense-defaults:tokuto:1=유임	fix	packs
+pack:sense-defaults:tokuto:1	僕だけが続投だ！	has:유임	fix	packs
 pack:sense-defaults:tokuto:1	まだ続投だ！	has:계속 투구	keep	packs
 pack:sense-defaults:tokuto:2	続投だ！	rule:pack:sense-defaults:tokuto:2=계속 투구	fix	packs
 pack:sense-defaults:tokuto:2	首相は続投だ。	has:유임	keep	packs
@@ -928,3 +928,13 @@ cx:sense-line:16	そんなうまいこと行くか。	has:잘 될까	keep	rewrit
 pack:sense-defaults:noseru:4	リズムに のせて いっていくゲームだよ。	rule:pack:sense-defaults:noseru:4=싣다	fix	packs
 pack:sense-defaults:noseru:4	曲に のせて歌う。	rule:pack:sense-defaults:noseru:4=싣다	fix	packs
 pack:sense-defaults:noseru:4	お皿に のせて食べる。	has:접시에 올려	keep	packs
+dict:LEX-8600	続投を志願し、678日ぶりの白星を手にしました。	계속 투구를 지원해, 678일 만의 승리를 손에 넣었습니다.	fix	senses
+dict:LEX-8600	勝利投手の権利、監督に続投直訴しましたよね。	has:계속 투구	fix	senses
+dict:LEX-8600	投手は八回も続投だ。	has:계속 투구다	fix	senses
+dict:LEX-8600	先発は続投だ。	선발은 계속 투구다.	fix	senses
+dict:LEX-8600	降板せずに続投した。	강판하지 않고 계속 투구했다.	fix	senses
+dict:LEX-8600	マウンドの彼は続投だ。	has:계속 투구다	fix	senses
+dict:LEX-8600	監督は続投を選んだ。	감독은 유임을 선택했다.	keep	lookup
+dict:LEX-8600	会長の続投だ。	회장의 유임이다.	keep	lookup
+dict:LEX-8600	続投か、それとも辞任か。	유임인가, 아니면 사임인가.	keep	lookup
+dict:LEX-8600	関大臣を続投させる方針です。	has:유임시킬 방침	keep	lookup
