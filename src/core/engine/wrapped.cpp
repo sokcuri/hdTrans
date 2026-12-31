@@ -214,7 +214,13 @@ std::string_view LongestStart(dict::ClassId set, std::string_view s) {
 
 // Whether s, what follows the と that starts a line, is a verb in a form that is read with the
 // clause before it: a member of wrap.quote-verb that no longer member of wrap.quote-verb-apart covers.
-bool QuoteVerb(std::string_view s) {
+// となると takes only a noun or a bare predicate (冬 / となると); after any other end it opens a sentence,
+// 그렇게 되면 (無理ですね / となると).
+bool QuoteVerb(const WrapEdges& edges, std::string_view s) {
+    if (s.starts_with("なると") && edges.last &&
+        !(edges.last->detail == output::DetailClass::None ? edges.last->code.starts_with('1') : BareEnd(*edges.last))) {
+        return false;
+    }
     return LongestStart(HDTRANS_CLASS("wrap.quote-verb"), s).size() > LongestStart(HDTRANS_CLASS("wrap.quote-verb-apart"), s).size();
 }
 
@@ -237,7 +243,7 @@ bool QuoteStart(std::string_view line, const WrapEdges& edges, std::string_view 
                           LongestStart(HDTRANS_CLASS("wrap.quote-verb-apart"), rest).size();
     const bool verb = n.detail == output::DetailClass::Yougo && text::RuneCount(word) >= 2 &&
                       (word.size() < q.size() ? q.starts_with(word)
-                                              : word.starts_with(q) && q != "って" && (q != "と" || QuoteVerb(rest) || wish));
+                                              : word.starts_with(q) && q != "って" && (q != "と" || QuoteVerb(edges, rest) || wish));
     if (!particle && !verb) return false;
     const char32_t after = FirstRune(rest);
     if (In(after, kCommas) || In(after, U"…‥。｡！？!?")) return false;
@@ -402,6 +408,9 @@ void AddWrapEdges(const std::vector<output::ResolvedItem>& items, WrapEdges& edg
             edges.wordRead = true;
         }
         if (edges.last && edges.last->detail != output::DetailClass::None) edges.predicate = true;
+        edges.attributive = edges.last && tail.size() > 1 &&
+                            (edges.last->detail == output::DetailClass::None ? edges.last->code.starts_with('0')
+                                                                             : edges.last->detail == output::DetailClass::Dakeiyo && edges.last->ending == "な");
         edges.last = WordOf(it);
         edges.looseEnd = unread;
         edges.lastLength = it.length;
@@ -414,6 +423,7 @@ void AddWrapEdges(const std::vector<output::ResolvedItem>& items, WrapEdges& edg
         if (Unread(**it)) continue;
         const int start = tailEnd - (*it)->offset;
         const std::string& code = (*it)->entry.code.empty() ? (*it)->first.code : (*it)->entry.code;
+        if (code.starts_with("13")) continue;  // a name may hide the start of a word (今入って / いる read as 今入)
         edges.tail.push_back({.start = start,
                               .keyEnd = start - KeyLetters(**it),
                               .conjugates = (*it)->detailClass != output::DetailClass::None,
@@ -433,12 +443,32 @@ bool CutsMember(std::span<const std::string_view> members, std::string_view line
     return false;
 }
 
+// Whether line shouts a だ and next starts with a verb, an adverb or an adnominal of its own (だめだっ / たすけて, あれだっ /
+// ただの箱だ), not with た before a noun that a past takes (指定制だっ / たわけです).
+bool ShoutsBeforeWord(std::string_view line, std::string_view next, const WrapEdges& nextEdges) {
+    if (!line.ends_with("だっ") || !nextEdges.first || !nextEdges.unreadStart.empty() || text::RuneCount(nextEdges.first->surface) < 2) return false;
+    const bool word = nextEdges.first->detail != output::DetailClass::None || nextEdges.first->code.starts_with('3') || nextEdges.first->code.starts_with('0');
+    return word && dict::StartsWithMember(HDTRANS_CLASS("wrap.bound-start"), next.substr(text::DecodeRune(next).size)) == 0;
+}
+
+// Whether line ends in a piece that ends no line and goes on in next, so that the break cuts a word whatever the two lines
+// read alone: っ before た, て or と (ちょっ / と, 大会だっ / たな), the い of いう (そうい / う), and a も after a comma or after
+// a word that needs a noun (広がっていて、も / う, 必要なも / の).
+bool EndsInPiece(std::string_view line, const WrapEdges& edges, std::string_view next, const WrapEdges& nextEdges) {
+    if (!edges.last || Interjection(*edges.last)) return false;
+    if (LastRune(line) == U'っ') return In(FirstRune(next), U"たてと") && !ShoutsBeforeWord(line, next, nextEdges);
+    if (edges.last->surface == "い" && edges.last->ending.empty()) return next.starts_with("う") && !line.ends_with("はい");
+    return edges.last->surface == "も" && line.ends_with("も") &&
+           (edges.attributive || In(LastRune(line.substr(0, line.size() - std::string_view("も").size())), kCommas));
+}
+
 }  // namespace
 
 tokenizer::LineBreak WordsAt(std::string_view line, const WrapEdges& edges, std::string_view next, const WrapEdges& nextEdges) {
     tokenizer::LineBreak at;
     // The next line read alone hides the word that the break cuts (段階からも / うそんな: もう).
     if (CutsMember(dict::ClassMembers(HDTRANS_CLASS("wrap.cut-hidden")), Trim(line), Trim(next))) return at;
+    if (EndsInPiece(Trim(line), edges, Trim(next), nextEdges)) return at;
     if (text::IsLetter(LastRune(Trim(line)))) at.before = edges.tail;
     next = Trim(next);
     if (dict::StartsWithMember(HDTRANS_CLASS("wrap.ending-start"), next) > 0) return {};
@@ -460,7 +490,7 @@ tokenizer::LineBreak WordsAt(std::string_view line, const WrapEdges& edges, std:
         // The particle of a quotation that closes the line before (離れない / といいます, 柔らかい / という数値) may
         // belong to its ending.
         if (next.starts_with("という") || next.starts_with("って") ||
-            (next.starts_with("と") && QuoteVerb(next.substr(std::string_view("と").size()))) || QuoteStart(line, edges, next, *nextEdges.first)) {
+            (next.starts_with("と") && QuoteVerb(edges, next.substr(std::string_view("と").size()))) || QuoteStart(line, edges, next, *nextEdges.first)) {
             head.start = std::min(head.keyEnd, static_cast<int>(std::string_view(next.starts_with("と") ? "と" : "って").size()));
             head.text.remove_prefix(std::min(head.text.size(), static_cast<std::size_t>(head.start)));
         } else if (bound > 0) {
@@ -653,6 +683,29 @@ bool LongVowel(std::string_view line, std::string_view next) {
 
 bool AdjectiveTail(std::string_view next) { return In(FirstRune(next), U"いかくけさ"); }
 
+// Whether line ends in the stem of an adjective in し before the い that next starts with (正し / いんです, すばらし / い
+// きれいな): not before an adverb (いつも, いろいろ), nor after を, where it is a verb (誤りを正し / いえに), nor where the
+// stem is a noun as well (おかし / いただきます).
+bool AdjectiveStem(const dict::Snapshot& snap, std::string_view line, std::string_view next, const WrapEdges& nextEdges) {
+    if (!line.ends_with("し") || !next.starts_with("い") || (nextEdges.first && nextEdges.first->code.starts_with('3'))) return false;
+    std::size_t from = line.size();
+    for (int n = 0; n < 6 && from > 0; n++) {
+        from--;
+        while (from > 0 && (static_cast<unsigned char>(line[from]) & 0xC0) == 0x80) from--;
+        const std::string_view stem = line.substr(from);
+        if (!text::IsLetter(FirstRune(stem))) return false;
+        if (n == 0) continue;
+        bool adjective = false, noun = false;
+        for (const dict::Candidate& c : snap.GetWordInfo(stem, dict::LookupMode::General, {}).list) {
+            if (c.source != stem || c.codes == nullptr) continue;
+            adjective = adjective || c.codes->part.ClassDigit() == '7';
+            noun = noun || c.codes->part.ClassDigit() == '1';
+        }
+        if (adjective) return !noun && !line.substr(0, from).ends_with("を");
+    }
+    return false;
+}
+
 // Whether s is a particle that an ending may end with (たら, とは).
 bool ParticleWord(std::string_view s) {
     return dict::InClass(HDTRANS_CLASS("wrap.aux-start"), s) || dict::InClass(HDTRANS_CLASS("wrap.open-particle"), s) ||
@@ -687,7 +740,8 @@ WrapCut CutFormRun(const dict::Snapshot& snap, std::string_view line, const Wrap
     const tokenizer::LineBreak words = WordsAt(line, edges, next, nextEdges);
     // An auxiliary, not the start of a longer word (ことにして / ただ、).
     const bool auxiliary = aux > 0 && !LongerWord(words, aux);
-    if (!auxiliary && LastRune(line) != U'っ' && !(edges.looseEnd && !nextEdges.unreadStart.empty()) && !LongVowel(line, next) &&
+    const bool adjective = AdjectiveStem(snap, line, next, nextEdges);
+    if (!auxiliary && !adjective && LastRune(line) != U'っ' && !(edges.looseEnd && !nextEdges.unreadStart.empty()) && !LongVowel(line, next) &&
         !(loose && AdjectiveTail(next)) && !CutsMember(dict::ClassMembers(HDTRANS_CLASS("wrap.cut-word")), line, next) && (whole || !RowSpans(snap, line, next))) {
         return {};
     }
@@ -697,7 +751,7 @@ WrapCut CutFormRun(const dict::Snapshot& snap, std::string_view line, const Wrap
                     dict::StartsWithMember(HDTRANS_CLASS("aux.te-start"), next.substr(std::string_view("て").size())) > 0;
     if (auxiliary && aux > run) {
         run = aux;
-    } else if (!te && !words.after.empty() && words.after.front().start == 0 && !(nextEdges.first && ParticleWord(nextEdges.first->surface))) {
+    } else if (!te && !adjective && !words.after.empty() && words.after.front().start == 0 && !(nextEdges.first && ParticleWord(nextEdges.first->surface))) {
         run = std::max(run, static_cast<std::size_t>(words.after.front().keyEnd));
     }
     // An interjection of its own (さあ, うん), but not the last kana of a word (山里さ / ん、).

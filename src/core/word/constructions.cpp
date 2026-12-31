@@ -488,6 +488,11 @@ constexpr NamedFeature kFeatures[] = {
          return false;
      }, 0},
     {"opens-line", [](Flusher& f, const Item* it) { return OpensLine(f.w, it); }, 0},
+    // A note of mark.note opens the line: its words are sung (♬「ぼくは あるく」).
+    {"sung-line",
+     [](Flusher& f, const Item*) {
+         return f.w.tokens.size() > 0 && dict::InClassRune(HDTRANS_CLASS("mark.note"), text::DecodeRune(f.w.tokens.Canonical(0)).cp);
+     }, 0},
     // Nothing but spaces, ……-like marks and a stutter of the word stands before it on its line (StartsLine).
     {"starts-line", [](Flusher& f, const Item* it) { return StartsLine(f.w, it); }},
     // The line uses the tic ぽい (PoiLine).
@@ -512,6 +517,10 @@ constexpr NamedFeature kFeatures[] = {
     {"after-call-reply", [](Flusher& f, const Item* it) { return AfterCallReply(f.w, it); }},
     // The same with a word that is no answer and a question mark (え？): AfterCallReply with puzzled.
     {"after-puzzled-question", [](Flusher& f, const Item* it) { return AfterCallReply(f.w, it, true); }},
+    // The question before the word on its line asks whether one does the same act (飲んでるの？飲むよ): AnswersAct.
+    {"answers-act", [](Flusher& f, const Item* it) { return AnswersAct(f.w, it); }},
+    // The question before the word on its line asks how it is with its topic (英語はどうなの？しゃべるよ): AfterHowQuestion.
+    {"after-how-question", [](Flusher& f, const Item* it) { return AfterHowQuestion(f.w, it); }},
     // An ellipsis or a dash stands right before the word (……そうだ).
     {"after-pause", [](Flusher&, const Item* it) { return it->AfterPause(false); }, 0},
     {"after-space", [](Flusher& f, const Item* it) {

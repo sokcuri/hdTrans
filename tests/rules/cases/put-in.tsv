@@ -25,3 +25,17 @@ cx:put-in:10	一度に入れるなよ	한꺼번에 넣지 마	fix	rewrites
 cx:put-in:10	この学校なら入れるなと思った。	이 학교라면 들어갈 수 있다고 생각했다.	keep	rewrites
 cx:put-in:10	ここなら入れるなと言った。	여기라면 들어갈 수 있다고 했다.	keep	rewrites
 cx:put-in:10	ギリギリ入れるなって感じ。	has:들어갈 수 있다는	keep	rewrites
+cx:put-in:10	ちょっと… 入れんの？	조금… 들어갈 수 있는 거야?	fix	rewrites
+cx:put-in:10	ちょっと 入れるの？	조금 들어갈 수 있는 거야?	fix	rewrites
+cx:put-in:10	ちょっと… 入れるかな。	조금… 들어갈 수 있을까.	fix	rewrites
+cx:put-in:10	味が薄いから ちょっと入れるの？	싱거우니까 조금 넣는 거야?	keep	rewrites
+cx:put-in:10	ちょっと入れるの？	조금 넣는 거야?	keep	rewrites
+cx:put-in:10	少し入れますか？	조금 넣을까요?	keep	rewrites
+cx:put-in:10	ちょっと入れるかな。	조금 넣을까.	keep	rewrites
+cx:put-in:10	ちょっと入れなさそうだ。	has:들어갈 수	fix	rewrites
+cx:put-in:10	ちょっと入れなくなった。	조금 들어갈 수 없게 되었다.	fix	rewrites
+cx:put-in:10	塩を少し入れるの？	소금을 조금 넣는 거야?	keep	rewrites
+cx:put-in:10	少し入れます。	조금 넣습니다.	keep	rewrites
+cx:put-in:10	ちょっとだけ入れるんですよ。	조금 넣는 거예요.	keep	rewrites
+cx:put-in:10	ちょっと入れますね。	조금 넣을게요.	keep	rewrites
+cx:put-in:10	麺つゆも入れるんですか？ちょっと入れます。	has:조금 넣습니다.	keep	rewrites
