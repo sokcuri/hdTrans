@@ -1,0 +1,8 @@
+# 규칙: LEX-8483
+rule	input	expected	kind	layer
+names:city-after-surname	掛川市で雨が降った。	가케가와시에서 비가 왔다.	fix	names
+names:city-after-surname	田原市が発表した。	다하라시가 발표했다.	fix	names
+names:city-after-surname	市さんが来た。	이치 씨가 왔다.	keep	names
+names:city-after-surname	四日市で降りた。	has:욧카이치	keep	names
+names:city-after-surname	田中市長が来た。	타나카 시장이 왔다.	keep	names
+names:city-after-surname	市は発表した。	시는 발표했다.	keep	names

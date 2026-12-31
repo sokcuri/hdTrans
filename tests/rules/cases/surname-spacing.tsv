@@ -1,0 +1,9 @@
+# 규칙: LAY-75
+rule	input	expected	kind	layer
+compose:surname-space	鈴木 どうする？	스즈키 어떻게 해?	fix	compose
+compose:surname-space	田中 こういう写真が好き。	타나카 이런 사진을 좋아해.	fix	compose
+compose:surname-space	高橋 どうだった？	타카하시 어땠어?	fix	compose
+compose:surname-space	田中は来た。	타나카는 왔다.	keep	compose
+compose:surname-space	田中 と鈴木。	타나카와 스즈키.	keep	compose
+compose:surname-space	田中くん、いつも元気だね。	타나카 군, 언제나 건강하네.	keep	compose
+compose:surname-space	健太 どうする？	켄타 어떻게 해?	keep	compose
