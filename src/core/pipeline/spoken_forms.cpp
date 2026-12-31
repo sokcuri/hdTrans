@@ -2896,12 +2896,19 @@ std::string SpokenForms(std::string_view in, bool exclamationNa, bool dialectFor
                     return std::string(m.group[0]);
                 }
             }
-            // Two kanji that spell a verb of the dictionary with the す are that verb, not する said short (見逃すんじゃねえぞ; not 自殺すんじゃねえぞ).
+            // Two kanji that spell a verb of the dictionary with the す are that verb, not する said short (見逃すんじゃねえぞ; not 自殺すんじゃねえぞ);
+            // so is the second one alone where the two are no word (声出すんじゃないよ; not 提出すんじゃねえぞ).
             std::string_view end = m.group[1];
             if (end == "する" && runs.verbForm != nullptr) {
+                const text::Rune last = LastRune(stem);
                 std::string_view head = stem;
                 for (int k = 0; k < 2; k++) head.remove_suffix(LastRune(head).size);
-                if (runs.verbForm(runs.context, Cat({stem.substr(head.size()), "す"}))) end = "す";
+                const std::string_view two = stem.substr(head.size());
+                if (runs.verbForm(runs.context, Cat({two, "す"})) ||
+                    (IsKanjiClass(last.cp) && runs.word != nullptr && !runs.word(runs.context, two) &&
+                     runs.verbForm(runs.context, Cat({stem.substr(stem.size() - last.size), "す"})))) {
+                    end = "す";
+                }
             }
             if (!m.group[3].empty()) return Cat({end, "な", m.group[3], m.group[2]});
             if (paused) {
