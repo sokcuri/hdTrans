@@ -169,6 +169,46 @@ sound:contracted-oru	考えとかなかった俺が悪い。	생각해 두지 �
 sound:contracted-oru	悩みとかない？	고민이라든지 없어?	keep	sound
 sound:contracted-oru	ちょっと開けとかな。	조금 열어 두는 거야.	keep	sound
 sound:contracted-oru	この結び目をとかないで。	이 매듭을 풀지 마.	keep	sound
+sound:contracted-oru	お知らせとかなら任せて。	알림이라든지라면 맡겨.	fix	sound
+sound:contracted-oru	送り迎えとかな。	송영이라든지.	fix	sound
+sound:contracted-oru	貸し借りとかな。	대차라든지.	fix	sound
+sound:contracted-oru	売り上げとかなの？	매출이라든지야?	fix	sound
+sound:contracted-oru	売り上げとかなんて知らない。	매출이라든지는 모른다.	fix	sound
+sound:contracted-oru	お供えとかなんですけど。	공양이라든지인데요.	fix	sound
+sound:contracted-oru	見直しとかなんだけど。	재검토라든지이지만.	fix	sound
+sound:contracted-oru	送り迎えとかなしで。	송영이라든지 없음으로.	fix	sound
+sound:contracted-oru	送り迎えとかなった時。	송영이라든지 되었을 때.	fix	sound
+sound:contracted-oru	話しとかなら聞くよ。	이야기라든지라면 들을게.	fix	sound
+sound:contracted-oru	お知らせとかないと困る。	알림이라든지 없으면 곤란하다.	fix	sound
+sound:contracted-oru	結果をお知らせとかなら助かる。	결과를 알림이라든지라면 도움이 된다.	fix	sound
+sound:contracted-oru	日焼け止めとかないと困る。	자외선 차단제라든지 없으면 곤란하다.	fix	sound
+sound:contracted-oru	テコ入れとかなきゃ始まらない。	특별조처라든지 없으면 시작되지 않는다.	fix	sound
+sound:contracted-oru	もう戦いとかないし。	이제 싸움이라든지 없고.	fix	sound
+sound:contracted-oru	子ども扱いとかな。	아이 취급이라든지.	fix	sound
+sound:contracted-oru	父の受け答えときたら。	아버지의 대답이라고 하면.	fix	sound
+sound:contracted-oru	店の受け付けときたら、もう。	has:접수라고 하면	fix	sound
+sound:contracted-oru	大事なお知らせとかな。	중요한 알림이라든지.	fix	sound
+sound:contracted-oru	話しとかなきゃ。	이야기해 두어야 한다.	keep	sound
+sound:contracted-oru	知らせとかないと。	알려 두어야 한다.	keep	sound
+sound:contracted-oru	見直しとかなあかんで。	다시 봐 두어야 해.	keep	sound
+sound:contracted-oru	ゴミ出しとかないと。	쓰레기 내 두어야 한다.	keep	sound
+sound:contracted-oru	先に話しとかな。	먼저 이야기해 두는 거야.	keep	sound
+sound:contracted-oru	先に売っとかな。	먼저 팔아 두는 거야.	keep	sound
+sound:contracted-oru	あの子に見せとかな。	그 아이에게 보여 두는 거야.	keep	sound
+sound:contracted-oru	片付けとかな。	정리해 두는 거야.	keep	sound
+sound:contracted-oru	薬を出しとかな。	약을 내 두는 거야.	keep	sound
+sound:contracted-oru	先に書いとかな。	먼저 적어 두는 거야.	keep	sound
+sound:contracted-oru	相談しとかな。	상담해 두는 거야.	keep	sound
+sound:contracted-oru	恩に報いとかないと。	은혜에 보답해 두어야 한다.	keep	sound
+sound:contracted-oru	先に取り出しとかないと。	먼저 꺼내 두어야 한다.	keep	sound
+sound:contracted-oru	ゴミ捨てとかないと。	쓰레기 버려 두어야 한다.	keep	sound
+sound:contracted-oru	ちょっと見とかなきゃ。	조금 봐 두어야 한다.	keep	sound
+sound:contracted-oru	もうひとつ覚えとかなきゃ。	또 하나 기억해 두어야 한다.	keep	sound
+sound:contracted-oru	先に引き換えとかないと。	먼저 바꾸어 두어야 한다.	keep	sound
+sound:contracted-oru	話しとかなんだ。	이야기해 두지 않았다.	keep	sound
+sound:contracted-oru	歯車を噛み合わせとかないと。	톱니바퀴를 서로 맞물리게 해 두어야 한다.	keep	sound
+sound:contracted-oru	後で見せときたい。	나중에 보여 두고 싶다.	keep	sound
+sound:contracted-oru	旅とくれば酒だ。	여행이라면 술이다.	keep	sound
 constraint:to-before-kana	夏の打ち上げとかな。	has:라든지	fix	lookup
 constraint:to-before-kana	冬の備えとかな。	겨울의 준비라든지.	fix	lookup
 constraint:to-before-kana	機械の組み立てとかな。	기계 조립이라든지.	fix	lookup
