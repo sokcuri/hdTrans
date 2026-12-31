@@ -74,7 +74,7 @@ npm CLI의 `--userdict`는 파일 하나를 받으며 중복 지정은 오류입
 각 줄 뒤에 `\n`을 붙입니다.
 
 ```
-hdtrans [--json] [--version] [--verbose] [--config FILE] [--dicts PATH,...] [--userdict PATH]... [--ehnd DIR] [--each | --raw] [--reference] [--verify-dicts] [--compile-dicts | --compile-snapshot FILE | --no-cache] [--why] [--select-shadow] [--misread] [--no-cg] [--no-predicate-variants] [--cg-learned] [--speech LEVEL] [--speech-levels MODE] [--speech-report FILE] [--wrapped] [--context FILE] [--names FILE] [--propose-names] [--stages DIR] [--rule-counts FILE] [--show-eztrans | --register-eztrans [--force] | --unregister-eztrans [--force]] [--in FILE | --file FILE] [--out FILE] [--] [text]
+hdtrans [--json] [--version] [--verbose] [--config FILE] [--dicts PATH,...] [--userdict PATH]... [--ehnd DIR] [--each | --raw | --documents] [--reference] [--verify-dicts] [--compile-dicts | --compile-snapshot FILE | --no-cache] [--why] [--select-shadow] [--misread] [--no-cg] [--no-predicate-variants] [--cg-learned] [--speech LEVEL] [--speech-levels MODE] [--speech-report FILE] [--wrapped] [--context FILE] [--names FILE] [--propose-names] [--stages DIR] [--rule-counts FILE] [--show-eztrans | --register-eztrans [--force] | --unregister-eztrans [--force]] [--in FILE | --file FILE] [--out FILE] [--] [text]
 ```
 
 | 옵션 | 설명 |
@@ -109,6 +109,7 @@ hdtrans [--json] [--version] [--verbose] [--config FILE] [--dicts PATH,...] [--u
 | `--speech LEVEL` | 대사의 말투. `strict`(기본): 번역의 `-다`를 그대로 두되, 일본어가 반말 표지(문장 끝 よ, ね, わ, じゃん, さ, もん, って, かな, かしら, 축약 ちゃう, てる, とく, ねえ)를 가진 「」 대사는 상태와 과거, 판단(다르다 → 달라, 했다 → 했어, 학생이다 → 학생이야)과 것, 무엇(것은 → 건, 무엇을 → 뭘)만 해체로 씀. ！, ？, 문장 끝 말줄임 앞의 서술어는 「」 밖에서도 해체(暑い！ → 더워!). `soft`: 「」 안(앞 줄에서 열린 「」 포함)의 `-다`를 해체로 씀(간다 → 갈 거야, 다르다 → 달라, 학생이다 → 학생이야). 「」를 쓰지 않는 글의 줄도 대사로 보이면 해체로 씀: 반말 문장 끝 조사가 있거나, 。, ！, ？, 말줄임, 쉼표, 줄표로 끝나지 않는 줄(それは違う → 그건 달라). 。로 끝나고 조사가 없는 줄, 전각 공백으로 들여쓴 줄, `이름：설명` 같은 줄은 `-다`로 두고, 끝으로만 대사로 본 줄의 동작 현재형도 그대로 둠(もう帰る → 이제 돌아간다). 두 값 모두 평서형 의문문은 해체로 묻고(大丈夫か？ → 괜찮아?, 行っただろう？ → 갔지?), 공손체(です, ます)와 고풍 말투(ておる, じゃ), 『』 안, 인용한 말(「…」という)은 그대로 둠. 「」로 시작하는 대사 줄은 두 값 모두 번역한 뒤 [대사의 말투 수준](../spec/register.md) 규칙이 말투를 다시 정함(soft면 soft의 말투가 들어온 말투). `--reference`에서는 `strict`이고 그 규칙도 돌지 않음 |
 | `--speech-levels MODE` | 대사 줄의 말투 수준. `auto`(기본): 「」로 시작하는 대사 줄을 번역한 뒤 [대사의 말투 수준](../spec/register.md) 규칙으로 다시 씀. `keep`: 번역의 말투를 그대로 둠(그 단계가 돌지 않음). `--raw`와 `--reference`에서는 돌지 않음. 대소문자는 가리지 않음. 설정 파일의 `speech_levels`, 환경 변수 `HDTRANS_SPEECH_LEVELS`보다 앞섬 |
 | `--speech-report FILE` | `auto`가 바꾼 줄을 TSV로 씀: 입력의 줄 번호(1부터, `--context` 줄은 세지 않음), 규칙(REG), 단서, 원문, 바꾸기 전, 바꾼 뒤. `keep`이나 `--reference`이면 빈 파일을 쓰고 stderr에 그 까닭을 적음. `--raw`이면 빈 파일 |
+| `--documents` | 입력 줄 하나를 문서 하나로 번역. 문서 안의 줄바꿈은 입력과 출력에 `\n`(역슬래시와 n)으로 씀. 문서마다 따로 실행한 결과와 같음. `--each`, `--raw`, `--context`, `--propose-names`, `--stages`와 함께 쓸 수 없음 |
 | `--stages DIR` | 단계 기록을 DIR에 씀 ([testing.md](testing.md#한-입력-살펴보기-단계-기록--stages)) |
 | `--rule-counts FILE` | 선택 규칙과 구문 표의 행마다 실행 횟수와 참이 된 횟수를 FILE에 TSV로 씀: `kind`(L, G, cx), `index`(전역 규칙은 PRIO, 구문 표는 행 id), `pumsa`, `number`, `ugan`, `runs`, `fires` ([rule-language.md](rule-language.md#사용-횟수)) |
 | `--show-eztrans` | Windows 전용. 도구가 이지트랜스 설치 폴더로 읽는 `HKCU\Software\ChangShin\ezTrans`의 `FilePath`와 그 폴더의 종류, 등록 해제 때 되돌릴 값을 출력 ([도구와 함께 쓰기](using-with-tools.md#레지스트리로-찾는-도구)) |

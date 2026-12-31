@@ -20,7 +20,7 @@
 | `rules.expectations` | 규칙 사례의 `fix`, `keep` 행이 일본어 글자, 사전 코드(`&AB@`), 겹친 공백, 빈 글을 기대하지 않는지 확인 ([아래](#규칙-사례-testsrulescases)) |
 | `spec.ids` | `spec/`의 규칙 id마다 절이 하나이고 규칙 사례의 `# 규칙:` 줄이 있는 id만 적는지 확인 (`tools/spec-ids.py --check`, Unix, Python 3) |
 | `rules.cases.speech-<단계>` | `tests/rules/speech-soft/`, `speech-strict/`의 사례를 그 말투 단계로 확인 |
-| `rules.cases.documents` | `tests/rules/documents/`의 입력을 하나씩 문서로 번역해 확인. 줄은 입력과 기대값에 `\n`으로 씀 |
+| `rules.cases.documents` | `tests/rules/documents/`의 입력을 하나씩 문서로 번역해 확인 (`--documents`). 줄은 입력과 기대값에 `\n`으로 씀 |
 | `rules.drops` | 규칙 사례와 `tests/rules/drops/`의 입력에서 낱말이 번역에서 사라지지 않는지 확인 ([아래](#낱말-빠짐-dropspy)). `tools.drops`는 도구 자체 시험 |
 | `sets.drops` | 측정 세트에서 글이 빠지는 입력 수와 자리를 정하지 못한 가나가 남은 입력 수가 `tools/drops-budget.tsv`를 넘지 않는지 확인 ([아래](#낱말-빠짐-dropspy)). 세트 변수가 없으면 건너뜀 |
 | `rules.variants` | `tests/variants/`의 구문 가족마다 바꿔 넣은 문장의 통과율이 그 가족의 하한 이상인지 확인 ([아래](#구문-변형-testsvariants)) |

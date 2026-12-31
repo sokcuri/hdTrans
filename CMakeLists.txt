@@ -258,6 +258,8 @@ if(NOT EMSCRIPTEN)
         set_tests_properties(sound.long-line PROPERTIES TIMEOUT 60)
         add_test(NAME cli.propose-names COMMAND sh "${CMAKE_CURRENT_SOURCE_DIR}/tests/propose_names.sh" "$<TARGET_FILE:hdtrans_cli>"
             "${CMAKE_CURRENT_SOURCE_DIR}/dicts")
+        add_test(NAME cli.documents COMMAND sh "${CMAKE_CURRENT_SOURCE_DIR}/tests/documents.sh" "$<TARGET_FILE:hdtrans_cli>"
+            "${CMAKE_CURRENT_SOURCE_DIR}/dicts")
         add_test(NAME tools.selfbase COMMAND sh "${CMAKE_CURRENT_SOURCE_DIR}/tests/selfbase.sh" "$<TARGET_FILE:hdtrans_cli>")
         find_program(HDTRANS_PYTHON python3)
         if(HDTRANS_PYTHON)
