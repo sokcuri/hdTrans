@@ -2492,6 +2492,40 @@ const Item* Scanned(Flusher& f, const ConstructionTable& t, uint32_t i, const It
 // with that sign (しな 하지 $DH@ becomes 하다 $Kz@), else '&'.
 char VerbSigil(const Item* it) { return At(it->Code(it->selected), 0) == '7' ? '$' : '&'; }
 
+// Whether a word holds a stem for an ending to conjugate (부&AA@) after the first n actions of a row.
+bool HoldsStem(Flusher& f, Item* origin, Item* scanned, const internal::CxRow& row, std::size_t n, const Item* word) {
+    while (n-- > 0) {
+        const internal::CxAction& a = row.actions[n];
+        const Item* it = Neighbour(a.scanned ? scanned : origin, a.delta);
+        if (it == nullptr) continue;
+        // The word after took it.
+        if (a.verb == internal::CxVerb::TakePrevTarget && it->prev == word) return false;
+        if (it != word) continue;
+        switch (a.verb) {
+            case internal::CxVerb::SetVerb:
+            case internal::CxVerb::SetBaseVerb: return true;
+            case internal::CxVerb::SetTarget:
+            case internal::CxVerb::TakeTarget: return a.value.ends_with('@');
+            case internal::CxVerb::SetVerbFrom:
+                if (a.value.empty()) return true;
+                break;
+            case internal::CxVerb::TakePrevTarget:
+                return word->prev != nullptr && HoldsStem(f, origin, scanned, row, n, word->prev);
+            default: break;
+        }
+    }
+    return word->selected >= 0 && ItemLemma(f, word, word->selected) != word->EntryText(word->selected);
+}
+
+// Whether a row leaves such a stem on a word of a plain row, which has no ending (a user's する 라자미 in 意地悪をする).
+bool StemWithoutEnding(Flusher& f, Item* origin, Item* scanned, const internal::CxRow& row) {
+    return std::ranges::any_of(row.actions, [&](const internal::CxAction& a) {
+        const Item* it = Neighbour(a.scanned ? scanned : origin, a.delta);
+        return it != nullptr && it->Fixed() && it->DirectGroup() == nullptr &&
+               HoldsStem(f, origin, scanned, row, row.actions.size(), it);
+    });
+}
+
 // An action may change the candidates, targets and endings of words but no surface and no link of the
 // chain: RunConstructions numbers the surfaces of the chain once per pass.
 void Apply(Flusher& f, const ConstructionTable& t, Item* origin, Item* scanned, const internal::CxAction& a,
@@ -2909,14 +2943,15 @@ void internal::RunConstructions(Flusher& f, const ConstructionTable& t, std::siz
             for (const int r : *rows) {
                 const internal::CxRow& row = t.rows[static_cast<std::size_t>(r)];
                 if (skip != nullptr && skip(row.id)) continue;
-                const bool fired = Eval(f, t, row.root, it);
+                bool fired = Eval(f, t, row.root, it);
+                // The chain is the flusher's; the conditions read it through const pointers.
+                Item* found = fired && row.scans ? const_cast<Item*>(Scanned(f, t, row.root, it)) : nullptr;
+                fired = fired && !StemWithoutEnding(f, it, found, row);
                 if (tally != nullptr) {
                     tally->constructionRuns[static_cast<std::size_t>(r)]++;
                     if (fired) tally->constructionFires[static_cast<std::size_t>(r)]++;
                 }
                 if (!fired) continue;
-                // The chain is the flusher's; the conditions read it through const pointers.
-                Item* found = row.scans ? const_cast<Item*>(Scanned(f, t, row.root, it)) : nullptr;
                 for (const internal::CxAction& a : row.actions) Apply(f, t, it, found, a, {Provenance::Rewrite, r});
                 nextEpoch();
                 break;
