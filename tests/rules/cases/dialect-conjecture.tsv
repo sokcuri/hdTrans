@@ -52,3 +52,13 @@ dict:spoken-words:26	バカやろう！	바보 녀석!	fix	lookup
 dict:jisjk:353397	ばかやろう！　何で　お前が　わざわざ…。でもよ…。	바보 녀석! 왜 네가 일부러…. 하지만….	fix	lookup
 dict:jisjk:353397	ばかやろう茶化すなよ	바보 녀석 놀리지 마	fix	lookup
 dict:jisjk:373562	このやろう茶化すなよ	이 자식 놀리지 마	keep	lookup
+normalize:kansai-conjecture	来るやろ、そんなもん	오겠지, 그런 것	fix	normalize
+normalize:kansai-conjecture	そうやろ、みんな	그렇겠지, 모두	fix	normalize
+normalize:kansai-conjecture	絶対バレへんやろか	절대 들키지 않을까	fix	normalize
+normalize:kansai-conjecture	どうやろ、小皿とか	어떨까, 작은 접시라든지	fix	normalize
+normalize:kansai-conjecture	初めて作ったやろ、これ	처음으로 만들었을 것이다, 이것	fix	normalize
+normalize:kansai-conjecture	水塗ってんねやろ、ほとんど	물 바르는 거지, 대부분	fix	normalize
+dict:spoken-words:29	いや〜… どうだろ。	이야~… 어떨까.	fix	lookup
+dict:spoken-words:30	トマトを足したら どうやろ？	토마토를 더하면 어떨까?	fix	lookup
+dict:spoken-words:30	どうやろうか迷う	has:어떻게 할까	keep	lookup
+dict:spoken-words:31	楽しむのはこれ どないやろ これ	즐기는 것은 이것 어떨까 이것	fix	lookup

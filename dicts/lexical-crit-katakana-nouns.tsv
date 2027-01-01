@@ -62,7 +62,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 タライ	대야	N110			GN			LEX-8904			タライ	w:48957
 タライ	타라이	N130	QPN	Wb	GN			LEX-8904			タライ	w:48958
 イカダ	뗏목	N110			GN			LEX-8904			イカダ	w:48959
-イカダ	이카다	N130	QPN	Wb	GN			LEX-8904			イカダ	w:48960
 スキマ	틈새	N110			GN			LEX-8904			スキマ	w:48961
 スキマ時間	자투리 시간	N110			GN			LEX-8904			スキマ時間	w:48962
 イケス	수조	N110			GN			LEX-8904			イケス	w:48963
@@ -200,6 +199,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 やきもちや	질투&AV@	M421			GN			LEX-8904			やきもちや	w:49141
 ぎとぎと	끈적끈적%A1@	G8L0			GN			LEX-8904			ぎとぎと	w:49157
 かちかち	딱딱%A1@	G8U0			GN			LEX-8904			かちかち	w:49158
+かちかち	째깍째깍	N110			GN			LEX-8904			かちかち	w:49185
 かちかちの	딱딱한	E0H0			GN			LEX-8904			かちかちの	w:49159
 楽州	라크주	N130	QCTVPl		GN			LEX-8904			ラク州	w:49046
 楽県	락현	N130	QCTVPl		GN			LEX-8904			ラク県	w:49047
@@ -245,3 +245,4 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 獣王象	수왕 코끼리	N130	QPNVHn		GN			LEX-8904			獣王ゾウ	w:49151
 鄭克象	정극장	N130	QPNVHn	Wb	GN			LEX-8904			鄭克ゾウ	w:49152
 象・デッドマン	조 데드맨	N110			GN			LEX-8904			ゾウ・デッドマン	w:49153
+ノブコブ	노브코브	N130	QPNVHn	Wb	GN			LEX-8904			ノブコブ	w:49184

@@ -587,8 +587,49 @@ std::span<const Form> YaFinalForms() {
     return forms;
 }
 
+bool PastOrStateEnds(std::string_view s, size_t pos);
+
+// Whether やろう after head, with rest after it, is the guess だろう, not a proposal of やる: after the negative ない, へん or ん
+// (来ないやろうって, 知らんやろうけど), a past (良かったやろう), a verb in its dictionary form (使うやろう, あるやろうし) or an adjective
+// (熱いやろうけど), and after そう or どう before けど or な (そうやろうな). After an adverb, a time or an amount one proposes
+// (早くやろう, またやろう, あしたやろう, いっぱいやろう).
+bool GuessAfter(std::string_view head, std::string_view rest) {
+    for (const std::string_view w : {"ない", "へん", "ひん", "った", "いた", "できた"}) {
+        if (head.size() > w.size() && head.ends_with(w)) return true;
+    }
+    if (head.ends_with("そう") || head.ends_with("どう")) return rest.starts_with("けど") || rest.starts_with("な");
+    if (head.empty() || EndsWithAny(head, kKanaNouns)) return false;
+    if (PastOrStateEnds(head, head.size())) return true;
+    // the word right before やろう: kanji and the kana after them, or the run of kana
+    const text::Rune last = LastRune(head);
+    std::string_view word = StemBefore(head, head.size());
+    if (word.empty()) word = head.substr(RunStartBefore(head, head.size(), IsHiraganaClass));
+    if (word.size() <= last.size) return false;
+    const std::string_view stem = word.substr(0, word.size() - last.size);
+    if (last.cp == U'い') return AdjectiveIs(stem);
+    if (last.cp == U'ん') {
+        // the negative of a godan verb: 知らん, 分からん, たまらん
+        static constexpr std::u32string_view kA = U"かがさたなばまらわ";
+        static constexpr std::string_view kU[] = {"く", "ぐ", "す", "つ", "ぬ", "ぶ", "む", "る", "う"};
+        const text::Rune a = LastRune(stem);
+        const size_t row = kA.find(a.cp);
+        const std::string_view verb = stem.substr(0, stem.size() - a.size);
+        return row != std::u32string_view::npos && !verb.empty() && VerbIs(Cat({verb, kU[row]})) && !AddressAfterName(head, head.size() - last.size, verb);
+    }
+    if (!In(last.cp, U"うくすつぬむるぐぶ")) return false;
+    if (VerbIs(word)) return true;
+    if (last.cp != U'る') return false;
+    // a verb in る after other kana (返ってくる, 続けられる): two to four kana
+    size_t at = head.size();
+    for (size_t n = 1; n <= 4 && at > 0 && IsHiraganaClass(LastRune(head.substr(0, at)).cp); n++) {
+        at -= LastRune(head.substr(0, at)).size;
+        if (n >= 2 && VerbIs(head.substr(at))) return true;
+    }
+    return false;
+}
+
 bool YaCopula(std::string_view s, size_t pos, Match& m) {
-    // Every match starts with one of its forms, やと, the やし and やった of YaPast, or やろう after an adjectival noun.
+    // Every match starts with one of its forms, やと, the やし and やった of YaPast, or やろう after an adjectival noun or a predicate.
     if (const std::string_view rest = s.substr(pos); !StartsWithForm(s, pos, kYaAfterPredicate) && !StartsWithForm(s, pos, kYaForms) && !StartsWithForm(s, pos, YaFinalForms()) &&
                                                      !rest.starts_with("やと") && !rest.starts_with("やし") && !rest.starts_with("やった") &&
                                                      !rest.starts_with("やろう")) {
@@ -604,6 +645,14 @@ bool YaCopula(std::string_view s, size_t pos, Match& m) {
         while (start > 0 && IsKatakanaRune(LastRune(s.substr(0, start)).cp)) start -= LastRune(s.substr(0, start)).size;
         const std::string_view run = s.substr(start, pos - start);
         if (run.size() >= 4 * 3 && run.size() % 2 == 0 && run.substr(0, run.size() / 2) == run.substr(run.size() / 2)) return false;
+    }
+    // やろう after a predicate is the guess だろう where the sentence goes on, after a question word too (どうしたらバレへんやろうって 어떻게
+    // 하면 들키지 않을까 하고); the ending rows read the end (食べるやろう。).
+    if (const size_t end = pos + std::string_view("やろう").size(); s.substr(pos).starts_with("やろう") &&
+                                                                    (!EndAt(s, end) || In(At(s, end).cp, U"、，")) && GuessAfter(head, s.substr(end))) {
+        m.group[1] = "だろう";
+        m.end = end;
+        return true;
     }
     // 何やと that starts the sentence and ends it is the retort 何だと (何やと！ 뭐라고!).
     for (const std::string_view w : {"何", "なん"}) {
@@ -3666,9 +3715,11 @@ static bool ExplainingYa(std::string_view s, size_t pos, Match& m) {
                 if (!end) continue;
                 break;
             case Tail::Inside: {
-                // before a space or an ellipsis that the sentence goes on after, or before a word; やろ and やろう only after the
-                // どう and the past the ending rows leave (どうなんやろ, どんなんやったんやろう)
+                // before a space or an ellipsis that the sentence goes on after, or before a word; やろ only after the
+                // どう and the past the ending rows leave (どうなんやろ, どんなんやったんやろ)
                 if (f.written.starts_with("やろ")) {
+                    // やろう is the guess wherever the sentence goes (頑張るんやろうけど 노력할 테지만), no proposal of やる.
+                    if (f.written == "やろう") break;
                     if (!end || dict::EndsWithMember(HDTRANS_CLASS("dialect.before-explained-yaro"), head) == 0) return false;
                     break;
                 }

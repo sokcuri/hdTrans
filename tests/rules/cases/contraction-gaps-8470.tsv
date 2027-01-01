@@ -243,3 +243,7 @@ normalize:contracted-teru	ボールをけってんなら止めろ。	has:차고 
 normalize:contracted-teru	けってんだろ。	lacks:결점	keep	normalize
 normalize:contracted-teru	そそのかしてんなら許さない。	has:부추기고 있다면	keep	normalize
 normalize:contracted-teru	このへんでんなら帰る。	has:쯤에서라면	fix	normalize
+normalize:slurred-spelling	ざけんなよ！	장난치지 마!	fix	normalize
+normalize:slurred-spelling	ざけやがって	장난치다니	fix	normalize
+normalize:slurred-spelling	新巻ざけは高い	has:얼간 연어는	keep	normalize
+normalize:slurred-spelling	塩ざけの切り身	has:자반 연어	keep	normalize

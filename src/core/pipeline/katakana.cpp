@@ -1230,13 +1230,23 @@ std::string NativeSpelling(std::string_view word, bool tsu, std::string_view res
     return {};
 }
 
-// The spelling kana.native-katakana gives the katakana run w (サイコー=最高), or "".
-std::string_view NativeKatakana(std::string_view w) {
-    for (const std::string_view pair : dict::ClassMembers(HDTRANS_CLASS("kana.native-katakana"))) {
+// The spelling that pairs, a class of katakana and the word it spells (サイコー=最高), gives the katakana run w, or "".
+std::string_view SpelledAs(std::span<const std::string_view> pairs, std::string_view w) {
+    for (const std::string_view pair : pairs) {
         const std::size_t eq = pair.find('=');
         if (eq != std::string_view::npos && pair.substr(0, eq) == w) return pair.substr(eq + 1);
     }
     return {};
+}
+
+// The spelling kana.native-katakana gives the katakana run w before rest, or "". Before a が that goes on with no pause an adjective of
+// kana.native-katakana-noun is the noun (カワイイが止まらない; カワイイが、 is but).
+std::string_view NativeKatakana(std::string_view w, std::string_view rest) {
+    constexpr std::string_view kGa = "が";
+    if (rest.starts_with(kGa) && rest.size() > kGa.size() && !RuneIn(text::DecodeRune(rest.substr(kGa.size())).cp, U"、，,。．…‥！？!?\n")) {
+        if (const std::string_view noun = SpelledAs(dict::ClassMembers(HDTRANS_CLASS("kana.native-katakana-noun")), w); !noun.empty()) return noun;
+    }
+    return SpelledAs(dict::ClassMembers(HDTRANS_CLASS("kana.native-katakana")), w);
 }
 
 // Whether the hiragana h is a conjugation of the verb kind followed by nothing or by function words of
@@ -1426,7 +1436,7 @@ std::string KataWordsIn(std::string_view text, bool spanBefore, bool spanAfter, 
         // A katakana spelling of a native word of kana.native-katakana (サイコー 最高, ソノ その,
         // ドコ どこ; spec LEX-4823), not joined to a name, after no digit, before no honorific, and
         // no name of the document or plain entry of the user's.
-        if (const std::string_view as = NativeKatakana(base); !as.empty() && !joined && !text::IsDigit(prev) &&
+        if (const std::string_view as = NativeKatakana(base, rest); !as.empty() && !joined && !text::IsDigit(prev) &&
             dict::StartsWithMember(HDTRANS_CLASS("honorific.name"), rest) == 0 && !HasPlainSense(word, ctx, snap) &&
             (ctx.named == nullptr || (!ctx.named->contains(std::string(word)) && !ctx.named->contains(std::string(base))))) {
             b.append(text.substr(at, start - at));

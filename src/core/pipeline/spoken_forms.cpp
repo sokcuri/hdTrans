@@ -1457,12 +1457,12 @@ bool KansaiNegative(std::string_view s, size_t pos, Match& m) {
 // これもやろ) or starts a sentence or a clause (よし、やろか), nor the やろ of 野郎 after a
 // demonstrative or ばか (このやろが, バカやろって), nor after the Kansai adverbial う of an
 // adjective of one kanji (景気良うやろか, 早うやろ), which describes a verb. Nor after a polite
-// ます or ません, which takes no copula (なりますやろか), a Kansai negative へん the spoken forms
-// could not read (気ぃつかへん) or a noun quoted by いう without と (平和いうんじゃろうか), which
-// leave the predicate unread.
+// ます or ません, which takes no copula (なりますやろか), or a noun quoted by いう without と
+// (平和いうんじゃろうか), which leaves the predicate unread. The Kansai negative へん of a stem in kana
+// is read after this (バレへんやろか: RewriteKansaiNegativeKana).
 bool BeforeCopula(std::string_view s, size_t pos) {
     const std::string_view head = s.substr(0, pos);
-    if (head.empty() || head.ends_with("へん") || head.ends_with("ます") || head.ends_with("ません")) return false;
+    if (head.empty() || head.ends_with("ます") || head.ends_with("ません")) return false;
     if (head.ends_with("いうん")) {
         const std::string_view quoted = head.substr(0, head.size() - std::string_view("いうん").size());
         if (!quoted.ends_with("と") && !quoted.ends_with("って")) return false;
@@ -1495,16 +1495,20 @@ bool OpenParticleAt(std::string_view s, size_t p) {
     return false;
 }
 
+// Whether a comma that text follows stands at p.
+bool MidComma(std::string_view s, size_t p) { return OneOf(s, p, U"、，") && p < s.size(); }
+
 // The conjecture of the copula (だろう) in Kansai やろ and in the じゃろ(う) of western and old
 // speech, before a particle that leaves the predicate open, after what the copula follows
 // (なんやろか, 増えるやろね, お前やろが書く, あるじゃろうな, もらえんじゃろうか), and そやろ, せやろ,
-// どやろ at the start of a word: the analysis reads them as だろう. A sentence-final one is read
-// by the end rows. Not the volitional of やる (BeforeCopula).
+// どやろ at the start of a word: the analysis reads them as だろう. Before a comma that the sentence
+// goes on after it is the casual だろ (分かるやろ、お前 알겠지, 너; どうやろ、 어떨까,). A sentence-final one
+// is read by the end rows. Not the volitional of やる (BeforeCopula).
 bool KansaiConjecture(std::string_view s, size_t pos, Match& m) {
     size_t p = pos;
     // The ね of the Kansai ねん after ん is the の of んだ (乗ってんねやろな 乗ってんだろうな).
-    if (s.substr(0, pos).ends_with("ん") && Lit(s, p, "ねやろ") && OpenParticleAt(s, p)) {
-        m.group[1] = "だろう";
+    if (size_t q = pos; s.substr(0, pos).ends_with("ん") && Lit(s, p, "ねやろ") && (OpenParticleAt(s, p) || MidComma(s, q = p))) {
+        m.group[1] = q == pos ? "だろう" : "だろ";
         m.end = p;
         return true;
     }
@@ -1521,7 +1525,13 @@ bool KansaiConjecture(std::string_view s, size_t pos, Match& m) {
         if (!Lit(s, p, "じゃろ")) return false;
         if (size_t q = p; Lit(s, q, "う") && OpenParticleAt(s, q)) p = q;
     }
-    if (!OpenParticleAt(s, p)) return false;
+    if (!OpenParticleAt(s, p)) {
+        // Not after the adverb of an adjective, which やろう follows (仲良くやろ、みんな).
+        if (!s.substr(0, p).ends_with("やろ") || !MidComma(s, p) || head.ends_with("く")) return false;
+        // だろう after a past and どう, which the analysis reads before a comma (作ったやろ、これ; どうやろ、これ)
+        const char32_t last = LastRune(head).cp;
+        m.group[2] = last == U'た' || last == U'だ' || head.ends_with("どう") ? "だろう" : "だろ";
+    }
     if (politeNegative) m.group[1] = "でしょう";
     m.end = p;
     return true;
@@ -1529,9 +1539,10 @@ bool KansaiConjecture(std::string_view s, size_t pos, Match& m) {
 
 std::string ReplaceKansaiConjecture(const Match& m) {
     if (!m.group[1].empty()) return std::string(m.group[1]);
+    const std::string_view guess = m.group[2].empty() ? std::string_view("だろう") : m.group[2];
     if (m.group[0].starts_with("ど")) return "どうだろう";
-    if (m.group[0].starts_with("そ") || m.group[0].starts_with("せ")) return "そうだろう";
-    return "だろう";
+    if (m.group[0].starts_with("そ") || m.group[0].starts_with("せ")) return Cat({"そう", guess});
+    return std::string(guess);
 }
 
 std::string ReplaceKansaiNegative(const Match& m) {
@@ -2159,7 +2170,15 @@ bool ContractedToru(std::string_view s, size_t pos, Match& m) {
             size_t q = p;
             if (!Lit(s, q, ending)) continue;
             const size_t end = q;
-            if (!OneOf(s, q, U"！!？?。、…‥」』ぞよわがけでなのやっん") && end != s.size()) continue;
+            // the じゃ of じゃないか and じゃん, which the dialect stage writes for やないか and やん, and the だろ of やろ too; the guess
+            // だろう keeps the state (変わっとるやろう 바뀌어 있겠지)
+            const std::string_view after = s.substr(end);
+            const bool guess = after.starts_with("だろ") && !after.starts_with("だろう");
+            if (!OneOf(s, q, U"！!？?。、…‥」』ぞよわがけでなのやっん") && !after.empty() && !after.starts_with("じゃ") && !guess) continue;
+            // Group 4 is set before だろ and the じゃないか or じゃん that ends the sentence, which are read after the casual てる.
+            size_t r = end;
+            const bool closes = (Lit(s, r, "じゃないか") || Lit(s, r, "じゃん")) && (r == s.size() || In(At(s, r).cp, U"。！？!?…‥"));
+            m.group[4] = guess || closes ? after : std::string_view();
             m.group[2] = Span(s, p, end);
             m.group[3] = Span(s, end, q);
             m.end = q;
@@ -2183,7 +2202,7 @@ std::string ReplaceContractedToru(const Match& m) {
     const std::string_view contracted = voiced ? "ど" : "と";
     const std::string_view stem = g.group[1].substr(0, g.group[1].size() - contracted.size());
     std::string_view ending;
-    if (g.group[2] == "る") ending = "いる";
+    if (g.group[2] == "る") ending = m.group[4].empty() ? "いる" : "る";  // スベっとるだろ スベってるだろ
     else if (g.group[2] == "った") ending = "いた";
     else if (g.group[2] == "らん") ending = "いない";
     else if (g.group[2] == "れ") ending = "いろ";

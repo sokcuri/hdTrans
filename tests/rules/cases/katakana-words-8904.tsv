@@ -299,3 +299,22 @@ lex:kata-word	合わせミソ	된장	fix	lookup
 lex:kata-word	ミソカツ	미소카츠	keep	lookup
 cx:katakana-fragment:34	ゾウさんだよ	코끼리 씨야	fix	rewrites
 cx:katakana-fragment:34	ゾウくんは大きいね	코끼리 군은 크네	fix	rewrites
+cx:kata-boke:10	無理してボケるなって	무리해 바보짓을 하지 말라고	keep	rewrites
+sense:カキ	カキを食べるサル	감을 먹는 원숭이	fix	senses
+sense:カキ	クマがカキを食べに来ます。	곰이 감을 먹으러 옵니다.	fix	senses
+sense:カキ	熟したカキ	익은 감	fix	senses
+sense:カキ	カキの収穫が始まる	감의 수확이 시작된다	fix	senses
+sense:カキ	カキの皮をむく	감의 껍질을 벗긴다	fix	senses
+sense:カキ	カキやホタテなどの貝	굴이나 가리비 등의 조개	keep	senses
+sense:カキ	カキの養殖	굴의 양식	keep	senses
+lex:kata-word	コケッ コッコ！	꼬끼오!	fix	lookup
+lex:kata-word	クソッたれ！	빌어먹을!	keep	lookup
+lex:kata-word	いろんな人生を歩む	여러 가지 인생을 걷는다	fix	lookup
+lex:kata-word	いろんな人がいる	여러 사람이 있다	keep	lookup
+lex:kata-word	みょうがと大葉	has:양하와	keep	lookup
+lex:kata-word	カワイイが止まらない	귀여움이 멈추지 않는다	fix	lookup
+lex:kata-word	カワイイが、高い	귀엽지만, 높다	keep	lookup
+sound:kata-word	体をカキカキ。	몸을 긁적긁적.	fix	sound
+sound:kata-word	ほこりがベターッと張り付く	먼지가 철썩~ 붙는다	fix	sound
+sound:kata-word	ベターな方法	베터인 방법	keep	sound
+sound:kata-word	ベターって何	has:베터	keep	sound

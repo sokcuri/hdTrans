@@ -82,3 +82,12 @@ segmentation:final-predicate	駅前にございます お店です。	lacks:니�
 segmentation:final-predicate	三十分後に始まります 会議です。	30분 후에 시작합니다 회의입니다.	keep	segment
 segmentation:final-predicate	一回冷ます はい。	한 번 식힌다 네.	keep	segment
 segmentation:final-predicate	人をだました はい。	사람을 속였다 네.	keep	segment
+segmentation:final-predicate	分かるやろ お前	알겠지 너	fix	segment
+segmentation:final-predicate	絶対モテへんやろ こんなヤツ。	절대 인기 없지 이런 녀석.	fix	segment
+segmentation:final-predicate	このやろ 待て	이 자식 기다려	keep	segment
+segmentation:final-predicate	カッコイイ １人で冬の海に	멋지다 혼자서 겨울의 바다에	fix	segment
+segmentation:final-predicate	コケなきゃ 大丈夫	넘어지지 않으면 괜찮아	fix	segment
+segmentation:final-predicate	勝たなきゃ 意味がない	이기지 않으면 의미가 없다	fix	segment
+segmentation:final-predicate	急がなきゃ 急がなきゃ	서둘러야 한다 서둘러야 한다	keep	segment
+segmentation:final-predicate	今度さ ２人で行こう	has:다음에 2명	keep	segment
+segmentation:final-predicate	もう決まっとるじゃろう わしは	벌써 정해져 있겠지 나는	fix	segment

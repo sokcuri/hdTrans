@@ -50,3 +50,23 @@ normalize:toku	「あーそれから、いつもの居酒屋、連絡入れと�
 normalize:toku	フタサンマルマル。提督、お疲れだな。明日も忙しいだろ？ ちと寝とけって。ああ、お疲れ。	2300. 제독, 피곤하네. 내일도 바쁘지? 좀 자 두라고. 아, 수고했어.	fix	normalize
 normalize:fused-adjective	いいじゃん細けえことはよ！	좋잖아 사소한 일은!	fix	normalize
 normalize:spoken-verb	何か もう分かっちゃってんじゃん この２人は	뭔가 벌써 알아 버렸지 이 2명은	keep	normalize
+normalize:ru-contraction	ボケんだから。	바보짓을 하니까.	fix	normalize
+normalize:ru-contraction	消費がコケんですよ。	소비가 넘어지는 거예요.	fix	normalize
+normalize:ru-contraction	マジウケんだけど	진짜 받는데	fix	normalize
+normalize:ru-contraction	ハゲんじゃない？	머리가 벗어지지 않아?	fix	normalize
+normalize:ru-contraction	どうせモテんだろ	어차피 인기를 끄는 거지	fix	normalize
+normalize:ru-contraction	マジでキレんすよ	진짜로 이성을 잃는 거예요	fix	normalize
+normalize:ru-contraction	バレんだろう	has:들키지 않	keep	normalize
+normalize:ru-contraction	チャンスをツカんだ	찬스를 잡았다	keep	normalize
+normalize:ru-contraction	店をタタんだ	lacks:는	keep	normalize
+normalize:ru-contraction	花がシボんだ	lacks:는	keep	normalize
+normalize:ru-contraction	パクられんだよ	훔쳐져	fix	normalize
+normalize:ru-contraction	カッコつけんだから	폼을 잡으니까	fix	normalize
+normalize:ru-contraction	ナメんなって言ったろ	얕보지 말라고 말했잖아	fix	normalize
+normalize:ru-contraction	ビビんなって	겁먹지 말라고	fix	normalize
+normalize:ru-contraction	ママなんだよ	has:엄마야	keep	normalize
+normalize:ru-contraction	トリさんの言うとおり	has:새 씨가	keep	normalize
+normalize:ru-contraction	そこがコクなんだな	has:깊은 맛이	keep	normalize
+sound:contracted-n	ふざけんなって言ったけど	장난치지 말라고 말했지만	fix	sound
+sound:contracted-n	もう くっつけんなって	이제 붙이지 말라고	fix	sound
+sound:contracted-n	あきらめんなって！	포기하지 말라고!	fix	sound

@@ -171,3 +171,11 @@ cx:datte-quote:20	酷いことしたって 自覚してる	심한 일 했다고 
 cx:datte-quote:20	過去から逃げるのはやめたって決めたし	과거부터 도망치는 것은 그만두었다고 결정했고	keep	rewrites
 dict:jisjk:260890	これが自分だって確認をしておかないと、不安になるって言ってたの	이것이 자신이라고 확인을 해 두지 않으면, 불안해진다고 했어	keep	local
 cx:datte-quote:20	ちょっと話して帰ってもらったってミドリさんが説明してくれた	조금 이야기해 돌아갔다고 미도리 씨가 설명해 주었다	keep	rewrites
+cx:datte-quote:50	自転車 盗んだって本当なの？	자전거 훔쳤다는 게 사실이야?	fix	rewrites
+cx:datte-quote:50	ランチ食べにきたって本当？	런치 먹으러 왔다는 게 정말?	fix	rewrites
+cx:datte-quote:50	入院してたってウソやろ お前	입원하고 있었다는 게 거짓말이지 너	fix	rewrites
+cx:datte-quote:50	負けたって本当に悔しい	져도 정말 분하다	keep	rewrites
+cx:datte-quote:50	何を言ったって嘘だ。	lacks:다는 게	keep	rewrites
+cx:datte-quote:55	いも掘りに行ったってウソをついた	has:갔다는 거짓말을	fix	rewrites
+cx:datte-quote:55	つい いも掘りに行ったってウソをついちゃったんだ。	has:갔다는 거짓말을	fix	rewrites
+cx:datte-quote:55	死んだってウソをつくもんか	죽어도 거짓말을 할까 보냐	keep	rewrites

@@ -1,7 +1,7 @@
 # 규칙: GRM-3945
 rule	input	expected	kind	layer
 cx:volitional-will:20	ハァ… どこ行こう	하아… 어디 가지	fix	rewrites
-cx:volitional-will:20	綾乃ちゃん先からどうしたんやろう	아야노짱처에서 어떻게 한 하지	fix	rewrites
+cx:volitional-will:20	綾乃ちゃん先からどうしたんやろう	아야노짱처에서 어떻게 했을까	fix	rewrites
 cx:volitional-will:10	東京からどこへ行こう？	도쿄에서 어디에 갈까?	fix	rewrites
 cx:volitional-will:20	なにを恐れる必要がござろう	무엇을 무서워할 필요가 있지	fix	rewrites
 cx:volitional-will:10	どういう比率で始めよう？	어떤 비율로 시작할까?	fix	rewrites

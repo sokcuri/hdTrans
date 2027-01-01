@@ -127,6 +127,7 @@ aux.stem-only	たい
 //= contraction.n-ru-noda	Starts of the text after a ん that says the る of a verb's dictionary form or potential in kanji before the の said short of んだ (負けんだよ 負けるんだよ, 褒められんだから 褒められるんだから); not before だろ, where the ん may be the negative of old speech.
 //= contraction.n-ru-no	Starts of the text after a ん that says the る of a verb's dictionary form before の (くっつけんのよ くっつけるのよ, 決めつけんの？), not of an ability, which the ん may deny (そうは見えんのよ), but for contraction.n-ru-no-ability.
 //= contraction.n-ru-no-ability	The members of contraction.n-ru-no before which it is the る of an ability too, a question of young speech (飲めんの？ 飲めるの？, 勝てんのかよ 勝てるのかよ).
+//= contraction.n-run-katakana	What after the ん of a verb written in katakana tells るん from the negative, longest first: the note run for るん (ボケんだから ボケるんだから, バレんですよ, モテんじゃん, キレんすか), ru for the る of a prohibition (ナメんなって ナメるなって), negative for the negative of old and western speech (バレんだろう, バレんじゃろ) (spec GRM-3960).
 //= contraction.n-nai	Starts of the text after a ん that says the ら of a godan verb's negative stem, the られ of a potential or the れ that ends an ichidan stem (分かんない 分からない, 信じらんない 信じられない, してくんない してくれない).
 //= contraction.n-nee	The same with ねえ for ない, which is written as ない (変わんねえ 変わらない, やってらんねえ やってられない).
 //= contraction.n-negative	Starts of the text after a ん that is the negative ない after an ichidan or potential stem (負けんぞ 負けないぞ, 忘れんよう 忘れないよう, 許せんから 許せないから, 食べんか 食べないか, 言わんとわからん 言わないとわからない), and but for ぞ, わ and かて after the negative stem of a godan verb with a kanji (待たんか 待たないか, 分からんし 分からないし, 断らんといかん 断らないといかん).
@@ -287,6 +288,7 @@ aux.stem-only	たい
 //= kana.ending-start-only	Kana that start the ending of an end row but no word, so that such an ending is no piece of a katakana run read as words (っしゅ of トリッシュ).
 //= kana.kin-before-chan	The kin, pet and other words before ちゃん the dictionary lacks in hiragana, which are no nickname (にいちゃん, わんちゃん, いっちゃん 一番).
 //= kana.native-katakana	Native words that writers spell in katakana for emphasis and that no katakana row has, KATAKANA=SPELLING: the protect stage reads them in that spelling (サイコー=最高 최고, ソノ=その 그, ドコ=どこ 어디; spec LEX-4823). Only words that are not given names as well (no カナリ, カナタ, ミナ, コヨイ).
+//= kana.native-katakana-noun	Adjectives in katakana that are also the noun of the quality, written so before が with no pause after it (カワイイが止まらない 귀여움이 멈추지 않는다) (spec LEX-8904).
 //= kana.spelled-ending	Polite endings and the copula that robotic or foreign speech spells in katakana right after the word they end (分かりマシタ 알겠습니다, 悪いデスよ, 校舎内ッスよ): read in hiragana there.
 //= kana.mimetic-adverb-frame	The second and fourth kana of a four-kana katakana run, in hiragana, that make it the shape of a native adverb (シッカリ, ヒンヤリ).
 //= ko-root.mimetic-adjective	Roots of Korean 하다 adjectives that the sound stage writes for a mimetic word (ふんわり 폭신, しっとり 촉촉): its している before a noun is the adjective (ふんわりしている髪 폭신한 머리카락).
@@ -684,7 +686,7 @@ aux.stem-only	たい
 //= spelling.paused-word	Words said with a pause inside whose tail is a word of its own, HEAD=TAIL with HEAD what the kana before the pause end in (どう……して どうして, ありがとう、ございます; spec SND-43).
 //= spelling.slurred	Slurred spellings of a demonstrative and its noun, of a casual なる and of すると after そう or こう, FROM=TO, read as TO where no hiragana other than a particle stands before them (そん時はそん時 その時はその時, あん子 あの子, やんなる 嫌になる, そーすっと そうすると; spec LEX-5076).
 //= spelling.slurred-inner	Spellings slurred inside a casual ending or phrase, FROM=TO, read as TO wherever they stand (行かなくっちゃ 行かなくちゃ, 言わなきゃよかった 言わなければよかった, 予感がすんだ 予感がするんだ; spec LEX-5076).
-//= spelling.slurred-initial	Spoken words with their first kana dropped or a くっ doubled, FROM=TO, read as TO only where a clause starts (んだよ、 なんだよ, んだその なんだその, んじゃーね じゃーね, でっか！ でかっ！).
+//= spelling.slurred-initial	Spoken words with their first kana dropped or a くっ doubled, FROM=TO, read as TO only where a clause starts (んだよ、 なんだよ, んだその なんだその, んじゃーね じゃーね, でっか！ でかっ！, ざけんな ふざけんな).
 //= spelling.variant	Spellings of a grammatical word written as its other spelling before lookup, VARIANT=SPELLING, so that both read alike (痛い程に 痛いほどに, 見たとき 見た時).
 //= spelling.variant-after-word	Kanji variants of spelling.variant also respelled after a kanji or katakana, not only after hiragana (子供程 子供ほど).
 //= spelling.variant-after-predicate	Kanji variants of spelling.variant that are the grammatical word only after an inflected word or the particle の as the analysis reads the text before them, and before a word of spelling.variant-after-predicate-next (慌てた様に 慌てたように, 太陽の様な 太陽のような); after a noun or a name they stay (ひなた様に, あなた様に).
@@ -990,6 +992,7 @@ adverb.gradual	日に日に
 adverb.gradual	少しずつ
 adverb.gradual	みるみる
 adverb.habitual	いつも
+adverb.habitual	いっつも
 adverb.habitual	毎日
 adverb.habitual	毎晩
 adverb.habitual	毎朝
@@ -1016,6 +1019,7 @@ adverb.habit	毎月
 adverb.habit	毎年
 adverb.habit	毎回
 adverb.habit	いつも
+adverb.habit	いっつも
 adverb.habit	普段
 adverb.habit	ふだん
 adverb.habit	普通
@@ -1027,6 +1031,7 @@ adverb.habit	常に
 
 adverb.observation	よく
 adverb.observation	いつも
+adverb.observation	いっつも
 adverb.observation	随分
 adverb.observation	ずいぶん
 adverb.observation	なかなか
@@ -1420,6 +1425,46 @@ contraction.n-ru-no	のって
 contraction.n-ru-no-ability	の？
 contraction.n-ru-no-ability	の?
 contraction.n-ru-no-ability	のかよ
+
+contraction.n-run-katakana	だろう	negative
+contraction.n-run-katakana	じゃろ	negative
+contraction.n-run-katakana	でしょう	negative
+contraction.n-run-katakana	でした	negative
+contraction.n-run-katakana	だ	run
+contraction.n-run-katakana	です	run
+contraction.n-run-katakana	でしょ	run
+contraction.n-run-katakana	じゃ	run
+contraction.n-run-katakana	なって	ru
+contraction.n-run-katakana	なっつ	ru
+contraction.n-run-katakana	なと	ru
+contraction.n-run-katakana	っす	run
+contraction.n-run-katakana	ッス	run
+contraction.n-run-katakana	すか	run
+contraction.n-run-katakana	すよ	run
+contraction.n-run-katakana	すね	run
+contraction.n-run-katakana	すけ	run
+contraction.n-run-katakana	すが	run
+contraction.n-run-katakana	すし	run
+contraction.n-run-katakana	すわ	run
+contraction.n-run-katakana	す。	run
+contraction.n-run-katakana	す、	run
+contraction.n-run-katakana	す！	run
+contraction.n-run-katakana	す？	run
+contraction.n-run-katakana	す…	run
+contraction.n-run-katakana	す」	run
+contraction.n-run-katakana	スか	run
+contraction.n-run-katakana	スよ	run
+contraction.n-run-katakana	スね	run
+contraction.n-run-katakana	スけ	run
+contraction.n-run-katakana	スが	run
+contraction.n-run-katakana	スし	run
+contraction.n-run-katakana	スわ	run
+contraction.n-run-katakana	ス。	run
+contraction.n-run-katakana	ス、	run
+contraction.n-run-katakana	ス！	run
+contraction.n-run-katakana	ス？	run
+contraction.n-run-katakana	ス…	run
+contraction.n-run-katakana	ス」	run
 
 contraction.n-nai	ない
 contraction.n-nai	なかっ
@@ -4241,6 +4286,7 @@ kana.native-katakana	コロシ=殺し
 kana.native-katakana	スベ=すべ
 kana.native-katakana	ナメ=なめ
 kana.native-katakana	ナンボ=なんぼ
+kana.native-katakana-noun	カワイイ=可愛さ
 kana.spelled-ending	です
 kana.spelled-ending	でした
 kana.spelled-ending	でしょう
@@ -5232,6 +5278,7 @@ word.turn-manner	ああ
 word.turn-manner	どう
 word.turn-manner	いざと
 adverb.habit-clause	いつも
+adverb.habit-clause	いっつも
 adverb.habit-clause	毎日
 adverb.habit-clause	毎晩
 adverb.habit-clause	毎朝
@@ -7811,6 +7858,7 @@ question.wonder-not	どこも
 question.wonder-not	どこでも
 question.wonder-not	いつか
 question.wonder-not	いつも
+question.wonder-not	いっつも
 question.wonder-not	いつでも
 question.wonder-not	いつの間
 question.wonder-not	なぜか
@@ -8592,6 +8640,10 @@ spelling.slurred-initial	んじゃー=じゃー
 spelling.slurred-initial	んじゃあ=じゃあ
 spelling.slurred-initial	でっか！=でかっ！
 spelling.slurred-initial	でっか!=でかっ!
+spelling.slurred-initial	ざけん=ふざけん
+spelling.slurred-initial	ざけや=ふざけや
+spelling.slurred-initial	ざけて=ふざけて
+spelling.slurred-initial	ざけた=ふざけた
 spelling.variant	程=ほど
 spelling.variant	位=くらい
 spelling.variant	等=など
@@ -10227,6 +10279,7 @@ adverb.frequency	毎回
 adverb.frequency	毎度
 adverb.frequency	ずっと
 adverb.frequency	いつも
+adverb.frequency	いっつも
 adverb.frequency	よく
 adverb.frequency	時々
 adverb.frequency	たまに
@@ -12715,6 +12768,7 @@ adverb.fact-question	まったく
 adverb.fact-question	あまり
 adverb.fact-question	あんまり
 adverb.fact-question	いつも
+adverb.fact-question	いっつも
 adverb.fact-question	普段
 adverb.fact-question	最近
 adverb.fact-question	ずっと
@@ -17647,8 +17701,10 @@ noun.trouble	骨折
 //= segment.no-predicate	Words that end like a predicate and are none, before a space.
 //= segment.polite-final	Polite endings that describe no noun: a space after one ends the phrase (分かります イヤホンで, 選びました 20番の).
 //= segment.copula-final	Ends of the copula だ and the explanatory んだ in kana, which describe no noun (助かったんだ もっと, 好きだ もう); not the past of a verb (並んだ, 泳いだ).
+//= segment.guess-final	The casual guess in the Kansai やろ and the western じゃろう, which ends its phrase before any word after a space (分かるやろ お前 알겠지 너, 決まっとるじゃろう お前).
+//= segment.condition-judged	Words after a space that judge the condition なきゃ or なくちゃ before them, which is then no duty (コケなきゃ 大丈夫 넘어지지 않으면 괜찮아).
 //= segment.reply-phrase	Replies and cries of relief that end their phrase when they stand alone before a space (わかった ご苦労).
-//= segment.clause-opener	Words that open a clause after a predicate and a space (行きたい でも, 終わった だから).
+//= segment.clause-opener	Words that open a clause after a predicate and a space (行きたい でも, 終わった だから), and who does alone or by twos what follows (暗い １人で食べてる).
 //= segment.reply-opener	Replies and calls that stand alone after a predicate and a space (やりたい はい).
 //= segment.introduces	Copulas after a noun that introduces who speaks, whom a polite form before a space may describe (横浜から参りました 佐藤です).
 //= segment.naming	Words of naming after a noun, which a polite form before a space describes (司会を務めます 佐藤と申します).
@@ -18832,6 +18888,9 @@ segment.function-word	おいしさ
 segment.function-word	わたくし
 segment.function-word	ばっちり
 segment.function-word	かんきつ類
+segment.function-word	はちまき
+segment.function-word	はちみつ
+segment.function-word	みょうが
 adverb.manner-of-saying	そう
 adverb.manner-of-saying	こう
 adverb.manner-of-saying	どう
@@ -19137,6 +19196,15 @@ segment.no-predicate	それだ
 segment.no-predicate	これだ
 segment.no-predicate	という
 segment.no-predicate	っていう
+segment.no-predicate	このやろ
+segment.no-predicate	そのやろ
+segment.no-predicate	あのやろ
+segment.no-predicate	ばかやろ
+segment.no-predicate	バカやろ
+segment.no-predicate	馬鹿やろ
+segment.no-predicate	くそやろ
+segment.no-predicate	クソやろ
+segment.no-predicate	てやろ
 segment.polite-final	ます
 segment.polite-final	ました
 segment.polite-final	ません
@@ -19164,6 +19232,26 @@ segment.copula-final	ここだ
 segment.copula-final	どこだ
 segment.copula-final	だれだ
 segment.copula-final	ほんとだ
+segment.guess-final	やろ
+segment.guess-final	じゃろう
+segment.guess-final	じゃろ
+segment.condition-judged	大丈夫
+segment.condition-judged	無理
+segment.condition-judged	駄目
+segment.condition-judged	意味
+segment.condition-judged	命
+segment.condition-judged	終わり
+segment.condition-judged	終わる
+segment.condition-judged	分から
+segment.condition-judged	分かん
+segment.condition-judged	始まら
+segment.condition-judged	始まん
+segment.condition-judged	間に合
+segment.condition-judged	損
+segment.condition-judged	困る
+segment.condition-judged	死ぬ
+segment.condition-judged	死ん
+segment.condition-judged	負け
 segment.reply-phrase	わかった
 segment.reply-phrase	分かった
 segment.reply-phrase	判った
@@ -19186,6 +19274,14 @@ segment.clause-opener	だが
 segment.clause-opener	ところで
 segment.clause-opener	とりあえず
 segment.clause-opener	もしかして
+segment.clause-opener	1人で
+segment.clause-opener	１人で
+segment.clause-opener	一人で
+segment.clause-opener	ひとりで
+segment.clause-opener	2人で
+segment.clause-opener	２人で
+segment.clause-opener	二人で
+segment.clause-opener	ふたりで
 segment.reply-opener	はい
 segment.reply-opener	うん
 segment.reply-opener	ええ

@@ -171,3 +171,19 @@ dict:w:48804	こうじさんです。	코지 씨입니다.	keep	lookup
 dict:w:48804	こうじ君が来た。	코지 군이 왔다.	fix	lookup
 dict:w:48803	こうじゃない。	has:이러하지 않	keep	lookup
 dict:w:48185	本当かどうかなんて話はよそう。	has:어떤지 하는 이야기	fix	lookup
+constraint:katakana-noun-before-nanda	何のボケやねん！	무슨 개그야!	fix	lookup
+constraint:katakana-noun-before-nanda	どんなボケやねん	어떤 개그야	fix	lookup
+constraint:katakana-noun-before-nanda	ボケなきゃ損だ	has:바보짓	keep	lookup
+constraint:kotoba-before-kka	こんなことばっか やってりゃ	has:이런 일뿐	fix	lookup
+constraint:kotoba-before-kka	嫌なことばっかだ	싫은 일뿐이다	fix	lookup
+constraint:kotoba-before-kka	ことばを覚える	has:말을	keep	lookup
+constraint:function-word-cut	ほうふつとさせるはちまき姿	떠올리게 하는 머리띠 모습	fix	lookup
+constraint:function-word-cut	香りのあるはちみつで食べた	향기가 있는 벌꿀로 먹었다	fix	lookup
+constraint:function-word-cut	大葉ですとかみょうがを	has:양하를	fix	lookup
+constraint:function-word-cut	今日ははちまきをする	has:오늘은 머리띠를	keep	lookup
+analysis:shorter-ending	ハゲてるとこ。	머리가 벗어져 있는 곳.	fix	analysis
+analysis:shorter-ending	今整理してるとこ。	지금 정리하고 있는 곳.	fix	analysis
+analysis:shorter-ending	いいとこ。	좋은 데.	keep	analysis
+analysis:shorter-ending	食べるとこんな味	has:먹으면 이런	keep	analysis
+analysis:shorter-ending	狭いとこなんですけど	좁은 곳인데요	fix	analysis
+analysis:shorter-ending	今食べてるとこなんだ	지금 먹고 있는 곳이야	fix	analysis
