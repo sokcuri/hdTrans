@@ -2393,17 +2393,15 @@ bool TeFollows(char32_t b, bool de) {
 
 // The drawn ちゃあ or じゃあ of ては, では before いる in kana (負けちゃあいられない, 知っちゃあいるが, 死んじゃあいねえ): ては, では,
 // since the ちゃ of しまう is not drawn before its い (spec LEX-5014). Before it stands the stem of a て form: a kanji that is
-// a stem of its own (見ちゃあいない; 持ちゃあ is 持てば), a kana of the i or e row, or っ or ん after the start of the word. Not
-// after めっ, むっ or ちっ, where the ちゃ ends an adverb or an adjective (めっちゃあいた, ちっちゃあいな), nor the んじゃあ of
-// then, which opens a clause.
+// a stem of its own (見ちゃあいない; 持ちゃあ is 持てば), a kana of dialect.drawn-cha-stem, or っ or ん after the start of the word.
+// Not after a member of dialect.drawn-cha-not (めっちゃあいた, ちっちゃあいな), nor the んじゃあ of then, which opens a clause.
 bool DrawnTeWaIru(std::string_view s, size_t pos, Match& m) {
     const bool de = s.substr(pos).starts_with("じゃ");
     if (pos == 0 || (!de && !s.substr(pos).starts_with("ちゃ"))) return false;
     size_t p = pos + std::string_view("ちゃ").size();
     if (!OneOf(s, p, U"あぁーァア")) return false;
     while (OneOf(s, p, U"あぁーァア")) {}
-    static constexpr std::string_view kIru[] = {"いな", "いね", "いる", "いた", "いて", "いら", "いま", "いれ"};
-    if (std::none_of(std::begin(kIru), std::end(kIru), [&](std::string_view w) { return s.substr(p).starts_with(w); })) return false;
+    if (dict::StartsWithMember(HDTRANS_CLASS("dialect.drawn-cha-iru"), s.substr(p)) == 0) return false;
     const std::string_view head = s.substr(0, pos);
     const text::Rune last = LastRune(head);
     if (de && !TeFollows(last.cp, de) && s.substr(p).starts_with("いられ") && CopulaFollows(head)) {
@@ -2416,8 +2414,9 @@ bool DrawnTeWaIru(std::string_view s, size_t pos, Match& m) {
     const std::string_view before = head.substr(0, head.size() - last.size);
     const char32_t b = before.empty() ? 0 : LastRune(before).cp;
     if (de || last.cp == U'っ') {
-        if (!(IsKanjiClass(b) || IsHiraganaClass(b)) || (!de && In(b, U"めむち"))) return false;
-    } else if (IsKanjiClass(last.cp) ? !VowelStemIs(head.substr(before.size())) : !In(last.cp, U"いきぎしじちびみりえけげせてねべめれ")) {
+        if (!(IsKanjiClass(b) || IsHiraganaClass(b)) || dict::EndsWithMember(HDTRANS_CLASS("dialect.drawn-cha-not"), head) > 0) return false;
+    } else if (IsKanjiClass(last.cp) ? !VowelStemIs(head.substr(before.size()))
+                                     : dict::EndsWithMember(HDTRANS_CLASS("dialect.drawn-cha-stem"), head) == 0) {
         return false;
     }
     m.group[1] = de ? "では" : "ては";

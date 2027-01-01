@@ -111,8 +111,10 @@
 aux.stem-only	たい
 //= aux.te-start	Starts of the auxiliaries that follow a て form (ている, てしまう, てほしい, ていただく).
 //= casual.ikanai-after	The particles, phrases and adverbs of going well after which a kana いか with the casual negative ねえ or ん is the negative of いく, it won't do (そうはいかねえ, わけにはいかん, うまくいかねえ), not the かねる of いいかねえ nor the ダメ of それはいかん.
-//= casual.inee-before	Ends of the text before いる in kana said with the casual negative ねえ (いねえ, いられねえ), so that the い is いる and no 稲 (誰もいねえ, もういねえよ, 入っていねえ, 殺しちゃいねえ, 待っちゃいられねえ).
-//= casual.inee-before-not	Ends of that kind that are the stem of an adjective whose い the ね follows (ちっちゃいねえ 작네).
+//= casual.inee-before	Ends of the text before いねえ and いられねえ in kana after which the い is いる before any word: a て form or the ちゃ or じゃ of one, しか, もう, まだ (入っていねえ奴, 殺しちゃいねえ, 待っちゃいられねえ).
+//= casual.inee-before-not	Ends of casual.inee-before that are the stem of an adjective whose い the ね follows (ちっちゃいねえ 작네).
+//= casual.inee-before-particle	Particles before いねえ and いられねえ in kana, after which the い is いる only before a mark, an ending or a final particle (誰もいねえ, ここにはいねえよ), since an adjective may end in the same kana (ながいねえこの列, おもいねえ荷物が).
+//= casual.inee-follower-not	What after the ねえ of いねえ makes another word of it or draws it out: ねえさん, ねえちゃん, いねえぇ.
 //= casual.nna-word	Words that end in んな and are no prohibition spelled with ん (ごめんな is no ごめるな).
 //= casual.nna-prohibition-stem	Stems of godan verbs in る whose ん said for る before な is a prohibition, not the request りな (触んな 만지지 마, 殴んなって; spec LEX-5073); other godan stems stay (帰んな, 頑張んな).
 //= casual.ni-naru-stem	Adjectival nouns of dislike and failure whose になる is said んなる (嫌んなる, だめんなっちゃう), STEM or STEM=WRITTEN: before んな and a kana of なる, the に of becoming (spec LEX-5074).
@@ -180,7 +182,7 @@ aux.stem-only	たい
 //= ending.taunt-not-after	The kana after which よーだ of ending.taunt is ようだ spelled long, not a sulky tag (夢のよーだ, 静かなよーだ).
 //= ending.voice-condition	Conditions and concessions after (ら)れ: when the main clause is a trouble of stem.adverse-outcome the (ら)れ is the passive (見られたら困る), and a word of word.ability-scope before one makes no potential (誰だってそう言われたら).
 //= ending.voice-desire	Forms of wanting after (ら)れ, which only the passive takes (褒められたい, 見られたくない).
-//= ending.te-topic	Ends of the text before a form of いる that are the は after a て form, written out or contracted (感じてはいた, 飲んではいた, 泳いではいた, 知っちゃいた, 死んじゃいない), so that the word after them is the いる of that form, no word spelled like it (いたんだ, いた 痛い; spec LEX-5014). では alone is also the particle (ここではいた) and is none.
+//= ending.te-topic	Ends of the text before いたんだ that are the は after a て form, written out or contracted (感じてはいたんだ, 飲んではいたんだ, 泳いではいたんだ, 分かっちゃいたんだ, 死んじゃいたんだ), so that いたんだ is the いる of that form with the んだ that explains, not the word 있었다 nor 傷んだ (spec LEX-5014). では alone is also the particle (ここではいたんだ) and is none.
 //= ending.te-iru-bare	Ends of a contracted ている (てますか, てるんですか, てるの, てませんか) whose ending rows write the plain present with no 고 있 (spec REG-16).
 //= ending.voice-readily	Words on the stem form after (ら)れ that say how readily, how much or how long it happens, which only the passive takes (忘れられやすい, 見られにくい, 忘れられがち, 見られすぎる, 言われ続ける; the potential of one is 言い続けられる), and かね of what may well happen after (ら)れ or せ (誤解されかねない, 狂わせかねない -게 할 수도 있다; LEX-7507).
 //= ending.voice-polite	Polite forms after (ら)れ; in a question with no subject they ask the listener, whose act the (ら)れ honours (何を読まれているんですか 무엇을 읽고 계십니까).
@@ -429,6 +431,9 @@ aux.stem-only	たい
 //= dialect.predicate-word	Spoken and regional predicates read as their standard form where a word starts, before the end, a mark, a sentence particle, か, って, から, けど, の, ん, です or べ, longest first, the note the standard form (わぁった わかった, いがった よかった) (spec LEX-8101).
 //= dialect.pronoun-before-particle	Regional pronouns read as their standard form where a word starts before a particle or ら, the note the standard form (おどれは お前は, わいの わしの); before a comma or the end they stay (おどれ！ is the order to dance) (spec LEX-8101).
 //= dialect.adverb-before-verb	Regional adverbs read as their standard form where a word starts before a verb in kanji, the note the standard form (ようも抜かした よくも) (spec LEX-8101).
+//= dialect.drawn-cha-iru	Starts of the forms of いる in kana before which the drawn ちゃあ or じゃあ is ては or では (負けちゃあいられない, 知っちゃあいるが) (spec LEX-5014).
+//= dialect.drawn-cha-not	Ends of the text before the drawn ちゃあ whose ちゃ ends an adverb or an adjective (めっちゃあいた, ちっちゃあいな).
+//= dialect.drawn-cha-stem	The kana that end the stem of a て form before the drawn ちゃあ: the i row and the e row (生きちゃあいる, 食べちゃあいない) but め, for めちゃ is an adverb (めちゃあいたい).
 //= adverb.western-kosoado	The western こ, そ, ど words in がん and げん, the note the plain adverb they stand for before the copula or a sentence particle that ends the sentence (そがんです 그래요, そがんね 그래, こげんか); before a verb or a noun the word stage reads them (そがん人 그런 사람).
 //= conjunction.archaic-start	Old conjunctions read only where they open a sentence or a quote, longest first, the note their plain form (されば、行こう 그러니까, 가자); inside a sentence they are verb forms and stay (攻撃されば, 大人になれど, お出で下されば).
 //= tail.negative-ni	Tails that begin with に after a negative in ない and make a construction of it (来ないに決まってる, 来ないにしても, 誰も来ないに越したことはない): こないに before them is 来ないに, not the Kansai こんなに (こないに大きい).
@@ -865,7 +870,7 @@ aux.stem-only	たい
 //= word.dismissal	Starts of the predicates that brush something aside without a negative ending (嫌い, どうでもいい): a など, なんか or なんて after a noun before one belittles it (spec LEX-90, LEX-91).
 //= word.agree-answer	Words of firm agreement that start an answer (そうそう, 確かに), after which 一緒 standing alone after a comma is 똑같아 (そうそう、一緒。 맞아 맞아, 똑같아).
 //= word.ability-scope	Words that make the (ら)れ of their clause the potential: anyone, any time or anywhere, or by oneself (誰でも着られる, 自分で決められる).
-//= word.iru-form	Words of the dictionary that a form of いる or いらっしゃる starts (いろ 色, いよう 異様, いたみ 痛み, いらっしゃい 어서 오세요): right after a て form, or the は of one (ending.te-topic), the text is that いる or いらっしゃる (待っていろよ, 何していようかな, 悔しがっていたみたい, 聞いてはいたみたい, 洗っていらっしゃい). いたって has a rule of its own: after は it is 至って (彼にとってはいたって普通だ).
+//= word.iru-form	Words of the dictionary that a form of いる or いらっしゃる starts (いろ 色, いよう 異様, いたって 至って, いたみ 痛み, いらっしゃい 어서 오세요): right after a て form the text is that いる or いらっしゃる (待っていろよ, 何していようかな, 悔しがっていたみたい, 洗っていらっしゃい).
 //= word.liar-retort	The retort "liar!", spelled as the imperative of telling lies (嘘つけ 거짓말하지 마); before an ending of that verb it is the verb (嘘つけば, 嘘つけない; spec LEX-8331).
 //= word.te-verb-stem	Adverbs and particle phrases spelled as the stem of a verb; before て and いただいて they are that verb (に比べていただいて 에 비해 주시고, とりわけていただいて; spec GRM-8336).
 //= word.te-verb-word	Adverbs and particle phrases spelled as the て form of a verb; before いただいて they are that verb (改めていただいて 고쳐 주시고; spec GRM-8336).
@@ -1354,10 +1359,6 @@ casual.ikanai-after	ああは
 casual.ikanai-after	うまく
 casual.ikanai-after	上手く
 
-casual.inee-before	も
-casual.inee-before	は
-casual.inee-before	が
-casual.inee-before	に
 casual.inee-before	しか
 casual.inee-before	もう
 casual.inee-before	まだ
@@ -1370,6 +1371,20 @@ casual.inee-before-not	ちっちゃ
 casual.inee-before-not	ちいちゃ
 casual.inee-before-not	ちーちゃ
 casual.inee-before-not	ちぃちゃ
+
+casual.inee-before-particle	も
+casual.inee-before-particle	は
+casual.inee-before-particle	が
+casual.inee-before-particle	に
+
+casual.inee-follower-not	さん
+casual.inee-follower-not	さま
+casual.inee-follower-not	ちゃん
+casual.inee-follower-not	ぇ
+casual.inee-follower-not	え
+casual.inee-follower-not	ー
+casual.inee-follower-not	～
+casual.inee-follower-not	〜
 
 casual.nna-word	ごめんな
 casual.nna-word	ありえんな
@@ -8586,9 +8601,6 @@ spelling.slurred-inner	ていらんない=ていられない
 spelling.slurred-inner	でいらんない=でいられない
 spelling.slurred-inner	もいらんない=もいられない
 spelling.slurred-inner	はいらんない=はいられない
-spelling.slurred-inner	ちゃいらんない=ちゃいられない
-spelling.slurred-inner	んじゃいらんない=んじゃいられない
-spelling.slurred-inner	いじゃいらんない=いじゃいられない
 spelling.slurred-inner	ていらんねえ=ていられない
 spelling.slurred-inner	ていらんねぇ=ていられない
 spelling.slurred-inner	ていらんねー=ていられない
@@ -8598,15 +8610,12 @@ spelling.slurred-inner	んでいらんねー=んでいられない
 spelling.slurred-inner	いでいらんねえ=いでいられない
 spelling.slurred-inner	いでいらんねぇ=いでいられない
 spelling.slurred-inner	いでいらんねー=いでいられない
-spelling.slurred-inner	ちゃいらんねえ=ちゃいられない
-spelling.slurred-inner	ちゃいらんねぇ=ちゃいられない
-spelling.slurred-inner	ちゃいらんねー=ちゃいられない
-spelling.slurred-inner	んじゃいらんねえ=んじゃいられない
-spelling.slurred-inner	んじゃいらんねぇ=んじゃいられない
-spelling.slurred-inner	んじゃいらんねー=んじゃいられない
-spelling.slurred-inner	いじゃいらんねえ=いじゃいられない
-spelling.slurred-inner	いじゃいらんねぇ=いじゃいられない
-spelling.slurred-inner	いじゃいらんねー=いじゃいられない
+spelling.slurred-inner	いちゃいらんねえ=いちゃいられない
+spelling.slurred-inner	しちゃいらんねえ=しちゃいられない
+spelling.slurred-inner	いちゃいらんねぇ=いちゃいられない
+spelling.slurred-inner	しちゃいらんねぇ=しちゃいられない
+spelling.slurred-inner	いちゃいらんねー=いちゃいられない
+spelling.slurred-inner	しちゃいらんねー=しちゃいられない
 spelling.slurred-inner	ておくんなさい=てください
 spelling.slurred-inner	こうすんだよ=こうするんだよ
 spelling.slurred-inner	こうすんだけど=こうするんだけど
@@ -11027,6 +11036,7 @@ word.demo-concessive	いくら
 
 word.iru-form	いろ
 word.iru-form	いよう
+word.iru-form	いたって
 word.iru-form	いたみ
 word.iru-form	いらっしゃい
 word.iru-form	いらっしゃいます
@@ -17443,6 +17453,34 @@ dialect.pronoun-before-particle	おどれ	お前
 dialect.pronoun-before-particle	わい	わし
 dialect.pronoun-before-particle	おら	俺
 dialect.adverb-before-verb	ようも	よくも
+dialect.drawn-cha-iru	いな
+dialect.drawn-cha-iru	いね
+dialect.drawn-cha-iru	いる
+dialect.drawn-cha-iru	いた
+dialect.drawn-cha-iru	いて
+dialect.drawn-cha-iru	いら
+dialect.drawn-cha-iru	いま
+dialect.drawn-cha-iru	いれ
+dialect.drawn-cha-not	めっ
+dialect.drawn-cha-not	むっ
+dialect.drawn-cha-not	ちっ
+dialect.drawn-cha-stem	い
+dialect.drawn-cha-stem	き
+dialect.drawn-cha-stem	ぎ
+dialect.drawn-cha-stem	し
+dialect.drawn-cha-stem	じ
+dialect.drawn-cha-stem	ち
+dialect.drawn-cha-stem	び
+dialect.drawn-cha-stem	み
+dialect.drawn-cha-stem	り
+dialect.drawn-cha-stem	え
+dialect.drawn-cha-stem	け
+dialect.drawn-cha-stem	げ
+dialect.drawn-cha-stem	せ
+dialect.drawn-cha-stem	て
+dialect.drawn-cha-stem	ね
+dialect.drawn-cha-stem	べ
+dialect.drawn-cha-stem	れ
 verb.lookalike-object	を
 verb.lookalike-object	で
 verb.lookalike-te	んで

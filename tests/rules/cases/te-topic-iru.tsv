@@ -45,8 +45,13 @@ normalize:casual-inee	俺もひねくれちゃいねェが	has:비뚤어지지�
 normalize:casual-inee	忙しいんだつきあっちゃいられねえよ。	has:사귀고 있을 수 없어	fix	normalize
 normalize:casual-inee	聞いちゃいらんねえや！	has:듣고 있을 수 없	fix	normalize
 normalize:casual-inee	どこにも全然載っていねえッ！	has:실려 있지 않아	fix	normalize
-normalize:casual-inee	親もいねえガキだ。	has:없는 꼬맹이	fix	normalize
+normalize:casual-inee	ここには誰もいねえが、	has:아무도 없지만	fix	normalize
+normalize:casual-inee	もう誰もいねえや。	lacks:벼	keep	normalize
 normalize:casual-inee	ちっちゃいねえ。	작구나.	keep	normalize
+normalize:casual-inee	ながいねえこの列。	길구나 이 열.	keep	normalize
+normalize:casual-inee	おもいねえ荷物が。	lacks:않	keep	normalize
+normalize:casual-inee	みかんじゃいらんねえ。	lacks:있을 수 없	keep	normalize
+normalize:casual-inee	おもちゃいらんねえ。	lacks:있을 수 없	keep	normalize
 normalize:casual-inee	手のいねえさん	lacks:없	keep	normalize
 normalize:casual-inee	赤い稲だねえ。	has:벼	keep	normalize
 normalize:drawn-te-topic	僕も負けちゃあいられない。	has:지고 있을 수 없다	fix	normalize
@@ -55,6 +60,7 @@ normalize:drawn-te-topic	死んじゃあいねえ。	죽지는 않았다.	fix	no
 normalize:drawn-te-topic	いつまでも子供じゃあいられない。	has:아이로는 있을 수 없다	fix	normalize
 normalize:drawn-te-topic	じゃあいるのか。	그럼 있는 건가.	keep	normalize
 normalize:drawn-te-topic	めっちゃあいたい。	엄청 만나고 싶다.	keep	normalize
+normalize:drawn-te-topic	めちゃあいたいんだけど。	엄청 만나고 싶은데.	keep	normalize
 normalize:drawn-te-topic	聞く耳持ちゃあいなかったぞ！	lacks:가질 수 있	keep	normalize
 constraint:chau-verb-before-iru	遠くには行っちゃいねぇ。	멀리는 가지는 않는다.	fix	lookup
 constraint:chau-verb-before-iru	誰もついて来ちゃいねえか？	has:따라오지는 않	fix	lookup
@@ -64,14 +70,21 @@ constraint:chau-verb-before-iru	行っちゃいますよ。	가버려요.	keep	l
 constraint:chau-verb-before-iru	今のうちにやっちゃいたい。	lacks:고는 있	keep	lookup
 constraint:jau-verb-before-iru	まだしんじゃいないよ。	lacks:버려	fix	lookup
 constraint:jau-verb-before-iru	しんじゃいますよ。	죽어버려요.	keep	lookup
-constraint:ita-after-te	わかっちゃいたさ…	has:알고는 있었지	fix	lookup
+constraint:ita-after-te	うすうすその正体に感づいてはいたんだ。	has:고는 있던 거야	fix	lookup
+constraint:ita-after-te	人によってはいたむ。	사람에 따라서는 손상된다.	keep	lookup
+constraint:ita-after-te	物によってはいたんでいる。	물건에 따라서는 손상되고 있다.	keep	lookup
+constraint:ita-after-te	めっちゃいたそうだな。	엄청 아파 보이네.	keep	lookup
 constraint:ita-after-te	彼の肩がいたさ。	lacks:있었지	keep	lookup
 constraint:itanda-after-te	なんとなく感じてはいたんだけど…。	has:느끼고는 있었는데	fix	lookup
-constraint:itanda-after-te	話をつけてはいたんだけど…。	has:붙이고는 있었는데	fix	lookup
+constraint:itanda-after-te	流れては いたんだけど…。	has:흐르고는 있었는데	fix	lookup
+constraint:itanda-after-te	わかっちゃいたんだけど	has:알고는 있었는데	fix	lookup
+constraint:itanda-after-te	猫がめっちゃいたんだよ。	고양이가 엄청 있었어.	keep	lookup
 constraint:itanda-after-te	ここではいたんだけど、	lacks:고는 있	keep	lookup
-constraint:iru-form-after-te	前から知ってはいたみたいだ。	has:알고는 있던 것 같다	fix	lookup
-constraint:itatte-after-te	私としてはいたって真面目だ。	나로서는 매우 성실하다.	keep	lookup
-constraint:itatte-after-te	待っていたって無駄だ。	기다리고 있어도 쓸데없다.	keep	lookup
+constraint:iru-form-after-te	人によってはいろが違って見える。	사람에 따라서는 색이 달라 보인다.	keep	lookup
+constraint:iru-form-after-te	私としてはいたって真面目だ。	나로서는 매우 성실하다.	keep	lookup
+constraint:iru-form-after-te	待っていたって無駄だ。	기다리고 있어도 쓸데없다.	keep	lookup
+constraint:iru-form-after-te	かぼちゃいろの服。	호박 색의 옷.	keep	lookup
+constraint:iru-form-after-te	んじゃいらっしゃい。	has:어서 오세요	keep	lookup
 cx:neg-done:83	まだ終わってはいない仕事がある。	has:끝나지는 않은 일	fix	rewrites
 cx:neg-done:83	誰も殺しちゃいないわけだ。	has:죽이지는 않은 것이다	fix	rewrites
 cx:neg-done:83	誰も憎んじゃいないわけだ。	has:미워하지는 않는 것이다	keep	rewrites
@@ -79,6 +92,7 @@ cx:neg-done:84	まだ死んではいないけど	has:죽지는 않았	fix	rewrit
 cx:neg-done:84	何も消えてはいないけど	has:사라지지는 않	fix	rewrites
 cx:neg-done:84	まだ決まっちゃいないから	has:정해지지는 않았으니까	fix	rewrites
 cx:neg-done:84	今は殺しちゃいないよ。	has:죽이지는 않아	keep	rewrites
+cx:neg-done:84	それを短絡的に伝えてはいないか	그것을 단락적으로 전하지는 않는가	keep	rewrites
 cx:neg-done:84	誰も聞いてはいないよ。	has:듣지는 않아	keep	rewrites
 cx:neg-done:84	心配されるほど衰えちゃいないよ！	has:쇠하지는 않아	keep	rewrites
 cx:neg-done:85	おまえはまだ死んじゃいない。	has:죽지는 않았다	fix	rewrites

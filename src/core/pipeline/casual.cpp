@@ -105,7 +105,8 @@ bool PausedConditional(std::string_view before, std::string_view at) {
 }
 
 // (て|で|[一-龥々][かがさたなばまらわ]|[見来出居寝似着]|し|(?:わか|分か|判|知|つま|たま)ん)ね[ぇえ]([なよぜぞしんかけだっでじ]|$)
-// or い(?:られ)?ね[ぇえー] where a line starts or after a member of casual.inee-before,
+// or い(?:られ)?ね[ぇえー] after a member of casual.inee-before, or, before a mark, an ending or a final particle, where a line
+// starts or after a member of casual.inee-before-particle,
 // or (やら|[くにゃばて]なら)ね[ぇえー]([なよぜぞしんかけだっ]|$), or before a kanji or a sentence
 // end or a pause; not the particle やら after a kanji, なに or どう, nor the conditional なら
 // after a noun (君ならねぇ) or before a pause where PausedConditional holds (行くならねぇ、,
@@ -144,21 +145,23 @@ bool Nee(std::string_view s, size_t pos, Match& m) {
     }
     p = pos;
     if (OneOf(s, p, U"見来出居寝似着") && tail(p, true, false)) return true;
-    // いる in kana, or its potential いられ, where a line starts or after a member of casual.inee-before (誰もいねぇ、, ここにはいねー,
-    // もういねえよ, 入っていねえ, 殺しちゃいねえ, 待っちゃいられねえ; not the 稲 of いね), before a mark, a noun or any other word but the さん,
-    // さま or ちゃん that makes it ねえさん.
+    // いる in kana, or its potential いられ (not the 稲 of いね): after a て form, しか, もう or まだ before any word (入っていねえ奴,
+    // 殺しちゃいねえ, 待っちゃいられねえ); where a line starts or after a particle only before a mark, an ending or a final particle
+    // (誰もいねぇ、, ここにはいねー, 誰もいねえが; not ながいねえこの列).
     p = pos;
-    if (const std::string_view before = s.substr(0, pos);
-        (pos == 0 || (dict::EndsWithMember(HDTRANS_CLASS("casual.inee-before"), before) > 0 &&
-                      dict::EndsWithMember(HDTRANS_CLASS("casual.inee-before-not"), before) == 0)) &&
-        Lit(s, p, "い")) {
+    if (Lit(s, p, "い")) {
+        const std::string_view before = s.substr(0, pos);
         Lit(s, p, "られ");
         m.group[1] = Span(s, pos, p);
         if (Lit(s, p, "ね") && OneOf(s, p, U"ぇえー")) {
-            const std::string_view after = s.substr(p);
-            if (!In(after.empty() ? 0 : text::DecodeRune(after).cp, U"ぇえー～〜") && !after.starts_with("さん") && !after.starts_with("さま") &&
-                !after.starts_with("ちゃん")) {
+            if (dict::EndsWithMember(HDTRANS_CLASS("casual.inee-before"), before) > 0 &&
+                dict::EndsWithMember(HDTRANS_CLASS("casual.inee-before-not"), before) == 0 &&
+                dict::StartsWithMember(HDTRANS_CLASS("casual.inee-follower-not"), s.substr(p)) == 0) {
                 return Done(s, m, p, p, 2);
+            }
+            if ((pos == 0 || dict::EndsWithMember(HDTRANS_CLASS("casual.inee-before-particle"), before) > 0) &&
+                CharOrEnd(s, p, U"なよぜぞしんかけだっわのでじがや。、！？!?…‥」』）)>＞ 　", m, 2)) {
+                return true;
             }
         }
     }

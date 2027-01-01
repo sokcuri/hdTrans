@@ -59,10 +59,11 @@ enum class ConstraintContext : uint8_t {
     BeforeStem,         // a kanji or a hiragana that starts no particle, copula or auxiliary of the
                         // continuative right after the word, and no kanji or katakana word right before
                         // it (余り好き, 余り伸びない; not 余りの, 余りに, 余り、, 余り過ぎる, 余ります, 在庫余り)
-    AfterTeNotAdjective, // AfterTeForm, and no い, か, く, け, し or だ after the word (見ていたんだ)
-    AfterTe,            // right after て or で (待っていたって)
-    AfterTeForm,        // the same, or right after the は, ちゃ or じゃ of a て form (ending.te-topic: 黙っていたんだ, 感じてはいたんだ)
-    AfterTeBeforeTa,    // AfterTeForm with た after the word (待っていたって)
+    AfterTeNotAdjective, // right after て or で, or, before the んだ that explains, the は, ちゃ or じゃ of a て form (ending.te-topic),
+                         // and no い, か, く, け, し or だ after the word (見ていたんだ, 感じてはいたんだけど)
+    AfterTe,            // right after て or で (待っていろ, 黙っていたんだ)
+    AfterTeForm,        // the same, or right after the は, ちゃ or じゃ of a て form (ending.te-topic: 感じてはいたんだ, 分かっちゃいたんだ)
+    AfterTeBeforeTa,    // right after て or で, with た after the word (待っていたって)
     BeforeIru,          // a form of いる follows that the しまい of ちゃう cannot begin (IruAfterTopic: 行っちゃ|いない, 来ちゃ|いるが)
     AfterSmallTsu,      // right after っ or ッ (行ったんと: the た of a past form)
     Detached,           // nothing, a space or punctuation right before the word (名前: め)

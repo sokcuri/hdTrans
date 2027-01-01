@@ -155,10 +155,9 @@ const dict::Snapshot* Dictionary() {
          "行ってらっしゃ\t가&AE@\tM428\t\t\tGN\t147\n"
          "そういったの\t그런 것\tA9H0\t\t\tGN\t148\n"
          "そういった\t그런\tA9D0\t\t\tGN\t149\n"
-         "いたって\t매우\tE300\t\t\tGN\t150\n"
-         "行っちゃ\t가버&AA@\tM420\t\t\tGN\t151\n"
-         "しんじゃ\t죽어버&AA@\tM420\t\t\tGN\t152\n"
-         "しんじゃ\t신자\tN110\t\t\tGN\t153\n"},
+         "行っちゃ\t가버&AA@\tM420\t\t\tGN\t150\n"
+         "しんじゃ\t죽어버&AA@\tM420\t\t\tGN\t151\n"
+         "しんじゃ\t신자\tN110\t\t\tGN\t152\n"},
         {0, "names.tsv",
          "#! layer=names\n"
          "key\tko\tpos\tsem\tgram\tdict\tid\n"
@@ -213,7 +212,7 @@ void CheckCases(std::initializer_list<Case> cases, std::string_view before = {})
 }  // namespace
 
 HD_TEST(constraint_rules_table) {
-    HD_CHECK_EQ(word::ConstraintRules().size(), size_t{207});
+    HD_CHECK_EQ(word::ConstraintRules().size(), size_t{206});
     for (const word::ConstraintRule& r : word::ConstraintRules()) {
         HD_CHECK(!r.id.empty());
         HD_CHECK(!r.note.empty());
@@ -476,11 +475,16 @@ HD_TEST(constraint_ita_after_te) {
         {"見ていたい", "いたい", "いた", "아$AA@ 손상&C6@"},
         {"部屋でいたします", "いたします", "いた", "아$AA@ 손상&C6@"},
         {"肩がいたんだ", "いたんだ", "いた", "아$AA@ 손상&C6@"},
-        // after the は of the て form, written out or contracted, too; not after the particle では
-        {"知ってはいたさ", "いたさ", "いた", ""},
-        {"知っちゃいたさ", "いたさ", "いた", ""},
-        {"飲んじゃいたさ", "いたさ", "いた", ""},
-        {"ここではいたさ", "いたさ", "いた", "아$AA@ 손상&C6@"},
+        // after the は of the て form, written out or contracted, only before the んだ that explains, since によっては and めっちゃ are
+        // spelled the same; not after the particle では
+        {"感じてはいたんだけど", "いたんだけど", "いた", ""},
+        {"感じちゃいたんだけど", "いたんだけど", "いた", ""},
+        {"人によってはいたむ", "いたむ", "いた", "아$AA@ 손상&C6@"},
+        {"物によってはいたんでいる", "いたんでいる", "いた", "아$AA@ 손상&C6@"},
+        {"物によってはいたんだりする", "いたんだりする", "いた", "아$AA@ 손상&C6@"},
+        {"めっちゃいたんでる", "いたんでる", "いた", "아$AA@ 손상&C6@"},
+        {"めっちゃいたむ", "いたむ", "いた", "아$AA@ 손상&C6@"},
+        {"ここではいたんだ", "いたんだ", "いた", "아$AA@ 손상&C6@"},
     });
 }
 
@@ -492,17 +496,8 @@ HD_TEST(constraint_itanda_after_te) {
         {"ここにいたんだ", "いたんだ", "いたんだ", "있었다"},
         {"感じてはいたんだ", "いたんだ", "いたんだ", ""},
         {"感じちゃいたんだ", "いたんだ", "いたんだ", ""},
+        {"死んじゃいたんだ", "いたんだ", "いたんだ", ""},
         {"ここではいたんだ", "いたんだ", "いたんだ", "있었다"},
-    });
-}
-
-// いたって right after て or で is a form of いる; after は, also the one of a て form, it is the adverb (私としてはいたって真面目だ).
-HD_TEST(constraint_itatte_after_te) {
-    CheckCases({
-        {"待っていたって", "いたって", "いたって", ""},
-        {"読んでいたって", "いたって", "いたって", ""},
-        {"としてはいたって", "いたって", "いたって", "매우"},
-        {"いたって", "いたって", "いたって", "매우"},
     });
 }
 

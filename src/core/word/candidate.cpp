@@ -4178,6 +4178,16 @@ Item* Worker::LongerAtExhaustion(std::string_view full, int cursor, int token, c
 // Makes an item from records at full[cursor:], then translates the rest of the token
 // after it; when that fails it retries with the shorter candidates.
 bool Worker::ProcessCandidateRecord(std::string_view full, int cursor, int token, Record* records, Item* parent) {
+    struct AfterUnreadScope {
+        Worker& w;
+        const char* saved;
+        ~AfterUnreadScope() { w.afterUnread = saved; }
+    } const afterUnreadScope{*this, afterUnread};
+    // The next records after a candidate that failed here come with that candidate as their parent.
+    if (const char* const at = full.data() + cursor; afterUnread != at) {
+        const Item* const before = WordBefore(cursor, token, parent);
+        afterUnread = before != nullptr && Unread(before) ? at : nullptr;
+    }
     if (settings.text) records = LongerNounFirst(snapshot, records, From(full, cursor), Probing([&] { return ReadingLead(full, cursor, token, records); }));
     if (settings.text) records = VerdictsInPlace(records, full.substr(0, static_cast<std::size_t>(cursor)), From(full, cursor));
     if (settings.text) records = CopulaPredicateFirst(records, From(full, cursor));

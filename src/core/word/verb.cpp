@@ -1276,13 +1276,16 @@ bool Item::AcceptVerbContinuation(Record* following) {
         // the ちゃ is read as は, and the ending on the て form (恩は感じちゃいるが 느끼고는 있지만, 負けちゃいられない 지고 있을 수 없다,
         // 殺しちゃいないし 죽이지는 않고). A row of the ちゃ form for the bare negative stays where the clause ends with it
         // (誰も聞いちゃいない。 듣지는 않는다), or with a run of katakana after it, a call or a tag of speech (終わっちゃいないプク！).
+        // A stem in kana right after a character that no word reads is a piece of a longer one, so no form of this verb (ほ|つれちゃいるが
+        // of ほつれる is not 連れる).
         bool own = ending != nullptr && ending->length > static_cast<int>(kJaI.size());
         if (own) {
             std::string_view past = From(rest, ending->length);
             while (NameClassOf(past) == kClassKatakana) past.remove_prefix(text::DecodeRune(past).size);
             own = Classify(past) == 0;
         }
-        if (base.kind == 17 && w->settings.text && queryAllowed && !own && IruAfterTopic(rest)) {
+        const bool piece = !matched && w->afterUnread == text.data() + start && NameClassOf(surface) == kClassHiragana;
+        if (base.kind == 17 && w->settings.text && queryAllowed && !own && !piece && IruAfterTopic(rest)) {
             const Detail saved = base;
             const int chaWidth = patternWidth, chaLength = sourceLength;
             const std::string_view chaTail = tail;

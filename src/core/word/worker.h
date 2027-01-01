@@ -136,6 +136,8 @@ public:
     // The word read before the text at kanaAfterAt while the word search looks that text up (KanaAfterWord).
     const Item* kanaAfter = nullptr;
     const char* kanaAfterAt = nullptr;
+    // The text right after a character that no word reads, while the word search makes the words that start there; null elsewhere.
+    const char* afterUnread = nullptr;
     // Whether KanaAfterWord held during the lookup DoLookup makes (the word before changed what it read).
     mutable bool kanaAfterHeld_ = false;
     // The rows of the layer kana-fallback that this reading may use, each where the reading without them left a defect:

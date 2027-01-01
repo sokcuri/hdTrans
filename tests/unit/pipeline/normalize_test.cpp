@@ -637,6 +637,7 @@ HD_TEST(pipeline_dialect_forms_drawn_te_topic) {
     HD_CHECK_EQ(forms("子供じゃあいられない"), std::string("子供じゃいられない"));
     HD_CHECK_EQ(forms("持ちゃあいなかった"), std::string("持ちゃあいなかった"));
     HD_CHECK_EQ(forms("めっちゃあいた"), std::string("めっちゃあいた"));
+    HD_CHECK_EQ(forms("めちゃあいたい"), std::string("めちゃあいたい"));
     HD_CHECK_EQ(forms("んじゃあいるのか"), std::string("んじゃあいるのか"));
     HD_CHECK_EQ(forms("じゃあいるのか"), std::string("じゃあいるのか"));
     HD_CHECK_EQ(forms("言っちゃあいけない"), std::string("言っちゃあいけない"));
@@ -937,17 +938,21 @@ HD_TEST(pipeline_rewrite_casual) {
         {"このいす、座って"sv, "このいす、座って"sv},
         {"赤いいすね"sv, "赤いいすね"sv},
         {"それ、いいすね"sv, "それ、いいっすね"sv},
-        // なっとく after に or く is なっておく where the rest allows it; なっとく alone may be 納得.
-        // いねえ and いられねえ after a particle, a て form or the ちゃ or じゃ of one, whatever follows; not the い of an adjective
-        // or ねえさん.
+        // いねえ and いられねえ after a て form or the ちゃ or じゃ of one whatever follows, after a particle before a mark, an ending or
+        // a final particle; not the い of an adjective or ねえさん.
         {"別に殺しちゃいねえよ"sv, "別に殺しちゃいないよ"sv},
         {"死んじゃいねえんですよ"sv, "死んじゃいないんですよ"sv},
         {"待っちゃいられねえ。"sv, "待っちゃいられない。"sv},
-        {"誰もいねえ村"sv, "誰もいない村"sv},
+        {"入っていねえ奴"sv, "入っていない奴"sv},
+        {"誰もいねえが、"sv, "誰もいないが、"sv},
+        {"誰もいねえや"sv, "誰もいないや"sv},
         {"待っていられねえが、"sv, "待っていられないが、"sv},
         {"ちっちゃいねえ"sv, "ちっちゃいねえ"sv},
+        {"ながいねえこの列"sv, "ながいねえこの列"sv},
+        {"おもいねえ荷物が"sv, "おもいねえ荷物が"sv},
         {"手のいねえさん"sv, "手のいねえさん"sv},
         {"はいねえさん"sv, "はいねえさん"sv},
+        // なっとく after に or く is なっておく where the rest allows it; なっとく alone may be 納得.
         {"親密になっといてまだ"sv, "親密になっておいてまだ"sv},
         {"素直になっとこ！"sv, "素直になっておこう！"sv},
         {"それになっとくした"sv, "それになっとくした"sv},

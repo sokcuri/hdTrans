@@ -170,6 +170,10 @@ dict:LEX-8600	我らは魔女の称号を得た人間を高く買っている	ha
 dict:LEX-8600	ただ、最後までお付き合いお願いしますね	has:끝까지 함께	fix	fixed
 dict:LEX-8600	こうしちゃいられない	has:이러고 있을 때가 아	fix	fixed
 dict:LEX-8600	あーあ、見ちゃいられないわね	has:보고 있을 수	fix	fixed
+dict:LEX-8600	家でじっとしてはいられなかった。	집에서 가만히 있을 수 없었다.	fix	fixed
+dict:LEX-8600	じっとしちゃあいられませんよ。	가만히 있을 수 없어요.	fix	fixed
+dict:LEX-8600	じっとしちゃいられない。	가만히 있을 수 없다.	keep	fixed
+dict:LEX-8600	じっとしちゃいられませんでした。	가만히 있을 수 없었습니다.	keep	fixed
 dict:LEX-8600	食感も良くて味、言うことなし	has:더 바랄 게 없음	fix	fixed
 dict:LEX-8600	なあなあで現状に甘えてたツケね	has:대충	fix	fixed
 dict:LEX-8600	冴え渡る	has:빛을 발	fix	fixed
