@@ -1,0 +1,50 @@
+# 규칙: LEX-8484
+rule	input	expected	kind	layer
+words:person-to-suru	お母さんとしたい	엄마와 하고 싶다	fix	rules
+words:person-to-suru	母さんとした約束	어머니와 한 약속	keep	rules
+words:person-to-suru	社長を田中さんとする。	사장을 타나카 씨로 한다.	keep	rules
+words:person-to-suru	主役を鈴木くんとしたい。	주역을 스즈키 군으로 하고 싶다.	keep	rules
+words:person-to-suru	友人とする相談	친구와 하는 상담	keep	rules
+words:person-to-suru	代表とする。	대표로 한다.	keep	rules
+words:person-wo-kuwaeru	新人を加えたチーム	신인을 더한 팀	fix	rules
+words:person-wo-kuwaeru	外部の専門家を加えた調査	외부의 전문가를 더한 조사	fix	rules
+words:person-wo-kuwaeru	メンバーに加え	멤버에 가세해	keep	rules
+words:person-wo-kuwaeru	塩を加えた水	소금을 더한 물	keep	rules
+words:person-to-suru	田中さんとしたい。	타나카 씨와 하고 싶다.	fix	rules
+words:person-to-suru	昨日は一日中鈴木さんとした。	어제는 하루 종일 스즈키 씨와 했다.	fix	rules
+words:person-to-suru	担当は田中さんとする。	담당은 타나카 씨로 한다.	keep	rules
+words:person-to-suru	司会は鈴木さんとした。	사회는 스즈키 씨로 했다.	keep	rules
+words:person-ni-ukagau	山本さんに伺います。	야마모토 씨에게 묻겠습니다.	fix	rules
+words:person-ni-ukagau	先生にお伺いしたいのが今	선생님에게 묻고 싶은 것이 지금	fix	rules
+words:person-ni-ukagau	先生にもお伺いします。	선생님에게도 묻겠습니다.	fix	rules
+words:person-ni-ukagau	明日伺います。	내일 방문하겠습니다.	keep	rules
+words:person-ni-ukagau	山本さんのお宅に伺います。	야마모토 씨의 댁에 찾아뵙겠습니다.	keep	rules
+words:person-ni-ukagau	ご意見を伺います。	의견을 묻겠습니다.	keep	rules
+words:person-ni-ukagau	先方にお伺いします。	상대방에게 방문하겠습니다.	keep	rules
+words:person-ni-ukagau	専門家に伺っています。	전문가에게 듣고 있습니다.	keep	rules
+words:person-ga-machigaeru	田中くんが間違えた問題	타나카 군이 틀린 문제	fix	rules
+words:person-ga-machigaeru	田中くんがまちがえた問題	타나카 군이 틀린 문제	fix	rules
+words:person-ga-machigaeru	前の人が間違えて行ってしまった。	앞 사람이 잘못해 가버렸다.	fix	rules
+words:person-ga-machigaeru	相手を間違えた。	상대를 오인했다.	keep	rules
+words:person-ga-machigaeru	番号を間違えた。	번호를 틀렸다.	keep	rules
+words:person-ga-machigaeru	痴漢に間違えられた。	치한에게 오인되었다.	keep	rules
+words:person-ga-hipparu	おじいさんが引っ張っても抜けない。	할아버지가 잡아당겨도 빠지지 않는다.	fix	rules
+words:person-ga-hipparu	おじいさんがひっぱっても抜けない。	할아버지가 잡아당겨도 빠지지 않는다.	fix	rules
+words:person-ga-hipparu	悪い仲間に引っ張られた。	나쁜 동료에게 끌려갔다.	keep	rules
+words:person-ga-hipparu	彼を仲間に引っ張ってきた。	그를 동료에게 끌어들여 왔다.	keep	rules
+words:kun-nanka	圭介くん なんか疲れてない？	케이스케 군은 지치지 않아?	fix	rules
+words:kun-nanka	友達なんかと行かない。	친구 같은 것과 가지 않는다.	keep	rules
+words:person-ni-ukagau	専門家に伺っております。	전문가에게 듣고 있습니다.	keep	rules
+words:person-tomo	田中さんとも。	타나카 씨와도.	fix	rules
+words:person-tomo	田中君とも。	타나카 군과도.	keep	rules
+words:person-tomo	お父さんとも	아버지와도	fix	rules
+words:person-tomo	誰とも…。	누구와도….	fix	rules
+words:person-tomo	近代陶芸の巨匠とも	근대 도예의 거장이라고도	keep	rules
+words:person-tomo	『大叔父』とも。	『종조부』라고도.	keep	rules
+words:person-towa	田中さんとは	타나카 씨와는	fix	rules
+words:person-towa	レナちゃんとは、何度も話した。	레나짱과는, 몇 번이나 이야기했다.	fix	rules
+words:person-towa	田中さんとは？	타나카 씨란?	keep	rules
+words:person-towa	田中さんとは、どういう関係ですか。	타나카 씨와는, 어떤 관계입니까.	fix	rules
+words:person-towa	田中さんとは、一体何者なのか。	타나카 씨란, 도대체 누구인가.	keep	rules
+words:person-towa	田中さんとは、どんな人ですか。	타나카 씨란, 어떤 사람입니까.	keep	rules
+words:person-towa	友達とは、何ですか。	친구란, 뭐예요.	keep	rules

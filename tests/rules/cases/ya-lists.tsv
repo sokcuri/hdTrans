@@ -18,3 +18,13 @@ cx:ya-lists:20	机や椅子を運ぶのは明日や	책상이나 의자를 옮�
 cx:ya-lists:20	市役所や学校の古い建物や	시청이나 학교의 오래된 건물이나	keep	rewrites
 cx:ya-lists:20	山や川は誰のもんや	산이나 강은 누구의 것이야	keep	rewrites
 cx:ya-lists:20	父や母は元気や	아버지나 어머니는 건강해	keep	rewrites
+cx:ya-lists:30	俳優の田中太郎さんや	배우 타나카 타로 씨나	fix	rewrites
+cx:ya-lists:30	共に戦った田中太郎さんや	함께 싸운 타나카 타로 씨나	fix	rewrites
+cx:ya-lists:30	あの人が社長の田中太郎さんや	그 사람이 사장 타나카 타로 씨야	keep	rewrites
+cx:ya-lists:30	俳優の田中太郎さんや！	배우 타나카 타로 씨야!	keep	rewrites
+cx:ya-lists:30	田中太郎さんや	타나카 타로 씨야	keep	rewrites
+cx:ya-lists:40	共に戦った鈴木選手や	함께 싸운 스즈키 선수나	fix	rewrites
+cx:ya-lists:40	首脳らを招き中村総理大臣や	수뇌들을 불러 나카무라 총리나	fix	rewrites
+cx:ya-lists:40	監督は去年引退した鈴木選手や	감독은 작년 은퇴한 스즈키 선수야	keep	rewrites
+cx:ya-lists:40	いつもの山田さんや	평소의 야마다 씨야	keep	rewrites
+cx:ya-lists:40	(口々に)山田さんや	(저마다) 야마다 씨야	keep	rewrites

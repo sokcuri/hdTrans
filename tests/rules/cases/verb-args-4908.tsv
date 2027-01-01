@@ -19,3 +19,12 @@ cx:verb-args-2:52	私「こんびに」とやらのサンドイッチを初め�
 cx:verb-args-2:52	絵描きとして食べていける	lacks:쓸 만	keep	rewrites
 cx:verb-args-1:10	数時間前、手洗い場で倒れているのを発見し、起こそうとしたところ急に叫んだ。	has:일으키려고	keep	rewrites
 cx:verb-args-2:15	念のため、彼の話も聞いておこう	has:이야기도 들어	keep	rewrites
+cx:positive-ike:20	俺たちまだいけるんだよ。	우리 아직 갈 수 있어.	fix	rewrites
+cx:positive-ike:20	はい。田中》まだいける。	네. 타나카》아직 갈 수 있다.	fix	rewrites
+cx:positive-ike:20	田中さんはまだいけない。	타나카 씨는 아직 안 된다.	keep	rewrites
+cx:positive-ike:20	この肉はまだいける。	이 고기는 아직 맛이 있다.	keep	rewrites
+cx:positive-ike:30	お前ならいける。	너라면 할 수 있다.	fix	rewrites
+cx:positive-ike:30	２人ならいけるやろ。	2명이라면 할 수 있겠지.	fix	rewrites
+cx:positive-ike:30	俺ならいけない。	나라면 안 된다.	keep	rewrites
+cx:positive-ike:30	明日ならいける。	내일이라면 갈 수 있다.	keep	rewrites
+cx:positive-ike:30	妹なら学校にいける。	여동생이라면 학교에 갈 수 있다.	keep	rewrites

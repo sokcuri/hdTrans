@@ -375,6 +375,9 @@ public:
     // In order of first occurrence, the respelled place keys in text that have a
     // person spelling of the same sound (霧島: 기리시마 as a place, 키리시마 as a person).
     std::vector<std::string> PersonPlaceKeys(std::string_view text) const;
+    // Whether the person spelling of such a key has another initial than the place's: another reading (카마타 and
+    // 가마타), not another spelling of one (고죠 and 고조).
+    bool PersonReadsOtherwise(std::string_view key) const;
     // The fan reading of the katakana key when the name layer has key as a person
     // written with that sound; empty otherwise.
     std::string NameReading(std::string_view key) const;

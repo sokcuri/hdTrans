@@ -4499,7 +4499,14 @@ Item* Worker::HonorificItem(std::string_view full, int cursor, int token, Item* 
         }
         return true;
     };
-    if (!name->IsNameItem() && !(person && NicknameSuke(text)) && !katakanaPerson()) return nullptr;
+    // くん and 君 after a surname or given name of the base dictionary are the honorific, not the pronoun or a word that
+    // starts with it (田中君と海に 군과 바다에; spec LEX-8482).
+    const auto dictionaryKun = [&] {
+        if (!person || !(text.starts_with("君") || text.starts_with("くん")) || text.starts_with("くんくん")) return false;
+        const std::string_view gram = name->group->entries[0]->gattr;
+        return Has(gram, "Wa") || Has(gram, "Wb");
+    };
+    if (!name->IsNameItem() && !(person && NicknameSuke(text)) && !katakanaPerson() && !dictionaryKun()) return nullptr;
     const bool titleWord = dict::StartsWithMember(HDTRANS_CLASS("noun.title-word"), text) > 0;
     std::string_view key, kr;
     bool space = false;

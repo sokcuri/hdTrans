@@ -24,3 +24,6 @@ compose:name-suffix-space	「あら残念ですわね…。圭一さんにして
 cx:chan-kin:10	おバカ2人と美香ちゃんは良太の車で帰ってきたって	has:미카짱은	keep	rewrites
 cx:chan-kin:10	特別に、大艇ちゃんにつかまってもいいよ～♪	has:대정양에게	keep	rewrites
 cx:chan-kin:10	神聖かまってちゃん	lacks:짱	fix	rewrites
+compose:name-suffix-space	田中さんドキドキしてる。	타나카 씨 두근두근하고 있다.	fix	compose
+compose:name-suffix-space	田中君ニヤニヤしてる。	타나카 군 히죽히죽하고 있다.	keep	compose
+compose:name-suffix-space	田中さん➡	타나카 씨➡	keep	compose

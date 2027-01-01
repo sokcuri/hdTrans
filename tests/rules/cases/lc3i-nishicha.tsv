@@ -3,7 +3,7 @@ rule	input	expected	kind	layer
 cx:lc3i-nishicha:10	アンタにしちゃ珍しい	has:너치고는	fix	rewrites
 cx:lc3i-nishicha:10	古着にしちゃ綺麗だぞ。	has:옷치고는	fix	rewrites
 cx:lc3i-nishicha:10	人間族にしちゃやるな。	has:인간족치고는	fix	rewrites
-cx:lc3i-nishicha:10	悦郎にしちゃやるじゃねえか	has:에츠오치고는	fix	rewrites
+cx:lc3i-nishicha:10	悦郎にしちゃやるじゃねえか	has:에츠로치고는	fix	rewrites
 cx:lc3i-nishicha:10	ＲＵＩにしちゃ珍しいな、ユウ	has:RUI치고는	fix	rewrites
 cx:lc3i-nishicha:10	冗談にしちゃタチが悪すぎるぞ！	has:농담치고는	fix	rewrites
 cx:lc3i-nishicha:10	………学院にしちゃ、でかくないか？	has:………학원치고는	fix	rewrites

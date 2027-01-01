@@ -765,14 +765,16 @@ bool SnapshotLoader::CompilePlain(const std::vector<std::size_t>& rest) {
     return true;
 }
 
-// The first Korean of a person sense (QPN) among records that differs from ko in
-// spelling only: the same sound and as many characters.
+// The Korean of a person sense (QPN) among records that spells ko, a place of the same sound and as many characters,
+// otherwise: that of the first such sense, or after one that is ko the first with another initial of the first
+// syllable only (기리시마 and 키리시마, but 요시다 よしだ and 요시타 よした; spec LEX-8482).
 std::string SnapshotLoader::PersonSpelling(std::string_view ko, const std::vector<Record>& records) const {
+    const auto tail = [](std::string_view s) { return s.substr(text::DecodeRune(s).size); };
+    bool first = true;
     for (const Record& r : records) {
-        if (r.codes->sem.HasPrefix("QPN") && r.target != ko && text::SameSound(r.target, ko) &&
-            text::RuneCount(r.target) == text::RuneCount(ko)) {
-            return std::string(r.target);
-        }
+        if (!r.codes->sem.HasCode("QPN") || !text::SameSound(r.target, ko) || text::RuneCount(r.target) != text::RuneCount(ko)) continue;
+        if (r.target != ko && (first || tail(r.target) == tail(ko))) return std::string(r.target);
+        first = false;
     }
     return {};
 }
@@ -902,8 +904,10 @@ LoadResult SnapshotLoader::Run() {
     if (!BuildBase(baseFiles)) return {nullptr, std::move(errors)};
     if (!BuildNames(nameFiles)) return {nullptr, std::move(errors)};
     for (auto& [key, sp] : s.places_) {
-        sp.person = PersonSpelling(sp.ko, s.base_.Records(key));
-        if (sp.person.empty()) sp.person = PersonSpelling(sp.ko, s.names_.Records(key));
+        std::vector<Record> records = s.base_.Records(key);
+        const std::vector<Record> names = s.names_.Records(key);
+        records.insert(records.end(), names.begin(), names.end());
+        sp.person = PersonSpelling(sp.ko, records);
     }
     CloseCodes(s.codes_, 0);
     s.columnCodes_ = std::make_shared<const CodeTable>(std::move(s.codes_));
