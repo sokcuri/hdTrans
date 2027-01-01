@@ -190,7 +190,7 @@ bool PlainMasu(std::string_view s) {
 
 // Whether the predicate s ends in cannot describe the word after the space, rest, and so ends its phrase there (spec
 // GRM-8474): a polite form (分かります イヤホンで), the copula だ or an explanatory んだ (何だ あれ, 助かったんだ もっと),
-// a reply or relief alone in its phrase (わかった ご苦労), and any predicate before a word
+// a reply or relief alone in its phrase (わかった ご苦労), the casual guess (分かるやろ お前), and any predicate before a word
 // that opens a clause (行きたい でも). A particle or a formal noun after the space goes on
 // from the predicate (行きます から).
 bool FinalPredicate(std::string_view s, std::string_view rest, const dict::Snapshot* snap) {
@@ -200,6 +200,7 @@ bool FinalPredicate(std::string_view s, std::string_view rest, const dict::Snaps
     if (RuneIn(first.cp, U"がかしとよねわのなぜぞもはをにでさ") && stops(rest.substr(first.size))) return false;
     if (first.cp == U'と' && dict::StartsWithMember(HDTRANS_CLASS("verb.speech"), rest.substr(first.size)) > 0) return false;
     if (dict::EndsWithMember(HDTRANS_CLASS("segment.no-predicate"), s) > 0) return false;
+    if (dict::EndsWithMember(HDTRANS_CLASS("segment.guess-final"), s) > 0) return true;  // 分かるやろ お前 알겠지 너
     if (dict::EndsWithMember(HDTRANS_CLASS("segment.polite-final"), s) > 0 && !PlainMasu(s)) {
         // A single kanji alone would be read by its sound (青 赤, 秋 刀…), and the noun may be what the verb describes.
         if (IsKanjiRune(first.cp) && stops(rest.substr(first.size))) return false;
@@ -248,7 +249,10 @@ bool KanaSpace(std::string_view s, size_t i, const dict::Snapshot* snap) {
     std::string_view rest = s.substr(i);
     while (!rest.empty() && rest[0] == ' ') rest.remove_prefix(1);
     const char32_t first = text::DecodeRune(rest).cp;
-    if (!IsJapaneseRune(first)) return false;
+    // Of what is written with a digit, １人で opens a clause (カッコイイ １人で 멋지다 혼자서).
+    if (!IsJapaneseRune(first)) {
+        return dict::StartsWithMember(HDTRANS_CLASS("segment.clause-opener"), rest) > 0 && FinalPredicate(s.substr(0, i), rest, snap);
+    }
     // だって and たって before a space go on into what follows: the "even" of a noun and the
     // concession of a past (花奈だって 先輩の 카나도, どう考えたって 彼女を 어떻게 생각해도); only at the
     // end of the sentence, or before what asks about it, are they the hearsay (帰ってきたって 돌아왔대). The
@@ -304,6 +308,12 @@ bool KanaSpace(std::string_view s, size_t i, const dict::Snapshot* snap) {
             !head.ends_with("ふうな") && !head.ends_with("こうな") && !head.ends_with("どうな")) {
             return true;
         }
+    }
+    // なきゃ and なくちゃ say what must be done where the phrase ends (急がなきゃ 急がなきゃ 서둘러야 한다), but before words that judge
+    // the condition the sentence goes on (コケなきゃ 大丈夫 넘어지지 않으면 괜찮아).
+    if (last == U'ゃ' && dict::StartsWithMember(HDTRANS_CLASS("segment.condition-judged"), rest) > 0) {
+        const std::string_view head = s.substr(0, i);
+        if (head.ends_with("なきゃ") || head.ends_with("なくちゃ")) return false;
     }
     if (FinalPredicate(s.substr(0, i), rest, snap)) return true;
     return RuneIn(last, U"ねよさわぞぜ") ||

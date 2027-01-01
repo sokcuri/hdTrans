@@ -2227,6 +2227,38 @@ bool JaneeStem(std::string_view s, size_t pos, const RunLookup& runs) {
     return false;
 }
 
+// Whether head ends in the stem of a verb of the dictionary written in katakana, with kana after it or not (ボケ, サボ, カッコつけ, ボコられ):
+// two characters or more, whole or after another word in katakana (マジ|ウケ). A verb that the dictionary has in hiragana alone counts where
+// the whole run spells it and is no noun (ナメ なめる), with hiragana after it only in the え row (パクられ; not the さん of スギさん or the
+// な of ママなんだ).
+bool KatakanaVerbStem(std::string_view head, const RunLookup& runs) {
+    constexpr int kLongestKana = 3, kLongestStem = 8;  // characters
+    if (runs.verbForm == nullptr) return false;
+    std::string stem;
+    bool katakana = false;
+    const char32_t end = head.empty() ? 0 : LastRune(head).cp;
+    for (int k = 0; k < kLongestStem && !head.empty(); k++) {
+        const text::Rune r = LastRune(head);
+        if (IsKatakanaRune(r.cp)) {
+            katakana = true;
+        } else if (katakana || !IsHiraganaRune(r.cp) || k == kLongestKana) {
+            break;
+        }
+        stem.insert(0, std::string(head.substr(head.size() - r.size)));
+        head.remove_suffix(r.size);
+        if (katakana && k > 0 && !In(r.cp, U"ァィゥェォャュョヮッンー") && runs.verbForm(runs.context, stem + "る")) return true;
+    }
+    if (!katakana || text::RuneCount(stem) < 2 || (IsHiraganaRune(end) && !In(end, U"えけげせぜてでねべめれ")) ||
+        (!head.empty() && IsKatakanaRune(LastRune(head).cp)) || (runs.plainNoun != nullptr && runs.plainNoun(runs.context, stem))) {
+        return false;
+    }
+    const std::string kana = KatakanaToHiragana(stem);
+    for (const char* past : {"む", "ぶ", "ぬ"}) {
+        if (runs.verbForm(runs.context, kana + past)) return false;
+    }
+    return runs.verbForm(runs.context, kana + "る");
+}
+
 // The lookups of the RewriteSlurred call that RuContraction reads, set around its scan. Each thread sets its own:
 // a shared pointer would let one thread read the lookups of another call after it has returned.
 thread_local const RunLookup* ruContractionRuns = nullptr;
@@ -2234,8 +2266,11 @@ thread_local const RunLookup* ruContractionRuns = nullptr;
 // The る (or るの) of a verb said ん before の, だ, じゃ, です or なら (喋んの, 馬鹿にすんの, 過ぎんだよ, 待たせんのよ):
 // the verb in its dictionary form. Only where the ん can be no other: a godan verb in る of one kanji before の
 // (喋んの; not 死んだ, 飲んじゃ, the past and the て form of godan verbs in む, ぶ, ぬ), a verb of the dictionary read
-// from up to three characters back before の or なら (stemVerb below), and する said す. The ん after an ichidan stem
-// before のだ, のか or だろ (疲れんだろ, 出来んのか) is as often the old or western negative, so it stays.
+// from up to three characters back before の or なら (stemVerb below), する said す, and a verb written in katakana
+// (KatakanaVerbStem: ボケんだから, サボんじゃん, バレんですよ, ナメんなって), which is young speech: there only before the members
+// of contraction.n-run-katakana with the note negative (バレんだろう), and after え before な (ツカえんなって 使えない), it stays.
+// The ん after another ichidan stem before のだ, のか or だろ (疲れんだろ, 出来んのか) is as often the old or western negative,
+// so it stays.
 bool RuContraction(std::string_view s, size_t pos, Match& m) {
     const RunLookup* runs = ruContractionRuns;
     if (runs == nullptr || runs->verbForm == nullptr || runs->dictionaryVerb == nullptr || pos == 0) return false;
@@ -2243,7 +2278,9 @@ bool RuContraction(std::string_view s, size_t pos, Match& m) {
     if (!Lit(s, p, "ん")) return false;
     const std::string_view after = s.substr(p);
     const bool no = after.starts_with("の") || after.starts_with("なら");
-    if (!no && !after.starts_with("だ") && !after.starts_with("じゃ") && !after.starts_with("です")) return false;
+    const std::string_view says = dict::MemberAtStart(HDTRANS_CLASS("contraction.n-run-katakana"), after).note;
+    const bool katakana = (no || says == "run" || (says == "ru" && !s.substr(0, pos).ends_with("え"))) && KatakanaVerbStem(s.substr(0, pos), *runs);
+    if (!katakana && !no && !after.starts_with("だ") && !after.starts_with("じゃ") && !after.starts_with("です")) return false;
     // The rough じゃねえ after it (忘れんじゃねえ, しゃべんじゃねーぞ, 出来んじゃねえか): no negative ん of old or western speech
     // goes with it, so the ん is る after any verb stem.
     const std::string_view head = s.substr(0, pos);
@@ -2304,7 +2341,7 @@ bool RuContraction(std::string_view s, size_t pos, Match& m) {
         }
         return false;
     };
-    if (no && stemVerb(true)) {
+    if (katakana || (no && stemVerb(true))) {
         verb = true;
     } else if (janee && JaneeStem(s, pos, *runs)) {
         verb = true;
@@ -2324,8 +2361,9 @@ bool RuContraction(std::string_view s, size_t pos, Match& m) {
         verb = when && word;
     }
     if (!verb) return false;
-    // ん stands for る before の and なら (するの, するなら), and for るん before だ, じゃ and です (過ぎるんだ).
-    m.group[1] = no ? "る" : "るん";
+    // ん stands for る before の, なら and the な of a prohibition (するの, するなら, ナメるなって), and for るん before だ, じゃ, です
+    // and す (過ぎるんだ).
+    m.group[1] = no || (katakana && says == "ru") ? "る" : "るん";
     m.end = p;
     return true;
 }

@@ -197,3 +197,10 @@ normalize:dialect-adj	赤かと思ったら青だった。	빨강인가 했더�
 normalize:dialect-adj	白かよ！	흰색인가!	keep	normalize
 normalize:dialect-adj	黒かね、それとも白かね。	흑인가, 아니면 흰색인가.	keep	normalize
 normalize:dialect-adj	白か黒かの二択だ。	흰색이나 흑인가의 2택이다.	keep	normalize
+normalize:dialect-copula	どうしたらバレへんやろうって	어떻게 하면 들키지 않을까 하고	fix	normalize
+normalize:dialect-copula	誰も知らんやろうけど	아무도 모르겠지만	fix	normalize
+normalize:dialect-copula	頑張るんやろうけどな	노력할 테지만	fix	normalize
+normalize:dialect-copula	良かったやろうと思う	좋았을 것이라고 생각한다	fix	normalize
+normalize:dialect-copula	早くやろうって言われた	빨리 하자는 말을 들었다	keep	normalize
+normalize:dialect-copula	いっぱいやろうと思って	많이 하려고 해	keep	normalize
+normalize:dialect-copula	明日またやろうって	내일 또 하자고	keep	normalize

@@ -142,3 +142,6 @@ cx:yo-promise:10	故障が多いって聞くよ。	lacks:들을게	fix	rewrites
 cx:yo-promise:10	それ 先輩見るよ。	lacks:볼게	fix	rewrites
 cx:yo-promise:10	こちらでみんな使うよ。	lacks:쓸게	fix	rewrites
 cx:yo-promise:10	彼が塗り直すよ。	lacks:바를게	fix	rewrites
+cx:ni-partner:10	友達に祝ってもらえて	has:친구에게	fix	rewrites
+cx:ni-partner:10	医者に診察してもらえる	has:의사에게	fix	rewrites
+cx:ni-partner:10	多くの人に使ってもらえる	has:많은 사람이	keep	rewrites

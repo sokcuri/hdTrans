@@ -41,3 +41,9 @@ normalize:contracted-toru	知らんです。妻は妻の考えで動いてくれ
 normalize:contracted-toru	相変わらず　太一のためにやってくれとるんやな。	변함없이 타이치를 위해 해 주고 있는구나.	fix	normalize
 conjugation:to-form	見てしまうとっていうのは	봐버리면이라는 것은	keep	conjugation
 conjugation:to-form	言うとって	말하고	fix	conjugation
+normalize:contracted-toru	俺までスベっとるやないか	나까지 미끄러지고 있잖아	fix	normalize
+normalize:contracted-toru	考え方が変わっとるやろうなと	has:바뀌어 있겠지	keep	normalize
+normalize:contracted-toru	町が変わっとるやろ。	마을이 바뀌어 있지.	keep	normalize
+normalize:contracted-toru	町が変わっとるやないか。	마을이 바뀌어 있잖아.	keep	normalize
+normalize:contracted-toru	夢中になっとるやないか アホ	열중하고 있잖아 바보	fix	normalize
+normalize:contracted-toru	もう分かっとるじゃろう。	이미 알고 있겠지.	keep	normalize

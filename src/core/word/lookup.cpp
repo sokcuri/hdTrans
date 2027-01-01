@@ -1774,6 +1774,22 @@ bool Worker::CutsWord(std::string_view before, std::string_view ending, std::str
         }
     }
     if (CopulaAfterNominal(ending, after)) return true;
+    // An ending in と gives it to the formal noun とこ where the phrase ends there or なん or なの follows (食べてるとこ。 먹고 있는 곳,
+    // 行きたいとこ？, 狭いとこなんです; not 食べるとこうなる), for no form of くる ends one so; and a row of its own with the とこ stays
+    // whole (いいとこ 좋은 데).
+    const bool formal = ending.ends_with("と") && after.starts_with("こ");
+    if (formal || after.starts_with("とこ")) {
+        const std::string_view rest = after.substr(std::string_view(formal ? "こ" : "とこ").size());
+        const std::string_view own = start >= 0 && current >= 0 && current < TokenCount() ? Tok(current).text : std::string_view();
+        if (rest.empty() || !text::IsLetter(text::DecodeRune(rest).cp) || rest.starts_with("なん") || rest.starts_with("なの")) {
+            if (formal) return true;
+            if (own.size() > static_cast<std::size_t>(std::max(start, 0)) + rest.size() && own.ends_with(after)) {
+                const std::string_view word = own.substr(static_cast<std::size_t>(start), own.size() - rest.size() - static_cast<std::size_t>(start));
+                const dict::Candidates found = snapshot.GetWordInfo(word, dict::LookupMode::General, lookupContext);
+                if (std::ranges::any_of(found.list, [&](const dict::Candidate& c) { return c.source == word; })) return true;
+            }
+        }
+    }
     // An ending in けども or とも gives its も, and one in と its と, to an adverb that starts with it and
     // reaches further than the words after the ending do (分からないけどもう一度: けど + もう一度, けどもしかしたら,
     // 笑われるともはや: 笑われると + もはや, 分からないとても: 分からない + とても, とにかく; not けども + うん).
