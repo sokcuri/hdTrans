@@ -16,6 +16,9 @@ cx:kita-arrived:10	新商品キタ――！	신상품 왔다――!	fix	lookup
 cx:kita-arrived:10	キタっ！	왔다!	fix	lookup
 cx:mechakucha-state:10	メチャクチャだ	엉망진창이다	fix	rewrites
 cx:mechakucha-state:10	メチャクチャにする。	엉망진창으로 한다.	fix	rewrites
+cx:mechakucha-state:10	メチャクチャでした	엉망진창이었습니다	fix	rewrites
+cx:mechakucha-state:10	メチャクチャなので	엉망진창이므로	fix	rewrites
+cx:mechakucha-state:10	メチャクチャだめ	엄청 안 돼	fix	rewrites
 cx:mechakucha-state:10	メチャクチャ強い	엄청 강하다	keep	rewrites
 cx:mechakucha-state:10	メチャクチャ怖いんだけど	!rule:cx:mechakucha-state:10	keep	rewrites
 dict:w:42438	大食いキャラは結局ヨゴレですから	has:망가지는 캐릭터	fix	lookup

@@ -818,10 +818,10 @@ cx:novel-fixes-2:1125	LEX-4034	&&4 S+0== "格好" S+1== "を" B+2== "する" !1 
 cx:novel-fixes-2:1127	LEX-4034	&&3 S+0== "格好" S+1== "い" I+1== "い"	set-target "멋지다" set-target@+1 ""	格好いい！ 멋지다!
 cx:novel-fixes-2:1130	LEX-4034	&&2 ||2 S+0== "かかわり合い" S+0== "関わり合い" S+1== "にな"	set-target "" set-target@+1 "엮&AJ@"	かかわり合いになりたくない 엮이고 싶지 않다
 cx:novel-fixes-2:1140	LEX-4034	&&4 S+0== "持" F+0== "conjugating" S-1== "を" S-2== "聞く耳"	set-target@-2 "귀" set-target "기울&AJ@"	聞く耳を持たない 귀를 기울이지 않는다
-cx:novel-fixes-2:1145	LEX-4034	&&4 S+0== "に" F+0== "conjugating" ||2 I+0== "Lにし" I+0== "Lにす" ||5 S-1== "ぐちゃぐちゃ" S-1== "グチャグチャ" S-1== "엉망진창" S-1== "めちゃくちゃ" S-1== "滅茶苦茶"	set-target@-1 "엉망진창" set-target "(으)로 만&L4@"	人生を滅茶苦茶にした 인생을 엉망진창으로 만들었다
-cx:novel-fixes-2:1150	LEX-4034	&&3 S+0== "に" ||5 S-1== "ぐちゃぐちゃ" S-1== "グチャグチャ" S-1== "엉망진창" S-1== "めちゃくちゃ" S-1== "滅茶苦茶" ||2 F+1== "verb" B+1== "する"	set-target@-1 "엉망진창" set-target "(으)로"	ぐちゃぐちゃに潰れる 엉망진창으로 무너지는
-cx:novel-fixes-2:1155	LEX-4034	&&2 S+0== "にな" ||5 S-1== "ぐちゃぐちゃ" S-1== "グチャグチャ" S-1== "엉망진창" S-1== "めちゃくちゃ" S-1== "滅茶苦茶"	set-target@-1 "엉망진창이" set-target " &C6@"	ぐちゃぐちゃになった 엉망진창이 되었다
-cx:novel-fixes-2:1160	LEX-4034	&&7 S+0== "に" ||2 S-1== "めちゃくちゃ" S-1== "滅茶苦茶" !1 F+1== "verb" !1 B+1== "する" !1 B+1== "なる" !1 I+0== "Lにし" !1 I+0== "Lにす"	set-target ""	めちゃくちゃに強い 엄청 강하다
+cx:novel-fixes-2:1145	LEX-4034	&&4 S+0== "に" F+0== "conjugating" ||2 I+0== "Lにし" I+0== "Lにす" ||6 S-1== "ぐちゃぐちゃ" S-1== "グチャグチャ" S-1== "엉망진창" S-1== "めちゃくちゃ" S-1== "滅茶苦茶" S-1== "めっちゃくちゃ"	set-target@-1 "엉망진창" set-target "(으)로 만&L4@"	人生を滅茶苦茶にした 인생을 엉망진창으로 만들었다
+cx:novel-fixes-2:1150	LEX-4034	&&3 S+0== "に" ||6 S-1== "ぐちゃぐちゃ" S-1== "グチャグチャ" S-1== "엉망진창" S-1== "めちゃくちゃ" S-1== "滅茶苦茶" S-1== "めっちゃくちゃ" ||2 F+1== "verb" B+1== "する"	set-target@-1 "엉망진창" set-target "(으)로"	ぐちゃぐちゃに潰れる 엉망진창으로 무너지는
+cx:novel-fixes-2:1155	LEX-4034	&&2 S+0== "にな" ||6 S-1== "ぐちゃぐちゃ" S-1== "グチャグチャ" S-1== "엉망진창" S-1== "めちゃくちゃ" S-1== "滅茶苦茶" S-1== "めっちゃくちゃ"	set-target@-1 "엉망진창이" set-target " &C6@"	ぐちゃぐちゃになった 엉망진창이 되었다
+cx:novel-fixes-2:1160	LEX-4034	&&7 S+0== "に" ||3 S-1== "めちゃくちゃ" S-1== "めっちゃくちゃ" S-1== "滅茶苦茶" !1 F+1== "verb" !1 B+1== "する" !1 B+1== "なる" !1 I+0== "Lにし" !1 I+0== "Lにす"	set-target ""	めちゃくちゃに強い 엄청 강하다
 cx:novel-fixes-2:1170	LEX-4034	&&3 S+0== "真っ最中" S-1== "の" P-2== "1**"	prepend-target@-2 "한창 " set-target@-1 "" set-target " 중"	会議の真っ最中だ 한창 회의 중이다
 cx:novel-fixes-2:1180	LEX-4034	&&4 S+0== "薄" F+0== "conjugating" ||2 S-1== "の" S-1== "が" S-2== "中身"	set-target@-2 "알맹이" set-target "$FA@"	中身の薄い人生 알맹이가 없는 인생
 cx:novel-fixes-2:1190	LEX-4034	&&3 S+0== "アップ" S+1== "の" ||3 S+2== "写真" S+2== "画像" S+2== "映像"	set-target "클로즈업" set-target@+1 " "	股間部のアップの写真 사타구니 클로즈업 사진
@@ -4500,8 +4500,8 @@ cx:towa-ienai:10	LEX-8142	&&5 F+0== "conjugating" I+0== "Rとはいえ" Y+0== "R
 cx:nanimo-needless:10	LEX-8080	&&2 ||7 &&2 S+1== "、" ||6 S+2== "Lそこまで" S+2== "Lここまで" S+2== "Lあそこまで" S+2== "Lこんな" S+2== "Lそんな" S+2== "L今" S+1== "Lそこまで" S+1== "Lここまで" S+1== "Lあそこまで" S+1== "Lこんな" S+1== "Lそんな" S+1== "L今" >0 ||5 I+0== "~なくても" I+0== "~なくたって" I+0== "~ことはな" &&2 I+0== "Rことは" S+1== "Lな" &&2 S+0== "こと" ||2 S+1== "は" S+1== "Lない" S+0== "00。！？!?"	select-lemma "굳이"	何もそこまでしなくても 굳이 그렇게까지 하지 않아도
 cx:nanimo-needless:20	LEX-8080	||2 S+1== "L今さら" S+1== "L今更"	select-lemma "굳이"	なにも今さら 굳이 이제 와서
 cx:nanimo-needless:30	LEX-8080	&&2 ||3 S+1== "そこまで" S+1== "ここまで" S+1== "あそこまで" S+2== "00、。…！？!?と"	select-lemma "굳이"	なにもそこまで、と思った 굳이 그렇게까지, 라고 생각했다
-//= mechakucha-state	after Select 1975	guard S+0== "メチャクチャ"	A katakana メチャクチャ read as the adverb 엄청 before a copula (だ, です, じゃ) or になる is the state, 엉망진창 (メチャクチャだ 엉망진창이다, メチャクチャになった 엉망진창이 되었다), before another に the manner, 엉망진창으로 (メチャクチャに壊れた 엉망진창으로 망가졌다), before で 엉망진창이라, and before な 엉망진창인 (メチャクチャな奴 엉망진창인 녀석); before a predicate it stays 엄청 (メチャクチャ強い 엄청 강하다; spec LEX-8088).
-cx:mechakucha-state:10	LEX-8088	&&2 D+0== "엄청" ||6 S+1== "Lだ" S+1== "Lです" S+1== "Lじゃ" S+1== "Lにな" S+1== "Lにす" &&2 S+1== "に" ||3 S+2== "Lな" S+2== "Lす" D+1== "L(으)로"	set-target "엉망진창"	メチャクチャだ 엉망진창이다
+//= mechakucha-state	after Select 1975	guard ||2 S+0== "メチャクチャ" S+0== "めっちゃくちゃ"	A メチャクチャ or めっちゃくちゃ read as the adverb 엄청 before a copula (だ, です, じゃ, なんだ, なら, かも) or になる is the state, 엉망진창 (メチャクチャだ 엉망진창이다, メチャクチャになった 엉망진창이 되었다), before another に the manner, 엉망진창으로 (メチャクチャに壊れた 엉망진창으로 망가졌다), before で 엉망진창이라, and before な 엉망진창인 (メチャクチャな奴 엉망진창인 녀석); before a predicate it stays 엄청 (メチャクチャ強い 엄청 강하다; spec LEX-8088).
+cx:mechakucha-state:10	LEX-8088	&&2 D+0== "엄청" ||6 S+1== "Lにな" S+1== "Lにす" S+1== "Lにでき" &&2 S+1== "Lじゃ" !1 P+1== "1" &&2 P+1== "2" ||11 S+1== "Lだ" S+1== "Lです" S+1== "Lでし" S+1== "Lなんだ" S+1== "Lなんで" S+1== "Lなの" S+1== "なら" S+1== "か" S+1== "かな" S+1== "かも" S+1== "かよ" &&2 S+1== "に" ||3 S+2== "Lな" S+2== "Lす" D+1== "L(으)로"	set-target "엉망진창"	メチャクチャだ 엉망진창이다
 cx:mechakucha-state:12	LEX-8088	&&3 D+0== "엄청" S+1== "に" D+1== "에"	set-target "엉망진창" set-target@+1 "(으)로"	メチャクチャに壊れた 엉망진창으로 망가졌다
 cx:mechakucha-state:14	LEX-8088	&&2 D+0== "엄청" S+1== "で"	set-target "엉망진창이라" set-target@+1 ""	メチャクチャで 엉망진창이라
 cx:mechakucha-state:20	LEX-8088	&&2 D+0== "엄청" S+1== "な"	set-target "엉망진창인"	メチャクチャな奴 엉망진창인 녀석

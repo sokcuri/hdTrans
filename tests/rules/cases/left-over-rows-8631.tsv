@@ -152,12 +152,53 @@ constraint:chuu-before-shin	花のちゅうしん	꽃의 중심	fix	lookup
 constraint:teko-before-to	てことですか？	lacks:지렛대	fix	lookup
 constraint:teko-before-to	てことが よく分かった	lacks:지렛대	fix	lookup
 constraint:teko-before-to	てこの原理	has:지렛대	keep	lookup
-constraint:akko-before-kore	あっこれだ	lacks:저기	keep	lookup
-constraint:akko-before-kore	あっこやな	저기네	fix	lookup
-constraint:akko-before-kore	あっこに置いといて	저기에 놓아두어	fix	lookup
-constraint:akko-before-kore	あっこの間は	lacks:저기	keep	lookup
+constraint:akko-before-ko-word	あっこれだ	lacks:저기	keep	lookup
+constraint:akko-before-ko-word	あっこの間は	lacks:저기	keep	lookup
+constraint:akko-before-ko-word	あっこまったな	has:난처	keep	lookup
+constraint:akko-before-ko-word	あっこえがする	has:목소리	keep	lookup
+constraint:akko-before-ko-word	あっこやな	저기네	fix	lookup
+constraint:akko-before-ko-word	あっこに置いといて	저기에 놓아두어	fix	lookup
+constraint:akko-before-ko-word	あっこで待ってて	저기에서 기다리고 있어	fix	lookup
+constraint:akko-before-ko-word	あっこ行ったら	저기 가면	fix	lookup
+lookup:left-over-rows	あっこ ひどかったです	저기 심했습니다	fix	lookup
+lookup:left-over-rows	あっこさんが来た	앗코 씨가 왔다	keep	lookup
+lookup:left-over-rows	起きたわねっ、じゃあ	has:일어났네	fix	lookup
 constraint:kashira-before-nai	誰かしらない人	누군가 모르는 사람	keep	lookup
 constraint:kashira-before-nai	誰かしらべてくれ	누군가 조사해 줘	keep	lookup
 constraint:kashira-before-nai	誰かしらの手	누군가의 손	fix	lookup
-constraint:hitotsuki-before-ninaru	ひとつきになることがある	하나 신경 쓰이는 일이 있다	keep	lookup
-constraint:hitotsuki-before-ninaru	ひとつきに一回	한 달에 한 번	fix	lookup
+constraint:hitotsuki-before-ki-idiom	ひとつきになることがある	하나 신경 쓰이는 일이 있다	keep	lookup
+constraint:hitotsuki-before-ki-idiom	ひとつきがついた	하나 깨달았다	keep	lookup
+constraint:hitotsuki-before-ki-idiom	ひとつきもちを伝える	하나 기분을 전한다	keep	lookup
+constraint:hitotsuki-before-ki-idiom	ひとつきに一回	한 달에 한 번	fix	lookup
+constraint:hitotsuki-before-ki-idiom	ひとつきが過ぎた	한 달이 지났다	fix	lookup
+lookup:left-over-rows	ひとつきあいのいい人	has:교제가 좋은 사람	keep	lookup
+lookup:left-over-rows	俺もちっと行ってくる	나도 조금 다녀올게	keep	lookup
+lookup:left-over-rows	お前もちっと食えよ	너도 조금 먹어	keep	lookup
+lookup:left-over-rows	皮もちっとしてて、おいしい	has:쫀득	fix	lookup
+lookup:left-over-rows	お茶どころじゃない	차 정도가 아니다	keep	lookup
+lookup:left-over-rows	お茶どころか水もない	차는 커녕 물도 없다	keep	lookup
+lookup:left-over-rows	有力どころか無名だ	유력은 커녕 무명이다	keep	lookup
+lookup:left-over-rows	頑張りどころか	노력은 커녕	keep	lookup
+constraint:dokoroka-before-mo	頑張りどころかな	노력할 때일까	fix	lookup
+constraint:dokoroka-before-mo	頑張りどころかもしれない	노력할 때일지도 모른다	fix	lookup
+constraint:dokoroka-before-mo	赤字どころかなにも残らない	적자는 커녕 아무것도 남지 않는다	keep	lookup
+lookup:left-over-rows	させたわね｠	has:시켰네	fix	lookup
+lookup:left-over-rows	来たわねえ	왔네	fix	lookup
+lookup:left-over-rows	来たわねえさん	온 누님	keep	lookup
+lookup:left-over-rows	いたわねこが	있던 고양이가	keep	lookup
+lookup:left-over-rows	いや そうなんす だから	아니 그렇습니다 그러니까	fix	lookup
+lookup:left-over-rows	そうなんす それで	그렇습니다 그래서	fix	lookup
+lookup:left-over-rows	そうなんす でも違う	그렇습니다 하지만 다르다	fix	lookup
+lookup:left-over-rows	そうなんすよ	그래요	keep	lookup
+lookup:left-over-rows	格好つけちゃって。	폼 잡기는.	fix	lookup
+lookup:left-over-rows	恰好つけちゃって、もう。	폼 잡기는, 이제.	fix	lookup
+lookup:left-over-rows	格好つけちゃって大変だ	폼을 잡아서 힘들다	fix	lookup
+cx:mechakucha-state:10	めっちゃくちゃだった	엉망진창이었다	fix	rewrites
+cx:mechakucha-state:10	めっちゃくちゃになった	엉망진창이 되었다	fix	rewrites
+cx:mechakucha-state:14	めっちゃくちゃで困る	엉망진창이라 곤란하다	fix	rewrites
+cx:mechakucha-state:20	めっちゃくちゃな話	엉망진창인 이야기	fix	rewrites
+cx:novel-fixes-2:1150	めっちゃくちゃに壊れた	엉망진창으로 망가졌다	fix	rewrites
+cx:novel-fixes-2:1160	めっちゃくちゃに強い	엄청 강하다	fix	rewrites
+cx:mechakucha-state:10	めっちゃくちゃだめ	엄청 안 돼	fix	rewrites
+cx:mechakucha-state:10	めっちゃくちゃおいしい	엄청 맛있다	fix	rewrites
+lookup:left-over-rows	めっちゃくちゃ食べるよ	엄청 먹어	fix	lookup

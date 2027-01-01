@@ -223,15 +223,24 @@ constexpr ConstraintRule kRules[] = {
     {"teko-before-to", ConstraintWord::Source, "てこ", ConstraintContext::BeforeListed, ConstraintReject::Word,
      "문장을 받는 ってこと의 てこ는 지렛대가 아니라 て와 こと (特訓てことか 특훈 지렛대와 → 특훈이라는 것인가). てこと滑車, てこの原理는 그대로", {},
      "とで|とだ|とは|とに|とも|とか|とな|とが|と、|と。|と！|と？|と!|と?|と…|と」|と$"},
-    {"akko-before-kore", ConstraintWord::Source, "あっこ", ConstraintContext::BeforeListed, ConstraintReject::Word,
-     "この, これ, ここ, こんにちは 들의 뒷부분 앞의 あっこ는 저기가 아니라 あっ (あっこれだ 앗 이거다, あっこの人 앗 이 사람). あっこにいる, あっこやな는 그대로", {},
-     "の|れ|こ|っち|ちら|っそ|ら|ん|いつ|う|わ|げ|ぼ|ろ|けた|ども|とし|とり"},
+    {"akko-before-ko-word", ConstraintWord::Source, "あっこ", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "これ, 声, 困る 들의 뒷부분과 が, を, も, と, だ 앞의 あっこ는 저기가 아니라 あっ과 こ로 시작하는 말 (あっこれだ 앗 이거다, あっこまった 앗 곤란하다). "
+     "あっこにいる, あっこやな, あっこ行ったら는 그대로", {},
+     "!から|!まで|!さん|!さま|の|れ|こ|っち|っそ|っか|ちら|ら|ろ|ん|!いつも|いつ|いぬ|いび|いし|いよ|!うま|!うち|う|わ|げ|ぼ|ぎ|ぐ|けた|ども|"
+     "えが|えを|えは|えに|えも|えの|えだ|えて|たえ|たつ|おり|しが|しを|しは|しに|しも|しの|ない|なかった|!まったく|まった|まって|まりま|"
+     "まるよ|まるん|まるな|まかい|!だめ|!だれ|だ|が|を|!もう|!もっ|も|!とて|!とに|!とこ|と|ぶた|ばや|みあ|みこ|ー"},
     {"kashira-before-nai", ConstraintWord::EndsInSource, "かしら", ConstraintContext::BeforeListed, ConstraintReject::Word,
      "ない, べる, せる 앞의 かしら는 일까가 아니라 か와 知らない, 調べる, 知らせる (誰かしらない人 누군가 없는 사람 → 누군가 모르는 사람)", {},
      "ない|なか|なく|なけ|なさ|ねえ|ねぇ|ず|ぬ|ん|べ|せ|けた|けて|ける"},
-    {"hitotsuki-before-ninaru", ConstraintWord::Source, "ひとつき", ConstraintContext::BeforeListed, ConstraintReject::Word,
-     "になる, 聞かせる, 決める의 꼴 앞의 ひとつき는 한 달이 아니라 一つ와 気になる 들 (ひとつきになることがある 하나 신경 쓰이는 일이 있다). ひとつきに一回는 그대로", {},
-     "にな|かせ|かさ|めて|めた|める|めよ"},
+    {"hitotsuki-before-ki-idiom", ConstraintWord::Source, "ひとつき", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "気になる, 気がつく 들과 気持ち, 聞かせる, 決める의 꼴 앞의 ひとつき는 한 달이 아니라 一つ, 付き合い 앞에서는 人付き合い (ひとつきになることがある 하나 신경 쓰이는 일이 있다). "
+     "ひとつきに一回, ひとつきが過ぎた는 그대로", {},
+     "にな|にいら|にいり|にいる|にいれ|にいった|にいって|にくわ|にして|にした|にしな|にしま|にする|にすん|にせ|にとめ|にとま|"
+     "がつい|がつか|がつき|がつく|がつけ|がかり|がかわ|がきい|がきか|がきき|がきく|がした|がして|がしな|がしま|がする|がむ|"
+     "をつけ|!をとお|をと|をゆ|!もちこ|もち|あい|あう|あお|あっ|あわ|かせ|かさ|めて|めた|める|めよ"},
+    {"dokoroka-before-mo", ConstraintWord::EndsInSource, "どころか", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "かも, かな의 뒷부분 앞의 どころか는 커녕이 아니라 どころ와 か (頑張りどころかもしれない 노력할 때일지도 모른다). 頑張りどころか失敗だ는 그대로", {},
+     "もしれ|もしん|もしら|もです|もと思|もって思|もって言|もね|もな|もよ|も。|も、|も…|も$|なと|なあ|なぁ|なって|な。|な？|な…|な$"},
     {"counter-cuts-word", ConstraintWord::Kanji, "", ConstraintContext::CounterCutsWord, ConstraintReject::Word,
      "수 바로 뒤에서 조수사로 시작하고 그 뒤가 더 긴 사전 낱말의 머리인 한자 낱말은 쓰지 않고 그 조수사로 읽음 (2500人相手 2500인상손 → 2500명 상대). 一人相撲, 三日月은 그대로", {}},
     {"sonoba-before-sho", ConstraintWord::Source, "その場", ConstraintContext::BeforeListed, ConstraintReject::Word,
