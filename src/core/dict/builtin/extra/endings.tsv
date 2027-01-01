@@ -380,7 +380,11 @@
 書いたのにゃ	쓴 거다냥	end	prio=-1
 高いのにゃ	높은 거다냥	end	prio=-1
 高いんにゃ	높은 거다냥	end	prio=-1
+書くんだにゃ	쓰는 거다냥	end	prio=-1
+書いたんだにゃ	쓴 거다냥	end	prio=-1
+高いんだにゃ	높은 거다냥	end	prio=-1
 書いてにゃ	써냥	end	prio=-1
+書いててにゃ	쓰고 있어냥	end	prio=-1
 書いてたにゃ	쓰고 있었다냥	end	prio=-1
 書いちゃったにゃ	써 버렸다냥	end	prio=-1
 書こうにゃ	쓰자냥	end	prio=-1
