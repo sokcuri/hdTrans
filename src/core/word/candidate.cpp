@@ -2390,9 +2390,9 @@ bool Unread(const Item* it) {
 }  // namespace
 
 // Splits a Japanese token into dictionary words, inserting each into the chain;
-// unknown characters become synthetic words. A token the search leaves partly unread is
-// searched again with the shorter endings of verbs (ProcessCandidateRecord). The second
-// reading replaces the first when it reads the whole token and a verb with a shorter ending
+// unknown characters become synthetic words. A token that this first search leaves partly unread
+// is searched again with the shorter endings of verbs and adjectives (ProcessCandidateRecord). The
+// second reading replaces the first when it reads the whole token and a word with a shorter ending
 // reads a character the first left unread.
 void Worker::BuildSurfaceTransform(int token, std::string_view surface) {
     transformSurface = surface;
@@ -2418,19 +2418,19 @@ void Worker::BuildSurfaceTransform(int token, std::string_view surface) {
     transformSurface = surface;
     resumeCursor = -1;
     shorterEndings = true;
-    shortenedVerbs.clear();
+    shortenedWords.clear();
     CoverSurface(token, surface, 0, nullptr);
     shorterEndings = false;
     bool reads = false, whole = true;
     for (const Item* it = items(); it != nullptr; it = it->next) {
         if (Unread(it)) whole = false;
-        if (std::find(shortenedVerbs.begin(), shortenedVerbs.end(), it) == shortenedVerbs.end()) continue;
+        if (std::find(shortenedWords.begin(), shortenedWords.end(), it) == shortenedWords.end()) continue;
         // A verb in its dictionary form ends its clause or describes the noun after it; it goes on
         // to no verb, which only its て or continuative form does (食うとる is not 食う and 取る).
         const bool bare = it->detail->group == nullptr || it->detail->group->length <= 0;
         if (bare && it->next != nullptr && At(it->next->Code(0), 0) == '4') whole = false;
         // A shorter ending gives back kana the longer one took, so the second reading counts as reading
-        // more only where a shortened verb covers a hiragana the first left unread; an unread kanji is a
+        // more only where a shortened word covers a hiragana the first left unread; an unread kanji is a
         // word the dictionary lacks, which no ending reaches. Either kind left unread in the second
         // reading makes it no whole reading.
         for (const Item* u : unread) {
@@ -2882,12 +2882,12 @@ std::size_t Worker::CopyEnd(std::string_view text, std::string_view before) {
 
 bool Worker::TranslateAfter(std::string_view full, int cursor, int token, Item* parent) {
     const ProbeMark mark = MarkProbe();
-    const std::size_t inserted = inserted_, shortened = shortenedVerbs.size();
+    const std::size_t inserted = inserted_, shortened = shortenedWords.size();
     const int resume = resumeCursor;
     const Item* const resumeAfter = resumeParent;
     const LatticePick pick = latticePick_;
     const bool translated = TranslateCandidateAt(full, cursor, token, parent);
-    if (!translated && inserted_ == inserted && shortenedVerbs.size() == shortened && resumeCursor == resume &&
+    if (!translated && inserted_ == inserted && shortenedWords.size() == shortened && resumeCursor == resume &&
         resumeParent == resumeAfter && latticePick_.item == pick.item && latticePick_.records == pick.records) {
         RewindProbe(mark, false);
     }
@@ -3094,6 +3094,17 @@ bool SmallKanaAt(std::string_view full, int cursor) {
     return !rest.empty() && Has("ぁぃぅぇぉっゃゅょゎ", FirstChar(rest));
 }
 
+namespace {
+
+// Whether it is a verb in a form that an ending of its own goes on from, with none read on it: the passive, causative or
+// potential stem, the て form, the negative stem or the continuative (Conjugation).
+bool StemForm(const Item& it) {
+    const int form = it.detail->kind;
+    return it.detail->cls == kDetailVerb && it.DirectLength() == 0 && (form == 1 || form == 2 || form == 4 || form == 7 || form == 8 || form == 10);
+}
+
+}  // namespace
+
 bool Worker::StandsAlone(std::string_view full, int cursor, int token, Record* records, const Item& shorter) {
     // The stem form of the first reading was checked against the ending and the text after it; the
     // shorter reading is checked the same way against what is left of it, as the text ending after
@@ -3104,7 +3115,7 @@ bool Worker::StandsAlone(std::string_view full, int cursor, int token, Record* r
     auto ending = [](const Item& it) {
         return it.detail->group == nullptr || it.detail->group->length <= 0 ? std::string_view() : std::string_view(it.detail->group->surface);
     };
-    return alone != nullptr && alone->detail->cls == kDetailVerb && alone->length == shorter.length &&
+    return alone != nullptr && alone->detail->cls == shorter.detail->cls && alone->length == shorter.length &&
            alone->detail->kind == shorter.detail->kind && alone->detail->patternKind == shorter.detail->patternKind &&
            ending(*alone) == ending(shorter) && alone->Code(0) == shorter.Code(0);
 }
@@ -4300,10 +4311,11 @@ bool Worker::ProcessCandidateRecord(std::string_view full, int cursor, int token
     const int savedRetries = candidateRetryCount;
     if (settings.improvements.perLevelRetries) candidateRetryCount = 0;
     bool translated = TranslateAfter(full, cursor + candidate->length, token, candidate);
-    // A verb whose ending leaves text that no word reads takes the next shorter ending of
-    // the same stem before another stem is tried (読むのですぞ: 読む, の, ですぞ; not 読むのです
-    // and ぞ, then 読 as a noun).
-    while (!translated && shorterEndings && candidate->detail->cls == kDetailVerb && candidate->detail->group != nullptr &&
+    // A verb or adjective whose ending leaves text that no word reads takes the next shorter
+    // ending of the same stem before another stem is tried (読むのですぞ: 読む, の, ですぞ; not
+    // 読むのです and ぞ, then 読 as a noun; すごいとこ: すごい, とこ, not すごいと and こ).
+    const int cls = candidate->detail->cls;
+    while (!translated && shorterEndings && (cls == kDetailVerb || cls == kDetailKeiyo) && candidate->detail->group != nullptr &&
            candidate->detail->group->length > 0 && !SmallKanaAt(full, cursor + candidate->length) &&
            !WordAt(full, cursor + candidate->length, token)) {
         const std::string_view longer = longerEnding;
@@ -4317,15 +4329,17 @@ bool Worker::ProcessCandidateRecord(std::string_view full, int cursor, int token
         const bool bare = shorter != nullptr && (shorter->detail->group == nullptr || shorter->detail->group->length <= 0);
         // A stem of one hiragana with an ending of one kana is two kana that the words around them spell
         // as well (いんだけど after a line cut in 忙し|い is not いる and ん); with a longer ending the
-        // shorter reading still shows the verb (いますよ, みましょうか).
+        // shorter reading still shows the verb (いますよ, みましょうか). An adjective behind a stem form of a verb is
+        // an ending of that verb, however short (行ってみ|たい, 怒ら|ない).
+        const bool auxiliary = cls == kDetailKeiyo && parent != nullptr && StemForm(*parent);
         auto twoKana = [&] {
             const std::string_view form = From(full, cursor).substr(0, static_cast<std::size_t>(shorter->length));
             const std::size_t ending = bare ? 0 : std::min(form.size(), shorter->detail->group->surface.size());
             const std::string_view stem = form.substr(0, form.size() - ending);
             return text::RuneCount(stem) == 1 && Classify(stem) == 13 && text::RuneCount(form) <= 2;
         };
-        if (shorter == nullptr || twoKana() ||
-            shorter->detail->cls != kDetailVerb || shorter->group->surface != candidate->group->surface ||
+        if (shorter == nullptr || (!auxiliary && twoKana()) ||
+            shorter->detail->cls != cls || shorter->group->surface != candidate->group->surface ||
             shorter->EntryText(0) != candidate->EntryText(0) || shorter->Code(0) != candidate->Code(0) ||
             shorter->length >= candidate->length || (bare && shorter->detail->kind != 0) ||
             !StandsAlone(full, cursor, token, from, *shorter)) {
@@ -4334,7 +4348,7 @@ bool Worker::ProcessCandidateRecord(std::string_view full, int cursor, int token
         candidate = shorter;
         if (settings.improvements.perLevelRetries) candidateRetryCount = 0;
         translated = TranslateAfter(full, cursor + candidate->length, token, candidate);
-        if (translated) shortenedVerbs.push_back(candidate);
+        if (translated) shortenedWords.push_back(candidate);
     }
     if (settings.improvements.perLevelRetries) candidateRetryCount = savedRetries;
     if (translated) {

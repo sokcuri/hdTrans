@@ -32,3 +32,33 @@ analysis:shorter-ending	ああ… 買うときゃよかった	lacks:꺄	keep	ana
 analysis:shorter-ending	いんだけど。	lacks:있지 않아	keep	analysis
 analysis:shorter-ending	うん いますようちは 子だくさんだから	응 있어요 집은 자식 부자니까	fix	analysis
 analysis:shorter-ending	(ｷｭﾋｮﾝ)入ってみましょうかうわ～暑いです｡	(규현) 들어가 봅시다 사~덥습니다.	fix	analysis
+analysis:shorter-ending	すごいとこ来たな。	대단한 곳 왔군.	fix	analysis
+analysis:shorter-ending	素晴らしいとこですね。	훌륭한 곳이군요.	fix	analysis
+analysis:shorter-ending	ひどいとこだったよね	심한 곳이었지	fix	analysis
+analysis:shorter-ending	お父さんのすごいとこっていうのは。	아버지의 대단한 곳이라는 것은.	fix	analysis
+analysis:shorter-ending	「みんな、すごいやる気だね」	「모두, 대단한 의욕이구나」	fix	analysis
+analysis:shorter-ending	ここ すごいやばい	has:엄청 위험하다	fix	analysis
+analysis:shorter-ending	手で軽くはたいて薄くつけてね。	손으로 가볍게 털어 얇게 붙여.	fix	analysis
+analysis:shorter-ending	味がいいからかけ過ぎは禁物だ	has:맛이 좋으니까	fix	analysis
+analysis:shorter-ending	怖い怖い怖い怖いやばいやばいやばい	lacks:포포	fix	analysis
+analysis:shorter-ending	「女装してたから、わからなかったんだろ」	has:몰랐던	fix	analysis
+analysis:shorter-ending	そんな打てないんですけ	has:칠 수 없	fix	analysis
+analysis:shorter-ending	うん しょうがないもう帰ろう。	has:어쩔 수 없	fix	analysis
+analysis:shorter-ending	ちょっと行ってみたいとこがあるんだけど。	has:가 보고 싶은	fix	analysis
+analysis:shorter-ending	アナウンサーになりたいんだろ お前。	has:되고 싶은	fix	analysis
+analysis:shorter-ending	食べたいなべ料理。	먹고 싶은 전골.	fix	analysis
+analysis:shorter-ending	特に考えてないもう一度、	has:생각하지 않은	fix	analysis
+analysis:shorter-ending	もう やれへん やれへん。	lacks:할 수 있는	fix	analysis
+analysis:shorter-ending	何も書かないもう一度	has:쓰지 않는	fix	analysis
+analysis:shorter-ending	これは書けないもち米の話	has:쓸 수 없는	fix	analysis
+analysis:shorter-ending	手紙を書かせたいもう一度	has:쓰게 하고 싶은	fix	analysis
+analysis:shorter-ending	誰にも話されないもう一つの話	has:이야기되지 않은	fix	analysis
+analysis:shorter-ending	こういったたいさくを	lacks:싶은	keep	analysis
+analysis:shorter-ending	取ったたいさくを	lacks:싶은	keep	analysis
+analysis:shorter-ending	検討しますたいさくは	lacks:싶은	keep	analysis
+analysis:shorter-ending	わかったんだろ	안 거지	keep	analysis
+analysis:shorter-ending	高くも安くもない。	비싼 것도 싼 것도 아니다.	keep	analysis
+analysis:shorter-ending	行きたくもないところ。	가고 싶은 것도 아닌 곳.	keep	analysis
+analysis:shorter-ending	見たいとは思わない。	보고 싶다고는 생각하지 않는다.	keep	analysis
+analysis:shorter-ending	知らないと困る。	모르면 곤란하다.	keep	analysis
+analysis:shorter-ending	夢みたいなやつだ。	꿈 같은 녀석이다.	keep	analysis

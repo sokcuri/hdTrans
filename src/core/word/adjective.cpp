@@ -149,6 +149,10 @@ bool Item::RunKeiyoTrieQuery() {
     Group* g = nullptr;
     if (!second.empty()) {
         if (const Lookup found = w->DoLookup(second, kModeAdjectiveEnding); found.count != 0) g = w->NewGroup(found.records, ' ');
+        while (g != nullptr && !w->longerEnding.empty() && g->length >= static_cast<int>(w->longerEnding.size())) {
+            if (g->records == nullptr) return false;
+            g = w->NewGroup(g->records, ' ');
+        }
     }
     if (g != nullptr && g->length > 0) {
         for (;;) {

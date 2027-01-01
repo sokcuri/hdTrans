@@ -110,14 +110,14 @@ public:
     CopyChains copyChains;
     int insertedLength = 0;
     int candidateRetryCount = 0;
-    // While set, a verb takes only an ending shorter than this one, which left text that no
-    // word reads; a validity rule does not reject the shorter ending for the text that the
-    // longer one would have taken (と before これ after とこ).
+    // While set, a verb or adjective takes only an ending shorter than this one, which left text
+    // that no word reads; a validity rule does not reject the shorter ending of a verb for the text
+    // that the longer one would have taken (と before これ after とこ).
     std::string_view longerEnding;
-    // A search that left text unread runs again with the shorter endings of verbs, and keeps
-    // the verbs that a shorter ending let it read.
+    // A search that left text unread runs again with the shorter endings of verbs and adjectives,
+    // and keeps the words that a shorter ending let it read.
     bool shorterEndings = false;
-    std::vector<const Item*> shortenedVerbs;
+    std::vector<const Item*> shortenedWords;
     // The word search of a token recurses once per word. At kMaxWordDepth levels it stops
     // with the words found so far, and BuildSurfaceTransform goes on at resumeCursor
     // (-1 for none) with resumeParent as the word before and resumeRetries retries used.
@@ -407,7 +407,7 @@ private:
     // A noun whose last part starts a verb that runs past it before hiragana no noun takes (雨降り + ますね,
     // 私行 + きます): the shorter reading that ends where that verb starts; null when c stands.
     Record* OverSwallowedVerb(std::string_view full, int cursor, int token, const Item& c);
-    // Whether the verb shorter, read from records at full[cursor:] with a shorter ending, reads the
+    // Whether the verb or adjective shorter, read from records at full[cursor:] with a shorter ending, reads the
     // same where the text ends after it.
     bool StandsAlone(std::string_view full, int cursor, int token, Record* records, const Item& shorter);
     // Text path: a country or province (noun.realm-name) with 国 before a compound of that 国
