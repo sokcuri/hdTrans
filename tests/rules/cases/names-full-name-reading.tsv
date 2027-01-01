@@ -1,0 +1,28 @@
+# 규칙: LEX-8489, LEX-8300
+rule	input	expected	kind	layer
+names:full-name-reading	朝倉文夫が来た。	아사쿠라 후미오가 왔다.	fix	names
+names:full-name-reading	(朝倉文夫)はい。	(아사쿠라 후미오) 네.	fix	names
+names:full-name-reading	坂上是則の歌	사카노우에노 고레노리의 노래	fix	names
+names:full-name-reading	藤原実資は笑った。	후지와라노 사네스케는 웃었다.	fix	names
+names:full-name-reading	紀友則の歌	기노 토모노리의 노래	fix	names
+names:full-name-reading	高師直が来た。	고노 모로나오가 왔다.	fix	names
+names:full-name-reading	佐竹義和が来た。	사타케 요시마사가 왔다.	fix	names
+names:full-name-reading	犬童頼安が来た。	인도 요리야스가 왔다.	fix	names
+names:full-name-reading	徳川秀忠は笑った。	도쿠가와 히데타다는 웃었다.	fix	names
+names:full-name-reading	池田菊苗が来た。	이케다 키쿠나에가 왔다.	fix	names
+names:full-name-reading	開高健の本	카이코우 타케시의 책	fix	names
+names:full-name-reading	小早川秀包が来た。	코바야카와 히데카네가 왔다.	fix	names
+names:full-name-reading	浅野内匠頭	아사노 타쿠미노카미	fix	names
+names:full-name-reading	赤松連城が来た。	아카마츠 렌조가 왔다.	fix	names
+names:full-name-reading	岸田劉生の絵	기시다 류세이의 그림	fix	names
+names:full-name-reading	歌川広重の絵	우타가와 히로시게의 그림	fix	names
+names:full-name-reading	失敗作たちが来た。	실패작들이 왔다.	fix	names
+names:full-name-reading	久藤頼安が来た。	쿠도 요리야스가 왔다.	keep	names
+names:full-name-reading	真大さんが来た。	마사히로 씨가 왔다.	keep	names
+names:full-name-reading	友佳子さんが来た。	유카코 씨가 왔다.	keep	names
+names:full-name-reading	三宅正太郎が来た。	미야케 쇼타로가 왔다.	keep	names
+names:full-name-reading	石原莞爾が来た。	이시하라 간지가 왔다.	keep	names
+names:full-name-reading	織田信長が来た。	오다 노부나가가 왔다.	keep	names
+names:full-name-reading	徳川家康は笑った。	도쿠가와 이에야스는 웃었다.	keep	names
+names:full-name-reading	石川啄木の歌	이시카와 다쿠보쿠의 노래	keep	names
+names:full-name-reading	写真大好きだ。	has:사진	keep	names
