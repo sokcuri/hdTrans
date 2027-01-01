@@ -39,7 +39,7 @@ TYPES = ("T1", "T3", "T2")
 UNREAD = ("snd", "gap", "unk", "")  # the part codes of text that no row reads
 HIRAGANA = re.compile("[ぁ-ゖ]")
 KANJI = re.compile("[一-鿿㐀-䶿々]")
-CONJUGATED = re.compile(r".[478].*[&$%][0-9A-Z]{2}@")  # a row of a class that conjugates, with the marker for its ending
+CONJUGATED = re.compile(r".[478].*[&$%][0-9A-Za-z]{2}@")  # a row of a class that conjugates, with the marker for its ending
 STEM_ONLY = " stem-only"            # after the row of a word that stands in a split without an ending
 
 
@@ -60,11 +60,10 @@ def split_path(text, cell):
     labels, words, at = cell.split(": ", 1)[1].split(" | "), [], 0
     while labels:
         label = labels.pop(0)
-        end = at + 1
-        while not label.startswith(text[at:end] + "/"):
-            end += 1
-            if end > len(text):
-                raise ValueError(f"no word at {at} of {text}: {label}")
+        # The word may hold a / of its own: its row starts after the last one up to which the label is the text.
+        end = at + label.rfind("/", 1, len(os.path.commonprefix((text[at:], label))) + 1)
+        if end <= at:
+            raise ValueError(f"no word at {at} of {text}: {label}")
         # A gloss may hold the separator: the next label starts with the text after this word.
         while labels and not (label.endswith(")") and labels[0].startswith(text[end:end + 1] or "\0")):
             label += " | " + labels.pop(0)
@@ -380,6 +379,7 @@ def self_test():
     assert over("手こずらせて/M435=애먹&AA@ (word 100)", "WHY;1;0;0;0:0;手こず;0", run="こずらせて") == ["I4"]
     assert over("手こずらせて/M435=애먹&AA@ (word 100)", "WHY;1;0;0;0:0;手こず;0", run="らせて") == []
     assert over("つくる/M441=만드&AV@ (word 100)") == over("高ま/M428=높아&AL@ (word 100 stem-only 20)", run="ま") == over("高ま/E300=x (word 100)", run="ま") == ["I4"]
+    assert over("捧げる/M435=바치&Ab@ (word 100)", "WHY;1;0;0;0:0;捧;0") == []  # a marker with a small letter
     # It ends at the cut behind the run or a later one, but inside no other run.
     two = log("WHY-LINE;1", "WHY-SPLIT;1;0;言うのはも;search 300: 言/N110=말 (word 100) | う/snd= (unknown-char 160) | の/P201=인 (word 40) | は/snd= (unknown-char 160) | も/snd= (unknown-char 160)",
               "WHY-DEFECT;1;0;0:0;armed;言/N110 | [う/snd] | の/P201 | [は/snd | も/snd]")
@@ -420,6 +420,8 @@ def self_test():
     assert weak[0].segments == {(0, 0): [(0, 3, False, [])]}, weak[0].segments
     gone = log("WHY-LINE;1", "WHY-SPLIT;1;0;行くさ;search 200: 行くさ/N110=x (word 100)")
     assert [f[0] for f in compare(weak, gone, ["a"], ["b"])[1]] == ["I1"] * 3, compare(weak, gone, ["a"], ["b"])[1]
+    slash = log("WHY-LINE;1", "WHY-SPLIT;1;0;A/Bは/;search 300: A/B/N110n=A/B 조 (word 100) | は/P200=는 (word 40) | //N600=/ (word 0)")
+    assert slash[0].tokens[0, 0][1] == [(0, 3, "N110n=A/B 조"), (3, 4, "P200=는"), (4, 5, "N600=/")], slash[0].tokens
     assert defect_pieces("[/N600 | [お/snd]") == ([("[", "N600"), ("お", "snd")], [(1, 2)])
     rows = census([(["WHY-DEFECT\t1\t0\t0:0\tarmed\t急いで/M431 | [る/snd] | よ/P200\n", "WHY-DEFECT\t2\t0\t0:0\tarmed\t[る/snd]\n",
                      "WHY-DEFECT\t3\t0\t0:0\tweak\tさ/Q110*\n", "WHY-DEFECT\t4\t0\t0:0\tarmed\t[ぬ/snd | へ/snd]\n"], ["a", "a", "b", "b"]),

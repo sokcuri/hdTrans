@@ -21,7 +21,13 @@ HD_TEST(word_joins) {
                                      "が\t가\tP211\t\t\tGN\t0\t6\n"
                                      "よ\t야\tP210\t\t\tGN\t0\t7\n"
                                      "る\t1고 있는\tS570\t\t\tGN\t0\t8\n"
-                                     "るよ\t1고 있어\tS570\t\t\tGN\t0\t9\n"}});
+                                     "るよ\t1고 있어\tS570\t\t\tGN\t0\t9\n"
+                                     "る間\t1고 있는 사이\tS570\t\t\tGN\t0\t10\n"
+                                     "間\t사이\tN110\t\t\tGN\t0\t11\n"
+                                     "ところ\t곳\tN110\t\t\tGN\t0\t12\n"
+                                     "ところ\t곳\tP200\t\t\tGN\t0\t13\n"
+                                     "と\t풀&AA@\tM418\t\t\tGN\t0\t14\n"
+                                     "と\t와\tP200\t\t\tGN\t0\t15\n"}});
     HD_CHECK(loaded.errors.empty());
     HD_REQUIRE(loaded.snapshot != nullptr);
     // The words of text with their part codes, "snd" for a kana that no row reads.
@@ -51,6 +57,10 @@ HD_TEST(word_joins) {
     // One word at most in a segment; where two fit, none is taken.
     HD_CHECK_EQ(words("急いでる下ってる"), std::string("急いで/A9D0 | る/snd | 下って/E330 | る/snd"));
     HD_CHECK_EQ(words("急いでるよ下ってる"), std::string("急いでるよ/M462 | 下ってる/M458"));
+    // One that changes the row of the word after it is dropped (ところ is a particle after 間 and a noun after a verb), however
+    // many of them the line has; the others stay.
+    const std::string refused = "急いで/A9D0 | る/snd | 間/N110 | ところ/P200";
+    HD_CHECK_EQ(words("急いでる間ところ。急いでる。急いでる間ところ。"), refused + " | 急いでる/M462 | " + refused);
     // A token of more than 240 bytes is read once.
     std::string pairs;
     for (int i = 0; i < 25; i++) pairs += "学生が";

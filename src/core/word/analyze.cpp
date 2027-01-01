@@ -1,6 +1,8 @@
 #include "core/word/analyze.h"
 
 #include <algorithm>
+#include <compare>
+#include <iterator>
 #include <utility>
 
 #include "core/dict/classes.h"
@@ -254,33 +256,47 @@ std::vector<Worker::Join> Joins(const tokenizer::Tokens& tokens, const Analysis&
     return joins;
 }
 
-// The join at which the reading again is not the reading out with each of joins in place of the words it covers;
-// joins.size() for none.
-std::size_t FailingJoin(const Analysis& out, const Analysis& again, const std::vector<Worker::Join>& joins) {
-    const auto words = [](const Analysis& a) {
-        std::vector<const Item*> all;
+// The joins that hold in the reading again: one fails where a word at its place or after it, before the next join, is not that of
+// the reading out with each join in place of the words it covers.
+std::vector<Worker::Join> Holding(const Analysis& out, const Analysis& again, const std::vector<Worker::Join>& joins) {
+    struct Word {
+        int token, start, end, key;  // key: the length of the key of a join, which stands for its row
+        std::string_view surface, code, text;
+        bool sound;
+        auto operator<=>(const Word&) const = default;
+    };
+    // The number of joins up to a place; they are in the order of the line.
+    const auto upTo = [&](int token, int start) {
+        const auto place = [](const Worker::Join& j) { return std::pair(j.token, j.start); };
+        return static_cast<std::size_t>(std::ranges::upper_bound(joins, std::pair(token, start), {}, place) - joins.begin());
+    };
+    const auto words = [&](const Analysis& a) {
+        const bool first = &a == &out;
+        std::vector<Word> all;
         for (const Sentence& s : a.sentences) {
-            for (const Item* it = s.chain.head; it != nullptr; it = it->next) all.push_back(it);
+            for (const Item* it = s.chain.head; it != nullptr; it = it->next) {
+                const int end = it->start + it->length;
+                const std::size_t k = upTo(it->tokenIndex, it->start);
+                const Worker::Join* const join = k > 0 && joins[k - 1].token == it->tokenIndex && it->start < joins[k - 1].end ? &joins[k - 1] : nullptr;
+                if (join != nullptr && it->start == join->start) {
+                    all.push_back({it->tokenIndex, it->start, first ? join->end : end, first ? join->key : it->group->length, "", "", "", false});
+                } else if (join == nullptr || !first) {
+                    all.push_back({it->tokenIndex, it->start, end, 0, it->group->surface, it->Code(0), it->EntryText(0), SoundOnly(*it)});
+                }
+            }
         }
+        std::ranges::sort(all);
         return all;
     };
-    const std::vector<const Item*> before = words(out), after = words(again);
-    std::size_t i = 0, next = 0;
-    for (const Item* word : after) {
-        if (i == before.size()) return next > 0 ? next - 1 : 0;
-        const Item& old = *before[i];
-        const bool joined = next < joins.size() && joins[next].token == old.tokenIndex && joins[next].start == old.start;
-        const int end = joined ? joins[next].end : old.start + old.length;
-        const bool stands = word->tokenIndex == old.tokenIndex && word->start == old.start && word->start + word->length == end &&
-                            (joined ? word->group->length == joins[next].key
-                                    : word->group->surface == old.group->surface && word->Code(0) == old.Code(0) && word->EntryText(0) == old.EntryText(0) &&
-                                          SoundOnly(*word) == SoundOnly(old));
-        if (joined) next++;
-        if (!stands) return next > 0 ? next - 1 : 0;
-        i++;
-        while (joined && i < before.size() && before[i]->tokenIndex == word->tokenIndex && before[i]->start < end) i++;
+    std::vector<Word> other;
+    std::ranges::set_symmetric_difference(words(out), words(again), std::back_inserter(other));
+    std::vector<bool> fails(joins.size());
+    for (const Word& word : other) fails[std::max<std::size_t>(upTo(word.token, word.start), 1) - 1] = true;
+    std::vector<Worker::Join> holding;
+    for (std::size_t k = 0; k < joins.size(); k++) {
+        if (!fails[k]) holding.push_back(joins[k]);
     }
-    return i == before.size() && next == joins.size() ? joins.size() : next > 0 ? next - 1 : 0;
+    return holding;
 }
 
 void Read(const tokenizer::Tokens& tokens, const dict::Snapshot& snapshot, const dict::LookupContext& lookup, const Settings& settings,
@@ -332,8 +348,8 @@ void Analyze(const tokenizer::Tokens& tokens, const dict::Snapshot& snapshot, co
         keys = FallbackKeys(tokens, out, *snapshot.KanaFallback());
         if (!keys.empty()) Read(tokens, snapshot, lookup, settings, arena, out, observer, keys, {});
     }
-    // LEX-8923: the line once more with the words that take in its unread kana, and once more without one that changes
-    // another word; else the reading out stands.
+    // LEX-8923: the line once more with the words that take in its unread kana, and once more without those that
+    // change another word; else the reading out stands.
     std::vector<Worker::Join> joins;
     if (settings.text && !out.fault) joins = Joins(tokens, out);
     for (int readings = keys.empty() ? 1 : 2; readings < 3 && !joins.empty(); readings++) {
@@ -341,13 +357,14 @@ void Analyze(const tokenizer::Tokens& tokens, const dict::Snapshot& snapshot, co
         std::swap(arena, kept);
         Analysis again;
         Read(tokens, snapshot, lookup, settings, arena, again, observer, keys, joins);
-        const std::size_t failing = again.fault ? 0 : Skipped("JoinCheck") ? joins.size() : FailingJoin(out, again, joins);
-        if (failing == joins.size()) {
+        std::vector<Worker::Join> holding;
+        if (!again.fault) holding = Skipped("JoinCheck") ? joins : Holding(out, again, joins);
+        if (holding.size() == joins.size()) {
             out = std::move(again);
             break;
         }
         std::swap(arena, kept);
-        joins.erase(joins.begin() + static_cast<std::ptrdiff_t>(failing));
+        joins = std::move(holding);
     }
     if (settings.splitWhy) out.defects = DefectNotes(tokens, out);
 }
