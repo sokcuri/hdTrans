@@ -28571,7 +28571,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 注意	주의를 &CJ@	M439			GN	13970	||1 &&2 S+1== "そば" S+2== "から"	GRM-4093: そばから 앞의 注意する는 남에게 주의를 주는 일(注意したそばから転んだ 주의를 주자마자 넘어졌다).				w:35310
 笑われ	웃으&AE@	M427			GN			LEX-5792: 높이는 사람이 주어이거나 웃는 모양을 그리는 말(adverb.smile-manner) 뒤의 笑われる는 笑う의 높임(先生が笑われた 선생님이 웃으셨다, にっこり笑われた 방긋 웃으셨다; cx:smile-respect).	kana		わらわれ	w:35312
 に笑われ	에게 비웃음을 당&AV@	M427		TuPj	GN			LEX-5792: 가나로 쓴 にわらわれる(人にわらわれる 사람에게 비웃음을 당한다).	xxx kana		にわらわれ	w:35314
-に笑われ	에 비웃음을 당&AV@	M427		TuPj	GN	13973	||1 &&2 P-1== "1**" A-1== "VPlUSu"	LEX-5792: 세상, 사회 같은 곳에 비웃음을 당하는 것은 에게가 아니라 에(世間に笑われる 세상에 비웃음을 당한다).	kana		にわらわれ	w:35313
+に笑われ	에 비웃음을 당&AV@	M427		TuPj	GN	13973	||1 &&3 P-1== "1**" A-1== "VPlUSu" A-1!= "QPN"	LEX-5792: 세상, 사회 같은 곳에 비웃음을 당하는 것은 에게가 아니라 에(世間に笑われる 세상에 비웃음을 당한다).	kana		にわらわれ	w:35313
 わんこ	강아지	N110	QAAVAm		GN			LEX-5796: わんこ, わんちゃん은 개를 귀엽게 이르는 말(家にわんこがいる 집에 강아지가 있다).				w:35315
 ワンコ	강아지	N110	QAAVAm		GN			LEX-5796: わんこ의 가타카나 표기.				w:35316
 わんちゃん	강아지	N110	QAAVAm		GN			LEX-5796: わんこ와 같은 말.				w:35317
@@ -29082,3 +29082,47 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 パクつ	덥석 &L5@	M421			GN							w:48902
 玉川	타마가와	N130	QPNVPl	Wa	GN			LEX-8480		1		w:48990
 田上	타가미	N130	QPNVPl	Wa	GN			LEX-8480		1		w:48991
+佳子さま	카코 님	N130	QPNVHn		GN						かこさま	w:49181
+悠仁さま	히사히토 님	N130	QPNVHn		GN						ひさひとさま	w:49182
+紀子さま	키코 님	N130	QPNVHn		GN						きこさま	w:49183
+古島	후루시마	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48850
+新谷	신타니	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48851
+猿田	사루타	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48852
+麻生	아소	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48853
+柚木	유즈키	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48854
+幸田	코다	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48855
+湯川	유카와	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48857
+天道	텐도	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48858
+安野	안노	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48859
+広川	히로카와	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48860
+北谷	키타타니	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48861
+宮木	미야기	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48862
+戸倉	토쿠라	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48863
+井島	이지마	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48864
+古関	코세키	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48865
+吹越	후키코시	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48866
+桃川	모모카와	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48867
+榎原	에바라	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48868
+花崎	하나자키	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48869
+竣平	슌페이	N130	QPN	Wb	GN			LEX-8482			しゅんぺい	w:48870
+龍弥	타츠야	N130	QPN	Wb	GN			LEX-8482			たつや	w:48871
+勇策	유사쿠	N130	QPN	Wb	GN			LEX-8482			ゆうさく	w:48872
+優吾	유고	N130	QPN	Wb	GN			LEX-8482			ゆうご	w:48873
+由光	요시미츠	N130	QPN	Wb	GN			LEX-8482			よしみつ	w:48874
+智弥	토모야	N130	QPN	Wb	GN			LEX-8482			ともや	w:48875
+琉弥	류비	N130	QPN	Wb	GN			LEX-8482			りゅうび	w:48876
+晃弥	테루야	N130	QPN	Wb	GN			LEX-8482			てるや	w:48877
+祐平	유헤이	N130	QPN	Wb	GN			LEX-8482			ゆうへい	w:48878
+佑平	유헤이	N130	QPN	Wb	GN			LEX-8482			ゆうへい	w:48879
+走平	소헤이	N130	QPN	Wb	GN			LEX-8482			そうへい	w:48880
+千代光	치요코	N130	QPN	Wb	GN			LEX-8482			ちよこ	w:48881
+熊平	쿠마헤이	N130	QPN	Wb	GN			LEX-8482			くまへい	w:48882
+末平	스에히라	N130	QPN	Wa	GN			LEX-8482			すえひら	w:48883
+戸倉上山田温泉	도구라 가미야마다 온천	N130	QCTVPl		GN			LEX-8482				w:48884
+雅	마사	N130	QPN		GN	1079	||1 &&2 P-1== "1**" ||2 &&2 G-1== "On" A+1== "VHn" &&3 P-1== "130" A-1== "QPNVHn" G-1!= "Wa"	LEX-8482 성이 아닌 이름 뒤나 음으로 읽는 한자와 경칭 사이의 雅는 사전에 없는 이름의 둘째 글자라 마사로 읽는다.				w:48885
+こはる	코하루	N130	QPN	Wb	GN			LEX-8482			こはる	w:48886
+谷原	타니하라	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48888
+湯原	유하라	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48889
+大迫	오사코	N130	QPNVPl	Wa	GN			LEX-8482		1		w:48890
+住田さん	스미다 씨	N130	VHn		GN			두 읽기를 다 쓰는 성이라 배포된 읽기를 둔다. LEX-8482				w:48891
+有田	아리다	N130	QCTVPl		GN	1099	||1 &&3 P+1== "1**" S+1== "L市" A+1!= "QPN"	사람이 아니고 市로 시작하는 낱말(市立, 市民, 市議会) 앞에서는 시의 이름으로 읽는다(菊川市立 키쿠가와 시립).				w:48887

@@ -1871,10 +1871,12 @@ std::pair<std::string, bool> Composer::Spacing(int i, std::string t, std::string
         if (Contains(tags, "Bh")) return Result(std::move(t), true);
     }
     if (kind == '1' && nextKind == '1' && Contains(tags, "Tm")) return Result(std::move(t), true);
-    // A name suffix written onto the name (짱, 군) ends it: a noun after it in the same token
+    // A name suffix written onto the name (짱, 군) ends it: a noun after it in the same token or in a Korean word span
     // that is no suffix and starts with no particle stands apart (田中ちゃんお仕事 타나카짱 일,
-    // 魅ぃちゃんごめんね 매짱 미안해; not 圭一さんにしては 케이이치 씨치고는).
-    if (kind == '1' && nextKind == '1' && next.tokenIndex == item.tokenIndex && Contains(tags, "Tu") &&
+    // 魅ぃちゃんごめんね 매짱 미안해, 田中君ニヤニヤ 타나카 군 히죽히죽; not 圭一さんにしては 케이이치 씨치고는).
+    const TokenText& token = tokens[next.tokenIndex];
+    const bool koreanSpan = token.type == tokenizer::kTypeProtected && text::Final(FirstRune(token.spanText)) >= 0;
+    if (kind == '1' && nextKind == '1' && (next.tokenIndex == item.tokenIndex || koreanSpan) && Contains(tags, "Tu") &&
         dict::InClass(HDTRANS_CLASS("honorific.candidate"), item.surface) &&
         !Contains(nextTags, "Tu") && !Contains(nextTags, "Z7") && WidthOf(nextEntry) >= 2 &&
         dict::StartsWithMember(HDTRANS_CLASS("particle.after-name"), next.surface) == 0) {

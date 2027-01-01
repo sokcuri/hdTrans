@@ -64,7 +64,7 @@ cx:archaic-speech:50	あっ 怒らせちゃった 参ったな	앗 화나게 해
 cx:archaic-speech:50	いや ちょっと金欠でね… 参ったなあ	아니 조금 돈부족으로… 난처하네	fix	rewrites
 cx:archaic-speech:50	「迎えに参ったな」	「맞이하러 갔군」	keep	rewrites
 cx:archaic-speech:50	今日は話があって参った！	오늘은 이야기가 있어 왔다!	keep	rewrites
-cx:archaic-speech:50	）鈴屋班の誇りに懸け いざ 参る！	) 스즈노야반의 자랑에 걸고 자 간다!	keep	rewrites
+cx:archaic-speech:50	）鈴屋班の誇りに懸け いざ 参る！	) 스즈야반의 자랑에 걸고 자 간다!	keep	rewrites
 cx:archaic-speech:50	どうだ、参ったか、クソ野郎。	어때, 항복이냐, 빌어먹을 놈.	keep	rewrites
 cx:archaic-speech:60	「ではこれにて御免」	「그럼 이만 실례하겠소」	fix	rewrites
 cx:archaic-speech:60	これにて失礼いたします	!rule:cx:archaic-speech:60	keep	rewrites

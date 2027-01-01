@@ -324,6 +324,20 @@ std::vector<std::string> Snapshot::PersonPlaceKeys(std::string_view text) const 
     return keys;
 }
 
+bool Snapshot::PersonReadsOtherwise(std::string_view key) const {
+    const Respelling* sp = Place(key);
+    if (!sp) return false;
+    std::string_view person = sp->person, place = sp->ko;
+    while (!person.empty() && !place.empty()) {
+        const text::Rune a = DecodeRune(person), b = DecodeRune(place);
+        const auto x = text::Split(a.cp), y = text::Split(b.cp);
+        if (x && y && x->initial != y->initial) return true;
+        person.remove_prefix(a.size);
+        place.remove_prefix(b.size);
+    }
+    return false;
+}
+
 std::string Snapshot::NameReading(std::string_view key) const {
     if (names_.Len() == 0) return {};
     std::string fan = text::FromKana(key, text::Preset::Fan);

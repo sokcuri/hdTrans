@@ -16,7 +16,7 @@ segment:surname-title	岡田父親	오카다 아버지	fix	segment
 segment:surname-title	松長兄弟	마츠나가 형제	fix	segment
 segment:surname-title	林家兄弟	has:형제	fix	segment
 segment:surname-title	藤家兄妹	has:남매	fix	segment
-segment:surname-title	中里親子が	나카사토 부모와 자식이	fix	segment
+segment:surname-title	中里親子が	나카자토 부모와 자식이	fix	segment
 segment:surname-title	寿人夫妻	히사토 부부	fix	segment
 segment:surname-title	松野客室	마츠노 객실	fix	segment
 segment:surname-title	藤田刀	후지타칼	fix	segment
@@ -43,4 +43,4 @@ segment:surname-title	水夫が	뱃사람이	keep	segment
 segment:surname-title	長男夫婦	장남 부부	keep	segment
 segment:surname-title	岡本人質事件	오카모토 인질 사건	keep	segment
 segment:surname-title	関大将軍	has:대장군	keep	segment
-segment:surname-title	菅生番組	스가오 프로그램	fix	segment
+segment:surname-title	菅生番組	스고 프로그램	fix	segment

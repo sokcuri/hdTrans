@@ -1382,7 +1382,7 @@ const std::map<std::string, Name>& Registry::Accepted() {
         if (titled_.count(t) > 0) {
             n.score += 1;
             // A person of the name layer before a title reads as it does before 氏: by its parts where they sound like
-            // its row (田中一郎外相 타나카 이치로), else as its row spells the whole (江藤拓 에토 다쿠, not 히로시).
+            // its row (田中一郎外相 타나카 이치로), else as its row spells the whole (武藤容治 무토 요지).
             // A surname the base dictionary reads in more than one way takes the row's choice (高市早苗 다카이치).
             const auto readings = [&](const std::string& x) {
                 std::set<std::string_view> kr;

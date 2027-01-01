@@ -2706,7 +2706,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 九戸	구노헤	N130	QCTVPl		GN				replace			places:2704
 九戸城	구노헤성	N130	QCTVPl		GN				replace			places:2705
 九戸村	구노헤촌	N130	QCTVPl		GN				replace			places:2706
-九条	구조	N130	QCTVPl		GN				replace			places:2707
+九条	쿠죠	N130	QCTVPl		GN				replace			places:2707
 九条山	구조야마	N130	QCTVPl		GN							places:2708
 九条山駅	구조야마역	N130	QCTVPl		GN				replace			places:2709
 九条駅	구조역	N130	QCTVPl		GN				replace			places:2710
@@ -3035,7 +3035,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 井荻駅	이오기역	N130	QCTVPl		GN				replace			places:3031
 井野	이노	N130	QCTVPl		GN				replace			places:3032
 井野駅	이노역	N130	QCTVPl		GN				replace			places:3033
-井関	이세기	N130	QCTVPl		GN				replace			places:3034
+井関	이세키	N130	QCTVPl		GN				replace			places:3034
 井関駅	이세기역	N130	QCTVPl		GN				replace			places:3035
 井頭公園	이가시라 공원	N130	QCTVPl		GN				replace			places:3036
 井高野	이타카노	N130	QCTVPl		GN				replace			places:3037
@@ -3526,7 +3526,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 伊予鉄道高浜線	이요테츠 다카하마선	N130	VTp		GN				replace			places:3522
 伊予長浜	이요나가하마	N130	QCTVPl		GN							places:3523
 伊予長浜駅	이요나가하마역	N130	QCTVPl		GN				replace			places:3524
-伊井	이	N130	QCTVPl		GN				replace			places:3525
+伊井	이이	N130	QCTVPl		GN				replace			places:3525
 伊井駅	이역	N130	QCTVPl		GN				replace			places:3526
 伊仙	이센	N130	QCTVPl		GN				replace			places:3527
 伊仙村	이센촌	N130	QCTVPl		GN				replace			places:3528
@@ -4215,7 +4215,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 光岡駅	데루오카역	N130	QCTVPl		GN				replace			places:4211
 光市	히카리시	N130	QCTVPl		GN				replace			places:4212
 光徳寺	광덕사	N130	QCTVPl		GN				replace			places:4213
-光明寺	고묘젠지	N130	QCTVPl		GN				replace			places:4214
+光明寺	고묘지	N130	QCTVPl		GN				replace			places:4214
 光明寺駅	고묘지역	N130	QCTVPl		GN				replace			places:4215
 光明池	고묘이케	N130	QCTVPl		GN				replace			places:4216
 光明池駅	고묘이케역	N130	QCTVPl		GN				replace			places:4217
@@ -6375,7 +6375,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 吉ヶ原駅	기치가하라역	N130	QCTVPl		GN				replace			places:6371
 吉久	요시히사	N130	QCTVPl		GN				replace			places:6372
 吉久駅	요시히사역	N130	QCTVPl		GN				replace			places:6373
-吉井	요시	N130	QCTVPl		GN				replace			places:6374
+吉井	요시이	N130	QCTVPl		GN				replace			places:6374
 吉井駅	요시역	N130	QCTVPl		GN				replace			places:6375
 吉備中央	기비추오	N130	QCTVPl		GN							places:6376
 吉備中央町	기비추오정	N130	QCTVPl		GN				replace			places:6377
@@ -7027,7 +7027,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 国定駅	구니사다역	N130	QCTVPl		GN				replace			places:7023
 国富	구니토미	N130	QCTVPl		GN				replace			places:7024
 国富町	구니토미정	N130	QCTVPl		GN				replace			places:7025
-国府	고	N130	QCTVPl		GN				replace			places:7026
+国府	코쿠후	N130	QCTVPl		GN				replace			places:7026
 国府台	고노다이	N130	QCTVPl		GN				replace			places:7027
 国府台駅	고노다이역	N130	QCTVPl		GN				replace			places:7028
 国府多賀城	고쿠후타가조	N130	QCTVPl		GN							places:7029
@@ -12466,7 +12466,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 新河岸駅	신가시역	N130	QCTVPl		GN				replace			places:12464
 新治	니하리	N130	QCTVPl		GN				replace			places:12465
 新治駅	니하리역	N130	QCTVPl		GN				replace			places:12466
-新津	니츠	N130	QCTVPl		GN				replace			places:12467
+新津	니이츠	N130	QCTVPl		GN				replace			places:12467
 新津田沼	신츠다누마	N130	QCTVPl		GN							places:12468
 新津田沼駅	신츠다누마역	N130	QCTVPl		GN				replace			places:12469
 新津駅	니츠역	N130	QCTVPl		GN				replace			places:12470
@@ -13250,7 +13250,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 有珠	우스	N130	QCTVPl		GN				replace			places:13249
 有珠山	우스산	N130	QCTVPl		GN				replace			places:13250
 有珠駅	우스역	N130	QCTVPl		GN				replace			places:13251
-有田	아리다	N130	QCTVPl		GN				replace			places:13252
+有田	아리타	N130	QCTVPl		GN							places:13252
 有田川	아리다가와	N130	QCTVPl		GN							places:13253
 有田川町	아리다가와정	N130	QCTVPl		GN				replace			places:13254
 有田市	아리다시	N130	QCTVPl		GN				replace			places:13255
@@ -17024,7 +17024,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 滝本駅	다키모토역	N130	QCTVPl		GN				replace			places:17024
 滝水	다키미즈	N130	QCTVPl		GN				replace			places:17025
 滝水駅	다키미즈역	N130	QCTVPl		GN				replace			places:17026
-滝沢	다키자와	N130	QCTVPl		GN				replace			places:17027
+滝沢	타키자와	N130	QCTVPl		GN				replace			places:17027
 滝沢市	다키자와시	N130	QCTVPl		GN				replace			places:17028
 滝沢駅	다키자와역	N130	QCTVPl		GN				replace			places:17029
 滝谷	다키다니	N130	QCTVPl		GN				replace			places:17030
@@ -17706,7 +17706,7 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 田園都市線	덴엔토시선	N130	VTp		GN				replace			places:17706
 田奈	다나	N130	QCTVPl		GN							places:17707
 田奈駅	다나역	N130	QCTVPl		GN				replace			places:17708
-田子	닷코	N130	QCTVPl		GN				replace			places:17709
+田子	타고	N130	QCTVPl		GN				replace			places:17709
 田子倉	다고쿠라	N130	QCTVPl		GN				replace			places:17710
 田子倉駅	다고쿠라역	N130	QCTVPl		GN				replace			places:17711
 田子町	닷코정	N130	QCTVPl		GN				replace			places:17712
@@ -24327,18 +24327,18 @@ YRP野比駅	YRP 노비역	N130	QCTVPl		GN				replace			places:71
 飯山満駅	하사마역	N130	QCTVPl		GN				replace			places:24331
 飯山線	이야마선	N130	VTp		GN				replace			places:24332
 飯山駅	이야마역	N130	QCTVPl		GN				replace			places:24333
-飯岡	이오카	N130	QCTVPl		GN				replace			places:24334
+飯岡	이이오카	N130	QCTVPl		GN				replace			places:24334
 飯岡駅	이오카역	N130	QCTVPl		GN				replace			places:24335
 飯島	이지마	N130	QCTVPl		GN				replace			places:24336
 飯島町	이지마정	N130	QCTVPl		GN				replace			places:24337
 飯島駅	이지마역	N130	QCTVPl		GN				replace			places:24338
 飯森	이모리	N130	QCTVPl		GN							places:24339
 飯森駅	이모리역	N130	QCTVPl		GN				replace			places:24340
-飯沼	이누마	N130	QCTVPl		GN				replace			places:24341
+飯沼	이이누마	N130	QCTVPl		GN				replace			places:24341
 飯沼駅	이누마역	N130	QCTVPl		GN				replace			places:24342
 飯浦	이노우라	N130	QCTVPl		GN							places:24343
 飯浦駅	이노우라역	N130	QCTVPl		GN				replace			places:24344
-飯田	이다	N130	QCTVPl		GN				replace			places:24345
+飯田	이이다	N130	QCTVPl		GN				replace			places:24345
 飯田岡	이다오카	N130	QCTVPl		GN				replace			places:24346
 飯田岡駅	이다오카역	N130	QCTVPl		GN				replace			places:24347
 飯田市	이다시	N130	QCTVPl		GN				replace			places:24348

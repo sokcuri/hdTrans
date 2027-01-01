@@ -159,3 +159,5 @@ dict:gram:youni:purpose-subject	木が喜ぶように、全身に花を咲かせ
 dict:jisjk:342847	まだ家出初日くらいの感じだ。	아직 가출 첫날 정도의 느낌이다.	fix	local
 dict:jisjk:342847	揚げ焼きくらいのイメージ。	튀김구이 정도의 이미지.	keep	local
 dict:jisjk:342847	卵くらいの大きさだ。	알만한 크기다.	keep	local
+dict:jisjk:114644	はい。田中≫どうぞ来てください。	네. 타나카≫어서 와 주세요.	fix	local
+dict:jisjk:114644	田中 どうぞ。	타나카 어서.	fix	local

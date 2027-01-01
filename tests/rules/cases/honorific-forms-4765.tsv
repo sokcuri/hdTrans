@@ -138,7 +138,7 @@ normalize:honorific-stem	「ひいっ、まだお怒りだった～っ」	「히
 normalize:honorific-stem	「何をお打ちですの？	「뭘 치셔요?	fix	normalize
 normalize:honorific-stem	提督、お呼びですね！	제독, 부르시네요!	fix	normalize
 normalize:honorific-stem	そんな猪武者のような真似、このわたくしがするとお思いですの？	그런 저돌적인 사람과 같은 짓, 이 제가 하면 생각하셔요?	fix	normalize
-normalize:honorific-stem	文子　　おや、もうお目覚めですか。	문자　　어라, 이제 눈을 뜨십니까.	fix	normalize
+normalize:honorific-stem	文子　　おや、もうお目覚めですか。	후미코　　어라, 이제 눈을 뜨십니까.	fix	normalize
 normalize:honorific-stem	お探しなのでしょう？	찾으시겠죠?	fix	normalize
 normalize:honorific-stem	「貴方は何処にお泊りですか。	「당신은 어디에 묵으십니까.	fix	normalize
 normalize:honorific-stem	司令、野分に何かお求めですか？	사령관, 노와키에게 뭔가 구하십니까?	fix	normalize
