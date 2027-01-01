@@ -159,4 +159,18 @@ int NameClassOf(std::string_view c) {
     return kClassOther;
 }
 
+bool LoneKanaWord(std::string_view s) {
+    constexpr std::string_view kSilent = "ぁぃぅぇぉゃゅょゎっゕゖんー〜～";
+    if (s.empty() || Has(kSilent, FirstChar(s))) return false;
+    int voiced = 0;
+    std::string_view previous, last;
+    for (; !s.empty(); s.remove_prefix(FirstChar(s).size())) {
+        const std::string_view c = FirstChar(s);
+        if (Has("ぁぃぅぇぉ", c) || c == previous) return false;
+        voiced += !Has(kSilent, c);
+        previous = last = c;
+    }
+    return voiced >= 2 && !Has("るたすくぬつむぶぐうだばれろいぞぜ", last);
+}
+
 }  // namespace hdTrans::word

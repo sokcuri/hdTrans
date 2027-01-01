@@ -61,6 +61,7 @@ output::ResolvedItem ItemOf(const word::Item& it) {
     r.endingSurface = std::string(it.DirectSurface());
     r.endingLength = it.DirectLength();
     r.appended = it.appended;
+    r.planned = it.planned;
     r.ownedEnding = it.DirectCount() > 0 && it.DirectEntry(0)->user != nullptr;
     for (int i = 0; it.Code(i) != "" || it.EntryText(i) != ""; i++) {
         if (i == 0 || i == it.selected) continue;

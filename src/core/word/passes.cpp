@@ -501,24 +501,6 @@ bool UnplacedKana(const Item* it) {
 
 constexpr std::string_view kCaseParticles[] = {"が", "を", "に", "は", "も", "で", "と", "へ", "や", "の"};
 
-// LEX-6800: whether the unread run s reads as one word by its sound: two voiced kana or more (no small kana, long
-// mark or ん), not starting on one of those, with no small vowel and no kana said twice in a row, which are sounds the
-// sound stage reads (はぁう, んにゃろ, ちちち), and not ending the way a verb, adjective or sentence does (ともる,
-// くらった), which is the tail of a word the analysis split.
-bool LoneKanaWord(std::string_view s) {
-    constexpr std::string_view kSilent = "ぁぃぅぇぉゃゅょゎっゕゖんー〜～";
-    if (s.empty() || Has(kSilent, FirstChar(s))) return false;
-    int voiced = 0;
-    std::string_view previous, last;
-    for (; !s.empty(); s.remove_prefix(FirstChar(s).size())) {
-        const std::string_view c = FirstChar(s);
-        if (Has("ぁぃぅぇぉ", c) || c == previous) return false;
-        voiced += !Has(kSilent, c);
-        previous = last = c;
-    }
-    return voiced >= 2 && !Has("るたすくぬつむぶぐうだばれろいぞぜ", last);
-}
-
 // Whether b starts where a ends in the same token.
 bool Adjacent(const Item* a, const Item* b) {
     return a != nullptr && b != nullptr && a->tokenIndex == b->tokenIndex && a->text.data() == b->text.data() &&
@@ -551,6 +533,9 @@ void ReadUnplacedHeads(Flusher& f) {
             Adjacent(prev->prev, prev) && At(prev->prev->Code(0), 0) == '1' && !prev->prev->EntryText(0).empty()) {
             boundary = true;
         }
+        // Behind a word the lattice took off the run (そして|ねべ; not いいんだ|っぺ).
+        const bool afterPlanned = !boundary && prev != nullptr && prev->planned && Adjacent(prev, it) && !Has("ぁぃぅぇぉゃゅょゎっゕゖんー〜～", it->group->surface);
+        boundary = boundary || afterPlanned;
         // Also right after a noun read in kanji or katakana (その時ぱんにゃの声, 昨日ぱんにゃを見た; spec MNG-5);
         // a noun read in kana is itself a piece of the run (のらりくらり: ら).
         const bool afterNoun = !boundary && Adjacent(prev, it) && !UnplacedKana(prev) && At(prev->Code(0), 0) == '1' &&
@@ -632,7 +617,7 @@ void ReadUnplacedHeads(Flusher& f) {
                          (head.empty() && it->tokenIndex > 0 &&
                           ellipsis(LastChar(w.tokens.Raw(static_cast<std::size_t>(it->tokenIndex - 1)))));
         const bool alone = !bound && boundary && ends && !cut && LoneKanaWord(raw) &&
-                           (!Adjacent(prev, it) || Classify(LastChar(prev->group->surface)) != 13 ||
+                           (!Adjacent(prev, it) || afterPlanned || Classify(LastChar(prev->group->surface)) != 13 ||
                             (!UnplacedKana(prev) && std::find(std::begin(kCaseParticles), std::end(kCaseParticles),
                                                               prev->group->surface) != std::end(kCaseParticles)));
         bound = bound || alone;

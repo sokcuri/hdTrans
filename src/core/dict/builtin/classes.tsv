@@ -20110,6 +20110,54 @@ ending.explanatory-n	んね
 ending.explanatory-n	んちゃう
 ending.explanatory-n	んかじゃな
 ending.explanatory-n	んかではな
+//= ending.asked	What goes on from the か of a question, | for the end of the sentence: the ん before it after an adjective in な is the explanatory ん (好きなんか。, 無理なんかもしれない), not that of なんか (自由なんかいらない, 詳細なんかも、) (spec LEX-8630).
+ending.asked	か|
+ending.asked	か、
+ending.asked	かな|
+ending.asked	かな、
+ending.asked	かな…
+ending.asked	かなあ
+ending.asked	かなぁ
+ending.asked	かなー
+ending.asked	かなと
+ending.asked	かなって
+ending.asked	かなん
+ending.asked	かね|
+ending.asked	かね、
+ending.asked	かよ|
+ending.asked	かよお
+ending.asked	かと思
+ending.asked	かと言
+ending.asked	かとい
+ending.asked	かと聞
+ending.asked	かって
+ending.asked	かどうか
+ending.asked	か分か
+ending.asked	かわか
+ending.asked	かもしれ
+ending.asked	かもしん
+ending.asked	かも|
+ending.asked	かも…
+ending.asked	かもな
+ending.asked	かもね
+ending.asked	かもよ
+//= adverb.before-filler	Adverbs that are adjectives in な too: a なんか after them is the filler 뭔가 (結構なんか, こうなんか), no question of the adjective (spec LEX-8630).
+adverb.before-filler	こうな
+adverb.before-filler	結構な
+adverb.before-filler	けっこうな
+//= particle.after-verb	Particles only the stem of a verb takes: no noun stands before them (spec LEX-8630).
+particle.after-verb	ず
+//= particle.before-verb	Particles after which a み before たい is that of 見る (海がみたい, ここからみたい), not of みたい, which likens (これかみたいの, ドラマみたい) (spec LEX-8630).
+particle.before-verb	が
+particle.before-verb	を
+particle.before-verb	は
+particle.before-verb	も
+particle.before-verb	に
+particle.before-verb	と
+particle.before-verb	で
+particle.before-verb	から
+particle.before-verb	まで
+particle.before-verb	だけ
 //= ending.no-explanatory-n	The start of a word in や after a word that ends in ん, where んや is not the explanatory ん of dialect (いったん|やむ) (spec LEX-8630).
 ending.no-explanatory-n	んやみか
 ending.no-explanatory-n	んやみそ
@@ -20182,3 +20230,11 @@ kana.phrase-end	ぃ
 kana.phrase-end	ぅ
 kana.phrase-end	ぇ
 kana.phrase-end	ぉ
+//= noun.shining	What shines, matched at the end of a word: てる right after it is 照る (日てる, 朝日てる), not the てる of ている (spec LEX-5241).
+noun.shining	日
+noun.shining	月
+noun.shining	陽
+noun.shining	光
+noun.shining	星
+noun.shining	電気
+noun.shining	灯

@@ -1452,12 +1452,12 @@ std::string Composer::KeepDropped(int i, std::string translated, std::string_vie
     // Past the start of the token and an opening mark, a run is kept only when it starts with a kana no
     // word of the dictionary reads and goes on kana by kana, it has two syllables or more, it starts with nothing that follows a katakana
     // noun (follower.kata-noun, follower.unread-kana: particles, the copula) and a word in kanji or katakana follows it: after a
-    // space the source typed (ぞうれっしゃ合唱団 조우렛샤 합창단), or glued to a katakana, Latin or digit
+    // space the source typed (ぞうれっしゃ合唱団 조우렛샤 합창단) or a word the lattice took off the run (そして|もこもこ白い), or glued to a katakana, Latin or digit
     // word (キャンパスちば企画 캠퍼스 치바 기획). After kanji such a run is mostly the okurigana of a verb
     // the analysis missed, which a sound reading only garbles.
     const bool opened = start == 0 || Opens(before);
-    const bool spaced = !opened && i > 0 && (*items_)[i - 1].tokenIndex == token && (*items_)[i - 1].spaceAfter &&
-                        (*items_)[i - 1].offset + (*items_)[i - 1].length == start;
+    const ResolvedItem* const word = !opened && i > 0 && (*items_)[i - 1].tokenIndex == token ? &(*items_)[i - 1] : nullptr;
+    const bool spaced = word != nullptr && (word->spaceAfter || word->planned) && word->offset + word->length == start;
     const auto wordRune = [](char32_t r) {
         return (r >= U'ァ' && r <= U'ヺ') || r == U'ー' || (r < 0x80 && std::isalnum(static_cast<int>(r))) ||
                (r >= U'Ａ' && r <= U'Ｚ') || (r >= U'ａ' && r <= U'ｚ') || (r >= U'０' && r <= U'９');

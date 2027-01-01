@@ -122,4 +122,10 @@ inline bool AnyOf(std::string_view set, char c) { return set.find(c) != std::str
 // Whether c, a character, occurs in s (as a substring, so "" never does).
 inline bool ContainsChar(std::string_view s, std::string_view c) { return !c.empty() && Has(s, c); }
 
+// LEX-6800: whether the unread run s reads as one word by its sound: two voiced kana or more (no small kana, long
+// mark or ん), not starting on one of those, with no small vowel and no kana said twice in a row, which are sounds the
+// sound stage reads (はぁう, んにゃろ, ちちち), and not ending the way a verb, adjective or sentence does (ともる,
+// くらった), which is the tail of a word the analysis split.
+bool LoneKanaWord(std::string_view s);
+
 }  // namespace hdTrans::word

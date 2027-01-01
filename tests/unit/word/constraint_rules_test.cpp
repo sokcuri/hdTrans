@@ -155,7 +155,9 @@ const dict::Snapshot* Dictionary() {
          "て\t고\tP200\t\t\tGN\t147\n"
          "て\t비&AO@\tM428\t\t\tGN\t148\n"
          "か\t인가\tP200\t\t\tGN\t150\n"
-         "かす\t찌꺼기\tN110\t\t\tGN\t149\n"},
+         "か\t빌려&CJ@\tM433\t\t\tGN\t151\n"
+         "かす\t찌꺼기\tN110\t\t\tGN\t149\n"
+         "かす\t흐리&AK@\tM432\t\t\tGN\t152\n"},
         {0, "names.tsv",
          "#! layer=names\n"
          "key\tko\tpos\tsem\tgram\tdict\tid\n"
@@ -210,7 +212,7 @@ void CheckCases(std::initializer_list<Case> cases, std::string_view before = {})
 }  // namespace
 
 HD_TEST(constraint_rules_table) {
-    HD_CHECK_EQ(word::ConstraintRules().size(), size_t{180});
+    HD_CHECK_EQ(word::ConstraintRules().size(), size_t{179});
     for (const word::ConstraintRule& r : word::ConstraintRules()) {
         HD_CHECK(!r.id.empty());
         HD_CHECK(!r.note.empty());
@@ -222,13 +224,14 @@ HD_TEST(constraint_rules_table) {
                   r.context == word::ConstraintContext::BeforeListedOrAfterObject ||
                   r.context == word::ConstraintContext::PassedCountBeforeListed ||
                   r.context == word::ConstraintContext::AfterNounBeforeListed ||
-                  r.context == word::ConstraintContext::AfterListed ||
-                  r.context == word::ConstraintContext::NotAfterListed ||
-                  r.context == word::ConstraintContext::ListingToka) == !r.follows.empty());
-        for (std::string_view rest = r.follows; !rest.empty();) {
-            const std::size_t bar = rest.find('|');
-            HD_CHECK(bar != 0 && bar + 1 != rest.size());
-            rest = bar == std::string_view::npos ? std::string_view() : rest.substr(bar + 1);
+                  r.context == word::ConstraintContext::BeforeListedNotTeoku) == !r.follows.empty());
+        HD_CHECK(r.context != word::ConstraintContext::AfterListed || !r.leads.empty());
+        for (std::string_view rest : {r.follows, r.leads}) {
+            while (!rest.empty()) {
+                const std::size_t bar = rest.find('|');
+                HD_CHECK(bar != 0 && bar + 1 != rest.size());
+                rest = bar == std::string_view::npos ? std::string_view() : rest.substr(bar + 1);
+            }
         }
     }
 }
@@ -570,16 +573,31 @@ HD_TEST(constraint_split_before_next_word) {
     });
 }
 
-// とか after no object is no 溶かす, nor かす after と a noun; what one must do (ためとかなきゃ) and an e-row stem before なく
-// (つけとかなくて) are ておく.
-HD_TEST(constraint_listing_toka) {
+// とか is no 溶かす after たり or before what is no form of it, nor 解く before ない but after an object; what one must do
+// (ためとかなきゃ) and an e-row stem before なく (つけとかなくて) are ておく.
+HD_TEST(constraint_toka) {
     CheckCases({
         {"水にとかす", "とかす", "とか", "녹&AO@ (이)라든지"},
+        {"髪もとかさない", "とかさない", "とか", "녹&AO@ (이)라든지"},
+        {"とかしていただくと", "とかしていただくと", "とか", "녹&AO@ (이)라든지"},
         {"なかったりとかして", "とかして", "とか", "(이)라든지"},
+        {"行ってとかしなくていい", "とかしなくていい", "とか", "(이)라든지"},
+        {"氷をとかそうだなんて", "とかそうだなんて", "とか", "녹&AO@ (이)라든지"},
+        {"頑張れとかそうじゃなくて", "とかそうじゃなくて", "とか", "(이)라든지"},
+        {"謎をとかない", "とかない", "とか", "녹&AO@ (이)라든지"},
+        {"ところとかない", "とかない", "とか", "(이)라든지"},
         {"ためとかなきゃ", "とかなきゃ", "とか", "녹&AO@ (이)라든지"},
         {"鈴つけとかなくて", "とかなくて", "とか", "녹&AO@ (이)라든지"},
-        {"鍋のかす", "かす", "かす", "찌꺼기"},
-        {"見たりとかす", "かす", "かす", ""},
+    });
+}
+
+// か and かす right after と are no 貸す and no dregs, but after an adverb in っと か may be 貸す.
+HD_TEST(constraint_ka_after_to) {
+    CheckCases({
+        {"鍋のかす", "かす", "かす", "흐리&AK@ 찌꺼기"},
+        {"見たりとかす", "かす", "かす", "흐리&AK@"},
+        {"買い物ですとかそう", "かそう", "か", "인가"},
+        {"ちょっとかして", "かして", "か", "빌려&CJ@ 인가"},
     });
 }
 
@@ -587,7 +605,12 @@ HD_TEST(constraint_listing_toka) {
 HD_TEST(constraint_teru_after_word) {
     CheckCases({
         {"日がてる", "てる", "て", "비&AO@ 고"},
+        {"日てる", "てる", "て", "비&AO@ 고"},
+        {"さんさんとてる", "てる", "て", "비&AO@ 고"},
+        {"過疎ってる", "てる", "て", "비&AO@ 고"},
         {"しってる", "てる", "て", "고"},
+        {"探してる", "てる", "て", "고"},
+        {"見てる", "てる", "て", "고"},
     });
 }
 

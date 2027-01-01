@@ -43,6 +43,7 @@ struct ResolvedItem {
     ResolvedEntry ending;    // the selected ending (empty when directIndex is -1)
 
     bool spaceAfter = false;     // a source space after an isolated interjection stays a word boundary
+    bool planned = false;        // unread kana right after the item start a word (word::Item::planned)
     bool fixed = false;          // entry 0 comes from a plain dictionary: its targets are not reassigned
     bool reread = false;         // a rewrite wrote the target of the selected entry
     bool packed = false;         // a pack row read the item, as part of a collocation it may leave empty
