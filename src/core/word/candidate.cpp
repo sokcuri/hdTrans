@@ -1816,8 +1816,7 @@ Record* VerbBeforeTeForm(Record* records, std::string_view text) {
     for (const std::string_view f : {"る", "た", "て", "ない", "なか", "なき", "なく", "なけ", "なさ", "よう", "ろ", "ます", "られ"}) {
         form = form || after.starts_with(f);
     }
-    // Before るに the plain verb has no reading of its own yet (裏付けるに 증명하는에), so the noun stays.
-    if (!form || after.starts_with("るに")) return records;
+    if (!form) return records;
     bool verb = false;
     for (const Record* r = first; r != nullptr; r = r->child) {
         verb = verb || (r->source == key && r->partCode.size() == 4 && At(r->partCode, 1) == '4' && r->partCode[3] == '7');

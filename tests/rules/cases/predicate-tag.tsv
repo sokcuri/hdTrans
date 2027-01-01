@@ -8,6 +8,13 @@ ending:書いちゃうじゃないの	早く寝ちゃうじゃないの	빨리 �
 ending:書いてるじゃない	でも、実際にやってるじゃないっ	하지만, 실제로 하고 있잖아	fix	builtin-ending
 ending:書いてるじゃない	全然慌ててるじゃないっ！	전혀 당황하고 있잖아!	fix	builtin-ending
 ending:書かないじゃない	全然来ないじゃない	전혀 오지 않잖아	keep	builtin-ending
+cx:predicate-tag:39	馬鹿みたいじゃないの。	바보 같잖아.	fix	rewrites
+cx:predicate-tag:39	馬鹿みたいじゃないのよ！	바보 같잖아!	fix	rewrites
+cx:predicate-tag:39	子供みたいじゃないの。	아이 같지 않아.	keep	rewrites
+cx:predicate-tag:41	私が馬鹿みたいじゃない！	내가 바보 같잖아!	fix	rewrites
+cx:predicate-tag:41	私がバカみたいじゃない！	내가 바보같잖아!	fix	rewrites
+cx:predicate-tag:41	バカみたいじゃない？	바보같지 않아?	keep	rewrites
+cx:predicate-tag:41	子供みたいじゃない！	아이 같지 않아!	keep	rewrites
 cx:predicate-tag:42	その勝負、受けて立とうじゃない！	그 승부, 받아 주자고!	fix	rewrites
 cx:predicate-tag:42	だったら、勝負、しようじゃないの	그렇다면, 승부, 하자고	fix	rewrites
 cx:predicate-tag:42	本人に聞こうじゃないか	본인에게 묻지 않겠니	keep	rewrites

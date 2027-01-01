@@ -12,8 +12,8 @@ cx:novel-fixes-2:2140	「……そういうところは、学生の頃から変�
 cx:novel-fixes-2:2140	あの頃は楽しかった。	!rule:cx:novel-fixes-2:2140	keep	rewrites
 cx:novel-fixes-2:2150	「卑怯な妨害を受けた割には、まあ、そうだな、いい劇だったと言えるな。」	has:받은 것치고는	fix	rewrites
 cx:novel-fixes-2:2150	年の割に若い。	!rule:cx:novel-fixes-2:2150	keep	rewrites
-cx:novel-fixes-2:2160	演技にはまだ荒いところもあるが、もうじき俺の全盛期を超えるだろう	has:연기에는 아직	fix	rewrites
-cx:novel-fixes-2:2160	彼にはまだ早い。	!rule:cx:novel-fixes-2:2160	keep	rewrites
+dict:jisjk:114692	演技にはまだ荒いところもあるが、もうじき俺の全盛期を超えるだろう	has:연기에는 아직	fix	lookup
+dict:jisjk:344447	彼にはまだ早い。	그에게는 아직 이르다.	fix	lookup
 cx:novel-fixes-2:2210	人生の枝葉が枯れ果てた衛には二度と手に入れられない。	has:완전히 시든	fix	rewrites
 cx:novel-fixes-2:2210	花が枯れた。	!rule:cx:novel-fixes-2:2210	keep	rewrites
 cx:novel-fixes-2:2300	あれ白露、それなぁに？	has:그것 뭐야?	fix	rewrites

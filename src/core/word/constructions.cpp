@@ -565,6 +565,17 @@ constexpr NamedFeature kFeatures[] = {
          const Item* p = it->prev != nullptr ? it->prev->prev : nullptr;
          return p != nullptr && Slice(p->text, p->start, p->length) == Slice(it->text, it->start, it->length);
      }},
+    // The predicate before the word is said again right after it: the 勝つ of 勝つには勝つ, the 抜ける of 抜くに抜けない, or
+    // the noun before its する (参加するには参加する).
+    {"said-over", [](Flusher&, const Item* it) {
+         const Item* p = it->prev;
+         const Item* n = it->After();
+         if (p == nullptr || n == nullptr || !p->detail->Yougo()) return false;
+         const std::string_view again = n->group->surface;
+         if (!p->group->surface.empty() && again.starts_with(p->group->surface)) return true;
+         return p->prev != nullptr && p->prev->tokenIndex == p->tokenIndex && p->prev->start + p->prev->length == p->start &&
+                !again.empty() && p->prev->group->surface == again;
+     }, 0},
     // The copy after it follows with no pause (CopiedStraight); the copies are the last
     // predicate of their sentence (CopiesEnd); they end in the connective form 6 (ConnectiveCopies).
     {"copied-straight", [](Flusher&, const Item* it) { return CopiedStraight(it); }},

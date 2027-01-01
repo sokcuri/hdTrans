@@ -831,6 +831,7 @@ aux.stem-only	たい
 //= verb.tenai-result	Stems of the verbs whose act leaves a result (残る, 戻る, 来る, 届く): てない is that it has not come about, -지 않았다 (残ってない 남지 않았다), also with もう (もう戻ってない; spec GRM-8201).
 //= lead.te-plea	Words of a plea that call for the て after them (神様, どうか; spec GRM-8200).
 //= word.reason-kind	Starts of the words that say what kind of reason a わけ is (くだらない, つまらない, 些細な, 深い): わけで after one is 이유로, not 는 셈이라 (spec GRM-8205).
+//= word.act-takes	Starts of the words that tell what doing a thing needs, costs, helps, lacks or is thought of (必要, 時間, 苦労, 役立つ, 一役買う, 異議, 賛成): the clause before their に is -는 데 (旅をするに必要な物 여행을 하는 데 필요한 것; spec GRM-8530).
 //= verb.takes-ni	Starts of verbs that take their partner in に (それに驚く, それに見合う, それに従う): a それに right before one is the pronoun with its particle, not the conjunction 게다가 (spec GRM-8216).
 //= noun.undergone-feeling	Verbal nouns and mimetic words of a feeling or a state one falls into and is not asked to (緊張, 興奮, びっくり): their して that ends a line is a reason, 해서, not a request (spec GRM-8200).
 //= verb.state-tenai	Stems of the verbs of holding, knowing or being like whose てない before a final particle is the present state, not what has not happened yet (覚えてないよ 기억 안 나, 持ってないよ; spec LEX-5052).
@@ -17964,6 +17965,34 @@ word.reason-kind	不思議
 word.reason-kind	おかし
 word.reason-kind	正当
 word.reason-kind	妙
+word.act-takes	必要
+word.act-takes	要
+word.act-takes	時間
+word.act-takes	手間
+word.act-takes	手数
+word.act-takes	金
+word.act-takes	お金
+word.act-takes	費用
+word.act-takes	労力
+word.act-takes	苦労
+word.act-takes	困
+word.act-takes	骨が折
+word.act-takes	骨を折
+word.act-takes	役立
+word.act-takes	役に立
+word.act-takes	一役
+word.act-takes	貢献
+word.act-takes	欠かせな
+word.act-takes	不可欠
+word.act-takes	支障
+word.act-takes	異議
+word.act-takes	異論
+word.act-takes	異存
+word.act-takes	反対
+word.act-takes	賛成
+word.act-takes	同意
+word.act-takes	賛同
+word.act-takes	不自由
 verb.takes-ni	見合
 verb.takes-ni	驚
 verb.takes-ni	沿

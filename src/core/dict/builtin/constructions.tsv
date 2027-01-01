@@ -904,7 +904,6 @@ cx:novel-fixes-2:2120	LEX-4037	&&3 S+0== "一本" !1 S+1== "の" >8 S+0== "L飲"
 cx:novel-fixes-2:2130	LEX-4037	&&2 S+0== "真似を" ||3 S-1== "無茶" S-1== "無謀" S-1== "勝手"	set-target "짓을 &AV@"	無茶な真似をしたものだ 무리한 짓을 했다
 cx:novel-fixes-2:2140	LEX-4037	&&3 S+0== "頃" S-1== "の" ||8 S-2== "学生" S-2== "中学" S-2== "高校" S-2== "小学生" S-2== "中学生" S-2== "高校生" S-2== "大学" S-2== "大学生"	set-target@-1 "" set-target " 때"	学生の頃から 학생 때부터
 cx:novel-fixes-2:2150	LEX-4037	&&3 F+0== "conjugating" Y+0== "4 것에 비해서" I+0== "Rた割に"	set-ending "8 것치고"	妨害を受けた割には 방해를 받은 것치고는
-cx:novel-fixes-2:2160	LEX-4037	&&3 S+0== "にはまだ" P-1== "1**" !1 F-1== "person"	set-target "에는 아직"	演技にはまだ荒いところもある 연기에는 아직 거친 곳도 있다
 cx:novel-fixes-2:2210	LEX-4037	&&3 S+0== "果て" F+0== "conjugating" S-1== "枯れ"	set-target@-1 "" set-target "완전히 시&L4@"	枝葉が枯れ果てた 가지와 잎이 완전히 시든
 cx:novel-fixes-2:2300	LEX-4038	&&4 S+0== "な" S+1== "ぁ" S+2== "に" ||2 F+2== "last" S+3== "00、。！？!?」…―"	set-target " 뭐야" set-target@+1 "" set-target@+2 ""	それなぁに？ 그것 뭐야?
 cx:novel-fixes-2:2305	LEX-4038	&&3 S+0== "な" S+1== "ぁ" S+2== "に"	set-target " 뭐야" set-target@+1 "" set-target@+2 " "	なぁにその顔 뭐야 그 얼굴
@@ -1452,7 +1451,7 @@ cx:web-fixes-i:120	GRM-3662	&&2 ||2 Y+0== "6버리는" Y+0== "6버린다" ||2 S+
 cx:web-fixes-i:128	GRM-3663	&&4 S+0== "なんか" D+0== "무슨" ||2 &&2 S-1== "に" D-1== "에게" S-1== "と" >5 ||3 D+0== "R$DH@" D+0== "R$FA@" D+0== "R$D7@" S+0== "00、。！？!?"	prepend-target@-1 " 따위" set-target " "	お前になんか負けない 너 따위에게 지지 않는다
 cx:web-fixes-i:130	GRM-3663	&&4 S+0== "なんか" D+0== "무슨" P-1== "2**" !1 ||5 S+1== "理由" S+1== "わけ" S+1== "原因" S+1== "文句" S+1== "の"	set-target " 뭔가"	最後のはなんか違う 마지막 건 뭔가 다르다
 cx:web-fixes-i:135	GRM-3663	&&3 S+0== "なんか" D+0== "무슨" P-1== "2**"	set-target " 무슨"	それはなんか理由があるの？ 그건 무슨 이유가 있는 거야?
-cx:web-fixes-i:150	GRM-3664	&&5 S+0== "に" S+1== "、" F-1== "conjugating" Y-1== "0" P-1== "4**"	set-ending@-1 "1건대" set-target ""	ここから推測するに、 여기서 추측하건대,
+cx:web-fixes-i:150	GRM-3664	&&5 I+0== "に" S+1== "、" F-1== "conjugating" Y-1== "0" P-1== "4**"	set-ending@-1 "1건대" set-target ""	ここから推測するに、 여기서 추측하건대,
 cx:web-fixes-i:158	GRM-3665	&&7 S+0== "の" D+0== "(이)가" P+1== "4**" ||2 S+1== "~が" S+1== "~に" ||5 D+1== "~이 " D+1== "~가 " D+1== "~에 " D+1== "~을 " D+1== "~를 " ||3 D-1== "내" D-1== "제" D-1== "네" !1 ||8 S+1== "L手に" S+1== "L目にし" S+1== "L目にす" S+1== "L耳にし" S+1== "L耳にす" S+1== "L口にし" S+1== "L口にす" S+1== "L身に"	set-target " "	私の質問に答えないで 내 질문에 대답하지 마
 cx:web-fixes-i:160	GRM-3665	&&7 S+0== "の" D+0== "(이)가" P+1== "4**" ||2 S+1== "~が" S+1== "~に" ||5 D+1== "~이 " D+1== "~가 " D+1== "~에 " D+1== "~을 " D+1== "~를 " !1 ||8 S+1== "L手に" S+1== "L目にし" S+1== "L目にす" S+1== "L耳にし" S+1== "L耳にす" S+1== "L口にし" S+1== "L口にす" S+1== "L身に" ||2 !1 ||3 S+1== "L目に" S+1== "L耳に" S+1== "L気に" ||4 F-1== "person" A-1== "VHnQPN" P-1== "12*" S-1== @noun.role	set-target "의"	オレの体は土埃の波にさらわれた 내 몸은 흙먼지의 파도에 휩쓸렸다
 cx:web-fixes-i:170	LEX-4508	&&4 S+0== "中" S-1== "の" ||3 D-2== "나" D-2== "저" D-2== "너" ||14 S-2== "私" S-2== "わたし" S-2== "わたくし" S-2== "俺" S-2== "おれ" S-2== "オレ" S-2== "僕" S-2== "ぼく" S-2== "ボク" S-2== "あたし" S-2== "お前" S-2== "おまえ" S-2== "君" S-2== "あなた"	map-target@-2 @subject-pronoun set-target@-1 " " set-target "안"	俺の中のイメージ 내 안의 이미지
@@ -1651,7 +1650,7 @@ cx:mimetic-adnominal:447	LEX-3611	&&2 S+0== "晴れ晴れ" :mim-to	set-target "�
 //= shape-suffix	after Select 110	The suffix 状 after a katakana noun names a shape or a state, 모양 (ゼリー状 젤리 모양, パウダー状 파우더 모양): a loanword or a mimetic word names no letter, so the 장 of a letter (招待状 초대장) is left to kanji nouns.
 cx:shape-suffix:10	LEX-16	&&4 S+0== "状" L+0== "장" F+0== "touches-prev" F-1== "katakana"	take-target " 모양"	ゼリー状の物体 젤리 모양의 물체
 //= koshita-noun	after Select 95	The 越したことはない after a noun or adjectival noun read with に says nothing beats it: the root with 보다 좋은 건 없다 (健康に越したことはない 건강보다 좋은 건 없다).
-cx:koshita-noun:10	LEX-70	&&3 S+1== "越したことはない" I+0== "Rに" ||2 D+0== "R에" D+0== "R하게"	map-target-tail @ni-than set-target@+1 "좋은 건 없다"	健康に越したことはない 건강보다 좋은 건 없다
+cx:koshita-noun:10	LEX-70	&&4 S+1== "越したことはない" I+0== "Rに" ||2 D+0== "R에" D+0== "R하게" !1 &&2 S+0== "に" F-1== "conjugating"	map-target-tail @ni-than set-target@+1 "좋은 건 없다"	健康に越したことはない 건강보다 좋은 건 없다
 //= genki-greeting	after Select 97	元気 asked of someone as a greeting, or wished at parting, is how they get on, 잘 지내다, not 건강하다 (元気？ 잘 지내?, 元気だった？ 잘 지냈어?, 元気でな 잘 지내).
 cx:genki-greeting:10	LEX-3847	&&3 ||2 S+0== "元気" S+0== "お元気" P+0== "1" ||2 S+1== "?" S+1== "？"	set-target "잘 지내    "	元気？ 잘 지내?
 cx:genki-greeting:15	LEX-3847	&&3 ||2 S+0== "元気" S+0== "お元気" U+0== "か" ||2 S+1== "な" S+1== "なあ"	set-target "잘 지낼까    " set-ending "" set-target@+1 "" set-ending@+1 ""	元気かな 잘 지낼까
@@ -2782,7 +2781,7 @@ cx:stem-noun-object:10	GRM-3921	&&4 S+0== "の" P-1== "1" S+1== "面倒見" F+1=
 
 
 //= function-words	after OfferPromise 296	Function words and set phrases of fiction read by their parts (spec GRM-3927): Xが言うには 말하기로는, a predicate + だと asked or cried back -다고?, だからって opening a clause 그렇다고 해서, いくら … noun + だからって 라고 해도, ある時 opening a clause 어느 날, a noun + なるもの (이)라는 것, and そういうと 그렇게 말하자.
-cx:function-words:10	GRM-3927	&&4 S+0== "言" U+0== "う" S+1== "には" ||2 S-1== "が" S-1== "の"	set-ending "1기로는"	医者が言うには 의사가 말하기로는
+cx:function-words:10	GRM-3927	&&4 S+0== "言" U+0== "う" ||2 S+1== "には" S+1== "にはね" ||2 S-1== "が" S-1== "の"	set-ending "1기로는"	医者が言うには 의사가 말하기로는
 cx:function-words:20	GRM-3927	&&8 S+0== "だと" F-1== "conjugating" !1 ||2 D-1== "R$DH@" D-1== "R$D7@" !1 F+0== "utterance-end" ||2 F+0== "question-after" F+0== "exclaim-after" !1 ||2 U-1== "Rた" U-1== "Rだ" !1 ||11 U-1== "Rる" U-1== "Rう" U-1== "Rく" U-1== "Rす" U-1== "Rつ" U-1== "Rぬ" U-1== "Rむ" U-1== "Rぶ" U-1== "Rぐ" S-1== "R来る" S-1== "Rくる" !1 ||4 S-1== "Rだけ" S-1== "Rばかり" U-1== "Rだけ" U-1== "Rばかり"	set-ending@-1 "1다고" set-target ""	レノルズ知らないだと? 레노르즈 모른다고?
 cx:function-words:22	GRM-3927	&&7 S+0== "だと" F-1== "conjugating" ||2 D-1== "R$DH@" ||11 U-1== "Rる" U-1== "Rう" U-1== "Rく" U-1== "Rす" U-1== "Rつ" U-1== "Rぬ" U-1== "Rむ" U-1== "Rぶ" U-1== "Rぐ" S-1== "R来る" S-1== "Rくる" !1 F+0== "utterance-end" ||2 F+0== "question-after" F+0== "exclaim-after" !1 ||2 U-1== "Rた" U-1== "Rだ" !1 ||4 S-1== "Rだけ" S-1== "Rばかり" U-1== "Rだけ" U-1== "Rばかり"	set-ending@-1 "4다고" set-target ""	避難しないだと？ 피난하지 않는다고?, チャンスを与えるだと? 찬스를 준다고?
 cx:function-words:23	GRM-3927	&&5 S+0== "だと" F-1== "conjugating" ||2 U-1== "Rた" U-1== "Rだ" ||3 F+0== "question-after" F+0== "exclaim-after" &&2 S+1== "っ" ||2 F+1== "question-after" F+1== "exclaim-after" !1 ||4 S-1== "Rだけ" S-1== "Rばかり" U-1== "Rだけ" U-1== "Rばかり"	set-ending@-1 "5다고" set-target ""	片付けただと？ 정리했다고?
@@ -2984,6 +2983,7 @@ cx:tokoro-kanji-past:10	GRM-95	&&5 S+0== "所" S+1== "、" Y-1== "8" ||2 I-1== "
 //~ kimatteru-noun	에=일 로=일 으로=일	A word ending in a particle of place or means before に決まってる, as the noun the 일 makes a predicate of (あそこに 저기일, 最高に 최고일).
 //= kimatteru	after OfferPromise 88	What stands before に決まってる (決まっている, 決まってんだ…) is what is sure to be so: it ends in the adnominal (으)ㄹ or 일 and 決まってる is 게 뻔하다 (高いに決まってる 비쌀 게 뻔하다, ナシに決まってんだろ 없음일 게 뻔하지, 親友だからに決まってるでしょ 절친이기 때문일 게 뻔하지, 手伝うために決まってる 돕기 위해서일 게 뻔해). After a noun or a 形容動詞 the line must be said (in 「」 or with a final), since 会議は月曜に決まっている and 時間は正確に決まっている are decisions: 정해져 있다.
 cx:kimatteru:10	GRM-92	&&3 :kimatteru-sure S-1== "に" S-2== "だから"	set-target "게 뻔&AV@" set-target@-1 "일" set-target@-2 "이기 때문"	親友だからに決まってる 절친이기 때문일 게 뻔하다
+cx:kimatteru:15	GRM-92	&&3 :kimatteru-sure S-1== "に" ||2 D-2== "(이었)였다" D-2== "(이었)였습니다"	set-target "뻔&AV@" set-target@-1 " 게" set-target@-2 "(이었)였을"	犯人だったに決まってるだろ 범인이었을 게 뻔하지
 cx:kimatteru:20	GRM-92	&&4 :kimatteru-sure S-1== "に" F-2== "conjugating" ||2 Y-2== "0" Y-2== "4"	set-target "뻔&AV@" set-target@-1 " 게" set-ending@-2 "3"	言われるに決まってる 들을 게 뻔하다
 cx:kimatteru:30	GRM-92	&&2 :kimatteru-sure Y-1== "R기 위해"	set-target "게 뻔&AV@" set-ending@-1 "1기 위해서일"	手伝うために決まってる 돕기 위해서일 게 뻔하다
 cx:kimatteru:40	GRM-92	&&3 :kimatteru-sure Y-1== "1게" :kimatteru-said	set-target "뻔&AV@" set-ending@-1 "3 게"	大事に決まってる 소중할 게 뻔하다
@@ -3104,10 +3104,13 @@ cx:lc2b-kagitte:15	GRM-120	&&3 S+0== "に限って" :kagitte-free ||2 Y-1== "R�
 cx:lc2b-kagitte:20	GRM-120	&&3 S+0== "に限って" :kagitte-free ||6 S-1== "時" S-1== "とき" S-1== "場合" S-1== "瞬間" S-1== "タイミング" S-1== "頃"	set-target " 하필"	そんな時に限って 그런 때 하필
 cx:lc2b-kagitte:30	GRM-120	&&4 S+0== "に限って" :kagitte-free ||15 S-1== "人" S-1== "人間" S-1== "奴" S-1== "やつ" S-1== "ヤツ" S-1== "者" S-1== "奴ら" S-1== "連中" S-1== "人たち" S-1== "人達" S-1== "子" S-1== "男" S-1== "女" S-1== "子供" S-1== "タイプ" ||8 F-2== "conjugating" S-2== "こういう" S-2== "そういう" S-2== "ああいう" S-2== "こんな" S-2== "そんな" S-2== "あんな" S-2== "ような"	set-target "일수록"	人間に限って 인간일수록
 cx:lc2b-kagitte:40	GRM-120	&&3 S+0== "に限って" :kagitte-free ||2 F-1== "person" F-1== "person-name"	set-target "만은"	紫音に限って 시온만은
+//= ni-dearu	after OfferPromise 865	guard &&2 S+0== "Lに" I-1== "Rである"	An adjectival noun with である before に (静かであるに), which the word stage reads in its plain form 조용하다, stands in its adnominal form like an adjective, so that the constructions with に find it (spec GRM-8530).
+cx:ni-dearu:10	GRM-8530	&&2 F-1== "conjugating" Y-1== "1다"	set-ending@-1 "4"	静かであるに違いない 조용한 것이 틀림없다
 //= lc2b-koshita	after OfferPromise 871	に越したことはない says nothing is better than what stands before it: after それ the pronoun with 보다 (それに越したことはない 그보다 좋은 건 없다, not 게다가 하는 게 낫지); after a verb or adjective in its adnominal form -는 게 제일이다, -(으)ㄴ 게 제일이다 (証人がいるに越したことはない 증인이 있는 게 제일이다, 多いに越したことはない 많은 게 제일이다, 早いに越したことはない 빠른 게 제일이다), as spec/words.md has it, not the 보다 of a noun. Before a copula (だろう, だけど) the 이다 goes to it (조심하는 게 제일일 것이다).
 cx:lc2b-koshita:10	GRM-122	&&2 S+0== "それに" S+1== "越したことはない"	set-target "그보다" set-target@+1 "좋은 건 없다"	それに越したことはない 그보다 좋은 건 없다
 cx:lc2b-koshita:30	GRM-122	&&2 S+0== "多いに" S+1== "越したことはない"	set-target "많은" set-target@+1 "게 제일이다"	多いに越したことはない 많은 게 제일이다
-cx:lc2b-koshita:40	GRM-122	&&4 S+0== "越したことはない" S-1== "に" F-2== "conjugating" ||3 Y-2== "0" Y-2== "4" Y-2== "8"	set-target@-1 "" set-target " 게 제일이다"	いるに越したことはない 있는 게 제일이다
+cx:lc2b-koshita:40	GRM-122	&&4 S+0== "越したことはない" S-1== "に" F-2== "conjugating" ||9 Y-2== "0" Y-2== "4" Y-2== "8" Y-2== "0 것" Y-2== "8 것" Y-2== "R는" Y-2== "R않은" Y-2== "5다" Y-2== "5던"	replace-ending-tail@-2 " 것" "" replace-ending-tail@-2 "5다" "5던" set-target@-1 "" set-target " 게 제일이다"	いるに越したことはない 있는 게 제일이다
+cx:lc2b-koshita:41	GRM-122	&&3 S+0== "越したことはない" S-1== "に" ||2 D-2== "(이었)였다" D-2== "(이었)였습니다"	set-target@-2 "(이었)였던" set-target@-1 "" set-target " 게 제일이다"	嘘だったに越したことはない 거짓말이었던 게 제일이다
 //~ koshita-cop	제일이다=제일 없다=없	The 이다 of 게 제일이다 that a following copula reading carries itself.
 //~ koshita-but	제일이다=제일이지만 없다=없지만	게 제일이다, 좋은 건 없다 before けど, けれど or a が with its comma.
 //~ koshita-no	제일이다=제일인 없다=없는	게 제일이다, 좋은 건 없다 before the の of のだ, んだけど.
@@ -4537,7 +4540,9 @@ cx:gives-now:50	REG-16	&&3 ||2 :gives-now-word :gives-now-held Y+0== "6" !1 :giv
 //: tag-end-key	||7 Y-1== "R5다" Y-1== "991다" Y-1== "R버렸다" Y-1== "R버린다" Y-1== "R있는" Y-1== "R5던" Y-1== "990"	The predicate before the tag ends in an ending the tag-end maps rewrite.
 cx:predicate-tag:10	GRM-17	&&3 D+0== "(이)잖아" F-1== "conjugating" :tag-end-key	map-ending-tail@-1 @tag-end set-target ""	忘れちゃったじゃない 잊어버렸잖아
 cx:predicate-tag:20	GRM-17	&&3 D+0== "(이)잖아요" F-1== "conjugating" :tag-end-key	map-ending-tail@-1 @tag-end-polite set-target ""	すごかったじゃないですか 대단했잖아요
+cx:predicate-tag:39	GRM-17	&&4 U+0== "じゃないの" Y+0== "L1지 않" ||2 &&2 S+0== "バカみたい" !1 F+0== "question-after" &&2 S+0== "みたい" ||2 S-1== "馬鹿" S-1== "ばか" ||3 F+0== "sentence-end" F+0== "quote-end" &&2 ||3 S+1== "よ" S+1== "さ" S+1== "ね" ||2 F+1== "sentence-end" F+1== "quote-end"	set-ending "1잖아"	馬鹿みたいじゃないの 바보 같잖아
 cx:predicate-tag:40	GRM-17	&&6 S+0== "じゃな" D+0== "(이)가 아$A3@" ||5 I+0== "99じゃない" I+0== "99じゃないの" I+0== "99じゃないのよ" I+0== "99じゃないわよ" I+0== "99じゃないっ" F-1== "conjugating" :tag-end-key ||2 F+0== "sentence-end" F+0== "quote-end"	map-ending-tail@-1 @tag-end set-target "" set-ending ""	反応しなかったじゃない 반응하지 않았잖아
+cx:predicate-tag:41	GRM-17	&&4 ||4 I+0== "ない" I+0== "ないの" I+0== "ないのよ" I+0== "ないっ" I-1== "Rみたいじゃ" ||2 &&2 S-1== "バカみたい" !1 F+0== "question-after" &&2 S-1== "みたい" ||2 S-2== "馬鹿" S-2== "ばか" ||2 F+0== "sentence-end" F+0== "quote-end"	set-ending@-1 "1잖아" set-target "" set-ending ""	私が馬鹿みたいじゃない 내가 바보 같잖아
 cx:predicate-tag:42	GRM-17	&&8 S+0== "じゃな" D+0== "(이)가 아$A3@" ||4 I+0== "99じゃない" I+0== "99じゃないの" I+0== "99じゃないのよ" I+0== "99じゃないっ" F-1== "conjugating" Y-1== "991자" !1 G-1== "Qw" ||2 F+0== "sentence-end" F+0== "quote-end" !1 F+0== "question-after"	set-ending@-1 "1자고" set-target "" set-ending ""	受けて立とうじゃない！ 받아 주자고!
 //= demo-nandemo	after OfferPromise 19971	guard ||3 S+0== "でもなんでも" S+0== "でも何でも" S+0== "でも"	N でもなんでもない denies that N fits at all: N도 뭣도 아니다 (恋人でもなんでもない 애인도 뭣도 아니다, 失礼でも何でもなく 실례도 뭣도 아니고), not 애인이든 뭐든 없다 or 실례라도 아무것도 아니게.
 cx:demo-nandemo:10	GRM-8120	&&3 ||2 S+0== "でもなんでも" S+0== "でも何でも" ||2 S+1== "な" S+1== "無" D+1== "$FA@"	set-target "도 뭣도" set-target@+1 "아$A3@"	恋人でもなんでもない 애인도 뭣도 아니다
@@ -4980,3 +4985,108 @@ cx:taigi-thanks:25	LEX-8940	&&3 F+0== "conjugating" ||2 &&2 Y+0== "1군" :taigi-
 cx:taigi-thanks:30	LEX-8940	&&4 S+0== "大儀であった" S+1== "な" :taigi-past-ends :taigi-free	set-target "수고했군"	大儀であったな。 수고했군.
 cx:taigi-thanks:35	LEX-8940	&&3 S+1== "じゃった" :taigi-past-ends :taigi-free	set-target "수고했다" set-target@+1 ""	大儀じゃった。 수고했다.
 cx:taigi-thanks:40	LEX-8940	&&4 F+0== "conjugating" ||3 I+0== "Rでした" I+0== "Rでしたね" I+0== "Rでしたな" :taigi-ends :taigi-this-time	set-target "수고%A1@"	このたびは大儀でした。 이번에 수고했습니다.
+//~ ni-l	0=3 B=3 4=3 8=5을 5다=5을 5던=5을 1는=3 있는=있을 없는=없을 않는=않을 않은=않을 버리는=버릴 못하는=못할 계시는=계실 2려면=3 1기에는=3 였다=였을 였던=였을 였습니다=였을	The adnominal a predicate takes before に, as the -(으)ㄹ of what will or must be (자는 잘, 자고 있는 자고 있을, 작은 작을, 만든 만들었을).
+//~ ni-gi	0=1기 4=1기 8=5기 5다=5기 5던=5기 는=기 은=기	The adnominal a predicate takes before に, as the noun -기 (보는 보기, 자고 있는 자고 있기).
+//~ ni-m	0=B 4=8 8=5음 5다=5음 5던=5음 1는=B 있는=있음 없는=없음 않는=않음 않은=않음 버리는=버림 못하는=못함 계시는=계심 였다=였음 였던=였음 였습니다=였음	The same as the noun -(으)ㅁ (오르는 오름, 없었다 없었음).
+//~ ni-along	0=3수록 4=3수록 1는=3수록 있는=있을수록 없는=없을수록 않는=않을수록 않은=않을수록 버리는=버릴수록 못하는=못할수록	The same as -(으)ㄹ수록 (지나는 지날수록).
+//~ ni-say	0=4다고 4=1다고 8=5다고 5다=5다고 5던=5다고 1는=1는다고 있는=있다고 없는=없다고 않는=않는다고 않은=않다고 버리는=버린다고 못하는=못한다고 계시는=계신다고 였다=였다고 였던=였다고 였습니다=였다고	The same as what one says, -다고 (쓰는 쓴다고, 이긴 이겼다고).
+//~ ni-say-be	0=1다고 4=1다고	The same of 있다 and 없다 (있는 있다고).
+//~ ni-though	0=1더라도 4=1더라도 8=5더라도 5다=5더라도 5던=5더라도 1는=1더라도 있는=있더라도 없는=없더라도 않는=않더라도 않은=않더라도 버리는=버리더라도 못하는=못하더라도 계시는=계시더라도 였다=였더라도 였던=였더라도 였습니다=였더라도	The same as -더라도 (없었다 없었더라도).
+//~ ni-if	0=2려면 1는=2려면 있는=있으려면 버리는=버리려면 못하는=못하려면 계시는=계시려면	The same as the condition -려면 (쓰는 쓰려면).
+//~ ni-either	였다=였든 였던=였든 였습니다=였든 0=1든 4=1든 8=5든 5다=5든 5던=5든 1는=1든 1고=1든 1지=1든 있는=있든 있고=있든 없는=없든 않는=않든 않은=않든	The same, or the 고 of the first of two, as -든 (긴 길든).
+//~ ni-past	5다=5던 였다=였던 였습니다=였던	A past in its plain form as the adnominal before 것 (좋았다 좋았던).
+//~ ni-keep	0=1기는 4=1기는 8=1기는 5다=1기는 5던=1기는 는=기는 은=기는 2려면=1기는 1기에는=1기는	The first of a predicate said twice around には, as -기는 (이기는 이기기는, 기쁜 기쁘기는).
+//~ ni-nde	0=0데 8=5는데 5다=5는데 5던=5는데 는=는데	The same as -는데 (하는 하는데).
+//~ ni-adj	0=4 4다=1다 1는다=1다 1는=4	The endings of a Japanese verb, or of ない after one, on a Korean adjective (충분하는 충분한).
+//: ni-was	||3 D-1== "(이었)였다" D-1== "(이었)였던" D-1== "(이었)였습니다"	The word before the に is the past copula after a noun (犯人だったに), whose text is its target.
+//: ni-bare	||9 :ni-was Y-1== "0" Y-1== "4" Y-1== "8" Y-1== "5다" Y-1== "R던" Y-1== "R는" Y-1== "R않은" Y-1== "1기에는"	The predicate before the に stands in an adnominal form, which cannot take a particle in Korean.
+//: ni-thing	&&2 ||3 Y-1== "R 것" Y-1== "R 것에 " Y-1== "2려면" !1 ||7 U-1== "~もの" U-1== "~物" U-1== "~こと" U-1== "~事" U-1== "~ところ" U-1== "~所" U-1== "~の"	It was made 것 with no もの, こと, ところ or の in the source, or -려면 before には.
+//: ni-present	&&3 ||2 Y-1== "0" Y-1== "R는" !1 Y-1== "R않는" !1 Y-1== "R없는"	It is an act or a state of now that is not denied.
+//: ni-me	&&2 ||2 U-1== "め" I-1== "Rめ" Y-1== "4"	It is an adjective in -め (大きめ, 厚め).
+//: ni-to-thing	||14 D+1== "대&AV@" S+1== "変わり" S+1== "変り" S+1== "かわり" S+1== "続" S+1== "すぎ" S+1== "過ぎ" S+1== "近" S+1== "留ま" S+1== "とどま" S+1== "止ま" S+1== "留め" S+1== "とどめ" S+1== "止め"	What follows に takes the clause as a thing, 것에 (に過ぎない, に留まる, に近い, に変わりはない).
+//: ni-wish	D-1== "R$F9@"	It is the wish たい. Before a に that no construction takes, this is みたいに whose み went to the word before, not a wish.
+//= ni-merged	after OfferPromise 20199	guard &&4 S+0== "Lに" D-1== "" ||2 S-1== "い" S-1== "お" F-2== "conjugating"	A て form that took the ending of its いる and left it empty (言っている 말하는) goes into the いる, so that ni-clause finds the predicate right before its に (spec GRM-8530).
+cx:ni-merged:5	GRM-8530	&&4 D-2== "L하" P-3== "1**" Y-1== "" Y-2== "0"	set-ending@-2 "1고" set-target@-1 "&HN@" set-ending@-1 "0"	委任しろと言っているにほかならない 위임하라고 하고 있는 것과 다름없다
+cx:ni-merged:10	GRM-8530	&&3 !1 &&2 D-2== "L하" P-3== "1**" Y-1!= "" ||5 Y-2== "0" Y-2== "8" Y-2== "5다" Y-2== "0 것" Y-2== "8 것"	take-prev-target@-1	死ねと言っているに等しい 죽으라는 것이나 다름없다
+cx:ni-merged:20	GRM-8530	&&3 !1 &&2 D-2== "L하" P-3== "1**" Y-1== "" Y-2== "0"	take-prev-target@-1 set-ending@-1 "0"	早くしろと言っているに等しい 빨리 하라는 것이나 다름없다
+cx:ni-merged:21	GRM-8530	&&3 !1 &&2 D-2== "L하" P-3== "1**" Y-1== "" ||2 Y-2== "8" Y-2== "8 것"	take-prev-target@-1 set-ending@-1 "8"	死ねと言っていたに等しい 죽으라고 한 것이나 다름없다
+cx:ni-merged:22	GRM-8530	&&2 Y-1== "" Y-2== "1던"	take-prev-target@-1 set-ending@-1 "1던"	食べてたにしては少ない 먹던 것치고는 적다
+//= ni-clause	after OfferPromise 20200	guard &&4 S+0== "Lに" ||2 F-1== "conjugating" :ni-was !1 ||4 U-1== "Rさ" U-1== "Rみ" U-1== "Rな" S+1== "か" !1 ||2 F+0== "after-space" F+0== "after-blank"	に after a predicate. The word stage leaves the predicate in its adnominal form, so the particle hung on it (보는에, 좋았다에). Each construction with に makes of the clause what Korean takes there: -ㄹ수록, -ㅁ에 따라, -ㄹ 때, -ㄹ 것임에, -기에 충분하다, -는 게 제일이다 and so on; where none applies an act or state of now is -기에 (見るに 보기에) and a past, a denial or an adjective is 것에 (spec GRM-8530).
+cx:ni-clause:3	GRM-8530	&&4 D+0== "에" F-1== "causative" I-1== "Rせ" F+1== "verb"	set-ending@-1 "2러 " set-target ""	人を迷わせに来た 사람을 망설이게 하러 왔다
+cx:ni-clause:5	GRM-8530	&&5 I+0== "に" S-1== "た" S-2== "み" P-3== "1**" F-2== "touches-prev"	append-target@-3 "같이" set-target@-2 "" set-ending@-2 "" set-target@-1 "" set-ending@-1 "" set-target " "	子供みたいにはしゃぐ 아이같이 까불며 떠든다
+cx:ni-clause:10	GRM-8530	&&4 S+0== "に" ||2 S+1== "つれ" S+1== "連れ" :ni-bare !1 ||3 Y-1== "8" Y-1== "L5" :ni-was	map-ending-tail@-1 @ni-along set-target " " set-target@+1 "" set-ending@+1 ""	日が経つに連れて 날이 지날수록
+cx:ni-clause:14	GRM-8530	&&3 ||2 D+0== "에" D+0== "(으)로" !1 D+1== "대&AV@" :ni-me	set-ending@-1 "1게 " set-target ""	大きめに切って 크게 잘라
+cx:ni-clause:15	GRM-8530	&&2 ||5 D+0== "에도" D+0== "에는" D+0== "에 말이야" D+0== "L(으)로 " D+0== "L(이)가 " :ni-me	set-ending@-1 "1게" replace-head "에" "" replace-head "(으)로" "" replace-head "(이)가" ""	薄めにして 얇게 해
+cx:ni-clause:16	GRM-8530	&&3 S+0== "にと" D+0== "에 &HN@" :ni-me	set-ending@-1 "1게 " set-verb "잡다"	低めにとって 낮게 잡아
+cx:ni-clause:20	GRM-8530	&&2 ||7 S+0== "に従" S+0== "にしたが" S+0== "にともな" S+0== "に伴" D+0== "L에 따라" D+0== "L에도 불구" &&2 S+0== "に" ||4 S+1== "従" S+1== "したが" S+1== "伴" S+1== "ともな" :ni-bare	map-ending-tail@-1 @ni-m map-target-tail@-1 @ni-m	スピードが出るに従い 스피드가 나옴에 따라, 寝てるにもかかわらず 자고 있음에도 불구하고
+cx:ni-clause:25	GRM-8530	&&4 D+0== "에도" :ni-bare !1 :ni-present !1 :ni-wish	map-ending-tail@-1 @ni-m map-target-tail@-1 @ni-m	攻撃されていないにも 공격되어 있지 않음에도
+cx:ni-clause:30	GRM-8530	&&2 D+0== "에 즈음하여" :ni-bare	map-ending-tail@-1 @ni-l map-target-tail@-1 @ni-l set-target " 때"	戻ってくるに際して 돌아올 때
+cx:ni-clause:31	GRM-8530	&&2 D+0== "에 즈음해서는" :ni-bare	map-ending-tail@-1 @ni-l map-target-tail@-1 @ni-l set-target " 때는"	契約するに際しては 계약할 때는
+cx:ni-clause:32	GRM-8530	&&2 D+0== "에 즈음한" :ni-bare	map-ending-tail@-1 @ni-l map-target-tail@-1 @ni-l set-target " 때의"	契約するに際しての 계약할 때의
+cx:ni-clause:34	GRM-8530	&&3 S+0== "に際" Y+0== "L6" ||2 :ni-bare Y-1== "B"	map-ending-tail@-1 @ni-l map-target-tail@-1 @ni-l set-target " 때    " set-ending ""	契約するに際し、 계약할 때,
+cx:ni-clause:40	GRM-92	&&4 S+0== "に" ||2 &&2 D+1== "정해&AL@" I+1== "L決まって" &&2 D+1== "결정&C6@" I+1== "Lきまって" ||4 Y+1== "6" Y+1== "L6 있" Y+1== "L1고 있" Y+1== "L5" ||2 :ni-bare :ni-thing	replace-ending-tail@-1 " 것에 " "" replace-ending-tail@-1 " 것" "" map-ending-tail@-1 @ni-l map-target-tail@-1 @ni-l set-target " 게" set-target@+1 "뻔&Mf@" replace-ending-head@+1 "1고 있" "6 있"	勝つに決まってるから 이길 게 뻔하니까
+cx:ni-clause:41	GRM-92	&&5 S+0== "に" D+1== "어김없이" S+2== "い" F+2== "conjugating" ||2 :ni-bare :ni-thing	replace-ending-tail@-1 " 것에 " "" replace-ending-tail@-1 " 것" "" map-ending-tail@-1 @ni-l map-target-tail@-1 @ni-l set-target " 게" set-target@+1 "" set-verb@+2 "뻔하다"	証拠があるに きまっています 증거가 있을 게 뻔합니다
+cx:ni-clause:42	GRM-92	&&4 S+0== "に" D+1== "정해져 &HN@" !1 Y+1== "L5" :ni-bare	map-ending-tail@-1 @ni-l map-target-tail@-1 @ni-l set-target " 게" set-target@+1 "뻔&Mf@" map-ending-tail@+1 @ni-adj	犯人だったに決まっている 범인이었을 게 뻔하다
+cx:ni-clause:50	GRM-8530	&&3 S+0== "に" D+1== "틀림$FA@" ||2 :ni-bare :ni-thing	replace-ending-tail@-1 " 것에 " "" replace-ending-tail@-1 " 것" "" map-ending-tail@-1 @ni-l map-target-tail@-1 @ni-l set-target " 것임에"	理由があるに ちがいない 이유가 있을 것임에 틀림없다
+cx:ni-clause:51	GRM-8530	&&2 D+0== "(이)가 틀림$FA@" :ni-bare	map-ending-tail@-1 @ni-past map-target-tail@-1 @ni-past set-target " 것이 틀림$FA@"	もう寝てるにちがいない 벌써 자고 있는 것이 틀림없다
+cx:ni-clause:52	GRM-8530	&&4 S+0== "に" D+1== "차이" ||2 D+2== "$FA@" D+2== "&M9@" ||2 :ni-bare :ni-thing	replace-ending-tail@-1 " 것에 " "" replace-ending-tail@-1 " 것" "" map-ending-tail@-1 @ni-l map-target-tail@-1 @ni-l set-target " 것임에" set-target@+1 "" prepend-target@+2 "틀림"	抜け道があるに相違ない 샛길이 있을 것임에 틀림없다
+cx:ni-clause:53	GRM-8530	&&3 S+0== "には" D+1== "L틀림" ||2 :ni-bare :ni-thing	replace-ending-tail@-1 " 것에 " "" replace-ending-tail@-1 " 것" "" map-ending-tail@-1 @ni-l map-target-tail@-1 @ni-l set-target " 것임에는"	中にいるには違いありません 안에 있을 것임에는 틀림없습니다
+cx:ni-clause:54	GRM-8530	&&2 D+0== "임에 틀림$FA@" ||2 :ni-bare :ni-thing	replace-ending-tail@-1 " 것에 " "" replace-ending-tail@-1 " 것" "" map-ending-tail@-1 @ni-l map-target-tail@-1 @ni-l set-target " 것임에는 틀림$FA@"	人間であるには違いない 인간일 것임에는 틀림없다
+cx:ni-clause:60	GRM-8530	&&5 I+0== "に" ||2 F+0== "sentence-end" F+0== "period-after" ||5 B-1== "言う" B-1== "申す" B-1== "いう" B-1== "という" B-1== "と言う" ||6 Y-2== "R고" D-2== "R고" D-1== "L(이)라고" S-2== "Rと" S-2== "って" S-1== "Lって" ||2 :ni-bare :ni-thing	replace-ending-tail@-1 " 것" "" map-ending-tail@-1 @ni-nde set-target ""	押すなと言うに！ 누르지 말라고 하는데!
+cx:ni-clause:82	GRM-8530	&&3 S+0== "に" ||4 D+1== "L충분" D+1== "L부족" D+1== "L적합" D+1== "L적당" :ni-present	map-ending-tail@-1 @ni-gi replace-head@+1 "충분&AV@" "충분&Mf@"	信じるに足りる人 믿기에 충분한 사람
+cx:ni-clause:84	GRM-8530	&&2 D+0== "에 해당&C6@" :ni-present	map-ending-tail@-1 @ni-gi set-target "에 즈음&AV@"	紹介するに当たりまして 소개하기에 즈음해서
+cx:ni-clause:85	GRM-8530	&&4 S+0== "に及" Y+0== "1지" D+1== "$DH@" :ni-bare	map-ending-tail@-1 @ni-l map-target-tail@-1 @ni-l set-target " 필요는    " set-ending "" take-target@+1 "$FA@"	泣くに及ばない 울 필요는 없다
+cx:ni-clause:86	GRM-8530	&&2 ||7 D+0== "L에 적합" D+0== "L에 어울" D+0== "L에 충분" D+0== "L에 부족" D+0== "L에 있어서" D+0== "L에는 거리가" D+0== "L에게는 어울" :ni-present	map-ending-tail@-1 @ni-gi replace-head "에게" "에"	遊ぶに適した場所 놀기에 적합한 장소
+cx:ni-clause:87	GRM-8530	&&2 D+0== "에 &ME@" :ni-present	map-ending-tail@-1 @ni-gi	決意するに至った 결의하기에 이르렀다
+cx:ni-clause:90	GRM-8530	&&5 S+0== "に" ||2 S+1== "耐え" S+1== "堪え" Y+1== "1지" D+2== "$DH@" :ni-present	map-ending-tail@-1 @ni-gi set-target " " set-target@+1 "" set-ending@+1 "" take-target@+2 "힘$KH@"	聞くに堪えない話 듣기 힘든 이야기
+cx:ni-clause:91	GRM-8530	&&4 S+0== "に" ||2 S+1== "耐え" S+1== "堪え" Y+1== "L1지 않" :ni-present	map-ending-tail@-1 @ni-gi set-target " " set-verb@+1 "힘들다"	見るに耐えん！ 보기 힘들어!
+cx:ni-clause:92	GRM-8530	&&3 S+0== "に" D+1== "참을 수 $FA@" :ni-present	map-ending-tail@-1 @ni-gi set-target " " set-target@+1 "힘$KH@"	捨てるに忍びない 버리기 힘들다
+cx:ni-clause:93	GRM-8530	&&3 S+0== "に" ||2 S+1== "耐え" S+1== "堪え" :ni-present	map-ending-tail@-1 @ni-l set-target " " set-target@+1 "만&Mf@"	読むに堪える文章 읽을 만한 문장
+cx:ni-clause:100	GRM-122	&&4 S+0== "に" ||2 S+1== "越" S+1== "こ" D+2== "$FA@" ||2 :ni-bare :ni-thing	replace-ending-tail@-1 " 것에 " "" replace-ending-tail@-1 " 것" "" map-ending-tail@-1 @ni-past map-target-tail@-1 @ni-past set-target " 게" set-target@+1 "" set-ending@+1 "" set-target@+2 "제일$AH@"	あるに越したことないし 있는 게 제일이고
+cx:ni-clause:102	GRM-122	&&4 S+0== "に" ||2 S+1== "越" S+1== "こ" D+2== "&M9@" ||2 :ni-bare :ni-thing	replace-ending-tail@-1 " 것에 " "" replace-ending-tail@-1 " 것" "" map-ending-tail@-1 @ni-past map-target-tail@-1 @ni-past set-target " 게" set-target@+1 "" set-ending@+1 "" set-target@+2 "제일&Ac@"	仲がいいに越したことはありません 사이가 좋은 게 제일입니다
+cx:ni-clause:101	GRM-122	&&2 D+0== "보다 좋은 것은 $FA@" ||2 :ni-bare :ni-thing	replace-ending-tail@-1 " 것" "" map-ending-tail@-1 @ni-past map-target-tail@-1 @ni-past set-target " 게 제일$AH@"	早く寝るにこしたことはない 빨리 자는 게 제일이다
+cx:ni-clause:110	GRM-8530	&&4 S+0== "に" D+1== "한정&AV@" ||2 I+1== "L限る" I+1== "L限りま" ||2 :ni-bare :ni-thing	replace-ending-tail@-1 " 것에 " "" replace-ending-tail@-1 " 것" "" map-ending-tail@-1 @ni-past map-target-tail@-1 @ni-past set-target " 게" set-target@+1 "제일&Ac@"	歯は抜くに限る 이빨은 뽑는 게 제일이다
+cx:ni-clause:111	GRM-8530	&&3 D+0== "에 한&AV@" ||2 I+0== "Lにかぎる" I+0== "Lにかぎりま" ||2 :ni-bare :ni-thing	replace-ending-tail@-1 " 것" "" map-ending-tail@-1 @ni-past map-target-tail@-1 @ni-past set-target " 게 제일&Ac@"	寝るにかぎるね 자는 게 제일이네
+cx:ni-clause:120	GRM-8530	&&2 D+0== "에는 &ME@" :ni-bare	map-ending-tail@-1 @ni-past map-target-tail@-1 @ni-past set-target " 데에는 &ME@"	捕らえるには至らなかった 잡는 데에는 이르지 않았다
+cx:ni-clause:130	GRM-8530	&&4 ||2 S+0== "に" S+0== "には" D+1== "L미치지" F+1== "conjugating" ||2 :ni-bare :ni-thing	map-ending-tail@-1 @ni-l map-target-tail@-1 @ni-l set-target " 필요는" set-target@+1 "$FA@" map-ending-tail@+1 @ni-adj	わざわざ来るには及ばない 일부러 올 필요는 없다
+cx:ni-clause:131	GRM-8530	&&4 ||2 S+0== "に" S+0== "には" ||2 S+1== "及" S+1== "およ" Y+1== "L1지 않" ||2 :ni-bare :ni-thing	map-ending-tail@-1 @ni-l map-target-tail@-1 @ni-l set-target " 필요는" set-target@+1 "&M9@"	電話するには及びません 전화할 필요는 없습니다
+cx:ni-clause:132	GRM-8530	&&5 ||2 S+0== "に" S+0== "には" S+1== "およ" Y+1== "1지" D+2== "$DH@" ||2 :ni-bare :ni-thing	replace-ending-tail@-1 "2려면" "3" map-ending-tail@-1 @ni-l map-target-tail@-1 @ni-l set-target " 필요는 " set-target@+1 "" set-ending@+1 "" take-target@+2 "$FA@"	わざわざ行くにはおよばない 일부러 갈 필요는 없다
+cx:ni-clause:140	GRM-8530	&&3 S+0== "に" D+1== "L다름" ||2 :ni-bare :ni-thing	replace-ending-tail@-1 " 것에 " "" replace-ending-tail@-1 " 것" "" map-ending-tail@-1 @ni-past map-target-tail@-1 @ni-past set-target " 것이나"	否定をしたに等しい 부정을 한 것이나 다름없다
+cx:ni-clause:150	GRM-125	&&4 D+0== "(으)로 &AV@" ||2 Y+0== "6도" &&2 ||2 Y+0== "5대" Y+0== "5다고" I+0== "Rしたって" ||2 D-1== "R&HN@" D-1== "R&M9@" ||2 Y-1== "0" Y-1== "0 것"	replace-ending-tail@-1 " 것" "" map-ending-tail@-1 @ni-say-be set-target " &AV@" set-ending "6도"	いるにしても 있다고 해도
+cx:ni-clause:151	GRM-125	&&3 D+0== "(으)로 &AV@" ||2 Y+0== "6도" &&2 ||2 Y+0== "5대" Y+0== "5다고" I+0== "Rしたって" ||2 :ni-bare :ni-thing	replace-ending-tail@-1 " 것" "" map-ending-tail@-1 @ni-say map-target-tail@-1 @ni-say set-target " &AV@" set-ending "6도"	離婚になったにしても 이혼이 되었다고 해도
+cx:ni-clause:160	GRM-130	&&2 D+0== "이든" :ni-bare	map-ending-tail@-1 @ni-though map-target-tail@-1 @ni-though set-target " "	自覚はなかったにせよ 자각은 없었더라도
+cx:ni-clause:165	GRM-130	&&5 S+0== "に" S+1== "する" I+1== "しろ" ||2 :ni-bare :ni-thing ||2 >8 &&2 S+0== "に" I+1== "しろ" ||0 <8 &&2 S+0== "に" I+1== "しろ" ||0	replace-ending-tail@-1 " 것" "" map-ending-tail@-1 @ni-either map-target-tail@-1 @ni-either set-target " " set-target@+1 "" set-ending@+1 ""	高いにしろ安いにしろ 높든 싸든
+cx:ni-clause:170	GRM-130	&&4 S+0== "に" S+1== "する" I+1== "しろ" ||2 :ni-bare :ni-thing	replace-ending-tail@-1 " 것" "" map-ending-tail@-1 @ni-though map-target-tail@-1 @ni-though set-target " " set-target@+1 "" set-ending@+1 ""	盗みをとがめたにしろ 도둑질을 나무랐더라도
+cx:ni-clause:180	GRM-8530	&&2 D+0== "치고는" :ni-bare	map-ending-tail@-1 @ni-past map-target-tail@-1 @ni-past prepend-target " 것"	死んだにしては血が少ない 죽은 것치고는 피가 적다
+cx:ni-clause:181	GRM-205	&&4 D+0== "(으)로 &AV@" I+0== "Lにしちゃ" :lc3i-nishicha-for ||2 :ni-bare :ni-thing	replace-ending-tail@-1 " 것" "" map-ending-tail@-1 @ni-past map-target-tail@-1 @ni-past set-verb " 것치다" set-ending "1고는"	逃げ回ったにしちゃおかしい 도망 다닌 것치고는 이상하다
+cx:ni-clause:188	GRM-8530	&&7 ||2 D+0== "에 관계&M9@" &&2 S+0== "に" ||2 S+1== "関わらず" S+1== "かかわらず" S-1== "な" ||2 D-1== "$D7@" D-1== "$DH@" D-2== "R&HN@" ||2 S-2== "Rあ" S-2== "R有" F-2== "conjugating" :ni-bare	take-target@-1 "$FA@" map-ending-tail@-1 @ni-either map-ending-tail@-2 @ni-either replace-head "에 관계" " 관계" replace-head "에" " "	障害がある ないにかかわらず 장애가 있든 없든 관계없이
+cx:ni-clause:189	GRM-8530	&&6 ||2 D+0== "에 관계&M9@" &&2 S+0== "に" ||2 S+1== "関わらず" S+1== "かかわらず" S-1== "な" Y-2== "1지" F-3== "conjugating" D-3!= "" :ni-bare	map-ending-tail@-1 @ni-either map-ending-tail@-3 @ni-either replace-head "에 관계" " 관계" replace-head "에" " "	行く行かないにかかわらず 가든 가지 않든 관계없이
+cx:ni-clause:190	GRM-8530	&&3 ||2 D+0== "에 관계&M9@" &&2 S+0== "に" ||2 S+1== "関わらず" S+1== "かかわらず" F-2== "conjugating" :ni-bare	map-ending-tail@-1 @ni-either map-ending-tail@-2 @ni-either replace-head "에 관계" " 관계" replace-head "에" " "	距離が長い短いに関わらず 거리가 길든 짧든 관계없이
+cx:ni-clause:195	GRM-8530	&&3 S+0== "にはね" F+0!= "said-over" :ni-present	map-ending-tail@-1 @ni-if set-target " "	成長していくにはね欠かせない 성장해 가려면 빠뜨릴 수 없다
+cx:ni-clause:200	GRM-8530	&&4 S+0== "には" F+0== "said-over" ||2 :ni-bare :ni-thing ||2 &&2 F+1== "conjugating" !1 ||5 Y+1== "0" Y+1== "4" Y+1== "8" Y+1== "R는" &&2 Y+1== "R 것" P+2!= "8" &&3 !1 F+1== "conjugating" F+2== "conjugating" !1 ||5 Y+2== "0" Y+2== "4" Y+2== "8" Y+2== "R는" &&2 Y+2== "R 것" P+3!= "8"	map-ending-tail@-1 @ni-keep set-target " "	勝つには勝つんですけど 이기기는 이기는데요
+cx:ni-clause:205	GRM-8530	&&3 S-1== "い" I+0== "Lにはい" D+0== "에 들어&A1@"	set-ending@-1 "1기는 " set-target "&HN@" replace-ending-head "4다" "1다"	いるにはいる 있기는 있다
+cx:ni-clause:206	GRM-8530	&&5 I+0== "に" F+0== "said-over" Y-1== "0" ||2 F+1== "conjugating" F+2== "conjugating" ||8 S+2== "な" I+1== "~な" I+1== "~ず" I+1== "~ぬ" I+1== "~ん" I+1== "~ません" I+2== "~な" I+2== "~ず"	set-ending@-1 "2려" set-target " 해도"	抜くに抜けない 뽑으려 해도 빠지지 않는다
+cx:ni-clause:210	GRM-8530	&&3 D+0== "L(으)로" :ni-bare !1 :ni-wish	map-ending-tail@-1 @ni-past map-target-tail@-1 @ni-past prepend-target " 것"	早いにしてみました 빠른 것으로 해 보았습니다
+cx:ni-clause:230	GRM-8530	&&2 D+0== "L(이)가 곤란" :ni-bare	replace-head "(이)가 " " 데 "	食うに困らない 먹는 데 곤란하지 않다
+cx:ni-clause:235	GRM-8530	&&3 D+0== "에" ||2 S+1== @Lword.act-takes &&2 S+1== "ご" S+2== @Lword.act-takes :ni-present	set-target " 데"	旅をするに必要な物 여행을 하는 데 필요한 것
+cx:ni-clause:236	GRM-8530	&&3 S+0== "Lに役立" D+0== "L에 " :ni-present	replace-head "에 " " 데 "	通うに役立つ 다니는 데 도움이 된다
+cx:ni-clause:240	GRM-8530	&&3 S+0== "に" :ni-to-thing :ni-bare	map-ending-tail@-1 @ni-past map-target-tail@-1 @ni-past prepend-target " 것"	噂を聞いたにすぎません 소문을 들은 것에 지나지 않습니다
+cx:ni-clause:241	GRM-8530	&&2 D+0== "에게 변화는 $FA@" :ni-bare	map-ending-tail@-1 @ni-past map-target-tail@-1 @ni-past set-target " 것에 변함은 $FA@"	敵であるにかわりはない 적인 것에 변함은 없다
+cx:ni-clause:250	GRM-8530	&&3 ||4 D+0== "L에 " D+0== "L에는 " D+0== "L(을)를 " D+0== "L(와)과 " S+0!= "にあ" :ni-bare	map-ending-tail@-1 @ni-past map-target-tail@-1 @ni-past prepend-target " 것"	歩くに比べて 걷는 것에 비해
+cx:ni-clause:300	GRM-8530	&&3 ||3 D+0== "에" D+0== "에는" D+0== "에도" :ni-present !1 &&2 D+0!= "에는" ||3 Y-1== "R고 있는" Y-1== "R 있는" &&3 S-1== "い" D-1== "&HN@" ||2 U-2== "Rて" U-2== "Rで"	map-ending-tail@-1 @ni-gi	これを見るに 이것을 보기에
+cx:ni-clause:304	GRM-8530	&&5 ||4 D+0== "에" D+0== "에는" D+0== "에도" D+0== "L(으)로 " I-1== "した" F-1== "conjugating" S-2== "の" !1 :ni-to-thing	set-target@-2 "의" set-target@-1 "" set-ending@-1 "" prepend-target " 아래"	箱のしたに落とす 상자의 아래에 떨어뜨리다
+cx:ni-clause:305	GRM-8530	&&5 ||4 D+0== "에" D+0== "에는" D+0== "에도" D+0== "L(으)로 " I-1== "した" F-1== "conjugating" !1 :ni-to-thing !1 &&3 F-1== "touches-prev" !1 ||2 F-1== "after-space" F-1== "after-blank" ||2 S-2== "を" P-2== "1**"	set-target@-1 "" set-ending@-1 "" prepend-target " 아래"	したに鍵がある 아래에 열쇠가 있다
+cx:ni-clause:310	GRM-8530	&&2 ||3 D+0== "에" D+0== "에는" D+0== "에도" :ni-bare	map-ending-tail@-1 @ni-past map-target-tail@-1 @ni-past prepend-target " 것"	行かないに賛成 가지 않는 것에 찬성
+//= ni-clause-end	after OfferPromise 20201	guard ||4 D+0== "R제일&Ac@" D+0== "뻔&Mf@" &&3 Y+0== "L1지 않" D+0== "L힘" ||2 S+0== "耐え" S+0== "堪え" &&3 Y+0== "L1지 않" D+0== "&M9@" ||2 S+0== "及" S+0== "およ"	The ending of the word that ni-clause wrote in place of what follows に, on its Korean: 제일이다, 뻔하다 without the 있다 of 決まっている, and 힘들다 or 없다 without the denial that is in the word now.
+cx:ni-clause-end:10	GRM-8530	&&2 D+0== "R제일&Ac@" Y+0== "6"	set-ending " (이)야"	食べるに限るよ 먹는 게 제일이야
+cx:ni-clause-end:11	GRM-8530	&&2 D+0== "R제일&Ac@" Y+0== "6요"	set-ending " 이에요"	仲がいいに越したことはありませんよ 사이가 좋은 게 제일이에요
+cx:ni-clause-end:12	GRM-8530	&&2 D+0== "R제일&Ac@" ||2 Y+0== "1지 마" Y+0== "3게"	set-ending "1네"	寝るにかぎるね 자는 게 제일이네
+cx:ni-clause-end:15	GRM-8530	&&3 D+0== "R제일$AH@" Y+0== "1다" S+1== "って"	replace-head "제일$AH@" "제일" replace-head " 게 제일$AH@" " 게 제일" set-ending "" set-target@+1 "(이)라고"	あるに越したことないなって 있는 게 제일이라고
+cx:ni-clause-end:20	GRM-92	&&2 D+0== "뻔&Mf@" Y+0== "L6 있"	replace-ending-head "6 있는" "8" replace-ending-head "6 있어" "6" replace-ending-head "6 있으" "2" replace-ending-head "6 있을" "3" replace-ending-head "6 있습" "7" replace-ending-head "6 있었" "5" replace-ending-head "6 있던" "5던" replace-ending-head "6 있" "1"	勝つに決まってるから 이길 게 뻔하니까, 負けるに決まってるけど 질 게 뻔하지만
+cx:ni-clause-end:30	GRM-8530	Y+0== "L1지 않"	replace-ending-head "1지 않는다" "1다" replace-ending-head "1지 않는" "8" replace-ending-head "1지 않은" "8" replace-ending-head "1지 않아" "6" replace-ending-head "1지 않으" "2" replace-ending-head "1지 않을" "3" replace-ending-head "1지 않습" "7" replace-ending-head "1지 않았" "5" replace-ending-head "1지 않" "1"	見るに耐えん！ 보기 힘들어!
+//= ni-ime	after OfferPromise 20202	guard &&6 S+0== "Lに" S-1== "め" D-1== "" F-2== "conjugating" Y-2== "4" !1 ||6 S+1== "L遭" S+1== "あ" S+1== "Lあわ" S+1== "会" S+1== "L会わ" S+1== "合"	The め after an adjective in its full form (濃いめに) is read as め on its stem is (大きめに 크게, spec GRM-8530). The め of a bad time one has (ひどいめにあう) is a noun.
+cx:ni-ime:10	GRM-8530	||2 D+0== "에" D+0== "(으)로"	set-ending@-2 "1게 " set-target ""	濃いめに作る 진하게 만든다
+cx:ni-ime:15	GRM-8530	D+0== "에도"	set-ending@-2 "1게도 " set-target ""	濃いめにも作れる 진하게도 만들 수 있다
+cx:ni-ime:16	GRM-8530	D+0== "에는"	set-ending@-2 "1게는 " set-target ""	濃いめには作らない 진하게는 만들지 않는다
+cx:ni-ime:20	GRM-8530	||3 D+0== "에 말이야" D+0== "L(으)로 " D+0== "L(이)가 "	set-ending@-2 "1게" replace-head "에" "" replace-head "(으)로" "" replace-head "(이)가" ""	濃いめにして 진하게 해
+cx:ni-ime:30	GRM-8530	&&2 S+0== "にと" D+0== "에 &HN@"	set-ending@-2 "1게 " set-verb "잡다"	濃いめにとって 진하게 잡아

@@ -1,0 +1,273 @@
+# 규칙: GRM-8530, GRM-92, GRM-122, GRM-125, GRM-130, GRM-205
+rule	input	expected	kind	layer
+cx:ni-clause:3	人を困らせに来たのか。	사람을 곤란하게 하러 온 건가.	fix	rewrites
+cx:ni-clause:3	子供に会わせに行った。	아이를 만나게 하러 갔다.	fix	rewrites
+cx:ni-clause:3	幸せに暮らす。	!rule:cx:ni-clause:3	keep	rewrites
+cx:ni-clause:3	母に行かせに過ぎない。	!rule:cx:ni-clause:3	keep	rewrites
+cx:ni-clause:5	妹が子供みたいにはしゃぐ。	여동생이 아이같이 까불며 떠든다.	fix	rewrites
+cx:ni-clause:5	夜景が見たいに決まってる。	!rule:cx:ni-clause:5	keep	rewrites
+cx:ni-clause:10	日が経つに連れて、庭の色が変わる。	날이 지날수록, 뜰의 색이 바뀐다.	fix	rewrites
+cx:ni-clause:10	話が進むに連れて関係も変わっていく。	이야기가 진행될수록 관계도 변해간다.	fix	rewrites
+cx:ni-clause:10	弟を駅に連れて行く。	!rule:cx:ni-clause:10	keep	rewrites
+cx:ni-clause:10	暗くなったにつれて人が減った。	!rule:cx:ni-clause:10	keep	rewrites
+cx:ni-clause:14	野菜は少し大きめに切ってください。	야채는 조금 크게 잘라 주세요.	fix	rewrites
+cx:ni-clause:14	もう少し低めに投げて。	좀 더 낮게 던져.	fix	rewrites
+cx:ni-clause:14	皮は厚めに、中は薄めに。	가죽은 두껍게, 안은 얇게.	fix	rewrites
+cx:ni-clause:14	小さいに決まってる。	!rule:cx:ni-clause:14	keep	rewrites
+cx:ni-clause:14	少し大きめにたのむ。	조금 크게 부탁한다.	fix	rewrites
+cx:ni-clause:15	厚さはちょっと薄めにしておく。	두께는 조금 얇게 해 둔다.	fix	rewrites
+cx:ni-clause:15	生地は薄めにもできる。	옷감은 얇게도 할 수 있다.	fix	rewrites
+cx:ni-clause:15	この靴は少し大きめになった。	이 신발은 조금 크게 되었다.	fix	rewrites
+cx:ni-clause:15	結構太めにね。	상당히 굵게 말이야.	fix	rewrites
+cx:ni-clause:15	小さいにしても高い。	!rule:cx:ni-clause:15	keep	rewrites
+cx:ni-clause:16	もう少し低めにとって。	좀 더 낮게 잡아.	fix	rewrites
+cx:ni-clause:16	狭めにとっています。	좁게 잡고 있습니다.	fix	rewrites
+cx:ni-clause:16	彼にとっては大事だ。	!rule:cx:ni-clause:16	keep	rewrites
+cx:ni-clause:20	スピードが出るに従い安定する。	스피드가 나옴에 따라 안정된다.	fix	rewrites
+cx:ni-clause:20	興奮が冷めるにしたがって、態度が変わった。	흥분이 식음에 따라, 태도가 바뀌었다.	fix	rewrites
+cx:ni-clause:20	薬を飲んでいるにもかかわらず熱が下がらない。	약을 먹고 있음에도 불구하고 열이 내려가지 않는다.	fix	rewrites
+cx:ni-clause:20	うまく印刷できなかったにもかかわらず褒められた。	잘 인쇄할 수 없었음에도 불구하고 칭찬받았다.	fix	rewrites
+cx:ni-clause:20	予定に従い出発する。	!rule:cx:ni-clause:20	keep	rewrites
+cx:ni-clause:20	赤信号だったにもかかわらず進入した。	적신호였음에도 불구하고 진입했다.	fix	rewrites
+cx:ni-clause:20	休みでしたにもかかわらず来ました。	휴일이었음에도 불구하고 왔습니다.	fix	rewrites
+cx:ni-clause:20	嫌だったにもかかわらず来た。	싫었음에도 불구하고 왔다.	fix	rewrites
+cx:ni-clause:25	攻撃されていないにも反撃した。	공격되어 있지 않음에도 반격했다.	fix	rewrites
+cx:ni-clause:25	見るにも値しない。	!rule:cx:ni-clause:25	keep	rewrites
+cx:ni-clause:30	国に戻ってくるに際して、荷物を送った。	나라로 돌아올 때, 짐을 보냈다.	fix	rewrites
+cx:ni-clause:30	帰国に際して荷物を送った。	!rule:cx:ni-clause:30	keep	rewrites
+cx:ni-clause:31	契約するに際しては印鑑が要る。	계약할 때는 인감이 필요하다.	fix	rewrites
+cx:ni-clause:31	契約に際しては印鑑が要る。	!rule:cx:ni-clause:31	keep	rewrites
+cx:ni-clause:32	契約するに際しての注意を読む。	계약할 때의 주의를 읽는다.	fix	rewrites
+cx:ni-clause:32	契約に際しての注意を読む。	!rule:cx:ni-clause:32	keep	rewrites
+cx:ni-clause:34	契約するに際し、注意を読む。	계약할 때, 주의를 읽는다.	fix	rewrites
+cx:ni-clause:34	契約に際し、注意を読む。	!rule:cx:ni-clause:34	keep	rewrites
+cx:ni-clause:40	俺が勝つに決まってるだろ。	내가 이길 게 뻔하잖아.	fix	rewrites
+cx:ni-clause:40	大きいほうが強いに決まってるから。	큰 편이 강할 게 뻔하니까.	fix	rewrites
+cx:ni-clause:40	もう食べたに決まってます。	벌써 먹었을 게 뻔합니다.	fix	rewrites
+cx:ni-clause:40	彼は行かないに決まっている。	그는 가지 않을 게 뻔하다.	fix	rewrites
+cx:ni-clause:40	最高に決まってる。	!rule:cx:ni-clause:40	keep	rewrites
+cx:ni-clause:40	昨日は休みだったに決まってる。	어제는 휴일이었을 게 뻔하다.	fix	rewrites
+cx:ni-clause:41	証拠があるに きまっています！	증거가 있을 게 뻔합니다!	fix	rewrites
+cx:ni-clause:41	もう席は きまっています。	!rule:cx:ni-clause:41	keep	rewrites
+cx:ni-clause:42	犯人だったに決まっている。	범인이었을 게 뻔하다.	fix	rewrites
+cx:ni-clause:42	静かだったに決まっています。	조용했을 게 뻔합니다.	fix	rewrites
+cx:ni-clause:42	大切であるに決まっている。	중요할 게 뻔하다.	fix	rewrites
+cx:ni-clause:42	勝つに決まっていた。	!rule:cx:ni-clause:42	keep	rewrites
+cx:ni-clause:50	何か理由があるに ちがいない。	뭔가 이유가 있을 것임에 틀림없다.	fix	rewrites
+cx:ni-clause:50	犯人は彼にちがいない。	!rule:cx:ni-clause:50	keep	rewrites
+cx:ni-clause:50	初めてだったに 違いない。	처음이었을 것임에 틀림없다.	fix	rewrites
+cx:ni-clause:51	もう寝てるにちがいない。	벌써 자고 있는 것이 틀림없다.	fix	rewrites
+cx:ni-clause:51	犯人は彼に違いない。	!rule:cx:ni-clause:51	keep	rewrites
+cx:ni-clause:51	敵だったにちがいない。	적이었던 것이 틀림없다.	fix	rewrites
+cx:ni-clause:52	どこかに抜け道があるに相違ない。	어디엔가 샛길이 있을 것임에 틀림없다.	fix	rewrites
+cx:ni-clause:52	彼が犯人であるに相違ありません。	그가 범인일 것임에 틀림없습니다.	fix	rewrites
+cx:ni-clause:52	事実に相違ない。	!rule:cx:ni-clause:52	keep	rewrites
+cx:ni-clause:52	敵だったに相違ありません。	적이었을 것임에 틀림없습니다.	fix	rewrites
+cx:ni-clause:53	中にいるには違いありません。	안에 있을 것임에는 틀림없습니다.	fix	rewrites
+cx:ni-clause:53	中身には違いありません。	!rule:cx:ni-clause:53	keep	rewrites
+cx:ni-clause:54	人間であるには違いない。	인간일 것임에는 틀림없다.	fix	rewrites
+cx:ni-clause:54	人間には違いない。	!rule:cx:ni-clause:54	keep	rewrites
+cx:ni-clause:60	押すなと言うに！	누르지 말라고 하는데!	fix	rewrites
+cx:ni-clause:60	違うと言ったに。	다르다고 했는데.	fix	rewrites
+cx:ni-clause:60	彼が言うに、それは嘘だ。	!rule:cx:ni-clause:60	keep	rewrites
+cx:ni-clause:60	そう言っていたにしても。	!rule:cx:ni-clause:60	keep	rewrites
+cx:ni-clause:82	信じるに足りる人だ。	믿기에 충분한 사람이다.	fix	rewrites
+cx:ni-clause:82	恋をするに十分な時間だ。	사랑을 하기에 충분한 시간이다.	fix	rewrites
+cx:ni-clause:82	自分に足りないものは何だ。	!rule:cx:ni-clause:82	keep	rewrites
+cx:ni-clause:84	新商品を紹介するに当たりまして、一言申し上げます。	신상품을 소개하기에 즈음해서, 한마디 말씀드립니다.	fix	rewrites
+cx:ni-clause:84	紹介に当たりまして、一言申し上げます。	!rule:cx:ni-clause:84	keep	rewrites
+cx:ni-clause:85	泣くに及ばない。	울 필요는 없다.	fix	rewrites
+cx:ni-clause:85	心配に及ばない。	!rule:cx:ni-clause:85	keep	rewrites
+cx:ni-clause:86	遊ぶに適した場所だ。	놀기에 적합한 장소다.	fix	rewrites
+cx:ni-clause:86	子供に適した場所だ。	!rule:cx:ni-clause:86	keep	rewrites
+cx:ni-clause:86	満足するにはほど遠い。	만족하기에는 거리가 멀다.	fix	rewrites
+cx:ni-clause:87	辞任を決意するに至った。	사임을 결의하기에 이르렀다.	fix	rewrites
+cx:ni-clause:87	現在に至った。	!rule:cx:ni-clause:87	keep	rewrites
+cx:ni-clause:90	語るに耐えない話だ。	말하기 힘든 이야기다.	fix	rewrites
+cx:ni-clause:90	寒さに耐えない。	!rule:cx:ni-clause:90	keep	rewrites
+cx:ni-clause:91	あの歌は聞くに堪えません。	그 노래는 듣기 힘듭니다.	fix	rewrites
+cx:ni-clause:91	見るに耐えん姿だ。	보기 힘든 모습이다.	fix	rewrites
+cx:ni-clause:91	寒さに耐えません。	!rule:cx:ni-clause:91	keep	rewrites
+cx:ni-clause:92	捨てるに忍びない。	버리기 힘들다.	fix	rewrites
+cx:ni-clause:92	忍びない話だ。	!rule:cx:ni-clause:92	keep	rewrites
+cx:ni-clause:93	読むに堪える文章だ。	읽을 만한 문장이다.	fix	rewrites
+cx:ni-clause:93	試練に堪える。	!rule:cx:ni-clause:93	keep	rewrites
+cx:ni-clause:100	保険はあるに越したことないし。	보험은 있는 게 제일이고.	fix	rewrites
+cx:ni-clause:100	それに越したことはない。	!rule:cx:ni-clause:100	keep	rewrites
+cx:ni-clause:101	早く寝るにこしたことはない。	빨리 자는 게 제일이다.	fix	rewrites
+cx:ni-clause:101	健康にこしたことはない。	!rule:cx:ni-clause:101	keep	rewrites
+cx:ni-clause:101	強いにこしたことはない	강한 게 제일이다	fix	rewrites
+cx:ni-clause:102	みんなの仲がいいに越したことはありません。	모두의 사이가 좋은 게 제일입니다.	fix	rewrites
+cx:ni-clause:102	健康に越したことはありません。	!rule:cx:ni-clause:102	keep	rewrites
+cx:ni-clause:110	虫歯は抜くに限る。	충치는 뽑는 게 제일이다.	fix	rewrites
+cx:ni-clause:110	酒は楽しく飲むに限ります。	술은 즐겁게 마시는 게 제일입니다.	fix	rewrites
+cx:ni-clause:110	一人に限る。	!rule:cx:ni-clause:110	keep	rewrites
+cx:ni-clause:111	こんな日は寝るにかぎるね。	이런 날은 자는 게 제일이네.	fix	rewrites
+cx:ni-clause:111	一人にかぎる。	!rule:cx:ni-clause:111	keep	rewrites
+cx:ni-clause:120	犯人を捕らえるには至らなかった。	범인을 잡는 데에는 이르지 않았다.	fix	rewrites
+cx:ni-clause:120	優勝には至らなかった。	!rule:cx:ni-clause:120	keep	rewrites
+cx:ni-clause:130	わざわざ来るには及ばない。	일부러 올 필요는 없다.	fix	rewrites
+cx:ni-clause:130	彼には及ばない。	!rule:cx:ni-clause:130	keep	rewrites
+cx:ni-clause:131	電話するには及びません。	전화할 필요는 없습니다.	fix	rewrites
+cx:ni-clause:131	彼には及びません。	!rule:cx:ni-clause:131	keep	rewrites
+cx:ni-clause:131	礼を言うにはおよびません。	감사 인사를 할 필요는 없습니다.	fix	rewrites
+cx:ni-clause:132	わざわざ行くにはおよばない。	일부러 갈 필요는 없다.	fix	rewrites
+cx:ni-clause:132	彼の力にはおよばない。	!rule:cx:ni-clause:132	keep	rewrites
+cx:ni-clause:140	否定をしたに等しい。	부정을 한 것이나 다름없다.	fix	rewrites
+cx:ni-clause:140	家族に等しい。	!rule:cx:ni-clause:140	keep	rewrites
+cx:ni-clause:150	どこかにいるにしても遠い。	어디엔가 있다고 해도 멀다.	fix	rewrites
+cx:ni-clause:150	家にしても古い。	!rule:cx:ni-clause:150	keep	rewrites
+cx:ni-clause:151	離婚になったにしても会える。	이혼이 되었다고 해도 만날 수 있다.	fix	rewrites
+cx:ni-clause:151	撮るにしたって早すぎる。	찍는다고 해도 너무 빠르다.	fix	rewrites
+cx:ni-clause:151	集めるものにしても選ぶ。	!rule:cx:ni-clause:151	keep	rewrites
+cx:ni-clause:151	夏だったにしたって寒い。	여름이었다고 해도 춥다.	fix	rewrites
+cx:ni-clause:151	食べるにしたって、場所がない。	먹는다고 해도, 장소가 없다.	fix	rewrites
+cx:ni-clause:151	高かったにしたって、買うべきだ。	비쌌다고 해도, 사야 한다.	fix	rewrites
+cx:ni-clause:151	彼にしたって、困るだろう。	!rule:cx:ni-clause:151	keep	rewrites
+cx:ni-clause:151	知っていたにしても。	알고 있었다고 해도.	fix	rewrites
+cx:ni-clause:151	分かっていたにしたって。	알고 있었다고 해도.	fix	rewrites
+cx:ni-clause:160	自覚はなかったにせよ、罪は罪だ。	자각은 없었더라도, 죄는 죄다.	fix	rewrites
+cx:ni-clause:160	父にせよ母にせよ来ない。	!rule:cx:ni-clause:160	keep	rewrites
+cx:ni-clause:160	正しくなかったにせよそうやって続けた。	올바르지 않았더라도 그렇게 계속했다.	fix	rewrites
+cx:ni-clause:160	子供だったにせよ許せない。	아이였더라도 용서할 수 없다.	fix	rewrites
+cx:ni-clause:165	長いにしろ短いにしろ、読むしかない。	길든 짧든, 읽을 수밖에 없다.	fix	rewrites
+cx:ni-clause:165	雨だったにしろ雪だったにしろ、行った。	비였든 눈이었든, 갔다.	fix	rewrites
+cx:ni-clause:165	盗みをとがめたにしろ、言い過ぎだ。	!rule:cx:ni-clause:165	keep	rewrites
+cx:ni-clause:165	静かにしろ、早くしろ。	!rule:cx:ni-clause:165	keep	rewrites
+cx:ni-clause:170	盗みをとがめたにしろ、言い過ぎだ。	도둑질을 나무랐더라도, 심한 말이다.	fix	rewrites
+cx:ni-clause:170	静かにしろ。	!rule:cx:ni-clause:170	keep	rewrites
+cx:ni-clause:170	公的でないにしろ急すぎる。	공적이 아니더라도 너무 갑작스럽다.	fix	rewrites
+cx:ni-clause:180	一人の少女が背負うにしては重い過去だ。	한 사람의 소녀가 짊어지는 것치고는 무거운 과거다.	fix	rewrites
+cx:ni-clause:180	ここで死んだにしては血の量が少ない。	여기서 죽은 것치고는 피의 양이 적다.	fix	rewrites
+cx:ni-clause:180	子供にしては背が高い。	!rule:cx:ni-clause:180	keep	rewrites
+cx:ni-clause:180	子供だったにしては上手い。	아이였던 것치고는 능숙하다.	fix	rewrites
+cx:ni-clause:181	逃げ回ったにしちゃ元気だ。	도망 다닌 것치고는 건강하다.	fix	rewrites
+cx:ni-clause:181	古着にしちゃ綺麗だ。	!rule:cx:ni-clause:181	keep	rewrites
+cx:ni-clause:188	家がある ないに関わらず申し込める。	집이 있든 없든 관계없이 신청할 수 있다.	fix	rewrites
+cx:ni-clause:188	障害がある ないにかかわらず通う。	장애가 있든 없든 관계없이 다닌다.	fix	rewrites
+cx:ni-clause:188	長い短いに関わらず買う。	!rule:cx:ni-clause:188	keep	rewrites
+cx:ni-clause:189	行く行かないにかかわらず、払う。	가든 가지 않든 관계없이, 지불한다.	fix	rewrites
+cx:ni-clause:189	食べる食べないに関わらず、払う。	먹든 먹지 않든 관계없이, 지불한다.	fix	rewrites
+cx:ni-clause:189	距離が長い短いに関わらず、料金は同じだ。	!rule:cx:ni-clause:189	keep	rewrites
+cx:ni-clause:190	距離が長い短いに関わらず、料金は同じだ。	거리가 길든 짧든 관계없이, 요금은 같다.	fix	rewrites
+cx:ni-clause:190	利用しているしないにかかわらず払う。	이용하고 있든 않든 관계없이 지불한다.	fix	rewrites
+cx:ni-clause:190	天気に関わらず行く。	!rule:cx:ni-clause:190	keep	rewrites
+cx:ni-clause:195	大きくなっていくにはね欠かせない。	커져 가려면 빠뜨릴 수 없다.	fix	rewrites
+cx:ni-clause:195	その時期にはね。	!rule:cx:ni-clause:195	keep	rewrites
+cx:ni-clause:200	勝つには勝つんですけど。	이기기는 이기는데요.	fix	rewrites
+cx:ni-clause:200	嬉しいには嬉しいんだけど、怖い。	기쁘기는 기쁜데, 무섭다.	fix	rewrites
+cx:ni-clause:200	勝つには体力が要る。	!rule:cx:ni-clause:200	keep	rewrites
+cx:ni-clause:205	職人もいるにはいる。	장인도 있기는 있다.	fix	rewrites
+cx:ni-clause:205	輪の中にはいる。	!rule:cx:ni-clause:205	keep	rewrites
+cx:ni-clause:206	この釘は抜くに抜けない。	이 못은 뽑으려 해도 빠지지 않는다.	fix	rewrites
+cx:ni-clause:206	捨てるに捨てられない。	버리려 해도 버릴 수 없다.	fix	rewrites
+cx:ni-clause:206	見るに耐えない。	!rule:cx:ni-clause:206	keep	rewrites
+cx:ni-clause:210	早いにしてみました。	빠른 것으로 해 보았습니다.	fix	rewrites
+cx:ni-clause:210	春にしてみました。	!rule:cx:ni-clause:210	keep	rewrites
+cx:ni-clause:210	きょうみたいにします。	!rule:cx:ni-clause:210	keep	rewrites
+cx:ni-clause:230	食うに困らない暮らし。	has:먹는 데 곤란하지	fix	rewrites
+cx:ni-clause:230	金に困らない暮らし。	!rule:cx:ni-clause:230	keep	rewrites
+cx:ni-clause:235	旅をするに必要な物。	여행을 하는 데 필요한 것.	fix	rewrites
+cx:ni-clause:235	旅に必要な物。	!rule:cx:ni-clause:235	keep	rewrites
+cx:ni-clause:235	この案で進めるにご異議ございませんか。	이 안으로 진행하는 데 이의 없습니까.	fix	rewrites
+cx:ni-clause:236	通うに役立つ。	다니는 데 도움이 된다.	fix	rewrites
+cx:ni-clause:236	仕事に役立つ。	!rule:cx:ni-clause:236	keep	rewrites
+cx:ni-clause:240	噂を聞いたにすぎません。	소문을 들은 것에 지나지 않습니다.	fix	rewrites
+cx:ni-clause:240	夢にすぎません。	!rule:cx:ni-clause:240	keep	rewrites
+cx:ni-clause:240	情報が漏れるについて話す。	정보가 새는 것에 대해 이야기한다.	fix	rewrites
+cx:ni-clause:240	夢だったにすぎない。	꿈이었던 것에 지나지 않는다.	fix	rewrites
+cx:ni-clause:240	人間であるに変わりはない。	인간인 것에 변함은 없다.	fix	rewrites
+cx:ni-clause:241	敵であるにかわりはない。	적인 것에 변함은 없다.	fix	rewrites
+cx:ni-clause:241	体調にかわりはない。	!rule:cx:ni-clause:241	keep	rewrites
+cx:ni-clause:250	歩くに比べて速い。	걷는 것에 비해 빠르다.	fix	rewrites
+cx:ni-clause:250	青カビを包むに関しては得意だ。	푸른곰팡이를 감싸는 것에 관해서는 자신 있다.	fix	rewrites
+cx:ni-clause:250	去年に比べて速い。	!rule:cx:ni-clause:250	keep	rewrites
+cx:ni-clause:250	祭りが始まるに向けて準備する。	축제가 시작되는 것을 향해 준비한다.	fix	rewrites
+cx:ni-clause:250	私を無視したにほかならない。	나를 무시한 것과 다름없다.	fix	rewrites
+cx:ni-clause:250	彼の努力にほかならない。	!rule:cx:ni-clause:250	keep	rewrites
+cx:ni-clause:300	これを見るに、別人だ。	!rule:cx:ni-clause:300	keep	rewrites
+cx:ni-clause:300	ただ話を聞くに今回の件は怪しい。	다만 이야기를 듣기에 이번 건은 수상하다.	fix	rewrites
+cx:ni-clause:300	見るに無残な姿だった。	보기에 끔찍한 모습이었다.	fix	rewrites
+cx:ni-clause:300	歩くには遠い。	!rule:cx:ni-clause:300	keep	rewrites
+cx:ni-clause:304	いすのしたに ねこが いる。	의자의 아래에 고양이가 있다.	fix	rewrites
+cx:ni-clause:304	ベッドのしたには何もない。	침대의 아래에는 아무것도 없다.	fix	rewrites
+cx:ni-clause:304	木の下に座る。	!rule:cx:ni-clause:304	keep	rewrites
+cx:ni-clause:305	したに かぎが ある。	아래에 열쇠가 있다.	fix	rewrites
+cx:ni-clause:305	挨拶をしたに過ぎない。	인사를 한 것에 지나지 않는다.	keep	rewrites
+cx:ni-clause:305	昨日勉強したに違いない。	!rule:cx:ni-clause:305	keep	rewrites
+cx:ni-clause:305	彼が結婚したに驚いた。	그가 결혼한 것에 놀랐다.	keep	rewrites
+cx:ni-clause:305	掃除をしたに賛成する。	청소를 한 것에 찬성한다.	keep	rewrites
+cx:ni-clause:310	行かないに賛成だ。	가지 않는 것에 찬성이다.	fix	rewrites
+cx:ni-clause:310	君が怒っているに驚いた。	네가 화나 있는 것에 놀랐다.	fix	rewrites
+cx:ni-clause:310	反対に賛成だ。	!rule:cx:ni-clause:310	keep	rewrites
+cx:ni-clause:310	きょうみたいに はれたひ。	!rule:cx:ni-clause:310	keep	rewrites
+cx:ni-merged:5	委任しろと言っているにほかならない。	위임하라고 하고 있는 것과 다름없다.	fix	rewrites
+cx:ni-merged:5	委任しろと言っている。	!rule:cx:ni-merged:5	keep	rewrites
+cx:ni-merged:10	嘘だと言っているに過ぎない。	거짓말이라고 말하는 것에 지나지 않는다.	fix	rewrites
+cx:ni-merged:10	嫌だと言っているに違いない。	싫다고 말할 것임에 틀림없다.	fix	rewrites
+cx:ni-merged:10	ここにいるに違いない。	!rule:cx:ni-merged:10	keep	rewrites
+cx:ni-merged:20	早くしろと言っているに等しい。	빨리 하라는 것이나 다름없다.	fix	rewrites
+cx:ni-merged:20	早くしろと言っている。	!rule:cx:ni-merged:20	keep	rewrites
+cx:ni-merged:21	死ねと言っていたに等しい。	죽으라고 한 것이나 다름없다.	fix	rewrites
+cx:ni-merged:21	死ねと言ったに等しい。	!rule:cx:ni-merged:21	keep	rewrites
+cx:ni-merged:21	嫌だと言っていたにしても来た。	싫다고 말했다고 해도 왔다.	fix	rewrites
+cx:ni-merged:22	食べてたにしては少ない。	먹던 것치고는 적다.	fix	rewrites
+cx:ni-merged:22	食べていたにしては、少ない。	!rule:cx:ni-merged:22	keep	rewrites
+cx:ni-clause-end:10	肉は焼いて食べるに限るよ。	고기는 구워 먹는 게 제일이야.	fix	rewrites
+cx:ni-clause-end:10	弟が一番だよ。	!rule:cx:ni-clause-end:10	keep	rewrites
+cx:ni-clause-end:11	仲がいいに越したことはありませんよ。	사이가 좋은 게 제일이에요.	fix	rewrites
+cx:ni-clause-end:11	弟が一番ですよ。	!rule:cx:ni-clause-end:11	keep	rewrites
+cx:ni-clause-end:12	寝るにかぎるね。	자는 게 제일이네.	fix	rewrites
+cx:ni-clause-end:12	弟が一番だね。	!rule:cx:ni-clause-end:12	keep	rewrites
+cx:ni-clause-end:15	便利なものがあるに越したことないなって思った。	편리한 것이 있는 게 제일이라고 생각했다.	fix	rewrites
+cx:ni-clause-end:15	弟が一番だって。	!rule:cx:ni-clause-end:15	keep	rewrites
+cx:ni-clause-end:20	俺が勝つに決まってるけど。	내가 이길 게 뻔하지만.	fix	rewrites
+cx:ni-clause-end:20	もう決まってるけど。	!rule:cx:ni-clause-end:20	keep	rewrites
+cx:kimatteru:15	犯人だったに決まってるだろ。	범인이었을 게 뻔하지.	fix	rewrites
+cx:kimatteru:15	犯人だったに決まってます。	범인이었을 게 뻔합니다.	fix	rewrites
+cx:kimatteru:15	犯人に決まってるだろ。	!rule:cx:kimatteru:15	keep	rewrites
+cx:ni-clause-end:30	見るに耐えん！	보기 힘들어!	fix	rewrites
+cx:ni-clause-end:30	その試練に耐えねばならん。	!rule:cx:ni-clause-end:30	keep	rewrites
+cx:ni-clause-end:30	時間もなくはない。	!rule:cx:ni-clause-end:30	keep	rewrites
+cx:ni-ime:10	濃いめに作る。	진하게 만든다.	fix	rewrites
+cx:ni-ime:10	ひどいめにあった。	!rule:cx:ni-ime:10	keep	rewrites
+cx:ni-ime:10	ひどいめに あわせた。	!rule:cx:ni-ime:10	keep	rewrites
+cx:ni-ime:15	濃いめにも作れる。	진하게도 만들 수 있다.	fix	rewrites
+cx:ni-ime:15	こわいめにもあった。	!rule:cx:ni-ime:15	keep	rewrites
+cx:ni-ime:16	濃いめには作らない。	진하게는 만들지 않는다.	fix	rewrites
+cx:ni-ime:16	あぶないめにはあわない。	!rule:cx:ni-ime:16	keep	rewrites
+cx:ni-ime:20	濃いめにした。	진하게 했다.	fix	rewrites
+cx:ni-ime:20	濃いめに作る。	!rule:cx:ni-ime:20	keep	rewrites
+cx:ni-ime:30	もっと濃いめにとってください。	좀 더 진하게 잡아 주세요.	fix	rewrites
+cx:ni-ime:30	彼にとっては大事だ。	!rule:cx:ni-ime:30	keep	rewrites
+cx:ni-dearu:10	大切であるに変わりはない。	중요한 것에 변함은 없다.	fix	rewrites
+cx:ni-dearu:10	手続きは簡単であるにすぎない。	수속은 간단한 것에 지나지 않는다.	fix	rewrites
+cx:ni-dearu:10	人間であるに変わりはない。	!rule:cx:ni-dearu:10	keep	rewrites
+dict:jisjk:136967	自分に足りないものは何だ。	자신에게 부족한 것은 뭐냐.	fix	lookup
+dict:jisjk:136967	過半数に足りません。	과반수에 충분하지 않습니다.	fix	lookup
+dict:jisjk:136967	人手が足りない。	일손이 부족하다.	keep	lookup
+dict:jisjk:140826	器に足る資質だ。	그릇에 충분한 자질이다.	keep	lookup
+dict:jisjk:140826	鞄一つで足るほどの私物だ。	가방 하나로 충분할 정도의 개인 물건이다.	fix	lookup
+dict:jisjk:140826	足るを知る。	족함을 안다.	fix	lookup
+dict:jisjk:341324	業界にはね残ってますから。	업계에는 남아 있으니까요.	fix	lookup
+dict:gram:ni-wa-ne:1	私にはね夢がある。	나에게는 꿈이 있다.	keep	lookup
+dict:gram:ni-wa-ne:1	猫にはね、秘密がある。	고양이에게는, 비밀이 있다.	keep	lookup
+dict:gram:ni-wa-ne:2	時にはね泣きたい時もある。	때로는 울고 싶을 때도 있다.	fix	local
+L3581	うちの犬にはまだ早い。	우리 개에게는 아직 이르다.	fix	local
+L3675	助手を名乗るにはまだ早い。	조수를 자칭하기에는 아직 이르다.	fix	local
+L3675	一周するにはまだ少し遠い。	일주하기에는 아직 조금 멀다.	fix	local
+L3675	集めたものには自信がある。	모은 것에는 자신이 있다.	keep	local
+L3675	作るものには自信がある。	만드는 것에는 자신이 있다.	fix	local
+L3675	行けるところには行く。	갈 수 있는 곳에는 간다.	fix	local
+L3675	勝つには体力が要る。	이기려면 체력이 필요하다.	keep	local
+cx:function-words:10	監督が言うにはね、最高の試合だ。	has:말하기로는,	fix	rewrites
+L1003	この通りには昔から店が多い。	이 대로에는 옛날부터 가게가 많다.	fix	local
+L1003	こちらの思い通りにはいかない。	이쪽의 뜻대로는 되지 않는다.	keep	local
+L1003	言った通りにはできない。	말한 대로는 할 수 없다.	keep	local
+L21012	バカみたいに高い。	바보같이 높다.	fix	local
+L68	馬鹿みたいに騒ぐ。	바보처럼 떠든다.	fix	local
+L68	馬鹿みたいな話だ。	바보 같은 이야기다.	fix	local
+pattern:書くに決まってるじゃないか	来るに決まってるじゃないか。	올 게 뻔하잖아.	fix	lookup
+pattern:書くに決まってるじゃないですか	彼が知ってるに決まってるじゃないですか。	그가 알고 있을 게 뻔하잖아요.	fix	lookup
+pattern:書くに決まってるじゃありませんか	日本にいたいに決まってるじゃありませんか。	일본에 있고 싶을 게 뻔하지 않습니까.	fix	lookup
+dict:gram:ni-wa-ne:1	知らない方にはね、話します。	모르는 분에게는, 이야기합니다.	keep	lookup

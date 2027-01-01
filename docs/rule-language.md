@@ -427,6 +427,7 @@ cx:return-to:10		&&4 F-1== "exists" S+0== "に" L+0== "하러" S+1== "L戻"	sele
   말줄임, 닫는 따옴표, 쉼표, ー, っ 같은 것뿐임),
   `sentence-end`(`utterance-end`이거나 뒤에 ！？!?가 옴), `answers-act`(줄에서 단어 바로 앞이 그 동사를 지금 하느냐고 の로 묻는 문장임: 飲んでるの？飲むよ; 부정, 과거, 권유의 물음은 아님), `after-how-question`(줄에서 단어 바로 앞이 화제가 어떠냐고 `question.how-is-it`으로 묻는 문장임: 英語はどうなの？しゃべるよ), `speech-goes-on`(말줄임과 공백을 건너 같은 문장에, 또는 대사 안의 ！？ 뒤 다음 문장에 닫는 부호가 아닌 글이 더 옴: ……そうだ、ほら, 「……そうだ！　ねえ」), `predicate-follows`(문장에서 뒤에 동사가 옴, て형의 보조 동사는 아님),
   `plain-voice`(수동, 가능, 사역 없이 분석된 동사), `described-noun`(같은 토큰에서 뒤에 이 말이 꾸미는 명사가 옴),
+  `said-over`(단어 바로 앞의 서술어를 단어 바로 뒤에서 되풀이함: 勝つには勝つ의 には, 抜くに抜けない의 に),
   `holding-verb`(사전형 한국어가 `ko-verb.holding`의 말이거나 공백 뒤 그 말로 끝남: 이를 악물다),
   `motion-compound`(이 단어와 다음 단어의 사전형 한국어가 `ko-verb.compound-motion`의 짝: 흐르다 + 가다 흘러가다),
   `potential`(가능형으로 활용한 동사), `echoed-by-verb`(겹친 의태어의 반이 같은 절 뒤 동사의 한국어로 시작함: 삐걱삐걱 … 삐걱거리다), `question-after`(뒤에 물음표가 옴, ! … 사이는 건너뜀), `ko-state`(고른 한국어가 형용사나 있다, 없다의 표지로 끝남), `ko-adjective`(고른 한국어가 형용사임: 있다, 없다와 동사는 아님),

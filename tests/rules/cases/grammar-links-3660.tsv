@@ -29,6 +29,7 @@ cx:web-fixes-i:128	「例えばさ、工事中になんかあったとか。事�
 cx:web-fixes-i:150	機械関係は駄目……ここから推測するに、パーツが少なければＯＫなのだろう。	has:추측하건대,	fix	rewrites
 cx:web-fixes-i:150	断面を見るに、細かく刻んだ肉を使った料理のようだ。	has:단면을 보건대,	fix	rewrites
 cx:web-fixes-i:150	推測するには材料が足りない。	!rule:cx:web-fixes-i:150	keep	rewrites
+cx:web-fixes-i:150	食べるにしたって、場所がない。	!rule:cx:web-fixes-i:150	keep	rewrites
 cx:web-fixes-i:158	「うん、私の質問に答えないで質問で返してきたから」	has:내 질문에	fix	rewrites
 cx:web-fixes-i:158	私の書いた本だ。	!rule:cx:web-fixes-i:158	keep	rewrites
 cx:web-fixes-i:158	私の手に入れた宝	!rule:cx:web-fixes-i:158	keep	rewrites
