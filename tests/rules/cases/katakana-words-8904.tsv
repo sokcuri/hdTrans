@@ -255,6 +255,9 @@ lex:kata-word	このハゲ！	이 대머리!	keep	lookup
 lex:kata-word	肌のキメ	피부의 살결	keep	lookup
 lex:kata-word	コケが生える	이끼가 난다	keep	lookup
 lex:kata-word	カキフライ	굴튀김	keep	lookup
+lex:kata-word	種なしカキ	씨없는 감	fix	lookup
+lex:kata-word	干しカキを作る	곶감을 만든다	fix	lookup
+lex:kata-word	カキ狩りを楽しむ	감 따기를 즐긴다	fix	lookup
 lex:kata-word	草をカマで刈る	풀을 낫으로 벤다	keep	lookup
 lex:kata-word	サッパリ分からん	전혀 모르겠어	keep	lookup
 lex:kata-word	赤ミソ	붉은 된장	fix	lookup
@@ -307,6 +310,20 @@ sense:カキ	カキの収穫が始まる	감의 수확이 시작된다	fix	sense
 sense:カキ	カキの皮をむく	감의 껍질을 벗긴다	fix	senses
 sense:カキ	カキやホタテなどの貝	굴이나 가리비 등의 조개	keep	senses
 sense:カキ	カキの養殖	굴의 양식	keep	senses
+sense:カキ	収穫量 日本１位のカキ！	수확량 일본 1위의 감!	fix	senses
+sense:カキ	庭のカキが色づいた	뜰의 감이 물들었다	fix	senses
+sense:カキ	渋みのあるカキ	떫은 맛이 있는 감	fix	senses
+sense:カキ	カキのヘタを取る	감의 꼭지를 취한다	fix	senses
+sense:カキ	種なしのカキ	씨없는 감	fix	senses
+sense:カキ	秋の味覚、カキ	가을 미각, 감	fix	senses
+sense:カキ	広島の山でクマがカキを食べていた	히로시마의 산에서 곰이 감을 먹고 있었다	fix	senses
+sense:カキ	冬の味覚、カキ	겨울의 미각, 굴	keep	senses
+sense:カキ	広島でカキの収穫量が減った	히로시마에서 굴의 수확량이 줄어들었다	keep	senses
+sense:カキ	海でカキを収穫する	바다에서 굴을 수확한다	keep	senses
+sense:カキ	カキいかだの収穫	굴 뗏목의 수확	keep	senses
+sense:カキ	収穫前のカキが大量に死んだ	수확 전의 굴이 대량으로 죽었다	keep	senses
+sense:カキ	カキの甘みを生かしたカレー	굴의 단맛을 살린 카레	keep	senses
+sense:カキ	庭でカキを焼いて食べる	뜰에서 굴을 구워 먹는다	keep	senses
 lex:kata-word	コケッ コッコ！	꼬끼오!	fix	lookup
 lex:kata-word	クソッたれ！	빌어먹을!	keep	lookup
 lex:kata-word	いろんな人生を歩む	여러 가지 인생을 걷는다	fix	lookup
