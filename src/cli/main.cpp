@@ -212,13 +212,25 @@ std::string Decided(const hdTrans::word::Selection& s, bool ending) {
 }
 
 // The split of each Japanese token (docs: --why): token, who decided (search or lattice), the
-// split taken with its cost and the cost terms of each word, and the best other split.
-void WhySplits(void* context, int chunk, const hdTrans::tokenizer::Tokens&, const hdTrans::word::Analysis& analysis) {
+// split taken with its cost and the cost terms of each word, and the best other split. Then the
+// stretches the words leave with a defect.
+void WhyAnalysis(void* context, int chunk, const hdTrans::tokenizer::Tokens&, const hdTrans::word::Analysis& analysis) {
     const auto& why = *static_cast<WhyContext*>(context);
-    for (const std::string& note : analysis.splits) {
-        std::fprintf(stderr, "WHY-SPLIT\t%zu\t%d\t", why.line, chunk);
-        std::fwrite(note.data(), 1, note.size(), stderr);
-        std::fputc('\n', stderr);
+    const auto print = [&](const char* name, const std::vector<std::string>& notes) {
+        for (const std::string& note : notes) {
+            std::fprintf(stderr, "%s\t%zu\t%d\t", name, why.line, chunk);
+            std::fwrite(note.data(), 1, note.size(), stderr);
+            std::fputc('\n', stderr);
+        }
+    };
+    print("WHY-SPLIT", analysis.splits);
+    print("WHY-DEFECT", analysis.defects);
+}
+
+// The kana no word reads that a sentence leaves out.
+void WhyDropped(void* context, int chunk, int sentence, const std::vector<std::string>& runs) {
+    for (const std::string& run : runs) {
+        std::fprintf(stderr, "WHY-DROP\t%zu\t%d\t%d\t%s\n", static_cast<const WhyContext*>(context)->line, chunk, sentence, run.c_str());
     }
 }
 
@@ -863,7 +875,8 @@ int RunMain(int argc, char** argv) {
         observer.line = WhyLine;
         observer.resolved = WhyResolved;
         observer.filterLog = WhyFilterLog;
-        observer.analysis = WhySplits;
+        observer.analysis = WhyAnalysis;
+        observer.dropped = WhyDropped;
         options.splitWhy = true;
     }
     hdTrans::internal::TraceCollector trace;

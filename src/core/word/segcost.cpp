@@ -1663,7 +1663,8 @@ bool Worker::SegTokenLattice(int token, std::string_view surface, const Item* ma
     int at = 0;
     std::string terms;
     for (const Item* it = mark != nullptr ? mark->next : chain.head; it != nullptr; it = it->next) {
-        if (it->tokenIndex != token || it->length <= 0 || it->text.size() != surface.size()) continue;
+        // A copy of a word said again is read from a text that ends after it (CopyEnd).
+        if (it->tokenIndex != token || it->length <= 0 || it->text.data() != surface.data()) continue;
         if (it->start < at || it->start + it->length > size) continue;
         if (it->start > at) {
             terms.clear();

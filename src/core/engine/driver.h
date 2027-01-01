@@ -52,6 +52,8 @@ struct StageObserver {
     void (*resolved)(void* context, int chunk, int sentence, const word::Chain& chain) = nullptr;
     // The output pieces of a sentence after the compose stage (K).
     void (*composed)(void* context, int chunk, int sentence, const output::Pieces& pieces) = nullptr;
+    // The kana no row reads that the compose stage leaves out of a sentence (Composer::Dropped).
+    void (*dropped)(void* context, int chunk, int sentence, const std::vector<std::string>& runs) = nullptr;
     // The cleaned-up pieces of a line (C), then the restore steps of the line (R1-R3, OUT).
     void (*cleaned)(void* context, const output::Pieces& pieces) = nullptr;
     void (*restored)(void* context, const pipeline::RestoreSteps& steps) = nullptr;

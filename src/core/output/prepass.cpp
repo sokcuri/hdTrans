@@ -1424,6 +1424,39 @@ std::string Composer::WriteCount(int i, std::string text) const {
     return text;
 }
 
+std::vector<std::string> Composer::Dropped() const {
+    // Per token, for each byte of it: u left out and read by no row, r left out though a row reads it, else a space.
+    std::map<int, std::string> marks;
+    const auto mark = [&](const Written& w, int end, char c) {
+        std::string& m = marks[w.token];
+        m.resize(source_[static_cast<size_t>(w.token)].size(), ' ');
+        std::fill(m.begin() + w.start, m.begin() + end, c);
+    };
+    for (const Written& w : written_) {
+        const std::string_view own = std::string_view(source_[static_cast<size_t>(w.token)]).substr(static_cast<size_t>(w.start), static_cast<size_t>(w.end - w.start));
+        if (w.empty && KanaPrefix(own) == own.size()) mark(w, w.end, w.unknown ? 'u' : 'r');
+    }
+    for (const Written& w : written_) {
+        if (w.kept > 0) mark(w, w.kept, ' ');
+    }
+    std::vector<std::string> out;
+    for (const auto& [token, m] : marks) {
+        const std::string_view text = source_[static_cast<size_t>(token)];
+        for (size_t a = m.find_first_not_of(' '), b; a != std::string::npos; a = m.find_first_not_of(' ', b)) {
+            b = std::min(m.find(' ', a), m.size());
+            if (std::string_view(m).substr(a, b - a).find('u') == std::string_view::npos) continue;
+            const std::string_view before = text.substr(0, a), after = text.substr(b);
+            std::string run = std::to_string(token) + ':' + std::to_string(a);
+            for (const std::string_view part : {text.substr(a, b - a), before.substr(DropLastRune(before).size()), after.substr(0, text::DecodeRune(after).size)}) {
+                run += '\t';
+                run += part;
+            }
+            out.push_back(std::move(run));
+        }
+    }
+    return out;
+}
+
 std::string Composer::KeepDropped(int i, std::string translated, std::string_view remainder) {
     const ResolvedItem& item = (*items_)[i];
     const int token = item.tokenIndex, start = item.offset;
@@ -1442,7 +1475,8 @@ std::string Composer::KeepDropped(int i, std::string translated, std::string_vie
         while (k < written_.size() && !at(k)) k++;
         return k;
     };
-    size_t place = find(start, 0);
+    const size_t own = find(start, 0);
+    size_t place = own;
     if (place == written_.size()) written_.emplace_back();
     written_[place] = {token, start, end, blank, empty, unknown};
     if (!empty || KanaPrefix(src.substr(start, end - start)) != static_cast<size_t>(end - start)) return translated;
@@ -1551,6 +1585,7 @@ std::string Composer::KeepDropped(int i, std::string translated, std::string_vie
         (kanjiBefore && HasRune(U"(（《「", before) && HasRune(U")）》」", after))) {
         return translated;
     }
+    written_[own].kept = pos;
     std::string marked;
     for (size_t k = 0; k < run.size();) {
         const auto r = text::DecodeRune(run.substr(k));

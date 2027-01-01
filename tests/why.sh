@@ -46,4 +46,13 @@ printf 'ロングワード' > "$tmp/long"
 grep '^WHY-SPLIT' "$tmp/long-logs" > "$tmp/long-notes"
 iconv -f UTF-8 -t UTF-8 "$tmp/long-notes" > /dev/null
 grep -F 'ロングワード/N110=x가나다라마바사 (' "$tmp/long-notes" > /dev/null
-printf 'PASS CLI -why filter logs, split notes and unchanged stdout\n'
+# The segment that unread kana leave with a defect (LEX-8921) and the kana left out of the translation (LEX-8922).
+printf 'ん\t\tQ110\t\t\tGN\t0\t4\nだ\t이다\tP200\t\t\tGN\t0\t5\n' >> "$tmp/dicts/base.tsv"
+printf '学生学生ぬよんだ' > "$tmp/unread"
+"$cli" -dicts "$tmp/dicts" -userdict '' -in "$tmp/unread" > "$tmp/unread-plain" 2> "$tmp/unread-plain-logs"
+"$cli" -dicts "$tmp/dicts" -userdict '' -why -in "$tmp/unread" > "$tmp/unread-why" 2> "$tmp/unread-logs"
+cmp "$tmp/unread-plain" "$tmp/unread-why"
+[ ! -s "$tmp/unread-plain-logs" ]
+[ "$(grep '^WHY-DEFECT' "$tmp/unread-logs")" = 'WHY-DEFECT	1	0	0:6	armed	学生/N110 | [ぬ/snd | よ/snd] | ん/Q110* | だ/P200' ]
+[ "$(grep '^WHY-DROP' "$tmp/unread-logs")" = 'WHY-DROP	1	0	0	0:12	ぬよん	生	だ' ]
+printf 'PASS CLI -why filter logs, split, defect and drop notes and unchanged stdout\n'

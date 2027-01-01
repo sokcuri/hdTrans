@@ -17,13 +17,19 @@ namespace {
 
 bool Hira(char32_t r) { return r >= U'ぁ' && r <= U'ゖ'; }
 
+// Whether no row reads it: it has none, or only its sound.
+bool SoundOnly(const Item& it) {
+    const Entry* const e = it.group == nullptr || it.group->entries.empty() ? nullptr : it.group->entries.front();
+    return e == nullptr || (e->field.empty() && Has(e->gattr, "Nm"));
+}
+
 // Whether it is a piece of text that no word reads: no row, or its sound alone, or a word of one hiragana that is no
 // particle (し is する, a verb before に is its stem). A particle of one hiragana that starts a phrase is one too, and
 // so is the auxiliary たい with no word it can follow (たい|ほ); open says that no word stands before it.
 template <class Open>
 bool Defective(const Item& it, Open open) {
-    const Entry* const e = it.group == nullptr || it.group->entries.empty() ? nullptr : it.group->entries.front();
-    if (e == nullptr || (e->field.empty() && Has(e->gattr, "Nm"))) return true;
+    if (SoundOnly(it)) return true;
+    const Entry* const e = it.group->entries.front();
     const std::string_view text = it.text.substr(static_cast<std::size_t>(it.start));
     const text::Rune first = text::DecodeRune(text);
     const auto particle = [](const Item* p) { return p != nullptr && !p->group->entries.empty() && p->group->entries.front()->cls == 'P'; };
@@ -34,6 +40,11 @@ bool Defective(const Item& it, Open open) {
     if (e->cls == 'P') return open();
     if (e->cls == 'M') return first.cp != U'し' && !text.substr(static_cast<std::size_t>(first.size)).starts_with("に");
     return std::string_view("NGEKCIQ").find(e->cls) != std::string_view::npos;
+}
+
+// Defective for a word of the reading of w.
+bool Defective(const Item& it, const Worker& w) {
+    return Defective(it, [&] { return it.start == 0 && !w.JoinsBefore(it.tokenIndex); });
 }
 
 // The keys of the layer kana-fallback that hold a piece the reading out left with a defect.
@@ -51,7 +62,7 @@ std::vector<Worker::KanaLicense> FallbackKeys(const tokenizer::Tokens& tokens, c
             const Item* it = from;
             for (; it != nullptr && it->tokenIndex == from->tokenIndex && it->text.data() == text.data() && it->text.size() == text.size(); it = it->next) {
                 if (it->start > at) bad.emplace_back(at, it->start);
-                if (Defective(*it, [&] { return it->start == 0 && !out.worker->JoinsBefore(it->tokenIndex); })) bad.emplace_back(it->start, it->start + it->length);
+                if (Defective(*it, *out.worker)) bad.emplace_back(it->start, it->start + it->length);
                 at = std::max(at, it->start + it->length);
             }
             const Item* const past = it;
@@ -83,6 +94,117 @@ std::vector<Worker::KanaLicense> FallbackKeys(const tokenizer::Tokens& tokens, c
         }
     }
     return keys;
+}
+
+// A piece of a token as the reading left it: a word, or text that no word covers (item null), which is defective.
+struct Piece {
+    const Item* item;
+    int start;
+    int end;
+    bool defective;
+    bool unread;  // no row reads it and it holds a hiragana
+};
+
+// A stretch of a token between two firm cuts (cuts between two pieces with no defect; the ends of the token are firm) that
+// holds a defective piece.
+struct Segment {
+    std::size_t from;  // its pieces [from, to)
+    std::size_t to;
+    bool armed;  // one of them is unread
+    std::vector<std::pair<std::size_t, std::size_t>> runs;  // the defective pieces in a row that hold an unread one
+};
+
+// The pieces of the token that from is the first word of, in order, and its text. Returns the word after the token.
+const Item* TokenPieces(const Item* from, const Worker& w, std::string_view& text, std::vector<Piece>& pieces) {
+    pieces.clear();
+    text = from->text;
+    const auto add = [&](const Item* it, int start, int end, bool defective) {
+        bool hiragana = false;
+        for (int p = start; p < end && !hiragana && (it == nullptr || SoundOnly(*it));) {
+            const text::Rune r = text::DecodeRune(text.substr(static_cast<std::size_t>(p)));
+            hiragana = Hira(r.cp);
+            p += std::max(1, static_cast<int>(r.size));
+        }
+        pieces.push_back({it, start, end, defective, hiragana});
+    };
+    int at = 0;
+    const Item* it = from;
+    for (; it != nullptr && it->tokenIndex == from->tokenIndex && it->text.data() == text.data(); it = it->next) {
+        // A copy of a word said again is read as if the text ended after it (Worker::CopyEnd).
+        if (it->text.size() > text.size()) text = it->text;
+        if (it->start > at) add(nullptr, at, it->start, true);
+        add(it, it->start, it->start + it->length, Defective(*it, w));
+        at = std::max(at, it->start + it->length);
+    }
+    if (at < static_cast<int>(text.size())) add(nullptr, at, static_cast<int>(text.size()), true);
+    return it;
+}
+
+// Whether piece k is the ん that explains, before a copula that is read (んです): no part of the word before it.
+bool Explains(const std::vector<Piece>& pieces, std::size_t k, std::string_view text) {
+    const std::string_view rest = text.substr(static_cast<std::size_t>(pieces[k].start));
+    return k + 1 < pieces.size() && !pieces[k + 1].defective &&
+           pieces[k].end - pieces[k].start == static_cast<int>(text::DecodeRune(rest).size) &&
+           dict::StartsWithMember(HDTRANS_CLASS("verb.lookalike-tail"), rest) > 0;
+}
+
+// The dirty segments of a token.
+std::vector<Segment> Segments(const std::vector<Piece>& pieces, std::string_view text) {
+    std::vector<Segment> out;
+    for (std::size_t a = 0, b = 0; a < pieces.size(); a = b) {
+        for (b = a + 1; b < pieces.size() && (pieces[b - 1].defective || pieces[b].defective);) b++;
+        if (b == a + 1 && !pieces[a].defective) continue;
+        Segment& s = out.emplace_back(Segment{a, b, false, {}});
+        for (std::size_t k = a, end; k < b; k = std::max(end, k + 1)) {
+            bool unread = false;
+            for (end = k; end < b && pieces[end].defective && !Explains(pieces, end, text); end++) unread = unread || pieces[end].unread;
+            if (unread) s.runs.emplace_back(k, end);
+            s.armed = s.armed || unread || pieces[k].unread;
+        }
+    }
+    return out;
+}
+
+// A note for each dirty segment of a Japanese token of the reading out (spec LEX-8921).
+std::vector<std::string> DefectNotes(const tokenizer::Tokens& tokens, const Analysis& out) {
+    std::vector<std::string> notes;
+    std::vector<Piece> pieces;
+    for (const Sentence& sentence : out.sentences) {
+        for (const Item* from = sentence.chain.head; from != nullptr;) {
+            const int token = from->tokenIndex;
+            std::string_view text;
+            from = TokenPieces(from, *out.worker, text, pieces);
+            if (tokens.TypeAfter(static_cast<std::size_t>(token)) != tokenizer::kTypeJapanese) continue;
+            for (const Segment& s : Segments(pieces, text)) {
+                std::string note = std::to_string(token) + ':' + std::to_string(pieces[s.from].start) + (s.armed ? "\tarmed\t" : "\tweak\t");
+                auto run = s.runs.begin();
+                for (std::size_t k = s.from; k < s.to; k++) {
+                    const Piece& p = pieces[k];
+                    const bool inRun = run != s.runs.end() && k >= run->first;
+                    if (k > s.from) note += " | ";
+                    if (inRun && k == run->first) note += '[';
+                    note += text.substr(static_cast<std::size_t>(p.start), static_cast<std::size_t>(p.end - p.start));
+                    if (p.item == nullptr) {
+                        note += "/gap";
+                    } else if (SoundOnly(*p.item)) {
+                        note += "/snd";
+                    } else {
+                        const Entry& e = *p.item->group->entries.front();
+                        note += '/';
+                        note += e.cls ? e.cls : '?';
+                        note += e.code;
+                    }
+                    if (p.defective && !inRun) note += '*';
+                    if (inRun && k + 1 == run->second) {
+                        note += ']';
+                        ++run;
+                    }
+                }
+                notes.push_back(std::move(note));
+            }
+        }
+    }
+    return notes;
 }
 
 void Read(const tokenizer::Tokens& tokens, const dict::Snapshot& snapshot, const dict::LookupContext& lookup, const Settings& settings,
@@ -127,10 +249,12 @@ void Read(const tokenizer::Tokens& tokens, const dict::Snapshot& snapshot, const
 void Analyze(const tokenizer::Tokens& tokens, const dict::Snapshot& snapshot, const dict::LookupContext& lookup,
              const Settings& settings, Arena& arena, Analysis& out, LookupObserver observer) {
     Read(tokens, snapshot, lookup, settings, arena, out, observer, {});
-    if (!settings.text || out.fault || snapshot.KanaFallback() == nullptr) return;
-    // LEX-8371: a key of the layer kana-fallback is a word only where the reading without it has a defect inside the key.
-    std::vector<Worker::KanaLicense> keys = FallbackKeys(tokens, out, *snapshot.KanaFallback());
-    if (!keys.empty()) Read(tokens, snapshot, lookup, settings, arena, out, observer, std::move(keys));
+    if (settings.text && !out.fault && snapshot.KanaFallback() != nullptr) {
+        // LEX-8371: a key of the layer kana-fallback is a word only where the reading without it has a defect inside the key.
+        std::vector<Worker::KanaLicense> keys = FallbackKeys(tokens, out, *snapshot.KanaFallback());
+        if (!keys.empty()) Read(tokens, snapshot, lookup, settings, arena, out, observer, std::move(keys));
+    }
+    if (settings.splitWhy) out.defects = DefectNotes(tokens, out);
 }
 
 bool LineHolds(std::string_view line, std::span<const std::string_view> cues, std::span<const std::string_view> skip) {

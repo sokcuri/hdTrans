@@ -7,11 +7,10 @@ word stage read one at a time and gave no Korean, so that their text vanishes fr
   tools/drops.py CLI DICTS --sets [--budget FILE [--update]] [-- CLI-OPTIONS...]
   tools/drops.py --self-test
 
-Unplaced kana are counted apart, at the word stage: a run of kana items the word stage made up for
-characters no dictionary word covers and left empty (ネジの鼻がもげるまで 나사의 코까지: が|も|げ|る), but for
+Unwritten kana are counted apart: a run of kana that holds one no dictionary word reads and that the translation
+leaves out (ネジの鼻がもげるまで 나사의 코까지: が|も|げ|る; the WHY-DROP records of -why, spec LEX-8922), but for
 runs that are silent on their own (small kana, ー, a vowel that draws out the kana before it, お or ご before a
-word). A later stage that writes such a run as heard (む、無理 무, 무리) does not place it. Only --sets counts
-them; the CLI runs with --trace for them.
+word). A run written as heard (む、無理 무, 무리) is none. Only --sets counts them.
 Each FILE is a text file with one input per line, a rule case table (.tsv, its input column) or a
 folder, which stands for its .txt and .tsv files other than the --known file.
 Every input is translated as its own line (-each) with -why. A run the word stage left empty that a
@@ -22,8 +21,8 @@ With --sets the inputs are the measured sets of tools/measure.sh whose variables
 HDTRANS_CORPUS, of HDTRANS_REF_SAMPLE/ja.txt, of the documents HDTRANS_TESTDATA/*/*.ja.txt after their
 first line and, when HDTRANS_EXAMPLES is set, of the web examples web/examples.tsv lists (each from
 web/examples/, else from HDTRANS_EXAMPLES). It prints the inputs (lines), the distinct inputs that drop
-text and the distinct inputs with unplaced kana of each set; every line is translated on its own (-each),
-the documents too. With --budget (rows `set inputs drops unplaced`) a set fails when one of its counts
+text and the distinct inputs with unwritten kana of each set; every line is translated on its own (-each),
+the documents too. With --budget (rows `set inputs drops unwritten`) a set fails when one of its counts
 is above its row (a regression); a count below its row passes with a warning that the row can be
 lowered (--update). A set whose input count differs from its row (the data changed: --update with that
 data writes the row again) or that has no row is not compared and gets a warning too. Warnings go to
@@ -41,9 +40,8 @@ import tempfile
 
 # A character the word stage may drop: hiragana, katakana or a kanji.
 WORD_CHAR = re.compile(r"^[ぁ-ゖァ-ヺー一-鿿々]$")
-KANA = re.compile(r"^[ぁ-ゖァ-ヺー]+$")
 # Kana silent on their own (spec MNG-5): small kana, the long-vowel and iteration marks.
-SILENT = set("ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮーゝゞヽヾ")
+SILENT = set("ぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶーゝゞヽヾ")
 VOWELS = ["あかがさざただなはばぱまやらわぁゃゎアカガサザタダナハバパマヤラワァャヮ",
           "いきぎしじちぢにひびぴみりぃイキギシジチヂニヒビピミリィ",
           "うくぐすずつづぬふぶぷむゆるぅゅウクグスズツヅヌフブプムユルゥュ",
@@ -54,7 +52,7 @@ DRAWS = {0: "あア", 1: "いイ", 2: "うウ", 3: "えいエイ", 4: "おうオ
 
 
 def silent(run, before):
-    """Whether every character of an unplaced run is silent after the character before it."""
+    """Whether every character of a run is silent after the character before it."""
     for c in run:
         row = next((v for v, chars in enumerate(VOWELS) if before and before in chars), None)
         if c not in SILENT and not (row is not None and c in DRAWS[row]):
@@ -63,35 +61,16 @@ def silent(run, before):
     return True
 
 
-def unplaced(why_text, trace_text):
-    """{input line number: [runs]} of the unplaced kana of a -why log and the --trace file of the same run."""
-    made = set()
-    for line in trace_text.split("\n"):
-        cells = line.split("\t")
-        if len(cells) >= 16 and cells[0] == "CAND" and cells[8] == "1" and cells[15] == "" and "Nm" in cells[12]:
-            made.add((cells[1], cells[2], cells[3], cells[4] + ":" + cells[5]))
-    items = {}
+def unwritten(why_text):
+    """{input line number: [runs]} of the kana that no row reads and the translation leaves out, from a -why log."""
+    found = {}
     for line in why_text.split("\n"):
         cells = line.split("\t")
-        if len(cells) >= 10 and cells[0] == "WHY":
-            items.setdefault(int(cells[1]), []).append(cells)
-    found = {}
-    for number, row in items.items():
-        def empty(c):
-            return c[7] == "Single" and c[9] == "" and KANA.match(c[5]) and (c[1], c[2], c[3], c[4]) in made
-        i = 0
-        while i < len(row):
-            if not empty(row[i]):
-                i += 1
-                continue
-            j = i
-            while j < len(row) and empty(row[j]):
-                j += 1
-            run = "".join(c[5] for c in row[i:j])
-            before = row[i - 1][5][-1:] if i > 0 else ""
-            if not (run in ("お", "ご") and j < len(row)) and not silent(run, before):
-                found.setdefault(number, []).append(run)
-            i = j
+        if cells[0] != "WHY-DROP":
+            continue
+        run, before, after = cells[5:8]
+        if not (run in ("お", "ご") and after) and not silent(run, before):
+            found.setdefault(int(cells[1]), []).append(run)
     return found
 
 
@@ -199,7 +178,7 @@ def measured_sets(here):
 
 
 def budget_of(path):
-    """{set: (inputs, drops, unplaced)} of a budget file."""
+    """{set: (inputs, drops, unwritten)} of a budget file."""
     rows = {}
     with open(path, encoding="utf-8") as f:
         for line in f.read().split("\n"):
@@ -283,7 +262,7 @@ def check_sets(argv, options):
         print("drops: no set variable (HDTRANS_CORPUS, HDTRANS_REF_SAMPLE, HDTRANS_TESTDATA, HDTRANS_EXAMPLES)")
         return 77
     with ThreadPoolExecutor(len(sets)) as pool:
-        results = list(pool.map(lambda s: dropping(cli, dicts, s[1], options, kana=True), sets))
+        results = list(pool.map(lambda s: dropping(cli, dicts, s[1], options), sets))
     if any(r is None for r in results):
         print(f"drops: {cli} failed", file=sys.stderr)
         return 2
@@ -291,7 +270,7 @@ def check_sets(argv, options):
               for (name, texts), (found, kana) in zip(sets, results)}
     if update:
         for name, (inputs, count, kana) in counts.items():
-            print(f"drops: {name} {inputs} inputs, {count} drop text, {kana} with unplaced kana")
+            print(f"drops: {name} {inputs} inputs, {count} drop text, {kana} leave kana out")
         write_budget(budget_path, counts)
         return 0
     lines, warnings, bad = compare(counts, budget_of(budget_path) if budget_path else None)
@@ -304,12 +283,12 @@ def check_sets(argv, options):
 
 
 def compare(counts, budget):
-    """The report lines of counts ({set: (inputs, drops, unplaced)}) against budget (the same shape, None
+    """The report lines of counts ({set: (inputs, drops, unwritten)}) against budget (the same shape, None
     for no budget), the warnings about sets that are not compared or under their rows and the number of
     counts above the budget."""
     lines, warnings, bad = [], [], 0
     for name, (inputs, count, kana) in counts.items():
-        line = f"drops: {name} {inputs} inputs, {count} drop text, {kana} with unplaced kana"
+        line = f"drops: {name} {inputs} inputs, {count} drop text, {kana} leave kana out"
         row = budget.get(name) if budget is not None else None
         if budget is None:
             pass
@@ -321,7 +300,7 @@ def compare(counts, budget):
             warnings.append(f"{name} has {inputs} inputs but its budget row is for {row[0]}; the data changed, "
                             "--update with this data writes the row again")
         else:
-            for what, got, want in (("drops", count, row[1]), ("unplaced", kana, row[2])):
+            for what, got, want in (("drops", count, row[1]), ("unwritten", kana, row[2])):
                 if got > want:
                     line += f", FAIL: {what} budget {want}, more than the budget"
                     bad += 1
@@ -341,23 +320,22 @@ def write_budget(path, counts):
         with open(path, encoding="utf-8") as f:
             head = [l for l in f.read().split("\n") if l.startswith("#")]
     with open(path, "w", encoding="utf-8") as f:
-        f.write("\n".join(head + ["set\tinputs\tdrops\tunplaced"] +
+        f.write("\n".join(head + ["set\tinputs\tdrops\tunwritten"] +
                           [f"{n}\t{i}\t{d}\t{k}" for n, (i, d, k) in budget.items()]) + "\n")
 
 
-def dropping(cli, dicts, texts, options, kana=False):
-    """({input number: [runs it drops]}, {input number: [unplaced kana runs]} or None without kana) of texts, or
-    None when the CLI fails."""
+def dropping(cli, dicts, texts, options):
+    """({input number: [runs it drops]}, {input number: [unwritten kana runs]}) of texts, or None when the CLI
+    fails."""
     with tempfile.TemporaryDirectory() as tmp:
         env = dict(os.environ, HOME=tmp, HDTRANS_CACHE_DIR="off")
-        trace = os.path.join(tmp, "trace.tsv")
 
         def translate(lines, why):
             source, target = os.path.join(tmp, "in.txt"), os.path.join(tmp, "out.txt")
             with open(source, "w", encoding="utf-8") as f:
                 f.write("\n".join(lines) + "\n")
             done = subprocess.run([cli, "-dicts", dicts, "-each", "-in", source, "-out", target] +
-                                  (["-why"] if why else []) + (["--trace", trace] if why and kana else []) + options,
+                                  (["-why"] if why else []) + options,
                                   stderr=subprocess.PIPE, env=env)
             if done.returncode != 0:
                 return None, None
@@ -365,17 +343,14 @@ def dropping(cli, dicts, texts, options, kana=False):
                 return f.read().split("\n"), done.stderr.decode("utf-8", "replace")
 
         outputs, log = translate(texts, True)
-        found = placed = None
-        if log is not None:
-            found = drops(log)
-            if kana:
-                with open(trace, encoding="utf-8") as f:
-                    placed = unplaced(log, f.read())
-        runs = sorted({r for rs in (found or {}).values() for r in rs})
+        if log is None:
+            return None
+        found = drops(log)
+        runs = sorted({r for rs in found.values() for r in rs})
         alone, _ = translate(runs, False) if runs else ([], "")
-    if found is None or alone is None:
+    if alone is None:
         return None
-    return lost(found, outputs, dict(zip(runs, alone))), placed
+    return lost(found, outputs, dict(zip(runs, alone))), unwritten(log)
 
 
 def usage():
@@ -399,24 +374,10 @@ def self_test():
     ])
     got = drops(log)
     assert got == {1: ["めら"]}, got
-    why = "\n".join([
-        "WHY\t1\t0\t0\t0:0\t鼻\t0\tFirstXxx\t-1\t코\t-1",
-        "WHY\t1\t0\t0\t0:3\tが\t0\tSingle\t-1\t\t-1",
-        "WHY\t1\t0\t0\t0:6\tも\t0\tSingle\t-1\t\t-1",
-        "WHY\t1\t0\t0\t0:9\tまで\t0\tDigit\t-1\t까지\t-1",
-        "WHY\t2\t0\t0\t0:0\tよ\t0\tSingle\t-1\t\t-1",
-        "WHY\t2\t0\t0\t0:3\tお\t0\tSingle\t-1\t\t-1",
-        "WHY\t3\t0\t0\t0:0\tお\t0\tSingle\t-1\t\t-1",
-        "WHY\t3\t0\t0\t0:3\t茶\t0\tSingle\t-1\t차\t-1",
-        "WHY\t4\t0\t0\t0:0\tわ\t0\tSingle\t-1\t\t-1",
-        "WHY\t5\t0\t0\t0:0\tの\t0\tSingle\t-1\t의\t-1",
-        "WHY\t5\t0\t0\t0:3\tう\t0\tSingle\t-1\t\t-1",
-    ])
-    trace = "\n".join("CAND\t" + "\t".join(k) + "\t0\t1\tN\t110\t\tNm\t0\t\t" for k in [
-        ("1", "0", "0", "0", "3", "が"), ("1", "0", "0", "0", "6", "も"), ("2", "0", "0", "0", "0", "よ"),
-        ("2", "0", "0", "0", "3", "お"), ("3", "0", "0", "0", "0", "お"), ("5", "0", "0", "0", "3", "う")]) + "\nCAND\t4\t0\t0\t0\t0\tわ\t0\t1\tP\t200\t\t\t0\t\tGN"
-    got = unplaced(why, trace)
-    assert got == {1: ["がも"], 2: ["よお"]}, got
+    got = unwritten("\n".join([
+        "WHY-DROP\t1\t0\t0\t0:3\tがも\t鼻\tま", "WHY-DROP\t2\t0\t0\t0:0\tよお\t\t", "WHY-DROP\t3\t0\t0\t0:0\tお\t\t茶",
+        "WHY-DROP\t4\t0\t0\t0:3\tう\tの\t", "WHY-DROP\t5\t0\t1\t2:6\tお\tて\t", "WHY-DROP\t5\t0\t1\t4:0\tぬ\t\tも"]))
+    assert got == {1: ["がも"], 2: ["よお"], 5: ["お", "ぬ"]}, got
     assert silent("お", "よ") and silent("っー", "あ") and not silent("む", "") and not silent("が", "鼻")
     assert lost({1: ["めら"], 2: ["るんるん"]}, ["포", "룬룬♪"], {"めら": "메라", "るんるん": "룬 룬"}) == {1: ["めら"]}
     assert lost({1: ["ぶっ"]}, ["날다"], {"ぶっ": ""}) == {1: ["ぶっ"]}
@@ -436,10 +397,10 @@ def self_test():
         assert files_of(tmp, known) == [plain, table], files_of(tmp, known)
         budget = os.path.join(tmp, "b.tsv")
         with open(budget, "w", encoding="utf-8") as f:
-            f.write("# c\nset\tinputs\tdrops\tunplaced\ncorpus\t3\t1\t2\n")
+            f.write("# c\nset\tinputs\tdrops\tunwritten\ncorpus\t3\t1\t2\n")
         assert budget_of(budget) == {"corpus": (3, 1, 2)}, budget_of(budget)
         rows = budget_of(budget)
-        assert compare({"corpus": (3, 1, 2)}, rows) == (["drops: corpus 3 inputs, 1 drop text, 2 with unplaced kana"], [], 0)
+        assert compare({"corpus": (3, 1, 2)}, rows) == (["drops: corpus 3 inputs, 1 drop text, 2 leave kana out"], [], 0)
         lines, warnings, bad = compare({"corpus": (3, 2, 2)}, rows)
         assert bad == 1 and not warnings and "more than the budget" in lines[0], lines
         lines, warnings, bad = compare({"corpus": (3, 1, 1)}, rows)
@@ -450,11 +411,11 @@ def self_test():
         assert bad == 0 and "not compared" in lines[0] and len(warnings) == 1 and "no row" in warnings[0], (lines, warnings)
         lines, warnings, bad = compare({"corpus": (3, 2, 2), "docs": (2, 0, 0)}, rows)
         assert bad == 1 and len(warnings) == 1, (lines, warnings)
-        assert compare({"corpus": (4, 2, 0)}, None) == (["drops: corpus 4 inputs, 2 drop text, 0 with unplaced kana"], [], 0)
+        assert compare({"corpus": (4, 2, 0)}, None) == (["drops: corpus 4 inputs, 2 drop text, 0 leave kana out"], [], 0)
         write_budget(budget, {"docs": (2, 0, 1)})
         write_budget(budget, {"corpus": (4, 0, 0)})
         with open(budget, encoding="utf-8") as f:
-            assert f.read() == "# c\nset\tinputs\tdrops\tunplaced\ncorpus\t4\t0\t0\ndocs\t2\t0\t1\n"
+            assert f.read() == "# c\nset\tinputs\tdrops\tunwritten\ncorpus\t4\t0\t0\ndocs\t2\t0\t1\n"
         fresh = os.path.join(tmp, "fresh.tsv")
         write_budget(fresh, {"sample": (5, 1, 0)})
         assert budget_of(fresh) == {"sample": (5, 1, 0)}, budget_of(fresh)

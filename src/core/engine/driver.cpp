@@ -1922,13 +1922,14 @@ void TranslateChunk(const dict::Snapshot& snap, const dict::LookupContext& looku
             if (joined) s.texts.clear();
         }
         if (observer.composed) observer.composed(observer.context, index, static_cast<int>(k), done.pieces);
+        if (observer.dropped) observer.dropped(observer.context, index, static_cast<int>(k), s.composer.Dropped());
         out.push_back(std::move(done));
     }
 }
 
 // Whether observer takes any stage of a line.
 bool Observes(const StageObserver& o) {
-    return !o.levelsOnly && (o.text || o.pieces || o.tokens || o.analysis || o.resolved || o.composed || o.cleaned || o.restored ||
+    return !o.levelsOnly && (o.text || o.pieces || o.tokens || o.analysis || o.resolved || o.composed || o.dropped || o.cleaned || o.restored ||
                              o.filterLog);
 }
 
@@ -2701,6 +2702,10 @@ StageObserver WatchLevels(LevelWatch& w, const StageObserver& inner) {
     if (inner.composed)
         o.composed = [](void* c, int chunk, int sentence, const output::Pieces& pieces) {
             Watched(c).inner.composed(Watched(c).inner.context, chunk, sentence, pieces);
+        };
+    if (inner.dropped)
+        o.dropped = [](void* c, int chunk, int sentence, const std::vector<std::string>& runs) {
+            Watched(c).inner.dropped(Watched(c).inner.context, chunk, sentence, runs);
         };
     if (inner.cleaned)
         o.cleaned = [](void* c, const output::Pieces& pieces) { Watched(c).inner.cleaned(Watched(c).inner.context, pieces); };
