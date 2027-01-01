@@ -488,6 +488,11 @@ constexpr NamedFeature kFeatures[] = {
          return false;
      }, 0},
     {"opens-line", [](Flusher& f, const Item* it) { return OpensLine(f.w, it); }, 0},
+    // OpensLine, and the line before this piece of it, cut at a space, ends a sentence or opens a quote (not 腰が痛うて 大儀じゃ).
+    {"opens-sentence", [](Flusher& f, const Item* it) {
+         const std::string_view before = f.w.settings.before;
+         return OpensLine(f.w, it) && (before.empty() || RuneIn(DecodeLastRune(before).cp, "。．.！？!?「『（(“"));
+     }, 0},
     // A note of mark.note opens the line: its words are sung (♬「ぼくは あるく」).
     {"sung-line",
      [](Flusher& f, const Item*) {
