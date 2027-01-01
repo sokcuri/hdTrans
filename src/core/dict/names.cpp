@@ -310,6 +310,18 @@ bool Snapshot::NamePerson(std::string_view key) const {
     return false;
 }
 
+bool Snapshot::NamePersonPrefix(std::string_view text, std::size_t least) const {
+    bool person = false;
+    names_.Prefixes(text, [&](int k, std::size_t length) {
+        if (person || length < least) return;
+        names_.EachRecord(k, [&](const Record& r) {
+            person = r.codes != nullptr && r.codes->sem.HasCode("QPN");
+            return !person;
+        });
+    });
+    return person;
+}
+
 std::vector<std::string> Snapshot::PersonPlaceKeys(std::string_view text) const {
     std::vector<std::string> keys;
     if (names_.Len() == 0 || places_.empty()) return keys;

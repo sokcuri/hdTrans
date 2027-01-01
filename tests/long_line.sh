@@ -181,6 +181,17 @@ while [ $i -lt 6000 ]; do
     i=$((i + 1))
 done
 printf '%s\n' "$line" >> "$tmp/input"
+# A lisped spelling all along one kana run, inside a word (れんしゅう) and before a kana that no word holds: the
+# name and the sound that would keep it as said are looked for within the longest key, not to the end of the run.
+for unit in 'れんしゅうを' 'しゅぬ'; do
+    i=0
+    line=
+    while [ $i -lt 2000 ]; do
+        line=$line$unit
+        i=$((i + 1))
+    done
+    printf '%s\n' "$line" >> "$tmp/input"
+done
 "$cli" -dicts "$dicts" -userdict '' -in "$tmp/input" > "$tmp/output"
 [ "$(wc -l < "$tmp/output")" -eq "$(wc -l < "$tmp/input")" ]
 printf 'PASS long lines\n'
