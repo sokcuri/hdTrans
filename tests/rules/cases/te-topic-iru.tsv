@@ -30,6 +30,8 @@ analysis:te-topic-iru	死んじゃいなさい！	has:죽어버	keep	analysis
 analysis:te-topic-iru	泣いちゃいたい。	lacks:울고는 있	keep	analysis
 analysis:te-topic-iru	負けちゃいやだ。	lacks:지고는 있	keep	analysis
 analysis:te-topic-iru	めっちゃいる。	엄청 있다.	keep	analysis
+analysis:te-topic-iru	じっとしちゃいけねえ。	가만히 하면 안 된다.	keep	analysis
+analysis:te-topic-iru	じっとしてはいけねえよ。	가만히 해선 안 돼.	keep	analysis
 normalize:casual-inee	心配すんな 別に殺しちゃいねえよ。	has:죽이지는 않았어	fix	normalize
 normalize:casual-inee	俺たちは 殺しちゃいねえ。	has:죽이지는 않았다	fix	normalize
 normalize:casual-inee	別に今はもう何とも思っちゃいねえよ。	has:생각하지는 않아	fix	normalize
@@ -68,23 +70,29 @@ constraint:chau-verb-before-iru	俺は何もやっちゃいないよ。	lacks:�
 constraint:chau-verb-before-iru	早く行っちゃいなよ。	빨리 가버려.	keep	lookup
 constraint:chau-verb-before-iru	行っちゃいますよ。	가버려요.	keep	lookup
 constraint:chau-verb-before-iru	今のうちにやっちゃいたい。	lacks:고는 있	keep	lookup
+constraint:chau-verb-before-iru	人がごちゃごちゃいる。	사람이 뒤죽박죽 있다.	keep	lookup
+constraint:chau-verb-before-iru	人がごちゃごちゃいない。	사람이 뒤죽박죽 없다.	keep	lookup
 constraint:jau-verb-before-iru	まだしんじゃいないよ。	lacks:버려	fix	lookup
 constraint:jau-verb-before-iru	しんじゃいますよ。	죽어버려요.	keep	lookup
-constraint:ita-after-te	うすうすその正体に感づいてはいたんだ。	has:고는 있던 거야	fix	lookup
-constraint:ita-after-te	人によってはいたむ。	사람에 따라서는 손상된다.	keep	lookup
-constraint:ita-after-te	物によってはいたんでいる。	물건에 따라서는 손상되고 있다.	keep	lookup
-constraint:ita-after-te	めっちゃいたそうだな。	엄청 아파 보이네.	keep	lookup
-constraint:ita-after-te	彼の肩がいたさ。	lacks:있었지	keep	lookup
-constraint:itanda-after-te	なんとなく感じてはいたんだけど…。	has:느끼고는 있었는데	fix	lookup
-constraint:itanda-after-te	流れては いたんだけど…。	has:흐르고는 있었는데	fix	lookup
-constraint:itanda-after-te	わかっちゃいたんだけど	has:알고는 있었는데	fix	lookup
-constraint:itanda-after-te	猫がめっちゃいたんだよ。	고양이가 엄청 있었어.	keep	lookup
-constraint:itanda-after-te	ここではいたんだけど、	lacks:고는 있	keep	lookup
-constraint:iru-form-after-te	人によってはいろが違って見える。	사람에 따라서는 색이 달라 보인다.	keep	lookup
-constraint:iru-form-after-te	私としてはいたって真面目だ。	나로서는 매우 성실하다.	keep	lookup
-constraint:iru-form-after-te	待っていたって無駄だ。	기다리고 있어도 쓸데없다.	keep	lookup
-constraint:iru-form-after-te	かぼちゃいろの服。	호박 색의 옷.	keep	lookup
-constraint:iru-form-after-te	んじゃいらっしゃい。	has:어서 오세요	keep	lookup
+lookup:iru-past-after-topic	うすうすその正体に感づいてはいたんだ。	has:고는 있던 거야	fix	lookup
+lookup:iru-past-after-topic	なんとなく感じてはいたんだけど…。	has:느끼고는 있었는데	fix	lookup
+lookup:iru-past-after-topic	流れては いたんだけど…。	has:흐르고는 있었는데	fix	lookup
+lookup:iru-past-after-topic	わかっちゃいたんだけど	has:알고는 있었는데	fix	lookup
+lookup:iru-past-after-topic	気付いてはいたんだが、	깨닫고는 있었는데,	fix	lookup
+lookup:iru-past-after-topic	努力してはいたんだけれど、	노력하고는 있었지만,	fix	lookup
+lookup:iru-past-after-topic	前から知ってはいたんだよ。	전부터 알고는 있었어.	fix	lookup
+lookup:iru-past-after-topic	勘づいてはいたさ。	has:고는 있었지	fix	lookup
+lookup:iru-past-after-topic	手を触れてはいただけない。	손대어 주실 수 없다.	keep	lookup
+lookup:iru-past-after-topic	人によってはいたむ。	사람에 따라서는 손상된다.	keep	lookup
+lookup:iru-past-after-topic	物によってはいたんだまま。	물건에 따라서는 손상된 채로.	keep	lookup
+lookup:iru-past-after-topic	かぼちゃいたんだまま。	호박 손상된 채로.	keep	lookup
+lookup:iru-past-after-topic	めっちゃいたんだまま。	엄청 손상된 채로.	keep	lookup
+lookup:iru-past-after-topic	べちゃくちゃいたんだり、	재잘재잘 손상되거나,	keep	lookup
+lookup:iru-past-after-topic	めっちゃいたそうだな。	엄청 아파 보이네.	keep	lookup
+lookup:iru-past-after-topic	猫がめっちゃいたんだよ。	고양이가 엄청 있었다.	keep	lookup
+lookup:iru-past-after-topic	ここではいたんだけど、	lacks:고는 있	keep	lookup
+lookup:iru-past-after-topic	私としてはいたって真面目だ。	나로서는 매우 성실하다.	keep	lookup
+lookup:iru-past-after-topic	彼にとってはいたって普通だ。	그에게는 매우 보통이다.	keep	lookup
 cx:neg-done:83	まだ終わってはいない仕事がある。	has:끝나지는 않은 일	fix	rewrites
 cx:neg-done:83	誰も殺しちゃいないわけだ。	has:죽이지는 않은 것이다	fix	rewrites
 cx:neg-done:83	誰も憎んじゃいないわけだ。	has:미워하지는 않는 것이다	keep	rewrites
@@ -120,6 +128,11 @@ dict:cha-iru:1	いつまでも落ち込んだままじゃいられない。	has:
 dict:cha-iru:1	そのままじゃいられない。	그대로는 있을 수 없다.	keep	local
 dict:cha-iru:1	このままじゃいられない。	이대로는 있을 수 없다.	keep	local
 dict:cha-iru:1	ここじゃいられない。	lacks:으로는	keep	local
+dict:cha-iru:4	一人じゃいられないの。	혼자서는 있을 수 없어.	fix	local
+dict:cha-iru:4	独りじゃいられなくて、	has:혼자서는 있을 수 없	fix	local
+dict:cha-iru:4	ひとりじゃいられません。	혼자서는 있을 수 없습니다.	fix	local
+dict:cha-iru:4	一人ではいられない。	혼자서는 있을 수 없다.	keep	local
+dict:cha-iru:4	一人じゃ行けない。	혼자는 갈 수 없다.	keep	local
 dict:cha-iru:2	本人だって無事じゃいられませんよ。	has:무사하게는 있을 수 없어요	fix	local-ending
 dict:cha-iru:2	無事じゃないよ。	lacks:게는	keep	local-ending
 dict:cha-iru:3	本来であれば冷静ではいられないだろう。	has:냉정하게는 있을 수 없을	fix	local-ending

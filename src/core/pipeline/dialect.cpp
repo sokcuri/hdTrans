@@ -2392,7 +2392,7 @@ bool TeFollows(char32_t b, bool de) {
 }
 
 // The drawn ちゃあ or じゃあ of ては, では before いる in kana (負けちゃあいられない, 知っちゃあいるが, 死んじゃあいねえ): ては, では,
-// since the ちゃ of しまう is not drawn before its い (spec LEX-5014). Before it stands the stem of a て form: a kanji that is
+// since the ちゃ of しまう is not drawn before its い (spec GRM-8540). Before it stands the stem of a て form: a kanji that is
 // a stem of its own (見ちゃあいない; 持ちゃあ is 持てば), a kana of dialect.drawn-cha-stem, or っ or ん after the start of the word.
 // Not after a member of dialect.drawn-cha-not (めっちゃあいた, ちっちゃあいな), nor the んじゃあ of then, which opens a clause.
 bool DrawnTeWaIru(std::string_view s, size_t pos, Match& m) {

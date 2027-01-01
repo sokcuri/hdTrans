@@ -101,16 +101,16 @@ constexpr ConstraintRule kRules[] = {
     {"n-after-verb", ConstraintWord::Source, "ん", ConstraintContext::AfterVerbEnding, ConstraintReject::Target,
      "동사 た·だ·る 바로 뒤의 ん은 감탄사 응이 아님 (終わったん？ 끝난 응? → 끝난?)", "응"},
     {"ita-after-te", ConstraintWord::Source, "いた", ConstraintContext::AfterTeNotAdjective, ConstraintReject::Word,
-     "て, で 바로 뒤의 いた는 형용사 어미가 붙지 않으면 痛い, 傷む가 아니라 いる의 과거 (捨てられていたんです 버려져 손상되어 → 버려져 있었습니다, 感じてはいたんだけど)", {}},
-    {"itanda-after-te", ConstraintWord::Source, "いたんだ", ConstraintContext::AfterTeForm, ConstraintReject::Word,
-     "て, で 바로 뒤의 いたんだ는 한 말 있었다가 아니라 いる의 과거와 んだ라서 ていた와 같이 읽음 (食べていたんだ 먹어 있었다 → 먹고 있던 거야, 感じてはいたんだけど, 分かっちゃいたんだ)", {}},
+     "て·で 바로 뒤의 いた는 형용사 어미가 붙지 않으면 痛い·傷む가 아니라 いる의 과거 (捨てられていたんです 버려져 손상되어 → 버려져 있었습니다)", {}},
+    {"itanda-after-te", ConstraintWord::Source, "いたんだ", ConstraintContext::AfterTe, ConstraintReject::Word,
+     "て·で 바로 뒤의 いたんだ는 한 말 있었다가 아니라 いる의 과거와 んだ라서 ていた와 같이 읽음 (食べていたんだ 먹어 있었다 → 먹고 있던 거야)", {}},
     {"iru-form-after-te", ConstraintWord::IruForm, "", ConstraintContext::AfterTe, ConstraintReject::Word,
      "て, で 바로 뒤에서 いる의 활용형과 같은 글자로 시작하는 낱말은 그 낱말이 아니라 いる의 활용 (固まっていろよ 굳어져 색이야 → 굳어져 있어라, 何していようかな 뭐해 이상한가 → 뭐하고 있을까)", {}},
     {"iru-past-after-te", ConstraintWord::Source, "い", ConstraintContext::AfterTeBeforeTa, ConstraintReject::NonVerbs,
      "て, で 바로 뒤에서 た가 이어지는 い는 いい의 어간이 아니라 いる (待っていたって 기다려도 좋아도 → 기다리고 있어도)", {}},
-    {"chau-verb-before-iru", ConstraintWord::EndsInSource, "ちゃ", ConstraintContext::BeforeIru, ConstraintReject::AllVerbs,
-     "いない, いるが, いられない 앞의 行っちゃ, 来ちゃ는 行っちゃう가 아니라 行っては (遠くには行っちゃいない 멀리는 가버려 않는다 → 멀리는 가지는 않는다). 行っちゃいな, 行っちゃいます는 그대로", {}},
-    {"jau-verb-before-iru", ConstraintWord::EndsInSource, "じゃ", ConstraintContext::BeforeIru, ConstraintReject::AllVerbs,
+    {"chau-verb-before-iru", ConstraintWord::EndsInSource, "ちゃ", ConstraintContext::BeforeIru, ConstraintReject::WaRowVerbs,
+     "いない, いるが, いられない 앞의 行っちゃ, 来ちゃ는 行っちゃう가 아니라 行っては (遠くには行っちゃいない 멀리는 가버려 않는다 → 멀리는 가지는 않는다). 行っちゃいな, 行っちゃいます와 ちゃう가 아닌 말(ごちゃごちゃいる 뒤죽박죽 있다)은 그대로", {}},
+    {"jau-verb-before-iru", ConstraintWord::EndsInSource, "じゃ", ConstraintContext::BeforeIru, ConstraintReject::WaRowVerbs,
      "ちゃ와 같다 (しんじゃいない)", {}},
     {"hashi-before-te", ConstraintWord::Source, "はし", ConstraintContext::AfterWordBeforeTe, ConstraintReject::Word,
      "앞에 말이 있고 て가 바로 이어지는 はし는 箸나 橋가 아니라 は와 する의 て형 (感じはしていた 느낌 젓가락이라고 있었다 → 느낌은 하고 있었다)", {}},
@@ -1071,14 +1071,10 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
     case ConstraintContext::AfterSmallTsu:
         return preceding.ends_with("っ") || preceding.ends_with("ッ");
     case ConstraintContext::AfterTeNotAdjective:
-        return (preceding.ends_with("て") || preceding.ends_with("で") ||
-                (after.starts_with("んだ") && !after.starts_with("んだり") && !after.starts_with("んだら") &&
-                 dict::EndsWithMember(HDTRANS_CLASS("ending.te-topic"), preceding) > 0)) &&
+        return (preceding.ends_with("て") || preceding.ends_with("で")) &&
                dict::StartsWithMember(HDTRANS_CLASS("follower.ita"), after) == 0;
     case ConstraintContext::AfterTe:
         return preceding.ends_with("て") || preceding.ends_with("で");
-    case ConstraintContext::AfterTeForm:
-        return preceding.ends_with("て") || preceding.ends_with("で") || dict::EndsWithMember(HDTRANS_CLASS("ending.te-topic"), preceding) > 0;
     case ConstraintContext::NotBeforeNoun: {
         const int next = NameClassOf(FirstChar(after));
         return next != kClassKanji && next != kClassKatakana;
@@ -1835,6 +1831,13 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
             case ConstraintReject::AllVerbs:
                 for (const std::size_t k : same) {
                     if (list[k].codes != nullptr && list[k].codes->part.Tag() == 'M') rejected.push_back(k);
+                }
+                break;
+            case ConstraintReject::WaRowVerbs:
+                for (const std::size_t k : same) {
+                    if (list[k].codes == nullptr) continue;
+                    const dict::PartCode p = list[k].codes->part;
+                    if (p.Tag() == 'M' && p.ClassDigit() == '4' && p.Kind() == '0') rejected.push_back(k);
                 }
                 break;
             case ConstraintReject::AdjectiveForName: {

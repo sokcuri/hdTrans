@@ -389,6 +389,8 @@ private:
     // The shorter reading to take instead of c when c leaves the stem い of いる behind it and a word after the shorter
     // reading takes it (GRM-8100); null when c stands.
     Record* OverLoneIru(std::string_view full, int cursor, int token, const Item& c);
+    // The records of いる ahead of the words that spell its past いた, right after the は of a verb's て form (GRM-8540).
+    Record* IruPastAfterTopic(std::string_view full, int cursor, int token, Record* records, Item* parent);
     Record* OverParticleKanaWord(std::string_view full, int cursor, int token, const Item& c, const Item* parent);
     // The reading at full[p:] that runs farthest: its end (p for none) and its item, and the farthest key end there.
     struct Reach {
@@ -494,7 +496,7 @@ bool MatchKind(Detail& d, std::string_view tail, std::string_view recordText, co
 // '0'+branch) and the length of the conjugation pattern; false when no branch matches.
 bool AnalyseVerbTail(std::string_view key, char kind, std::string_view tail, int& branch, int& length);
 
-// LEX-5014: whether rest, the text after a ちゃ or じゃ form, starts with a form of いる in kana that the しまい of ちゃう cannot begin, so
+// GRM-8540: whether rest, the text after a ちゃ or じゃ form, starts with a form of いる in kana that the しまい of ちゃう cannot begin, so
 // that the ちゃ is the は after the て form: by the table a form with an ending of its own but the causative, the volitional and
 // the imperative (感じちゃいるが, 知っちゃいたけど, 負けちゃいられない; not 食べちゃいたい, 食べちゃいたがる), or the stem before a negative
 // (ending.iru-negative: 殺しちゃいない; not 食べちゃいな, 食べちゃいます, 食べちゃいそう).

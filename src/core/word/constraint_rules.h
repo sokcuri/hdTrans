@@ -59,11 +59,9 @@ enum class ConstraintContext : uint8_t {
     BeforeStem,         // a kanji or a hiragana that starts no particle, copula or auxiliary of the
                         // continuative right after the word, and no kanji or katakana word right before
                         // it (余り好き, 余り伸びない; not 余りの, 余りに, 余り、, 余り過ぎる, 余ります, 在庫余り)
-    AfterTeNotAdjective, // right after て or で, or, before the んだ that explains, the は, ちゃ or じゃ of a て form (ending.te-topic),
-                         // and no い, か, く, け, し or だ after the word (見ていたんだ, 感じてはいたんだけど)
+    AfterTeNotAdjective, // right after て or で, and no い, か, く, け, し or だ after the word (見ていたんだ)
     AfterTe,            // right after て or で (待っていろ, 黙っていたんだ)
-    AfterTeForm,        // the same, or right after the は, ちゃ or じゃ of a て form (ending.te-topic: 感じてはいたんだ, 分かっちゃいたんだ)
-    AfterTeBeforeTa,    // right after て or で, with た after the word (待っていたって)
+    AfterTeBeforeTa,    // the same with た after the word (待っていたって)
     BeforeIru,          // a form of いる follows that the しまい of ちゃう cannot begin (IruAfterTopic: 行っちゃ|いない, 来ちゃ|いるが)
     AfterSmallTsu,      // right after っ or ッ (行ったんと: the た of a past form)
     Detached,           // nothing, a space or punctuation right before the word (名前: め)
@@ -202,6 +200,9 @@ enum class ConstraintReject : uint8_t {
     // Every verb sense (M) of the word, even when no other sense remains: the text falls back to the
     // shorter words or the reading of its characters.
     AllVerbs,
+    // The senses that are a わ-row verb (M4?0: the ちゃう of 行っちゃ, not the adverb ごちゃごちゃ nor ごちゃごちゃする), even when no other
+    // sense remains.
+    WaRowVerbs,
     // The senses that are an adjective in い (H), even when no other sense remains, unless a user entry reads the word:
     // its く goes with くん. A name replaces them: the person sense of the word (then every sense), the name layer's or
     // the sound of the kana.

@@ -157,7 +157,9 @@ const dict::Snapshot* Dictionary() {
          "そういった\t그런\tA9D0\t\t\tGN\t149\n"
          "行っちゃ\t가버&AA@\tM420\t\t\tGN\t150\n"
          "しんじゃ\t죽어버&AA@\tM420\t\t\tGN\t151\n"
-         "しんじゃ\t신자\tN110\t\t\tGN\t152\n"},
+         "しんじゃ\t신자\tN110\t\t\tGN\t152\n"
+         "ごちゃごちゃ\t뒤죽박죽\tM300\t\t\tGN\t153\n"
+         "ごちゃごちゃ\t어수선&Mf@\tM429\t\t\tGN\t154\n"},
         {0, "names.tsv",
          "#! layer=names\n"
          "key\tko\tpos\tsem\tgram\tdict\tid\n"
@@ -475,16 +477,6 @@ HD_TEST(constraint_ita_after_te) {
         {"見ていたい", "いたい", "いた", "아$AA@ 손상&C6@"},
         {"部屋でいたします", "いたします", "いた", "아$AA@ 손상&C6@"},
         {"肩がいたんだ", "いたんだ", "いた", "아$AA@ 손상&C6@"},
-        // after the は of the て form, written out or contracted, only before the んだ that explains, since によっては and めっちゃ are
-        // spelled the same; not after the particle では
-        {"感じてはいたんだけど", "いたんだけど", "いた", ""},
-        {"感じちゃいたんだけど", "いたんだけど", "いた", ""},
-        {"人によってはいたむ", "いたむ", "いた", "아$AA@ 손상&C6@"},
-        {"物によってはいたんでいる", "いたんでいる", "いた", "아$AA@ 손상&C6@"},
-        {"物によってはいたんだりする", "いたんだりする", "いた", "아$AA@ 손상&C6@"},
-        {"めっちゃいたんでる", "いたんでる", "いた", "아$AA@ 손상&C6@"},
-        {"めっちゃいたむ", "いたむ", "いた", "아$AA@ 손상&C6@"},
-        {"ここではいたんだ", "いたんだ", "いた", "아$AA@ 손상&C6@"},
     });
 }
 
@@ -494,15 +486,11 @@ HD_TEST(constraint_itanda_after_te) {
         {"食べていたんだ", "いたんだ", "いたんだ", ""},
         {"読んでいたんだ", "いたんだ", "いたんだ", ""},
         {"ここにいたんだ", "いたんだ", "いたんだ", "있었다"},
-        {"感じてはいたんだ", "いたんだ", "いたんだ", ""},
-        {"感じちゃいたんだ", "いたんだ", "いたんだ", ""},
-        {"死んじゃいたんだ", "いたんだ", "いたんだ", ""},
-        {"ここではいたんだ", "いたんだ", "いたんだ", "있었다"},
     });
 }
 
 // The 行っちゃ of 行っちゃう before a form of いる that no しまい begins is 行っては; before the forms of しまい it stays, and so
-// does a noun.
+// does a word that is no ちゃう (the noun しんじゃ, the adverb ごちゃごちゃ and its する verb).
 HD_TEST(constraint_chau_verb_before_iru) {
     CheckCases({
         {"行っちゃいない", "行っちゃいない", "行っちゃ", ""},
@@ -516,6 +504,7 @@ HD_TEST(constraint_chau_verb_before_iru) {
         {"行っちゃいなよ", "行っちゃいなよ", "行っちゃ", "가버&AA@"},
         {"行っちゃいそうだ", "行っちゃいそうだ", "行っちゃ", "가버&AA@"},
         {"しんじゃいない", "しんじゃいない", "しんじゃ", "신자"},
+        {"ごちゃごちゃいる", "ごちゃごちゃいる", "ごちゃごちゃ", "어수선&Mf@ 뒤죽박죽"},
         {"しんじゃいます", "しんじゃいます", "しんじゃ", "죽어버&AA@ 신자"},
     });
 }

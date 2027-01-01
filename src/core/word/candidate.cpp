@@ -3233,6 +3233,73 @@ Record* Worker::OverLoneIru(std::string_view full, int cursor, int token, const 
     return nullptr;
 }
 
+// GRM-8540, text path: right after the は of a verb's て form (感じては, and 分かっちゃ read so) いた is the past of いる, as it is right
+// after て: the records of いる move ahead of the words that spell it and read no further (感じてはいたんだけど 느끼고는 있었는데, not the
+// word いたんだ 있었다; 置いてはいたんだまま stays 傷んだまま). Only the word search knows that a verb stands before: によっては and the ちゃ
+// of めっちゃ or かぼちゃ are none. Plain-dictionary records stay in front.
+Record* Worker::IruPastAfterTopic(std::string_view full, int cursor, int token, Record* records, Item* parent) {
+    const std::string_view text = From(full, cursor);
+    int branch = 0, form = 0;
+    if (!IruAfterTopic(text) || !AnalyseVerbTail(kJaI, '7', text.substr(kJaI.size()), branch, form) || branch != 6) return records;
+    const Item* before = WordBefore(cursor, token, parent);
+    // A caption parts the words of a line with a space (流れては いたんだけど).
+    if (before == nullptr && cursor == 0 && tokens[static_cast<std::size_t>(token)].afterSpace && chain.tail != nullptr &&
+        chain.tail->tokenIndex == token - 1) {
+        before = chain.tail;
+    }
+    if (before == nullptr || before->DetailKind() != 7 || before->DirectSurface() != kJaHa) return records;
+    Record* owned = nullptr;
+    Record* first = records;
+    while (first != nullptr && first->user != nullptr) {
+        owned = first;
+        first = first->child;
+    }
+    auto iru = [](const Record& r) { return r.source == kJaI && At(r.partCode, 1) == '4' && At(r.partCode, 3) == '7'; };
+    const Record* const ahead = Probing([&]() -> Record* {
+        Record* verb = first;
+        while (verb != nullptr && !iru(*verb)) verb = verb->child;
+        if (verb == nullptr || verb == first) return nullptr;
+        const Item* const read = InsertLateCandidate(full, cursor, token, verb);
+        if (read == nullptr || read->group->surface != kJaI || read->DetailKind() != 6) return nullptr;
+        // The particles and the conjunction after the form go with it (いたんだ|けれど); まま and the り and ら of a past form are no such word.
+        int reach = read->length;
+        for (int i = 0; i < 3; i++) {
+            const Lookup words = DoLookup(From(full, cursor + reach), kModeGeneral);
+            const Item* const next = words.count == 0 ? nullptr : InsertLateCandidate(full, cursor + reach, token, words.records);
+            if (next == nullptr || (At(next->Code(0), 0) != '2' && At(next->Code(0), 0) != '3')) break;
+            reach += next->length;
+        }
+        for (Record* r = first; r != nullptr;) {
+            const Item* const word = InsertLateCandidate(full, cursor, token, r);
+            if (word == nullptr) break;
+            // A word that reads as far stays where it goes on past the form, as a passive, causative or potential stem and the stem before
+            // ない do (いただけ|ない, いたさ|ない), and where it is an adverb, which any topic may have after it (私にとってはいたって 매우).
+            const int kind = word->detail->cls == kDetailVerb ? word->DetailKind() : -1;
+            const bool stays = kind == 1 || kind == 2 || kind == 4 || kind == 8 || At(word->Code(0), 0) == '3';
+            if (word->length > reach || (stays && word->length == reach)) return nullptr;
+            r = word->group->records;
+        }
+        return verb;
+    });
+    if (ahead == nullptr) return records;
+    Record* verbs = nullptr;
+    Record* rest = nullptr;
+    Record** verbTail = &verbs;
+    Record** restTail = &rest;
+    for (Record* r = first; r != nullptr;) {
+        Record* next = r->child;
+        r->child = nullptr;
+        Record**& tail = iru(*r) ? verbTail : restTail;
+        *tail = r;
+        tail = &r->child;
+        r = next;
+    }
+    *verbTail = rest;
+    if (owned == nullptr) return verbs;
+    owned->child = verbs;
+    return records;
+}
+
 // A reading that starts with a particle and runs past it (からか, とかで) yields to the
 // particle alone when the particle and the word after it cover more text than the reading and the
 // word after it (から + かかって, not からか + かって).
@@ -4214,6 +4281,7 @@ bool Worker::ProcessCandidateRecord(std::string_view full, int cursor, int token
         if (settings.text) records = SuffixAfterNoun(*parent, records);
         if (settings.text) records = HonorificAfterNoun(*parent, records, snapshot);
     }
+    if (settings.text) records = IruPastAfterTopic(full, cursor, token, records, parent);
     if (settings.text) records = KanaNounOverOneKanaStem(full, cursor, token, records);
     if (settings.text) records = Probing([&] { return KanaWordFirst(full, cursor, token, records, parent); });
     if (settings.text) {

@@ -33,3 +33,12 @@ lookup:noun-after-modifier	一人暮らしを始めた	자취를 시작했다	ke
 lookup:noun-after-modifier	ここで暮らしている	여기서 살고 있다	keep	lookup
 lookup:noun-after-modifier	暮らしやすい町	살기 쉬운 마을	keep	lookup
 cx:toshite-state:30	堂々としていて	당당해	keep	rewrites
+cx:toshite-state:12	家でじっとしてはいられなかった。	집에서 가만히 있을 수 없었다.	fix	rewrites
+cx:toshite-state:12	じっとしちゃあいられませんよ。	가만히 있을 수 없어요.	fix	rewrites
+cx:toshite-state:12	もうぼんやりしてはいられない。	이제 멍하니 있을 수 없다.	fix	rewrites
+cx:toshite-state:12	黙々としてはいられなかった。	묵묵히 있을 수 없었다.	fix	rewrites
+cx:toshite-state:12	じっとしちゃいられなくて、	가만히 있을 수 없어,	keep	rewrites
+cx:toshite-state:12	じっとしちゃいられませんでした。	가만히 있을 수 없었습니다.	keep	rewrites
+cx:toshite-state:12	ゆっくりとしてはいられない。	천천히 하고 있을 수 없다.	keep	rewrites
+cx:toshite-state:12	静かにしてはいられない。	조용하게 하고 있을 수 없다.	keep	rewrites
+cx:toshite-state:12	じっとしてはいけねえ。	가만히 해선 안 된다.	keep	rewrites

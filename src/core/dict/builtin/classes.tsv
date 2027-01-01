@@ -166,7 +166,7 @@ aux.stem-only	たい
 //= ending.final-quote	Ends of a predicate that close what was said or thought, after which a separate と quotes it (熱いんじゃないかなぁと想像して, 何があったんだと心配そうに, 見たいんだと): sentence particles, the explanatory んだ, たい, the past and a reason or condition said as a wish (から, ば); not だろう or ます, whose と is also a concession or a condition (だろうとなんだろうと, いただけますと).
 //= ending.negative-start	Starts of an ending or of the next word that make a verb before them negative (いけない, いけません, いけず).
 //= ending.negative-start-not	Starts of ending.negative-start after which the verb is not negated: the の said ん before じゃ (できんじゃん できるじゃん, 出せんじゃない).
-//= ending.iru-negative	Starts of the negative after the い of いる by which a ちゃ or じゃ before it is ては or では, not the ちゃう of しまう (殺しちゃいない, 聞いちゃいなかった; spec LEX-5014); not な, なよ or なさい (食べちゃいなよ), nor ません, which has rows of its own.
+//= ending.iru-negative	Starts of the negative after the い of いる by which a ちゃ or じゃ before it is ては or では, not the ちゃう of しまう (殺しちゃいない, 聞いちゃいなかった; spec GRM-8540); not な, なよ or なさい (食べちゃいなよ), nor ません, which has rows of its own.
 //= ending.other-negation	Starts of ending rows written with 지 않 that negate no verb stem before them: questions that expect a yes (じゃないか, ではありませんか, んじゃないの), the negation of a copula, an adjective or an auxiliary in the ending (でない, くありません, いない, おらず, いただかない, きれず), guesses quoted (かと, しまいかと) and choices (と 1지 않든지).
 //= ending.no-exclamation-na	Ends of the clause before a final な that keep the な as it is, not the exclamation なあ the normalizer makes of な after a clause in が (お前が言うな, 勝てると思うな, 先生ですな).
 //= ending.conditional-in-clause	Ends of a conditional clause in the run between a が and a final な (惜しければ, あるなら, 読んだら, 泳いでも; a voiced でも or だら carries its joint ん or い, so 何でも and いつでも are none): the が is the subject of that clause, so the な of the verb after it keeps the prohibition and the normalizer makes no exclamation なあ of it (命が惜しければ動くな 움직이지 마).
@@ -182,7 +182,6 @@ aux.stem-only	たい
 //= ending.taunt-not-after	The kana after which よーだ of ending.taunt is ようだ spelled long, not a sulky tag (夢のよーだ, 静かなよーだ).
 //= ending.voice-condition	Conditions and concessions after (ら)れ: when the main clause is a trouble of stem.adverse-outcome the (ら)れ is the passive (見られたら困る), and a word of word.ability-scope before one makes no potential (誰だってそう言われたら).
 //= ending.voice-desire	Forms of wanting after (ら)れ, which only the passive takes (褒められたい, 見られたくない).
-//= ending.te-topic	Ends of the text before いたんだ that are the は after a て form, written out or contracted (感じてはいたんだ, 飲んではいたんだ, 泳いではいたんだ, 分かっちゃいたんだ, 死んじゃいたんだ), so that いたんだ is the いる of that form with the んだ that explains, not the word 있었다 nor 傷んだ (spec LEX-5014). では alone is also the particle (ここではいたんだ) and is none.
 //= ending.te-iru-bare	Ends of a contracted ている (てますか, てるんですか, てるの, てませんか) whose ending rows write the plain present with no 고 있 (spec REG-16).
 //= ending.voice-readily	Words on the stem form after (ら)れ that say how readily, how much or how long it happens, which only the passive takes (忘れられやすい, 見られにくい, 忘れられがち, 見られすぎる, 言われ続ける; the potential of one is 言い続けられる), and かね of what may well happen after (ら)れ or せ (誤解されかねない, 狂わせかねない -게 할 수도 있다; LEX-7507).
 //= ending.voice-polite	Polite forms after (ら)れ; in a question with no subject they ask the listener, whose act the (ら)れ honours (何を読まれているんですか 무엇을 읽고 계십니까).
@@ -431,7 +430,7 @@ aux.stem-only	たい
 //= dialect.predicate-word	Spoken and regional predicates read as their standard form where a word starts, before the end, a mark, a sentence particle, か, って, から, けど, の, ん, です or べ, longest first, the note the standard form (わぁった わかった, いがった よかった) (spec LEX-8101).
 //= dialect.pronoun-before-particle	Regional pronouns read as their standard form where a word starts before a particle or ら, the note the standard form (おどれは お前は, わいの わしの); before a comma or the end they stay (おどれ！ is the order to dance) (spec LEX-8101).
 //= dialect.adverb-before-verb	Regional adverbs read as their standard form where a word starts before a verb in kanji, the note the standard form (ようも抜かした よくも) (spec LEX-8101).
-//= dialect.drawn-cha-iru	Starts of the forms of いる in kana before which the drawn ちゃあ or じゃあ is ては or では (負けちゃあいられない, 知っちゃあいるが) (spec LEX-5014).
+//= dialect.drawn-cha-iru	Starts of the forms of いる in kana before which the drawn ちゃあ or じゃあ is ては or では (負けちゃあいられない, 知っちゃあいるが) (spec GRM-8540).
 //= dialect.drawn-cha-not	Ends of the text before the drawn ちゃあ whose ちゃ ends an adverb or an adjective (めっちゃあいた, ちっちゃあいな).
 //= dialect.drawn-cha-stem	The kana that end the stem of a て form before the drawn ちゃあ: the i row and the e row (生きちゃあいる, 食べちゃあいない) but め, for めちゃ is an adverb (めちゃあいたい).
 //= adverb.western-kosoado	The western こ, そ, ど words in がん and げん, the note the plain adverb they stand for before the copula or a sentence particle that ends the sentence (そがんです 그래요, そがんね 그래, こげんか); before a verb or a noun the word stage reads them (そがん人 그런 사람).
@@ -2355,13 +2354,6 @@ ending.voice-desire	たかっ
 ending.voice-desire	たが
 ending.voice-desire	たけれ
 ending.voice-desire	たき
-
-ending.te-topic	ては
-ending.te-topic	んでは
-ending.te-topic	いでは
-ending.te-topic	ちゃ
-ending.te-topic	んじゃ
-ending.te-topic	いじゃ
 
 ending.te-iru-bare	てますか
 ending.te-iru-bare	てるんですか

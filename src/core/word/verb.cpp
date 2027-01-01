@@ -1272,7 +1272,7 @@ bool Item::AcceptVerbContinuation(Record* following) {
         else auxHead = head.front();
     } else if (!readsHaru()) {
         ending = endingGroup(rest);
-        // LEX-5014: a ちゃ before a form of いる that no しまい begins (IruAfterTopic) is the は after the て form: the last kana of
+        // GRM-8540: a ちゃ before a form of いる that no しまい begins (IruAfterTopic) is the は after the て form: the last kana of
         // the ちゃ is read as は, and the ending on the て form (恩は感じちゃいるが 느끼고는 있지만, 負けちゃいられない 지고 있을 수 없다,
         // 殺しちゃいないし 죽이지는 않고). A row of the ちゃ form for the bare negative stays where the clause ends with it
         // (誰も聞いちゃいない。 듣지는 않는다), or with a run of katakana after it, a call or a tag of speech (終わっちゃいないプク！).
