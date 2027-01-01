@@ -83,3 +83,14 @@ dict:w:49743	えびと玉ねぎを炒め合わせます。	새우와 양파를 �
 dict:w:49743	玉ねぎを炒める。	양파를 볶는다.	keep	lookup
 dict:w:49740	神様に手をあわせた。	신에게 손을 모았다.	fix	lookup
 dict:w:49740	手をあげた。	손을 들었다.	keep	lookup
+cx:taigi-thanks:10	毎日、大儀である。	매일, 귀찮다.	keep	rewrites
+cx:taigi-thanks:20	毎日 大儀である。	매일 귀찮다.	keep	rewrites
+cx:taigi-thanks:20	最近、大儀である。	최근, 귀찮다.	keep	rewrites
+cx:taigi-thanks:20	腰が痛うて 大儀じゃ。	허리가 아파서 귀찮지.	keep	rewrites
+cx:taigi-thanks:20	皆の者、大儀である。	모든 사람, 수고했다.	fix	rewrites
+cx:taigi-thanks:10	長旅、大儀であった。	긴 여행, 수고했다.	fix	rewrites
+cx:taigi-thanks:20	長旅、大儀であったぞ。	긴 여행, 수고했다.	keep	rewrites
+cx:taigi-thanks:20	長旅、大儀である。	긴 여행, 수고했다.	keep	rewrites
+cx:taigi-thanks:25	長旅、大儀じゃな。	긴 여행, 수고했군.	keep	rewrites
+dict:w:49747	あの口の利きようは何だ。	그 말투는 뭐냐.	fix	lookup
+dict:w:49747	口を利いた。	말을 했다.	keep	lookup
