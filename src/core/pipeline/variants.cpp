@@ -97,15 +97,27 @@ std::u32string Unlisp(std::u32string rs, std::span<const Lisp> lisps, const Line
             }
             // Held as said by a key that holds more than the spelling (しゅくだい, こんにゃく, お子ちゃま), or
             // a name of the name layer (けんしゅけ, ぱんにゃ).
+            // No name has more characters than the longest key of the name layer, and no sound more than the
+            // longest of its first kana: the look-ups stop there, not at the end of a long run of kana.
             bool said = false;
+            const size_t nameMost = snap.LongestNameKey();
             for (size_t s = p > from + 6 ? p - 6 : from; s <= p && !said; s++) {
                 for (size_t e = std::min(rs.size(), s + kMaxVariantKey); e >= saidEnd && e > s + l.said.size() && !said; e--) {
                     said = IsKey(std::u32string_view(rs).substr(s, e - s), ctx, snap);
                 }
-                for (size_t e = saidEnd; e <= runEnd && !said; e++) said = snap.NamePerson(EncodeText(std::u32string_view(rs).substr(s, e - s)));
+                const size_t nameEnd = std::min(runEnd, s + nameMost);
+                if (!said && nameEnd >= saidEnd) {
+                    said = snap.NamePersonPrefix(EncodeText(std::u32string_view(rs).substr(s, nameEnd - s)),
+                                                 EncodeText(std::u32string_view(rs).substr(s, saidEnd - s)).size());
+                }
             }
             // A sound of the sound lexicon (しゅたっ, しゅる).
-            for (size_t e = saidEnd + 1; e <= runEnd && !said; e++) said = IsSoundKey(ToKatakana(std::u32string_view(rs).substr(p, e - p)));
+            size_t soundMost = 0;
+            if (!said) {
+                for (const SoundRow& row : SoundRows(ToKatakana(std::u32string_view(rs).substr(p, 1))[0])) soundMost = std::max(soundMost, row.key.size());
+            }
+            const size_t soundEnd = std::min(runEnd, p + soundMost);
+            for (size_t e = saidEnd + 1; e <= soundEnd && !said; e++) said = IsSoundKey(ToKatakana(std::u32string_view(rs).substr(p, e - p)));
             // A short run that a small tsu closes is a mimetic word (しゅたっ, しゅるっ).
             if (runEnd < rs.size() + 1 && runEnd - from <= 4 && runEnd > from && rs[runEnd - 1] == U'っ') said = true;
             if (said) continue;
