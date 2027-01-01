@@ -290,3 +290,7 @@ cx:ne-promise:20	もうすぐそろうね。	이제 곧 모이네.	fix	rewrites
 cx:ne-promise:20	これで全部そろいますね。	이것으로 전부 모이네요.	fix	rewrites
 cx:ne-promise:20	みんな揃いますね。	모두 모이네요.	fix	rewrites
 cx:ne-promise:20	材料をそろえますね。	재료를 갖출게요.	keep	rewrites
+cx:ne-promise:20	「きれいにみえるね」	「예쁘게 보이네」	fix	rewrites
+cx:ne-promise:20	シャリでも きこえるね。	has:들리네.	fix	rewrites
+cx:ne-promise:20	なんか臭うね。	뭔가 냄새나네.	fix	rewrites
+cx:ne-promise:20	おやつをつくるね。	간식을 만들게.	keep	rewrites

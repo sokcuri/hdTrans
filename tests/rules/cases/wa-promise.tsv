@@ -32,3 +32,6 @@ cx:wa-promise:10	「年季だけはこいつらに負けるわ」	lacks:질게	k
 cx:wa-promise:10	「急いでとってくるわ」	has:올게」	fix	rewrites
 cx:wa-promise:10	「何か微妙にテンション下がるわ」	lacks:내려갈게	keep	rewrites
 cx:wa-promise:10	声をのむわ。	숨을 죽여.	fix	rewrites
+cx:wa-promise:10	「ママもそうおもうわ」	「엄마도 그렇게 생각해」	fix	rewrites
+cx:wa-promise:10	「かすかにきこえるわ」	「희미하게 들려」	fix	rewrites
+cx:wa-promise:10	もうつかれるわ。	이제 지쳐.	fix	rewrites

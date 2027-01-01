@@ -80,7 +80,7 @@ cx:archaic-speech:70	鬼門の妄説は、大抵これにて分かるであろ�
 cx:archaic-speech:70	城にて待つ	성에서 기다린다	keep	rewrites
 cx:archaic-speech:80	母親としての妾が目覚めたのじゃ	어머니로서의 이 몸이 눈을 뜬 게야	fix	rewrites
 cx:archaic-speech:80	妾が命じ各魔王どもの城の地下で 栽培を始めたのじゃ！	이 몸이 명하고 각 마왕들 성 지하에서 재배를 시작한 게야!	fix	rewrites
-cx:archaic-speech:80	よく分かるぞ あのトカゲは 一度泣かしてやらねばと 妾も思っておるのじゃ…。	잘 알겠어 그 도마뱀은 한 번 울려 주어야 한다고 이 몸도 생각하는 게야….	fix	rewrites
+cx:archaic-speech:80	よく分かるぞ あのトカゲは 一度泣かしてやらねばと 妾も思っておるのじゃ…。	잘 알아 그 도마뱀은 한 번 울려 주어야 한다고 이 몸도 생각하는 게야….	fix	rewrites
 cx:archaic-speech:80	当主たる妾が 花嫁と認めぬ。	당주인 첩이 신부로 인정하지 않는다.	keep	rewrites
 cx:archaic-speech:80	妾の財を委ねるに ふさわしいかどうかを 見定めるために作られた 魔法生命体じゃ	이 몸의 재산을 맡기는에 적격인지 어떤지를 살펴보기 위해 만들어진 마법 생명체야	fix	rewrites
 cx:archaic-speech:80	「お菊は拙者の妾でござる」	「오키쿠는 나의 첩이오」	keep	rewrites
@@ -141,6 +141,8 @@ dict:archaic-speech	どうしたでござるか？	어떻게 했소?	fix	lookup
 dict:archaic-speech	いつまでも 成長しないでござるな。	언제까지나 성장하지 않는구려.	fix	lookup
 dict:archaic-speech	厄介なことになったでござるな	골치 아프게 되었구려	fix	lookup
 dict:archaic-speech	うむ なかなかの強者でござるぞ。	음 꽤 강자이오.	fix	lookup
+dict:archaic-speech	静かでござるぞ、ここは。	조용하오, 여기는.	fix	lookup
+dict:archaic-speech	それは無理でござるぞ、殿。	그것은 무리이오, 주군.	fix	lookup
 dict:archaic-speech	あの親子にしても 必ず 喜んでくれるでござろう。	그 부모와 자식으로 해도 반드시 기뻐해 줄 것이오.	fix	lookup
 dict:archaic-speech	部屋に入る前に ノックをするのが礼儀でござろう	방에 들어가기 전에 노크를 하는 것이 예의일 것이오	fix	lookup
 dict:archaic-speech	貴殿もそうでござろう？	귀하도 그럴 것이오?	fix	lookup

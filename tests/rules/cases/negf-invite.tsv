@@ -89,3 +89,7 @@ cx:neg-final-invite:10	あの人、怒らない？	lacks:않을래	keep	rewrites
 cx:neg-final-invite:40	誰か来ませんか？	lacks:않을래	keep	rewrites
 cx:neg-final-invite:40	雨が降りませんか？	lacks:않을래	keep	rewrites
 cx:neg-final-invite:10	明日は行かない？	has:가지 않을래?	fix	rewrites
+cx:neg-final-invite:10	なんか音楽 聴こえない？	뭔가 음악 들리지 않아?	fix	rewrites
+cx:neg-final-invite:10	つらいとは おもわない？	괴롭다고는 생각하지 않아?	fix	rewrites
+cx:neg-final-invite:10	「おい、なんか臭わねーか？」	has:냄새나지 않는가?	fix	rewrites
+cx:neg-final-invite:40	おもしろいとおもいませんか？	재미있다고 생각하지 않습니까?	fix	rewrites
