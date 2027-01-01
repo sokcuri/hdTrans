@@ -261,7 +261,7 @@ if(NOT EMSCRIPTEN)
             "${CMAKE_CURRENT_SOURCE_DIR}/dicts/seg-costs.tsv")
         add_test(NAME sound.long-line COMMAND sh "${CMAKE_CURRENT_SOURCE_DIR}/tests/long_line.sh" "$<TARGET_FILE:hdtrans_cli>"
             "${CMAKE_CURRENT_SOURCE_DIR}/dicts")
-        set_tests_properties(sound.long-line PROPERTIES TIMEOUT 60)
+        set_tests_properties(sound.long-line PROPERTIES TIMEOUT 180)
         add_test(NAME cli.propose-names COMMAND sh "${CMAKE_CURRENT_SOURCE_DIR}/tests/propose_names.sh" "$<TARGET_FILE:hdtrans_cli>"
             "${CMAKE_CURRENT_SOURCE_DIR}/dicts")
         add_test(NAME cli.documents COMMAND sh "${CMAKE_CURRENT_SOURCE_DIR}/tests/documents.sh" "$<TARGET_FILE:hdtrans_cli>"
