@@ -18,9 +18,10 @@ translate the same text:
 Every run loads the dictionaries; `load` is a run on empty input, and the other rows count the
 instructions above it. `kana-run` is no instruction count but the peak resident memory in KiB of a run
 on KANA_RUN_CHARS pseudo-random hiragana as one line, the median of RSS_RUNS runs outside valgrind; its
-row is over or under at RSS_TOLERANCE. The lines of each run in EACH_PARTS parts, and all runs of both builds run at
-once; valgrind's counts do not depend on that. The CLI runs with an empty settings file, HOME in a
-fresh folder and the dictionary cache off. The dictionaries of each build are part of what is counted.
+row is over or under at RSS_TOLERANCE. The lines of each go EACH_LINES to a run, so that no run outlasts
+RUN_TIMEOUT as the cases grow, and all runs of both builds run at once; valgrind's counts do not depend
+on that. The CLI runs with an empty settings file, HOME in a fresh folder and the dictionary cache off.
+The dictionaries of each build are part of what is counted.
 Counts depend on the compiler, the C library, the processor architecture and valgrind, so the two
 builds are measured on one machine with one toolchain.
 --report prints the counts of this build and of the --against build with the change of each row; a
@@ -63,7 +64,7 @@ LONG_REPEAT = 200
 KANA_RUN_CHARS = 16000
 RSS_RUNS = 3
 HIRAGANA = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん"
-EACH_PARTS = 2
+EACH_LINES = 10000
 EACH_DIRS = ["tests/rules/cases", "tests/rules/speech-strict"]
 RUN_TIMEOUT = 600  # seconds for one CLI run under valgrind
 IREFS = re.compile(r"^==\d+== I\s+refs:\s+([\d,]+)", re.M)
@@ -130,14 +131,14 @@ def kana_run():
 
 
 def runs(rows):
-    """The CLI runs of the rows, (row, text, options); the independent lines of each are split into
-    EACH_PARTS runs."""
+    """The CLI runs of the rows, (row, text, options); the independent lines of each go EACH_LINES to a
+    run."""
     out = []
     for name, (text, options) in rows.items():
         if name == "each":
             lines = text.split("\n")[:-1]
-            step = -(-len(lines) // EACH_PARTS) or 1
-            out += [(name, "\n".join(lines[i:i + step]) + "\n", options) for i in range(0, len(lines), step)]
+            out += [(name, "\n".join(lines[i:i + EACH_LINES]) + "\n", options)
+                    for i in range(0, len(lines), EACH_LINES)]
         else:
             out.append((name, text, options))
     return out
@@ -418,6 +419,9 @@ def self_test():
             run("add", "-A")
             run("commit", "-q", "-m", "inputs")
             base = git(root, "rev-parse", "HEAD").stdout.strip()
+            parts = runs({"each": ("x\n" * (2 * EACH_LINES + 1), ["--each"]), "load": ("", [])})
+            assert [(name, text.count("\n")) for name, text, _ in parts] == [
+                ("each", EACH_LINES), ("each", EACH_LINES), ("each", 1), ("load", 0)], parts[-1]
             got = inputs(root, base)
             assert got["each"] == ("う\nえお\n", ["--each"]) and got["document"] == ("あ\nい\n", []), got
             first = len((FIRST_LINE + "\n").encode("utf-8"))
