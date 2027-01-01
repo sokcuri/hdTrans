@@ -149,7 +149,10 @@ const dict::Snapshot* Dictionary() {
          "には\t에게는\tP211\t\t\tGN\t141\n"
          "途中で\t도중에\tE300\t\t\tGN\t142\n"
          "途中\t도중\tN110\t\t\tGN\t143\n"
-         "もみ\t전나무\tN110\t\t\tGN\t144\n"},
+         "もみ\t전나무\tN110\t\t\tGN\t144\n"
+         "行\t가&AE@\tM420\t\t\tGN\t145\n"
+         "行ってら\t다녀와\tE310\t\t\tGN\t146\n"
+         "行ってらっしゃ\t가&AE@\tM428\t\t\tGN\t147\n"},
         {0, "names.tsv",
          "#! layer=names\n"
          "key\tko\tpos\tsem\tgram\tdict\tid\n"
@@ -204,7 +207,7 @@ void CheckCases(std::initializer_list<Case> cases, std::string_view before = {})
 }  // namespace
 
 HD_TEST(constraint_rules_table) {
-    HD_CHECK_EQ(word::ConstraintRules().size(), size_t{201});
+    HD_CHECK_EQ(word::ConstraintRules().size(), size_t{202});
     for (const word::ConstraintRule& r : word::ConstraintRules()) {
         HD_CHECK(!r.id.empty());
         HD_CHECK(!r.note.empty());
@@ -558,6 +561,20 @@ HD_TEST(constraint_split_before_next_word) {
         {"途中ですっかり", "途中ですっかり", "途中で", "도중에"},
         {"ようにもみえた", "もみえた", "もみ", ""},
         {"もみじ", "もみじ", "もみ", "전나무"},
+    });
+}
+
+// 行ってら before っしゃ and an ending is the start of 行ってらっしゃる, and 行ってらっしゃ with no ending after it is the
+// greeting, cut off or drawn out.
+HD_TEST(constraint_itterassha_ending) {
+    CheckCases({
+        {"行ってらっしゃる", "行ってらっしゃる", "行ってら", ""},
+        {"行ってらっしゃる", "行ってらっしゃる", "行ってらっしゃ", "가&AE@"},
+        {"行ってらっしゃいました", "行ってらっしゃいました", "行ってらっしゃ", "가&AE@"},
+        {"行ってらっしゃー", "行ってらっしゃー", "行ってら", "다녀와"},
+        {"行ってらっしゃー", "行ってらっしゃー", "行ってらっしゃ", ""},
+        {"行ってらっしゃ…", "行ってらっしゃ…", "行ってらっしゃ", ""},
+        {"行ってらっしゃあい", "行ってらっしゃあい", "行ってらっしゃ", ""},
     });
 }
 

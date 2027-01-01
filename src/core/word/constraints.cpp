@@ -27,6 +27,12 @@ namespace hdTrans::word {
 
 namespace {
 
+// The forms of する, without the words in hiragana that start alike (したしい, したり顔).
+constexpr std::string_view kSuruForms =
+    "!するする|!したしい|!したしく|!したしか|!したしみ|!したしげ|!したたか|!したり顔|"
+    "した|して|します|しまし|しませ|しない|しなく|しなか|しなけ|しなき|しなさ|しながら|しそう|しちゃ|しちま|しすぎ|しよう|"
+    "しつつ|する|すれ|すん";
+
 constexpr ConstraintRule kRules[] = {
     {"honorific-katakana", ConstraintWord::Katakana, "", ConstraintContext::Honorific, ConstraintReject::NonPerson,
      "가타카나 단어 + 경칭(さん·くん·様 등): 사람·동물·직함 뜻이 없으면 일반 뜻을 버리고 인명 읽기 (ハル君 헐군 → 하루군)", {}},
@@ -217,13 +223,13 @@ constexpr ConstraintRule kRules[] = {
     {"mochitto-before-mo", ConstraintWord::Source, "もちっと", ConstraintContext::BeforeListed, ConstraintReject::Word,
      "も 앞의 もちっと는 쫀득이 아니라 も와 ちっとも (言われてもちっとも 들어도 조금도)", {}, "も"},
     {"mochitto-after-noun", ConstraintWord::Source, "もちっと", ConstraintContext::AfterNounBeforeListed, ConstraintReject::Verbs,
-     "명사 뒤의 もちっと는 する 앞에서도 쫀득하다가 아니다 (俺もちっとしたら 나도 조금 하면)", {}, "した|して|しま|しな|しそ|しち|しす|しよ|しつ|しお|する|すれ|すん"},
+     "명사 뒤의 もちっと는 する 앞에서도 쫀득하다가 아니다 (俺もちっとしたら 나도 조금 하면)", {}, kSuruForms},
     {"mochitto-before-suru", ConstraintWord::EndsInSource, "もちっと", ConstraintContext::BeforeListed, ConstraintReject::NonVerbs,
-     "する 앞의 もちっと는 쫀득하다의 줄기 (もちっとしたけど 쫀득했지만). もちっとしっかり, もちっとしずかに는 그대로", {}, "した|して|しま|しな|しそ|しち|しす|しよ|しつ|しお|する|すれ|すん"},
+     "する 앞의 もちっと는 쫀득하다의 줄기 (もちっとしたけど 쫀득했지만). もちっとしっかり, もちっとしずかに는 그대로", {}, kSuruForms},
     {"mochitto-mixed-before-suru", ConstraintWord::Source, "モチっと", ConstraintContext::BeforeListed, ConstraintReject::NonVerbs,
-     "もちっと와 같다", {}, "した|して|しま|しな|しそ|しち|しす|しよ|しつ|しお|する|すれ|すん"},
+     "もちっと와 같다", {}, kSuruForms},
     {"mochitto-kana-before-suru", ConstraintWord::Source, "モチッと", ConstraintContext::BeforeListed, ConstraintReject::NonVerbs,
-     "もちっと와 같다", {}, "した|して|しま|しな|しそ|しち|しす|しよ|しつ|しお|する|すれ|すん"},
+     "もちっと와 같다", {}, kSuruForms},
     {"mochitto-before-iu", ConstraintWord::EndsInSource, "もちっと", ConstraintContext::BeforeListed, ConstraintReject::Word,
      "言う 앞의 もちっと는 쫀득하게가 아니라 소리와 と (もちっという食感 쫀득하다고 하는 식감). もちっといっぱい는 그대로", {}, "いう|いった|いって|いっちゃ|いわ|ゆう|言う|言っ|言わ"},
     {"mochitto-mixed-before-iu", ConstraintWord::Source, "モチっと", ConstraintContext::BeforeListed, ConstraintReject::NonVerbs,
@@ -240,8 +246,10 @@ constexpr ConstraintRule kRules[] = {
     {"kudasarimase-before-n", ConstraintWord::EndsInSource, "くださりませ", ConstraintContext::BeforeListed, ConstraintReject::Word,
      "ん, ぬ, なんだ 앞의 くださりませ는 청이 아니라 くださる의 부정 (教えてくださりませんか 가르쳐 주시지 않겠습니까)", {}, "ん|ぬ|なんだ"},
     {"ittera-before-ssha", ConstraintWord::Source, "行ってら", ConstraintContext::BeforeListed, ConstraintReject::Word,
-     "っしゃ 앞의 行ってら는 줄인 인사가 아니라 行ってらっしゃる의 앞부분 (毎日、行ってらっしゃる)", {}, "っしゃ"},
-    {"tterasshai-before-masu", ConstraintWord::EndsInSource, "ってらっしゃい", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "어미가 이어지는 っしゃ 앞의 行ってら는 줄인 인사가 아니라 行ってらっしゃる의 앞부분 (毎日、行ってらっしゃる)", {}, "っしゃる|っしゃれ|っしゃら|っしゃろ|っしゃった|っしゃって|っしゃいま|っしゃいそう"},
+    {"itterassha-only-before-ending", ConstraintWord::Source, "行ってらっしゃ", ConstraintContext::NotBeforeListed, ConstraintReject::Word,
+     "어미가 이어지지 않는 行ってらっしゃ는 끊기거나 늘인 인사 (行ってらっしゃ…, 行ってらっしゃあい)", {}, "る|れ|ら|ろ|った|って|いま|いそう"},
+    {"itterasshai-before-masu", ConstraintWord::Source, "行ってらっしゃい", ConstraintContext::BeforeListed, ConstraintReject::Word,
      "ます, ません, ました 앞의 行ってらっしゃい는 인사가 아니라 行っていらっしゃる (行ってらっしゃいませんか 가시지 않겠습니까)", {}, "ます|ません|ませぬ|ました|まして"},
     {"itterasshaimase-before-n", ConstraintWord::Source, "いってらっしゃいませ", ConstraintContext::BeforeListed, ConstraintReject::Word,
      "ん, ぬ 앞의 いってらっしゃいませ도 인사가 아니라 부정", {}, "ん|ぬ"},
