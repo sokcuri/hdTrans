@@ -11,17 +11,23 @@ check translates each FILE with both builds and --why and prints what breaks an 
   I2  every firm cut of the base stays, and every word outside its armed segments keeps its span and its row
   I3  in a segment that changes fewer kana are unread, no character that a row covered is uncovered, and the line
       leaves out no kana that the base wrote (WHY-DROP)
-  I4  the change of a segment is one join that covers a whole run: T1 the word before the run goes on over it as a
-      conjugated verb or adjective, T3 a word starts with the run, T2 the word before the run is cut and a word starts
-      at the cut; no other word of the segment changes. --types names the joins to expect (default all three).
+  I4  the change of a segment is one join that covers a whole run and ends inside no other; no other word of the
+      segment changes:
+        T1  the word before the run goes on over it as a conjugated word whose stem has a kanji and lies in that word
+        T3  a word starts with the run: to its end a conjugated word, or one with a kanji or four characters, and past
+            it a conjugated word whose stem lies in the run; no name
+        T2  the word before the run is cut and a word starts at the cut
+      --types names the joins to expect (default all three).
 CLI-OPTIONS say how both builds read FILE: --each for lines of their own, --wrapped for captions, none for a document.
-Then it prints the joins of each type. Exit: 0 nothing broken, 1 something broken, 2 invalid arguments or a failed CLI.
+It prints the joins (type, file:line, words before -> after) and their number. Exit: 0 nothing broken, 1 something
+broken, 2 invalid arguments or a failed CLI.
 
 census counts the runs of unread kana in --why logs (their WHY-DEFECT lines are enough): documents, lines, the run, the
 pieces before and after it (surface/part, - for the end of the token) with the documents of each pair, and the first
 line of up to five documents; most documents first. DOCS names the document of each input line, one per line (a name
 is one document in all logs); without it every line is a document.
 """
+import bisect
 import os
 import re
 import subprocess
@@ -31,8 +37,10 @@ from collections import Counter, defaultdict
 
 TYPES = ("T1", "T3", "T2")
 UNREAD = ("snd", "gap", "unk", "")  # the part codes of text that no row reads
-JOINED_LINES = 24                   # lines that --wrapped reads as one at most
 HIRAGANA = re.compile("[ぁ-ゖ]")
+KANJI = re.compile("[一-鿿㐀-䶿々]")
+CONJUGATED = re.compile(r".[478].*[&$%][0-9A-Z]{2}@")  # a row of a class that conjugates, with the marker for its ending
+STEM_ONLY = " stem-only"            # after the row of a word that stands in a split without an ending
 
 
 class Reading:
@@ -41,6 +49,8 @@ class Reading:
     def __init__(self, line):
         self.line = line
         self.tokens = {}    # key: (text, [(start, end, row)]), in characters
+        self.numbers = {}   # key: the number of the token in the other records, for one with a segment
+        self.stems = {}     # (number of the chunk, number of the token, byte): the word there without its ending
         self.segments = {}  # key: [(start, end, armed, [(run start, run end)])], in characters
         self.dropped = {}   # (chunk, token, byte): the run it belongs to
 
@@ -58,7 +68,8 @@ def split_path(text, cell):
         # A gloss may hold the separator: the next label starts with the text after this word.
         while labels and not (label.endswith(")") and labels[0].startswith(text[end:end + 1] or "\0")):
             label += " | " + labels.pop(0)
-        words.append((at, end, label[end - at + 1:label.rindex(" (")]))
+        cost = label.rindex(" (")
+        words.append((at, end, label[end - at + 1:cost] + (STEM_ONLY if " stem-only " in label[cost:] else "")))
         at = end
     return words
 
@@ -90,6 +101,9 @@ def readings(log):
             tokens, chunk = out[-1].tokens, int(cells[2])
             key = (chunk, sum(1 for c, _ in tokens if c == chunk))
             tokens[key] = (cells[3], split_path(cells[3], cells[4]))
+        elif cells[0] == "WHY":
+            token, start = map(int, cells[4].split(":"))
+            out[-1].stems[int(cells[2]), token, start] = cells[5]
         elif cells[0] == "WHY-DEFECT":
             reading, chunk = out[-1], int(cells[2])
             token, start = map(int, cells[3].split(":"))
@@ -110,6 +124,7 @@ def readings(log):
                     break
                 k += 1
             last = (chunk, token, k)
+            reading.numbers[chunk, k] = token
             reading.segments.setdefault((chunk, k), []).append((at, cuts[-1], cells[4] == "armed", [(cuts[a], cuts[b]) for a, b in runs]))
         elif cells[0] == "WHY-DROP":
             token, start = map(int, cells[4].split(":"))
@@ -123,26 +138,45 @@ def part(row):
     return row.split("=", 1)[0]
 
 
+def conjugated(row):
+    return bool(CONJUGATED.match(row)) and not row.endswith(STEM_ONLY)
+
+
 def unread(text, words):
     """The characters of words that no row reads, and the unread hiragana among them."""
     bare = {i for a, b, row in words if part(row) in UNREAD for i in range(a, b)}
     return bare, {i for i in bare if HIRAGANA.match(text[i])}
 
 
-def join_of(before, after, runs):
-    """(type, word) of the one join that turns the words of a segment into after, else None."""
+def join_of(text, before, after, runs, stem):
+    """(type, word) of the one join that turns the words of a segment into after, else None. stem gives the stem of the
+    word at a place of text, None when the records do not tell."""
+    def goes_on(word, anchor):
+        a, b, row = word
+        own = stem(a)
+        inside = text[a:anchor[1]] if own is None else own
+        return a == anchor[0] and conjugated(row) and a + len(inside) <= anchor[1] and KANJI.search(inside)
+
+    def starts(word, end):
+        a, b, row = word
+        if part(row)[1:3] == "13":
+            return False
+        if b > end:
+            return conjugated(row) and a + len(stem(a) or "") <= end
+        return conjugated(row) or KANJI.search(text[a:b]) or b - a >= 4
+
     old, new = set(before), set(after)
     cuts = {b for _, b, _ in before}
     for start, end in runs:
         anchor = next((w for w in before if w[1] == start), None)
         for word in after:
             a, b, row = word
-            if b < end or b not in cuts or word in old:
+            if b < end or b not in cuts or word in old or any(x < b < y for x, y in runs):
                 continue
             head = next((w for w in after if anchor and w[0] == anchor[0] and w[1] == a < anchor[1]), None)
-            if anchor and a == anchor[0] and part(row)[1:2] in ("4", "7", "8"):
+            if anchor and goes_on(word, anchor):
                 kind, first = "T1", a
-            elif a == start:
+            elif a == start and starts(word, end):
                 kind, first = "T3", a
             elif head:
                 kind, first = "T2", anchor[0]
@@ -153,9 +187,10 @@ def join_of(before, after, runs):
     return None
 
 
-def compare_token(text, before, after, segments):
-    """([(type, before, after)], [(invariant, what)]) of a token that the two builds read otherwise."""
-    joins, faults = [], []
+def compare_token(text, before, after, segments, stem):
+    """([(type, before, after)], [(invariant, what)], whether a word of an armed segment changes) of a token that the two
+    builds read otherwise."""
+    joins, faults, reached = [], [], False
     inside = {i for s, e, _, _ in segments for i in range(s + 1, e)}
     armed = [s for s in segments if s[2]]
     for cut in sorted({b for _, b, _ in before} - inside - {b for _, b, _ in after}):
@@ -168,18 +203,19 @@ def compare_token(text, before, after, segments):
         new = [w for w in after if s <= w[0] and w[1] <= e]
         if old == new:
             continue
+        reached = True
         what = f"{show(text, old)} -> {show(text, new)}"
         (old_bare, old_kana), (new_bare, new_kana) = unread(text, old), unread(text, new)
         if len(new_kana) >= len(old_kana):
             faults.append(("I3", f"no fewer unread kana: {what}"))
         if new_bare - old_bare:
             faults.append(("I3", f"{''.join(text[i] for i in sorted(new_bare - old_bare))} is unread now: {what}"))
-        join = join_of(old, new, runs)
+        join = join_of(text, old, new, runs, stem)
         if join is None:
             faults.append(("I4", f"no single join: {what}"))
         else:
             joins.append((join[0], what))
-    return joins, faults
+    return joins, faults, reached
 
 
 def show(text, words):
@@ -193,7 +229,8 @@ def compare(base, new, base_out, new_out, types=TYPES):
     for side, rs in zip(by_line, (base, new)):
         for r in rs:
             side[r.line].append(r)
-    for line in sorted(set(by_line[0]) | set(by_line[1])):
+    lines = sorted(set(by_line[0]) | set(by_line[1]))
+    for line in lines:
         olds, news = by_line[0][line], by_line[1][line]
         if len(olds) != len(news):
             faults.append(("I1", line, f"read {len(news)} times, {len(olds)} times by the base"))
@@ -207,8 +244,13 @@ def compare(base, new, base_out, new_out, types=TYPES):
                 after = fresh.tokens[key][1]
                 if before == after:
                     continue
-                read.add(line)
-                found, broken = compare_token(text, before, after, old.segments.get(key, []))
+                def stem(at, key=key, text=text):
+                    own = fresh.stems.get((key[0], old.numbers.get(key), len(text[:at].encode())))
+                    return own if own and text.startswith(own, at) else None
+
+                found, broken, reached = compare_token(text, before, after, old.segments.get(key, []), stem)
+                if reached:
+                    read.add(line)
                 joins += [(kind, line, what) for kind, what in found]
                 faults += [(name, line, what) for name, what in broken]
                 faults += [("I4", line, f"{kind} is not a join of this step: {what}") for kind, what in found if kind not in types]
@@ -217,9 +259,10 @@ def compare(base, new, base_out, new_out, types=TYPES):
     changed = [n for n, (a, b) in enumerate(zip(base_out, new_out), 1) if a != b]
     if len(base_out) != len(new_out):
         faults.append(("I1", 0, f"{len(new_out)} lines, {len(base_out)} of the base"))
+    # Lines read as one have the number of their first.
     for n in changed:
-        if not any(n - JOINED_LINES < line <= n for line in read):
-            faults.append(("I1", n, "the translation changes and no word of the line is read otherwise"))
+        if not any(line in read for line in lines[:bisect.bisect_right(lines, n)][-1:]):
+            faults.append(("I1", n, "the translation changes and no unread kana of the line is read otherwise"))
     return joins, faults, changed
 
 
@@ -253,7 +296,7 @@ def check(argv, options):
         count.update(kind for kind, _, _ in joins)
         total += len(changed)
         bad += len(faults)
-        for name, line, what in faults:
+        for name, line, what in joins + faults:
             print(f"{name}\t{path}:{line}\t{what}")
     print(f"defects: {total} changed lines, joins {' '.join(f'{k} {count[k]}' for k in TYPES)}, {bad} broken")
     return 1 if bad else 0
@@ -327,19 +370,45 @@ def self_test():
     assert [j[0] for j in joins] == ["T1"] and not faults and changed == [1], (joins, faults)
     joins, faults, _ = compare(base, t1, ["a"], ["b"], ("T3",))
     assert [f[0] for f in faults] == ["I4"], faults
+    # Its stem lies in the word before the run and has a kanji, and its row takes an ending.
+    def over(word, *why, run="る"):
+        text = word.split("/")[0]
+        anchor = text[:-len(run)]
+        before = log("WHY-LINE;1", f"WHY-SPLIT;1;0;{text};search 300: {anchor}/A9D0=x (word 100) | {run}/snd= (unknown-char 160)", f"WHY-DEFECT;1;0;0:0;armed;{anchor}/A9D0 | [{run}/snd]")
+        return [f[0] for f in compare(before, log("WHY-LINE;1", f"WHY-SPLIT;1;0;{text};search 100: {word}", *why), ["a"], ["b"], ("T1",))[1]]
+    assert over("急いでる/M462=서두&AA@ (word 100)", "WHY;1;0;0;0:0;急;0") == []
+    assert over("手こずらせて/M435=애먹&AA@ (word 100)", "WHY;1;0;0;0:0;手こず;0", run="こずらせて") == ["I4"]
+    assert over("手こずらせて/M435=애먹&AA@ (word 100)", "WHY;1;0;0;0:0;手こず;0", run="らせて") == []
+    assert over("つくる/M441=만드&AV@ (word 100)") == over("高ま/M428=높아&AL@ (word 100 stem-only 20)", run="ま") == over("高ま/E300=x (word 100)", run="ま") == ["I4"]
+    # It ends at the cut behind the run or a later one, but inside no other run.
+    two = log("WHY-LINE;1", "WHY-SPLIT;1;0;言うのはも;search 300: 言/N110=말 (word 100) | う/snd= (unknown-char 160) | の/P201=인 (word 40) | は/snd= (unknown-char 160) | も/snd= (unknown-char 160)",
+              "WHY-DEFECT;1;0;0:0;armed;言/N110 | [う/snd] | の/P201 | [は/snd | も/snd]")
+    for path, want in (("言う/M430=말&AV@ (word 100) | の/P201=인 (word 40) | は/snd= (unknown-char 160) | も/snd= (unknown-char 160)", []),
+                       ("言うの/M430=말&AV@ (word 100) | は/snd= (unknown-char 160) | も/snd= (unknown-char 160)", []),
+                       ("言うのは/M430=말&AV@ (word 100) | も/snd= (unknown-char 160)", ["I4"])):
+        got = compare(two, log("WHY-LINE;1", "WHY-SPLIT;1;0;言うのはも;search 300: " + path, "WHY;1;0;0;0:0;言;0"), ["a"], ["b"], ("T1",))[1]
+        assert [f[0] for f in got] == want, (path, got)
     # A particle that changes with the run is a second change.
     other = log("WHY-LINE;1", "WHY-SPLIT;1;0;急いでるよ;search 200: 急いでる/M431=서두&AA@ (word 100) | よ/N110=밤 (word 100)")
     assert [f[0] for f in compare(base, other, ["a"], ["b"])[1]] == ["I4"]
-    # The translation changes and the reading does not; a kana that the base wrote is left out.
+    # The translation changes and the reading does not, also below a line with a join; a kana that the base wrote is
+    # left out.
     assert [f[0] for f in compare(base, base, ["a"], ["b"])[1]] == ["I1"]
+    after = log("WHY-LINE;2")
+    assert [f[:2] for f in compare(base + after, t1 + after, ["a", "a"], ["b", "b"])[1]] == [("I1", 2)]
+    assert compare(base, t1, ["a", "a"], ["b", "b"])[1] == []  # two lines read as one
     less = log("WHY-LINE;1", "WHY-SPLIT;1;0;急いでるよ;search 200: 急いでる/M431=서두&AA@ (word 100) | よ/P200=요 (word 40)", "WHY-DROP;1;0;0;0:12;よ;る;")
     assert [f[0] for f in compare(base, less, ["a"], ["b"])[1]] == ["I3"]
     # T3, and a word of another token that changes; the second chunk has its own tokens.
     base = log("WHY-LINE;7", "WHY-SPLIT;7;0;色;search 100: 色/N110=색 (word 100)", "WHY-SPLIT;7;1;水を混ぜた;search 300: 水/N110=물 | 찬 (word 100) | を/P210=을 (word 40) | 混/N130=혼 (word 100) | ぜ/snd= (unknown-char 160) | た/snd= (unknown-char 160)",
                "WHY-DEFECT;7;1;2:6;armed;混/N130 | [ぜ/snd | た/snd]")
     assert base[0].tokens[1, 0][1][0] == (0, 1, "N110=물 | 찬"), base[0].tokens
-    t3 = log("WHY-LINE;7", "WHY-SPLIT;7;0;色;search 100: 色/N110=색 (word 100)", "WHY-SPLIT;7;1;水を混ぜた;search 300: 水/N110=물 | 찬 (word 100) | を/P210=을 (word 40) | 混/N130=혼 (word 100) | ぜた/N110=x (word 100)")
-    assert [j[:2] for j in compare(base, t3, [""] * 7, [""] * 6 + ["b"])[0]] == [("T3", 7)]
+    def t3(row):
+        return compare(base, log("WHY-LINE;7", "WHY-SPLIT;7;0;色;search 100: 色/N110=색 (word 100)", "WHY-SPLIT;7;1;水を混ぜた;search 300: 水/N110=물 | 찬 (word 100) | を/P210=을 (word 40) | 混/N130=혼 (word 100) | " + row),
+                       [""] * 7, [""] * 6 + ["b"])
+    assert [j[:2] for j in t3("ぜた/M437=x&AA@ (word 100)")[0]] == [("T3", 7)] and not t3("ぜた/M437=x&AA@ (word 100)")[1]
+    # No name, and no kana word of less than four characters that does not conjugate.
+    assert [f[0] for f in t3("ぜた/N110=x (word 100)")[1]] == [f[0] for f in t3("ぜた/N130=제타 (word 100)")[1]] == ["I4"]
     color = log("WHY-LINE;7", "WHY-SPLIT;7;0;色;search 100: 色/N130=시키 (word 100)", "WHY-SPLIT;7;1;水を混ぜた;search 300: 水/N110=물 | 찬 (word 100) | を混ぜ/M427=을 섞&AA@ (word 140) | た/snd= (unknown-char 160)")
     faults = compare(base, color, [""] * 7, [""] * 6 + ["b"])[1]
     assert [f[0] for f in faults] == ["I2", "I2", "I2", "I4"], faults
@@ -350,7 +419,7 @@ def self_test():
     weak = log("WHY-LINE;1", "WHY-SPLIT;1;0;行くさ;search 200: 行く/M411=가&AA@ (word 100) | さ/Q110= (word 100)", "WHY-DEFECT;1;0;0:0;weak;行く/M411 | さ/Q110*")
     assert weak[0].segments == {(0, 0): [(0, 3, False, [])]}, weak[0].segments
     gone = log("WHY-LINE;1", "WHY-SPLIT;1;0;行くさ;search 200: 行くさ/N110=x (word 100)")
-    assert [f[0] for f in compare(weak, gone, ["a"], ["b"])[1]] == ["I1", "I1"], compare(weak, gone, ["a"], ["b"])[1]
+    assert [f[0] for f in compare(weak, gone, ["a"], ["b"])[1]] == ["I1"] * 3, compare(weak, gone, ["a"], ["b"])[1]
     assert defect_pieces("[/N600 | [お/snd]") == ([("[", "N600"), ("お", "snd")], [(1, 2)])
     rows = census([(["WHY-DEFECT\t1\t0\t0:0\tarmed\t急いで/M431 | [る/snd] | よ/P200\n", "WHY-DEFECT\t2\t0\t0:0\tarmed\t[る/snd]\n",
                      "WHY-DEFECT\t3\t0\t0:0\tweak\tさ/Q110*\n", "WHY-DEFECT\t4\t0\t0:0\tarmed\t[ぬ/snd | へ/snd]\n"], ["a", "a", "b", "b"]),
