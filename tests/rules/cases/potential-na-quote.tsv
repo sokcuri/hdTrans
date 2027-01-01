@@ -127,3 +127,6 @@ cx:potential-na-quote:10	混んでいるなと注意を払った。	lacks:말라
 cx:potential-na-quote:10	人が集まっているなと車を止めた。	사람이 모여 있다고 차를 세웠다.	fix	rewrites
 cx:potential-na-quote:10	頑張っているなと褒められた。	힘내고 있다고 칭찬받았다.	fix	rewrites
 cx:potential-na-quote:12	走っているなと言って車を止めた。	달리고 있다고 해 차를 세웠다.	fix	rewrites
+cx:potential-na-quote:10	値段が高すぎるなと思った。	가격이 너무 비싸다고 생각했다.	fix	rewrites
+cx:potential-na-quote:12	静かすぎるなという感じだ。	너무 조용하다는 느낌이다.	fix	rewrites
+cx:potential-na-quote:10	食べすぎるなと言われた。	과식하지 말라는 말을 들었다.	keep	rewrites

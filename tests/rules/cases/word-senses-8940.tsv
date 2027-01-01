@@ -1,0 +1,85 @@
+# 규칙: LEX-8940
+rule	input	expected	kind	layer
+dict:w:49702	敵も味方も一緒くたになってる？	적도 아군도 한데 뒤섞여 있어?	fix	lookup
+dict:w:49702	全部一緒くたになって区別がつかない。	전부 한데 뒤섞여 구별이 되지 않는다.	fix	lookup
+dict:w:49700	なんでも一緒くたにするなよ。	뭐든 한데 뭉뚱그리지 마.	fix	lookup
+dict:w:49700	あんな奴と一緒くたにしないで！	그런 녀석과 한데 뭉뚱그리지 마!	fix	lookup
+dict:w:49701	味方も敵も一緒くたに扱う。	아군도 적도 한데 뭉뚱그려 취급한다.	fix	lookup
+dict:w:49703	一緒くたにされては困る。	한데 뭉뚱그려져서는 곤란하다.	fix	lookup
+dict:w:49704	一緒くたの扱いだ。	한데 뭉뚱그린 취급이다.	fix	lookup
+dict:jisjk:125873	これでは一緒くただ。	이것으로는 뒤범벅이다.	fix	lookup
+dict:w:49702	いっしょくたになって混ざる。	한데 뒤섞여 섞인다.	fix	lookup
+dict:w:49707	一しょくたにするな。	한데 뭉뚱그리지 마.	fix	lookup
+dict:kanaeq:49700	これではいっしょくただ。	이것으로는 뒤범벅이다.	fix	lookup
+dict:w:49702	一緒になってる？	함께 되어 있어?	keep	lookup
+dict:w:49700	一緒にするなよ。	함께 하지 마.	keep	lookup
+dict:w:49713	ずるするなよ！	꾀를 부리지 마!	fix	lookup
+dict:w:49713	ずるしたら負けだ。	꾀를 부리면 패배다.	fix	lookup
+dict:w:49713	ずるしてないよ。	꾀를 부리지 않았어.	fix	lookup
+dict:w:49786	ずるをした。	꾀를 부렸다.	fix	lookup
+dict:w:49786	ずるを許すな。	속임수를 용서하지 마.	keep	lookup
+dict:w:49714	ズルしてるでしょ。	꾀를 부리고 있지.	fix	lookup
+dict:w:49715	ずるはだめ！	속임수는 안 돼!	fix	lookup
+dict:w:49716	それはずるっこだ。	그것은 속임수다.	fix	lookup
+dict:w:49718	今日はずる休みだ。	오늘은 땡땡이다.	fix	lookup
+dict:w:49717	ずる休みしてる。	땡땡이 치고 있다.	keep	lookup
+dict:w:49719	ずるけるな。	꾀부리지 마.	keep	lookup
+dict:w:49720	赤ん坊がぐずる。	갓난아기가 칭얼거린다.	fix	lookup
+dict:w:49720	ぐずぐずするな。	꾸물꾸물하지 마.	keep	lookup
+dict:w:49721	心に通ずるものがある。	마음에 통하는 것이 있다.	fix	lookup
+dict:w:49721	心が通じる。	마음이 통한다.	keep	lookup
+dict:w:49722	犯人だと断ずるのは早い。	범인이라고 단정하는 것은 빠르다.	fix	lookup
+dict:w:49722	誘いを断る。	권유를 거절한다.	keep	lookup
+dict:w:49713	ずるずる引きずる。	질질 끈다.	keep	lookup
+dict:w:49713	席をゆずる。	자리를 양보한다.	keep	lookup
+dict:w:49713	それはずるいよ。	그것은 치사해.	keep	lookup
+dict:w:49713	対策を講ずる。	대책을 강구한다.	keep	lookup
+cx:bold-state:30	デザインがおもいきってるね。	디자인이 과감하네.	fix	rewrites
+cx:bold-state:30	なかなか思い切っとる。	꽤 과감하다.	fix	rewrites
+cx:bold-state:30	彼女をおもいきってる。	그녀를 단념하고 있다.	keep	rewrites
+cx:bold-state:30	あの人のことは思い切りました。	그 사람은 단념했습니다.	keep	rewrites
+cx:bold-state:30	どうしても思い切れない。	아무리 해도 단념할 수 없다.	keep	rewrites
+cx:bold-state:40	思い切っていますね。	과감하네요.	fix	rewrites
+cx:bold-state:40	デザインが思い切っている。	디자인이 과감하다.	fix	rewrites
+cx:bold-state:40	思い切って言おう。	과감히 말하자.	keep	rewrites
+cx:bold-state:40	思い切っていこう。	과감히 가자.	keep	rewrites
+cx:bold-state:50	あまり思い切っていない。	그다지 과감하지 않다.	fix	rewrites
+cx:bold-state:50	思い切って何もしない。	과감히 아무것도 하지 않는다.	keep	rewrites
+dict:w:49739	おもいきって言ってみた。	과감하게 말해 보았다.	fix	lookup
+dict:w:49750	思い切りがいい人だ。	과감한 사람이다.	fix	lookup
+dict:w:49753	思い切りのいい決断だ。	과감한 결단이다.	fix	lookup
+dict:w:49757	思い切りよくやめた。	과감하게 그만두었다.	fix	lookup
+dict:w:49750	思い切り遊んだ。	마음껏 놀았다.	keep	lookup
+dict:w:49750	思い切りが悪い。	선뜻 체념하지 못한다.	keep	lookup
+cx:taigi-thanks:10	大儀であった。	수고했다.	fix	rewrites
+cx:taigi-thanks:10	皆の者、大儀であった！	모든 사람, 수고했다!	fix	rewrites
+cx:taigi-thanks:10	此度は大儀であった。	이번은 수고했다.	fix	rewrites
+cx:taigi-thanks:10	「大儀であった」と言った。	「수고했다」라고 했다.	fix	rewrites
+cx:taigi-thanks:10	起き上がるのが大儀であった。	일어나는 것이 귀찮았다.	keep	rewrites
+cx:taigi-thanks:10	旅は大儀であった。	여행은 귀찮았다.	keep	rewrites
+cx:taigi-thanks:10	体が重く、大儀であった。	몸이 무겁고, 귀찮았다.	keep	rewrites
+cx:taigi-thanks:20	大儀じゃ。	수고했다.	fix	rewrites
+cx:taigi-thanks:20	皆の者 大儀である。	모든 사람 수고했다.	fix	rewrites
+cx:taigi-thanks:20	起きるのも大儀じゃ。	일어나는 것도 귀찮지.	keep	rewrites
+cx:taigi-thanks:20	大儀であるから寝る。	귀찮으니까 잔다.	keep	rewrites
+cx:taigi-thanks:20	大儀だ。	귀찮다.	keep	rewrites
+cx:taigi-thanks:20	大儀だったので寝た。	귀찮았기 때문에 잤다.	keep	rewrites
+cx:taigi-thanks:25	大儀じゃな。	수고했군.	fix	rewrites
+cx:taigi-thanks:25	大儀であるな。	수고했군.	fix	rewrites
+cx:taigi-thanks:25	歩くのも大儀じゃな。	걷는 것도 귀찮군.	keep	rewrites
+cx:taigi-thanks:30	此度は大儀であったな。	이번은 수고했군.	fix	rewrites
+cx:taigi-thanks:30	大儀であったぞ。	수고했다.	keep	rewrites
+cx:taigi-thanks:35	大儀じゃった。	수고했다.	fix	rewrites
+cx:taigi-thanks:35	歩くのも大儀じゃった。	!rule:cx:taigi-thanks:35	keep	rewrites
+cx:taigi-thanks:40	このたびは大儀でした。	이번에 수고했습니다.	fix	rewrites
+cx:taigi-thanks:40	このたびは 竜の討伐大儀でした。	이번에 용의 토벌 수고했습니다.	fix	rewrites
+cx:taigi-thanks:40	口をきくのも大儀でした。	말을 하는 것도 귀찮았습니다.	keep	rewrites
+cx:taigi-thanks:40	大儀でしたが、参りました。	귀찮았습니다만, 왔습니다.	keep	rewrites
+dict:w:49730	どこか相通ずるものがある。	어딘가 서로 통하는 것이 있다.	fix	lookup
+dict:w:49730	心が相通じる。	마음이 서로 통한다.	keep	lookup
+dict:w:49738	課長に任ずる。	과장에게 임명한다.	fix	lookup
+dict:w:49738	彼に任せずに行く。	그에게 맡기지 않고 간다.	keep	lookup
+dict:w:49743	えびと玉ねぎを炒め合わせます。	새우와 양파를 함께 볶습니다.	fix	lookup
+dict:w:49743	玉ねぎを炒める。	양파를 볶는다.	keep	lookup
+dict:w:49740	神様に手をあわせた。	신에게 손을 모았다.	fix	lookup
+dict:w:49740	手をあげた。	손을 들었다.	keep	lookup
