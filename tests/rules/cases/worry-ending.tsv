@@ -1,0 +1,28 @@
+# 규칙: GRM-8541
+rule	input	expected	kind	layer
+dict:jisjk:342094	紐がほどけないか心配にならないか。	끈이 풀리지 않는가 걱정이 되지 않는가.	fix	local
+dict:jisjk:342094	変な勧誘をしたりしないか心配だったので、	has:하지 않는가 걱정이었기 때문에	fix	local
+dict:jisjk:342094	心が壊れてしまわないか心配だ。	마음이 망가져버리지 않는가 걱정이다.	fix	local
+dict:jisjk:342094	そういうことにならないか心配ですけれども。	has:되지 않는가 걱정입니다만	fix	local
+dict:jisjk:342094	失礼なこと言ってしまわないか心配だし、	has:말해버리지 않는가 걱정이고	fix	local
+dict:jisjk:342094	悪い病気ではないかと心配になった。	나쁜 병이 아닐까 걱정이 되었다.	fix	local
+dict:jisjk:342094	来ないかと心配だ。	오지 않을까 걱정이다.	fix	local
+dict:jisjk:342094	誰かが見ちゃいないかと心配だ。	누군가가 보지는 않을까 걱정이다.	fix	local
+dict:jisjk:342094	忘れちゃいないか心配だ。	잊지는 않는가 걱정이다.	fix	local
+dict:jisjk:342094	連絡がないだろうか心配だ。	연락이 없을까 걱정이다.	fix	local
+dict:jisjk:342094	来ないかどうか心配だ。	오지 않는지 어떤지 걱정이다.	fix	local
+dict:jisjk:342094	連絡がないのか心配だ。	연락이 없는 건지 걱정이다.	fix	local
+dict:jisjk:342094	くだらない心配だ。	시시한 걱정이다.	fix	local
+dict:jisjk:342094	口に出せないほどの心配だった。	말할 수 없을 정도의 걱정이었다.	fix	local
+dict:jisjk:342094	熱はなかったが心配だ。	열은 없었지만 걱정이다.	fix	local
+dict:jisjk:342094	泣かなくて心配だったけど、	울지 않아서 걱정이었지만,	keep	local
+dict:jisjk:342094	最近は火事が多くて心配だよ。	최근에는 화재가 많아서 걱정이야.	keep	local
+dict:jisjk:342094	内容が多いので心配ですよね。	내용이 많아서 걱정이네요.	keep	local
+dict:jisjk:342094	姿が見えないから心配で探してた。	has:안 보여서 걱정이어서	keep	local
+dict:jisjk:342094	帰りが遅いんで心配だ。	돌아오는 길이 늦어서 걱정이다.	keep	local
+dict:jisjk:342094	帰りが遅いし心配だ。	돌아오는 길이 늦어서 걱정이다.	keep	local
+dict:jisjk:342094	帰りが遅いと心配だ。	돌아오는 길이 늦어서 걱정이다.	keep	local
+dict:jisjk:342094	連絡がないとは心配だ。	연락이 없어서 걱정이다.	keep	local
+dict:jisjk:342094	顔色が悪いせいか心配だ。	안색이 안 좋아서 걱정이다.	keep	local
+dict:jisjk:342094	連絡がないけど心配だ。	연락이 없어서 걱정이다.	keep	local
+dict:jisjk:342094	連絡がないとか心配だ。	연락이 없어서 걱정이다.	keep	local
