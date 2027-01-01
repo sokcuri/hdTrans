@@ -658,12 +658,6 @@ Entries HistoricalName(const dict::Snapshot& snap, const Runes& rs, std::string&
         if (whole == entries.end()) return;
         const auto [head, rest] = rowOf(s);
         if (head.empty() || text::SameKana(head + " " + rest, whole->second)) return;
-        // Another row of the name that reads it so keeps the reading (羽田次郎 하네다 지로, 하타 지로).
-        if (const std::size_t space = whole->second.find(' '); space != std::string::npos) {
-            const std::string x = whole->second.substr(0, space), y = whole->second.substr(space + 1);
-            const auto other = snap.FullNameOfParts(s, x, y);
-            if (text::SameKana(other.first, x) && text::SameKana(other.second, y)) return;
-        }
         entries.erase(whole);
         if (surname.empty() || snap.CutElsewhere(s, surname.size())) return;
         for (const auto& [part, word] : {std::pair(surname, head), std::pair(s.substr(surname.size()), rest)}) {

@@ -790,34 +790,17 @@ std::optional<std::size_t> Snapshot::FullNameClose(std::string_view s, std::size
     return close;
 }
 
-std::pair<std::string_view, std::string_view> Snapshot::NameWords(std::string_view key, std::string_view row) const {
-    const std::size_t space = row.find(' ');
-    if (space == std::string_view::npos) return {};
-    const std::string_view surname = row.substr(0, space), given = row.substr(space + 1);
-    if (!text::AllSyllables(surname) || !text::AllSyllables(given) || SaysWords(key, surname, given)) return {};
-    return {surname, given};
-}
-
 std::pair<std::string_view, std::string_view> Snapshot::FullName(std::string_view key) const {
     for (const Record& r : names_.Records(key)) {
-        if (r.codes != nullptr && r.codes->sem.HasPrefix("QPN")) return NameWords(key, r.target);
+        if (r.codes == nullptr || !r.codes->sem.HasPrefix("QPN")) continue;
+        const std::string_view row = r.target;
+        const std::size_t space = row.find(' ');
+        if (space == std::string_view::npos) return {};
+        const std::string_view surname = row.substr(0, space), given = row.substr(space + 1);
+        if (!text::AllSyllables(surname) || !text::AllSyllables(given) || SaysWords(key, surname, given)) return {};
+        return {surname, given};
     }
     return {};
-}
-
-std::pair<std::string_view, std::string_view> Snapshot::FullNameOfParts(std::string_view key, std::string_view surname, std::string_view given) const {
-    const auto first = FullName(key);
-    if (first.first.empty()) return {};
-    const std::vector<Record> rows = names_.Records(key);
-    if (rows.size() < 2) return first;
-    for (const auto same : {text::SameKana, text::SameSound}) {
-        for (const Record& r : rows) {
-            if (r.codes == nullptr || !r.codes->sem.HasPrefix("QPN")) continue;
-            const auto words = NameWords(key, r.target);
-            if (same(words.first, surname) && same(words.second, given)) return words;
-        }
-    }
-    return first;
 }
 
 bool Snapshot::CutElsewhere(std::string_view key, std::size_t at) const {
@@ -836,29 +819,6 @@ bool Snapshot::CutElsewhere(std::string_view key, std::size_t at) const {
         if (i != at && cut(i)) return true;
     }
     return false;
-}
-
-std::pair<std::string_view, std::string_view> Snapshot::FullNameOfParts(std::string_view key) const {
-    const auto first = [&](std::string_view part, bool person) -> std::string {
-        if (!AnyRune(part, text::IsKanji)) return text::FromKana(part, text::Preset::Fan);
-        for (const Dict* d : {&base_, &names_}) {
-            for (const Record& r : d->Records(part)) {
-                if (r.codes == nullptr || r.codes->dict.SourceOnly()) continue;
-                if (person ? r.codes->sem.HasCode("QPN") : std::string_view(r.codes->partText).substr(1).starts_with("13")) return std::string(r.target);
-            }
-        }
-        return {};
-    };
-    // By the persons of both parts first, then by any proper noun (阿波連 is a place).
-    for (const bool person : {true, false}) {
-        for (std::size_t at = DecodeRune(key).size; at < key.size(); at += DecodeRune(key.substr(at)).size) {
-            const std::string surname = first(key.substr(0, at), person), given = first(key.substr(at), person);
-            if (surname.empty() || given.empty()) continue;
-            const auto words = FullNameOfParts(key, surname, given);
-            if (text::SameSound(words.first, surname) && text::SameSound(words.second, given)) return words;
-        }
-    }
-    return FullName(key);
 }
 
 std::string Snapshot::SpelledByParts(std::string_view key, std::string_view row) const {
@@ -1069,8 +1029,6 @@ void Snapshot::NameEntries(std::string_view text, LookupMode mode, const LookupC
         // A confirmed key with a person row before an honorific is that person: its rows of other kinds stay out
         // (宵君 요이 군, where the noun row 초저녁 would leave 君 to the pronoun).
         const bool personOnly = person && lone == LoneKind::None && PersonCue(key, text.substr(m->n)) && NamePerson(key);
-        const auto from = static_cast<std::ptrdiff_t>(out.size());
-        const auto words = whole ? FullNameOfParts(key) : std::pair<std::string_view, std::string_view>();
         names_.EachRecord(m->k, [&](const Record& r) {
             const bool isPerson = r.codes->sem.HasPrefix("QPN");
             const PartCode p = r.codes->part;
@@ -1093,8 +1051,6 @@ void Snapshot::NameEntries(std::string_view text, LookupMode mode, const LookupC
             e.line = r.id;
             e.name = isPerson;
             e.nameLayer = true;
-            // Of several rows of a full name the one that its parts read comes first.
-            if (whole && NameWords(key, r.target) == words) std::rotate(out.begin() + from, out.end() - 1, out.end());
             return true;
         });
     }

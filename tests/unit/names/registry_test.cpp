@@ -911,8 +911,8 @@ HD_TEST(names_full_name_rows) {
     HD_CHECK_EQ(Scan(snap, "柳田國男さんが来た。\n柳田さんだ。").Render("柳田"), "야나기타");
     HD_CHECK_EQ(Scan(snap, "柳田國男さんが来た。\n柳田泉さんも来た。\n柳田さんだ。").Render("柳田"), "야나기다");
     HD_CHECK_EQ(Scan(snap, "信夫《のぶお》さんが来た。\n折口信夫さんも来た。").Render("折口信夫"), "오리구치 노부오");
-    // Of two rows the one that the parts read.
-    HD_CHECK_EQ(Scan(snap, "山本仁さんが来た。").Render("山本仁"), "야마모토 히토시");
+    // Of two rows the first, also where the parts read the other.
+    HD_CHECK_EQ(Scan(snap, "山本仁さんが来た。").Render("山本仁"), "야마모토 진");
     // The row is of 関 and 和知, and another person's 関和 reads by itself; the の after an old surname is no part of it.
     HD_CHECK_EQ(Scan(snap, "関和知さんが来た。\n関和さん、関和さんだ。").Render("関和"), "세키와");
     names::Registry noble = Scan(snap, "菅原道真さんが来た。\n菅原さん、菅原さんだ。");

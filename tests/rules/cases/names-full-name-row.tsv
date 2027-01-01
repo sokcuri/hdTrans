@@ -19,8 +19,8 @@ names:full-name-row	斎藤一博士が来た。	사이토 하지메 박사가 �
 names:full-name-row	吉野源三郎さんが来た。	요시노 겐자부로 씨가 왔다.	fix	names
 names:full-name-row	松浦武四郎が来た。	마츠우라 다케시로가 왔다.	fix	names
 names:full-name-row	杉原千畝さんが来た。	스기하라 치우네 씨가 왔다.	fix	names
-names:full-name-row	金子文子さんが来た。	가네코 후미코 씨가 왔다.	fix	names
-names:full-name-row	柳原白蓮さんが来た。	야나기와라 뱌쿠렌 씨가 왔다.	fix	names
+names:full-name-row	松岡康毅が来た。	마츠오카 야스타케가 왔다.	fix	names
+names:full-name-row	松岡康毅さんが来た。	마츠오카 야스타케 씨가 왔다.	fix	names
 names:full-name-row	川路聖謨が来た。	가와지 도시아키라가 왔다.	fix	names
 names:full-name-row	上村彦之丞大将が来た。	가미무라 히코노조 대장이 왔다.	fix	names
 names:full-name-row	水上滝太郎の本だ。	미나카미 다키타로의 책이다.	fix	names
@@ -59,6 +59,7 @@ names:full-name-row	折口信夫夫妻が来た。	오리구치 시노부 부부
 names:full-name-row	岸田劉生の絵だ。	기시다 류세이의 그림이다.	fix	names
 names:full-name-row	斎藤緑雨は作家だ。	사이토 료쿠우는 작가다.	fix	names
 names:full-name-row	折口信夫先生の本だ。	오리구치 시노부 선생님의 책이다.	keep	names
+names:full-name-row	松岡康毅先生が来た。	마츠오카 야스타케 선생님이 왔다.	keep	names
 names:full-name-row	折口信夫大臣が来た。	오리구치 시노부 대신이 왔다.	keep	names
 names:full-name-row	信夫さんが来た。	노부오 씨가 왔다.	keep	names
 names:full-name-row	柳田さんが来た。	야나기다 씨가 왔다.	keep	names

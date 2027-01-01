@@ -129046,8 +129046,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 三井住友海上	미츠이스미토모해상	N130	VGt		GN							names.428585
 三井住友海上あいおい生命	미츠이스미토모해상아이오이생명	N130	VGt		GN							names.428586
 三井保奈美	미츠이 호나미	N130	QPNVHn		GN							names.428587
-三井優介	미이 유스케	N130	QPNVHn		GN						みい ゆうすけ	names.428588
 三井優介	미츠이 유스케	N130	QPNVHn		GN							names.428589
+三井優介	미이 유스케	N130	QPNVHn		GN						みい ゆうすけ	names.428588
 三井哲夫	미츠이 데츠오	N130	QPNVHn		GN							names.428590
 三井大輝	미츠이 다이키	N130	QPNVHn		GN							names.428591
 三井好美	미츠이 요시미	N130	QPNVHn		GN							names.428592
@@ -137889,8 +137889,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 中川李枝子	나카가와 리에코	N130	QPNVHn		GN							names.437555
 中川杏奈	나카가와 안나	N130	QPNVHn		GN							names.437556
 中川根町	나카카와네정	N130	QCTVPl		GN							names.437557
-中川梨来	나카가와 리쿠	N130	QPNVHn		GN						なかがわ りく	names.437558
 中川梨来	나카가와 리라	N130	QPNVHn		GN						なかがわりら	names.437559
+中川梨来	나카가와 리쿠	N130	QPNVHn		GN						なかがわ りく	names.437558
 中川梨絵	나카가와 리에	N130	QPNVHn		GN							names.437560
 中川梨花	나카가와 리카	N130	QPNVHn		GN							names.437561
 中川正之	나카가와 마사유키	N130	QPNVHn		GN							names.437562
@@ -138247,8 +138247,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 中村亮太	나카무라 료타	N130	QPNVHn		GN							names.437913
 中村亮太朗	나카무라 료타로	N130	QPNVHn		GN							names.437914
 中村亮平	나카무라 료헤이	N130	QPNVHn		GN							names.437915
-中村仁	나카무라 진	N130	QPNVHn		GN						なかむらじん	names.437916
 中村仁	나카무라 히토시	N130	QPNVHn		GN							names.437917
+中村仁	나카무라 진	N130	QPNVHn		GN						なかむらじん	names.437916
 中村仁一	나카무라 진이치	N130	QPNVHn		GN							names.437918
 中村仁美	나카무라 히토미	N110			GN						なかむらひとみ	names.437919
 中村仁郎	나카무라 지로	N130	QPNVHn		GN							names.437920
@@ -138370,8 +138370,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 中村咲哉	나카무라 사쿠야	N130	QPNVHn		GN							names.438036
 中村哲	나카무라 테츠	N110			GN						なかむらてつ	names.438037
 中村哲平	나카무라 텟페이	N130	QPNVHn		GN							names.438038
-中村哲治	나카무라 테츠하루	N130	QPNVHn		GN						なかむらてつはる	names.438039
 中村哲治	나카무라 데츠지	N130	QPNVHn		GN							names.438040
+中村哲治	나카무라 테츠하루	N130	QPNVHn		GN						なかむらてつはる	names.438039
 中村唯	나카무라 유이	N130	QPNVHn		GN							names.438041
 中村啓一	나카무라 케이이치	N130	QPNVHn		GN							names.438042
 中村啓信	나카무라 히로토시	N130	QPNVHn		GN							names.438043
@@ -139824,8 +139824,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 中辻悦子	나카츠지 에츠코	N130	QPNVHn		GN							names.439495
 中込	나카고미	N130	QPNVHn	Wa	GN							names.439496
 中込佐知子	나카고메 사치코	N130	QPNVHn		GN							names.439497
-中込尚哉	나카고미 나오야	N130	QPNVHn		GN						なかごみ なおや	names.439498
 中込尚哉	나카고메 나오야	N130	QPNVHn		GN							names.439499
+中込尚哉	나카고미 나오야	N130	QPNVHn		GN						なかごみ なおや	names.439498
 中込正行	나카고미 마사유키	N130	QPNVHn		GN							names.439500
 中込町	나카고미정	N130	QCTVPl		GN							names.439501
 中込真理子	나카고미 마리코	N130	QPNVHn		GN							names.439502
@@ -140491,8 +140491,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 丸山圭三郎	마루야마 게이자부로	N130	QPNVHn		GN							names.440162
 丸山圭子	마루야마 케이코	N130	QPNVHn		GN							names.440163
 丸山城志郎	마루야마 조시로	N130	QPNVHn		GN						まるやま じょうしろう	names.440164
-丸山壮史	마루야마 소지	N130	QPNVHn		GN						まるやま そうじ	names.440165
 丸山壮史	마루야마 타케시	N130	QPNVHn		GN						まるやまたけし	names.440166
+丸山壮史	마루야마 소지	N130	QPNVHn		GN						まるやま そうじ	names.440165
 丸山壮大	마루야마 소타	N130	QPNVHn		GN							names.440167
 丸山夏鈴	마루야마 카린	N130	QPNVHn		GN						まるやま かりん	names.440168
 丸山大和	마루야마 야마토	N130	QPNVHn		GN							names.440169
@@ -140708,7 +140708,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 丸藤 亮	마루후지 료	N130	QPNVHn		GN						まるふじりょう	names.440379
 丸藤 翔	마루도 쇼	N130	QPNVHn		GN						まるふじ しょう	names.440380
 丸藤 翔	마루후지 쇼	N130	QPNVHn		GN						まるふじ しょう	names.440381
-丸藤亮	마루후지 료	N130	QPNVHn		GN							names.440382
+丸藤亮	마루도 료	N130	QPNVHn		GN						まるどうりょう	names.440382
 丸藤兄弟	마루후지 형제	N130	QPNVHn		GN							names.440383
 丸藤広貴	마루후지 히로키	N130	QPNVHn		GN						まるふじ ひろき	names.440384
 丸藤正道	마루후지 나오미치	N110			GN						まるふじなおみち	names.440385
@@ -141526,8 +141526,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 久保田貫一郎	구보타 간이치로	N130	QPNVHn		GN							names.441203
 久保田遼	구보타 료	N130	QPNVHn		GN							names.441204
 久保田陽	쿠보타 아키라	N130	QPNVHn		GN							names.441205
-久保田陽菜	쿠보타 하루나	N130	QPNVHn		GN						くぼた はるな	names.441206
 久保田陽菜	쿠보타 히나	N130	QPNVHn		GN						くぼたひな	names.441207
+久保田陽菜	쿠보타 하루나	N130	QPNVHn		GN						くぼた はるな	names.441206
 久保田雅人	쿠보타 마사토	N130	QPNVHn		GN							names.441208
 久保田順一	구보타 준이치	N130	QPNVHn		GN							names.441209
 久保田香織	쿠보타 카오리	N130	QPNVHn		GN							names.441210
@@ -141545,8 +141545,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 久保美奈子	쿠보 미나코	N130	QPNVHn		GN							names.441222
 久保義三	구보 요시조	N130	QPNVHn		GN							names.441223
 久保芳之	쿠보 요시유키	N130	QPNVHn		GN							names.441224
-久保英恵	쿠보 히데에	N130	QPNVHn		GN						くぼひでえ	names.441225
 久保英恵	쿠보 하나에	N130	QPNVHn		GN							names.441226
+久保英恵	쿠보 히데에	N130	QPNVHn		GN						くぼひでえ	names.441225
 久保菜穂子	구보 나오코	N130	QPNVHn		GN							names.441227
 久保藤次郎	구보 도지로	N130	QPNVHn		GN							names.441228
 久保裕一	구보 유이치	N130	QPNVHn		GN							names.441229
@@ -142349,8 +142349,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 乙巳年	을사년	N110			GN							names.442033
 乙巴素	을파소	N130	QPNVHn	Wb	GN							names.442034
 乙幡	옷파타	N130	QPNVHn	Wa	GN						おっぱた	names.442035
-乙幡忠志	오토하타 타다시	N130	QPNVHn		GN						おとはたただし	names.442036
 乙幡忠志	옷파타 타다시	N130	QPNVHn		GN						おっぱたただし	names.442037
+乙幡忠志	오토하타 타다시	N130	QPNVHn		GN						おとはたただし	names.442036
 乙幡美成	오토하타 미나	N130	QPNVHn		GN							names.442038
 乙幡麗	오토하타 레이	N130	QPNVHn		GN						おとはたれい	names.442039
 乙弥	이츠야	N130	QPNVHn	Wb	GN						いつや	names.442040
@@ -142849,7 +142849,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 九能	쿠노	N130	QPNVHn	Wb	GN						くのう	names.442535
 九能 小太刀	쿠노 코다치	N130	QPNVHn		GN						くのう こたち	names.442536
 九能 帯刀	쿠노 타테와키	N130	QPNVHn		GN						くのうたてわき	names.442537
-九能小太刀	쿠노 코다치	N130	QPNVHn		GN						くのうこたち	names.442538
+九能小太刀	쿠노 코타치	N130	QPNVHn		GN						くのうこたち	names.442538
 九能帯刀	쿠노 타테와키	N130	QPNVHn		GN						くのう たてわき	names.442539
 九能明	쿠노 아키라	N130	QPNVHn		GN						くのう あきら	names.442540
 九能校長	쿠노 교장	N130	QPNVHn		GN						くのうこうちょう	names.442541
@@ -144570,7 +144570,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 五代目 澤村四郎五郎	사와무라 시로고로 5세	N130	QPNVHn		GN							names.444288
 五代目 片岡市蔵	카타오카 이치조 V	N130	QPNVHn		GN							names.444289
 五代目水影	5대 미즈카게	N130	QPNVHn		GN						ごだいめみずかげ	names.444290
-五代目水影	테루미 메이	N130	QPNVHn		GN							names.444291
 五代目火影	츠나데	N130	QPNVHn	Wb	GN							names.444292
 五代目雷影	5대 라이카게	N130	QPNVHn		GN							names.444293
 五代目雷影	다루이	N130	QPNVHn	Wb	GN							names.444294
@@ -148114,8 +148113,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 人見きよし	히토미 키요시	N130	QPNVHn		GN							names.447879
 人見クリス	히토미 크리스	N130	QPNVHn		GN						ひとみ くりす	names.447880
 人見リナ	히토미 리나	N130	QPNVHn		GN						ひとみ りな	names.447881
-人見元基	히토미 모토키	N130	QPNVHn		GN						ひとみもとき	names.447882
 人見元基	히토미 겐키	N130	QPNVHn		GN							names.447883
+人見元基	히토미 모토키	N130	QPNVHn		GN						ひとみもとき	names.447882
 人見八重子	히토미 야에코	N130	QPNVHn		GN							names.447884
 人見勝人	히토미 가츠토	N130	QPNVHn		GN							names.447885
 人見勝太郎	히토미 카츠타로	N130	QPNVHn		GN							names.447886
@@ -149488,8 +149487,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 今池停留場	이마이케 정류장	N130	QCTVPl		GN							names.449294
 今沢	이마사와	N130	QPNVHn	Wa	GN							names.449295
 今沢ゆうか	이마사와 유우카	N130	QPNVHn		GN							names.449296
-今沢哲男	이마자와 테츠오	N130	QPNVHn		GN						いまざわてつお	names.449297
 今沢哲男	이마사와 테츠오	N130	QPNVHn		GN							names.449298
+今沢哲男	이마자와 테츠오	N130	QPNVHn		GN						いまざわてつお	names.449297
 今河駿	이마가와 슌	N130	QPNVHn		GN						いまがわしゅん	names.449299
 今治国際ホテル	이마바리 고쿠사이 호텔	N130	VGt		GN							names.449300
 今治城	이마바리성	N110			GN							names.449301
@@ -152031,8 +152030,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 伊崎龍次郎	이자키 류지로	N130	QPNVHn		GN							names.451855
 伊川	이가와	N130	QPNVHn	Wa	GN							names.451856
 伊川なち	이가와 나치	N130	QPNVHn		GN							names.451857
-伊川呼人	이카와 코토	N130	QPNVHn		GN						いかわこと	names.451858
 伊川呼人	이가와 요히토	N130	QPNVHn		GN						いがわよひと	names.451859
+伊川呼人	이카와 코토	N130	QPNVHn		GN						いかわこと	names.451858
 伊川愛梨	이가와 아이리	N130	QPNVHn		GN							names.451860
 伊川拓	이카와 다쿠	N130	QPNVHn		GN							names.451861
 伊川東吾	이가와 토고	N130	QPNVHn		GN							names.451862
@@ -154803,8 +154802,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 佐々木大光	사사키 타이코	N130	QPNVHn		GN						ささきたいこう	names.454645
 佐々木大和	사사키 야마토	N130	QPNVHn		GN						ささき やまと	names.454646
 佐々木大地	사사키 다이치	N110			GN						ささきだいち	names.454647
-佐々木大樹	사사키 다이주	N130	QPNVHn		GN							names.454648
 佐々木大樹	사사키 다이키	N130	QPNVHn		GN							names.454649
+佐々木大樹	사사키 다이주	N130	QPNVHn		GN							names.454648
 佐々木奈々	사사키 나나	N130	QPNVHn		GN							names.454650
 佐々木奈々子	사사키 나나코	N130	QPNVHn		GN							names.454651
 佐々木奈保美	사사키 나오미	N130	QPNVHn		GN							names.454652
@@ -161908,8 +161907,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 光延	미츠노부	N130	QPNVHn	Wa	GN						みつのぶ	names.461924
 光延 ジヨウ	미츠노부 지요	N130	QPNVHn		GN						みつのぶじよう	names.461925
 光延博愛	미츠노부 히로요시	N130	QPNVHn		GN							names.461926
-光延真鈴	미츠노부 마스즈	N130	QPNVHn		GN						みつのぶ ますず	names.461927
 光延真鈴	미츠노부 마린	N130	QPNVHn		GN						みつのぶまりん	names.461928
+光延真鈴	미츠노부 마스즈	N130	QPNVHn		GN						みつのぶ ますず	names.461927
 光弘	미츠히로	N130	QPNVHn	Wb	GN						みつひろ	names.461929
 光弾	광탄	N110			GN							names.461930
 光彌	미츠야	N130	QPNVHn	Wb	GN							names.461931
@@ -164047,7 +164046,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 八木澤	야기사와	N130	QPNVHn	Wa	GN							names.464088
 八木澤教司	야기사와 사토시	N130	QPNVHn		GN							names.464089
 八木澤翔	야기사와 쇼	N130	QPNVHn		GN							names.464090
-八木玄純	야기 시즈스미	N130	QPNVHn		GN							names.464091
+八木玄純	야기 하루즈미	N130	QPNVHn		GN						やぎはるずみ	names.464091
 八木瑛美莉	야기 에미리	N130	QPNVHn		GN							names.464092
 八木瑞生	야기 미즈오	N130	QPNVHn		GN							names.464093
 八木田	야기타	N130	QPNVHn	Wa	GN							names.464094
@@ -166290,8 +166289,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 内田瑞己	우치다 미즈키	N130	QPNVHn		GN							names.466355
 内田瑞穂	우치다 미즈호	N130	QPNVHn		GN							names.466356
 内田百閒	우치다 햣켄	N130	QPNVHn		GN							names.466357
-内田百香	우치다 모모코	N130	QPNVHn		GN						うちた ももこ	names.466358
 内田百香	우치다 모모카	N130	QPNVHn		GN						うちだももか	names.466359
+内田百香	우치다 모모코	N130	QPNVHn		GN						うちた ももこ	names.466358
 内田直之	우치다 나오유키	N130	QPNVHn		GN							names.466360
 内田直人	우치다 나오토	N130	QWK		GN						うちだなおと	names.466361
 内田直哉	우치다 나오야	N130	QPNVHn		GN							names.466362
@@ -169745,8 +169744,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 前嶋しょうこ	마에지마 쇼코	N130	QPNVHn		GN							names.469905
 前嶋和弘	마에시마 가즈히로	N130	QPNVHn		GN							names.469906
 前嶋昭人	마에지마 아키히토	N130	QPNVHn		GN							names.469907
-前嶋杏乃	마에지마 안노	N130	QPNVHn		GN						まえじまあんの	names.469908
 前嶋杏乃	마에지마 아노	N130	QPNVHn		GN							names.469909
+前嶋杏乃	마에지마 안노	N130	QPNVHn		GN						まえじまあんの	names.469908
 前嶋洋太	마에지마 요타	N130	QPNVHn		GN							names.469910
 前嶋美歩	마에시마 미호	N130	QPNVHn		GN							names.469911
 前嶋菜子	마에시마 나코	N130	QPNVHn		GN							names.469912
@@ -172579,8 +172578,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 加藤秀治郎	가토 슈지로	N130	QPNVHn		GN							names.472768
 加藤秀視	가토 히데미	N130	QPNVHn		GN						かとうひでみ	names.472769
 加藤竜二	가토 류지	N110			GN						かとうりゅうじ	names.472770
-加藤竜平	가토 료헤이	N130	QPNVHn		GN						かとう りょうへい	names.472771
 加藤竜平	가토 류헤이	N130	QPNVHn		GN							names.472772
+加藤竜平	가토 료헤이	N130	QPNVHn		GN						かとう りょうへい	names.472771
 加藤竜治	카토 료지	N130	QPNVHn		GN							names.472773
 加藤竜祥	카토 류쇼	N130	QPNVHn		GN							names.472774
 加藤節	가토 다카시	N130	QPNVHn		GN							names.472775
@@ -173692,7 +173691,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 勝田主計	쇼다 카즈에	N130	QPNVHn		GN							names.473907
 勝田久	카츠타 히사시	N130	QPNVHn		GN						かつたひさし	names.473908
 勝田久	히사시 카츠 타	N130	QPNVHn		GN							names.473909
-勝田吉太郎	가츠타 기치타로	N130	QPNVHn		GN							names.473910
+勝田吉太郎	가츠다 기치타로	N130	QPNVHn		GN							names.473910
 勝田和宏	쇼다 카즈히로	N130	QPNVHn		GN							names.473911
 勝田四方蔵	쇼다 요모조	N130	QPNVHn		GN							names.473912
 勝田市	가츠타시	N110			GN							names.473913
@@ -176920,8 +176919,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 千住明	센주 아키라	N130	QPNVHn		GN							names.477169
 千住町	센주정	N130	QCTVPl		GN							names.477170
 千住百一太郎	센주 햐쿠이치타로	N130	QPNVHn		GN						せんじゅひゃくいちたろう	names.477171
-千住百太郎	센주 모모타로	N130	QPNVHn		GN						せんじゅ ももたろう	names.477172
 千住百太郎	센쥬 햐쿠타로	N130	QPNVHn		GN						せんじゅひゃくたろ	names.477173
+千住百太郎	센주 모모타로	N130	QPNVHn		GN						せんじゅ ももたろう	names.477172
 千住真理子	센주 마리코	N130	QPNVHn		GN							names.477174
 千住警察署	센주 경찰서	N130	QCTVPl		GN							names.477175
 千住鎮雄	센쥬 시즈오	N130	QPNVHn		GN							names.477176
@@ -183757,8 +183756,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 古谷徹	후루야 토오루	N130	QPNVHn		GN							names.484126
 古谷悠河	후루야 유가	N130	QPNVHn		GN						ふるやゆうが	names.484127
 古谷悠河	후루타니 유가	N130	QPNVHn		GN							names.484128
-古谷拓郎	후루타니 다쿠로	N130	QPNVHn		GN						ふるたに たくろう	names.484129
 古谷拓郎	후루야 타쿠로	N130	QPNVHn		GN							names.484130
+古谷拓郎	후루타니 다쿠로	N130	QPNVHn		GN						ふるたに たくろう	names.484129
 古谷振一	후루야 신이치	N130	QPNVHn		GN							names.484131
 古谷敏	후루야 빈	N130	QPNVHn		GN							names.484132
 古谷敏郎	후루야 토시로	N130	QPNVHn		GN							names.484133
@@ -185780,8 +185779,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 吉木 りさ	요시키 리사	N130	QPNVHn		GN						よしき りさ	names.486186
 吉木りさ	요시키 리사	N130	QPNVHn		GN							names.486187
 吉木千沙都	요시키 치사토	N130	QPNVHn		GN						よしき ちさと	names.486188
-吉木悠佳	요시키 유카	N130	QPNVHn		GN						よしきゆうか	names.486189
 吉木悠佳	요시키 하루카	N130	QPNVHn		GN							names.486190
+吉木悠佳	요시키 유카	N130	QPNVHn		GN						よしきゆうか	names.486189
 吉木由美	요시키 유미	N130	QPNVHn		GN							names.486191
 吉木美和	요시키 미와	N130	QPNVHn		GN							names.486192
 吉木誉絵	요시키 노리에	N130	QPNVHn		GN							names.486193
@@ -190200,8 +190199,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 和田洋子	와다 히로코	N130	QPNVHn		GN							names.490716
 和田浩	와다 히로시	N130	QPNVHn		GN							names.490717
 和田浩治	와다 코지	N130	QPNVHn		GN							names.490718
-和田海佑	와다 가이유	N130	QPNVHn		GN						わだかいゆう	names.490719
 和田海佑	와다 미유	N130	QPNVHn		GN							names.490720
+和田海佑	와다 가이유	N130	QPNVHn		GN						わだかいゆう	names.490719
 和田源二	와다 겐지	N130	QPNVHn		GN							names.490721
 和田潤	와다 쥰	N130	QPNVHn		GN							names.490722
 和田理沙	와다 리사	N130	QPNVHn		GN							names.490723
@@ -195404,8 +195403,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 土井隆義	도이 다카요시	N130	QPNVHn		GN							names.496015
 土井隆雄	도이 다카오	N130	QPNVHn		GN							names.496016
 土井静羽	도이 시즈하	N130	QPNVHn		GN						どい しずは	names.496017
-土井飛雄馬	도이 히유마	N130	QPNVHn		GN						どい ひゆうま	names.496018
 土井飛雄馬	도이 휴마	N130	QPNVHn		GN							names.496019
+土井飛雄馬	도이 히유마	N130	QPNVHn		GN						どい ひゆうま	names.496018
 土井首村	도이노쿠비촌	N130	QCTVPl		GN							names.496020
 土亭秘訣	토정비결	N130	QWK		GN							names.496021
 土伯	토백	N130	QCTVPl		GN							names.496022
@@ -195808,7 +195807,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 土樽村	츠치타루촌	N130	QCTVPl		GN							names.496423
 土橋	츠치하시	N130	QPNVHn	Wa	GN						つちはし	names.496424
 土橋 正幸	도바시 마사유키	N130	QPNVHn		GN						どばしまさゆき	names.496425
-土橋 正樹	츠치하시 마사키	N130	QPNVHn		GN							names.496426
+土橋 正樹	도바시 마사키	N130	QPNVHn		GN						どばし まさき	names.496426
 土橋 正樹	츠치아시 마사키	N130	QPNVHn		GN							names.496427
 土橋とし子	츠치하시 도시코	N130	QPNVHn		GN							names.496428
 土橋りか	도바시 리카	N130	QPNVHn		GN						どばしりか	names.496429
@@ -195823,7 +195822,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 土橋晶	도바시 히카리	N130	QPNVHn		GN							names.496438
 土橋権左	도바시 곤자	N130	QPNVHn		GN						どばし ごんざ	names.496439
 土橋正幸	도바시 마사유키	N130	QPNVHn		GN							names.496440
-土橋正樹	츠치하시 마사키	N130	QPNVHn		GN							names.496441
+土橋正樹	도바시 마사키	N130	QPNVHn		GN							names.496441
 土橋真二郎	도바시 신지로	N130	QPNVHn		GN							names.496442
 土橋祐	도바시 유	N130	QPNVHn		GN						どばしゆう	names.496443
 土橋章宏	도바시 아키히로	N130	QPNVHn		GN							names.496444
@@ -198554,8 +198553,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 城戸誠	키도 마코토	N130	QPNVHn		GN						きど まこと	names.499228
 城戸香織	키도 카오리	N130	QPNVHn		GN						きと かおり	names.499229
 城所	키도코로	N130	QPNVHn	Wa	GN						きどころ	names.499230
-城所聖明	키도코로 키요아키	N130	QPNVHn		GN						きどころ きよあき	names.499231
 城所聖明	키도코로 세이메이	N130	QPNVHn		GN						きどころせいめい	names.499232
+城所聖明	키도코로 키요아키	N130	QPNVHn		GN						きどころ きよあき	names.499231
 城所英夫	키도코로 히데오	N130	QPNVHn		GN							names.499233
 城所龍磨	기도코로 류마	N110			GN						きどころりゅうま	names.499234
 城明	시로아키	N130	QPNVHn	Wa	GN						しろあき	names.499235
@@ -204138,8 +204137,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 大井赤亥	오오이 아카이	N130	QPNVHn		GN							names.504954
 大井車両基地	오이 차량기지	N130	QCTVPl		GN							names.504955
 大井駅	오이역	N130	QCTVPl		GN						おおいえき	names.504956
-大井麻利衣	오오이 마리에	N130	QPNVHn		GN						おおいまりえ	names.504957
 大井麻利衣	오이 마리	N130	QPNVHn		GN							names.504958
+大井麻利衣	오오이 마리에	N130	QPNVHn		GN						おおいまりえ	names.504957
 大亜門	다이아몬	N130	QPNVHn	Wb	GN						だいあもん	names.504959
 大亡命	대이주	N130	VGt		GN							names.504960
 大京中学校	대경중학교	N130	VGt		GN							names.504961
@@ -210807,7 +210806,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 天久 光聖	아마히사 코세이	N130	QPNVHn		GN						あまひさこうせい	names.511696
 天久 鷹央	아메쿠 타카오	N130	QPNVHn		GN						あめく たかお	names.511697
 天久保百合	아마쿠보 유리	N130	QPNVHn		GN						あまくぼゆり	names.511698
-天久光聖	아마히사 고세이	N130	QPNVHn		GN							names.511699
+天久光聖	아마쿠 고세이	N130	QPNVHn		GN						あまく こうせい	names.511699
 天久将馬	아메쿠 쇼마	N130	QPNVHn		GN						あめくしょうま	names.511700
 天久聖一	아마히사 마사카즈	N130	QPNVHn		GN							names.511701
 天久鷹央	아메쿠 타카오	N130	QPNVHn		GN						あめくたかお	names.511702
@@ -214841,8 +214840,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 奥田三吉	오쿠다 산키치	N130	QPNVHn		GN						おくた さんきち	names.515863
 奥田亀造	오쿠다 카메조	N130	QPNVHn		GN							names.515864
 奥田亡羊	오쿠다 보요	N130	QPNVHn		GN							names.515865
-奥田佳子	오쿠다 케이코	N130	QPNVHn		GN						おくだけいこ	names.515866
 奥田佳子	오쿠다 요시코	N130	QPNVHn		GN						おくだよしこ	names.515867
+奥田佳子	오쿠다 케이코	N130	QPNVHn		GN						おくだけいこ	names.515866
 奥田佳菜子	오쿠다 카나코	N130	QPNVHn		GN							names.515868
 奥田修二	오쿠다 슈지	N130	QPNVHn		GN							names.515869
 奥田剛郎	오쿠다 타케로	N130	QPNVHn		GN							names.515870
@@ -220656,9 +220655,9 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 安室ハロ	야스무로 하로	N130	QPNVHn		GN						やすむろ はろ	names.521850
 安室修	야스무로 오사무	N130	QPNVHn		GN							names.521851
 安室奈美恵	아무로 나미에	N110			GN						あむろなみえ	names.521852
-安室志穂	야스무로 시호	N130	QPNVHn		GN						やすむろ しほ	names.521853
 安室志穂	아무로 시호	N130	QPNVHn		GN							names.521854
-安室憲一	야스무로 겐이치	N130	QPNVHn		GN							names.521855
+安室志穂	야스무로 시호	N130	QPNVHn		GN						やすむろ しほ	names.521853
+安室憲一	아무로 켄이치	N130	QPNVHn		GN							names.521855
 安室村	야스무로촌	N130	QCTVPl		GN							names.521856
 安室満樹子	야스무로 마키코	N130	QPNVHn		GN							names.521857
 安室知	야스무로 사토루	N130	QPNVHn		GN							names.521858
@@ -221453,8 +221452,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 安芸津広	아키츠 히로시	N130	QPNVHn		GN							names.522647
 安芸津町	아키츠정	N130	QCTVPl		GN							names.522648
 安芸町	아키정	N130	QCTVPl		GN							names.522649
-安芸直治	아키 나오지	N130	QPNVHn		GN						あき なおじ	names.522650
 安芸直治	아키 나오하루	N130	QPNVHn		GN							names.522651
+安芸直治	아키 나오지	N130	QPNVHn		GN						あき なおじ	names.522650
 安芸真琴	마코토	N130	QPNVHn	Wb	GN							names.522652
 安芸真鈴	아키 마린	N130	QPNVHn		GN						あき まりん	names.522653
 安芸礼介	아키 레이스케	N130	QPNVHn		GN						あき れいすけ	names.522654
@@ -224236,7 +224235,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 宮原線	미야노하루선	N130	QCTVPl		GN						みやのはるせん	names.525452
 宮原美佐子	미야하라 미사코	N130	QPNVHn		GN							names.525453
 宮原華音	미야하라 카논	N130	QPNVHn		GN							names.525454
-宮原裕司	미야하라 유지	N130	QPNVHn		GN							names.525455
 宮原颯希	미야하라 사츠키	N130	QPNVHn		GN							names.525456
 宮口	미야구치	N130	QPNVHn	Wa	GN							names.525457
 宮口二郎	미야구치 지로	N130	QPNVHn		GN						みやぐちじろう	names.525458
@@ -225073,8 +225071,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 宮森智志	미야모리 사토시	N110			GN						みやもりさとし	names.526290
 宮森菜月	미야모리 나츠키	N130	QPNVHn		GN							names.526291
 宮橋	미야하시	N130	QPNVHn	Wa	GN						みやはし	names.526292
-宮橋夢菜	미야하시 유메나	N130	QPNVHn		GN						みやはしゆめな	names.526293
 宮橋夢菜	미야하시 유나	N130	QPNVHn		GN							names.526294
+宮橋夢菜	미야하시 유메나	N130	QPNVHn		GN						みやはしゆめな	names.526293
 宮次郎	미야지로	N130	QPNVHn	Wb	GN							names.526295
 宮武	미야타케	N130	QPNVHn	Wa	GN							names.526296
 宮武 颯	미야타케 하야테	N130	QPNVHn		GN						みやたけ はやて	names.526297
@@ -228183,8 +228181,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 小中 大	고나카 다이	N130	QPNVHn		GN						こなかだい	names.529488
 小中 大	코나카 마사루	N130	QPNVHn		GN							names.529489
 小中ガメラ	코나카 가메라	N110			GN						こなかがめら	names.529490
-小中千昭	오나카 치아키	N130	QPNVHn		GN						おなか ちあき	names.529491
 小中千昭	코나카 치아키	N130	QPNVHn		GN							names.529492
+小中千昭	오나카 치아키	N130	QPNVHn		GN						おなか ちあき	names.529491
 小中和哉	고나카 가즈야	N130	QPNVHn		GN							names.529493
 小中大	코나카 마사루	N130	QPNVHn		GN							names.529494
 小中川村	고나카가와촌	N130	QCTVPl		GN							names.529495
@@ -228544,8 +228542,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 小原明子	코하라 아키코	N130	QPNVHn		GN							names.529850
 小原春香	고하라 하루카	N130	QPNVHn		GN							names.529851
 小原村	오바라촌	N130	QCTVPl		GN						おばらむら	names.529852
-小原正和	오바라 마사카즈	N130	QPNVHn		GN						おばら まさかず	names.529853
 小原正和	오하라 마사카즈	N130	QPNVHn		GN						おはらまさかず	names.529854
+小原正和	오바라 마사카즈	N130	QPNVHn		GN						おばら まさかず	names.529853
 小原正子	오하라 마사코	N130	QPNVHn		GN							names.529855
 小原田村	고하라다촌	N130	QCTVPl		GN							names.529856
 小原由梨愛	오바라 유리아	N130	QPNVHn		GN							names.529857
@@ -231123,8 +231121,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 小森拓真	코모리 타쿠마	N130	QPNVHn		GN							names.532436
 小森朋典	코모리 토모노리	N130	QPNVHn		GN						こもり とものり	names.532437
 小森未彩	코모리 미사에	N130	QPNVHn		GN							names.532438
-小森朱季	코모리 아키	N130	QPNVHn		GN						こもりあき	names.532439
 小森朱季	코모리 슈키	N130	QPNVHn		GN							names.532440
+小森朱季	코모리 아키	N130	QPNVHn		GN						こもりあき	names.532439
 小森楓花	고모리 후카	N130	QPNVHn		GN						こもりふうか	names.532441
 小森琴世	고모리 코토요	N130	QPNVHn		GN							names.532442
 小森田	고모리다	N130	QPNVHn	Wa	GN							names.532443
@@ -232043,8 +232041,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 小田切進	오다기리 스스무	N130	QPNVHn		GN							names.533357
 小田切道治	오타기리 미치하루	N130	QPNVHn		GN							names.533358
 小田切長官	오다기리 장관	N130	QPNVHn		GN						おだぎりちょうかん	names.533359
-小田剛生	오다 타케오	N130	QPNVHn		GN						おだ たけお	names.533360
 小田剛生	오다 고세이	N130	QPNVHn		GN						おだごうせい	names.533361
+小田剛生	오다 타케오	N130	QPNVHn		GN						おだ たけお	names.533360
 小田勝	오다 마사루	N130	QPNVHn		GN							names.533362
 小田千尋	오다 지히로	N130	QPNVHn		GN							names.533363
 小田卓朗	오다 다쿠로	N130	QPNVHn		GN							names.533364
@@ -234670,8 +234668,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 尾上亮	오가미 료	N130	QPNVHn		GN						おがみりょう	names.536017
 尾上克郎	오노우에 가츠로	N130	QPNVHn		GN							names.536018
 尾上勇也	오노에 유야	N130	QPNVHn		GN							names.536019
-尾上十郎	오노에 주로	N130	QPNVHn		GN						おのえ じゅうろう	names.536020
 尾上十郎	오가미 쥬로	N130	QPNVHn		GN						おがみじゅうろう	names.536021
+尾上十郎	오노에 주로	N130	QPNVHn		GN						おのえ じゅうろう	names.536020
 尾上博美	오노에 히로미	N130	QPNVHn		GN							names.536022
 尾上卯多五郎	오노우에 우타고로	N130	QPNVHn		GN							names.536023
 尾上圭介	오노에 게이스케	N130	QPNVHn		GN							names.536024
@@ -236683,8 +236681,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 山室建徳	야마무로 겐토쿠	N130	QPNVHn		GN							names.538044
 山室恭子	야마무로 교코	N130	QPNVHn		GN							names.538045
 山室村	야마무로촌	N130	QCTVPl		GN							names.538046
-山室直儀	야마무로 나오노리	N130	QPNVHn		GN						やまむろ なおのり	names.538047
 山室直儀	야마무로 타다요시	N130	QPNVHn		GN						やまむろただよし	names.538048
+山室直儀	야마무로 나오노리	N130	QPNVHn		GN						やまむろ なおのり	names.538047
 山室耕	야마무로 코	N130	QPNVHn		GN							names.538049
 山室軍平	야마무로 군페이	N130	QPNVHn		GN							names.538050
 山室静	야마무로 시즈카	N130	QPNVHn		GN							names.538051
@@ -240126,8 +240124,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 岡本香了	오카모토 카오리	N130	QPNVHn		GN							names.541494
 岡本麗	오카모토 레이	N130	QPNVHn		GN							names.541495
 岡本麻弥	오카모토 마야	N130	QPNVHn		GN							names.541496
-岡本麻李	오카모토 마리	N130	QPNVHn		GN						おかもとまり	names.541497
 岡本麻李	오카모토 아사리	N130	QPNVHn		GN							names.541498
+岡本麻李	오카모토 마리	N130	QPNVHn		GN						おかもとまり	names.541497
 岡本麻見	오카모토 아사미	N130	QPNVHn		GN							names.541499
 岡村	오카무라	N130	QPNVHn	Wa	GN							names.541500
 岡村	오카촌	N130	QCTVPl		GN							names.541501
@@ -244968,7 +244966,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 川島陽子	카와시마 요코	N130	QPNVHn		GN							names.546363
 川島隆	가와시마 다카시	N130	QPNVHn		GN							names.546364
 川島隆太	카와시마 류타	N110			GN						かわしまりゅうた	names.546365
-川島雄三	카와시마 유조	N130	QPNVHn		GN						かわしまゆうぞう	names.546366
+川島雄三	카와시마 유조	N110			GN						かわしまゆうぞう	names.546366
 川島雄作	카와시마 유사쿠	N130	QPNVHn		GN							names.546367
 川島零士	카와시마 레이지	N130	QPNVHn		GN							names.546368
 川島麗	가와시마 우라라	N130	QPNVHn		GN						かわしまうらら	names.546369
@@ -251888,8 +251886,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 座天使のモア	좌천사 모아	N130	QPNVHn		GN						ざてんしのもあ	names.553409
 座天使エグエル	좌천사 에그엘	N130	QPNVHn		GN							names.553410
 座安	자안	N130	QPNVHn	Wa	GN						ざあん	names.553411
-座安琴希	자안 코토키	N130	QPNVHn		GN						ざあん ことき	names.553412
 座安琴希	자야스 코토키	N130	QPNVHn		GN							names.553413
+座安琴希	자안 코토키	N130	QPNVHn		GN						ざあん ことき	names.553412
 座布翔	자부 쇼	N130	QPNVHn		GN						ざぶしょう	names.553414
 座席	좌석	N110			GN							names.553415
 座敷わらし[ラグナ]	자시키와라시	N130	QPNVHn	Wb	GN						ざしきわらし	names.553416
@@ -263366,8 +263364,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 成松	나리마츠	N130	QPNVHn	Wa	GN						なりまつ	names.565520
 成松修	나리마츠 오사무	N130	QPNVHn		GN							names.565521
 成松慶彦	나리마츠 요시히코	N130	QPNVHn		GN							names.565522
-成松海悠	나루마츠 미유	N130	QPNVHn		GN						なるまつ みゆう	names.565523
 成松海悠	나리마츠 미유	N130	QPNVHn		GN						なりまつみゆ	names.565524
+成松海悠	나루마츠 미유	N130	QPNVHn		GN						なるまつ みゆう	names.565523
 成松町	나리마츠정	N130	QCTVPl		GN							names.565525
 成果	나루미	N110			GN						なるみ	names.565526
 成桂	이성계	N130	QPNVHn	Wb	GN						せいけい	names.565527
@@ -264953,7 +264951,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 戸部松実	도베 마츠미	N130	QPNVHn		GN							names.567172
 戸部民夫	도베 다미오	N130	QPNVHn		GN							names.567173
 戸部洋子	토베 요코	N130	QPNVHn		GN							names.567174
-戸部淑	도베 스나호	N130	QPNVHn		GN							names.567175
+戸部淑	도베 시즈카	N130	QPNVHn		GN						とべしとやか	names.567175
 戸部眞輔	토베 신스케	N130	QPNVHn		GN							names.567176
 戸部真理亜	토베 마리아	N130	QPNVHn		GN						とべまりあ	names.567177
 戸部翔	토베 카케루	N130	QPNVHn		GN							names.567178
@@ -284597,7 +284595,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 木星船団公社	목성선단공사	N110			GN						もくせいせんだんこうしゃ	names.587311
 木春	코하루	N130	QPNVHn	Wa	GN						こはる	names.587312
 木春 由乃	코하루 요시노	N130	QPNVHn		GN						こはるよしの	names.587313
-木春由乃	코하루 요시노	N130	QPNVHn		GN							names.587314
+木春由乃	키하루 요시노	N130	QPNVHn		GN						きはる よしの	names.587314
 木暮	코구레	N110			GN						こぐれ	names.587315
 木暮 公延	권준호	N130	QPNVHn	Wb	GN						こぐれ きみのぶ	names.587316
 木暮公延	권준호	N130	QPNVHn	Wb	GN							names.587317
@@ -288401,8 +288399,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 杉井 みぃ	스기이 미이	N130	QPNVHn		GN						すぎい みぃ	names.591150
 杉井みぃ	스기이 미이	N130	QPNVHn		GN							names.591151
 杉井ギサブロー	스기이 기사부로	N130	QPNVHn		GN							names.591152
-杉井儀三郎	스기이 기자부로	N130	QPNVHn		GN						すぎいぎざぶろう	names.591153
 杉井儀三郎	스기이 기사부로	N130	QPNVHn		GN						すぎいぎさぶろう	names.591154
+杉井儀三郎	스기이 기자부로	N130	QPNVHn		GN						すぎいぎざぶろう	names.591153
 杉井光	스기이 히카루	N130	QPNVHn		GN							names.591155
 杉井静子	스기 시즈코	N130	QPNVHn		GN							names.591156
 杉井颯	스기이 하야테	N130	QPNVHn		GN							names.591157
@@ -292011,7 +292009,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 村井容子	무라이 요코	N130	QPNVHn		GN							names.594764
 村井康司	무라이 고지	N130	QPNVHn		GN							names.594765
 村井康彦	무라이 야스히코	N130	QPNVHn		GN							names.594766
-村井弥兵衛	무라이 야베 III	N130	QPNVHn		GN							names.594767
+村井弥兵衛	무라이 야헤에	N130	QPNVHn		GN							names.594767
 村井弦斎	무라이 겐사이	N130	QPNVHn		GN							names.594768
 村井慎二	무라이 신지	N130	QPNVHn		GN							names.594769
 村井成仁	무라이 나루히토	N130	QPNVHn		GN							names.594770
@@ -292409,8 +292407,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 村田信之	무라타 노부유키	N130	QPNVHn		GN							names.595162
 村田修一	무라타 슈이치	N130	QPNVHn		GN							names.595163
 村田健	무라타 다케시	N130	QPNVHn		GN							names.595164
-村田充	무라타 미츠	N130	QPNVHn		GN						むらたみつ	names.595165
 村田充	무라타 미츠루	N130	QPNVHn		GN							names.595166
+村田充	무라타 미츠	N130	QPNVHn		GN						むらたみつ	names.595165
 村田兆治	무라타 조지	N130	QPNVHn		GN							names.595167
 村田光	무라타 히카루	N130	QPNVHn		GN						むらたひかる	names.595168
 村田光弘	무라타 미츠히로	N130	QPNVHn		GN							names.595169
@@ -295900,7 +295898,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 松井咲子	마츠이 사키코	N130	QPNVHn		GN							names.598684
 松井哲也	마츠이 테츠야	N130	QPNVHn		GN							names.598685
 松井大輔	마츠이 다이스케	N130	QPNVHn		GN							names.598686
-松井奏	마츠이 카나우	N130	QPNVHn		GN						まつい かなう	names.598687
+松井奏	마츠이 미나토	N130	QPNVHn		GN						まついみなと	names.598687
 松井孝允	마츠이 타카미츠	N130	QPNVHn		GN						まついたかみつ	names.598688
 松井孝典	마츠이 다카후미	N130	QPNVHn		GN							names.598689
 松井孝治	마츠이 고지	N130	QPNVHn		GN							names.598690
@@ -296844,8 +296842,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 松川菜々花	마츠카와 나나카	N130	QPNVHn		GN							names.599628
 松川藩	마츠카와번	N130	QCTVPl		GN							names.599629
 松川虎生	마츠카와 고	N110			GN						まつかわこう	names.599630
-松川裕輝	마츠카와 유키	N130	QPNVHn		GN						まつかわ ゆうき	names.599631
 松川裕輝	마츠카와 히로키	N130	QPNVHn		GN						まつかわひろき	names.599632
+松川裕輝	마츠카와 유키	N130	QPNVHn		GN						まつかわ ゆうき	names.599631
 松川貴則	마츠카와 타카노리	N130	QPNVHn		GN							names.599633
 松左	쇼사	N130	QPNVHn	Wb	GN						しょうさ	names.599634
 松帆村	마츠호촌	N130	QCTVPl		GN							names.599635
@@ -297374,7 +297372,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 松本凪生	마츠모토 나기	N130	QPNVHn		GN							names.600158
 松本利夫	마츠모토 도시오	N130	QPNVHn		GN							names.600159
 松本利秋	마츠모토 도시아키	N130	QPNVHn		GN							names.600160
-松本剛	마츠모토 고	N130	QPNVHn		GN						まつもと ごう	names.600161
+松本剛	마츠모토 츠요시	N130	QPNVHn		GN						まつもとつよし	names.600161
 松本剛吉	마츠모토 고키치	N130	QPNVHn		GN							names.600162
 松本剛彦	마츠모토 다케히코	N130	QPNVHn		GN							names.600163
 松本剛明	마츠모토 다케아키	N130	QPNVHn		GN							names.600164
@@ -297418,8 +297416,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 松本夏実	마츠모토 나츠미	N130	QPNVHn		GN							names.600202
 松本夏空	마츠모토 소라	N130	QPNVHn		GN							names.600203
 松本夕紀	마츠모토 유우키	N130	QPNVHn		GN							names.600204
-松本大	마츠모토 오키	N130	QPNVHn		GN						まつもとおおき	names.600205
 松本大	마츠모토 다이	N130	QPNVHn		GN						まつもとだい	names.600206
+松本大	마츠모토 오키	N130	QPNVHn		GN						まつもとおおき	names.600205
 松本大卒	마츠모토 다이소츠	N130	QPNVHn		GN							names.600207
 松本大地	마츠모토 다이치	N130	QPNVHn		GN							names.600208
 松本大学	마츠모토 대학	N130	VGt		GN							names.600209
@@ -299904,8 +299902,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 枝葉末節	지엽말절	N110			GN							names.602692
 枝葉柚希	에다하 유즈키	N130	QPNVHn		GN						えだはゆずき	names.602693
 枝見	에다미	N130	QPNVHn	Wa	GN						えだみ	names.602694
-枝見鏡花	에미 쿄카	N130	QPNVHn		GN						えみ きょうか	names.602695
 枝見鏡花	에다미 쿄카	N130	QPNVHn		GN							names.602696
+枝見鏡花	에미 쿄카	N130	QPNVHn		GN						えみ きょうか	names.602695
 枝豆	에다마메	N110			GN							names.602697
 枝豆のガキ	즌다몬	N130	QPNVHn	Wb	GN							names.602698
 枝里	에리	N130	QPNVHn	Wb	GN						えり	names.602699
@@ -301212,8 +301210,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 柳瀬観	야나세 노조무	N130	QPNVHn		GN							names.604001
 柳瀬詠歌	야나세 에이카	N130	QPNVHn		GN						やなせえいか	names.604002
 柳瀬詩織	야나세 시오리	N130	QPNVHn		GN						やなせ しおり	names.604003
-柳瀬雄之	야나세 타케유키	N130	QPNVHn		GN						やなせ たけゆき	names.604004
 柳瀬雄之	야나세 유지	N130	QPNVHn		GN						やなせゆうじ	names.604005
+柳瀬雄之	야나세 타케유키	N130	QPNVHn		GN						やなせ たけゆき	names.604004
 柳炅基	류경기	N130	QPNVHn	Wb	GN							names.604006
 柳炳勲	유병훈	N130	QPNVHn	Wb	GN							names.604007
 柳炳夏	유병하	N130	QPNVHn	Wb	GN							names.604008
@@ -302406,7 +302404,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 栗林菜々美	쿠리바야시 나나미	N130	QPNVHn		GN						くりばやし ななみ	names.605206
 栗林藍希	쿠리바야시 아이노	N130	QPNVHn		GN							names.605207
 栗林誠一郎	쿠리바야시 세이이치로	N130	QPNVHn		GN							names.605208
-栗林輝夫	구리바야시 대루오	N130	QPNVHn		GN							names.605209
+栗林輝夫	구리바야시 데루오	N130	QPNVHn		GN							names.605209
 栗林里莉	쿠리바야시 리리	N130	QPNVHn		GN							names.605210
 栗枝	쿠리에다	N130	QPNVHn	Wa	GN						くりえだ	names.605211
 栗枝 巴	쿠리에다 토모에	N130	QPNVHn		GN						くりえだ ともえ	names.605212
@@ -304423,8 +304421,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 桑野	쿠와노	N130	QPNVHn	Wa	GN						くわの	names.607240
 桑野みゆき	구와노 미유키	N130	QPNVHn		GN							names.607241
 桑野信義	쿠와노 노부요시	N130	QPNVHn		GN							names.607242
-桑野冴子	쿠와노 사에코	N130	QPNVHn		GN							names.607243
-桑野冴子	쿠와노 코지	N130	QPNVHn		GN							names.607244
+桑野冴子	쿠와노 사에코	N130	QPNVHn		GN							names.607244
 桑野幸徳	구와노 유키노리	N130	QPNVHn		GN							names.607245
 桑野晃輔	쿠와노 코스케	N130	QPNVHn		GN							names.607246
 桑野村	구와노촌	N130	QCTVPl		GN							names.607247
@@ -307822,7 +307819,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 森田柚花	모리타 유즈카	N130	QPNVHn		GN							names.610654
 森田桂介	모리타 게이스케	N130	QPNVHn		GN							names.610655
 森田桐矢	모리타 토우야	N130	QPNVHn		GN							names.610656
-森田樹優	모리타 키유	N130	QPNVHn		GN							names.610657
+森田樹優	모리타 미유	N130	QPNVHn		GN						もりたみゆ	names.610657
 森田次夫	모리타 츠구오	N130	QPNVHn		GN							names.610658
 森田欽二	모리타 킨지	N130	QPNVHn		GN							names.610659
 森田正光	모리타 마사미츠	N130	QPNVHn		GN							names.610660
@@ -313527,8 +313524,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 櫻井鈴	사쿠라이 스즈	N130	QPNVHn		GN						さくらいすず	names.616397
 櫻井鈴	사쿠라이 레이	N130	QPNVHn		GN							names.616398
 櫻井陽二	사쿠라이 요지	N130	QPNVHn		GN							names.616399
-櫻井陽菜	사쿠라이 하루나	N130	QPNVHn		GN						さくらいはるな	names.616400
 櫻井陽菜	사쿠라이 히나	N130	QPNVHn		GN						さくらいひな	names.616401
+櫻井陽菜	사쿠라이 하루나	N130	QPNVHn		GN						さくらいはるな	names.616400
 櫻井雪乃	사쿠라이 유키노	N130	QPNVHn		GN						さくらい ゆきの	names.616402
 櫻井雫	사쿠라이 시즈쿠	N130	QPNVHn		GN						さくらい しずく	names.616403
 櫻井音乃	사쿠라이 오토노	N130	QPNVHn		GN							names.616404
@@ -322588,7 +322585,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 池谷実悠	이케타니 미유	N130	QPNVHn		GN							names.625657
 池谷嵐	이케야 아라시	N130	QPNVHn		GN						いけや あらし	names.625658
 池谷幸雄	이케타니 유키오	N130	QPNVHn		GN							names.625659
-池谷浩一郎	이케타니 고이치로	N130	QPNVHn		GN							names.625660
+池谷浩一郎	이케야 고이치로	N130	QPNVHn		GN						いけや こういちろう	names.625660
 池谷猩子	이케다니 쇼코	N130	QPNVHn		GN						いけだにしょうこ	names.625661
 池谷理香子	이케타니 리카코	N130	QPNVHn		GN							names.625662
 池谷直樹	이케타니 나오키	N130	QPNVHn		GN							names.625663

@@ -1920,11 +1920,7 @@ void Registry::ReadPartsByRow() {
         bool surname = false, shared = false;
     };
     std::map<std::string, Word> words;  // the parts that the rows of their full names read otherwise
-    for (auto& [t, n] : scores_) {
-        if (n.row.size() == 2 && n.parts.size() == 2) {
-            const auto [surname, given] = snap_->FullNameOfParts(t, RenderPart(n.parts[0]), RenderPart(n.parts[1]));
-            n.row = {std::string(surname), std::string(given)};
-        }
+    for (const auto& [t, n] : scores_) {
         std::vector<std::string> parts = n.parts, row = n.row;
         if (!n.hasParts && !n.layer.empty()) {
             // A name before a title that reads as its row spells the whole.

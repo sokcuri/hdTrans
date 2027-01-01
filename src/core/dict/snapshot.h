@@ -381,10 +381,6 @@ public:
     // The surname and the given name of the first person row of the name layer for key in two Hangul words (折口信夫
     // 오리구치, 시노부), empty for none.
     std::pair<std::string_view, std::string_view> FullName(std::string_view key) const;
-    // FullName, but of the row that reads the two parts so where key has more than one (中村仁 나카무라 진, 나카무라 히토시).
-    std::pair<std::string_view, std::string_view> FullNameOfParts(std::string_view key, std::string_view surname, std::string_view given) const;
-    // The same with the parts read by their own first rows of persons, else of proper nouns, and by their sound in kana.
-    std::pair<std::string_view, std::string_view> FullNameOfParts(std::string_view key) const;
     // Whether the two words of FullName(key) read another cut of key than the one before byte at, by the rows of the parts
     // (堀末治 호리 스에지: 堀|末治, not 堀末|治).
     bool CutElsewhere(std::string_view key, std::size_t at) const;
@@ -479,8 +475,6 @@ private:
                      const std::vector<const UserEntry*>& owned, std::vector<UserEntry>& out) const;
     bool StrongName(std::string_view s, std::size_t n, std::optional<std::size_t> close = std::nullopt) const;
     bool SaysWords(std::string_view key, std::string_view first, std::string_view second) const;
-    // The surname and the given name that the Korean row of key writes, empty for a row that writes none.
-    std::pair<std::string_view, std::string_view> NameWords(std::string_view key, std::string_view row) const;
     bool TitleBorderUnsure(std::string_view s, std::size_t n, std::size_t close) const;
     bool GivenGoesOn(std::string_view s, std::size_t n, std::size_t close, bool whole) const;
     bool KanaWord(std::string_view s, std::size_t n, std::size_t close) const;

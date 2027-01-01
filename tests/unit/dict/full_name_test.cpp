@@ -150,14 +150,11 @@ HD_TEST(full_name_cut_of_the_row) {
     HD_CHECK(!elsewhere("斎藤", "大助"));  // no row
 }
 
-// Of two rows of a name the one that its parts read.
+// Of two rows of a name the first reads it in every place.
 HD_TEST(full_name_of_two_rows) {
     const Snapshot* snap = Dictionary();
     HD_REQUIRE(snap != nullptr);
-    HD_CHECK_EQ(std::string(snap->FullNameOfParts("斎藤仁").second), std::string("히토시"));
-    HD_CHECK_EQ(std::string(snap->FullNameOfParts("斎藤新").second), std::string("아라타"));
-    HD_CHECK_EQ(std::string(snap->FullNameOfParts("斎藤仁", "사이토", "히토시").second), std::string("히토시"));
-    HD_CHECK_EQ(std::string(snap->FullNameOfParts("斎藤仁", "사이토", "마사시").second), std::string("진"));
+    HD_CHECK_EQ(std::string(snap->FullName("斎藤仁").second), std::string("진"));
     LookupContext alone;
     const auto named = [&](const char* text) {
         for (const Candidate& c : snap->GetWordInfo(text, LookupMode::General, alone).list) {
@@ -166,7 +163,7 @@ HD_TEST(full_name_of_two_rows) {
         return std::string();
     };
     HD_CHECK_EQ(named("斎藤仁"), std::string("사이토 진"));
-    HD_CHECK_EQ(named("斎藤仁氏が来た"), std::string("사이토 히토시"));
+    HD_CHECK_EQ(named("斎藤仁氏が来た"), std::string("사이토 진"));
 }
 
 // Each word as the row of that part alone writes the same kana; another reading stays as in the row.
