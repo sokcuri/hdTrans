@@ -71,3 +71,6 @@ cx:neg-done:81	「恨んでない」	lacks:않았	keep	rewrites
 cx:neg-done:28	もう何も残ってない。	has:남지 않았다	fix	rewrites
 cx:neg-done:28	煙は上がってないわ	has:않았	fix	rewrites
 rewrite:result-state	全員そろってんだよ。	lacks:모이는	keep	rewrites
+cx:neg-done:85	おまえはまだ死んじゃいない。	has:죽지는 않았다	fix	rewrites
+cx:neg-done:84	まだ終わっちゃいないぞ。	has:끝나지는 않았어	fix	rewrites
+cx:neg-done:84	誰も聞いちゃいないさ。	has:듣지는 않아	keep	rewrites

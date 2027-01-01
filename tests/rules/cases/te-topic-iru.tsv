@@ -1,0 +1,120 @@
+# 규칙: GRM-8540, LEX-5014, GRM-8201
+rule	input	expected	kind	layer
+analysis:te-topic-iru	恩も感じちゃいるが、だからって	has:느끼고는 있지만	fix	analysis
+analysis:te-topic-iru	いろいろ試しちゃいるんですけどね。	has:시험하고는 있	fix	analysis
+analysis:te-topic-iru	そう思っちゃいるんだけど…	has:생각하고는 있는데	fix	analysis
+analysis:te-topic-iru	古びちゃいるけど 本物だよ。	has:오래되고는 있는데	fix	analysis
+analysis:te-topic-iru	わかっちゃいるんだけどな。	has:알고는 있는데	fix	analysis
+analysis:te-topic-iru	俺もいつかはと思っちゃいたけど	has:생각하고는 있었지만	fix	analysis
+analysis:te-topic-iru	聞いちゃいたけど 本当に若いんだね。	has:듣고는 있었지만	fix	analysis
+analysis:te-topic-iru	酒は飲んじゃいるが、	has:마시고는 있지만	fix	analysis
+analysis:te-topic-iru	このくらいで負けちゃいられない	has:지고 있을 수 없다	fix	analysis
+analysis:te-topic-iru	浮かれちゃいられないんだってば。	has:들뜨고 있을 수 없다	fix	analysis
+analysis:te-topic-iru	まだ終わっちゃいないぞ。	has:끝나지는 않았어	fix	analysis
+analysis:te-topic-iru	外れちゃいなかったけど	has:빗나가지는 않았지만	fix	analysis
+analysis:te-topic-iru	どこへも出かけちゃいないじゃないか	어디에도 나가지는 않잖아	fix	analysis
+analysis:te-topic-iru	気にしちゃいないつもりだったが	has:신경 쓰지는 않을 생각이었지만	fix	analysis
+analysis:te-topic-iru	こんなんじゃやられちゃいないわよ	이런 것은 당하지는 않아	fix	analysis
+analysis:te-topic-iru	自分でも分かっちゃいないんだ	스스로도 알지는 못한다	fix	analysis
+analysis:te-topic-iru	「ああ全然ダメ、なっちゃいないなぁ」	has:되지는 않네	fix	analysis
+analysis:te-topic-iru	別に私らは任されちゃいないわよ。	has:맡지는 않아	fix	analysis
+analysis:te-topic-iru	誰も覚えちゃいないんだ。	아무도 기억하지는 못한다.	fix	analysis
+analysis:te-topic-iru	名前も覚えちゃいない。	has:기억하지는 못한다.	keep	analysis
+analysis:te-topic-iru	誰も聞いちゃいない。	has:듣지는 않는다.	keep	analysis
+analysis:te-topic-iru	まだだ！ 終わっちゃいないプク！	lacks:않는 푸쿠	keep	analysis
+analysis:te-topic-iru	こうしちゃいられない。	has:이러고 있을 때가 아니다	keep	analysis
+analysis:te-topic-iru	食べちゃいます。	먹어버립니다.	keep	analysis
+analysis:te-topic-iru	食べちゃいそうだ。	먹어버릴 것 같다.	keep	analysis
+analysis:te-topic-iru	食べちゃいなよ。	먹어버려.	keep	analysis
+analysis:te-topic-iru	死んじゃいなさい！	has:죽어버	keep	analysis
+analysis:te-topic-iru	泣いちゃいたい。	lacks:울고는 있	keep	analysis
+analysis:te-topic-iru	負けちゃいやだ。	lacks:지고는 있	keep	analysis
+analysis:te-topic-iru	めっちゃいる。	엄청 있다.	keep	analysis
+normalize:casual-inee	心配すんな 別に殺しちゃいねえよ。	has:죽이지는 않았어	fix	normalize
+normalize:casual-inee	俺たちは 殺しちゃいねえ。	has:죽이지는 않았다	fix	normalize
+normalize:casual-inee	別に今はもう何とも思っちゃいねえよ。	has:생각하지는 않아	fix	normalize
+normalize:casual-inee	聞いちゃいねえ	듣지는 않는다	fix	normalize
+normalize:casual-inee	期待しちゃいねえよ。	has:기대하지는 않아	fix	normalize
+normalize:casual-inee	「死んじゃいねえんですよ！」。	has:죽지는 않았	fix	normalize
+normalize:casual-inee	俺らは その答えを持っちゃいねェ。	has:가지지는 않는다	fix	normalize
+normalize:casual-inee	こんな所に隠しちゃいねえだろ。	has:숨기지는 않	fix	normalize
+normalize:casual-inee	なんにもわかっちゃいねえなぁ。	has:알지는 못	fix	normalize
+normalize:casual-inee	まだ勝負は ついちゃいねえさ。	has:붙지는 않았어	fix	normalize
+normalize:casual-inee	達観できちゃいねえけど	has:달관할 수는 없는데	fix	normalize
+normalize:casual-inee	俺もひねくれちゃいねェが	has:비뚤어지지는 않지만	fix	normalize
+normalize:casual-inee	忙しいんだつきあっちゃいられねえよ。	has:사귀고 있을 수 없어	fix	normalize
+normalize:casual-inee	聞いちゃいらんねえや！	has:듣고 있을 수 없	fix	normalize
+normalize:casual-inee	どこにも全然載っていねえッ！	has:실려 있지 않아	fix	normalize
+normalize:casual-inee	親もいねえガキだ。	has:없는 꼬맹이	fix	normalize
+normalize:casual-inee	ちっちゃいねえ。	작구나.	keep	normalize
+normalize:casual-inee	手のいねえさん	lacks:없	keep	normalize
+normalize:casual-inee	赤い稲だねえ。	has:벼	keep	normalize
+normalize:drawn-te-topic	僕も負けちゃあいられない。	has:지고 있을 수 없다	fix	normalize
+normalize:drawn-te-topic	俺は殺しちゃあいないよ。	has:죽이지는 않았어	fix	normalize
+normalize:drawn-te-topic	死んじゃあいねえ。	죽지는 않았다.	fix	normalize
+normalize:drawn-te-topic	いつまでも子供じゃあいられない。	has:아이로는 있을 수 없다	fix	normalize
+normalize:drawn-te-topic	じゃあいるのか。	그럼 있는 건가.	keep	normalize
+normalize:drawn-te-topic	めっちゃあいたい。	엄청 만나고 싶다.	keep	normalize
+normalize:drawn-te-topic	聞く耳持ちゃあいなかったぞ！	lacks:가질 수 있	keep	normalize
+constraint:chau-verb-before-iru	遠くには行っちゃいねぇ。	멀리는 가지는 않는다.	fix	lookup
+constraint:chau-verb-before-iru	誰もついて来ちゃいねえか？	has:따라오지는 않	fix	lookup
+constraint:chau-verb-before-iru	俺は何もやっちゃいないよ。	lacks:치워	fix	lookup
+constraint:chau-verb-before-iru	早く行っちゃいなよ。	빨리 가버려.	keep	lookup
+constraint:chau-verb-before-iru	行っちゃいますよ。	가버려요.	keep	lookup
+constraint:chau-verb-before-iru	今のうちにやっちゃいたい。	lacks:고는 있	keep	lookup
+constraint:jau-verb-before-iru	まだしんじゃいないよ。	lacks:버려	fix	lookup
+constraint:jau-verb-before-iru	しんじゃいますよ。	죽어버려요.	keep	lookup
+constraint:ita-after-te	わかっちゃいたさ…	has:알고는 있었지	fix	lookup
+constraint:ita-after-te	彼の肩がいたさ。	lacks:있었지	keep	lookup
+constraint:itanda-after-te	なんとなく感じてはいたんだけど…。	has:느끼고는 있었는데	fix	lookup
+constraint:itanda-after-te	話をつけてはいたんだけど…。	has:붙이고는 있었는데	fix	lookup
+constraint:itanda-after-te	ここではいたんだけど、	lacks:고는 있	keep	lookup
+constraint:iru-form-after-te	前から知ってはいたみたいだ。	has:알고는 있던 것 같다	fix	lookup
+constraint:itatte-after-te	私としてはいたって真面目だ。	나로서는 매우 성실하다.	keep	lookup
+constraint:itatte-after-te	待っていたって無駄だ。	기다리고 있어도 쓸데없다.	keep	lookup
+cx:neg-done:83	まだ終わってはいない仕事がある。	has:끝나지는 않은 일	fix	rewrites
+cx:neg-done:83	誰も殺しちゃいないわけだ。	has:죽이지는 않은 것이다	fix	rewrites
+cx:neg-done:83	誰も憎んじゃいないわけだ。	has:미워하지는 않는 것이다	keep	rewrites
+cx:neg-done:84	まだ死んではいないけど	has:죽지는 않았	fix	rewrites
+cx:neg-done:84	何も消えてはいないけど	has:사라지지는 않	fix	rewrites
+cx:neg-done:84	まだ決まっちゃいないから	has:정해지지는 않았으니까	fix	rewrites
+cx:neg-done:84	今は殺しちゃいないよ。	has:죽이지는 않아	keep	rewrites
+cx:neg-done:84	誰も聞いてはいないよ。	has:듣지는 않아	keep	rewrites
+cx:neg-done:84	心配されるほど衰えちゃいないよ！	has:쇠하지는 않아	keep	rewrites
+cx:neg-done:85	おまえはまだ死んじゃいない。	has:죽지는 않았다	fix	rewrites
+cx:neg-done:85	まだ くたばっちゃいねぇ。	has:죽지는 않았다	fix	rewrites
+cx:neg-done:85	まだ戦いは終わっちゃいない。	has:끝나지는 않았다	fix	rewrites
+cx:neg-done:85	誰も憎んじゃいない。	아무도 미워하지는 않는다.	keep	rewrites
+cx:neg-done:85	今は殺しちゃいない。	has:죽이지는 않는다	keep	rewrites
+cx:neg-done:86	誰も気づいてはいないよ。	아무도 눈치채지는 못했어.	fix	rewrites
+cx:neg-done:86	誰も気づいちゃいないけど	has:눈치채지는 못했는데	fix	rewrites
+cx:neg-done:86	何も分かってはいないよ。	has:알지는 못해	keep	rewrites
+cx:neg-done:87	20万円を超えてはいないと思う	has:넘지는 않는다고 생각	fix	rewrites
+cx:neg-done:87	誰も憎んじゃいないんだ。	아무도 미워하지는 않는다.	fix	rewrites
+cx:neg-done:87	誰も憎んではいないよ。	has:미워하지는 않아	keep	rewrites
+cx:neg-done:88	何ひとつ分かってはいないという	has:알지는 못한다고 한다	fix	rewrites
+cx:neg-done:88	何も分かっちゃいないのね。	has:알지는 못하는구나	fix	rewrites
+cx:neg-done:88	正体も分かってはいないけど	has:알지는 못하는데	keep	rewrites
+rewrite:notyet-tense	誰も気づいちゃいない。	아무도 눈치채지는 못했다.	fix	rewrites
+rewrite:notyet-tense	まだ気づいてはいない人もいる。	has:눈치채지는 못한 사람	keep	rewrites
+rewrite:notyet-tense	何も分かっちゃいない人だ。	has:알지는 못하는 사람	fix	rewrites
+rewrite:notyet-tense	何も分かっちゃいないから、	has:알지는 못하니까	fix	rewrites
+dict:cha-iru:1	優しいままじゃいられない世界なんだから	has:다정한 채로는 있을 수 없는	fix	local
+dict:cha-iru:1	今のままじゃいられないかも	has:지금인 채로는 있을 수 없을지도	fix	local
+dict:cha-iru:1	正気じゃいられないよ。	제정신으로는 있을 수 없어.	fix	local
+dict:cha-iru:1	いつまでも落ち込んだままじゃいられない。	has:낙담한 채로는 있을 수 없다	keep	local
+dict:cha-iru:1	そのままじゃいられない。	그대로는 있을 수 없다.	keep	local
+dict:cha-iru:1	このままじゃいられない。	이대로는 있을 수 없다.	keep	local
+dict:cha-iru:1	ここじゃいられない。	lacks:으로는	keep	local
+dict:cha-iru:2	本人だって無事じゃいられませんよ。	has:무사하게는 있을 수 없어요	fix	local-ending
+dict:cha-iru:2	無事じゃないよ。	lacks:게는	keep	local-ending
+dict:cha-iru:3	本来であれば冷静ではいられないだろう。	has:냉정하게는 있을 수 없을	fix	local-ending
+dict:cha-iru:3	きっと自由ではいられないよ	has:자유롭게는 있을 수 없어	fix	local-ending
+dict:cha-iru:3	無事ではないよ。	lacks:게는	keep	local-ending
+dict:jisjk:343701	正気ではいられなくなる。	제정신으로는 있을 수 없게 된다.	fix	lookup
+dict:jisjk:343701	太郎ではいられない。	타로로는 있을 수 없다.	keep	lookup
+dict:novel-chatta-noka:19	別に殺しちゃいませんでしたが、	has:죽이지는 않았습니다만	fix	lookup
+dict:novel-chatta-noka:20	何とも思っちゃいませんので、	has:생각하지는 않으므로	fix	lookup
+dict:novel-chatta-noka:21	なっちゃいませんか？	되어버리지 않습니까?	fix	lookup
+dict:novel-chatta-noka:21	吐き出しちゃいませんか？	토해내버리지 않습니까?	fix	lookup
+dict:novel-chatta-noka:21	何とも思っちゃいませんよ。	has:생각하지는 않습니다	keep	lookup

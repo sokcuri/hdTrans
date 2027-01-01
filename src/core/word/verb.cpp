@@ -179,6 +179,9 @@ bool OruForm(std::string_view tail, int& branch, int& length) {
     return !(tail.substr(0, static_cast<std::size_t>(length)) == "って" && (rest.starts_with("いう") || rest.starts_with("言")));
 }
 
+// The たい of wanting said as てえ (言いてえ, 会いてぇ, 食べちゃいてえ), which starts like the て form.
+bool SlurredTai(std::string_view s) { return Starts(s, "てえ") || Starts(s, "てぇ") || Starts(s, "てー") || Starts(s, "てェ"); }
+
 // LEX-5014: whether the せ of a す verb that is the common transitive of its pair (動かす, 減らす) or is written in kana,
 // before rest, still continues the verb rather than its potential: before a て form that goes on to another act (動かせていく 움직여 간다,
 // 減らせてしまった), ながら or a pause. A て form before ている and its contractions (てる, てた, てん, てて, てます), ない,
@@ -500,8 +503,7 @@ bool Worker::TeAfterWaStem(std::string_view stem, std::string_view after) const 
         form = "いだ";
     } else if (Starts(after, "ちゃ")) {
     } else if (Starts(after, kJaTe)) {
-        // 言いてえ, 会いてぇ: the spoken たい.
-        if (Starts(after, "てえ") || Starts(after, "てぇ") || Starts(after, "てー") || Starts(after, "てェ")) return false;
+        if (SlurredTai(after)) return false;
     } else {
         if (!Starts(after, "た")) return false;
         // The たい family, the honorific たまえ (言いたまえ) and the compounds in ため, たて and
@@ -534,6 +536,19 @@ bool AnalyseVerbTail(std::string_view key, char kind, std::string_view tail, int
     branch = d.kind;
     length = static_cast<int>(Conjugation(d.patternKind, d.kind).size());
     return true;
+}
+
+bool IruAfterTopic(std::string_view rest) {
+    if (!Starts(rest, kJaI)) return false;
+    const std::string_view tail = rest.substr(kJaI.size());
+    if (dict::StartsWithMember(HDTRANS_CLASS("ending.iru-negative"), tail) > 0) return true;
+    int branch = 0, length = 0;
+    if (SlurredTai(tail) || !AnalyseVerbTail(kJaI, '7', tail, branch, length) || length == 0) return false;
+    if (branch == 2 || branch == 5 || branch == 11 || branch == 12 || branch == 13 || branch == 15 || branch == 17) return false;
+    // たがる, the たい of another person.
+    const std::string_view after = tail.substr(static_cast<std::size_t>(length));
+    int garu = 0;
+    return !(branch == 6 && Starts(after, kJaGa) && AnalyseVerbTail(kJaGa, '8', after.substr(kJaGa.size()), garu, length));
 }
 
 // Checks what follows a verb's conjugation and looks up the ending (the direct group).
@@ -1257,6 +1272,37 @@ bool Item::AcceptVerbContinuation(Record* following) {
         else auxHead = head.front();
     } else if (!readsHaru()) {
         ending = endingGroup(rest);
+        // LEX-5014: a ちゃ before a form of いる that no しまい begins (IruAfterTopic) is the は after the て form: the last kana of
+        // the ちゃ is read as は, and the ending on the て form (恩は感じちゃいるが 느끼고는 있지만, 負けちゃいられない 지고 있을 수 없다,
+        // 殺しちゃいないし 죽이지는 않고). A row of the ちゃ form for the bare negative stays where the clause ends with it
+        // (誰も聞いちゃいない。 듣지는 않는다), or with a run of katakana after it, a call or a tag of speech (終わっちゃいないプク！).
+        bool own = ending != nullptr && ending->length > static_cast<int>(kJaI.size());
+        if (own) {
+            std::string_view past = From(rest, ending->length);
+            while (NameClassOf(past) == kClassKatakana) past.remove_prefix(text::DecodeRune(past).size);
+            own = Classify(past) == 0;
+        }
+        if (base.kind == 17 && w->settings.text && queryAllowed && !own && IruAfterTopic(rest)) {
+            const Detail saved = base;
+            const int chaWidth = patternWidth, chaLength = sourceLength;
+            const std::string_view chaTail = tail;
+            base.kind = 7;
+            if (matched) {
+                sourceLength -= static_cast<int>(kJaHa.size());
+                tail = From(text, sourceLength + start);
+            } else {
+                patternWidth -= WidthOf(kJaHa);
+            }
+            if (Group* g = endingGroup(w->arena.Keep(std::string(kJaHa) + std::string(after().substr(kJaHa.size())))); g != nullptr) {
+                ending = g;
+            } else {
+                base = saved;
+                patternWidth = chaWidth;
+                sourceLength = chaLength;
+                tail = chaTail;
+            }
+            length = sourceLength + pattern();
+        }
     }
     // V連用形 + やがる without an ending of its own conjugates as the verb in the form
     // of やがる (書きやがったので 썼으므로); its やがれ is always the imperative.

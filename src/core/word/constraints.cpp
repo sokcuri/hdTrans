@@ -101,13 +101,19 @@ constexpr ConstraintRule kRules[] = {
     {"n-after-verb", ConstraintWord::Source, "ん", ConstraintContext::AfterVerbEnding, ConstraintReject::Target,
      "동사 た·だ·る 바로 뒤의 ん은 감탄사 응이 아님 (終わったん？ 끝난 응? → 끝난?)", "응"},
     {"ita-after-te", ConstraintWord::Source, "いた", ConstraintContext::AfterTeNotAdjective, ConstraintReject::Word,
-     "て·で 바로 뒤의 いた는 형용사 어미가 붙지 않으면 痛い·傷む가 아니라 いる의 과거 (捨てられていたんです 버려져 손상되어 → 버려져 있었습니다)", {}},
-    {"itanda-after-te", ConstraintWord::Source, "いたんだ", ConstraintContext::AfterTe, ConstraintReject::Word,
-     "て·で 바로 뒤의 いたんだ는 한 말 있었다가 아니라 いる의 과거와 んだ라서 ていた와 같이 읽음 (食べていたんだ 먹어 있었다 → 먹고 있던 거야)", {}},
-    {"iru-form-after-te", ConstraintWord::IruForm, "", ConstraintContext::AfterTe, ConstraintReject::Word,
-     "て, で 바로 뒤에서 いる의 활용형과 같은 글자로 시작하는 낱말은 그 낱말이 아니라 いる의 활용 (固まっていろよ 굳어져 색이야 → 굳어져 있어라, 何していようかな 뭐해 이상한가 → 뭐하고 있을까)", {}},
+     "て, で 바로 뒤의 いた는 형용사 어미가 붙지 않으면 痛い, 傷む가 아니라 いる의 과거 (捨てられていたんです 버려져 손상되어 → 버려져 있었습니다, わかっちゃいたさ)", {}},
+    {"itanda-after-te", ConstraintWord::Source, "いたんだ", ConstraintContext::AfterTeForm, ConstraintReject::Word,
+     "て, で 바로 뒤의 いたんだ는 한 말 있었다가 아니라 いる의 과거와 んだ라서 ていた와 같이 읽음 (食べていたんだ 먹어 있었다 → 먹고 있던 거야, 感じてはいたんだけど)", {}},
+    {"iru-form-after-te", ConstraintWord::IruForm, "", ConstraintContext::AfterTeForm, ConstraintReject::Word,
+     "て, で 바로 뒤에서 いる의 활용형과 같은 글자로 시작하는 낱말은 그 낱말이 아니라 いる의 활용 (固まっていろよ 굳어져 색이야 → 굳어져 있어라, 何していようかな 뭐해 이상한가 → 뭐하고 있을까, 聞いてはいたみたい)", {}},
+    {"itatte-after-te", ConstraintWord::Source, "いたって", ConstraintContext::AfterTe, ConstraintReject::Word,
+     "て, で 바로 뒤의 いたって는 至って가 아니라 いる의 활용 (待っていたって無駄だ). は 뒤는 至って다 (彼にとってはいたって普通だ 그에게는 매우 보통이다)", {}},
     {"iru-past-after-te", ConstraintWord::Source, "い", ConstraintContext::AfterTeBeforeTa, ConstraintReject::NonVerbs,
      "て, で 바로 뒤에서 た가 이어지는 い는 いい의 어간이 아니라 いる (待っていたって 기다려도 좋아도 → 기다리고 있어도)", {}},
+    {"chau-verb-before-iru", ConstraintWord::EndsInSource, "ちゃ", ConstraintContext::BeforeIru, ConstraintReject::AllVerbs,
+     "いない, いるが, いられない 앞의 行っちゃ, 来ちゃ는 行っちゃう가 아니라 行っては (遠くには行っちゃいない 멀리는 가버려 않는다 → 멀리는 가지는 않는다). 行っちゃいな, 行っちゃいます는 그대로", {}},
+    {"jau-verb-before-iru", ConstraintWord::EndsInSource, "じゃ", ConstraintContext::BeforeIru, ConstraintReject::AllVerbs,
+     "ちゃ와 같다 (しんじゃいない)", {}},
     {"hashi-before-te", ConstraintWord::Source, "はし", ConstraintContext::AfterWordBeforeTe, ConstraintReject::Word,
      "앞에 말이 있고 て가 바로 이어지는 はし는 箸나 橋가 아니라 は와 する의 て형 (感じはしていた 느낌 젓가락이라고 있었다 → 느낌은 하고 있었다)", {}},
     {"tara-before-shii", ConstraintWord::EndsInSource, "たら", ConstraintContext::BeforeShii, ConstraintReject::Word,
@@ -774,6 +780,11 @@ bool StartsWithAny(std::string_view s, std::span<const std::string_view> list) {
     return std::any_of(list.begin(), list.end(), [s](std::string_view p) { return s.starts_with(p); });
 }
 
+// Whether the text before a word ends in a て form, or in the は, ちゃ or じゃ of one (ending.te-topic).
+bool EndsInTeForm(std::string_view preceding) {
+    return preceding.ends_with("て") || preceding.ends_with("で") || dict::EndsWithMember(HDTRANS_CLASS("ending.te-topic"), preceding) > 0;
+}
+
 // Whether s is what may follow the だけ of いただけ: a member of copula.after-dake, or no letter
 // (いただけだ, いただけなんです, いただけ〜).
 bool DakeEnds(std::string_view s) {
@@ -844,7 +855,7 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
     case ConstraintContext::BeforeAgaru:
         return after.starts_with("上が");
     case ConstraintContext::AfterTeBeforeTa:
-        return (preceding.ends_with("て") || preceding.ends_with("で")) && after.starts_with("た");
+        return after.starts_with("た") && EndsInTeForm(preceding);
     case ConstraintContext::AfterTeBeforeDake:
         return (preceding.ends_with("て") || preceding.ends_with("で")) && after.starts_with("け") &&
                DakeEnds(after.substr(std::string_view("け").size()));
@@ -1062,13 +1073,16 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
                            [&](std::string_view e) { return lead.EndsWith(e); });
     case ConstraintContext::NotAfterQuantity:
         return !EndsInQuantity(lead.Text());
+    case ConstraintContext::BeforeIru:
+        return IruAfterTopic(after);
     case ConstraintContext::AfterSmallTsu:
         return preceding.ends_with("っ") || preceding.ends_with("ッ");
     case ConstraintContext::AfterTeNotAdjective:
-        return (preceding.ends_with("て") || preceding.ends_with("で")) &&
-               dict::StartsWithMember(HDTRANS_CLASS("follower.ita"), after) == 0;
+        return EndsInTeForm(preceding) && dict::StartsWithMember(HDTRANS_CLASS("follower.ita"), after) == 0;
     case ConstraintContext::AfterTe:
         return preceding.ends_with("て") || preceding.ends_with("で");
+    case ConstraintContext::AfterTeForm:
+        return EndsInTeForm(preceding);
     case ConstraintContext::NotBeforeNoun: {
         const int next = NameClassOf(FirstChar(after));
         return next != kClassKanji && next != kClassKatakana;

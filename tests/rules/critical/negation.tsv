@@ -1,4 +1,4 @@
-# 규칙: MNG-1, MNG-15, MNG-16, GRM-50, GRM-51, GRM-55, GRM-62, LEX-18, MNG-7, MNG-8, MNG-9, GRM-45, GRM-46, GRM-3400, GRM-8100, GRM-8101, GRM-8102, GRM-17, GRM-8234, GRM-8236, LEX-8375, GRM-8271, GRM-8470, LEX-5076, GRM-60, LEX-8331, LEX-8470
+# 규칙: MNG-1, MNG-15, MNG-16, GRM-50, GRM-51, GRM-55, GRM-62, LEX-18, MNG-7, MNG-8, MNG-9, GRM-45, GRM-46, GRM-3400, GRM-8100, GRM-8101, GRM-8102, GRM-17, GRM-8234, GRM-8236, LEX-8375, GRM-8271, GRM-8470, LEX-5076, GRM-60, LEX-8331, LEX-8470, GRM-8540
 # 규칙: MNG-1, MNG-15, MNG-16, GRM-50, GRM-51, GRM-55, GRM-62, LEX-18, MNG-7, MNG-8, MNG-9, GRM-45, GRM-46, GRM-3400, GRM-8100, GRM-8101, GRM-8102, GRM-17, GRM-8234, GRM-8236, GRM-8472, GRM-8473
 rule	input	expected	kind	layer
 verb:synthetic-causative-potential	これ以上 続けさせられないってさ｡	has:계속하게 할 수 없	fix	analysis
@@ -211,3 +211,14 @@ sound:contracted-oru	手直しとかないんですか。	has:없습니까	fix	s
 sound:contracted-oru	薬を出しとかないで。	has:두지 마	keep	sound
 sound:contracted-oru	見直しとかないといけない。	has:두어야	keep	sound
 sound:contracted-oru	これ聞いとかなかったら困る。	has:들어 두지 않으면	keep	sound
+normalize:casual-inee	心配すんな 別に殺しちゃいねえよ。	has:죽이지는 않	fix	normalize
+normalize:casual-inee	俺たちは 殺しちゃいねえ。	has:죽이지는 않	fix	normalize
+normalize:casual-inee	「死んじゃいねえんですよ！」。	has:죽지는 않	fix	normalize
+normalize:casual-inee	聞いちゃいねえ	has:듣지는 않	fix	normalize
+normalize:casual-inee	なんにもわかっちゃいねえなぁ。	has:알지는 못	fix	normalize
+normalize:casual-inee	忙しいんだつきあっちゃいられねえよ。	has:사귀고 있을 수 없	fix	normalize
+constraint:chau-verb-before-iru	遠くには行っちゃいねぇ。	has:가지는 않	fix	lookup
+analysis:te-topic-iru	浮かれちゃいられないんだってば。	has:들뜨고 있을 수 없	fix	analysis
+analysis:te-topic-iru	恩も感じちゃいるが、だからって	has:느끼고는 있지만	fix	analysis
+analysis:te-topic-iru	早く食べちゃいなよ。	has:먹어버려	keep	analysis
+analysis:te-topic-iru	死んじゃいそうだ。	has:죽어버릴 것 같다	keep	analysis

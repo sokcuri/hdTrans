@@ -623,6 +623,26 @@ HD_TEST(pipeline_dialect_forms_ten_after_question) {
     HD_CHECK_EQ(forms("怒ってんけどいつ怒ってんけど"), std::string("怒ったんだけどいつ怒ってんけど"));
 }
 
+// A drawn ちゃあ or じゃあ before いる is the ては or では of a て form, and before いられる the では of a noun; not the んじゃあ and じゃあ of
+// then, an adverb, or the 持ちゃあ of 持てば.
+HD_TEST(pipeline_dialect_forms_drawn_te_topic) {
+    RunLookup runs;
+    runs.vowelStem = [](const void*, std::string_view stem) { return OneOfWords(stem, {"見", "来"}); };
+    const auto forms = [&](std::string_view text) { return DialectForms(text, runs); };
+    HD_CHECK_EQ(forms("負けちゃあいられない"), std::string("負けてはいられない"));
+    HD_CHECK_EQ(forms("知っちゃあいるが"), std::string("知ってはいるが"));
+    HD_CHECK_EQ(forms("死んじゃあいないよ"), std::string("死んではいないよ"));
+    HD_CHECK_EQ(forms("分かっちゃーいたんだ"), std::string("分かってはいたんだ"));
+    HD_CHECK_EQ(forms("見ちゃあいられない"), std::string("見てはいられない"));
+    HD_CHECK_EQ(forms("子供じゃあいられない"), std::string("子供じゃいられない"));
+    HD_CHECK_EQ(forms("持ちゃあいなかった"), std::string("持ちゃあいなかった"));
+    HD_CHECK_EQ(forms("めっちゃあいた"), std::string("めっちゃあいた"));
+    HD_CHECK_EQ(forms("んじゃあいるのか"), std::string("んじゃあいるのか"));
+    HD_CHECK_EQ(forms("じゃあいるのか"), std::string("じゃあいるのか"));
+    HD_CHECK_EQ(forms("言っちゃあいけない"), std::string("言っちゃあいけない"));
+    HD_CHECK_EQ(forms("おちゃあいる？"), std::string("おちゃあいる？"));
+}
+
 HD_TEST(pipeline_spoken_forms_name_in_tan) {
     RunLookup runs;
     runs.verbForm = [](const void*, std::string_view) { return false; };
@@ -918,6 +938,16 @@ HD_TEST(pipeline_rewrite_casual) {
         {"赤いいすね"sv, "赤いいすね"sv},
         {"それ、いいすね"sv, "それ、いいっすね"sv},
         // なっとく after に or く is なっておく where the rest allows it; なっとく alone may be 納得.
+        // いねえ and いられねえ after a particle, a て form or the ちゃ or じゃ of one, whatever follows; not the い of an adjective
+        // or ねえさん.
+        {"別に殺しちゃいねえよ"sv, "別に殺しちゃいないよ"sv},
+        {"死んじゃいねえんですよ"sv, "死んじゃいないんですよ"sv},
+        {"待っちゃいられねえ。"sv, "待っちゃいられない。"sv},
+        {"誰もいねえ村"sv, "誰もいない村"sv},
+        {"待っていられねえが、"sv, "待っていられないが、"sv},
+        {"ちっちゃいねえ"sv, "ちっちゃいねえ"sv},
+        {"手のいねえさん"sv, "手のいねえさん"sv},
+        {"はいねえさん"sv, "はいねえさん"sv},
         {"親密になっといてまだ"sv, "親密になっておいてまだ"sv},
         {"素直になっとこ！"sv, "素直になっておこう！"sv},
         {"それになっとくした"sv, "それになっとくした"sv},

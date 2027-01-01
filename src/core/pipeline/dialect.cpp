@@ -2384,21 +2384,60 @@ bool DrawnJaNegative(std::string_view s, size_t pos, Match& m) {
     return true;
 }
 
+// Whether the contracted て (ちゃ, ちま) or, with de, で (じゃ, じま) can follow b, the last character before it: で after ん or い
+// (死んじゃう, 泳いじゃう), て after っ, a kanji or a stem in kana.
+bool TeFollows(char32_t b, bool de) {
+    if (!(IsKanjiClass(b) || IsHiraganaClass(b))) return false;
+    return de ? In(b, U"んい") : !In(b, U"んをはがもにへとやの");
+}
+
+// The drawn ちゃあ or じゃあ of ては, では before いる in kana (負けちゃあいられない, 知っちゃあいるが, 死んじゃあいねえ): ては, では,
+// since the ちゃ of しまう is not drawn before its い (spec LEX-5014). Before it stands the stem of a て form: a kanji that is
+// a stem of its own (見ちゃあいない; 持ちゃあ is 持てば), a kana of the i or e row, or っ or ん after the start of the word. Not
+// after めっ, むっ or ちっ, where the ちゃ ends an adverb or an adjective (めっちゃあいた, ちっちゃあいな), nor the んじゃあ of
+// then, which opens a clause.
+bool DrawnTeWaIru(std::string_view s, size_t pos, Match& m) {
+    const bool de = s.substr(pos).starts_with("じゃ");
+    if (pos == 0 || (!de && !s.substr(pos).starts_with("ちゃ"))) return false;
+    size_t p = pos + std::string_view("ちゃ").size();
+    if (!OneOf(s, p, U"あぁーァア")) return false;
+    while (OneOf(s, p, U"あぁーァア")) {}
+    static constexpr std::string_view kIru[] = {"いな", "いね", "いる", "いた", "いて", "いら", "いま", "いれ"};
+    if (std::none_of(std::begin(kIru), std::end(kIru), [&](std::string_view w) { return s.substr(p).starts_with(w); })) return false;
+    const std::string_view head = s.substr(0, pos);
+    const text::Rune last = LastRune(head);
+    if (de && !TeFollows(last.cp, de) && s.substr(p).starts_with("いられ") && CopulaFollows(head)) {
+        // The では of a noun (いつまでも子供じゃあいられない).
+        m.group[1] = "じゃ";
+        m.end = p;
+        return true;
+    }
+    if (!TeFollows(last.cp, de)) return false;
+    const std::string_view before = head.substr(0, head.size() - last.size);
+    const char32_t b = before.empty() ? 0 : LastRune(before).cp;
+    if (de || last.cp == U'っ') {
+        if (!(IsKanjiClass(b) || IsHiraganaClass(b)) || (!de && In(b, U"めむち"))) return false;
+    } else if (IsKanjiClass(last.cp) ? !VowelStemIs(head.substr(before.size())) : !In(last.cp, U"いきぎしじちびみりえけげせてねべめれ")) {
+        return false;
+    }
+    m.group[1] = de ? "では" : "ては";
+    m.end = p;
+    return true;
+}
+
 // The negative of the contracted てしまう said ちゃわ, じゃわ, ちまわ or じまわ before ない and its forms (落ちちゃわないのか
 // 떨어져 버리지 않아?, 死んじゃわない, 忘れちまわないうちに): てしまわ, でしまわ after a verb stem. Not ちゃわん (茶碗).
 bool ContractedShimawaNai(std::string_view s, size_t pos, Match& m) {
     const std::string_view head = s.substr(0, pos);
     if (head.empty()) return false;
     const char32_t b = LastRune(head).cp;
-    if (!(IsKanjiClass(b) || IsHiraganaClass(b))) return false;
     for (const auto& [written, plain] : {std::pair<std::string_view, std::string_view>{"ちゃわな", "てしまわな"},
                                          {"じゃわな", "でしまわな"},
                                          {"ちまわな", "てしまわな"},
                                          {"じまわな", "でしまわな"}}) {
         size_t p = pos;
         if (!Lit(s, p, written)) continue;
-        // で after ん or い only (死んじゃわない, 泳いじゃわない); て after っ, a kanji or the stem of a verb
-        if (plain.starts_with("で") ? !In(b, U"んい") : In(b, U"んをはがもにへとやの")) return false;
+        if (!TeFollows(b, plain.starts_with("で"))) return false;
         m.group[1] = plain;
         m.end = p;
         return true;
@@ -4013,6 +4052,7 @@ std::string DialectForms(std::string_view in, const RunLookup& runs) {
     if (text::Contains(text, "ときゃ")) text = ReplaceAll(text, FusedTokiwa, group1);
     if (text::Contains(text, "こないに")) text = ReplaceAll(text, NegativeNiKonai, group1);
     if (text::Contains(text, "じゃあ")) text = ReplaceAll(text, DrawnJaNegative, group1);
+    if (text::Contains(text, "ゃあい") || text::Contains(text, "ゃぁい") || text::Contains(text, "ゃーい")) text = ReplaceAll(text, DrawnTeWaIru, group1);
     if (text::Contains(text, "うん")) text = ReplaceAll(text, ContractedShimauN, group1);
     if (text::Contains(text, "くんね")) text = ReplaceAll(text, RequestKunne, group1);
     if (text::Contains(text, "ってくんな")) text = ReplaceAll(text, RequestKunna, group1);

@@ -492,6 +492,12 @@ bool MatchKind(Detail& d, std::string_view tail, std::string_view recordText, co
 // '0'+branch) and the length of the conjugation pattern; false when no branch matches.
 bool AnalyseVerbTail(std::string_view key, char kind, std::string_view tail, int& branch, int& length);
 
+// LEX-5014: whether rest, the text after a ちゃ or じゃ form, starts with a form of いる in kana that the しまい of ちゃう cannot begin, so
+// that the ちゃ is the は after the て form: by the table a form with an ending of its own but the causative, the volitional and
+// the imperative (感じちゃいるが, 知っちゃいたけど, 負けちゃいられない; not 食べちゃいたい, 食べちゃいたがる), or the stem before a negative
+// (ending.iru-negative: 殺しちゃいない; not 食べちゃいな, 食べちゃいます, 食べちゃいそう).
+bool IruAfterTopic(std::string_view rest);
+
 // Whether text starts with a particle or punctuation after a noun, or is empty.
 bool NounEndAt(std::string_view text);
 

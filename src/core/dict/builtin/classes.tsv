@@ -111,6 +111,8 @@
 aux.stem-only	たい
 //= aux.te-start	Starts of the auxiliaries that follow a て form (ている, てしまう, てほしい, ていただく).
 //= casual.ikanai-after	The particles, phrases and adverbs of going well after which a kana いか with the casual negative ねえ or ん is the negative of いく, it won't do (そうはいかねえ, わけにはいかん, うまくいかねえ), not the かねる of いいかねえ nor the ダメ of それはいかん.
+//= casual.inee-before	Ends of the text before いる in kana said with the casual negative ねえ (いねえ, いられねえ), so that the い is いる and no 稲 (誰もいねえ, もういねえよ, 入っていねえ, 殺しちゃいねえ, 待っちゃいられねえ).
+//= casual.inee-before-not	Ends of that kind that are the stem of an adjective whose い the ね follows (ちっちゃいねえ 작네).
 //= casual.nna-word	Words that end in んな and are no prohibition spelled with ん (ごめんな is no ごめるな).
 //= casual.nna-prohibition-stem	Stems of godan verbs in る whose ん said for る before な is a prohibition, not the request りな (触んな 만지지 마, 殴んなって; spec LEX-5073); other godan stems stay (帰んな, 頑張んな).
 //= casual.ni-naru-stem	Adjectival nouns of dislike and failure whose になる is said んなる (嫌んなる, だめんなっちゃう), STEM or STEM=WRITTEN: before んな and a kana of なる, the に of becoming (spec LEX-5074).
@@ -162,6 +164,7 @@ aux.stem-only	たい
 //= ending.final-quote	Ends of a predicate that close what was said or thought, after which a separate と quotes it (熱いんじゃないかなぁと想像して, 何があったんだと心配そうに, 見たいんだと): sentence particles, the explanatory んだ, たい, the past and a reason or condition said as a wish (から, ば); not だろう or ます, whose と is also a concession or a condition (だろうとなんだろうと, いただけますと).
 //= ending.negative-start	Starts of an ending or of the next word that make a verb before them negative (いけない, いけません, いけず).
 //= ending.negative-start-not	Starts of ending.negative-start after which the verb is not negated: the の said ん before じゃ (できんじゃん できるじゃん, 出せんじゃない).
+//= ending.iru-negative	Starts of the negative after the い of いる by which a ちゃ or じゃ before it is ては or では, not the ちゃう of しまう (殺しちゃいない, 聞いちゃいなかった; spec LEX-5014); not な, なよ or なさい (食べちゃいなよ), nor ません, which has rows of its own.
 //= ending.other-negation	Starts of ending rows written with 지 않 that negate no verb stem before them: questions that expect a yes (じゃないか, ではありませんか, んじゃないの), the negation of a copula, an adjective or an auxiliary in the ending (でない, くありません, いない, おらず, いただかない, きれず), guesses quoted (かと, しまいかと) and choices (と 1지 않든지).
 //= ending.no-exclamation-na	Ends of the clause before a final な that keep the な as it is, not the exclamation なあ the normalizer makes of な after a clause in が (お前が言うな, 勝てると思うな, 先生ですな).
 //= ending.conditional-in-clause	Ends of a conditional clause in the run between a が and a final な (惜しければ, あるなら, 読んだら, 泳いでも; a voiced でも or だら carries its joint ん or い, so 何でも and いつでも are none): the が is the subject of that clause, so the な of the verb after it keeps the prohibition and the normalizer makes no exclamation なあ of it (命が惜しければ動くな 움직이지 마).
@@ -177,6 +180,7 @@ aux.stem-only	たい
 //= ending.taunt-not-after	The kana after which よーだ of ending.taunt is ようだ spelled long, not a sulky tag (夢のよーだ, 静かなよーだ).
 //= ending.voice-condition	Conditions and concessions after (ら)れ: when the main clause is a trouble of stem.adverse-outcome the (ら)れ is the passive (見られたら困る), and a word of word.ability-scope before one makes no potential (誰だってそう言われたら).
 //= ending.voice-desire	Forms of wanting after (ら)れ, which only the passive takes (褒められたい, 見られたくない).
+//= ending.te-topic	Ends of the text before a form of いる that are the は after a て form, written out or contracted (感じてはいた, 飲んではいた, 泳いではいた, 知っちゃいた, 死んじゃいない), so that the word after them is the いる of that form, no word spelled like it (いたんだ, いた 痛い; spec LEX-5014). では alone is also the particle (ここではいた) and is none.
 //= ending.te-iru-bare	Ends of a contracted ている (てますか, てるんですか, てるの, てませんか) whose ending rows write the plain present with no 고 있 (spec REG-16).
 //= ending.voice-readily	Words on the stem form after (ら)れ that say how readily, how much or how long it happens, which only the passive takes (忘れられやすい, 見られにくい, 忘れられがち, 見られすぎる, 言われ続ける; the potential of one is 言い続けられる), and かね of what may well happen after (ら)れ or せ (誤解されかねない, 狂わせかねない -게 할 수도 있다; LEX-7507).
 //= ending.voice-polite	Polite forms after (ら)れ; in a question with no subject they ask the listener, whose act the (ら)れ honours (何を読まれているんですか 무엇을 읽고 계십니까).
@@ -825,7 +829,7 @@ aux.stem-only	たい
 //= noun.spared-event	Verbal nouns of what befalls one (怪我, 負傷, 犠牲), whose する in ずに済む is the same as verb.spared-event.
 //= verb.spontaneous	Ichidan stems whose られ is a feeling or a sight that comes by itself, never the potential (将来が案じられる, 気配が感じられる, 迷いは見受けられない 망설임은 보이지 않는다).
 //= verb.state-teiru	Stems of the verbs of thinking and perceiving whose ている reads as the simple form (見えている 보인다); a stem ending in 思 counts too.
-//= verb.tenai-done	Stems of the verbs of an act or a change done once and no habit, whose てない before any ending is what has not been done, the past negative (言ってないから 말하지 않았으니까, 決まってないけど 정해지지 않았는데; spec GRM-8201); a verb that may be a habit (食べる, 使う) needs a word such as まだ.
+//= verb.tenai-done	Stems of the verbs of an act or a change done once and no habit, whose てない denies that it came about (言った, 死んだ), not that it goes on, so that before any ending it is what has not been done, the past negative (言ってないから 말하지 않았으니까, 決まってないけど 정해지지 않았는데; spec GRM-8201); a verb that may be a habit (食べる, 使う) needs a word such as まだ.
 //= verb.tenai-state	Stems of the verbs of a state, a feeling or a bearing whose てない at the end of a sentence is how things are now, 지 않는다 (気にしてない 신경 쓰지 않는다, 付き合ってない 사귀지 않는다), besides verb.state-tenai; that of other verbs is what has not been done, the past negative (spec GRM-8202).
 //= verb.causative-own	Starts of the causatives that are no act one has leave for: what one cannot will (勝たせる, 笑わせる) and the transitive of a change (煮立たせる, なじませる, 沸騰させる); もらう after one keeps the favour, 이기게 해 주다 (spec GRM-8292).
 //= verb.tenai-result	Stems of the verbs whose act leaves a result (残る, 戻る, 来る, 届く): てない is that it has not come about, -지 않았다 (残ってない 남지 않았다), also with もう (もう戻ってない; spec GRM-8201).
@@ -861,7 +865,7 @@ aux.stem-only	たい
 //= word.dismissal	Starts of the predicates that brush something aside without a negative ending (嫌い, どうでもいい): a など, なんか or なんて after a noun before one belittles it (spec LEX-90, LEX-91).
 //= word.agree-answer	Words of firm agreement that start an answer (そうそう, 確かに), after which 一緒 standing alone after a comma is 똑같아 (そうそう、一緒。 맞아 맞아, 똑같아).
 //= word.ability-scope	Words that make the (ら)れ of their clause the potential: anyone, any time or anywhere, or by oneself (誰でも着られる, 自分で決められる).
-//= word.iru-form	Words of the dictionary that a form of いる or いらっしゃる starts (いろ 色, いよう 異様, いたって 至って, いたみ 痛み, いらっしゃい 어서 오세요): right after a て form the text is that いる or いらっしゃる (待っていろよ, 何していようかな, 悔しがっていたみたい, 洗っていらっしゃい).
+//= word.iru-form	Words of the dictionary that a form of いる or いらっしゃる starts (いろ 色, いよう 異様, いたみ 痛み, いらっしゃい 어서 오세요): right after a て form, or the は of one (ending.te-topic), the text is that いる or いらっしゃる (待っていろよ, 何していようかな, 悔しがっていたみたい, 聞いてはいたみたい, 洗っていらっしゃい). いたって has a rule of its own: after は it is 至って (彼にとってはいたって普通だ).
 //= word.liar-retort	The retort "liar!", spelled as the imperative of telling lies (嘘つけ 거짓말하지 마); before an ending of that verb it is the verb (嘘つけば, 嘘つけない; spec LEX-8331).
 //= word.te-verb-stem	Adverbs and particle phrases spelled as the stem of a verb; before て and いただいて they are that verb (に比べていただいて 에 비해 주시고, とりわけていただいて; spec GRM-8336).
 //= word.te-verb-word	Adverbs and particle phrases spelled as the て form of a verb; before いただいて they are that verb (改めていただいて 고쳐 주시고; spec GRM-8336).
@@ -1349,6 +1353,23 @@ casual.ikanai-after	こうも
 casual.ikanai-after	ああは
 casual.ikanai-after	うまく
 casual.ikanai-after	上手く
+
+casual.inee-before	も
+casual.inee-before	は
+casual.inee-before	が
+casual.inee-before	に
+casual.inee-before	しか
+casual.inee-before	もう
+casual.inee-before	まだ
+casual.inee-before	て
+casual.inee-before	で
+casual.inee-before	ちゃ
+casual.inee-before	じゃ
+
+casual.inee-before-not	ちっちゃ
+casual.inee-before-not	ちいちゃ
+casual.inee-before-not	ちーちゃ
+casual.inee-before-not	ちぃちゃ
 
 casual.nna-word	ごめんな
 casual.nna-word	ありえんな
@@ -2225,6 +2246,14 @@ ending.negative-start	まい
 
 ending.negative-start-not	んじゃ
 
+ending.iru-negative	ない
+ending.iru-negative	なかっ
+ending.iru-negative	なく
+ending.iru-negative	なけれ
+ending.iru-negative	なけりゃ
+ending.iru-negative	なきゃ
+ending.iru-negative	ぬ
+
 ending.other-negation	いじゃ
 ending.other-negation	いただ
 ending.other-negation	いない
@@ -2311,6 +2340,13 @@ ending.voice-desire	たかっ
 ending.voice-desire	たが
 ending.voice-desire	たけれ
 ending.voice-desire	たき
+
+ending.te-topic	ては
+ending.te-topic	んでは
+ending.te-topic	いでは
+ending.te-topic	ちゃ
+ending.te-topic	んじゃ
+ending.te-topic	いじゃ
 
 ending.te-iru-bare	てますか
 ending.te-iru-bare	てるんですか
@@ -8550,6 +8586,27 @@ spelling.slurred-inner	ていらんない=ていられない
 spelling.slurred-inner	でいらんない=でいられない
 spelling.slurred-inner	もいらんない=もいられない
 spelling.slurred-inner	はいらんない=はいられない
+spelling.slurred-inner	ちゃいらんない=ちゃいられない
+spelling.slurred-inner	んじゃいらんない=んじゃいられない
+spelling.slurred-inner	いじゃいらんない=いじゃいられない
+spelling.slurred-inner	ていらんねえ=ていられない
+spelling.slurred-inner	ていらんねぇ=ていられない
+spelling.slurred-inner	ていらんねー=ていられない
+spelling.slurred-inner	んでいらんねえ=んでいられない
+spelling.slurred-inner	んでいらんねぇ=んでいられない
+spelling.slurred-inner	んでいらんねー=んでいられない
+spelling.slurred-inner	いでいらんねえ=いでいられない
+spelling.slurred-inner	いでいらんねぇ=いでいられない
+spelling.slurred-inner	いでいらんねー=いでいられない
+spelling.slurred-inner	ちゃいらんねえ=ちゃいられない
+spelling.slurred-inner	ちゃいらんねぇ=ちゃいられない
+spelling.slurred-inner	ちゃいらんねー=ちゃいられない
+spelling.slurred-inner	んじゃいらんねえ=んじゃいられない
+spelling.slurred-inner	んじゃいらんねぇ=んじゃいられない
+spelling.slurred-inner	んじゃいらんねー=んじゃいられない
+spelling.slurred-inner	いじゃいらんねえ=いじゃいられない
+spelling.slurred-inner	いじゃいらんねぇ=いじゃいられない
+spelling.slurred-inner	いじゃいらんねー=いじゃいられない
 spelling.slurred-inner	ておくんなさい=てください
 spelling.slurred-inner	こうすんだよ=こうするんだよ
 spelling.slurred-inner	こうすんだけど=こうするんだけど
@@ -10970,7 +11027,6 @@ word.demo-concessive	いくら
 
 word.iru-form	いろ
 word.iru-form	いよう
-word.iru-form	いたって
 word.iru-form	いたみ
 word.iru-form	いらっしゃい
 word.iru-form	いらっしゃいます
@@ -17797,6 +17853,8 @@ verb.tenai-done	経
 verb.tenai-done	変わ
 verb.tenai-done	返
 verb.tenai-done	生まれ
+verb.tenai-done	殺
+verb.tenai-done	死
 verb.tenai-state	望
 verb.tenai-state	気に
 verb.tenai-state	怒

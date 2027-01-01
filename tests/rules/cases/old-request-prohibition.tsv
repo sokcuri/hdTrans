@@ -16,6 +16,6 @@ builtin-ending:でない	人の気配がまるでない。	사람의 기척이 �
 normalize:casual-negative-nee	親らしきものもいねぇ。	부모 같은 것도 없다.	fix	normalize
 normalize:casual-negative-nee	「って、ダレもいねぇ」	「아니, 아무도 없어」	fix	normalize
 normalize:casual-negative-nee	「魔物はいねぇな」	「마물은 없네」	fix	normalize
-normalize:casual-negative-nee	「…………忘れてはいねぇよ」	「…………잊지는 않아」	fix	normalize
+normalize:casual-negative-nee	「…………忘れてはいねぇよ」	「…………잊지는 않았어」	fix	normalize
 normalize:casual-negative-nee	リカはもういねえんだ。	리카는 이제 없다.	fix	normalize
 normalize:casual-negative-nee	「俺は、別に生きても死んでもどっちでも良いぜぇ。もう苦しみたくないだけだ。杏里もいねぇ、あんたを憎むのさえ、憎んでいるのかさえ分からなくなっちまった。」	has:안리도 없	fix	normalize

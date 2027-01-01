@@ -3137,7 +3137,8 @@ void NotYet(Flusher& f) {
             }
             if (notYet && e != nullptr && e->dst == "1지는" && n != nullptr && n->selected >= 0 &&
                 (n->group->surface == "いな" || n->group->surface == "な") && ItemLemma(f, n, n->selected) == "않다") {
-                n->AssignEntrySurface(n->selected, "못$AB@");
+                // what one has not noticed is done (못한 사람), what one does not understand is now (못하는 사람)
+                n->AssignEntrySurface(n->selected, state ? "못$Kz@" : "못$AB@");
                 continue;
             }
             const std::string notSoWa = "1지는 않";
@@ -3150,12 +3151,14 @@ void NotYet(Flusher& f) {
                     rest = rest.substr(had.size());
                     rest = rest.starts_with("다") ? "는" + rest : rest.starts_with("어") ? "아" + rest.substr(std::string_view("어").size()) : rest;
                 }
+                // noticing is done, also in the rows of ちゃいない (気づいちゃいない 눈치채지는 못했다)
+                if (!state && rest.starts_with("는다")) rest = std::string(had) + rest.substr(std::string_view("는").size());
                 if (perceived) {
                     it->AssignDirectSlot(it->DirectIndex(), "1지는 않" + rest);
                     continue;
                 }
                 std::string mot = "하" + rest;
-                for (const auto& [from, to] : {std::pair<std::string_view, std::string_view>{"았", "했"}, {"는다", "한다"}, {"아", "해"}, {"습", "합"}}) {
+                for (const auto& [from, to] : {std::pair<std::string_view, std::string_view>{"았", "했"}, {"는다", "한다"}, {"아", "해"}, {"습", "합"}, {"으", "하"}}) {
                     if (rest.starts_with(from)) {
                         mot = std::string(to) + rest.substr(from.size());
                         break;
