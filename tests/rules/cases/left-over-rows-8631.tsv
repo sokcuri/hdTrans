@@ -247,11 +247,8 @@ constraint:mochitto-before-suru	もちっとしずかにしろ	has:조용하게 
 constraint:mochitto-mixed-before-suru	モチっとしてる	쫀득하다	fix	lookup
 constraint:mochitto-kana-before-suru	モチッとしたから	쫀득했으니까	fix	lookup
 constraint:mochitto-kana-before-suru	モチッとしました	쫀득했습니다	fix	lookup
-constraint:mochitto-before-iu	もちっという食感	쫀득하다고 하는 식감	fix	lookup
 constraint:mochitto-before-iu	もちっと言うと	lacks:쫀득	keep	lookup
-constraint:mochitto-mixed-before-iu	モチっという食感	쫀득하다고 하는 식감	fix	lookup
-constraint:mochitto-mixed-before-iu	モチっといった	쫀득하다고 했다	fix	lookup
-constraint:mochitto-kana-before-iu	モチッという食感	쫀득하다고 하는 식감	fix	lookup
+constraint:mochitto-kana-before-iu	モチッという食感	lacks:쫀득하게 말하	keep	lookup
 constraint:mochitto-before-iu	もちっといっぱい食べたい	has:많이	keep	lookup
 lookup:left-over-rows	今お使いのより軽い	지금 사용하시는 것보다 가볍다	fix	lookup
 lookup:left-over-rows	今お使いのが壊れたら	지금 사용하시는 것이 망가지면	fix	lookup
@@ -301,6 +298,9 @@ constraint:itterassha-only-before-ending	行ってらっしゃらない	가시�
 lookup:left-over-rows	冗談いってらっしゃる	has:하고 계신다	keep	lookup
 lookup:left-over-rows	文句いってらっしゃる	has:하고 계신다	keep	lookup
 lookup:left-over-rows	そうもいってらっしゃる	그렇게도 말하고 계신다	keep	lookup
+constraint:akko-before-kono	あっこの人についていこう	lacks:저기	keep	lookup
+constraint:akko-before-kono	あっこの子	lacks:저기	keep	lookup
+constraint:akko-before-kono	あっこの家だけ	has:저기의 집	fix	lookup
 constraint:mochitto-before-suru	もちっとしつこく聞け	has:끈질기게 들어라	keep	lookup
 constraint:mochitto-before-suru	もちっとしなやかに動け	has:날씬하게 움직여라	keep	lookup
 constraint:mochitto-before-suru	もちっとしおらしくしろ	has:기특하게 해라	keep	lookup
