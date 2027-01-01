@@ -1,5 +1,38 @@
 # Changelog
 
+## [0.9.12](https://github.com/sokcuri/hdTrans/compare/v0.9.11...v0.9.12) (2027-01-02)
+
+
+### Features
+
+* **why:** show the text that the word search leaves unread ([#1033](https://github.com/sokcuri/hdTrans/issues/1033)) ([59802d3](https://github.com/sokcuri/hdTrans/commit/59802d37de4480758917245de61dd4da35fd8196))
+
+
+### Bug Fixes
+
+* **dicts:** read everyday kana and mixed spellings as whole words ([#1021](https://github.com/sokcuri/hdTrans/issues/1021)) ([82c46b3](https://github.com/sokcuri/hdTrans/commit/82c46b30e5cb967dc0112a15cd90a230ff95c903))
+* **names:** read full names by the public reading of the bearer ([#1038](https://github.com/sokcuri/hdTrans/issues/1038)) ([83cbefd](https://github.com/sokcuri/hdTrans/commit/83cbefdfa720fc902701e22d98397aba2f051e62))
+* **names:** read speaker tags inside a line and split words after a name ([#1024](https://github.com/sokcuri/hdTrans/issues/1024)) ([bcae412](https://github.com/sokcuri/hdTrans/commit/bcae41260397a411d80724574a5d36260feb7cdd))
+* **names:** read surnames and given names by their usual reading ([#1029](https://github.com/sokcuri/hdTrans/issues/1029)) ([f96aa11](https://github.com/sokcuri/hdTrans/commit/f96aa1138d50ebe8634c0e9003c57ccae5e5d2f2))
+* **names:** read the surname 玉川 as 타마가와 again ([#1027](https://github.com/sokcuri/hdTrans/issues/1027)) ([54cbcac](https://github.com/sokcuri/hdTrans/commit/54cbcacce7f10d3c88edc35d38d7e1d07473667f))
+* **release:** contracted negatives and prohibitions, kana and katakana words read whole, public readings of names, less computation ([41f1e7e](https://github.com/sokcuri/hdTrans/commit/41f1e7e71c9204b62067212743321df2f300e31d))
+* **rules:** read ぞ after a predicate of state as what is so, not as a will ([#1036](https://github.com/sokcuri/hdTrans/issues/1036)) ([2372b9c](https://github.com/sokcuri/hdTrans/commit/2372b9ca92a18437f28c5e7e0c3c3ab3b24e68ed))
+* **rules:** read 厳しすぎるなと注意した as forbidden and 毎日 大儀である as a chore ([#1039](https://github.com/sokcuri/hdTrans/issues/1039)) ([d922a06](https://github.com/sokcuri/hdTrans/commit/d922a060d7a3abc876a69285f45fb913c2cbbb04))
+* **segment:** keep everyday kana words whole after an ending ([#1018](https://github.com/sokcuri/hdTrans/issues/1018)) ([0fb3bb1](https://github.com/sokcuri/hdTrans/commit/0fb3bb1af155636c5752ea191994156c02ba68be))
+* **userdict:** stop a crash after a user's verb and verbs without endings ([#1022](https://github.com/sokcuri/hdTrans/issues/1022)) ([03a4590](https://github.com/sokcuri/hdTrans/commit/03a459086e77affccb77120004524e4b9463ef32))
+* **words:** read Japanese words written in katakana as the words ([#1028](https://github.com/sokcuri/hdTrans/issues/1028)) ([401cb90](https://github.com/sokcuri/hdTrans/commit/401cb90bd01aadc43e70fe2c91723ce0214f4b2e))
+* **words:** read katakana verbs before んだ as verbs, not denials ([#1031](https://github.com/sokcuri/hdTrans/issues/1031)) ([56d0aea](https://github.com/sokcuri/hdTrans/commit/56d0aea9051d8d3165e20b0b85fb0ed0f3de0dcd))
+* **words:** read words whose first kana went to the word before ([#1035](https://github.com/sokcuri/hdTrans/issues/1035)) ([694ce14](https://github.com/sokcuri/hdTrans/commit/694ce14b2be230e35412ad1f8185a37cd2fe9ed2))
+* **words:** read 一緒くた, ずるする, 思い切っている and 大儀であった by their sense ([#1037](https://github.com/sokcuri/hdTrans/issues/1037)) ([341ad0b](https://github.com/sokcuri/hdTrans/commit/341ad0b7b7e435fa6b3f645f7bc0ce8ca2823a83))
+
+
+### Performance Improvements
+
+* **core:** keep the cost of a line in step with its length ([#1020](https://github.com/sokcuri/hdTrans/issues/1020)) ([65ab98f](https://github.com/sokcuri/hdTrans/commit/65ab98f194f990d0989d8db609e6eda4451d13ae))
+* **dict:** search builtin tables in place and keep one atom of each kind ([#1019](https://github.com/sokcuri/hdTrans/issues/1019)) ([0582702](https://github.com/sokcuri/hdTrans/commit/0582702bf3fef44cf316f0ba66ddff78d083e4c6))
+* **rules:** test only the constraint rules and classes a word can meet ([#1016](https://github.com/sokcuri/hdTrans/issues/1016)) ([7b66234](https://github.com/sokcuri/hdTrans/commit/7b6623419b1f46961c72706a7b45278678453c6c))
+* **sound:** look up the name and the sound of a lisped spelling within the longest key ([#1030](https://github.com/sokcuri/hdTrans/issues/1030)) ([dce30f7](https://github.com/sokcuri/hdTrans/commit/dce30f7ce175fca3be513bf047ec73e301a3d58d))
+
 ## [0.9.11](https://github.com/sokcuri/hdTrans/compare/v0.9.10...v0.9.11) (2026-12-31)
 
 
