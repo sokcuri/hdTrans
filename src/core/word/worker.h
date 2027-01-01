@@ -24,6 +24,10 @@ enum LookupModeNumber : int {
     kModePrefixVerb = 4,
 };
 
+// The rows that the word search holds back for the text around them: none, the names of the name layer, or also the kana
+// spellings (りょうり 料理 right behind たい).
+enum class HeldRows : uint8_t { None, Names, NamesAndSpellings };
+
 struct Lookup {
     Record* records = nullptr;
     int count = 0;  // the candidate count of the lookup, which the checks test
@@ -195,12 +199,18 @@ public:
     // Dictionary lookup with the plain-entry filters of the word stage.
     Lookup DoLookup(std::string_view query, int mode);
     // The dictionary candidates of query as DoLookup finds them, before its constraints, given
-    // names and drops; no observer call.
-    dict::Candidates WordInfo(std::string_view query, int mode) const;
+    // names and drops; no observer call. held: the rows that the text around them keeps from the search and that it gives all the same.
+    dict::Candidates WordInfo(std::string_view query, int mode, HeldRows held = HeldRows::None) const;
     // The bytes of the copy written apart from the one next to it (tokenizer::CopySpace) that starts
     // text, a view into the current token; 0 for none.
     std::size_t CopyUnit(std::string_view text) const;
     bool SuVerb(std::string_view stem);
+    // How far the longest word of the dictionary at the start of s reaches, in bytes: an adjective with its ending, no word of a
+    // class (part code byte 1) in without, and no proper noun with HeldRows::None.
+    std::size_t WordReach(std::string_view s, std::string_view without, HeldRows held = HeldRows::Names) const;
+    // The bytes of the word of its own behind text[ta:], the た of a verb from text[start:], that makes the た the past
+    // although a form of たい can be read there; 0 where it is the wish (spec LEX-8760).
+    std::size_t WordAfterPast(std::string_view text, std::size_t start, std::size_t ta) const;
     // Whether after, the text after the stem in い of a わ-row verb written in kanji
     // (彷徨い), is the て or past た that only a く verb in い takes there (彷徨いて is 彷徨く
     // in て). The desire forms (たい, 言いてえ) and a て the sound stage put before an ellipsis

@@ -855,6 +855,8 @@ bool Item::AcceptVerbContinuation(Record* following) {
         return false;
     }
 
+    // The word of its own behind a past whose た starts s, a rest of the text (spec LEX-8760).
+    auto pastWord = [&](std::string_view s) { return w->WordAfterPast(text, static_cast<std::size_t>(start), text.size() - s.size()); };
     bool adjusted = false, desire = false, suVerbPlain = false;
     const int oldKind = base.patternKind, oldState = base.kind;
     const bool shortCausativePassive = w->settings.text && w->settings.improvements.causativePassive && !matched &&
@@ -883,7 +885,7 @@ bool Item::AcceptVerbContinuation(Record* following) {
     // that word's causative-passive, analysed on the shorter word; its other forms read the
     // potential (食べさせられない 먹일 수 없다).
     if (!matched && oldState == 4 && oldKind == 7 && w->settings.text && w->settings.improvements.causativePassive &&
-        NarrativeAfterRare(after()) && w->CausativeOfShorter(surface)) {
+        (NarrativeAfterRare(after()) || pastWord(after()) > 0) && w->CausativeOfShorter(surface)) {
         return false;
     }
     if (!matched && (oldState == 1 || oldState == 2 || oldState == 4 || shortCausativePassive)) {
@@ -949,7 +951,7 @@ bool Item::AcceptVerbContinuation(Record* following) {
         // The たい of wanting after the られ of an ichidan or くる verb goes on the stem form, as after an
         // ichidan stem (褒められたい), not on the past た, and keeps the られ. A godan potential takes no
         // たい: the verb is another one (入れたい is 入れる).
-        if (oldState == 4 && base.kind == 6 && Desire(tail)) {
+        if (oldState == 4 && base.kind == 6 && Desire(tail) && pastWord(tail) == 0) {
             if (oldKind != 7 && oldKind != 11 && oldKind != 13) return false;
             base.kind = 10;
             desire = true;
@@ -1039,7 +1041,7 @@ bool Item::AcceptVerbContinuation(Record* following) {
 
     // The (ら)れ, せ of another verb take every form of たい on their stem form (触られたくない).
     if (!matched && base.patternKind == 7 && base.kind == 6 &&
-        (six == kJaKerepa || four == kJaKat || two == kJaI || (adjusted && Desire(tail)))) {
+        (six == kJaKerepa || four == kJaKat || two == kJaI || (adjusted && Desire(tail))) && pastWord(tail) == 0) {
         patternWidth = 0;
         base.kind = 10;
     }
@@ -1115,6 +1117,8 @@ bool Item::AcceptVerbContinuation(Record* following) {
         }
         return true;
     };
+    // No ending cuts the word of its own behind a past (見たきりん, not きり).
+    const std::size_t uncut = base.kind == 6 && rest.starts_with("き") ? pastWord(text.substr(text.size() - rest.size() - kJaTa.size())) : 0;
     // The ending group at endingText, the text after the conjugation pattern.
     auto endingGroup = [&](std::string_view spelled) -> Group* {
         Group* g = nullptr;
@@ -1144,7 +1148,7 @@ bool Item::AcceptVerbContinuation(Record* following) {
                 const Entry& e = *g->entries[static_cast<std::size_t>(index)];
                 const bool potentialForm = base.syntheticCausative && base.kind == 2 && At(e.code, 1) == '4';
                 if ((Has(e.gattr, "Sh") && Classify(afterGroup) != 0) ||
-                    (Byte(At(e.code, 1)) != base.kind + '0' && !potentialForm) ||
+                    (Byte(At(e.code, 1)) != base.kind + '0' && !potentialForm) || static_cast<std::size_t>(g->length) < uncut ||
                     !w->EndingApplies(e, afterGroup, tokenIndex) ||
                     w->CutsWord(tail.substr(0, tail.size() - endingText.size()), endingText.substr(0, std::min<std::size_t>(static_cast<std::size_t>(g->length), endingText.size())), afterGroup, start, OneKana(surface))) {
                     base.enabled[index] = false;
@@ -1409,6 +1413,69 @@ bool Item::AcceptVerbContinuation(Record* following) {
     }
     base.group = nullptr;
     return false;
+}
+
+std::size_t Worker::WordReach(std::string_view s, std::string_view without, HeldRows held) const {
+    std::size_t reach = 0;
+    for (const dict::Candidate& c : WordInfo(s, kModeGeneral, held).list) {
+        if (c.codes == nullptr || without.find(c.codes->part.ClassDigit()) != std::string_view::npos) continue;
+        if ((held == HeldRows::None && c.codes->part.ProperNoun()) || c.source.ends_with(kJaComma)) continue;
+        std::size_t n = c.source.size();
+        if (c.codes->part.ClassDigit() == '7') {
+            std::size_t ending = 0;
+            for (const dict::Candidate& e : WordInfo(s.substr(n), kModeAdjectiveEnding).list) {
+                ending = ending == 0 ? e.source.size() : std::min(ending, e.source.size());
+            }
+            n = ending == 0 ? 0 : n + ending;
+        }
+        // No word ends before a small kana or a long mark (けーき is not いけ behind たい).
+        if (n >= s.size() || !Has("ぁぃぅぇぉゃゅょゎー", FirstChar(s.substr(n)))) reach = std::max(reach, n);
+    }
+    return reach;
+}
+
+// A past before a word that starts with い, き, く or かっ (食べた|きのこ, 始めた|きっかけ, 用意した|いくつか) spells a form of たい
+// with it. The た is the past where that word reaches further than たい and the word that can stand behind it do; a tie
+// stays the wish (行ってみたいとこ: いとこ, い + とこ).
+std::size_t Worker::WordAfterPast(std::string_view text, std::size_t start, std::size_t ta) const {
+    constexpr std::string_view kOwn = "245";  // no particle, verb or ending
+    const std::size_t kana = kJaTa.size();
+    const std::string_view tail = text.substr(ta);
+    if (!tail.starts_with(kJaTa)) return 0;
+    const std::string_view rest = tail.substr(kana);
+    // たいっ is たい cut short (たいっしょ), たい before a quoting particle, たかった and たければ are always the wish (たいとゆう, not
+    // いとゆう); another かっ (みつけたかっこいい) never is.
+    const bool tai = rest.starts_with(kJaI) && !rest.starts_with("いっ") &&
+                     dict::StartsWithMember(HDTRANS_CLASS("particle.quote"), rest.substr(std::string_view(kJaI).size())) == 0;
+    const bool taki = rest.starts_with("き"), taku = Taku(tail);
+    if (!tai && !taki && !taku && (!rest.starts_with(kJaKat) || rest.starts_with("かった"))) return 0;
+    const std::size_t word = WordReach(rest, kOwn);
+    if (word < 2 * kana) return 0;
+    const std::string_view stem = text.substr(start, ta - start), before = text.substr(0, start), behind = rest.substr(word);
+    // A stem in kana, but the し of する or one behind a て form, is as easily another word: a word at the た that reaches as far
+    // wins (それ|たきび), and one kana is a verb only after a particle (日本にきたきっかけ, not きたきたきた).
+    if (stem != kJaShi && !HasKanji(stem) && !before.ends_with(kJaTe) && !before.ends_with(kJaDe) &&
+        ((OneKana(stem) && dict::EndsWithMember(HDTRANS_CLASS("particle.verb-boundary"), before) == 0) || WordReach(tail, kOwn) >= kana + word)) {
+        return 0;
+    }
+    // A word of the dictionary from the stem on (着たきり), or the past said again (ついにきたきたきた).
+    if (WordReach(text.substr(start), kOwn) >= stem.size() + kana + word || rest.substr(0, word).ends_with(text.substr(start, stem.size() + kana))) return 0;
+    // Two kana behind い or く are also what a particle of a dialect, a drawn-out or a slurred sound spells (たいけえ, たいどす,
+    // たいいな, たくんない): they are a word before a kanji or katakana, a noun also before a particle (用意されたいすに), but not
+    // one in い that spells a verb too (食べたいきがする is 気, not 息).
+    if (const int next = NameClassOf(behind); !taki && word == 2 * kana && next != kClassKanji && next != kClassKatakana &&
+                                              ((tai && (next != kClassHiragana || WordReach(rest.substr(0, word), "1235789") == word)) ||
+                                               !NounEndAt(behind) || WordReach(rest, "2457") < word)) {
+        return 0;
+    }
+    // No verb but する follows a form of たい, no noun たく and no name the literary たき.
+    const std::string_view without = taku ? "145" : "45";
+    std::size_t wish = taki ? kana + WordReach(rest.substr(kana), without, HeldRows::None) : taku && rest.substr(kana).starts_with(kJaShi) ? 2 * kana : 0;
+    for (const dict::Candidate& e : WordInfo(rest, kModeAdjectiveEnding).list) {
+        const HeldRows held = taki ? HeldRows::None : HeldRows::NamesAndSpellings;
+        wish = std::max(wish, e.source.size() + WordReach(rest.substr(e.source.size()), without, held));
+    }
+    return word > wish ? word : 0;
 }
 
 // A verb of the す row with this stem or one of its suffixes, excluding Korean causatives.

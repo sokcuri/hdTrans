@@ -174,6 +174,7 @@ bool HasHangulSyllable(std::string_view s) {
 struct SkipContext {
     const Worker* w;
     std::string_view query;
+    HeldRows held;
 };
 
 // An i-adjective row with かと after the ない of じゃない or ではない: that ない asks
@@ -295,12 +296,13 @@ std::size_t Worker::CopyUnit(std::string_view text) const {
     return tokens.CopyUnitAt(static_cast<std::size_t>(current), static_cast<std::size_t>(text.data() - own.data()));
 }
 
-dict::Candidates Worker::WordInfo(std::string_view query, int mode) const {
+dict::Candidates Worker::WordInfo(std::string_view query, int mode, HeldRows held) const {
     dict::LookupContext ctx = lookupContext;
-    SkipContext sc{this, query};
+    SkipContext sc{this, query, held};
     ctx.skip.fn = [](const void* c, const dict::UserEntry& e) {
         const SkipContext* s = static_cast<const SkipContext*>(c);
-        return s->w->Skip(e, s->query);
+        const bool given = (e.nameLayer && s->held != HeldRows::None) || (e.kana && s->held == HeldRows::NamesAndSpellings);
+        return !given && s->w->Skip(e, s->query);
     };
     ctx.skip.context = &sc;
     if (current + 1 < TokenCount()) ctx.after = Tok(current + 1).text;

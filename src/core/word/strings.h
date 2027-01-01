@@ -90,6 +90,7 @@ inline constexpr std::string_view kJaSou = "そう";
 inline constexpr std::string_view kJaSugi = "すぎ";
 inline constexpr std::string_view kJaSugiKanji = "過ぎ";
 inline constexpr std::string_view kJaTabeKanji = "食べ";
+inline constexpr std::string_view kJaTa = "た";
 inline constexpr std::string_view kJaTai = "たい";
 inline constexpr std::string_view kJaTakatta = "たかった";
 inline constexpr std::string_view kJaTakereba = "たければ";

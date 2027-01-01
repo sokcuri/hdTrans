@@ -4579,6 +4579,15 @@ Item* Worker::InsertLateCandidate(std::string_view text, int offset, int token, 
             Record* stop = nullptr;
             const bool ok = MatchConjugation(*word, text, offset, rec, stop) && !IchidanBeforeComma(*word, text, offset, stop);
             rec = stop;
+            // The stem form that a form of たい gave is the past before a word of its own (食べたきのこ, 話したいくつか; spec LEX-8760).
+            if (ok && word->kind == 10 && word->patternMatched == 0) {
+                const std::string_view past = Conjugation(word->patternKind, 6);
+                const std::size_t stem = static_cast<std::size_t>(offset) + rec->source.size();
+                if (past.ends_with(kJaTa) && text.substr(stem).starts_with(past) &&
+                    WordAfterPast(text, static_cast<std::size_t>(offset), stem + past.size() - kJaTa.size()) > 0) {
+                    word->kind = 6;
+                }
+            }
             if (!ok) {
                 while (rec != nullptr && sameGroup(rec) && At(rec->partCode, 3) - '0' == pattern) {
                     rec = rec->child;
@@ -4788,24 +4797,22 @@ Item* Worker::QueryPrefixTable(std::string_view text, int offset, int token) {
             // The く of くらい or くせに after the past (したくらい, 来たくせに) is not the desire.
             const std::string_view afterPrefix = tail.substr(pl);
             const bool kuWord = afterPrefix.starts_with(kJaKurai) || afterPrefix.starts_with(kJaKuseni);
+            const auto wish = [&] {
+                const Window two = tailAt(pl, 2), six = tailAt(pl, 6);
+                return (two == PrefixGate(0) || six == PrefixGate(1) || (two == PrefixGate(2) && !kuWord) || six == PrefixGate(3) ||
+                        two == PrefixGate(4)) &&
+                       WordAfterPast(text, static_cast<std::size_t>(offset), static_cast<std::size_t>(offset) + pl - kJaTa.size()) == 0;
+            };
             if (tableGroup == 1) {
                 if (entry == 6) {
-                    const Window two = tailAt(pl, 2), six = tailAt(pl, 6);
-                    if (two == PrefixGate(0) || six == PrefixGate(1) || (two == PrefixGate(2) && !kuWord) ||
-                        six == PrefixGate(3) || two == PrefixGate(4) || six == kJaOwaru) {
-                        continue;
-                    }
+                    if (tailAt(pl, 6) == kJaOwaru || wish()) continue;
                 } else if (entry == 8 || entry == 10) {
                     if (tailAt(0, 6) == PrefixForm(67)) entry = 17;
                     else if (tailAt(0, 4) == PrefixForm(61)) entry = 11;
                 }
             } else if (tableGroup == 3 && entry == 6) {
                 // As for する: 来た before い, かった, く, ければ or き is the 来たい family, not the past.
-                const Window two = tailAt(pl, 2), six = tailAt(pl, 6);
-                if (two == PrefixGate(0) || six == PrefixGate(1) || (two == PrefixGate(2) && !kuWord) ||
-                    six == PrefixGate(3) || two == PrefixGate(4)) {
-                    continue;
-                }
+                if (wish()) continue;
             } else if (tableGroup == 3 && (entry == 8 || entry == 10) && tail.starts_with(PrefixForm(50 * 3 + 17))) {
                 entry = 17;  // as for する: 来ちゃ is one form, not 来 and ちゃ
             } else if (tableGroup == 3 && (entry == 8 || entry == 10)) {

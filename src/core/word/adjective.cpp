@@ -120,6 +120,13 @@ bool Item::RunKeiyoTrieQuery() {
     // A stem in た (the desire たい, 冷たい) has no adnominal な, which only a few stems such
     // as 大き and 小さ take: たな is the past and a particle (慣れてきたな, not 来たい).
     if (surface.ends_with("た") && remaining.starts_with(kJaNa)) return false;
+    // Nor is a row with the た of a verb of one character in it (した 하고 싶다, いた 아프다, みたい) the adjective where that た is
+    // the past before a word of its own (したいきさつ, 見ていたいくつか; spec LEX-8760). The row of た alone is: a verb that has
+    // the past there leaves no stem to it.
+    if (const std::size_t ta = surface.rfind(kJaTa); ta != std::string_view::npos && ta >= kJaTa.size()) {
+        const std::size_t at = static_cast<std::size_t>(start) + ta;
+        if ((Has(EntryText(0), "$F9@") || NameClassOf(surface) == kClassHiragana) && w->WordAfterPast(text, at - kJaTa.size(), at) > 0) return false;
+    }
     length = base.kind == 'x' ? surfaceLength : offset + surfaceLength;
     const std::string_view second = From(remaining, offset);
     if (!w->MatchDictionary(second, "", '6', '7')) return false;

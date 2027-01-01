@@ -1,0 +1,86 @@
+# 규칙: LEX-8760
+rule	input	expected	kind	layer
+lookup:word-after-past	山で食べたきのこ	산에서 먹은 버섯	fix	lookup
+lookup:word-after-past	用意されたいすにかける	준비된 의자에 앉는다	fix	lookup
+lookup:word-after-past	野球を始めたきっかけは何ですか	야구를 시작한 계기는 뭐예요	fix	lookup
+lookup:word-after-past	昨日見たきりんの写真	어제 본 기린의 사진	fix	lookup
+lookup:word-after-past	磨かれたきれいな鉄板	닦아진 예쁜 철판	fix	lookup
+lookup:word-after-past	贅を尽くしたきらびやかな冠	사치를 다한 휘황찬란한 관	fix	lookup
+lookup:word-after-past	ごまを加えたきんぴら	참깨를 더한 긴피라	fix	lookup
+lookup:word-after-past	幼い頃に生き別れたきりだ	어릴 적에 생이별한 채다	fix	lookup
+lookup:word-after-past	まだ出かけたきり戻ってない	아직 나간 채 돌아가지 않았다	fix	lookup
+lookup:word-after-past	走り続けたきのう	계속 달린 어제	fix	lookup
+lookup:word-after-past	映画をみたきっかけは	영화를 본 계기는	fix	lookup
+lookup:word-after-past	日本にきたきっかけは何ですか	일본에 온 계기는 뭐예요	fix	lookup
+lookup:word-after-past	家にいたきょう	집에 있던 오늘	fix	lookup
+lookup:word-after-past	用意したいくつかの料理	준비한 몇개의 요리	fix	lookup
+lookup:word-after-past	話したいくつかの約束	이야기한 몇개의 약속	fix	lookup
+lookup:word-after-past	休日に行われたいわゆる私的な訓練	휴일에 행해진 이른바 사적인 훈련	fix	lookup
+lookup:word-after-past	学校で把握されたいじめは多い	학교에서 파악된 괴롭힘은 많다	fix	lookup
+lookup:word-after-past	女子生徒が死亡したいきさつについて	여학생이 사망한 경위에 대해	fix	lookup
+lookup:word-after-past	駆除されたいのししは多い	구제된 멧돼지는 많다	fix	lookup
+lookup:word-after-past	この囲われたいけすの中には	이 둘러싸인 어항 안에는	fix	lookup
+lookup:word-after-past	別の場所で育てたいぐさの苗	다른 장소에서 기른 등심초의 모종	fix	lookup
+lookup:word-after-past	裏返しにされたいすにサインを書く	반대로 된 의자에 사인을 쓴다	fix	lookup
+lookup:word-after-past	いすの裏にサインしたいすは高い	의자의 뒤에 사인한 의자는 높다	fix	lookup
+lookup:word-after-past	昨日発見されたいちばん古い船	어제 발견된 가장 낡은 배	fix	lookup
+lookup:word-after-past	ピンチを救ってくれたいわば恩人だ	핀치를 구해 준 말하자면 은인이다	fix	lookup
+lookup:word-after-past	見ていたいくつかの話	보고 있던 몇개의 이야기	fix	lookup
+lookup:word-after-past	見てたきのこの話	보던 버섯의 이야기	fix	lookup
+lookup:word-after-past	考えさせられたいくつかの話	생각하게 된 몇개의 이야기	fix	lookup
+lookup:word-after-past	泣いていたいきさつを聞く	울던 경위를 듣는다	fix	lookup
+lookup:word-after-past	待たせていたいくつかの車	기다리게 하고 있던 몇개의 차	fix	lookup
+lookup:word-after-past	旅行してみたいくつかの町	여행해 본 몇개의 마을	fix	lookup
+lookup:word-after-past	連れて来たいくつかの友達	데려온 몇개의 친구	fix	lookup
+lookup:word-after-past	教えてくれたいきさつは	가르쳐 준 경위는	fix	lookup
+lookup:word-after-past	家を出たいきさつは知らない	집을 나간 경위는 모른다	fix	lookup
+lookup:word-after-past	家にいたいくつかの話	집에 있던 몇개의 이야기	fix	lookup
+lookup:word-after-past	ここにきたいろいろな人	여기에 온 여러 가지 사람	fix	lookup
+lookup:word-after-past	安定したいい試合でしたね	안정된 좋은 경기였지요	fix	lookup
+lookup:word-after-past	おっしゃっていたいい作戦って何ですか	말씀하신 좋은 작전은 뭐예요	fix	lookup
+lookup:word-after-past	面が割れたいい迷惑だ	얼굴이 알려진 완전 민폐다	fix	lookup
+lookup:word-after-past	仲間と共にしたくだらない冒険	동료와 함께 한 시시한 모험	fix	lookup
+lookup:word-after-past	家に止めたくるまを探す	집에 세운 차를 찾는다	fix	lookup
+lookup:word-after-past	忘れたくつを取りに行く	잊은 구두를 가지러 간다	fix	lookup
+lookup:word-after-past	竹で出来たくぎを使う	대나무로 만든 못을 쓴다	fix	lookup
+lookup:word-after-past	見つけたかっこいい店	찾아낸 근사한 가게	fix	lookup
+lookup:word-after-past	気がしたいくつかの話	생각이 든 몇개의 이야기	fix	lookup
+lookup:word-after-past	医者にしたいきさつは知らない	의사로 한 경위는 모른다	fix	lookup
+lookup:word-after-past	読めたきっかけは絵本だ	읽을 수 있었던 계기는 그림책이다	fix	lookup
+lookup:word-after-past	食べたいものがある	먹고 싶은 것이 있다	keep	lookup
+lookup:word-after-past	食べたいきがする	먹고 싶은 생각이 든다	keep	lookup
+lookup:word-after-past	食べたいりょうりがある	먹고 싶은 요리가 있다	keep	lookup
+lookup:word-after-past	見たいしゃしんがある	보고 싶은 사진이 있다	keep	lookup
+lookup:word-after-past	行きたいところへ行く	가고 싶은 곳에 간다	keep	lookup
+lookup:word-after-past	行ってみたいとこなんだ	가 보고 싶은 곳이야	keep	lookup
+lookup:word-after-past	見せたいいとこがいる	보여 주고 싶은 사촌이 있다	keep	lookup
+lookup:word-after-past	会いたいけど会えない	만나고 싶지만 만날 수 없다	keep	lookup
+lookup:word-after-past	見たいから見る	보고 싶으니까 본다	keep	lookup
+lookup:word-after-past	見たいなあ	보고 싶구나	keep	lookup
+lookup:word-after-past	食べたいくらいだ	먹고 싶을 정도다	keep	lookup
+lookup:word-after-past	見たいいぬがいる	보고 싶은 개가 있다	keep	lookup
+lookup:word-after-past	食べたくて泣いた	먹고 싶어서 울었다	keep	lookup
+lookup:word-after-past	食べたくない	먹고 싶지 않다	keep	lookup
+lookup:word-after-past	食べたくもない	먹고 싶은 것도 아니다	keep	lookup
+lookup:word-after-past	食べたければ食べろ	먹고 싶으면 먹어라	keep	lookup
+lookup:word-after-past	食べたきゃ食べろ	먹고 싶으면 먹어라	keep	lookup
+lookup:word-after-past	食べたかったな	먹고 싶었네	keep	lookup
+lookup:word-after-past	勉強したくなる	공부하고 싶어진다	keep	lookup
+lookup:word-after-past	見たいっしょ	보고 싶지	keep	lookup
+lookup:word-after-past	見たいけえ	보고 싶으니까	keep	lookup
+lookup:word-after-past	食べたくせに	먹었으면서	keep	lookup
+lookup:word-after-past	食べたくらいだ	먹은 정도다	keep	lookup
+lookup:word-after-past	一緒にいたいきもち	함께 있고 싶은 기분	keep	lookup
+lookup:word-after-past	足がいたいきのうから	다리가 아픈 어제부터	keep	lookup
+lookup:word-after-past	それはいたいいたい	그것은 아파 아파	keep	lookup
+lookup:word-after-past	冷たいいすに座る	차가운 의자에 앉는다	keep	lookup
+lookup:word-after-past	つめたいいすに座る	차가운 의자에 앉는다	keep	lookup
+lookup:word-after-past	着たきりの服	단벌의 옷	keep	lookup
+lookup:word-after-past	それたきびだね	그것 모닥불이구나	keep	lookup
+lookup:word-after-past	あぶないのでたいどが	위험하기 때문에 태도가	keep	lookup
+lookup:word-after-past	寝たきりの人	와병생활의 사람	keep	lookup
+lookup:word-after-past	きたきたきた	왔다 왔다 왔다	keep	lookup
+lookup:word-after-past	ついにきたきたきた	마침내 왔다 왔다 왔다	keep	lookup
+lookup:word-after-past	経過したたきび	경과한 모닥불	keep	lookup
+lookup:word-after-past	きのしたくんが来た	키노시타 군이 왔다	keep	lookup
+lookup:word-after-past	相談したいことがある	상담하고 싶은 것이 있다	keep	lookup
