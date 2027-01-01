@@ -397,7 +397,7 @@ if(NOT EMSCRIPTEN)
             # The cost of a line grows with its length and not faster; skipped where nothing counts instructions.
             add_test(NAME perf.growth COMMAND "${HDTRANS_PYTHON}" -I "${CMAKE_CURRENT_SOURCE_DIR}/tools/perf-budget.py"
                 --growth $<TARGET_FILE:hdtrans_cli> "${CMAKE_CURRENT_SOURCE_DIR}/dicts")
-            set_tests_properties(perf.growth PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 900)
+            set_tests_properties(perf.growth PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 900 PROCESSORS 4)
         endif()
         # Compares with the expected outputs in HDTRANS_TESTDATA at test time; skipped when unset.
         add_test(NAME testdata COMMAND "${HDTRANS_SH}" -c "exec \"$0\" \"$1\" --expected \"$HDTRANS_TESTDATA\" \"$2\" \"$3\""

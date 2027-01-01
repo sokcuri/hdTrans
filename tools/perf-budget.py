@@ -30,10 +30,12 @@ reported alone after a line starting `perf-budget: no base`.
 --growth counts the instructions of one line of each unit of GROWTH_UNREAD and GROWTH_WORDS at each
 of GROWTH_SIZES characters. GROWTH_UNREAD are kana that no row reads, the last three said in a
 square-free order (a unit said again is read copy by copy, which can hide growth); GROWTH_WORDS are
-words whose last kana the search has left unread. A line fails when twice its length costs more than
-GROWTH_LIMIT times as much, or when it is a line of unread kana and costs more than TOLERANCE above
-the --against build. Without valgrind macOS counts the instructions (/usr/bin/time -l), which vary a
-little: each line is then read as often as GROWTH_CHARS characters take.
+words whose last kana the search has left unread. ふぬ (x4.2) and しゅぬ (x2.3) are not among them: they
+are over the limit already. A line fails when twice its length costs more than GROWTH_LIMIT times as
+much, or when it is a line of unread kana and costs more than TOLERANCE above the --against build.
+Without valgrind macOS counts the instructions (/usr/bin/time -l), which vary a little: each line is
+then read as often as GROWTH_CHARS characters take, and of two counts the smaller is kept. At most
+GROWTH_JOBS runs go on at once.
 Exit: 0 measured and reported, 1 a line of --growth failed, 2 invalid arguments or a measurement of
 this build that failed (valgrind missing, a run that failed or took longer than RUN_TIMEOUT, or an
 error of this script), 77 no counter for --growth.
@@ -71,6 +73,7 @@ GROWTH_WORDS = ["急いでる", "今日はじめて", "切った"]
 GROWTH_SIZES = [200, 400, 800, 1600]
 GROWTH_LIMIT = 2.2
 GROWTH_CHARS = 25600
+GROWTH_JOBS = 4  # the PROCESSORS of ctest perf.growth
 
 
 class MeasureError(Exception):
@@ -316,9 +319,9 @@ def growth_faults(costs, base=None):
     return out
 
 
-def growth(builds, count, chars):
+def growth(builds, count, chars, times):
     """Prints the cost of the growth lines for builds {name: (cli, dicts)}, each line read as often as chars characters
-    take and once at least; returns 1 when one fails, else 0."""
+    take and once at least, the smallest of times counts; returns 1 when one fails, else 0."""
     units = GROWTH_UNREAD + GROWTH_WORDS
     copies = {size: max(1, chars // size) for size in GROWTH_SIZES}
     with tempfile.TemporaryDirectory() as tmp:
@@ -342,8 +345,9 @@ def growth(builds, count, chars):
                                    check=True, stdout=subprocess.DEVNULL)
                 dicts = snapshot
             commands.append([str(cli), "--config", str(config), "--dicts", str(dicts), "--each", "--in", str(path), "--out", os.devnull])
-        with ThreadPoolExecutor(max_workers=int(os.environ.get("HDTRANS_JOBS") or os.cpu_count() or 1)) as pool:
-            counts = dict(zip(cells, pool.map(lambda c: count(c, env), commands)))
+        with ThreadPoolExecutor(max_workers=min(GROWTH_JOBS, int(os.environ.get("HDTRANS_JOBS") or os.cpu_count() or 1))) as pool:
+            rounds = [list(pool.map(lambda c: count(c, env), commands)) for _ in range(times)]
+        counts = dict(zip(cells, map(min, zip(*rounds))))
     costs = {build: {u: [(counts[build, (u, size)] - counts[build, None]) // copies[size] for size in GROWTH_SIZES] for u in units} for build in builds}
     print("\t".join(["line", "build"] + [str(size) for size in GROWTH_SIZES]))
     for u in units:
@@ -451,18 +455,23 @@ def self_test():
             except MeasureError:
                 pass
 
-            def grow(power, chars):
+            def grow(power, chars, times=1):
+                seen = set()
+
                 def counted(cmd, env):
-                    lines = Path(cmd[cmd.index("--in") + 1]).read_text(encoding="utf-8").split("\n")[:-1]
-                    return 1000 + sum(len(l) ** power for l in lines)
+                    path = Path(cmd[cmd.index("--in") + 1])
+                    noise = 0 if times == 1 or path in seen else 5000  # a first run costs more
+                    seen.add(path)
+                    return 1000 + noise + sum(len(l) ** power for l in path.read_text(encoding="utf-8").split("\n")[:-1])
 
                 buf = io.StringIO()
                 with contextlib.redirect_stdout(buf):
-                    status = growth({"head": ("head", "x.hdsnap")}, counted, chars)
+                    status = growth({"head": ("head", "x.hdsnap")}, counted, chars, times)
                 return status, buf.getvalue()
 
-            status, out = grow(1, 3200)
-            assert status == 0 and "ぬ\thead\t200\t400\t800\t1600\n" in out and "over:" not in out, out
+            for times in (1, 2):
+                status, out = grow(1, 3200, times)
+                assert status == 0 and "ぬ\thead\t200\t400\t800\t1600\n" in out and "over:" not in out, out
             status, out = grow(2, 0)
             assert status == 1 and "over: 切った at 1600 characters costs 4.00 times" in out, out
         finally:
@@ -503,13 +512,13 @@ def main(argv):
         if rest[0] == "--growth":
             builds = {"head": (cli, dicts), **({"base": against} if against else {})}
             if shutil.which("valgrind"):
-                return growth(builds, valgrind_count, 0)
+                return growth(builds, valgrind_count, 0, 1)
             try:
                 retired_count(["/usr/bin/true"], dict(os.environ))
             except (MeasureError, OSError):
                 print("perf-budget: no counter of instructions (valgrind, or /usr/bin/time -l of macOS)")
                 return 77
-            return growth(builds, retired_count, GROWTH_CHARS)
+            return growth(builds, retired_count, GROWTH_CHARS, 2)
         if not shutil.which("valgrind"):
             raise MeasureError("valgrind is not installed")
         commit = base or default_base(ROOT)
