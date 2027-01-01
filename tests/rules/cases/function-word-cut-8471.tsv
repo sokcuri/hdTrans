@@ -120,7 +120,7 @@ constraint:function-word-cut	おもったいみがない。	has:생각한 의미
 constraint:function-word-cut	いいにおいしそうだね。	has:좋은 냄새	keep	lookup
 constraint:function-word-cut	店に行くとこぢんまりしていた。	has:가게에 가면	keep	lookup
 constraint:function-word-cut	笑うとこじわが出る。	has:웃으면 잔주름	keep	lookup
-constraint:function-word-cut	馬鹿でかいやつだ。	has:별나게 큰	keep	lookup
+constraint:function-word-cut	馬鹿でかいやつだ。	has:엄청나게 큰	keep	lookup
 constraint:function-word-cut	彼の向こうみずが災いした。	has:경솔함이	keep	lookup
 constraint:function-word-cut	きれいだねこのままでいよう。	has:이대로 있자	keep	lookup
 constraint:function-word-cut	そうこうしているうちに日が暮れた。	has:이럭저럭	keep	lookup

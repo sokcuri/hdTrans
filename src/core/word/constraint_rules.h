@@ -137,7 +137,8 @@ enum class ConstraintContext : uint8_t {
     BeforeListed,       // one of the rule's follows, |-separated, starts the text after the word, and none before it that
                         // ! excludes (ここにきて|います, not ここにきて|ますます: !ますます)
                         // (ことなどできない: など + できない, not などで + きない); a follow that ends in $ is the
-                        // whole text after it (部屋においで: で$)
+                        // whole text after it (部屋においで: で$), one that ends in _ has no letter behind it, past a space
+                        // too (そういったの。: _, not そういったの が)
     NotBeforeListed,    // none of the rule's follows does (かった|そうだ, かった|くつを; not かった|い, かった|くない)
     BeforeListedOrAfterObject,  // BeforeListed, or a を in the text right before the word with no が, は, と, て
                                 // or 、 after it (ゴミを明日出そう; not 目を閉じると涙が出そう)

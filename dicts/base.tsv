@@ -10477,7 +10477,6 @@ ttt	ttt	K110			GN				jisjk:201744
 かんがえごと	생각	N110			GN				jisjk:150869		
 かんがえごと	걱정거리	N110	SFl		GN				jisjk:170067		-1
 かんがえたとおり	생각한 대로	N110			GN				jisjk:150871		
-かんがえたりしてた	생각했었던	E0H0			GN				jisjk:149808		
 かんがえづら	생각하기 어$G8@	H7N0			GN				jisjk:122143		
 かんがえてみては	생각해 보면	N110			GN				jisjk:150873		
 かんがえもの	깊이 생각해 볼 일	N110			GN				jisjk:170070		-1
@@ -95368,7 +95367,7 @@ ttt	ttt	K110			GN				jisjk:201744
 一網打盡	일망타진	I110			GN				jisjk:80320		
 一緒	함께	E311			GN				jisjk:1865		
 一緒	똑%B3@	G8U0			GN				jisjk:264397		
-一緒くた	동일시	N110			GN				jisjk:125873		
+一緒くた	뒤범벅	E110			GN				jisjk:125873			
 一緒に	함께	E311			GN				jisjk:1866		
 一緒に	같이	E300			GN	4383	||1 &&3 S-1== "と" P-2== "1**" A-2== "USmUTh"	一緒に가 생각·사상 의미 명사와 と 뒤에 오면 같이를 고른다. (미발동: rare-context)	jisjk:364149		
 一緒にい	함께 &HN@	M427			GN				jisjk:263752		
@@ -249750,7 +249749,6 @@ ttt	ttt	K110			GN				jisjk:201744
 毅宗	의종	N110	VHn		GN				jisjk:230805		
 毅曠	키코	N130	QPN	Wb	GN				jisjk:372177		
 毅然たる	의연한	C0D1			GN				jisjk:4735		
-毅然とする	의연한	C0D1			GN				jisjk:4736		
 毋丘倹	 관구검	N110	VHn		GN				jisjk:229786		
 毋岳	무악	N130	QST		GN				jisjk:374091		
 毋岳チェ	무악재	N130	QCT		GN				jisjk:375470		
@@ -300819,7 +300817,6 @@ ttt	ttt	K110			GN				jisjk:201744
 考えごと	생각	N110			GN				jisjk:150868		
 考えさせられ	생각하게 &C6@	M427			GN				jisjk:342513		
 考えすぎ	지나치게 생각&AV@	M447			GN				jisjk:142419		
-考えたりしてた	생각했었던	E0H0			GN				jisjk:149807		
 考えた通り	생각한 대로	N110			GN				jisjk:150870		
 考えちがい	착각	I110		Hd	GN				jisjk:109144		
 考えつ	생각이 떠&E6@	M441			GN				jisjk:364272		
@@ -303716,7 +303713,6 @@ ttt	ttt	K110			GN				jisjk:201744
 臧書家	장서가	I110	VPlVSw		GN				jisjk:82287		
 臨	임&AV@	M415			GN				jisjk:92634		
 臨	당면&AV@	M415			GN				jisjk:92635		
-臨みたい議員を除く	임하고 싶은 의원을 제외한	A0D1			GN				jisjk:90274		
 臨一郎	린이치로우	N130	QPN	Wb	GN				jisjk:356961		
 臨休	임시 휴업	N110			GN				jisjk:256175		
 臨写	임사	N110		Hd	GN				jisjk:156511		
@@ -328291,8 +328287,7 @@ ttt	ttt	K110			GN				jisjk:201744
 超流動	초유동	N110			GN				jisjk:243447		
 超然	초연	N110		Tr	GN				jisjk:35959		
 超然たる	초연한	C0D1			GN				jisjk:4767		
-超然としてい	초연&AV@	M427			GN				jisjk:140172		
-超然としている	초연한	C0D1			GN				jisjk:4768		
+超然としてい	초연&Mf@	M427			GN				jisjk:140172			
 超然とな	초연해&AL@	M428			GN				jisjk:140177		
 超然内閣	초연 내각	N110			GN				jisjk:243340		
 超特急	초특급	I110			GN				jisjk:86385		
@@ -354348,7 +354343,6 @@ ttt	ttt	K110			GN				jisjk:201744
 馬鹿げ	어리석게 생각&C6@	M417			GN				jisjk:92666		
 馬鹿げた	바보스러운	C0D1			GN				jisjk:4678		
 馬鹿たれ	멍텅구리	N110	VHn		GN				jisjk:250308		
-馬鹿でかい	별나게 큰	C0D1			GN				jisjk:4679		
 馬鹿な目にあ	어이없는 일을 당&AV@	M410			GN				jisjk:92667		
 馬鹿に	예상외로	N311			GN				jisjk:1600		
 馬鹿に	바보취급 &AV@	M449		Pn	GN				jisjk:344996		
@@ -355221,7 +355215,6 @@ ttt	ttt	K110			GN				jisjk:201744
 高価	고가	N110	VMo		GN				jisjk:15811		
 高価	고가%D4@	G8U0			GN				jisjk:121105		
 高価な	고가의	C0D1			GN				jisjk:4640		
-高価につく	비싼 값이 붙은	C0D1			GN				jisjk:4641		
 高俊	재주가 아주 뛰어남	N110			GN				jisjk:96759		
 高信雅人	다카노부 마산도	N130	VHn		GN				jisjk:225278		
 高信頼性	고신뢰성	N110	SFl		GN				jisjk:180478		

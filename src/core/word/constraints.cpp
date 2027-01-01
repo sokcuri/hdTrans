@@ -178,6 +178,8 @@ constexpr ConstraintRule kRules[] = {
      "그런 け 앞에서 ていただ로 끝나는 말도 같다 (していただけ。 해 주셔라 → 하고 있었을 뿐)", {}},
     {"da-before-ke", ConstraintWord::Source, "だ", ConstraintContext::BeforeKe, ConstraintReject::Verbs,
      "け 앞의 だ는 동사(だく의 だけ)로 읽지 않음: 그 だけ는 조사 (一度だけやらせて 한 번 만일 수 있는 시켜 → 한 번만 시켜, オレのだけ？ 내가 만여라? → 내 것만?)", {}},
+    {"itta-no-finite", ConstraintWord::EndsInSource, "いったの", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "그런 것으로 읽는 そういったの는 だ, に, で, 종결 조사와 쉼 앞에서는 쓰지 않음: そう言った일 수 있음 (そういったのに, LEX-8943)", {}, "だ|で|に|か|よ|ね|さ|_"},
     {"sou-itta-predicate", ConstraintWord::Source, "そう言った", ConstraintContext::NotBeforeNoun,
      ConstraintReject::Word, "명사 앞이 아닌 そう言った는 연체사 그런이 아니라 そう言う의 과거 (そう言った。 그런. → 그렇게 말했다.)", {}},
     {"toiu-kotode-opening", ConstraintWord::Source, "とい", ConstraintContext::OpeningKotode, ConstraintReject::Word,
@@ -737,14 +739,20 @@ bool EndsInPassedCount(std::string_view s) {
     return lead.ends_with("時") || EndsInQuantity(LastChar(lead));
 }
 
-// Whether one of follows, |-separated, starts after. One that ends in $ is all of after; one that starts with ! and starts
-// after keeps the ones behind it out (!ますます|ます).
-bool StartsWithFollow(std::string_view after, std::string_view follows) {
+bool StartsWithLetter(std::string_view s) { return !s.empty() && text::IsLetter(text::DecodeRune(s).cp); }
+
+// Whether one of follows, |-separated, starts after. One that ends in $ is all of after; one that ends in _ has no letter behind
+// it, where more says whether one stands behind the end of after; one that starts with ! and starts after keeps the ones behind it
+// out (!ますます|ます).
+bool StartsWithFollow(std::string_view after, std::string_view follows, bool more) {
     while (!follows.empty()) {
         const std::size_t bar = follows.find('|');
-        const std::string_view follow = follows.substr(0, bar);
+        std::string_view follow = follows.substr(0, bar);
         if (follow.size() > 1 && follow.front() == '!') {
             if (after.starts_with(follow.substr(1))) return false;
+        } else if (follow.ends_with("_")) {
+            follow.remove_suffix(1);
+            if (after.starts_with(follow) && !(after.size() > follow.size() ? StartsWithLetter(after.substr(follow.size())) : more)) return true;
         } else if (follow.ends_with("$") ? after == follow.substr(0, follow.size() - 1) : after.starts_with(follow)) {
             return true;
         }
@@ -803,7 +811,7 @@ class Lead {
 // token or the token before), preceding the text right before it (its token's head, else
 // the token before), lead the token before and the head.
 bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>& list, std::string_view source,
-                 std::string_view after, std::string_view before, std::string_view previous,
+                 std::string_view after, bool more, std::string_view before, std::string_view previous,
                  std::string_view adjacent, std::string_view preceding, Lead& lead) {
     const auto exclamation = [&] {
         return previous == "！" || previous == "？" || previous == "!" || previous == "?" ||
@@ -974,7 +982,7 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
                dict::EndsWithMember(HDTRANS_CLASS("noun.age-unit"), lead.Text()) == 0;
     }
     case ConstraintContext::NotBeforeListed:
-        return !StartsWithFollow(after, rule.follows);
+        return !StartsWithFollow(after, rule.follows, more);
     case ConstraintContext::PassedCountBeforeListed:
         if (!EndsInPassedCount(lead.Text())) return false;
         [[fallthrough]];
@@ -986,7 +994,7 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
             text::IsKanji(text::DecodeRune(LastChar(lead.Text().substr(0, lead.Text().size() - std::string_view("も").size()))).cp)) {
             return false;
         }
-        if (StartsWithFollow(after, rule.follows)) return true;
+        if (StartsWithFollow(after, rule.follows, more)) return true;
         if (rule.context == ConstraintContext::BeforeListedOrAfterObject) {
             const std::size_t wo = preceding.rfind("を");
             if (wo == std::string_view::npos) return false;
@@ -1588,6 +1596,8 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
     Lead lead(current > 0 ? Tok(current - 1).text : std::string_view(), head);
     std::vector<dict::Candidate>& list = found.list;
     const int beforeClass = NameClassOf(before);
+    // Whether a letter stands behind the query, which ends its token: of the tokens that follow, or of the line past a space.
+    const bool goesOn = following.empty() ? settings.blankAhead : StartsWithLetter(following);
     // The kinds of word of each candidate, 0 for one no rule applies to, and the rules that apply to some candidate by
     // its word. The rules only take sources from the list: a name they put in it has the source of the candidates it
     // replaces.
@@ -1646,23 +1656,25 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
                                             [&](const dict::Candidate& c) { return c.source == source; });
             const std::string_view after = query.size() > source.size() ? From(query, static_cast<long>(source.size()))
                                                                          : std::string_view(following);
+            // Whether a letter stands behind the end of after.
+            const bool more = query.size() > source.size() ? goesOn : settings.blankAhead;
             if (!first ||
                 (rule.word == ConstraintWord::SuruCausative && !CausativeOfNoun(list, source)) ||
                 (rule.context == ConstraintContext::NotAfterNoun       ? !NotAfterNoun(head)
                  : rule.context == ConstraintContext::ParticleSplit    ? !ParticleSplit(head, source, query, list)
                  : rule.context == ConstraintContext::TeruAfterStem
-                     ? !ContextFits(rule, list, source, after, before, previous, adjacent, preceding, lead) ||
+                     ? !ContextFits(rule, list, source, after, more, before, previous, adjacent, preceding, lead) ||
                            !TeStemBefore(head)
                  : rule.context == ConstraintContext::CounterCutsWord
-                     ? !ContextFits(rule, list, source, after, before, previous, adjacent, preceding, lead) ||
+                     ? !ContextFits(rule, list, source, after, more, before, previous, adjacent, preceding, lead) ||
                            !CounterCutsWord(source, query, list)
                  : rule.context == ConstraintContext::BeforeTopicTte
-                     ? !ContextFits(rule, list, source, after, before, previous, adjacent, preceding, lead) ||
+                     ? !ContextFits(rule, list, source, after, more, before, previous, adjacent, preceding, lead) ||
                            TeAspectAt(after.substr(std::string_view("って").size()))
                  : rule.context == ConstraintContext::AfterNounBeforeListed
-                     ? !ContextFits(rule, list, source, after, before, previous, adjacent, preceding, lead) ||
+                     ? !ContextFits(rule, list, source, after, more, before, previous, adjacent, preceding, lead) ||
                            !AfterNoun(lead.Text())
-                 : !ContextFits(rule, list, source, after, before, previous, adjacent, preceding, lead))) {
+                 : !ContextFits(rule, list, source, after, more, before, previous, adjacent, preceding, lead))) {
                 i++;
                 continue;
             }
