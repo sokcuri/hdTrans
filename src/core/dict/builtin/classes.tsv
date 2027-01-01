@@ -725,7 +725,7 @@ aux.stem-only	たい
 //= verb.goes-and-does	Words before the くる of a てくる that says one goes, does this and comes back (買ってくる, 見てくる, 電話してくる): the speaker's errand, -고 올게 (spec SPC-17), not something that comes toward one (撃ってくる, 聞こえてくる). Besides verb.errand.
 //= verb.promised-act	Dictionary forms of an act that, with no subject, the speaker does for the listener or tells of doing (手伝う, 教える, 連絡する): its dictionary form before よ is a promise, -ㄹ게 (spec SPC-17). Not an act that also happens by itself (出る, 落ちる).
 //= verb.own-act	Dictionary forms of the acts of verb.promised-act that one also does for oneself or from habit (食べる, 見る, 使う, 歌う): with よ they are no promise where the line tells that one does them (constructions.tsv own-act-told: 飲んでるの？飲むよ 마셔; spec SPC-17).
-//= verb.casual-state	Starts of Japanese verbs that state (違う, 似る; 高すぎる after an adjective), whatever their Korean.
+//= verb.casual-state	Starts of Japanese verbs that state (違う, 似る; 高すぎる after an adjective), whatever their Korean, in kanji and in kana (見える, みえる): ね and わ after them promise nothing (spec SPC-5, SPC-17), ぞ presses no will (GRM-3681) and ないか invites to nothing.
 //= verb.chant-volitional	Sino-Japanese verb nouns of a spell or an oath whose せん is the literary volitional, not the old negative of する (浄化せん！, 顕現せん, 召喚せん); the negative reading skips them.
 //= verb.observed-state	Stems of Japanese verbs of a state one perceives, feels or is in (分かる, 見える, 目立つ, 泣ける), whose な at the end of a sentence observes that state instead of forbidding it (分かるな 아는구나).
 //= verb.unwilled	Dictionary forms of verbs of being, knowing, perceiving, ability or a happening that no one does on purpose (ある, 分かる, 見える, できる, 気づく, 降る, 壊れる): a negative question after one asks about a fact; it neither invites (MNG-7) nor orders (MNG-8): 雨が降らないか！ 비가 오지 않는가!
@@ -775,7 +775,7 @@ aux.stem-only	たい
 //= verb.naming	Verbs that take what they write or call something with と (呼ぶ, 名乗る).
 //= verb.ni-partner	Verbs whose own argument is a person in に, the one met, beaten, followed or leaned on (勝つ, 会う, 頼る, 逆らう): their potential does not make that person the one who can (私に勝てる 나를 이길 수 있다, not 내가).
 //= verb.notyet	Stems of the verbs of noticing or remembering whose negative takes 못하다 (気づかない 눈치채지 못하다).
-//= verb.perceived	Stems of the verbs of what is seen or heard whose てはいない and てはいません are 하지는 않는다, 않습니다 now (見えてはいません 보이지는 않습니다, 聞こえてはいない 들리지는 않는다), not 하고는 있지 않습니다.
+//= verb.perceived	Stems of the verbs of what is seen, heard or smelled whose てはいない and てはいません are 하지는 않는다, 않습니다 now (見えてはいません 보이지는 않습니다, 聞こえてはいない 들리지는 않는다), not 하고는 있지 않습니다; ぞ after them presses no will (GRM-3681: 臭うぞ 냄새나).
 //= verb.notyet-tewa	Stems of the verbs of understanding or remembering that take 못하다 in their てはいない and てはいません, which are now states (分かってはいない 알지는 못한다, 覚えてはいない 기억하지는 못한다; 分からない stays 모르다).
 //= verb.unattained	Stems of the passives of something one wishes for and does not get (愛され, 報われ, 褒められ), whose negative takes 못하다 (愛されなかった 사랑받지 못했다), not a concession or a condition (愛されなくても 사랑받지 않아도); not a permission refused (許されない 허락되지 않는다).
 //= verb.passive-after-object	Ichidan stems of acts done to someone, whose narrative られた after an object is the passive (決断を命じられた, 罵声を浴びせられた); a conditional of one is passive after its object without a recipient に.
@@ -8997,6 +8997,14 @@ verb.casual-state	流行
 verb.casual-state	はや
 verb.casual-state	似合
 verb.casual-state	限
+verb.casual-state	おも
+verb.casual-state	かんじ
+verb.casual-state	みえ
+verb.casual-state	きこえ
+verb.casual-state	つかれ
+verb.casual-state	たすか
+verb.casual-state	ちが
+verb.casual-state	聴こえ
 verb.chant-volitional	召喚
 verb.chant-volitional	召還
 verb.chant-volitional	顕現
@@ -9060,6 +9068,9 @@ verb.observed-state	気にな
 verb.observed-state	始ま
 verb.observed-state	ツイて
 verb.observed-state	ついて
+verb.observed-state	臭
+verb.observed-state	匂
+verb.observed-state	にお
 verb.adnominal-state	優れる
 verb.adnominal-state	すぐれる
 verb.adnominal-state	秀でる
@@ -9445,6 +9456,9 @@ verb.happening	声をの
 verb.happening	こえをの
 verb.happening	声を呑
 verb.happening	声を吞
+verb.happening	臭
+verb.happening	匂
+verb.happening	にお
 
 verb.stay	待
 verb.stay	見
@@ -9801,6 +9815,9 @@ verb.perceived	見え
 verb.perceived	聞こえ
 verb.perceived	みえ
 verb.perceived	きこえ
+verb.perceived	臭
+verb.perceived	匂
+verb.perceived	にお
 verb.notyet	気づ
 verb.notyet	気付
 verb.notyet	気がつ

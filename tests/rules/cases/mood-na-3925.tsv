@@ -166,3 +166,5 @@ register:REG-18	「今日は寒いなぁ！」	「오늘은 춥네!」	keep	regi
 register:REG-18	「こだわりないなぁ」	has:없네	keep	register
 register:REG-18	「よく食うなぁ！」	「잘 먹는구나!」	keep	register
 register:REG-18	「きれいだなぁ！」	「예쁘구나!」	keep	register
+cx:na-observed:10	それにしても ますます臭うな	has:냄새나네	fix	rewrites
+cx:na-observed:10	「触るな」	!rule:cx:na-observed:10	keep	rewrites
