@@ -1,0 +1,20 @@
+# 규칙: LEX-8530
+rule	input	expected	kind	layer
+dict:i:4926	語るに足る話だ。	이야기할 만한 이야기다.	fix	lookup
+dict:i:7813	語るに足りない。	이야기할 만하지 않다.	fix	lookup
+dict:i:7814	恐るるに足りぬ。	두려워할 만하지 않다.	fix	lookup
+spelling.slurred	取るに足りぬ。	보잘것없다.	fix	rewrites
+spelling.slurred	取るに足らぬ相手だ。	하찮은 상대다.	fix	normalize
+dict:i:7802	言うに事欠いて、それか。	하필이면, 그건가.	fix	lookup
+dict:i:7805	言葉少なに、しばらく立ち尽くす。	말수 적게, 한동안 우두커니 선다.	fix	lookup
+dict:i:7808	先生と向かい合わせに座る。	선생님과 마주 보고 앉는다.	fix	lookup
+spelling.slurred	いい にお～い！	좋은 냄새!	fix	normalize
+spelling.slurred-inner	いいにお～い！	좋은 냄새!	fix	normalize
+spelling.slurred	さらにお～いと呼んだ。	더욱 어이라고 불렀다.	keep	normalize
+dict:i:4926	語るに足らない話だ。	이야기할 만하지 않은 이야기다.	fix	lookup
+dict:i:7816	今夜は湯冷めに注意。	오늘 밤은 목욕 뒤 한기에 주의.	fix	lookup
+dict:i:7817	湯冷めしないように早く寝る。	목욕 뒤 한기가 들지 않도록 빨리 잔다.	fix	lookup
+dict:i:7818	湯ざめに注意。	목욕 뒤 한기에 주의.	fix	lookup
+dict:i:7819	湯ざめする。	목욕 뒤 한기가 든다.	fix	lookup
+dict:i:7803	言うに事を欠いて、それか。	하필이면, 그건가.	fix	lookup
+dict:i:7807	口数少なに歩く。	말수 적게 걷는다.	fix	lookup
