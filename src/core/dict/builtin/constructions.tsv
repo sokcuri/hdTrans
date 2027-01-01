@@ -4503,7 +4503,7 @@ cx:nanimo-needless:30	LEX-8080	&&2 ||3 S+1== "そこまで" S+1== "ここまで"
 //= mechakucha-state	after Select 1975	guard ||2 S+0== "メチャクチャ" S+0== "めっちゃくちゃ"	A メチャクチャ or めっちゃくちゃ read as the adverb 엄청 before a copula (だ, です, じゃ, なんだ, なら, かも) or になる is the state, 엉망진창 (メチャクチャだ 엉망진창이다, メチャクチャになった 엉망진창이 되었다), before another に the manner, 엉망진창으로 (メチャクチャに壊れた 엉망진창으로 망가졌다), before で 엉망진창이라, and before な 엉망진창인 (メチャクチャな奴 엉망진창인 녀석); before a predicate it stays 엄청 (メチャクチャ強い 엄청 강하다; spec LEX-8088).
 cx:mechakucha-state:10	LEX-8088	&&2 D+0== "엄청" ||6 S+1== "Lにな" S+1== "Lにす" S+1== "Lにでき" &&2 S+1== "Lじゃ" !1 P+1== "1" &&2 P+1== "2" ||11 S+1== "Lだ" S+1== "Lです" S+1== "Lでし" S+1== "Lなんだ" S+1== "Lなんで" S+1== "Lなの" S+1== "なら" S+1== "か" S+1== "かな" S+1== "かも" S+1== "かよ" &&2 S+1== "に" ||3 S+2== "Lな" S+2== "Lす" D+1== "L(으)로"	set-target "엉망진창"	メチャクチャだ 엉망진창이다
 cx:mechakucha-state:12	LEX-8088	&&3 D+0== "엄청" S+1== "に" D+1== "에"	set-target "엉망진창" set-target@+1 "(으)로"	メチャクチャに壊れた 엉망진창으로 망가졌다
-cx:mechakucha-state:14	LEX-8088	&&2 D+0== "엄청" S+1== "で"	set-target "엉망진창이라" set-target@+1 ""	メチャクチャで 엉망진창이라
+cx:mechakucha-state:14	LEX-8088	&&3 D+0== "엄청" S+1== "で" P+1== "2"	set-target "엉망진창이라" set-target@+1 ""	メチャクチャで 엉망진창이라
 cx:mechakucha-state:20	LEX-8088	&&2 D+0== "엄청" S+1== "な"	set-target "엉망진창인"	メチャクチャな奴 엉망진창인 녀석
 //= kita-arrived	after Select 1976	guard S+0== "キタ"	A katakana キタ that ends the utterance, stands before a pause or is said again is the cry of something arriving, 왔다 (キタ――！ 왔다――!, キタキタ 왔다 왔다), not the name or place the name layer reads (キタさん 키타 씨, キタ区 키타구; spec LEX-8088).
 cx:kita-arrived:10	LEX-8088	&&2 S+0== "キタ" ||4 F+0== "sentence-end" F+0== "pause-after" S+1== "キタ" S-1== "キタ"	set-target "왔다"	キタ――！ 왔다――!

@@ -7,6 +7,16 @@ lookup:left-over-rows	お使いの途中だ	심부름 도중이다	fix	lookup
 lookup:left-over-rows	お使いに行く	has:심부름	keep	lookup
 lookup:left-over-rows	お使い方	사용법	fix	lookup
 lookup:left-over-rows	お使い頂けます	사용하실 수 있습니다	fix	lookup
+lookup:left-over-rows	お使いのようですが	사용하시는 것 같습니다만	fix	lookup
+lookup:left-over-rows	お使いのはずです	사용하실 것입니다	fix	lookup
+lookup:left-over-rows	お使いのはずがない	사용하실 리가 없다	fix	lookup
+lookup:left-over-rows	お使いのうちに	사용하시는 동안에	fix	lookup
+lookup:left-over-rows	お使いのところすみません	사용하시는 중에 죄송합니다	fix	lookup
+lookup:left-over-rows	お使いのためにご用意しました	사용하시기 위해 준비했습니다	fix	lookup
+lookup:left-over-rows	お使い道は自由です	용도는 자유입니다	fix	lookup
+lookup:left-over-rows	お使いみちを決める	용도를 결정한다	keep	lookup
+lookup:left-over-rows	お使い方法は簡単です	사용 방법은 간단합니다	fix	lookup
+constraint:otsukaimichi-before-kanji	お使い道具を借りる	has:도구를 빌린다	keep	lookup
 lookup:left-over-rows	振り付けたのは	안무한 것은	fix	lookup
 lookup:left-over-rows	振り付けを覚える	안무를 외운다	keep	lookup
 lookup:left-over-rows	立ち消えた話	사라진 이야기	fix	lookup
@@ -44,6 +54,12 @@ constraint:mochitto-before-mo	何を言われてもちっとも怒らない	무�
 constraint:mochitto-before-mo	食べてもちっとも太らない	먹어도 조금도 살찌지 않는다	keep	lookup
 lookup:left-over-rows	ちっとも怖くない	조금도 두렵지 않다	keep	lookup
 lookup:left-over-rows	アッツアツの紅茶	뜨끈뜨끈한 홍차	fix	lookup
+constraint:attsuatsuno-kana-before-formal-noun	アッツアツのうちに食べよう	뜨끈뜨끈 가운데 먹자	fix	lookup
+constraint:attsuatsuno-before-formal-noun	あっつあつのままで出す	뜨끈뜨끈인 채로 낸다	fix	lookup
+constraint:attsuatsu-before-i	あっつあついお茶	has:뜨거운 차	keep	lookup
+constraint:shimishimino-before-formal-noun	しみしみのままで	has:채로	keep	lookup
+constraint:ikeikeno-before-formal-noun	イケイケのままで	has:채로	keep	lookup
+constraint:kenmohororono-before-formal-noun	けんもほろろのままだ	냉담인 채다	fix	lookup
 lookup:left-over-rows	くっちゃべってると怒られる	수다를 떨고 있으면 혼난다	fix	lookup
 lookup:left-over-rows	おいでなすった	오셨다	fix	lookup
 lookup:left-over-rows	会に参加なすって	has:참가 하셔	fix	lookup
@@ -75,6 +91,12 @@ lookup:left-over-rows	聞きどころです	lacks: 곳입	keep	lookup
 lookup:left-over-rows	心のよりどころ	마음의 버팀목	keep	lookup
 lookup:left-over-rows	どうかお許しくださりませ	제발 용서해 주십시오	fix	lookup
 lookup:left-over-rows	お任せくださりませ	맡겨 주십시오	fix	lookup
+lookup:left-over-rows	お許しくださりませ、旦那様	용서해 주십시오, 주인님	fix	lookup
+lookup:left-over-rows	ご安心くださりませ	안심해 주십시오	fix	lookup
+constraint:kudasarimase-before-n	教えてくださりませんか	가르쳐 주시지 않겠습니까	keep	lookup
+constraint:kudasarimase-before-n	何もしてくださりませぬ	has:해 주시지 않	keep	lookup
+lookup:left-over-rows	いってらっしゃいませご主人様	잘 다녀오세요 주인님	fix	lookup
+constraint:itterasshaimase-before-n	いってらっしゃいませんか	lacks:다녀오세요	keep	lookup
 lookup:left-over-rows	引き受けるなんぞ	맡다니	fix	lookup
 lookup:left-over-rows	足りねえなんぞ言われると	부족하다는 말을 들으면	fix	lookup
 lookup:left-over-rows	なんぞ用か	lacks:다니	keep	lookup
@@ -149,19 +171,21 @@ constraint:nisou-before-nan	線にそうように	lacks:그렇	keep	lookup
 constraint:nomi-before-dokoro	つぎのみどころ	다음의 볼거리	keep	lookup
 constraint:nomi-before-dokoro	番組のみどころを紹介	프로그램의 볼거리를 소개	keep	lookup
 constraint:chuu-before-shin	花のちゅうしん	꽃의 중심	fix	lookup
+lookup:left-over-rows	じぶんちゅうしんな人	자기 중심인 사람	fix	lookup
 constraint:teko-before-to	てことですか？	lacks:지렛대	fix	lookup
 constraint:teko-before-to	てことが よく分かった	lacks:지렛대	fix	lookup
 constraint:teko-before-to	てこの原理	has:지렛대	keep	lookup
-constraint:akko-before-ko-word	あっこれだ	lacks:저기	keep	lookup
-constraint:akko-before-ko-word	あっこの間は	lacks:저기	keep	lookup
-constraint:akko-before-ko-word	あっこまったな	has:난처	keep	lookup
-constraint:akko-before-ko-word	あっこえがする	has:목소리	keep	lookup
-constraint:akko-before-ko-word	あっこやな	저기네	fix	lookup
-constraint:akko-before-ko-word	あっこに置いといて	저기에 놓아두어	fix	lookup
-constraint:akko-before-ko-word	あっこで待ってて	저기에서 기다리고 있어	fix	lookup
-constraint:akko-before-ko-word	あっこ行ったら	저기 가면	fix	lookup
-lookup:left-over-rows	あっこ ひどかったです	저기 심했습니다	fix	lookup
-lookup:left-over-rows	あっこさんが来た	앗코 씨가 왔다	keep	lookup
+lookup:kana-readings	あっこだよ	저기야	fix	lookup
+lookup:kana-readings	あっこの店	저기의 가게	fix	lookup
+lookup:kana-readings	あっこに置いといて	저기에 놓아두어	fix	lookup
+lookup:kana-readings	あっこで待ってて	저기에서 기다리고 있어	fix	lookup
+lookup:kana-readings	あっこ ひどかったです	저기 심했습니다	fix	lookup
+lookup:kana-readings	あっこさんが来た	앗코 씨가 왔다	keep	lookup
+lookup:kana-readings	あっこれだ	lacks:저기	keep	lookup
+lookup:kana-readings	あっこまったな	has:난처	keep	lookup
+lookup:kana-readings	あっこまっちゃった	has:곤란	keep	lookup
+lookup:kana-readings	あっこえがする	has:목소리	keep	lookup
+constraint:akko-before-long-sound	あっこーひーこぼした	lacks:저기	keep	lookup
 lookup:left-over-rows	起きたわねっ、じゃあ	has:일어났네	fix	lookup
 constraint:kashira-before-nai	誰かしらない人	누군가 모르는 사람	keep	lookup
 constraint:kashira-before-nai	誰かしらべてくれ	누군가 조사해 줘	keep	lookup
@@ -171,7 +195,9 @@ constraint:hitotsuki-before-ki-idiom	ひとつきがついた	하나 깨달았�
 constraint:hitotsuki-before-ki-idiom	ひとつきもちを伝える	하나 기분을 전한다	keep	lookup
 constraint:hitotsuki-before-ki-idiom	ひとつきに一回	한 달에 한 번	fix	lookup
 constraint:hitotsuki-before-ki-idiom	ひとつきが過ぎた	한 달이 지났다	fix	lookup
-lookup:left-over-rows	ひとつきあいのいい人	has:교제가 좋은 사람	keep	lookup
+lookup:left-over-rows	ひとつきあいのいい人	대인 관계가 좋은 사람	fix	lookup
+constraint:hitotsukiai-before-ai-word	ひとつきあいさつをする	has:인사를 한다	keep	lookup
+constraint:hitotsukiai-before-ai-word	ひとつきあいつが言った	has:저 녀석이 말했다	keep	lookup
 lookup:left-over-rows	俺もちっと行ってくる	나도 조금 다녀올게	keep	lookup
 lookup:left-over-rows	お前もちっと食えよ	너도 조금 먹어	keep	lookup
 lookup:left-over-rows	皮もちっとしてて、おいしい	has:쫀득	fix	lookup
@@ -190,12 +216,17 @@ lookup:left-over-rows	いや そうなんす だから	아니 그렇습니다 �
 lookup:left-over-rows	そうなんす それで	그렇습니다 그래서	fix	lookup
 lookup:left-over-rows	そうなんす でも違う	그렇습니다 하지만 다르다	fix	lookup
 lookup:left-over-rows	そうなんすよ	그래요	keep	lookup
+constraint:sounansu-before-su-word	そうなんすごいね	has:대단하네	keep	lookup
+constraint:sounansu-before-su-word	そうなんすでに終わった	has:이미 끝났다	keep	lookup
+constraint:sounanssu-before-su-word	そうなんっすごいね	has:대단하네	keep	lookup
 lookup:left-over-rows	格好つけちゃって。	폼 잡기는.	fix	lookup
 lookup:left-over-rows	恰好つけちゃって、もう。	폼 잡기는, 이제.	fix	lookup
 lookup:left-over-rows	格好つけちゃって大変だ	폼을 잡아서 힘들다	fix	lookup
 cx:mechakucha-state:10	めっちゃくちゃだった	엉망진창이었다	fix	rewrites
 cx:mechakucha-state:10	めっちゃくちゃになった	엉망진창이 되었다	fix	rewrites
 cx:mechakucha-state:14	めっちゃくちゃで困る	엉망진창이라 곤란하다	fix	rewrites
+cx:mechakucha-state:14	メチャクチャでた	엄청 나왔다	fix	rewrites
+cx:mechakucha-state:14	めっちゃくちゃでるよ	엄청 나와	fix	rewrites
 cx:mechakucha-state:20	めっちゃくちゃな話	엉망진창인 이야기	fix	rewrites
 cx:novel-fixes-2:1150	めっちゃくちゃに壊れた	엉망진창으로 망가졌다	fix	rewrites
 cx:novel-fixes-2:1160	めっちゃくちゃに強い	엄청 강하다	fix	rewrites
