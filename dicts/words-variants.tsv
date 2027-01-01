@@ -4667,10 +4667,10 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 口どめ	입막음	I110		HdHc	GN							jisjk:62796
 口だし	말참견	I110	UTs	Hd	GN							jisjk:62797
 口性な	말이 $D4@	H7N0			GN							jisjk:5401
-口性な	욕이 헤$AA@	H7U0			GN							jisjk:120442
+口性な	욕이 헤$Kt@	H7U0			GN							jisjk:120442
 口性な	수다스$G7@	H7N0	SFlUTs		GN							jisjk:360130
 口性無	말이 $D4@	H7N0			GN							jisjk:5401
-口性無	욕이 헤$AA@	H7U0			GN							jisjk:120442
+口性無	욕이 헤$Kt@	H7U0			GN							jisjk:120442
 口性無	수다스$G7@	H7N0	SFlUTs		GN							jisjk:360130
 口さき	말씨	N110			GN							jisjk:16745
 口なおし	입가심	N110	UTs		GN							jisjk:176092
@@ -5225,7 +5225,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 手前のほう	제 편	I120	VPl		GN							jisjk:75776
 手前味噌	자화자찬	N110			GN							jisjk:153606
 手ばや	재$C1@	H7U0			GN							jisjk:3245
-手ばや	재빠$KP@	H7N0			GN							jisjk:121711
+手ばや	재$C1@	H7N0			GN							jisjk:121711
 手おくれ	뒤늦음	I110			GN							jisjk:75791
 手おくれ	이미 늦음	I110			GN				xxx llm	1		w:16813
 手がら	공훈	N110			GN							jisjk:27218
@@ -8162,7 +8162,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 差出し人	발신인	I110			GN							jisjk:85541
 些事	사소한 일	N110			GN							jisjk:232513
 サバを読	속&AJ@	M445			GN							jisjk:117449
-散散	몹시 나%C9@	G8U0			GN							jisjk:122532
+散散	몹시 나%C8@	G8U0			GN							jisjk:122532
 散散	실컷	E300			GN				xxx llm			w:17455
 散散	호되게	E300			GN				llm			w:17456
 仕あげ	마무리	N110		Hd	GN							jisjk:71750
@@ -9265,8 +9265,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 水くみ	미즈쿠마	N130	QCTVPl		GN							jisjk:330581
 燃えがら	재	N110			GN							jisjk:253627
 木判	목판	N110	VPe		GN							jisjk:21911
-もの哀し	서글$AA@	H7M0			GN							jisjk:5562
-物哀し	서글$AA@	H7M0			GN							jisjk:5562
+もの哀し	서글$Kt@	H7M0			GN							jisjk:5562
+物哀し	서글$Kt@	H7M0			GN							jisjk:5562
 もの乞い	거지	N110	VHn		GN							jisjk:347953
 もの乞い	구걸	N110		Hd	GN							jisjk:356769
 もの思い	생각	N110	UFl	Hd	GN							jisjk:7570
@@ -10728,7 +10728,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 にじり口	다실의 작은 출입문	N110	VBl		GN							jisjk:247905
 躙口	다실의 작은 출입문	N110	VBl		GN							jisjk:247905
 低回趣味	저회 취미	N110		Hd	GN							jisjk:244262
-底気味わる	어쩐지 기분 나$A5@	H7U0			GN							jisjk:5887
+底気味わる	어쩐지 기분 나$AG@	H7U0			GN							jisjk:5887
 との粉	숯돌가루	N110			GN							jisjk:246022
 砥粉	숯돌가루	N110			GN							jisjk:246022
 砥之粉	숯돌가루	N110			GN							jisjk:246022
@@ -10767,7 +10767,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 女もの	여자용품	N110	VQw		GN							jisjk:18205
 女ざかり	한창나이의 여자	N110	VHn		GN							jisjk:166398
 女ぎらい	여자 증오	I110		Hd	GN							jisjk:64305
-如在な	약삭빠$KP@	H7N0	SFl		GN							jisjk:121053
+如在な	약삭$C1@	H7N0	SFl		GN							jisjk:121053
 茹で卵	삶은 달걀	I110			GN							jisjk:106671
 茹で玉子	삶은 달걀	I110			GN							jisjk:106671
 若ハゲ	젊어서 대머리가 짐	N110			GN							jisjk:267926
@@ -12419,7 +12419,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 迷惑を掛け	폐를 끼&AO@	M427		Pn	GN							jisjk:342113
 目が効	분별력이 &HN@	M411		PnMa	GN	687	||1 &&2 U+0== "Lません" D+0= "분별력이 &M9@"	目が利의 어미가 ません으로 시작하면 분별력이 없다 계열로 번역을 바꾼다. (미발동: rare-word)				jisjk:92776
 目がき	분별력이 &HN@	M411		PnMa	GN	687	||1 &&2 U+0== "Lません" D+0= "분별력이 &M9@"	目が利의 어미가 ません으로 시작하면 분별력이 없다 계열로 번역을 바꾼다. (미발동: rare-word)				jisjk:92776
-眼が悪	시력이 나$A5@	H7U0			GN							jisjk:5533
+眼が悪	시력이 나$AG@	H7U0			GN							jisjk:5533
 女波	창녀	N110			GN							jisjk:98070
 目を眩ま	눈을 속&AJ@	M413			GN							jisjk:92784
 目を逸ら	눈을 &C8@	M433			GN							jisjk:92786
@@ -14209,7 +14209,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 うち粉	숫돌 가루	I110	VPe		GN							jisjk:126849
 即急	급속	N110		Dd	GN							jisjk:200801
 うちの者	가족	I110	VHn		GN							jisjk:64156
-気味わる	기분 나$A5@	H7N0	SFl		GN							jisjk:120318
+気味わる	기분 나$AG@	H7N0	SFl		GN							jisjk:120318
 金融引締め	금융긴축	N110	VMo		GN							jisjk:150999
 ハナ金	꽃의 금요일	N110	UMe		GN							jisjk:249905
 花キン	꽃의 금요일	N110	UMe		GN							jisjk:249905
@@ -15058,9 +15058,9 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 赤ひげ	붉은 수염	N110	VBp		GN							jisjk:124008
 山魚狗	자주호반새	N110	VAm		GN							jisjk:254391
 山魚狗	물총새과의 새	N110	VAm		GN							jisjk:254400
-タチが悪	질이 나$A5@	H7N0			GN							jisjk:136928
-質が悪	질이 나$A5@	H7N0			GN							jisjk:136928
-性質が悪	질이 나$A5@	H7N0			GN							jisjk:136928
+タチが悪	질이 나$AG@	H7N0			GN							jisjk:136928
+質が悪	질이 나$AG@	H7N0			GN							jisjk:136928
+性質が悪	질이 나$AG@	H7N0			GN							jisjk:136928
 み堂	불당	N110	VBlUCl		GN							jisjk:252508
 み堂	미도우	N130	QCTVPl		GN							jisjk:331185
 歯に絹着せな	있는 그대로 말$Kz@	H7U0			GN							jisjk:375073

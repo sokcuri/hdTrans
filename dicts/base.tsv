@@ -508,7 +508,7 @@ ttt	ttt	K110			GN				jisjk:201744
 あうんの呼吸	척척 맞는 호흡	I110			GN				jisjk:40235		
 あえ	버무&AA@	M437			GN				jisjk:90323		
 あえ	허덕&AJ@	M412			GN				jisjk:90324		
-あえか	가냘%DB@	G8U0	SFl		GN				jisjk:137345		
+あえか	가냘%EK@	G8U0	SFl		GN				jisjk:137345		
 あえて	굳이	E311			GN				jisjk:5		
 あえてきめ	무리하게 결정&AV@	M447			GN				jisjk:139703		
 あえてに	굳이 &F8@	M427			GN				jisjk:139705		
@@ -2741,7 +2741,7 @@ ttt	ttt	K110			GN				jisjk:201744
 いきす	숨을 들이마&AE@	M420			GN				jisjk:143890		
 いきすぎ	지나친 언동	N110			GN				jisjk:347300		
 いきせきき	숨을 헐떡거&AA@	M428			GN				jisjk:140517		
-いきぜわし	숨가$A5@	H7U0			GN				jisjk:4846		
+いきぜわし	숨가$AG@	H7U0			GN				jisjk:4846		
 いきた	가고 $F9@	H7U0	UMv		GN	1005	||1 &&6 S-1== "に" P-1== "2**" P-2== "4**" M-2== "5:*" D-1= "" Y-2= "2러"	いきた 앞 동사의 5:계열 어미 뒤 に를 지우고 앞 어미를 러로 바꾸어 가고 싶다를 고른다. (미발동: rare-context)	jisjk:115112		
 いきた	가고 $F9@	H7U0	UMv		GN	3765	||1 &&2 S-1== "て" P-1== "5**"	いきた 앞에 어미 품사의 て가 오면 가고 싶다를 고른다. (미발동: rare-context)	jisjk:346512		
 いきたが	가고 싶어&AV@	M428			GN				jisjk:201862		
@@ -4092,7 +4092,7 @@ ttt	ttt	K110			GN				jisjk:201744
 いろいろ	여러 가지	E301			GN				jisjk:110		
 いろいろ	가지각색%D4@	G8L0			GN				jisjk:111		
 いろいろあ	여러 가지 &HN@	M428			GN				jisjk:144950		
-いろいろいそがし	여러 가지로 바$A5@	H7N0			GN				jisjk:121875		
+いろいろいそがし	여러 가지로 바$AG@	H7N0			GN				jisjk:121875		
 いろいろと	여러 가지	E311			GN				jisjk:112		
 いろいろと	여러 가지로	N110		Nn	GN				jisjk:160068		
 いろいろな	여러 가지	E300			GN				jisjk:103675		
@@ -4103,7 +4103,7 @@ ttt	ttt	K110			GN				jisjk:201744
 いろいろひと	여러 사람	N110	VHn		GN				jisjk:150556		
 いろいろまよわれ	여러 가지로 망설여&AL@	M427			GN				jisjk:144957		
 いろいろやってみてい	다양하게 해 보고 &HN@	M447			GN				jisjk:144960		
-いろいろ忙し	여러 가지로 바$A5@	H7N0			GN				jisjk:121871		
+いろいろ忙し	여러 가지로 바$AG@	H7N0			GN				jisjk:121871		
 いろいろ相談したすえ	여러 가지 상의한 끝에	A9D0			GN				jisjk:202110		
 いろいろ考えた末	여러 가지 생각한 끝에	A9D0			GN				jisjk:202106		
 いろいろ迷われ	여러 가지로 망설여&AL@	M427			GN				jisjk:144953		
@@ -5111,7 +5111,7 @@ ttt	ttt	K110			GN				jisjk:201744
 うらかた	스탭	N110	UArVHnVMo		GN				jisjk:127112		
 うらかたさん	스탭	N110	VHn		GN				jisjk:150602		
 うらがえ	뒤&Hb@	M443	VCp		GN				jisjk:144605		
-うらがなし	서글$AA@	H7U0			GN				jisjk:4906		
+うらがなし	서글$Kt@	H7U0			GN				jisjk:4906		
 うらがね	비자금	N110	VMy		GN				jisjk:127116		
 うらがれ	시&L4@	M427	VPt		GN				jisjk:144608		
 うらきど	뒷 나무 쪽문	N110	VBl		GN				jisjk:127119		
@@ -5170,8 +5170,8 @@ ttt	ttt	K110			GN				jisjk:201744
 うら恥かし	쑥스$G7@	H7U0			GN				jisjk:4915		
 うら恥し	쑥스$G7@	H7U0			GN				jisjk:4916		
 うら恥ずかし	쑥스$G7@	H7U0			GN				jisjk:4917		
-うら悲し	서글$AA@	H7U0			GN				jisjk:4912		
-うら悲し	구슬$AA@	H7N0	SFl		GN				jisjk:119930		
+うら悲し	서글$Kt@	H7U0			GN				jisjk:4912		
+うら悲し	구슬$Kt@	H7N0	SFl		GN				jisjk:119930		
 うら枯れ	&E4@	M417	VBp		GN				jisjk:90489		
 うら枯れ	시&L4@	M427	VPt		GN				jisjk:144606		
 うら若	젊디$FD@	H7U0			GN				jisjk:4913		
@@ -9814,7 +9814,7 @@ ttt	ttt	K110			GN				jisjk:201744
 かねせん	가네센	I110			GN				jisjk:112251		
 かねたや家具店	카네타야 가구점	I130	QIDVGt		GN				jisjk:40723		
 かねづかい	돈 씀씀이	N110	VMo		GN				jisjk:169129		-1
-かねづかいがあら	돈 씀씀이가 헤$AA@	H7N0	SFl		GN				jisjk:122092		
+かねづかいがあら	돈 씀씀이가 헤$Kt@	H7N0	SFl		GN				jisjk:122092		
 かねづまり	자금이 딸림	N110	VMoVMy		GN				jisjk:169130		-1
 かねづる	돈줄	N110	VMo		GN				jisjk:169131		-1
 かねて	1기 어려워	S5:0		J1	GN				jisjk:4271		
@@ -11907,7 +11907,7 @@ ttt	ttt	K110			GN				jisjk:201744
 きみのこと	너에 관한 것	N110			GN				jisjk:150959		
 きみゃく	기맥	N110	SFl		GN				jisjk:172784		-1
 きみよ	기분 $DE@	H7N0	SFl		GN				jisjk:120316		
-きみわる	기분 나$A5@	H7N0	SFl		GN				jisjk:120319		
+きみわる	기분 나$AG@	H7N0	SFl		GN				jisjk:120319		
 きむすめ	숫처녀	N110	VHn		GN				jisjk:172787		-1
 きむずかし	까다$G9@	H7U0			GN				jisjk:4997		
 きむち	김치	N110	VFd		GN				jisjk:257755		
@@ -13783,7 +13783,7 @@ ttt	ttt	K110			GN				jisjk:201744
 くちことば	구어	N110	UTs		GN				jisjk:176066		-1
 くちごうしゃ	말주변이 좋다	N110			GN				jisjk:176069		-1
 くちごたえ	말대답	N110	SFl	Hd	GN				jisjk:176070		-1
-くちさがな	욕이 헤$AA@	H7U0			GN				jisjk:5021		
+くちさがな	욕이 헤$Kt@	H7U0			GN				jisjk:5021		
 くちさがな	수다스$G7@	H7N0	SFlUTs		GN				jisjk:120445		
 くちさき	말투	N110	SFl		GN				jisjk:176071		-1
 くちさびし	입이 심심$AB@	H7U0			GN				jisjk:5022		
@@ -27978,7 +27978,7 @@ ttt	ttt	K110			GN				jisjk:201744
 せろんちょうさ	여론 조사	N110			GN				jisjk:198776		-1
 せわ	돌&AY@	M439			GN				jisjk:137894		
 せわがな	손$GF@	H7N0			GN				jisjk:136760		
-せわし	바$A5@	H7N0			GN				jisjk:121204		
+せわし	바$AG@	H7N0			GN				jisjk:121204		
 せわしな	바$AG@	H7N0			GN				jisjk:121208		
 せわずきの	남을 잘 돌봐주는	E0H0			GN				jisjk:149930		
 せわにな	신세&AL@	M428			GN				jisjk:137897		
@@ -29122,7 +29122,7 @@ ttt	ttt	K110			GN				jisjk:201744
 そこう症	서교증	N110	QHP		GN				jisjk:200692		
 そこかしこ	여기저기	N110	VPl		GN				jisjk:200696		
 そこがた	내릴 듯 내리지 $D7@	H7N0	VMo		GN				jisjk:121265		
-そこきみわる	왠지 기분이 나$A5@	H7U0			GN				jisjk:5154		
+そこきみわる	왠지 기분이 나$AG@	H7U0			GN				jisjk:5154		
 そこしれな	깊이를 알 수 $FA@	H7N0	SFl		GN				jisjk:121271		
 そこそこ	안밖	I110			GN	1425	||1 P-1== "1**"	そこそこ는 앞말이 명사이면 근삿값 표현 ‘안밖’을 고른다.	jisjk:123311		
 そこそこ	적당히	I110	XXX	Nn	GN	2419	||1 &&2 ||3 S+1== "や" S+1== "こなせ" S+1== "す" P+1== "4**"	そこそこ 뒤에 동사 や·こなせ·す가 오면 적당히라는 번역을 고른다. (미발동: rare-context)	jisjk:265867		
@@ -30477,7 +30477,7 @@ ttt	ttt	K110			GN				jisjk:201744
 たちかえ	되돌아&AH@	M428			GN				jisjk:139606		
 たちかか	일어서려고 &AV@	M428			GN				jisjk:139609		
 たちがれ	말라 &HT@	M427	VPt		GN				jisjk:139613		
-たちが悪	질이 나$A5@	H7N0			GN				jisjk:136928		
+たちが悪	질이 나$AG@	H7N0			GN				jisjk:136928		
 たちが良	질이 $DE@	H7N0			GN				jisjk:136923		
 たちき	&Hk@	M448	VCpVPe		GN				jisjk:139617		
 たちぎき	엿&J6@	M449			GN				jisjk:139621		
@@ -30497,7 +30497,7 @@ ttt	ttt	K110			GN				jisjk:201744
 たちなら	나란히 &AD@	M426	VBl		GN				jisjk:139678		
 たちの	떠&A5@	M421			GN				jisjk:139683		
 たちのぼ	솟아&E6@	M428			GN				jisjk:139689		
-たちの悪	질이 나$A5@	H7N0			GN				jisjk:136938		
+たちの悪	질이 나$AG@	H7N0			GN				jisjk:136938		
 たちの良	질이 $DE@	H7N0			GN				jisjk:136932		
 たちはたら	부지런히 일&AV@	M421	VMo		GN				jisjk:140385		
 たちはだか	가로놓&AJ@	M428	VTp		GN				jisjk:140394		
@@ -32738,7 +32738,7 @@ ttt	ttt	K110			GN				jisjk:201744
 ていさい	겉모양	N110	UYh		GN				jisjk:341166		
 ていさいぶ	거드름피&AI@	M428			GN				jisjk:144132		
 ていさいよ	보기 $DE@	H7N0			GN				jisjk:121664		
-ていさい悪	보기에 나$A5@	H7U0			GN				jisjk:341167		
+ていさい悪	보기에 나$AG@	H7U0			GN				jisjk:341167		
 ていしきか	정식화	N110		Hd	GN				jisjk:160928		
 ていじしゃ	제시자	N110	VHn		GN				jisjk:160816		
 ていた	심$AB@	H7N0			GN				jisjk:121669		
@@ -33148,7 +33148,7 @@ ttt	ttt	K110			GN				jisjk:201744
 できあがり	완성	N110			GN				jisjk:153642		
 できえてい	할 수 &HN@	M427		Ma	GN	1599	||1 &&2 U+0== "Lません" D+0= "할 수 &M9@"	できえてい의 어미가 ません으로 시작하면 번역을 할 수 없다로 바꾼다. (미발동: rare-word)	jisjk:148322		
 できかね	하기 어&MW@	M467			GN				jisjk:341833		
-できが悪	 성적이 나$A5@	H7N0			GN				jisjk:137248		
+できが悪	 성적이 나$AG@	H7N0			GN				jisjk:137248		
 できごころ	우발적인 충동	N110			GN				jisjk:153643		
 できごと	사건	I110			GN				jisjk:113038		
 できずにい	못하고 &HN@	M427			GN				jisjk:263530		
@@ -35283,7 +35283,7 @@ ttt	ttt	K110			GN				jisjk:201744
 な	4 것	U500			GN	4329	||1 &&2 S+1== "よう" P+1== "8**"	な 어미는 명사성 よう 앞에서 ‘-는 것’을 고른다.	jisjk:363708		
 な	못$AB@	H7U0			GN	4487	||3 &&3 ||3 S-1== "気づ" S-1== "にたえ" S-1== "勤ま" P-1== "4**" M-1== "58*" &&3 S-1== "にそえ" P-1== "4**" ||2 S-2== "R期待" S-2== "R希望" &&3 S-1== "お" P-1== "4**" U-1== "ないでは"	앞에 지정된 부정 동사나 期待·希望에 부응하지 못하는 표현이 있으면 な를 못하다 계열로 고른다. (미발동: rare-context)	jisjk:365001		
 な	$FA@	H7U0			GN	5010	||1 &&4 U+0== "くても" D-1== "R&HN@" U-1== "も" M-1== "57*"	な가 くても로 활용되고 앞 동사가 있다 계열 번역과 연결형 も를 가지면 없다로 고른다. (미발동: rare-context)	jisjk:375120		
-な	&AL@	M418		Tu	GN	10085	||1 &&5 P-1== "8**" U-1== "に" G+0!= "Hp" ||10 D-1== "R%A1@" D-1== "R%A2@" D-1== "R%A3@" D-1== "R%A4@" D-1== "R%B8@" D-1== "R%BA@" D-1== "R%C2@" D-1== "R%C3@" D-1== "R%C4@" D-1== "R%C9@" Y-1= "6"	형용사로 옮기는 형용동사의 に 뒤 なる는 변화의 ‘-어지다’로 고르고 앞 어미를 ‘-어’로 바꾼다(不安になった 불안해졌다).	gram:naru-adj:な		
+な	&AL@	M418		Tu	GN	10085	||1 &&5 P-1== "8**" U-1== "に" G+0!= "Hp" ||12 D-1== "R%A1@" D-1== "R%A2@" D-1== "R%A3@" D-1== "R%A4@" D-1== "R%B8@" D-1== "R%BA@" D-1== "R%C2@" D-1== "R%C3@" D-1== "R%C4@" D-1== "R%C8@" D-1== "R%C9@" D-1== "R%EK@" Y-1= "6"	형용사로 옮기는 형용동사의 に 뒤 なる는 변화의 ‘-어지다’로 고르고 앞 어미를 ‘-어’로 바꾼다(不安になった 불안해졌다).	gram:naru-adj:な		
 なあ	1구나	S500			GN				jisjk:4168		
 なあ	5구나	S560		J2	GN				jisjk:4169		
 なあ		P200			GN				jisjk:341107		
@@ -35668,7 +35668,7 @@ ttt	ttt	K110			GN				jisjk:201744
 なって	&AL@	E4U;		Tu	GN	2907	||1 &&2 P-1== "7**" U-1== "く"	「なって」가 い형용사의 「く」형 뒤에 오면 변화 표현 ‘-어지다’ 계열을 고른다.	jisjk:340322		
 なって	1지 말라고	S500			GN				jisjk:340592		
 なってば	1지 말라니까	S500			GN				w:45661		
-なって	&AL@	E4U;		Tu	GN	10086	||1 &&5 P-1== "8**" U-1== "に" G+0!= "Hp" ||10 D-1== "R%A1@" D-1== "R%A2@" D-1== "R%A3@" D-1== "R%A4@" D-1== "R%B8@" D-1== "R%BA@" D-1== "R%C2@" D-1== "R%C3@" D-1== "R%C4@" D-1== "R%C9@" Y-1= "6"	형용사로 옮기는 형용동사의 に 뒤 なって는 변화의 ‘-어지다’로 고르고 앞 어미를 ‘-어’로 바꾼다(不安になってきた 불안해졌다).	gram:naru-adj:なって		
+なって	&AL@	E4U;		Tu	GN	10086	||1 &&5 P-1== "8**" U-1== "に" G+0!= "Hp" ||12 D-1== "R%A1@" D-1== "R%A2@" D-1== "R%A3@" D-1== "R%A4@" D-1== "R%B8@" D-1== "R%BA@" D-1== "R%C2@" D-1== "R%C3@" D-1== "R%C4@" D-1== "R%C8@" D-1== "R%C9@" D-1== "R%EK@" Y-1= "6"	형용사로 옮기는 형용동사의 に 뒤 なって는 변화의 ‘-어지다’로 고르고 앞 어미를 ‘-어’로 바꾼다(不安になってきた 불안해졌다).	gram:naru-adj:なって		
 なって	&C6@	E4U;			GN	10087	||1 &&5 P-1== "8**" U-1== "に" G+0!= "Hp" D-1== "R%D4@" Y-1= " (이)가"	이다로 옮기는 형용동사의 に 뒤 なって는 ‘되다’로 고르고 に를 ‘(이)가’로 바꾼다(心配になってきた 걱정이 되었다).	gram:naru-copula:なって		
 なってい	되어 &A1@	M411			GN				jisjk:91182		
 なってい	져 &A1@	M411			GN				jisjk:91183		
@@ -35971,7 +35971,7 @@ ttt	ttt	K110			GN				jisjk:201744
 ならな	견딜 수 $FA@	H7U0			GN	2552	||4 &&3 P-1== "8**" U-1== "で" Y-1== "6서" &&3 S-1== "で" P-1== "2**" P-2== "1**" &&2 P-1== "4**" ||2 G-1== "Pi" G-1== "Uu" &&2 P-1== "7**" U-1== "くて"	형용동사·명사의 で 뒤나 특정 동사·형용사 연결형 뒤의 ならな를 견딜 수 없다로 고른다.	jisjk:266458		
 ならな	되지 $DH@	H7U0		JsAv	GN	3460	||1 &&4 P-1== "4**" U-1== "ことには" M-1== "500" Y-1= "0 것으로는"	ならな 앞 동사의 ことには 어미를 것으로는으로 바꾸고 되지 않다를 고른다. (미발동: rare-context)	jisjk:343527		
 ならな	$Kz@	H7U0		Av	GN	5116	||4 U-1== "Rなければ" U-1== "Rなきゃ" U-1== "Rなくちゃ" U-1== "Rなくては"	‘-어야’로 고른 なければ, なきゃ, なくちゃ, なくては 뒤의 ならない, いけない를 ‘하다’로 읽는다(해야 한다).	gram:nakereba:suru:ならな		
-ならな	지지 $DH@	H7U0		XnJsAvTu	GN	10088	||1 &&5 P-1== "8**" U-1== "に" G+0!= "Hp" ||10 D-1== "R%A1@" D-1== "R%A2@" D-1== "R%A3@" D-1== "R%A4@" D-1== "R%B8@" D-1== "R%BA@" D-1== "R%C2@" D-1== "R%C3@" D-1== "R%C4@" D-1== "R%C9@" Y-1= "6"	형용사로 옮기는 형용동사의 に 뒤 ならない는 なる의 부정 ‘-어지지 않다’로 고르고 앞 어미를 ‘-어’로 바꾼다(不安にならない 불안해지지 않는다).	gram:naru-adj:ならな		
+ならな	지지 $DH@	H7U0		XnJsAvTu	GN	10088	||1 &&5 P-1== "8**" U-1== "に" G+0!= "Hp" ||12 D-1== "R%A1@" D-1== "R%A2@" D-1== "R%A3@" D-1== "R%A4@" D-1== "R%B8@" D-1== "R%BA@" D-1== "R%C2@" D-1== "R%C3@" D-1== "R%C4@" D-1== "R%C8@" D-1== "R%C9@" D-1== "R%EK@" Y-1= "6"	형용사로 옮기는 형용동사의 に 뒤 ならない는 なる의 부정 ‘-어지지 않다’로 고르고 앞 어미를 ‘-어’로 바꾼다(不安にならない 불안해지지 않는다).	gram:naru-adj:ならな		
 ならな	되지 $DH@	H7U0		XnJsAv	GN	10089	||2 &&5 P-1== "8**" U-1== "に" G+0!= "Hp" D-1== "R%D4@" Y-1= " (이)가" &&3 P-1== "8**" U-1== "に" G+0!= "Hp"	형용동사의 に 뒤 ならない는 なる의 부정 ‘되지 않다’로 고르고, 이다로 옮기는 말 뒤에서는 に를 ‘(이)가’로 바꾼다(心配にならない 걱정이 되지 않는다).	gram:naru-neg:ならな		
 ならば	4다면	S501			GN				jisjk:4371		
 ならば	4다면	S500		J1	GN				jisjk:4372		
@@ -39277,7 +39277,7 @@ ttt	ttt	K110			GN				jisjk:201744
 ひどく	몹시	H300			GN				jisjk:342029		
 ひどく	심하지	H300			GN	3270	||1 &&2 S+1== "な" P+1== "7**"	ない 앞의 ひどく를 심하지로 고른다.	jisjk:342507		
 ひどくな	심해 &AL@	H428			GN				jisjk:342119		
-ひどくわる	상당히 나$A5@	H7N0			GN				jisjk:137759		
+ひどくわる	상당히 나$AG@	H7N0			GN				jisjk:137759		
 ひどすぎ	너무 %A1@	G8U0			GN				jisjk:342954		
 ひな	병아리	N110	VAm		GN				jisjk:154399		
 ひなた	양지	I110			GN				jisjk:106500		
@@ -39410,7 +39410,7 @@ ttt	ttt	K110			GN				jisjk:201744
 ひよりげた	왜나막신	N110	VCp		GN				jisjk:154480		
 ひより台	히요리다이	I130	QCTVPl		GN				jisjk:324873		
 ひよわ	가냘$AA@	H7N0	VBp		GN				jisjk:122622		
-ひよわ	가냘%DB@	G8U0			GN				jisjk:143921		
+ひよわ	가냘%EK@	G8U0			GN				jisjk:143921		
 ひら	&LB@	M441			GN				jisjk:264794		
 ひら	벌&AA@	M441			GN				jisjk:346459		
 ひら	벌&AA@	M441			GN	3752	||1 ||4 S-2== "口" S-2== "足" S-2== "くち" S-2== "あし"	ひら의 두 단어 앞말이 입·발 표기이면 벌리다를 고른다. (미발동: rare-context)	jisjk:346461		
@@ -39485,7 +39485,7 @@ ttt	ttt	K110			GN				jisjk:201744
 ひん繁	빈번	N110		Dd	GN				jisjk:159869		
 ひ弱	허약$AB@	H7U0			GN				jisjk:5264		
 ひ弱	가냘$AA@	H7N0	VBp		GN				jisjk:122620		
-ひ弱	가냘%DB@	G8U0			GN				jisjk:143914		
+ひ弱	가냘%EK@	G8U0			GN				jisjk:143914		
 ひ生	히우	N130	QCTVPl		GN				jisjk:321903		
 ひ石	비석	N110			GN				jisjk:105225		
 ひ素	비소	N110			BZ				jisjk:105226		
@@ -39914,7 +39914,7 @@ ttt	ttt	K110			GN				jisjk:201744
 ぶかぶか	헐렁헐렁%A1@	G8U0			GN				jisjk:144956		
 ぶきっちょ	서투른 솜씨	I110			GN				jisjk:112615		
 ぶきっちょう	서%C2@	G8U0			GN				jisjk:144974		
-ぶきみ	왠지 기분이 나%C9@	G8U0			GN				jisjk:145019		
+ぶきみ	왠지 기분이 나%C8@	G8U0			GN				jisjk:145019		
 ぶきよう	서%C2@	G8U0			GN				jisjk:145024		
 ぶきりょう	재능이 부족%A1@	G8U0			GN				jisjk:145162		
 ぶぎん総合リース	부긴 종합리스	I130	QIDVGt		GN				jisjk:41588		
@@ -40369,7 +40369,7 @@ ttt	ttt	K110			GN				jisjk:201744
 ほそく	포착	N110			MI				jisjk:345952		
 ほそなが	가늘고 $J3@	H7N0			GN				jisjk:136181		
 ほそながの	가늘고 긴	E0H0			GN				jisjk:150343		
-ほそやか	가냘%DB@	G8U0			GN				jisjk:146132		
+ほそやか	가냘%EK@	G8U0			GN				jisjk:146132		
 ほたる	반딧불	N110	QAE		GN				jisjk:341521		
 ほっかいどう	홋카이도	N130	QCT		GN				jisjk:257861		
 ほっかほっか亭	홋카홋카정	I130	QIDVGt		GN				jisjk:41618		
@@ -42031,8 +42031,8 @@ ttt	ttt	K110			GN				jisjk:201744
 めのどく	눈에 독	N110			GN				jisjk:151843		
 めはなだち	이목구비	N110	VBp		GN				jisjk:155594		
 めばえ	싹&AS@	M417	QAL		GN				jisjk:91513		
-めばしこ	약삭빠$KP@	H7N0	SFl		GN				jisjk:136714		
-めばや	눈치가 빠$KP@	H7N0	SFl		GN				jisjk:136720		
+めばしこ	약삭$C1@	H7N0	SFl		GN				jisjk:136714		
+めばや	눈치가 $C1@	H7N0	SFl		GN				jisjk:136720		
 めぶんりょう	눈대중	N110			GN				jisjk:155595		
 めぼし	두드러$KL@	H7U0			GN				jisjk:5280		
 めぼし	두드러$KL@	H7N0			GN				jisjk:136722		
@@ -42375,7 +42375,7 @@ ttt	ttt	K110			GN				jisjk:201744
 ものかどうか	8 것인지 어떤지	S500			GN				jisjk:357350		
 ものがた	견실$AB@	H7N0	SFl		GN				jisjk:136805		
 ものがたり	이야기	N110			GN				jisjk:155710		
-ものがなし	왠지 슬$AA@	H7N0	SFl		GN				jisjk:136810		
+ものがなし	왠지 슬$Kt@	H7N0	SFl		GN				jisjk:136810		
 ものぐさ	게으름장이	I110	VHn		GN				jisjk:41738		
 ものぐさ	귀$DC@	H7N0	SFl		GN				jisjk:136817		
 ものぐさ	귀찮아 %A1@	G8U0			GN				jisjk:147178		
@@ -42445,7 +42445,7 @@ ttt	ttt	K110			GN				jisjk:201744
 もの哀れ	처량%A1@	G8U0			GN				jisjk:147176		
 もの寂し	쓸쓸$AB@	H7N0	SFl		GN				jisjk:136826		
 もの恐ろし	왠지 두$G8@	H7N0	SFlVTw		GN				jisjk:136796		
-もの悲し	왠지 슬$AA@	H7N0	SFl		GN				jisjk:136809		
+もの悲し	왠지 슬$Kt@	H7N0	SFl		GN				jisjk:136809		
 もの柔らか	부드%A4@	G8U0			GN				jisjk:147183		
 もの欲しげ	갖고 싶어하는 듯%A1@	G8U0			GN				jisjk:147180		
 もの狂おし	미칠 것 $DF@	H7N0	QHPSFl		GN				jisjk:136820		
@@ -44261,7 +44261,7 @@ ttt	ttt	K110			GN				jisjk:201744
 わかわかし	매우 $FD@	H7N0			GN				jisjk:137090		
 わかんこんこうぶん	일한 혼교문	N110			GN				jisjk:156831		
 わかんな	$C4@	H7N0			GN				jisjk:138412		
-わかんなんな	모$KP@	H7U0			GN				jisjk:341330		
+わかんなんな	$C4@	H7U0			GN				jisjk:341330		
 わか向き	젊은이 용	I110			GN				jisjk:112707		
 わが	우리	N110			GN				jisjk:103463		
 わが	우리	E0H0	VBp		GN				jisjk:123727		
@@ -106022,7 +106022,7 @@ ttt	ttt	K110			GN				jisjk:201744
 不人情	몰인정	I110	UFl		GN				jisjk:3059		
 不介入	불개입	I110			GN				jisjk:71325		
 不代替物	부대체물	I110			GN				jisjk:71347		
-不仲	사이가 나%C9@	G8U0			GN				jisjk:344855		
+不仲	사이가 나%C8@	G8U0			GN				jisjk:344855		
 不仲	불화	N110			GN				jisjk:375091		
 不休	불휴	N110			GN				jisjk:24661		
 不似合い	어색%A1@	G8U0			GN				jisjk:3008		
@@ -106146,7 +106146,7 @@ ttt	ttt	K110			GN				jisjk:201744
 不参の者	불참자	N110	VHn		GN				jisjk:154589		
 不参加	불참가	I110			GN				jisjk:71483		
 不可	불가	N110			GN				jisjk:24557		
-不可な	나$A5@	H7U0			GN				jisjk:5617		
+不可な	나$AG@	H7U0			GN				jisjk:5617		
 不可侵	불가침	I110			GN				jisjk:71320		
 不可分	불가분	I110			GN				jisjk:71315		
 不可分債券	불가분 채권	N110	VMo		BZ				jisjk:361469		
@@ -106495,7 +106495,7 @@ ttt	ttt	K110			GN				jisjk:201744
 不死鳥	불사조	I110	VHnVGn		GN				jisjk:71390		
 不毛	불모	N110			GN				jisjk:24592		
 不毛	성과가 %B4@	G8U0			GN				jisjk:144856		
-不気味	기분 나%C9@	G8U0			GN				jisjk:2987		
+不気味	기분 나%C8@	G8U0			GN				jisjk:2987		
 不決断	부결단	I110			GN				jisjk:71328		
 不治	불치	N110	UTi		GN				jisjk:24647		
 不況	불황	N110			BZ				jisjk:24658		
@@ -106739,7 +106739,7 @@ ttt	ttt	K110			GN				jisjk:201744
 不足払い方式	부족지불방식	N110	UMn		BZ				jisjk:359870		
 不足額	부족액	N110			BZ				jisjk:361553		
 不身持ち	난봉	I110			GN				jisjk:71409		
-不身持ち	행실이 나%C9@	G8U0			GN				jisjk:144846		
+不身持ち	행실이 나%C8@	G8U0			GN				jisjk:144846		
 不輪	불륜	N110			GN				jisjk:24582		
 不退	불퇴	N110			GN				jisjk:24649		
 不退転	불퇴전	I110			GN				jisjk:71490		
@@ -116271,7 +116271,7 @@ ttt	ttt	K110			GN				jisjk:201744
 人がまし	인간$G4@	H7U0			GN				jisjk:5865		
 人がよ	사람이 $DE@	H7U0			GN				jisjk:5866		
 人がら	인품	I110			GN				jisjk:80046		
-人が悪	성질이 나$A5@	H7U0			GN				jisjk:5867		
+人が悪	성질이 나$AG@	H7U0			GN				jisjk:5867		
 人が通	사람이 지나&A1@	M428			GN				jisjk:341379		
 人け	인기척	N110	UHr		GN				jisjk:31266		
 人こみ	혼잡	I110			GN				jisjk:80047		
@@ -149517,7 +149517,7 @@ ttt	ttt	K110			GN				jisjk:201744
 口ことば	구어	N110			GN				jisjk:176067		
 口ごも	우물거&AA@	M418			GN				jisjk:92041		
 口さがな	말이 $D4@	H7N0			GN				jisjk:5401		
-口さがな	욕이 헤$AA@	H7U0			GN				jisjk:120442		
+口さがな	욕이 헤$Kt@	H7U0			GN				jisjk:120442		
 口さがな	수다스$G7@	H7N0	SFlUTs		GN				jisjk:360130		
 口しのぎ	요기	I110			GN				jisjk:62757		
 口すす	입가심&AV@	M412			GN				jisjk:92042		
@@ -149540,10 +149540,10 @@ ttt	ttt	K110			GN				jisjk:201744
 口に出来な	입에 담을 수$FA@	H7U0			GN				jisjk:261988		
 口に合	입맛에 &FB@	M420		Sv	GN				jisjk:201524		
 口に含	입에 &H5@	M425		Pn	GN				jisjk:343199		
-口のききかたが悪	말버릇이 나$A5@	H7U0			GN				jisjk:202278		
+口のききかたが悪	말버릇이 나$AG@	H7U0			GN				jisjk:202278		
 口のなか	입속	N110	VBlVBp		GN				jisjk:176101		
-口の利き方がわる	말하는 태도가 나$A5@	H7N0			GN				jisjk:138726		
-口の利き方が悪	말하는 태도가 나$A5@	H7N0			GN				jisjk:138718		
+口の利き方がわる	말하는 태도가 나$AG@	H7N0			GN				jisjk:138726		
+口の利き方が悪	말하는 태도가 나$AG@	H7N0			GN				jisjk:138718		
 口の尾町	쿠치노쵸	I130	QCTVPl		GN				jisjk:290703		
 口の悪	말투가 거$J7@	H7U0		Pn	GN				jisjk:353436		
 口の端	입길	N110			GN				jisjk:176103		
@@ -175060,7 +175060,7 @@ ttt	ttt	K110			GN				jisjk:201744
 如意輪観音	여의륜 관음	N110	UCl		GN				jisjk:248266		
 如才	소홀%A1@	G8U0			GN				jisjk:3374		
 如才	빈틈	N110	VPl		GN				jisjk:3375		
-如才な	약삭빠$KP@	H7N0	SFl		GN				jisjk:121053		
+如才な	약삭$C1@	H7N0	SFl		GN				jisjk:121053		
 如拙	죠세츠	N110	VHnUCl		GN				jisjk:237481		
 如是	여차	N110			GN				jisjk:248288		
 如是我聞	여시 아문	N110	UCl		GN				jisjk:248289		
@@ -183858,7 +183858,7 @@ ttt	ttt	K110			GN				jisjk:201744
 小さくなされてい	작게 이루어져 &HN@	M427			GN				jisjk:148873		
 小さくなってきてい	작아지고 &HN@	M427			GN				jisjk:139743		
 小さくはな	작지는 $D7@	H7N0			GN				jisjk:139075		
-小さくひよわ	작고 가냘%DB@	G8U0			GN				jisjk:139453		
+小さくひよわ	작고 가냘%EK@	G8U0			GN				jisjk:139453		
 小さじ	작은 스푼	I110	VCk		GN				jisjk:74678		
 小さな政府	작은 정부	N110			GN				jisjk:242485		
 小さめ	%B2@	G8U0			GN				jisjk:242486		
@@ -198806,7 +198806,7 @@ ttt	ttt	K110			GN				jisjk:201744
 底数	저수	N110			GN				jisjk:244355		
 底本	저본	N110			GN				jisjk:240396		
 底止	저지	N110		Hd	GN				jisjk:32463		
-底気味悪	어쩐지 기분 나$A5@	H7U0			GN				jisjk:5887		
+底気味悪	어쩐지 기분 나$AG@	H7U0			GN				jisjk:5887		
 底波	해저파	N110			GN				jisjk:32465		
 底流	저류	N110			GN				jisjk:32458		
 底減	절감	N110			GN				jisjk:32454		
@@ -206858,7 +206858,7 @@ ttt	ttt	K110			GN				jisjk:201744
 息差し	숨결	N110			GN				jisjk:125255		
 息巻	씩씩거&AA@	M421	SFl		GN				jisjk:140583		
 息張	분발&AV@	M418			GN				jisjk:93798		
-息忙し	숨가$A5@	H7U0			GN				jisjk:5716		
+息忙し	숨가$AG@	H7U0			GN				jisjk:5716		
 息急切	숨을 헐떡거&AA@	M428			GN				jisjk:140518		
 息抜き	숨돌리기	I110			GN				jisjk:76382		
 息抜き	숨을 돌&AA@	M419			GN				jisjk:143933		
@@ -206871,7 +206871,7 @@ ttt	ttt	K110			GN				jisjk:201744
 息継	휴식	N110		Hd	GN				jisjk:125264		
 息継ぎ	휴식	I110			GN				jisjk:76379		
 息苦し	 가슴이 답답$AB@	H7U0			GN				jisjk:5715		
-息苦し	숨이 가$A5@	H7N0	QHp		GN				jisjk:119776		
+息苦し	숨이 가$AG@	H7N0	QHp		GN				jisjk:119776		
 息苦しくな	가슴이 답답해&AL@	M428			GN				jisjk:148746		
 息衝	헐떡&AJ@	M421			GN				jisjk:140530		
 息詰	숨막&AW@	M428			GN				jisjk:140538		
@@ -210931,7 +210931,7 @@ ttt	ttt	K110			GN				jisjk:201744
 手旗	수기	N110			GN				jisjk:27203		
 手早	민첩%A1@	G8U0			GN				jisjk:3244		
 手早	재$C1@	H7U0			GN				jisjk:3245		
-手早	재빠$KP@	H7N0			GN				jisjk:121711		
+手早	재$C1@	H7N0			GN				jisjk:121711		
 手明き	여유	N110			GN				jisjk:244241		
 手暗がり	손그늘이 져서 어두움	N110			GN				jisjk:244462		
 手書	손으로 씀	N110			GN				jisjk:101203		
@@ -217168,7 +217168,7 @@ ttt	ttt	K110			GN				jisjk:201744
 散	흩어&AL@	M418			GN				jisjk:93361		
 散	분산&AV@	M428			GN				jisjk:137799		
 散	흩어&AL@	M428	QHPSFl		GN				jisjk:141948		
-散々	몹시 나%C9@	G8U0			GN				jisjk:122532		
+散々	몹시 나%C8@	G8U0			GN				jisjk:122532		
 散し蒔き	흩어뿌리기	N110	UMn		GN				jisjk:204551		
 散ら	가라앉&AW@	M433	VBp		GN				jisjk:93362		
 散ら	퍼뜨&AA@	M443	UTs		GN				jisjk:93363		
@@ -250833,7 +250833,7 @@ ttt	ttt	K110			GN				jisjk:201744
 気味	기색	N110	UFl		GN				jisjk:17798		
 気味よ	기분 $DE@	H7N0	SFl		GN				jisjk:120315		
 気味合い	기분	N110	SFl		GN				jisjk:172772		
-気味悪	기분 나$A5@	H7N0	SFl		GN				jisjk:120318		
+気味悪	기분 나$AG@	H7N0	SFl		GN				jisjk:120318		
 気味悪さ	으스스함	N110	SFl		GN				jisjk:172785		
 気品	기품	N110			GN				jisjk:17829		
 気噴町	키부키쵸	N130	QCTVPl		GN				jisjk:289572		
@@ -268444,7 +268444,7 @@ ttt	ttt	K110			GN				jisjk:201744
 物怪	의외	N110			GN				jisjk:253769		
 物恋し	어쩐지 그$GA@	H7M0			GN				jisjk:5560		
 物恐し	어쩐지 두$G8@	H7M0			GN				jisjk:5558		
-物悲し	서글$AA@	H7M0			GN				jisjk:5562		
+物悲し	서글$Kt@	H7M0			GN				jisjk:5562		
 物情	물정	N110			GN				jisjk:22340		
 物惜しみ	인색함	I110			GN				jisjk:69318		
 物慣れ	익숙해&AL@	M417			GN				jisjk:92911		
@@ -278258,7 +278258,7 @@ ttt	ttt	K110			GN				jisjk:201744
 目が合	시선이 마주&AO@	M410			GN				jisjk:92778		
 目が回	눈이 핑핑 &K9@	M418			GN				jisjk:92780		
 目が届	눈길이 미&AO@	M421			GN				jisjk:117008		
-目が悪	시력이 나$A5@	H7U0			GN				jisjk:5533		
+目が悪	시력이 나$AG@	H7U0			GN				jisjk:5533		
 目が肥え	보는 눈이 &HN@	M427			GN				jisjk:117813		
 目が荒	올이 성$A1@	H7U0			GN				jisjk:5534		
 目が行	눈길이 &A1@	M41?			GN				jisjk:92779		
@@ -278459,7 +278459,7 @@ ttt	ttt	K110			GN				jisjk:201744
 目撃者	목격자	N110	VHn		GN				jisjk:155663		
 目撥	눈다랭이	N110	VAm		GN				jisjk:253490		
 目支国	목지국	N130	QNN		GN				jisjk:205415		
-目敏	약삭빠$KP@	H7N0	SFl		GN				jisjk:136712		
+目敏	약삭$C1@	H7N0	SFl		GN				jisjk:136712		
 目新し	새$G9@	H7N0	SFl		GN				jisjk:136678		
 目新新し	진기$AB@	H7U0			GN				jisjk:5541		
 目方	무게	N110	UXw		GN				jisjk:21946		
@@ -291950,7 +291950,7 @@ ttt	ttt	K110			GN				jisjk:201744
 筋	근	N110		On	GN				jisjk:303348		
 筋	차례	N110			GN				jisjk:340953		
 筋	관계	N110		Z7	GN				jisjk:346656		
-筋が悪	혈통이 나$A5@	H7U0			GN				jisjk:5421		
+筋が悪	혈통이 나$AG@	H7U0			GN				jisjk:5421		
 筋が立	도리에 &FB@	M414			GN				jisjk:92149		
 筋が通	조리가 &AD@	M428		Dx	GN				jisjk:137151		
 筋が違	도리에 어긋&A5@	M410			GN				jisjk:92150		
@@ -295280,7 +295280,7 @@ ttt	ttt	K110			GN				jisjk:201744
 素踊り	스오도리	N110	UAr		GN				jisjk:237941		
 素通り	그냥 지나침	I110			GN				jisjk:75422		
 素通り	그냥 지나&AO@	M439			GN				jisjk:137180		
-素速	아주 빠$KP@	H7N0			GN				jisjk:121124		
+素速	아주 $C1@	H7N0			GN				jisjk:121124		
 素野	소노	N130	QPN	Wa	GN				jisjk:9348		
 素電荷	소전하	N110	VEl		GN				jisjk:240482		
 素面	맨정신	N110			GN				jisjk:26932		
@@ -310328,7 +310328,7 @@ ttt	ttt	K110			GN				jisjk:201744
 落ち着かせな	진정시키지 $DH@	H7U0			GN				jisjk:374920		
 落ち着かな	초조$AB@	H7U0			GN				jisjk:342264		
 落ち着き	침착성	N110	UYi		GN				jisjk:7421		
-落ち着きが悪	안정성이 나$A5@	H7N0			GN				jisjk:122013		
+落ち着きが悪	안정성이 나$AG@	H7N0			GN				jisjk:122013		
 落ち着き払	침착하게 보&AJ@	M410			GN				jisjk:92514		
 落ち着き払	태연&AV@	M420	SFl		GN				jisjk:146324		
 落ち着け	안정시&AQ@	M437			GN				jisjk:92515		
@@ -310463,7 +310463,7 @@ ttt	ttt	K110			GN				jisjk:201744
 落盤	낙반	N110	VPl	Hd	GN				jisjk:156294		
 落着	낙착	N110		Hd	GN				jisjk:156286		
 落着き	침착성	N110			GN				jisjk:165547		
-落着きが悪	안정성이 나$A5@	H7N0			GN				jisjk:122012		
+落着きが悪	안정성이 나$AG@	H7N0			GN				jisjk:122012		
 落着き払	아주 침착&AV@	M420			GN				jisjk:146328		
 落着け	안정시&AQ@	M447			GN				jisjk:146344		
 落着後	낙착 후	I110			GN				jisjk:98548		
@@ -328640,7 +328640,7 @@ ttt	ttt	K110			GN				jisjk:201744
 足の甲	발등	N110	VBp		GN				jisjk:150386		
 足の甲タラッピング	발등트래핑	N110	UTt		GN				jisjk:204437		
 足の踏み場	발 디딜 곳	N110	VPl		GN				jisjk:150388		
-足の速	발이 빠$KP@	H7N0			GN				jisjk:121375		
+足の速	발이 $C1@	H7N0			GN				jisjk:121375		
 足の運動	다리운동	N110	VRw	Hd	GN				jisjk:204436		
 足の骨	다리 뼈	K110	VBp		GN				jisjk:354386		
 足ひろぐ跳び	다리벌려뛰기	N110	VRw	Hd	GN				jisjk:204435		
@@ -333707,7 +333707,7 @@ ttt	ttt	K110			GN				jisjk:201744
 運が向	운이 트&AJ@	M421			GN				jisjk:146616		
 運が開け	운이 트&AJ@	M427			GN				jisjk:118299		
 運のつき	낭패	K110			GN				jisjk:118301		
-運の悪	운이 나$A5@	H7U0			GN				jisjk:266401		
+運の悪	운이 나$AG@	H7U0			GN				jisjk:266401		
 運ばれ	옮겨&AL@	M427			GN				jisjk:257621		
 運び	운반	N110			GN				jisjk:10610		
 運びとな	단계가 &C6@	M418		PnDx	GN				jisjk:94278		
@@ -343757,7 +343757,7 @@ ttt	ttt	K110			GN				jisjk:201744
 間々原新田	마마하라신덴	I130	QCTVPl		GN				jisjk:329908		
 間々本町	마마홈마치	I130	QCTVPl		GN				jisjk:329909		
 間々田	마마다	N130	QCTVPl		GN				jisjk:329901		
-間が悪	운이 나$A5@	H7U0			GN				jisjk:5329		
+間が悪	운이 나$AG@	H7U0			GN				jisjk:5329		
 間が抜け	얼이 빠&AL@	M427			GN				jisjk:118057		
 間けつ	간헐	I110			GN				jisjk:105397		
 間けつ式	간헐식	N110			GN				jisjk:170148		
@@ -351416,7 +351416,7 @@ ttt	ttt	K110			GN				jisjk:201744
 頭巾茸	버섯	N110	VPt		GN				jisjk:238272		
 頭巾雲	두건구름	N110	VSs		GN				jisjk:238271		
 頭役	우두머리	N110	VHnUQf		GN				jisjk:19790		
-頭悪	머리가 나$A5@	H7N0			GN				jisjk:139012		
+頭悪	머리가 나$AG@	H7N0			GN				jisjk:139012		
 頭打ち	한계점 도달	I110			GN				jisjk:67428		
 頭数	인원수	N110			GN				jisjk:19788		
 頭文字	머리 글자	I110	VSw		GN				jisjk:67425		
@@ -351690,7 +351690,7 @@ ttt	ttt	K110			GN				jisjk:201744
 顔つなぎ	소개	I110	UTsVSw		GN				jisjk:77467		
 顔なじみ	낯익은 사이	I110			GN				jisjk:77468		
 顔のよく判らな	얼굴을 잘 구별할 수 $FA@	H7N0			GN				jisjk:122044		
-顔の知らな	얼굴도 모$KP@	H7U0			GN				jisjk:342287		
+顔の知らな	얼굴도 $C4@	H7U0			GN				jisjk:342287		
 顔の色	안색	I110	VBpUCl		GN				jisjk:77469		
 顔ぶれ	멤버	I110	VHn		GN				jisjk:77470		
 顔を伏せ	얼굴을 숙&AJ@	M427			GN				jisjk:257372		
