@@ -1,8 +1,10 @@
 #pragma once
 // The state of the word stage over one chunk: the tokens, the lookup context the
 // lookups carry from token to token, and the chain of the current sentence.
-#include <memory>
 #include <cstdint>
+#include <functional>
+#include <memory>
+#include <span>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -146,6 +148,19 @@ public:
         const dict::UserEntry* row = nullptr;
     };
     std::vector<KanaLicense> kanaLicenses;
+    // The words that this reading takes at their place, in the order of the text, each over kana that the reading without
+    // it left unread (Joins, analyze.cpp; spec LEX-8923): the token, the bytes [start, end) of its text, and the key
+    // length and the part code of the row.
+    struct Join {
+        int token = 0;
+        int start = 0;
+        int end = 0;
+        int key = 0;
+        std::string part;
+    };
+    std::vector<Join> wordJoins;
+    // The join of the first row at text[start:] of token that fits and makes a word to one of ends; false for none.
+    bool FindJoin(std::string_view text, int start, int token, std::span<const int> ends, const std::function<bool(const Record&)>& fits, Join& join);
     // Whether a word of the token before runs into token, with no space between them (デレデレ|すな, 11|がつの).
     bool JoinsBefore(int token) const;
     // The candidates of the last general lookup that the word before did not change, by its query, token and surface:
@@ -375,6 +390,8 @@ private:
     bool VerbalNounAtCounter(Record* records, const Record& number, std::string_view text);
     bool CountBeforeFollower(Record* records, const Record& number, std::string_view text, int token);
     bool ProcessCandidateRecord(std::string_view full, int cursor, int token, Record* records, Item* parent);
+    // The word of row r at text[start:] with the longest ending that takes it to one of ends; null for none.
+    Item* WordTo(std::string_view text, int start, int token, Record* r, std::span<const int> ends);
     const Record* ReadingLead(std::string_view full, int cursor, int token, Record* records);
     Record* KanaWordFirst(std::string_view full, int cursor, int token, Record* records, const Item* parent);
     Record* KanaNounOverOneKanaStem(std::string_view full, int cursor, int token, Record* records);

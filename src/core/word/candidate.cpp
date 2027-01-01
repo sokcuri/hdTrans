@@ -5,6 +5,7 @@
 #include <bit>
 #include <cstdint>
 #include <limits>
+#include <utility>
 #include <vector>
 
 #include "core/dict/char_readings.h"
@@ -17,6 +18,7 @@
 #include "core/tokenizer/charsets.h"
 #include "core/tokenizer/classify.h"
 #include "core/word/conjugation.h"
+#include "core/word/experiment.h"
 #include "core/word/kana.h"
 #include "core/word/strings.h"
 #include "core/word/worker.h"
@@ -4175,6 +4177,46 @@ Item* Worker::LongerAtExhaustion(std::string_view full, int cursor, int token, c
     return best;
 }
 
+namespace {
+
+// Whether the conjugation branch is a stem that an ending must follow (登れ and 触れられ, 並ばせ, 書か, 書き), not a form that
+// ends a word.
+bool StemForm(int branch) { return branch == 1 || branch == 2 || branch == 4 || branch == 8 || branch == 10; }
+
+}  // namespace
+
+Item* Worker::WordTo(std::string_view text, int start, int token, Record* r, std::span<const int> ends) {
+    const std::string_view longer = std::exchange(longerEnding, {});
+    Item* found = nullptr;
+    for (;;) {
+        Item* const it = InsertLateCandidate(text, start, token, r);
+        if (it == nullptr || it->start != start || it->group->surface != r->source || it->Code(0) != r->partCode.substr(1)) break;
+        const Group* const ending = it->detail->group;
+        const bool whole = it->detail->cls != kDetailVerb || (ending != nullptr && ending->length > 0);
+        if (std::ranges::find(ends, start + it->length) != ends.end() && (whole || Skipped("JoinWhole") || !StemForm(it->detail->kind))) found = it;
+        if (found != nullptr || it->detail->cls != kDetailVerb || !whole) break;
+        longerEnding = ending->surface;
+    }
+    longerEnding = longer;
+    return found;
+}
+
+bool Worker::FindJoin(std::string_view text, int start, int token, std::span<const int> ends, const std::function<bool(const Record&)>& fits, Join& join) {
+    const int saved = std::exchange(current, token);
+    const std::string_view surface = std::exchange(transformSurface, text);
+    const ProbeMark mark = MarkProbe();
+    const Item* word = nullptr;
+    for (Record* r = DoLookup(From(text, start), kModeGeneral).records; r != nullptr && word == nullptr; r = r->child) {
+        if (!fits(*r)) continue;
+        word = WordTo(text, start, token, r, ends);
+        if (word != nullptr) join = {token, start, start + word->length, static_cast<int>(r->source.size()), std::string(r->partCode)};
+    }
+    RewindProbe(mark);
+    current = saved;
+    transformSurface = surface;
+    return word != nullptr;
+}
+
 // Makes an item from records at full[cursor:], then translates the rest of the token
 // after it; when that fails it retries with the shorter candidates.
 bool Worker::ProcessCandidateRecord(std::string_view full, int cursor, int token, Record* records, Item* parent) {
@@ -4203,6 +4245,17 @@ bool Worker::ProcessCandidateRecord(std::string_view full, int cursor, int token
         if (settings.text) records = SecondVerbAfterContinuative(*parent, records, From(full, cursor));
         if (settings.text) records = SuffixAfterNoun(*parent, records);
         if (settings.text) records = HonorificAfterNoun(*parent, records, snapshot);
+    }
+    const auto join = std::ranges::lower_bound(wordJoins, std::pair(token, cursor), {}, [](const Join& j) { return std::pair(j.token, j.start); });
+    if (join != wordJoins.end() && join->token == token && join->start == cursor) {
+        for (Record* r = records; r != nullptr; r = r->child) {
+            if (static_cast<int>(r->source.size()) != join->key || r->partCode != join->part) continue;
+            Item* const word = WordTo(full, cursor, token, r, {&join->end, 1});
+            if (word == nullptr) break;
+            TranslateAfter(full, join->end, token, word);
+            Insert(word);
+            return true;
+        }
     }
     if (settings.text) records = KanaNounOverOneKanaStem(full, cursor, token, records);
     if (settings.text) records = Probing([&] { return KanaWordFirst(full, cursor, token, records, parent); });

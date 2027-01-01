@@ -1,0 +1,32 @@
+# 규칙: LEX-8923
+rule	input	expected	kind	layer
+lookup:word-goes-on	「……あ、すみません、急いでるんです」	has:서두르고 있습니다	fix	lookup
+lookup:word-goes-on	「そこをどきな。こっちは急いでるんだ」	has:서두르고 있어	fix	lookup
+lookup:word-goes-on	「ほら、あおくん急いでたから」	has:서두르고 있었으니까	fix	lookup
+lookup:word-goes-on	自分ちょっと急いでますんで	has:서두르고 있기에	fix	lookup
+lookup:word-goes-on	チームの強化を急ぎたまえ	has:서두르게	fix	lookup
+lookup:word-goes-on	もっと喜びたまえ。	has:기뻐하게	fix	lookup
+lookup:word-goes-on	ごめん、言い過ぎた。	has:지나치게 말했	fix	lookup
+lookup:word-goes-on	そこそこ頑張れたんですが	has:노력할 수 있었	fix	lookup
+lookup:word-goes-on	組み合わせたしゃぶしゃぶ	has:조합한 샤브샤브	fix	lookup
+lookup:word-goes-on	なんなら銃口向けられたし	has:겨누어졌	fix	lookup
+lookup:word-goes-on	覚えてらっしゃいますか？	has:기억하고 계십니까	fix	lookup
+lookup:word-goes-on	例えようのない元気を頂きました。	has:비유할 수	fix	lookup
+lookup:word-goes-on	おいしく召し上がれると思います。	has:드실 수 있다고	fix	lookup
+lookup:word-goes-on	それに合わせてます。	has:맞추고 있습니다	fix	lookup
+lookup:word-goes-on	後援会に入らせていただくのですぞ！	has:들어갑니다	fix	lookup
+lookup:word-goes-on	やっぱりなんとなく下ってるな。	has:내리고 있	fix	lookup
+lookup:word-goes-on	言われなきゃ分かんないと	has:듣지 않으면	fix	lookup
+lookup:word-goes-on	巻き返したから、状況は改善してると思うわ	has:반격했으니까	fix	lookup
+lookup:word-goes-on	約束ってゲームを勧めるだけでしょ	has:권할 뿐	fix	lookup
+lookup:word-goes-on	急いで行きます。	서둘러 갑니다.	keep	lookup
+lookup:word-goes-on	頑張れ、日本。	힘내라, 일본.	keep	lookup
+lookup:word-goes-on	覚えていらっしゃい。	두고 봐.	keep	lookup
+lookup:kana-stem	いつも先輩といちゃいちゃしてますよね？	has:선배와	keep	lookup
+lookup:kana-stem	なんてったっけ、元スゴ腕の	lacks:비쳤	keep	lookup
+lookup:before-a-run	皆さんがよく言うのはもへじですね。	has:모헤지	keep	lookup
+lookup:bare-stem	誰にも触れられぬまま、無限の時間を過ごすことになる。	lacks:닿을 수 있는	keep	lookup
+lookup:bare-stem	木に登れんじゃろう。	lacks:오를 수 있는	keep	lookup
+lookup:bare-stem	直接向けられたことではないにしても	lacks:향할 수	keep	lookup
+lookup:other-words	車で通ったというもみじ。	has:이라고 말하는	keep	lookup
+lookup:other-words	急いでるよ。車で通ったというもみじ。	서두르고 있어. 차로 통이라고 말하는 것도.	current	lookup

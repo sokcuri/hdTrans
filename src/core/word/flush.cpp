@@ -6,10 +6,12 @@
 
 #include "core/word/cg.h"
 #include "core/word/constructions.h"
+#include "core/word/experiment.h"
 #include "core/word/misread.h"
 #include "core/word/select.h"
 
 #ifdef HDTRANS_PASS_EXPERIMENTS
+#include <algorithm>
 #include <charconv>
 #include <cstdint>
 #include <cstdio>
@@ -75,6 +77,9 @@ constexpr std::string_view kOuterPasses[] = {
     "CleanupClass3",    "ApplyNegatives",        "PreferTerminal",  "ExclaimedAdjective", "VerbNegative",
     "FilterMisreads",   "FilterCg"};
 
+// The conditions of a join that reads the line again (Joins, analyze.cpp), each left out by its name.
+constexpr std::string_view kJoinConditions[] = {"JoinStem", "JoinKanji", "JoinEnd", "JoinWhole", "JoinOnly", "JoinCheck"};
+
 std::string_view Trim(std::string_view s) {
     while (!s.empty() && (s.front() == ' ' || s.front() == '\t')) s.remove_prefix(1);
     while (!s.empty() && (s.back() == ' ' || s.back() == '\t')) s.remove_suffix(1);
@@ -95,7 +100,7 @@ bool KnownPass(std::string_view name) {
     for (std::string_view outer : kOuterPasses) {
         if (outer == name) return true;
     }
-    return false;
+    return std::ranges::find(kJoinConditions, name) != std::end(kJoinConditions);
 }
 
 struct Experiment {
@@ -146,12 +151,16 @@ const Experiment& CurrentExperiment() {
     return experiment;
 }
 
+}  // namespace
+
 bool Skipped(std::string_view name) {
     for (const std::string& skip : CurrentExperiment().skip) {
         if (skip == name) return true;
     }
     return false;
 }
+
+namespace {
 #endif
 
 void Run(Flusher& f, const Pass& pass) {

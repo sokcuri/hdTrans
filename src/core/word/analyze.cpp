@@ -1,10 +1,12 @@
 #include "core/word/analyze.h"
 
 #include <algorithm>
+#include <utility>
 
 #include "core/dict/classes.h"
 #include "core/text/unicode.h"
 #include "core/text/utf8.h"
+#include "core/word/experiment.h"
 #include "core/word/util.h"
 #include "core/word/worker.h"
 
@@ -12,10 +14,21 @@ namespace hdTrans::word {
 
 Analysis::Analysis() = default;
 Analysis::~Analysis() = default;
+Analysis& Analysis::operator=(Analysis&&) noexcept = default;
 
 namespace {
 
 bool Hira(char32_t r) { return r >= U'ぁ' && r <= U'ゖ'; }
+
+// Whether s holds a character of a script.
+bool Holds(std::string_view s, bool (*script)(char32_t)) {
+    while (!s.empty()) {
+        const text::Rune r = text::DecodeRune(s);
+        if (script(r.cp)) return true;
+        s.remove_prefix(std::max<std::size_t>(r.size, 1));
+    }
+    return false;
+}
 
 // Whether no row reads it: it has none, or only its sound.
 bool SoundOnly(const Item& it) {
@@ -47,10 +60,11 @@ bool Defective(const Item& it, const Worker& w) {
     return Defective(it, [&] { return it.start == 0 && !w.JoinsBefore(it.tokenIndex); });
 }
 
+// A token of more bytes (80 kana with no mark or space) is a word said again and again, not worth a second reading.
+constexpr std::size_t kMaxText = 240;
+
 // The keys of the layer kana-fallback that hold a piece the reading out left with a defect.
 std::vector<Worker::KanaLicense> FallbackKeys(const tokenizer::Tokens& tokens, const Analysis& out, const dict::UserText& rows) {
-    // A token of more bytes (80 kana with no mark or space) is a word said again and again, not worth a second reading.
-    constexpr std::size_t kMaxText = 240;
     std::vector<Worker::KanaLicense> keys;
     for (const Sentence& s : out.sentences) {
         const Item* from = s.chain.head;
@@ -119,13 +133,8 @@ const Item* TokenPieces(const Item* from, const Worker& w, std::string_view& tex
     pieces.clear();
     text = from->text;
     const auto add = [&](const Item* it, int start, int end, bool defective) {
-        bool hiragana = false;
-        for (int p = start; p < end && !hiragana && (it == nullptr || SoundOnly(*it));) {
-            const text::Rune r = text::DecodeRune(text.substr(static_cast<std::size_t>(p)));
-            hiragana = Hira(r.cp);
-            p += std::max(1, static_cast<int>(r.size));
-        }
-        pieces.push_back({it, start, end, defective, hiragana});
+        const bool unread = (it == nullptr || SoundOnly(*it)) && Holds(text.substr(static_cast<std::size_t>(start), static_cast<std::size_t>(end - start)), Hira);
+        pieces.push_back({it, start, end, defective, unread});
     };
     int at = 0;
     const Item* it = from;
@@ -207,8 +216,75 @@ std::vector<std::string> DefectNotes(const tokenizer::Tokens& tokens, const Anal
     return notes;
 }
 
+// The words that take in the unread kana of the reading out, one at most in an armed segment (spec LEX-8923): a verb or
+// adjective that starts with the word before a run, has its stem in kanji in that word, and whose ending covers the run.
+std::vector<Worker::Join> Joins(const tokenizer::Tokens& tokens, const Analysis& out) {
+    std::vector<Worker::Join> joins;
+    std::vector<Piece> pieces;
+    for (const Sentence& sentence : out.sentences) {
+        for (const Item* from = sentence.chain.head; from != nullptr;) {
+            const int token = from->tokenIndex;
+            std::string_view text;
+            from = TokenPieces(from, *out.worker, text, pieces);
+            if (tokens.TypeAfter(static_cast<std::size_t>(token)) != tokenizer::kTypeJapanese || text.size() > kMaxText) continue;
+            for (const Segment& s : Segments(pieces, text)) {
+                std::vector<Worker::Join> found;
+                for (const auto& [first, past] : s.runs) {
+                    if (first == s.from) continue;
+                    const Piece& anchor = pieces[first - 1];
+                    // The end of the run and the cuts after it in the segment, but none at or inside another run: the word
+                    // before a run decides whether it is written as heard.
+                    std::vector<int> ends;
+                    for (std::size_t k = past; k <= s.to; k++) {
+                        if (Skipped("JoinEnd") || std::ranges::none_of(s.runs, [&](const auto& run) { return run.first <= k && k < run.second; })) {
+                            ends.push_back(pieces[k - 1].end);
+                        }
+                    }
+                    const auto fits = [&](const Record& r) {
+                        return (Skipped("JoinStem") || static_cast<int>(r.source.size()) <= anchor.end - anchor.start) &&
+                               (Skipped("JoinKanji") || Holds(r.source, text::IsKanji));
+                    };
+                    Worker::Join join;
+                    if (out.worker->FindJoin(text, anchor.start, token, ends, fits, join)) found.push_back(std::move(join));
+                }
+                if (found.size() == 1 || (!found.empty() && Skipped("JoinOnly"))) joins.push_back(std::move(found.front()));
+            }
+        }
+    }
+    return joins;
+}
+
+// The join at which the reading again is not the reading out with each of joins in place of the words it covers;
+// joins.size() for none.
+std::size_t FailingJoin(const Analysis& out, const Analysis& again, const std::vector<Worker::Join>& joins) {
+    const auto words = [](const Analysis& a) {
+        std::vector<const Item*> all;
+        for (const Sentence& s : a.sentences) {
+            for (const Item* it = s.chain.head; it != nullptr; it = it->next) all.push_back(it);
+        }
+        return all;
+    };
+    const std::vector<const Item*> before = words(out), after = words(again);
+    std::size_t i = 0, next = 0;
+    for (const Item* word : after) {
+        if (i == before.size()) return next > 0 ? next - 1 : 0;
+        const Item& old = *before[i];
+        const bool joined = next < joins.size() && joins[next].token == old.tokenIndex && joins[next].start == old.start;
+        const int end = joined ? joins[next].end : old.start + old.length;
+        const bool stands = word->tokenIndex == old.tokenIndex && word->start == old.start && word->start + word->length == end &&
+                            (joined ? word->group->length == joins[next].key
+                                    : word->group->surface == old.group->surface && word->Code(0) == old.Code(0) && word->EntryText(0) == old.EntryText(0) &&
+                                          SoundOnly(*word) == SoundOnly(old));
+        if (joined) next++;
+        if (!stands) return next > 0 ? next - 1 : 0;
+        i++;
+        while (joined && i < before.size() && before[i]->tokenIndex == word->tokenIndex && before[i]->start < end) i++;
+    }
+    return i == before.size() && next == joins.size() ? joins.size() : next > 0 ? next - 1 : 0;
+}
+
 void Read(const tokenizer::Tokens& tokens, const dict::Snapshot& snapshot, const dict::LookupContext& lookup, const Settings& settings,
-          Arena& arena, Analysis& out, LookupObserver observer, std::vector<Worker::KanaLicense> licenses) {
+          Arena& arena, Analysis& out, LookupObserver observer, std::vector<Worker::KanaLicense> licenses, std::vector<Worker::Join> joins) {
     arena.Reset();
     out.sentences.clear();
     out.fault = false;
@@ -216,6 +292,7 @@ void Read(const tokenizer::Tokens& tokens, const dict::Snapshot& snapshot, const
     out.worker = std::make_unique<Worker>(tokens, snapshot, lookup, settings, arena, observer);
     Worker& w = *out.worker;
     w.kanaLicenses = std::move(licenses);
+    w.wordJoins = std::move(joins);
     const auto& markers = tokens.markers;
     int first = 0;
     for (int i = 0; i < w.TokenCount(); i++) {
@@ -248,11 +325,29 @@ void Read(const tokenizer::Tokens& tokens, const dict::Snapshot& snapshot, const
 
 void Analyze(const tokenizer::Tokens& tokens, const dict::Snapshot& snapshot, const dict::LookupContext& lookup,
              const Settings& settings, Arena& arena, Analysis& out, LookupObserver observer) {
-    Read(tokens, snapshot, lookup, settings, arena, out, observer, {});
+    Read(tokens, snapshot, lookup, settings, arena, out, observer, {}, {});
+    std::vector<Worker::KanaLicense> keys;
     if (settings.text && !out.fault && snapshot.KanaFallback() != nullptr) {
         // LEX-8371: a key of the layer kana-fallback is a word only where the reading without it has a defect inside the key.
-        std::vector<Worker::KanaLicense> keys = FallbackKeys(tokens, out, *snapshot.KanaFallback());
-        if (!keys.empty()) Read(tokens, snapshot, lookup, settings, arena, out, observer, std::move(keys));
+        keys = FallbackKeys(tokens, out, *snapshot.KanaFallback());
+        if (!keys.empty()) Read(tokens, snapshot, lookup, settings, arena, out, observer, keys, {});
+    }
+    // LEX-8923: the line once more with the words that take in its unread kana, and once more without one that changes
+    // another word; else the reading out stands.
+    std::vector<Worker::Join> joins;
+    if (settings.text && !out.fault) joins = Joins(tokens, out);
+    for (int readings = keys.empty() ? 1 : 2; readings < 3 && !joins.empty(); readings++) {
+        Arena kept;  // the words of out
+        std::swap(arena, kept);
+        Analysis again;
+        Read(tokens, snapshot, lookup, settings, arena, again, observer, keys, joins);
+        const std::size_t failing = again.fault ? 0 : Skipped("JoinCheck") ? joins.size() : FailingJoin(out, again, joins);
+        if (failing == joins.size()) {
+            out = std::move(again);
+            break;
+        }
+        std::swap(arena, kept);
+        joins.erase(joins.begin() + static_cast<std::ptrdiff_t>(failing));
     }
     if (settings.splitWhy) out.defects = DefectNotes(tokens, out);
 }

@@ -220,6 +220,7 @@ struct Analysis {
     ~Analysis();
     Analysis(const Analysis&) = delete;
     Analysis& operator=(const Analysis&) = delete;
+    Analysis& operator=(Analysis&&) noexcept;
 };
 
 // Runs the token loop over tokens (prepared by the tokenizer) and returns the item
