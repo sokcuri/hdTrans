@@ -8,6 +8,41 @@
 #include "core/engine/driver.h"
 #include "hdtest.h"
 
+// A full name whose given name is kana reads by its row before an honorific, a title and a particle,
+// and by its parts where the kana goes on.
+HD_TEST(word_full_name_with_kana_given_name) {
+    const std::string header = "key\tko\tpos\tsem\tgram\tdict\trule\tid\tctx\n";
+    const auto loaded = hdTrans::dict::Load({
+        {0, "base.tsv",
+         header +
+             "奥\t안쪽\tN110\t\t\tGN\t0\t1\t\n"
+             "さん\t씨\tN110\t\tTu\tGN\t0\t2\t\n"
+             "先生\t선생님\tN110\tVHn\tTu\tGN\t0\t3\t\n"
+             "は\t(은)는\tP200\t\t\tGN\t0\t4\t\n"
+             "の\t의\tP200\t\t\tGN\t0\t5\t\n"
+             "本\t책\tN110\t\t\tGN\t0\t6\t\n"},
+        {0, "names.tsv", "#! layer=names\n" + header + "奥むめお\t오쿠 무메오\tN130\tQPNVHn\t\tGN\t0\t9\t\n"},
+    });
+    HD_REQUIRE(loaded.snapshot != nullptr && loaded.errors.empty());
+    const auto generated = hdTrans::internal::NewGenerated(*loaded.snapshot);
+    const struct {
+        const char* input;
+        const char* want;
+    } cases[] = {
+        {"奥むめお", "오쿠 무메오"},
+        {"奥むめおさん", "오쿠 무메오 씨"},
+        {"奥むめお先生", "오쿠 무메오 선생님"},
+        {"奥むめおは", "오쿠 무메오는"},
+        {"奥むめおの本", "오쿠 무메오의 책"},
+    };
+    for (const auto& c : cases) {
+        const std::string input = c.input;
+        const auto out = hdTrans::internal::TranslateDocument(*loaded.snapshot, *generated, {&input, 1}, {}, {});
+        HD_REQUIRE(out.size() == 1);
+        HD_CHECK_EQ(out[0], std::string(c.want));
+    }
+}
+
 HD_TEST(word_name_honorific_after_proper_noun) {
     const std::string header = "key\tko\tpos\tsem\tgram\tdict\trule\tid\tctx\n";
     const std::vector<hdTrans::dict::File> files = {

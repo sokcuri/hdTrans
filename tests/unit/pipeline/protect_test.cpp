@@ -257,6 +257,34 @@ HD_TEST(pipeline_nicknames_to_hangul_name_layer) {
     }
 }
 
+// The kana given name of a full name with a row of its own is no particle and nickname.
+HD_TEST(pipeline_nicknames_in_full_names) {
+    dict::File base, names;
+    base.name = "base.tsv";
+    base.text = "key\tko\tpos\tsem\tgram\tdict\tid\n花柳\t화류\tN110\t\t\tGN\t1\n";
+    names.name = "names.tsv";
+    names.text = "#! layer=names\nkey\tko\tpos\tsem\tgram\tdict\tid\n"
+                 "花柳はるみ\t하나야기 하루미\tN130\tQPNVHn\t\tGN\t2\n"
+                 "一ノ瀬はるみ\t이치노세 하루미\tN130\tQPNVHn\t\tGN\t4\n"
+                 "るみ\t루미\tN130\tQPNVHn\tWb\tGN\t3\n";
+    const auto snap = dict::Load({base, names}).snapshot;
+    HD_REQUIRE(snap != nullptr);
+    LineContext ctx;
+    const struct {
+        const char* in;
+        const char* want;
+    } cases[] = {
+        {"花柳はるみちゃん、おはよう。", "花柳はるみちゃん、おはよう。"},
+        {"今日、花柳はるみくんが来た。", "今日、花柳はるみくんが来た。"},
+        {"一ノ瀬はるみちゃん、おはよう。", "一ノ瀬はるみちゃん、おはよう。"},
+        {"花柳はゆみちゃん、おはよう。", "花柳は〖1유미〗ちゃん、おはよう。"},
+        {"るみちゃん、おはよう。", "〖1루미〗ちゃん、おはよう。"},
+    };
+    for (const auto& c : cases) {
+        HD_CHECK_EQ(Show(internal::NicknamesToHangul(Text(c.in), ctx, *snap)), std::string(c.want));
+    }
+}
+
 HD_TEST(pipeline_kata_words) {
     const auto snap = Snapshot("からだ\t몸\tN110\t\t\tGN\t1\n");
     HD_REQUIRE(snap != nullptr);

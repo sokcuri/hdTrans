@@ -1957,6 +1957,20 @@ bool LiteralWord(std::string_view s, const LineContext& ctx, const dict::Snapsho
     return entry;
 }
 
+// Whether text[start, end), kana, ends a full name with a row of its own that a kanji before the
+// kana begins (花柳はるみさん 하나야기 하루미 씨, no は and るみ; spec LEX-8488).
+bool EndsFullName(std::string_view text, size_t start, size_t end, const dict::Snapshot& snap) {
+    constexpr size_t kLongestName = 12;  // runes before start
+    size_t from = start;
+    for (size_t n = 0; n < kLongestName && from > 0; n++) {
+        const text::Rune r = LastRune(text.substr(0, from));
+        if (r.size == 0 || r.size > from || !text::IsLetter(r.cp)) return false;
+        from -= r.size;
+        if (IsKanjiRune(r.cp) && !snap.FullName(text.substr(from, end - from)).first.empty()) return true;
+    }
+    return false;
+}
+
 void NicknamesIn(std::string_view text, bool spanBefore, const LineContext& ctx, const dict::Snapshot& snap, output::Pieces& out) {
     size_t at = 0;
     NicknameScan scan;
@@ -2004,7 +2018,7 @@ void NicknamesIn(std::string_view text, bool spanBefore, const LineContext& ctx,
                 break;
             }
         }
-        if (start == std::string_view::npos || start < at) continue;
+        if (start == std::string_view::npos || start < at || EndsFullName(text, start, end, snap)) continue;
         const std::string_view name = text.substr(start, end - start);
         const std::string_view rest = text.substr(i);
         if (name.starts_with("お") || name.starts_with("ご") || name.starts_with("ー")) continue;

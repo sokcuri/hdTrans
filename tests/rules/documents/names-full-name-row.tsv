@@ -1,0 +1,20 @@
+# 규칙: LEX-8488
+rule	input	expected	kind	layer
+names:full-name-row	柳田國男さんが書いた。\n柳田さんの本だ。	야나기타 쿠니오 씨가 썼다.\n야나기타 씨의 책이다.	fix	fixed
+names:full-name-row	柳田國男さんが来た。\n柳田泉さんも来た。\n柳田さんが話した。	야나기타 쿠니오 씨가 왔다.\n야나기다 이즈미 씨도 왔다.\n야나기다 씨가 이야기했다.	fix	fixed
+names:full-name-row	折口信夫さんは学者だ。\n信夫さんの本だ。	오리구치 시노부 씨는 학자다.\n시노부 씨의 책이다.	fix	fixed
+names:full-name-row	折口信夫≫はい。\n信夫≫はい。	오리구치 시노부≫네.\n시노부≫네.	fix	fixed
+names:full-name-row	海野十三さんの小説だ。\n海野さんの本だ。	운노 주자 씨의 소설이다.\n운노 씨의 책이다.	fix	fixed
+names:full-name-row	宮本武蔵先生の本だ。\n武蔵さんは強い。	미야모토 무사시 선생님의 책이다.\n무사시 씨는 강하다.	fix	fixed
+names:full-name-row	平塚らいてうさんが来た。\nらいてうさんの本だ。	히라츠카 라이초 씨가 왔다.\n라이초 씨의 책이다.	fix	fixed
+names:full-name-row	杉原千畝さんが来た。\n千畝さんが書いた。	스기하라 치우네 씨가 왔다.\n치우네 씨가 썼다.	fix	fixed
+names:full-name-row	花柳はるみさんが来た。\nはるみさんの歌だ。	하나야기 하루미 씨가 왔다.\n하루미 씨의 노래다.	fix	fixed
+names:full-name-row	山田太郎教授が来た。\n太郎さんの本だ。	야마다 타로 교수가 왔다.\n타로 씨의 책이다.	fix	fixed
+names:full-name-row	関和知さんが来た。\n関和さんも来た。	세키 와치 씨가 왔다.\n세키와 씨도 왔다.	fix	fixed
+names:full-name-row	西徳二郎は外交官だ。\n西徳さんが来た。	니시 도쿠지로는 외교관이다.\n니시토쿠 씨가 왔다.	fix	fixed
+names:full-name-row	菅原道真は学者だ。\n菅原さんも来た。	스가와라노 미치자네는 학자다.\n스가와라 씨도 왔다.	fix	fixed
+names:full-name-row	折口信夫《おりくちのぶお》さんが来た。\n折口信夫さんが話した。	오리쿠치 노부오 씨가 왔다.\n오리쿠치 노부오 씨가 이야기했다.	keep	fixed
+names:full-name-row	信夫《のぶお》さんが来た。\n折口信夫さんも来た。	노부오 씨가 왔다.\n오리구치 노부오 씨도 왔다.	keep	fixed
+names:full-name-row	信夫さんが来た。\n信夫は話した。	노부오 씨가 왔다.\n노부오는 이야기했다.	keep	fixed
+names:full-name-row	柳田さんが来た。\n柳田は話した。	야나기다 씨가 왔다.\n야나기다는 이야기했다.	keep	fixed
+names:full-name-row	奥むめおさんが来た。\nむめおさんの本だ。	오쿠 무메오 씨가 왔다.\n무메오 씨의 책이다.	keep	fixed

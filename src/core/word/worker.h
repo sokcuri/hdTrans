@@ -432,6 +432,7 @@ private:
     bool Asks(std::string_view rest) const;
     bool PatternFits(const dict::UserEntry& u, std::string_view query) const;
     bool KanaBounded(std::string_view key, std::string_view query) const;
+    bool FullNameCalled(std::string_view key, std::string_view query) const;
     bool StandsApart(std::string_view key, std::string_view query) const;
     bool KanaWord(const dict::UserEntry& u, std::string_view query) const;
     bool KanaAfterWord(const dict::UserEntry& u, std::string_view query) const;

@@ -73,6 +73,7 @@ bool Registry::LoadReadings(std::string_view text) {
             continue;
         }
         tables_->readings[std::string(jp)] = std::string(value);
+        tables_->loaded.insert(std::string(jp));
     }
     return ok;
 }

@@ -24165,6 +24165,9 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 足速	%DT@	G8U0			GN				llm		あしばや	w:24086
 足部	족부	N110			GN						そくぶ	w:24087
 足高蜘蛛	농발거미	N110			GN						あしだかぐも	w:24088
+足利市内	아시카가 시내	N110	VPl		GN						あしかがしない	w:49501
+星つき	별 달린	E0H0			GN						ほしつき	w:49502
+星つきの	별 달린	E0H0			GN						ほしつきの	w:49503
 趾骨	족지골	N110	VBp		GN						しこつ	w:24089
 跋扈柳	호랑버들	N110			GN						バッコヤナギ	w:24090
 跋文	발문	N110			GN						ばつぶん	w:24091
@@ -25680,6 +25683,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 風呂	목욕	N110			GN				xxx llm	1		w:25601
 風呂場	욕실	I110			GN				xxx	1	ふろば	w:25602
 風営法	풍속영업법	N110			GN				xxx llm	1		w:25603
+風太郎	후타로	N130	QPNVHn	Wb	GN						ふうたろう	w:49500
 風太郎	백수	N110	VHn		GN						ぷうたろう	w:25604
 風度	풍도	N110			GN						ふうど	w:25605
 風情	따위	N110			GN				xxx llm	1		w:25606

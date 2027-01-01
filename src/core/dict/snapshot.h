@@ -56,6 +56,7 @@
 #include <cstdint>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <set>
 #include <string>
 #include <string_view>
@@ -377,6 +378,32 @@ public:
     bool NamePersonPrefix(std::string_view text, std::size_t least) const;
     // No key of the name layer has more characters than this.
     std::size_t LongestNameKey() const { return names_.LongestKey(); }
+    // The surname and the given name of the first person row of the name layer for key in two Hangul words (折口信夫
+    // 오리구치, 시노부), empty for none.
+    std::pair<std::string_view, std::string_view> FullName(std::string_view key) const;
+    // FullName, but of the row that reads the two parts so where key has more than one (中村仁 나카무라 진, 나카무라 히토시).
+    std::pair<std::string_view, std::string_view> FullNameOfParts(std::string_view key, std::string_view surname, std::string_view given) const;
+    // The same with the parts read by their own first rows of persons, else of proper nouns, and by their sound in kana.
+    std::pair<std::string_view, std::string_view> FullNameOfParts(std::string_view key) const;
+    // Whether the two words of FullName(key) read another cut of key than the one before byte at, by the rows of the parts
+    // (堀末治 호리 스에지: 堀|末治, not 堀末|治).
+    bool CutElsewhere(std::string_view key, std::size_t at) const;
+    // The Korean row of the full name key, each of its two words in kanji spelled as the row of that part alone that
+    // writes the same kana (text::SameKana; 大谷光瑞 오타니 고즈이: 오오타니 코즈이); row itself where it is not two words.
+    std::string SpelledByParts(std::string_view key, std::string_view row) const;
+    // The Korean that the dictionaries give the full name key: of the first row of the base dictionary that a lookup gives,
+    // else of FullName; empty for none and where that row is a surname or a given name (森一郎 신이치로).
+    std::string FullNameRow(std::string_view key) const;
+    // Whether key is a word of the base or the user's dictionary by a sense that a lookup gives (codes.h: SourceOnly).
+    bool UsedWord(std::string_view key) const;
+    // The byte length of the honorific or title that text starts with, as it follows a name: the longest of the members of
+    // name.title-after (さん, 選手) and name.rank-after (警部) and the nouns of a job or a rank of the base dictionary of two
+    // kanji or more (社長, 大臣, 助教授); 0 for none.
+    std::size_t NameTitle(std::string_view text) const;
+    // The byte length of the honorific, title, particle or other follower of a name after the full name s[:n] standing whole in
+    // s, where no kanji ends before (the text before s in its token), and 0 where a mark, nothing or another word follows; none
+    // for another key and where s[:n] may be no name or a part of a longer one.
+    std::optional<std::size_t> FullNameClose(std::string_view s, std::size_t n, std::string_view before) const;
     // In order of first occurrence, the respelled place keys in text that have a
     // person spelling of the same sound (霧島: 기리시마 as a place, 키리시마 as a person).
     std::vector<std::string> PersonPlaceKeys(std::string_view text) const;
@@ -450,7 +477,16 @@ private:
     std::string_view Respelled(const Respelling* sp, const KeySet* persons, std::string_view key, const Record& r) const;
     void NameEntries(std::string_view text, LookupMode mode, const LookupContext& ctx,
                      const std::vector<const UserEntry*>& owned, std::vector<UserEntry>& out) const;
-    bool StrongName(std::string_view s, std::size_t n) const;
+    bool StrongName(std::string_view s, std::size_t n, std::optional<std::size_t> close = std::nullopt) const;
+    bool SaysWords(std::string_view key, std::string_view first, std::string_view second) const;
+    // The surname and the given name that the Korean row of key writes, empty for a row that writes none.
+    std::pair<std::string_view, std::string_view> NameWords(std::string_view key, std::string_view row) const;
+    bool TitleBorderUnsure(std::string_view s, std::size_t n, std::size_t close) const;
+    bool GivenGoesOn(std::string_view s, std::size_t n, std::size_t close, bool whole) const;
+    bool KanaWord(std::string_view s, std::size_t n, std::size_t close) const;
+    // Whether the base dictionary or the name layer has a row of word with the grammar code gram: Wa a surname, Wb a given
+    // name.
+    bool NamePart(std::string_view word, std::string_view gram) const;
     // The rows of one key that ruby chooses among: those with a reading but the verbs and
     // adjectives in い of the base itself.
     struct ReadingFilter {

@@ -180,6 +180,7 @@ std::vector<Listed> Registry::Proposed() {
             if (l->second.source == kLearnedSource) out.push_back(l->second);
             continue;
         }
+        if (n.rowPart) continue;
         std::string kr = RenderName(t, n);
         if (kr.empty()) continue;
         const DictFlags f = Flags(t);
@@ -215,7 +216,7 @@ bool Registry::Guessed(std::string_view t) {
 std::string Registry::RenderName(std::string_view t, const Name& n) {
     if (const auto l = listed_.find(std::string(t)); l != listed_.end()) return l->second.ko;
     if (!n.hasParts) return n.layer.empty() ? RenderPart(t, true) : n.layer;
-    std::string out;
+    std::string own, out;  // by the parts alone, and with the words of the full name's row
     for (std::size_t i = 0; i < n.parts.size(); i++) {
         // A common word that GivenSplit took for the surname is the person of the name layer there (氷室将嗣
         // 히무로 마사츠구, not 빙실).
@@ -224,11 +225,40 @@ std::string Registry::RenderName(std::string_view t, const Name& n) {
         const std::string part = surname != commonSurnames_.end() && !surname->second.empty() && !read ? surname->second
                                     : RenderPart(n.parts[i], false, t.find("・") != std::string_view::npos || t.find("＝") != std::string_view::npos);
         if (part.empty()) return "";
-        if (i > 0) out += " ";
-        out += part;
+        const bool byRow = n.row.size() == n.parts.size() && !ReadByUser(n.parts[i]) && !text::SameKana(part, n.row[i]);
+        if (i > 0) {
+            own += " ";
+            out += " ";
+        }
+        own += part;
+        out += byRow ? RowSpelling(n.parts[i], n.row[i]) : part;
     }
-    if (!n.layer.empty() && (!text::SameSound(out, n.layer) || RuneCount(out) != RuneCount(n.layer))) return n.layer;
+    if (!n.layer.empty() && (!text::SameKana(own, n.layer) || RuneCount(own) != RuneCount(n.layer))) return n.layer;
     return out;
+}
+
+bool Registry::ReadByUser(const std::string& part) const {
+    const auto l = listed_.find(part);
+    return !RubyReading(part).empty() || (l != listed_.end() && l->second.source != kLearnedSource) || tables_->fixed.count(part) > 0 ||
+           tables_->loaded.count(part) > 0;
+}
+
+std::string Registry::RowReading(std::string_view t) {
+    const auto& names = Accepted();
+    const auto n = names.find(std::string(t));
+    return n == names.end() || n->second.hasParts ? "" : n->second.layer;
+}
+
+std::string Registry::OwnSpelling(std::string_view part, const std::string& word) {
+    for (const std::string& s : PersonSpellings(part)) {
+        if (text::SameKana(s, word)) return s;
+    }
+    return "";
+}
+
+std::string Registry::RowSpelling(std::string_view part, const std::string& word) {
+    const std::string own = OwnSpelling(part, word);
+    return own.empty() ? word : own;
 }
 
 std::string Registry::Written(std::string_view kana) const {
@@ -463,9 +493,9 @@ std::string Registry::PersonName(std::string_view t) {
 }
 
 std::string Registry::ChainPart(std::string_view x) {
-    for (const auto& [t, n] : Accepted()) {
-        if (!n.hasParts || n.parts.size() < 2) continue;
-        if (t.find("・") == std::string::npos && t.find("＝") == std::string::npos) continue;
+    const auto& names = Accepted();
+    for (const std::string& t : chainNames_) {
+        const Name& n = names.at(t);
         const auto at = std::find(n.parts.begin(), n.parts.end(), x);
         if (at == n.parts.end()) continue;
         const std::string layer = Flags(t).layerName;

@@ -8,6 +8,7 @@
 #include <string_view>
 #include <vector>
 
+#include "core/text/hangul.h"
 #include "core/text/kana.h"
 #include "core/text/utf8.h"
 
@@ -119,11 +120,12 @@ bool CommonWord(const dict::Snapshot& snap, const std::string& s) {
     return false;
 }
 
-// Whether a common word starts in rs[0:at] and goes on past at (今日一日 at 1: 今日), so that
-// rs[0:at] and the rest are no surname and given name.
+// Whether a common word of at most eight kanji on either side of at starts in rs[0:at] and goes on past at (今日一日 at 1:
+// 今日), so that rs[0:at] and the rest are no surname and given name.
 bool WordCrosses(const dict::Snapshot& snap, const Runes& rs, std::size_t at) {
-    for (std::size_t j = 0; j < at; j++) {
-        for (std::size_t k = at + 1; k <= rs.size(); k++) {
+    constexpr std::size_t kSide = 8;
+    for (std::size_t j = at > kSide ? at - kSide : 0; j < at; j++) {
+        for (std::size_t k = at + 1; k <= std::min(rs.size(), at + kSide); k++) {
             if (CommonWord(snap, Sub(rs, j, k))) return true;
         }
     }
@@ -229,6 +231,14 @@ std::string GivenName(const dict::Snapshot& snap, const std::string& s, bool wor
         kana += it->second;
     }
     return text::FromKana(kana, text::Preset::FanShort);
+}
+
+// The Korean of the title s of a person (教授 교수) by its first sense in the dictionary that is no person, "" for none.
+std::string TitleWord(const dict::Snapshot& snap, const std::string& s) {
+    for (const dict::Candidate& c : snap.RetrieveRecords(s, dict::LookupMode::General)) {
+        if (c.codes != nullptr && c.source == s && !Contains(c.codes->sem.Text(), "QPN") && AllHangul(c.target)) return std::string(c.target);
+    }
+    return "";
 }
 
 // A piece of a title: its kana reading, whether it is a full office or common name rather
@@ -546,9 +556,19 @@ std::string JoinTitle(const std::vector<TitlePiece>& pieces) {
 Entries HistoricalName(const dict::Snapshot& snap, const Runes& rs, std::string& surnameOut, std::set<std::string>& strong) {
     Entries best, fallback;
     std::set<std::string> bestStrong;
-    std::string bestSurname;
+    std::string bestSurname, bestWhole, bestNamed;  // the surname, the name with its title and the name without it
     int bestScore = 0;
     bool haveBest = false, haveFallback = false;
+    // The surname and the given name in the row that the dictionaries have of the full name s, empty for none and for a row
+    // of one word (権兵衛 시골 사람 is no name either).
+    const auto rowOf = [&](const std::string& s) -> std::pair<std::string, std::string> {
+        const std::string row = snap.FullNameRow(s);
+        const std::size_t space = row.find(' ');
+        if (space == std::string::npos) return {};
+        const std::string head = row.substr(0, space), rest = row.substr(space + 1);
+        if (!text::JapaneseSpelling(head) || !text::JapaneseSpelling(rest)) return {};
+        return {head, rest};
+    };
     for (std::size_t t = 0; t < rs.size(); t++) {
         std::size_t end = 0;
         const std::vector<TitlePiece> pieces = TitleAt(rs, t, end);
@@ -570,8 +590,12 @@ Entries HistoricalName(const dict::Snapshot& snap, const Runes& rs, std::string&
         } else if (!FullTitle(pieces)) {
             continue;
         }
+        // A title of the person that ends the run is no given name (宮本武蔵先生, 牧野富太郎博士).
+        const std::string rest = Sub(rs, end, rs.size());
+        const bool titled = !wordGiven.empty() && snap.NameTitle(rest) == rest.size();
+        if (titled) stop = end;
         const std::string title = JoinTitle(pieces);
-        const std::string named = wordGiven.empty() ? std::string() : Sub(rs, t, rs.size());
+        const std::string named = wordGiven.empty() ? std::string() : Sub(rs, t, stop);
         for (std::size_t s = t >= 4 ? t - 4 : 0; s < t; s++) {
             const std::string sur = Sub(rs, s, t);
             int rank = 0;
@@ -582,41 +606,81 @@ Entries HistoricalName(const dict::Snapshot& snap, const Runes& rs, std::string&
             int score = rank * 8 + static_cast<int>(t - s);
             if (s == 0) score += 32;
             if (surname.empty() || score <= bestScore || (given.empty() && t - s < 2)) continue;
+            // One kanji before a common name and a title that is no surname of the dictionaries begins a given name that they
+            // have (丈太郎先生 조타로) unless they have the whole as a full name too, and it is no surname where a word goes on
+            // into it or over its end (社 in 会社林三郎社長, 政 in 政治部主任). The name, which may be a given name too
+            // (林太郎先生), reads so with its title only.
+            const std::string name = Sub(rs, s, stop);
+            const bool one = titled && t - s < 2;
+            if (one && rank < 3 && KnownPerson(snap, name) && snap.FullName(name).first.empty()) continue;
+            if (one && ((s > 0 && WordCrosses(snap, rs, s)) || WordCrosses(snap, rs, t))) continue;
+            const std::string word = one ? TitleWord(snap, rest) : std::string();
+            const std::string whole = word.empty() ? name : name + rest;
             Entries out;
             std::set<std::string> outStrong;
-            out[Sub(rs, s, stop)] = Join({surname, title, given});
+            out[whole] = Join({surname, title, titled ? word : given});
+            if (!word.empty()) out[named + rest] = Join({title, word});
             if (t - s >= 2 && rank > 0) {
                 out[sur] = surname;
                 outStrong.insert(sur);
             }
-            if (stop == rs.size() && ((given.empty() && rs.size() - t >= 3) ||
-                                      (pieces.size() == 1 && pieces[0].common && end - t >= 2 && !IsCore(Sub(rs, t, end))))) {
+            if ((stop == rs.size() || titled) &&
+                ((given.empty() && rs.size() - t >= 3) || (pieces.size() == 1 && pieces[0].common && end - t >= 2 && !IsCore(Sub(rs, t, end))))) {
                 out[Sub(rs, t, end)] = title;
                 if (rank > 0) outStrong.insert(Sub(rs, t, end));
             }
-            if (!given.empty()) {
-                out[sur + Sub(rs, end, rs.size())] = surname + " " + given;
+            if (!given.empty() && !titled) {
+                out[sur + rest] = surname + " " + given;
                 out[named] = title + " " + given;
-                if (rs.size() - end >= 2) out[Sub(rs, end, rs.size())] = given;
+                if (rs.size() - end >= 2) out[rest] = given;
             }
             best = out;
+            bestWhole = whole;
+            bestNamed = given.empty() || titled ? std::string() : sur + rest;
             bestStrong = outStrong;
             haveBest = true;
             bestSurname = sur;
             bestScore = score;
         }
-        if (!haveFallback && !plainGiven.empty()) {
-            fallback[named] = title + " " + plainGiven;
+        // Before a title an office alone is the name where it is no word of its own (左門部長, but 修理部長 수리 부장).
+        if (!haveFallback && !plainGiven.empty() &&
+            (!titled || pieces.back().common || IsCore(named) || (!CommonWord(snap, named) && !WordCrosses(snap, rs, t)))) {
             haveFallback = true;
-            if (rs.size() - end >= 2) fallback[Sub(rs, end, rs.size())] = plainGiven;
+            const std::string word = titled ? TitleWord(snap, rest) : plainGiven;
+            fallback[word.empty() ? named : Sub(rs, t, rs.size())] = Join({title, word});
+            if (rs.size() - end >= 2 && !titled) fallback[rest] = plainGiven;
         }
     }
+    // Takes the full name s out of entries where the dictionaries have a row of it that reads it otherwise, so that the row
+    // reads it (永倉新八 나가쿠라 신파치, 宮本武蔵 미야모토 무사시; spec LEX-8488); its parts alone read as in the row.
+    const auto byRow = [&](Entries& entries, const std::string& s, const std::string& surname) {
+        const auto whole = entries.find(s);
+        if (whole == entries.end()) return;
+        const auto [head, rest] = rowOf(s);
+        if (head.empty() || text::SameKana(head + " " + rest, whole->second)) return;
+        // Another row of the name that reads it so keeps the reading (羽田次郎 하네다 지로, 하타 지로).
+        if (const std::size_t space = whole->second.find(' '); space != std::string::npos) {
+            const std::string x = whole->second.substr(0, space), y = whole->second.substr(space + 1);
+            const auto other = snap.FullNameOfParts(s, x, y);
+            if (text::SameKana(other.first, x) && text::SameKana(other.second, y)) return;
+        }
+        entries.erase(whole);
+        if (surname.empty() || snap.CutElsewhere(s, surname.size())) return;
+        for (const auto& [part, word] : {std::pair(surname, head), std::pair(s.substr(surname.size()), rest)}) {
+            if (const auto e = entries.find(part); e != entries.end() && !text::SameKana(e->second, word)) e->second = word;
+        }
+    };
     if (haveBest) {
+        byRow(best, bestNamed, bestSurname);
+        byRow(best, bestWhole, bestSurname);
         surnameOut = bestSurname;
         strong.insert(bestStrong.begin(), bestStrong.end());
         return best;
     }
     surnameOut.clear();
+    std::vector<std::string> names;
+    for (const auto& [key, value] : fallback) names.push_back(key);
+    for (const std::string& name : names) byRow(fallback, name, "");
     return fallback;
 }
 

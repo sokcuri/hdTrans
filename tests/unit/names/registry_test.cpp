@@ -855,6 +855,104 @@ HD_TEST(names_historical_common_words) {
     HD_CHECK(rows("六角左京大夫義賢　六角家前々当主").find("六角\t") != std::string::npos);
 }
 
+// A full name reads by the row of it where the rows of its parts read them otherwise, and a part of it
+// alone as it does there, unless the text gives the reading or another full name of the document gives
+// the part another one.
+HD_TEST(names_full_name_rows) {
+    const auto loaded = dict::Load({
+        {0, "base.tsv",
+         "key\tko\tpos\tsem\tgram\tdict\tid\n"
+         "折口\t오리구치\tN130\tQPN\tWa\tGN\t1\n"
+         "信夫\t노부오\tN130\tQPN\tWb\tGN\t2\n"
+         "柳田\t야나기다\tN130\tQPN\tWa\tGN\t3\n"
+         "國男\t쿠니오\tN130\tQPN\tWb\tGN\t4\n"
+         "柳田泉\t야나기다 이즈미\tN130\tQPN\t\tGN\t5\n"
+         "永倉\t나가쿠라\tN130\tQPN\tWa\tGN\t6\n"
+         "宮本\t미야모토\tN130\tQPN\tWa\tGN\t7\n"
+         "宮本武蔵\t미야모토 무사시\tN130\tVHn\t\tGN\t8\n"
+         "山本\t야마모토\tN130\tQPN\tWa\tGN\t9\n"
+         "山本太郎\t야마모토타로\tN130\tVHn\t\tGN\t10\n"
+         "森\t모리\tN130\tQPN\tWa\tGN\t15\n"
+         "丈\t조\tN130\tQPN\tWb\tGN\t16\n"
+         "関\t세키\tN130\tQPN\tWa\tGN\t24\n"
+         "知\t사토루\tN130\tQPN\tWb\tGN\t25\n"
+         "菅原\t스가와라\tN130\tQPN\tWa\tGN\t26\n"
+         "道真\t미치자네\tN130\tQPN\tWb\tGN\t27\n"
+         "先生\t선생님\tN110\tVHnUAq\t\tGN\t17\n"
+         "部長\t부장\tN110\tVHnUAq\t\tGN\t19\n"
+         "修理\t수리\tN110\t\t\tGN\t20\n"
+         "外郎\t우이로\tN110\t\t\tGN\t21\n"
+         "郎\t츠카사\tN130\tQPN\tWb\tGN\t22\n"
+         "仁\t히토시\tN130\tQPN\tWb\tGN\t32\n"},
+        {0, "names.tsv",
+         "#! layer=names\n"
+         "key\tko\tpos\tsem\tgram\tdict\tid\n"
+         "折口信夫\t오리구치 시노부\tN130\tQPNVHn\t\tGN\t11\n"
+         "柳田國男\t야나기타 구니오\tN130\tQPNVHn\t\tGN\t12\n"
+         "永倉新八\t나가쿠라 신파치\tN130\tQPNVHn\t\tGN\t13\n"
+         "先生\t선생\tN130\tQPNVHn\tWb\tGN\t14\n"
+         "丈太郎\t조타로\tN130\tQPNVHn\tWb\tGN\t18\n"
+         "部長\t야마다\tN130\tQPNVHn\tWb\tGN\t23\n"
+         "関和\t세키와\tN130\tQPNVHn\tWa\tGN\t28\n"
+         "和知\t와치\tN130\tQPNVHn\tWb\tGN\t29\n"
+         "関和知\t세키 와치\tN130\tQPNVHn\t\tGN\t30\n"
+         "菅原道真\t스가와라노 미치자네\tN130\tQPNVHn\t\tGN\t31\n"
+         "山本仁\t야마모토 진\tN130\tQPNVHn\t\tGN\t33\n"
+         "山本仁\t야마모토 히토시\tN130\tQPNVHn\t\tGN\t34\n"},
+    });
+    HD_REQUIRE(loaded.snapshot != nullptr);
+    const dict::Snapshot* snap = loaded.snapshot.get();
+    names::Registry whole = Scan(snap, "折口信夫さんが来た。\n信夫さんも来た。");
+    HD_CHECK_EQ(whole.Render("折口信夫"), "오리구치 시노부");
+    HD_CHECK_EQ(whole.Render("信夫"), "시노부");
+    HD_CHECK_EQ(Scan(snap, "信夫さんが来た。").Render("信夫"), "");  // left to its own row
+    // The part that reads the same keeps its own spelling.
+    HD_CHECK_EQ(Scan(snap, "柳田國男さんが来た。").Render("柳田國男"), "야나기타 쿠니오");
+    HD_CHECK_EQ(Scan(snap, "柳田國男さんが来た。\n柳田さんだ。").Render("柳田"), "야나기타");
+    HD_CHECK_EQ(Scan(snap, "柳田國男さんが来た。\n柳田泉さんも来た。\n柳田さんだ。").Render("柳田"), "야나기다");
+    HD_CHECK_EQ(Scan(snap, "信夫《のぶお》さんが来た。\n折口信夫さんも来た。").Render("折口信夫"), "오리구치 노부오");
+    // Of two rows the one that the parts read.
+    HD_CHECK_EQ(Scan(snap, "山本仁さんが来た。").Render("山本仁"), "야마모토 히토시");
+    // The row is of 関 and 和知, and another person's 関和 reads by itself; the の after an old surname is no part of it.
+    HD_CHECK_EQ(Scan(snap, "関和知さんが来た。\n関和さん、関和さんだ。").Render("関和"), "세키와");
+    names::Registry noble = Scan(snap, "菅原道真さんが来た。\n菅原さん、菅原さんだ。");
+    HD_CHECK_EQ(noble.Render("菅原道真"), "스가와라노 미치자네");
+    HD_CHECK_EQ(noble.Render("菅原"), "스가와라");
+    // A part that the document writes in the full name only is not proposed by itself.
+    const auto proposes = [&](const std::string& text, std::string_view name) {
+        const std::vector<names::Listed> all = Scan(snap, text).Proposed();
+        return std::any_of(all.begin(), all.end(), [&](const names::Listed& l) { return l.ja == name; });
+    };
+    HD_CHECK(proposes("折口信夫教授が来た。", "折口信夫"));
+    HD_CHECK(!proposes("折口信夫教授が来た。", "信夫"));
+
+    // A name that ends in an old common name or title leaves the reading to its row, in the base dictionary too.
+    const auto rows = [&](const std::string& line) { return names::HistoricalNames(*snap, {&line, 1}); };
+    const std::string numbered = rows("永倉新八が来た。");
+    HD_CHECK(numbered.find("永倉新八\t") == std::string::npos);
+    HD_CHECK(numbered.find("新八\t신파치\t") != std::string::npos);
+    const std::string office = rows("宮本武蔵が来た。");
+    HD_CHECK(office.find("宮本武蔵\t") == std::string::npos);
+    HD_CHECK(office.find("武蔵\t무사시\t") != std::string::npos);
+    // The row that only joins the two words leaves the name its space.
+    HD_CHECK(rows("山本太郎が来た。").find("山本太郎\t야마모토 타로\t") != std::string::npos);
+
+    // A title after such a name is no given name.
+    const std::string called = rows("宮本武蔵先生が来た。");
+    HD_CHECK(called.find("宮本武蔵") == std::string::npos && called.find("先生") == std::string::npos);
+    HD_CHECK(called.find("武蔵\t무사시\t") != std::string::npos);
+    const std::string unlisted = rows("宮本又兵衛先生が来た。");
+    HD_CHECK(unlisted.find("宮本又兵衛\t미야모토 마타베에\t") != std::string::npos && unlisted.find("先生") == std::string::npos);
+    // One kanji before it is the surname, which reads so with the title only, or begins a given name of the dictionaries.
+    HD_CHECK(rows("森三郎先生が来た。").find("森三郎先生\t모리 사부로 선생님\t") != std::string::npos);
+    HD_CHECK(rows("丈太郎先生が来た。").find("丈太郎先生\t") == std::string::npos);
+    HD_CHECK(rows("丈太郎先生が来た。").find("조 타로") == std::string::npos);
+    HD_CHECK(rows("外郎又兵衛部長が来た。").find("郎又兵衛") == std::string::npos);  // 外郎 is a word
+    // An office before a title is a name unless it is a word of its own.
+    HD_CHECK(rows("左門部長が来た。").find("左門部長\t사몬 부장\t") != std::string::npos);
+    HD_CHECK_EQ(rows("修理部長が来た。"), std::string());
+}
+
 HD_TEST(names_prose_katakana) {
     HD_CHECK(names::ProseRuns("サーライチは新しい物が好きだ。") == std::vector<std::string>{"サーライチ"});
     HD_CHECK(names::ProseRuns("サーラ、ミナ、サーライチ、サーラニ。").empty());  // no hiragana

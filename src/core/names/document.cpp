@@ -421,6 +421,7 @@ std::unique_ptr<DocumentContext> BuildDocument(const dict::Snapshot& snap, std::
     {
         names::List learned;
         const auto personKo = [&](std::string_view k) -> std::string {
+            if (std::string ko = r.RowReading(k); !ko.empty()) return ko;
             for (const dict::Record& rec : snap.NameRecords(k)) {
                 if (rec.codes != nullptr && rec.codes->sem.HasPrefix("QPN")) return std::string(rec.target);
             }

@@ -1,4 +1,4 @@
-# 규칙: MNG-5, LEX-29, GRM-8230, GRM-8231, GRM-8232, GRM-8233, GRM-8236, LEX-8327, LAY-74, LEX-8374, GRM-8292, LEX-8470, GRM-3946
+# 규칙: MNG-5, LEX-29, GRM-8230, GRM-8231, GRM-8232, GRM-8233, GRM-8236, LEX-8327, LAY-74, LEX-8374, GRM-8292, LEX-8470, GRM-3946, LEX-8488
 rule	input	expected	kind	layer
 normalize:caption-inline-reading	（安田美沙子(みさこ)）毎年 見てます	has:야스다 미사코	fix	normalize
 normalize:caption-inline-reading	（丸山和也(かずや)）これは… やらせは ないんですね？	has:마루야마 카즈야	fix	normalize
@@ -75,3 +75,5 @@ sound:contracted-n	これはじけんだ！	has:사건	keep	sound
 cx:yo-asked:34	高すぎですよ？	너무 높은데요?	fix	rewrites
 cx:yo-asked:34	遅すぎだよ？	너무 늦은데?	fix	rewrites
 cx:yo-asked:33	来るそうですよ？	온다고 하는데요?	fix	rewrites
+names:full-name-row	平塚らいてうの家だ。	has:히라츠카 라이초의 집	fix	names
+names:full-name-row	奥むめおは話した。	has:오쿠 무메오는	fix	names

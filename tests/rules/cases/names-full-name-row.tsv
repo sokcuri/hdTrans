@@ -1,0 +1,147 @@
+# 규칙: LEX-8488
+rule	input	expected	kind	layer
+names:full-name-row	折口信夫さんが来た。	오리구치 시노부 씨가 왔다.	fix	names
+names:full-name-row	折口信夫は学者だ。	오리구치 시노부는 학자다.	fix	names
+names:full-name-row	折口信夫が書いた。	오리구치 시노부가 썼다.	fix	names
+names:full-name-row	折口信夫の本だ。	오리구치 시노부의 책이다.	fix	names
+names:full-name-row	(折口信夫)はい。	(오리구치 시노부) 네.	fix	names
+names:full-name-row	折口信夫≫はい。	오리구치 시노부≫네.	fix	names
+names:full-name-row	折口信夫：はい。	오리구치 시노부：네.	fix	names
+names:full-name-row	海野十三さんの小説だ。	운노 주자 씨의 소설이다.	fix	names
+names:full-name-row	永倉新八先生が来た。	나가쿠라 신파치 선생님이 왔다.	fix	names
+names:full-name-row	小野十三郎先生の詩だ。	오노 토자부로 선생님의 시다.	fix	names
+names:full-name-row	足利義満が建てた寺だ。	아시카가 요시미츠가 세운 절이다.	fix	names
+names:full-name-row	足利義教将軍が来た。	아시카가 요시노리 장군이 왔다.	fix	names
+names:full-name-row	京極忠高社長が来た。	교고쿠 다다타카 사장이 왔다.	fix	names
+names:full-name-row	斎藤一氏が来た。	사이토 하지메 씨가 왔다.	fix	names
+names:full-name-row	斎藤一局長が来た。	사이토 하지메 국장이 왔다.	fix	names
+names:full-name-row	斎藤一博士が来た。	사이토 하지메 박사가 왔다.	fix	names
+names:full-name-row	吉野源三郎さんが来た。	요시노 겐자부로 씨가 왔다.	fix	names
+names:full-name-row	松浦武四郎が来た。	마츠우라 다케시로가 왔다.	fix	names
+names:full-name-row	杉原千畝さんが来た。	스기하라 치우네 씨가 왔다.	fix	names
+names:full-name-row	金子文子さんが来た。	가네코 후미코 씨가 왔다.	fix	names
+names:full-name-row	柳原白蓮さんが来た。	야나기와라 뱌쿠렌 씨가 왔다.	fix	names
+names:full-name-row	川路聖謨が来た。	가와지 도시아키라가 왔다.	fix	names
+names:full-name-row	上村彦之丞大将が来た。	가미무라 히코노조 대장이 왔다.	fix	names
+names:full-name-row	水上滝太郎の本だ。	미나카미 다키타로의 책이다.	fix	names
+names:full-name-row	竹久夢二の絵だ。	타케히사 유메지의 그림이다.	fix	names
+names:full-name-row	徳川秀忠が来た。	도쿠가와 히데타다가 왔다.	fix	names
+names:full-name-row	歌川広重の絵だ。	우타가와 히로시게의 그림이다.	fix	names
+names:full-name-row	伊能忠敬の地図だ。	이노우 타다타카의 지도다.	fix	names
+names:full-name-row	山縣有朋が来た。	야마가타 아리토모가 왔다.	fix	names
+names:full-name-row	立原道造さんが来た。	다치하라 미치조 씨가 왔다.	fix	names
+names:full-name-row	加藤友三郎首相が来た。	가토 도모사부로 총리가 왔다.	fix	names
+names:full-name-row	今和次郎先生の本だ。	곤 와지로 선생님의 책이다.	fix	names
+names:full-name-row	宮本武蔵でござる。	미야모토 무사시이오.	fix	names
+names:full-name-row	花柳はるみさんが来た。	하나야기 하루미 씨가 왔다.	fix	names
+names:full-name-row	花柳はるみちゃんが来た。	하나야기 하루미짱이 왔다.	fix	names
+names:full-name-row	奥むめおは話した。	오쿠 무메오는 이야기했다.	fix	names
+names:full-name-row	奥むめおの話を聞く。	오쿠 무메오의 이야기를 듣는다.	fix	names
+names:full-name-row	奥むめお、来てくれ。	오쿠 무메오, 와 줘.	fix	names
+names:full-name-row	(奥むめお)はい。	(오쿠 무메오) 네.	fix	names
+names:full-name-row	平塚らいてうの家だ。	히라츠카 라이초의 집이다.	fix	names
+names:full-name-row	平塚らいてうさんが来た。	히라츠카 라이초 씨가 왔다.	fix	names
+names:full-name-row	金子みすゞさんが書いた。	카네코 미스즈 씨가 썼다.	fix	names
+names:full-name-row	金子みすゞは詩人だ。	가네코 미스즈는 시인이다.	fix	names
+names:full-name-row	奥むめおから聞いた。	오쿠 무메오에게서 들었다.	fix	names
+names:full-name-row	奥むめおだ。	오쿠 무메오다.	fix	names
+names:full-name-row	奥むめおって誰？	오쿠 무메오는 누구?	fix	names
+names:full-name-row	奥むめおなら知っている。	오쿠 무메오라면 알고 있다.	fix	names
+names:full-name-row	奥むめおたちが来た。	오쿠 무메오들이 왔다.	fix	names
+names:full-name-row	奥むめおだけが来た。	오쿠 무메오만이 왔다.	fix	names
+names:full-name-row	奥むめお役の俳優だ。	오쿠 무메오역의 배우다.	fix	names
+names:full-name-row	平塚らいてうらが創刊した。	히라츠카 라이초등이 창간했다.	fix	names
+names:full-name-row	花柳はるみみたいな人だ。	하나야기 하루미 같은 사람이다.	fix	names
+names:full-name-row	花柳はるみか？	하나야기 하루미인가?	fix	names
+names:full-name-row	大村はまから聞いた。	오오무라 하마에게서 들었다.	fix	names
+names:full-name-row	折口信夫役の俳優だ。	오리구치 시노부역의 배우다.	fix	names
+names:full-name-row	折口信夫夫妻が来た。	오리구치 시노부 부부가 왔다.	fix	names
+names:full-name-row	岸田劉生の絵だ。	기시다 류세이의 그림이다.	fix	names
+names:full-name-row	斎藤緑雨は作家だ。	사이토 료쿠우는 작가다.	fix	names
+names:full-name-row	折口信夫先生の本だ。	오리구치 시노부 선생님의 책이다.	keep	names
+names:full-name-row	折口信夫大臣が来た。	오리구치 시노부 대신이 왔다.	keep	names
+names:full-name-row	信夫さんが来た。	노부오 씨가 왔다.	keep	names
+names:full-name-row	柳田さんが来た。	야나기다 씨가 왔다.	keep	names
+names:full-name-row	伊藤新首相が来た。	이토 신임 총리가 왔다.	keep	names
+names:full-name-row	久藤准教授が来た。	쿠도 부교수가 왔다.	keep	names
+names:full-name-row	杉山新社長が来た。	스기야마 신임 사장이 왔다.	keep	names
+names:full-name-row	山田美少女が来た。	야마다 미소녀가 왔다.	keep	names
+names:full-name-row	斎藤一家が来た。	사이토 일가가 왔다.	keep	names
+names:full-name-row	斎藤一さんが来た。	사이토 하지메 씨가 왔다.	keep	names
+names:full-name-row	石川啄木さんが来た。	이시카와 다쿠보쿠 씨가 왔다.	keep	names
+names:full-name-row	大隈重信首相が来た。	오오쿠마 시게노부 총리가 왔다.	keep	names
+names:full-name-row	近藤勇局長が来た。	곤도 이사미 국장이 왔다.	keep	names
+names:full-name-row	徳川家康公が来た。	도쿠가와 이에야스공이 왔다.	keep	names
+names:full-name-row	織田信長様が来た。	오다 노부나가 님이 왔다.	keep	names
+names:full-name-row	明智光秀が来た。	아케치 미츠히데가 왔다.	keep	names
+names:full-name-row	菅原右大臣が来た。	스가와라 우의정이 왔다.	keep	names
+names:full-name-row	上村松園の絵だ。	우에무라 쇼엔의 그림이다.	keep	names
+names:full-name-row	青木繁さんが来た。	아오키 시게루 씨가 왔다.	keep	names
+names:full-name-row	武蔵の国に行く。	무사시의 나라에 간다.	keep	names
+names:full-name-row	武蔵野に行く。	무사시노에 간다.	keep	names
+names:full-name-row	雛なのは分かった。	병아리인 것은 알았다.	keep	names
+names:full-name-row	若手俳優が来た。	젊은 배우가 왔다.	keep	names
+names:full-name-row	初期装備は弱い。	초기 장비는 약하다.	keep	names
+names:full-name-row	花柳はるみはきれいだ。	하나야기 하루미는 예쁘다.	keep	names
+names:full-name-row	奥むめお先生が来た。	오쿠 무메오 선생님이 왔다.	keep	names
+names:full-name-row	大村はま先生が来た。	오오무라 하마 선생님이 왔다.	keep	names
+names:full-name-row	岡本かの子さんが来た。	오카모토 가노코 씨가 왔다.	keep	names
+names:full-name-row	足利市内の病院だ。	아시카가 시내의 병원이다.	keep	names
+names:full-name-row	新島八重子役の女優だ。	니이지마 야에코역의 여배우다.	keep	names
+names:full-name-row	大村はまだ来ない。	오오무라는 아직 오지 않는다.	keep	names
+names:full-name-row	今井はつかんだ。	이마이는 잡았다.	keep	names
+names:full-name-row	山田はなにが言いたいの。	야마다는 뭐를 말하고 싶어.	keep	names
+names:full-name-row	山田かなって思った。	야마다 가나라고 생각했다.	keep	names
+names:full-name-row	中村さらに点を取った。	나카무라 더욱 점을 땄다.	keep	names
+names:full-name-row	愛原さえも来ない。	아이하라마저도 오지 않는다.	keep	names
+names:full-name-row	長谷川にかかっている。	하세가와에 걸려 있다.	keep	names
+names:full-name-row	前田あたりだろうか。	마에다 근처일까.	keep	names
+names:full-name-row	高松いくよ。	다카마츠 가.	keep	names
+names:full-name-row	佐藤ひなのが来た。	사토 히나노가 왔다.	keep	names
+names:full-name-row	中村 強かった。	나카무라 강했다.	keep	names
+names:full-name-row	赤信号わたるのは危ない。	적신호 건너는 것은 위험하다.	keep	names
+names:full-name-row	昆布わかめなどの海藻。	다시마 미역 등의 해조.	keep	names
+names:full-name-row	星つきの店だ。	별 달린 가게다.	keep	names
+names:title-after-common-name	宮本武蔵先生の本だ。	미야모토 무사시 선생님의 책이다.	fix	names
+names:title-after-common-name	宮本武蔵教授が来た。	미야모토 무사시 교수가 왔다.	fix	names
+names:title-after-common-name	北里柴三郎博士が来た。	기타자토 시바사부로 박사가 왔다.	fix	names
+names:title-after-common-name	長岡半太郎博士が来た。	나가오카 한타로 박사가 왔다.	fix	names
+names:title-after-common-name	牧野富太郎博士が来た。	마키노 도미타로 박사가 왔다.	fix	names
+names:title-after-common-name	牧野富太郎教授が来た。	마키노 도미타로 교수가 왔다.	fix	names
+names:title-after-common-name	東郷平八郎大将が来た。	토고 헤이하치로 대장이 왔다.	fix	names
+names:title-after-common-name	児玉源太郎大将が来た。	고다마 겐타로 대장이 왔다.	fix	names
+names:title-after-common-name	山田太郎教授が来た。	야마다 타로 교수가 왔다.	fix	names
+names:title-after-common-name	山田太郎部長が来た。	야마다 타로 부장이 왔다.	fix	names
+names:title-after-common-name	山田太郎会長が来た。	야마다 타로 회장이 왔다.	fix	names
+names:title-after-common-name	山田太郎博士が来た。	야마다 타로 박사가 왔다.	fix	names
+names:title-after-common-name	山田太郎先生が来た。	야마다 타로 선생님이 왔다.	fix	names
+names:title-after-common-name	林三郎先生が来た。	하야시 사부로 선생님이 왔다.	fix	names
+names:title-after-common-name	森一郎部長が来た。	모리 이치로 부장이 왔다.	fix	names
+names:title-after-common-name	丈太郎先生が来た。	조타로 선생님이 왔다.	fix	names
+names:title-after-common-name	太郎先生が来た。	타로 선생님이 왔다.	fix	names
+names:title-after-common-name	三郎教授が来た。	사부로 교수가 왔다.	fix	names
+names:title-after-common-name	権兵衛先生が来た。	곤베에 선생님이 왔다.	fix	names
+names:title-after-common-name	紫式部先生が来た。	무라사키 시키부 선생님이 왔다.	fix	names
+names:title-after-common-name	修理部長が来た。	수리 부장이 왔다.	fix	names
+names:title-after-common-name	図書委員長が来た。	도서 위원장이 왔다.	fix	names
+names:title-after-common-name	政治部主任が来た。	정치부 주임이 왔다.	fix	names
+names:title-after-common-name	山田太郎社長が来た。	야마다 타로 사장이 왔다.	keep	names
+names:title-after-common-name	鈴木貫太郎首相が来た。	스즈키 간타로 총리가 왔다.	keep	names
+names:title-after-common-name	太郎君が来た。	타로 군이 왔다.	keep	names
+names:title-after-common-name	源太郎君が来た。	겐타로 군이 왔다.	keep	names
+names:title-after-common-name	十河讃岐守一存が来た。	소고 사누키노카미 카즈마사가 왔다.	keep	names
+names:title-after-common-name	羽柴筑前守秀吉が来た。	하시바 치쿠젠노카미 히데요시가 왔다.	keep	names
+names:title-after-common-name	源九郎判官義経が来た。	겐쿠로 판관 요시츠네가 왔다.	keep	names
+names:title-after-common-name	石田治部少輔が来た。	이시다 지부쇼유가 왔다.	keep	names
+names:title-after-common-name	黒田官兵衛が来た。	쿠로다 칸베에가 왔다.	keep	names
+names:title-after-common-name	修理依頼が来た。	수리 의뢰가 왔다.	keep	names
+names:title-after-common-name	会長が来た。	회장이 왔다.	keep	names
+names:title-after-common-name	大学教授が来た。	대학교수가 왔다.	keep	names
+names:title-after-common-name	人事部長が来た。	인사부장이 왔다.	keep	names
+names:title-after-common-name	民部大臣が来た。	민부 대신이 왔다.	keep	names
+names:title-after-common-name	坂本龍馬先生が来た。	사카모토 료마 선생님이 왔다.	keep	names
+names:name-not-word	権兵衛さんが来た。	곤베에 씨가 왔다.	fix	names
+names:name-not-word	名無しの権兵衛だ。	이름 없는 곤베에다.	fix	names
+names:name-not-word	風太郎が来た。	후타로가 왔다.	fix	names
+names:name-not-word	天使なの？	천사야?	fix	names
+names:name-not-word	星つきシェフが来た。	별 달린 셰프가 왔다.	fix	names

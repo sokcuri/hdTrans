@@ -205,6 +205,7 @@ aux.stem-only	たい
 //= follower.quoting-to	The と that quotes the katakana run before it, which leaves the run a sound (メキメキという, ゴロゴロと言う).
 //= follower.stem	What follows a kana verb stem in its own use as well as a noun: the negative, は, も and に (わけない 分けない, わけは).
 //= follower.after-kun	What follows the honorific くん beside the particles of particle.after-name: the other particles and the copula, before which an adjective in く takes no ん (あおくんから, 蒼くんなんだし; spec LEX-8374).
+//= follower.full-name	What follows a full name beside its honorifics and titles and the particles of particle.after-name: the other particles, the copula and words for the role, the company and the family of the person (中村ゆきから, 大竹しのぶら, 吉田久美子役; spec LEX-8488).
 //= follower.continuative-only	What follows a verb's continuative and no noun without a particle, beside suffix.continuative: そう of seeming, ながら, やすい, にくい, づらい and たい (雨降りそう 비가 올 것 같다; spec LEX-5810).
 //= follower.compound-second	Starts of the second verb of a compound that a verb's continuative runs into without a particle, beside follower.continuative-only, suffix.continuative and suffix.compound-action (縫い + 込んだ, 呼び + 合う, 摘み + 取る, 誘き + 寄せる, 書き + 出す, 使い + 切る): after an adjective the continuative stays the verb, not the noun the adjective describes (すごい呼び合う; spec GRM-4350).
 //= follower.copula-after-sou	What follows the そう after a kana stem in だ whose continuative is a noun and makes it the hearsay そうだ after the copula, not a volitional (彼の考えだそうだ 그의 생각이라고 한다, 流れだそうです; spec LEX-7480).
@@ -2605,6 +2606,46 @@ follower.after-kun	すら
 follower.after-kun	ばかり
 follower.after-kun	くらい
 follower.after-kun	ぐらい
+follower.full-name	から
+follower.full-name	まで
+follower.full-name	より
+follower.full-name	って
+follower.full-name	だ
+follower.full-name	じゃ
+follower.full-name	なん
+follower.full-name	なの
+follower.full-name	なら
+follower.full-name	か
+follower.full-name	ら
+follower.full-name	たち
+follower.full-name	達
+follower.full-name	だけ
+follower.full-name	しか
+follower.full-name	さえ
+follower.full-name	すら
+follower.full-name	こそ
+follower.full-name	ほど
+follower.full-name	など
+follower.full-name	ばかり
+follower.full-name	くらい
+follower.full-name	ぐらい
+follower.full-name	みたい
+follower.full-name	らしい
+follower.full-name	あたり
+follower.full-name	お兄さん
+follower.full-name	お兄ちゃん
+follower.full-name	お姉さん
+follower.full-name	お姉ちゃん
+follower.full-name	役
+follower.full-name	本人
+follower.full-name	自身
+follower.full-name	夫妻
+follower.full-name	夫婦
+follower.full-name	一家
+follower.full-name	一族
+follower.full-name	親子
+follower.full-name	兄弟
+follower.full-name	姉妹
 follower.continuative-only	そう
 follower.continuative-only	ながら
 follower.continuative-only	やすい

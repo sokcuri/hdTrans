@@ -8,8 +8,10 @@ the name dictionaries give a kanji they start with.
 DICTS (default dicts/) holds names.*.tsv. For each kanji, the person rows whose key is two kanji
 or more starting with it and whose reading column is hiragana are read; the head is the longest
 reading prefix, ending on a whole mora, that at least 70% of three or more such readings share
-(塩 しお: 塩田 しおた, 塩見 しおみ). Run it again when the name dictionaries change; --check
-exits 1 when the table differs from what the dictionaries give (ctest dicts.name-heads).
+(塩 しお: 塩田 しおた, 塩見 しおみ). A prefix of two kana or more that names going on with different
+kanji share comes before a longer one of a single surname (鍋 なべ, not なべしま of 鍋島). Run it
+again when the name dictionaries change; --check exits 1 when the table differs from what the
+dictionaries give (ctest dicts.name-heads).
 """
 import collections
 import re
@@ -38,22 +40,24 @@ def main():
                 continue
             key, reading = cols[0], cols[11].replace(" ", "")
             if re.fullmatch(r"[一-鿿々]{2,}", key) and re.fullmatch(r"[ぁ-ゖ]+", reading):
-                readings[key[0]].append(reading)
+                readings[key[0]].append((key[1], reading))
     lines = ["# The kana reading that the Japanese names of the name dictionaries give the kanji they start with (tools/name-heads.py)."]
     for kanji in sorted(readings):
         rs = readings[kanji]
         if len(rs) < LEAST:
             continue
-        head = ""
+        head = common = ""
         for n in range(1, 6):
-            counts = collections.Counter(r[:n] for r in rs if len(r) > n and r[n] not in SMALL)
+            counts = collections.Counter(r[:n] for _, r in rs if len(r) > n and r[n] not in SMALL)
             if not counts:
                 break
             prefix, count = counts.most_common(1)[0]
             if count / len(rs) >= SHARE:
                 head = prefix
+                if n > 1 and len({after for after, r in rs if r.startswith(prefix)}) > 1:
+                    common = prefix
         if head:
-            lines.append(f"{kanji}\t{head}")
+            lines.append(f"{kanji}\t{common or head}")
     text = "\n".join(lines) + "\n"
     if check:
         if out.read_text(encoding="utf-8") != text:

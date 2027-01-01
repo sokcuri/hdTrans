@@ -80,6 +80,11 @@ struct Name {
     // A person of the name layer before a title: the Korean of its row, which the reading of the parts must
     // sound like to replace it, or which a name of one part reads (spec LEX-6901).
     std::string layer;
+    // The words of the person row that the name layer has for a full name, one for each part (折口信夫 오리구치 시노부): a part
+    // that its own rows read otherwise reads by them (spec LEX-8488).
+    std::vector<std::string> row;
+    // Whether only ReadPartsByRow accepts the name: the document shows it nowhere but in a full name.
+    bool rowPart = false;
 };
 
 class Registry {
@@ -140,6 +145,8 @@ public:
     bool InflectedRun(std::string_view t);
     // The kana a ruby or a gloss of the lines reads the name t with, "" for none.
     std::string RubyReading(std::string_view t) const;
+    // The Korean by which a row of the document's names reads the accepted name t of one part (Name::layer), "" for none.
+    std::string RowReading(std::string_view t);
     // Whether the Korean of the accepted name t is a reading guessed from its kanji (RenderPart): no row, ruby,
     // gloss or list gives it; for a full name, of one of its parts (spec LEX-8404).
     bool Guessed(std::string_view t);
@@ -351,6 +358,19 @@ private:
     // text is a value, speech whether it reads as speech (おはよう, うん).
     static bool BracketField(std::string_view line, bool& value, std::string& name, bool& speech);
     void RowParts(const std::string& x, const std::string& y);
+    // The two words of the first person row of the name layer for the full name t that has two; empty for none.
+    std::vector<std::string> RowWords(std::string_view t) const;
+    // The Korean by which a row of part writes the kana of word, "" for none.
+    std::string OwnSpelling(std::string_view part, const std::string& word);
+    // word, the Korean of the part in a full name's row, as a row of the part spells that reading.
+    std::string RowSpelling(std::string_view part, const std::string& word);
+    // A part of a full name whose own rows read it otherwise than the row of the full name (柳田國男 야나기타 쿠니오) reads as
+    // that row does where the document writes the part alone too (柳田さん 야나기타), unless another full name of the document
+    // gives it another reading (柳田泉 야나기다 이즈미; spec LEX-8488).
+    void ReadPartsByRow();
+    // Whether the text or the user gives the part of a full name its reading: ruby, a list of names, a plain dictionary or a
+    // readings table, which a row of the full name does not change.
+    bool ReadByUser(const std::string& part) const;
     // The common words GivenSplit took for the surname of a full name (氷室 of 氷室将嗣) and their
     // name-layer Korean (히무로), which they read as in that full name only.
     std::map<std::string, std::string> commonSurnames_;
@@ -377,6 +397,7 @@ private:
     std::vector<std::string> PersonSpellings(std::string_view t);
     struct Tables {
         std::map<std::string, std::string> readings;  // surface to reading or Hangul
+        std::set<std::string> loaded;                 // the surfaces that a readings table gives (LoadReadings)
         std::map<std::string, std::string> fixed;     // plain-dictionary name renderings
     };
     std::shared_ptr<Tables> tables_;
@@ -438,6 +459,7 @@ private:
     std::map<std::string, int> agents_;                 // katakana runs that do a favour (AgentCue)
     std::map<std::string, DictFlags> flags_;
     std::map<std::string, Name> scores_;                // accepted names, valid while scoresValid_
+    std::vector<std::string> chainNames_;               // the accepted names of parts joined by ・ or ＝, in the order of scores_
     std::set<std::string> siblings_;                    // SiblingNames, valid while scoresValid_
     std::map<std::string, std::string> numbered_;       // numbered names to their name, valid while scoresValid_
     bool scoresValid_ = false;

@@ -524,7 +524,7 @@ Lookup Worker::DoLookup(std::string_view query, int mode) {
 }
 
 bool Worker::Skip(const dict::UserEntry& u, std::string_view query) const {
-    return !EndRowFits(u, query) || (u.nameLayer && !KanaBounded(u.key, query)) ||
+    return !EndRowFits(u, query) || (u.nameLayer && !KanaBounded(u.key, query) && !FullNameCalled(u.key, query)) ||
            (u.nameLayer && PhraseTitle(u) && !StandsApart(u.key, query)) || (u.kana && !KanaWord(u, query)) ||
            (settings.text && BoundImperative(u, query)) ||
            (u.utteranceEnd && query.starts_with(u.key) && !UtteranceEnds(query.substr(u.key.size())) &&
@@ -742,6 +742,14 @@ bool Worker::KanaBounded(std::string_view key, std::string_view query) const {
         }
     }
     return true;
+}
+
+// Whether key, matched at query, is a full name of the name layer whose given name in kana stands before an honorific, a
+// title, a particle or another follower of a name (奥むめおは, 奥むめおから; spec LEX-8488).
+bool Worker::FullNameCalled(std::string_view key, std::string_view query) const {
+    if (NameClassOf(FirstChar(key)) != kClassKanji || !EndsSurface(query)) return false;
+    const std::string_view surface = transformSurface;
+    return snapshot.FullNameClose(query, key.size(), surface.substr(0, surface.size() - query.size())).value_or(0) > 0;
 }
 
 // Whether the key matched at query has no kana, kanji or Hangul right before or after it, in its

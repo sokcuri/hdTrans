@@ -60,6 +60,23 @@ HD_TEST(hangul_same_sound) {
     }
 }
 
+HD_TEST(hangul_same_kana) {
+    const struct { const char* a; const char* b; bool same; } cases[] = {
+        // The spellings of one reading.
+        {"가이토", "카이토", true}, {"쓰바사", "츠바사", true}, {"유키", "유우키", true}, {"게이코", "케이코", true},
+        {"오리구치 시노부", "오리구치 시노부", true}, {"신자부로", "신자부로우", true},
+        // Voiced and voiceless after the first syllable of a word, す, ず and つ, えい and え.
+        {"나카타", "나카다", false}, {"야나기타 쿠니오", "야나기다 쿠니오", false}, {"신자부로", "신사부로", false},
+        {"스즈키", "스스키", false}, {"스나", "츠나", false}, {"세이나", "세나", false},
+        // Another name.
+        {"시노부", "노부오", false}, {"", "유키", false},
+    };
+    for (const auto& c : cases) {
+        HD_CHECK_EQ(SameKana(c.a, c.b), c.same);
+        HD_CHECK_EQ(SameKana(c.b, c.a), c.same);
+    }
+}
+
 HD_TEST(hangul_same_sound_vowel_pairs) {
     const struct { const char* a; const char* b; bool same; } cases[] = {
         {"져", "저", true}, {"쳐", "처", true}, {"쪄", "저", true},

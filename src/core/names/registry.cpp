@@ -1282,15 +1282,18 @@ std::vector<std::string> Registry::FullNameParts() {
 }
 
 void Registry::RowParts(const std::string& x, const std::string& y) {
-    if (snap_ == nullptr || rowParts_.count(x) > 0 || rowParts_.count(y) > 0) return;
-    for (const dict::Record& rec : snap_->NameRecords(x + y)) {
-        if (rec.codes == nullptr || !rec.codes->sem.HasPrefix("QPN") || !IsHangulText(rec.target)) continue;
-        const std::size_t sp = rec.target.find(' ');
-        if (sp == std::string_view::npos || rec.target.find(' ', sp + 1) != std::string_view::npos) continue;
-        rowParts_[x] = std::string(rec.target.substr(0, sp));
-        rowParts_[y] = std::string(rec.target.substr(sp + 1));
-        return;
-    }
+    if (rowParts_.count(x) > 0 || rowParts_.count(y) > 0) return;
+    const std::vector<std::string> words = RowWords(x + y);
+    if (words.empty() || snap_->CutElsewhere(x + y, x.size())) return;
+    rowParts_[x] = words[0];
+    rowParts_[y] = words[1];
+}
+
+std::vector<std::string> Registry::RowWords(std::string_view t) const {
+    if (snap_ == nullptr) return {};
+    const auto [surname, given] = snap_->FullName(t);
+    if (surname.empty()) return {};
+    return {std::string(surname), std::string(given)};
 }
 
 bool Registry::LayerPerson(std::string_view t) const {
@@ -1586,6 +1589,7 @@ const std::map<std::string, Name>& Registry::Accepted() {
         // name, 東京), and a surname or given name they know is one name (上田 우에다, not 우에 다).
         const DictFlags fj = Flags(joined);
         if (fj.common || (fj.records > 0 && !fj.person && fj.layerName.empty())) return;
+        if (snap_ != nullptr && snap_->CutElsewhere(joined, x.size())) return;
         const bool one = OneName(fj, joined);
         // The surname stands for the person alone too, but a common word (北, 上) reads as
         // that word wherever the full name is not written; a kanji whose only common reading is
@@ -1899,9 +1903,77 @@ const std::map<std::string, Name>& Registry::Accepted() {
             const std::string kana = kanaIt->second;
             SplitReading(n.parts[0], n.parts[1], kana);
         }
+        if (n.parts.size() == 2 && n.parts[0].size() + n.parts[1].size() == t.size()) n.row = RowWords(t);
     }
+    chainNames_.clear();
+    for (const auto& [t, n] : scores_) {
+        if (n.hasParts && n.parts.size() > 1 && (t.find("・") != std::string::npos || t.find("＝") != std::string::npos)) chainNames_.push_back(t);
+    }
+    ReadPartsByRow();
     scoresBuilt_++;
     return scores_;
+}
+
+void Registry::ReadPartsByRow() {
+    struct Word {
+        std::string ko;
+        bool surname = false, shared = false;
+    };
+    std::map<std::string, Word> words;  // the parts that the rows of their full names read otherwise
+    for (auto& [t, n] : scores_) {
+        if (n.row.size() == 2 && n.parts.size() == 2) {
+            const auto [surname, given] = snap_->FullNameOfParts(t, RenderPart(n.parts[0]), RenderPart(n.parts[1]));
+            n.row = {std::string(surname), std::string(given)};
+        }
+        std::vector<std::string> parts = n.parts, row = n.row;
+        if (!n.hasParts && !n.layer.empty()) {
+            // A name before a title that reads as its row spells the whole.
+            if (const auto [x, y] = GivenSplit(t); !y.empty()) parts = {x, y};
+            row = RowWords(t);
+        }
+        if (parts.size() != 2 || row.size() != 2) continue;
+        // The の after an old surname is no part of it (菅原道真 스가와라노 미치자네, 菅原 스가와라).
+        if (constexpr std::string_view kNo = "노"; row[0].ends_with(kNo)) {
+            const std::string bare = row[0].substr(0, row[0].size() - kNo.size());
+            if (!OwnSpelling(parts[0], bare).empty()) row[0] = bare;
+        }
+        for (std::size_t i = 0; i < 2; i++) {
+            if (!text::SameKana(RenderPart(parts[i]), row[i])) words.emplace(parts[i], Word{row[i], i == 0});
+        }
+    }
+    std::size_t longest = 0;
+    for (const auto& [p, word] : words) longest = std::max(longest, p.size());
+    // Marks the words that the full name t of the document, which reads korean(), gives another reading.
+    const auto share = [&](const std::string& t, const auto& korean) {
+        for (std::size_t at = 0; longest > 0 && at < t.size(); at += RuneAt(t, at).size) {
+            for (const bool surname : {true, false}) {
+                const std::size_t from = surname ? 0 : at, size = surname ? at : t.size() - at;
+                if (size == 0 || size == t.size() || size > longest) continue;
+                const auto w = words.find(t.substr(from, size));
+                if (w == words.end() || w->second.surname != surname || w->second.shared) continue;
+                const std::string ko = korean();
+                const std::size_t space = ko.find(' ');
+                w->second.shared = space != std::string::npos && ko.find(' ', space + 1) == std::string::npos &&
+                                   !text::SameKana(surname ? ko.substr(0, space) : ko.substr(space + 1), w->second.ko);
+            }
+        }
+    };
+    for (const auto& [t, n] : scores_) share(t, [&] { return RenderName(t, n); });
+    // A name that the document leaves to its own row (柳田泉, a person of the base dictionary).
+    for (const auto* runs : {&ended_, &hon_}) {
+        for (const auto& [t, c] : *runs) {
+            if (scores_.count(t) == 0) share(t, [&] { return snap_->FullNameRow(t); });
+        }
+    }
+    for (const auto& [p, word] : words) {
+        if (word.shared || rowParts_.count(p) > 0 || ReadByUser(p) || Flags(p).word) continue;
+        Name& n = scores_[p];
+        n.layer = RowSpelling(p, word.ko);
+        if (n.score >= kThreshold) continue;
+        n.score = kThreshold;
+        n.person = n.rowPart = true;
+        (word.surname ? n.surname : n.given) = true;
+    }
 }
 
 // The surname of a given-name split (椎名真昼: 椎名, 真昼): a kanji run that is not a
@@ -1940,6 +2012,7 @@ std::pair<std::string, std::string> Registry::GivenSplit(std::string_view t, boo
             if (tier > 0 && LongerHead(t, i)) continue;
             // The reading the text writes over the whole name must divide over the two.
             if (tier > 0 && !Divided(t, x, y)) continue;
+            if (snap_ != nullptr && snap_->CutElsewhere(t, i)) continue;
             if (byPart != nullptr) *byPart = tier > 0;
             return {std::string(x), std::string(y)};
         }
@@ -2103,6 +2176,7 @@ bool Registry::Split(std::string_view t, std::vector<std::string>& parts) {
         };
         const bool xName = name(x), yName = name(y);
         if ((yName && (xName || RuneCount(x) >= 2)) || (xName && RuneCount(y) >= 2)) {
+            if (snap_ != nullptr && snap_->CutElsewhere(t, i)) continue;
             parts = {std::string(x), std::string(y)};
             return true;
         }

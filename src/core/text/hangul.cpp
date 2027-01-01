@@ -54,9 +54,35 @@ std::string SoundKey(std::string_view s) {
     return out;
 }
 
+// What SoundKey leaves out of s and every convention writes: the stops after the first syllable of a word, v for a voiced
+// one and u for a voiceless one, each 스 as s and 츠, 쓰 or 쯔 as t, and each 이 after ㅔ or ㅐ as e.
+std::string WrittenSounds(std::string_view s) {
+    constexpr std::string_view kStops = "vu-vu--vu---vuuuuu-";  // by initial, ㄱ to ㅎ
+    constexpr int kVowelAe = 1, kVowelE = 5, kVowelI = 20, kIeung = 11;
+    std::string out;
+    bool first = true, e = false;
+    while (!s.empty()) {
+        const Rune r = DecodeRune(s);
+        s.remove_prefix(r.size);
+        const auto syl = Split(r.cp);
+        if (syl && syl->vowel == kVowelEu && (syl->initial == 9 || syl->initial == 10 || syl->initial == 13 || syl->initial == 14)) {
+            out += syl->initial == 9 ? 's' : 't';
+        } else if (syl && !first && kStops[static_cast<std::size_t>(syl->initial)] != '-') {
+            out += kStops[static_cast<std::size_t>(syl->initial)];
+        } else if (syl && e && syl->initial == kIeung && syl->vowel == kVowelI && syl->final == kFinalNone) {
+            out += 'e';
+        }
+        first = !syl;
+        e = syl && syl->final == kFinalNone && (syl->vowel == kVowelAe || syl->vowel == kVowelE);
+    }
+    return out;
+}
+
 }  // namespace
 
 bool SameSound(std::string_view a, std::string_view b) { return SoundKey(a) == SoundKey(b); }
+
+bool SameKana(std::string_view a, std::string_view b) { return SameSound(a, b) && WrittenSounds(a) == WrittenSounds(b); }
 
 bool JapaneseSpelling(std::string_view s) {
     if (s.empty()) return false;
