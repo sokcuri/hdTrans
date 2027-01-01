@@ -209,6 +209,9 @@ struct Analysis {
     // With Settings::splitWhy, per Japanese token: its text, who decided the split (search or lattice),
     // the cost and edges of the split taken, and the best other split, tab-separated.
     std::vector<std::string> splits;
+    // With Settings::splitWhy, per dirty segment of the reading: where it starts, armed or weak, and its pieces
+    // (spec LEX-8921), tab-separated.
+    std::vector<std::string> defects;
     // The state the items refer to (tokens, settings, lookups), which the sentence
     // passes continue with.
     std::unique_ptr<Worker> worker;

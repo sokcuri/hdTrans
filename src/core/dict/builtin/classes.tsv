@@ -35,7 +35,7 @@
 //= verb.te-state-aux	Stems of the auxiliaries of state after a て form (いる, おる, しまう, ある): 決まっている is the verb 決まる, not the adverb 決まって (決まって遅刻する).
 //= verb.lookalike-object	Ends of the text before a regular verb stem spelled as the plain form of する, くる or 来る (the くる of くるむ) that mark its object or means, so the regular verb stays (タオルでくるんだ 수건으로 감쌌다); elsewhere the irregular verb reads it (くるんだ 오는 거야; spec LEX-8082).
 //= verb.lookalike-te	Ends of a て form before such a stem, which no object or means of verb.lookalike-object is (読んでくるんだ 읽어 오는 거야).
-//= verb.lookalike-tail	Starts of the text after such a stem that the irregular verb takes with its explanatory ん (くるんだ, くるんです, くるんじゃ, くるんでしょ): only there does the irregular verb take the stem; before a て form in んで (紙にくるんで 종이에 감싸) the regular verb stays.
+//= verb.lookalike-tail	Starts of the text after such a stem that the irregular verb takes with its explanatory ん (くるんだ, くるんです, くるんじゃ, くるんでしょ): only there does the irregular verb take the stem; before a て form in んで (紙にくるんで 종이에 감싸) the regular verb stays. The ん that starts one is no part of the unread kana before it either (spec LEX-8921).
 //= verb.lookalike-target	The に that ends the text before such a stem after a thing of noun.wrapping (毛布にくるんだ 담요에 감싼): the regular verb stays.
 //= noun.wrapping	Things one wraps something with or in (毛布, 布, 紙, タオル, おくるみ), before the に of verb.lookalike-target.
 //= verb.lookalike-past	The past of such a stem in ん (くるんだ), after which a noun it describes keeps the regular verb (くるんだ布 감싼 천).

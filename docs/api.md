@@ -126,6 +126,8 @@ hdtrans [--json] [--version] [--verbose] [--config FILE] [--dicts PATH,...] [--u
 그 아래에 `SHADOW` 줄이 붙습니다. Ehnd 필터 실행 로그도 함께 나오며, 번역문은 표준 출력에만 씁니다.
 층과 규칙은 후보와 어미를 정한 실행 층과 규칙(`local`
 `L925`, 전역 규칙은 `파일:GPRIO`)입니다([pipeline-layers.md](pipeline-layers.md#누가-정했는지--why)). 탭, 줄바꿈, 백슬래시는 `\t`, `\n`, `\\`로 이스케이프합니다.
+토큰을 나눈 비용은 `WHY-SPLIT`, 흠이 남은 구간은 `WHY-DEFECT`, 번역에 쓰지 않은 가나는 `WHY-DROP` 줄에
+적습니다([spec/words.md](../spec/words.md) LEX-6722, LEX-8921, LEX-8922).
 
 | 환경 변수 | 설명 |
 |---|---|

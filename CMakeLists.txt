@@ -271,7 +271,7 @@ if(NOT EMSCRIPTEN)
         if(HDTRANS_PYTHON)
             foreach(tool union-tsv accept-cases chrf rule-ids verdicts count-class hygiene pass-mutation
                     construction-cases audit blind new-pairs perf-budget perf-base fuzz variants nn-rows
-                    kana-spelling affected sets judge-packet spec-ids row-ids case-expect marker-rows)
+                    kana-spelling affected sets judge-packet spec-ids row-ids case-expect marker-rows defects)
                 add_test(NAME tools.${tool} COMMAND "${HDTRANS_PYTHON}" -I
                     "${CMAKE_CURRENT_SOURCE_DIR}/tools/${tool}.py" --self-test)
             endforeach()
@@ -388,12 +388,16 @@ if(NOT EMSCRIPTEN)
                 $<TARGET_FILE:hdtrans_cli> -d "${CMAKE_CURRENT_SOURCE_DIR}/dicts" --check)
             set_tests_properties(rules.variants PROPERTIES TIMEOUT 300)
             add_test(NAME tools.drops COMMAND "${HDTRANS_PYTHON}" -I "${CMAKE_CURRENT_SOURCE_DIR}/tools/drops.py" --self-test)
-            # The inputs of the measured sets that drop text or keep unplaced kana stay within
+            # The inputs of the measured sets that drop text or leave kana out stay within
             # tools/drops-budget.tsv; skipped when no set variable is set.
             add_test(NAME sets.drops COMMAND "${HDTRANS_PYTHON}" -I "${CMAKE_CURRENT_SOURCE_DIR}/tools/drops.py"
                 $<TARGET_FILE:hdtrans_cli> "${CMAKE_CURRENT_SOURCE_DIR}/dicts" --sets
                 --budget "${CMAKE_CURRENT_SOURCE_DIR}/tools/drops-budget.tsv")
             set_tests_properties(sets.drops PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 900)
+            # The cost of a line grows with its length and not faster; skipped where nothing counts instructions.
+            add_test(NAME perf.growth COMMAND "${HDTRANS_PYTHON}" -I "${CMAKE_CURRENT_SOURCE_DIR}/tools/perf-budget.py"
+                --growth $<TARGET_FILE:hdtrans_cli> "${CMAKE_CURRENT_SOURCE_DIR}/dicts")
+            set_tests_properties(perf.growth PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 900 PROCESSORS 4)
         endif()
         # Compares with the expected outputs in HDTRANS_TESTDATA at test time; skipped when unset.
         add_test(NAME testdata COMMAND "${HDTRANS_SH}" -c "exec \"$0\" \"$1\" --expected \"$HDTRANS_TESTDATA\" \"$2\" \"$3\""

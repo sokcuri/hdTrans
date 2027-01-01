@@ -166,17 +166,32 @@ ctest는 돌리지 않고, 릴리스 검토에서 구조를 바꾼 뒤 수가 �
 - ctest `rules.drops`는 규칙 사례와 `tests/rules/drops/`의 입력을 보고, `known-gaps.txt`의 입력만 봐줍니다.
   고친 입력은 그 목록에서 지웁니다.
 - `--sets`는 `measure.sh`의 네 세트(변수가 있는 것만)를 보고 세트마다 입력 줄 수, 글이 빠지는 서로 다른 입력 수,
-  자리를 정하지 못한 가나가 남은 서로 다른 입력 수를 씁니다. 자리를 정하지 못한 가나는 단어 단계가 사전 낱말 없이
-  한 글자씩 만들어 비운 가나 항목으로, 홀로 소리가 없는 가나(spec MNG-5)는 빼고, 뒤 단계가 들리는 대로 쓴 것도
-  셉니다(`--trace`로 찾음).
+  가나를 번역에 쓰지 않은 서로 다른 입력 수를 씁니다. 어느 행도 읽지 않고 들리는 대로 쓰지도 않은 가나를 `--why`의
+  `WHY-DROP` 줄(spec LEX-8922)에서 찾고, 홀로 소리가 없는 가나(spec MNG-5)는 뺍니다.
   문서도 `measure.sh`와 달리 줄마다 따로(`-each`) 번역합니다.
-  ctest `sets.drops`는 두 수가 `tools/drops-budget.tsv`의 행(`drops`, `unplaced`)을 넘지 않으면 통과합니다. 수를
+  ctest `sets.drops`는 두 수가 `tools/drops-budget.tsv`의 행(`drops`, `unwritten`)을 넘지 않으면 통과합니다. 수를
   늘린 변경은 고칩니다. 줄인 변경은 통과하고 행을 낮출 수 있다는 경고를 남기며, 행은 릴리스 때 `--update`로 낮춥니다. 입력 수가 행과 다르거나 행이 없는 세트는 비교하지 않고
   경고만 남깁니다(GitHub Actions에서는 주석). 데이터가 바뀐 것이므로 그 데이터로 `--update`해 행을 다시 씁니다. CI의 `linux` 작업은 테스트 데이터를 받은 뒤 문서 세트만
   이 검사로 봅니다(웹 예제는 테스트 데이터에 없습니다).
 
 ```sh
 tools/drops.py build/mac/hdtrans dicts --sets --budget tools/drops-budget.tsv [--update]
+```
+
+## 읽지 못한 가나 (defects.py)
+
+`tools/defects.py`는 낱말 탐색이 흠을 남긴 구간(`--why`의 `WHY-DEFECT` 줄, spec LEX-8921)을 읽습니다.
+
+- `check`는 읽지 못한 가나를 다시 읽는 변경을 기준 빌드와 견주어 새로 이어진 낱말과 어긋난 줄을 적고, 어긋난 줄이 있으면 1로
+  끝납니다. 보는 것은 넷입니다. 번역은 읽지 못한 가나가 있던 구간의 낱말이 달라진 줄에서만 바뀐다(I1). 굳은 경계와 그 구간 밖의
+  낱말은 그대로다(I2). 구간에 읽지 못한 가나가 줄고, 읽힌 글자와 번역에 쓴 가나는 빠지지 않는다(I3). 바뀐 구간마다 덩어리를 덮는
+  낱말이 하나 생길 뿐이다(I4: T1 앞 낱말이 이어짐, T3 덩어리에서 낱말이 시작함, T2 앞 낱말을 나눔).
+- `census`는 읽지 못한 가나 덩어리를 앞뒤 조각과 함께 문서 수가 많은 순으로 적습니다.
+
+```sh
+tools/defects.py check 기준/hdtrans 기준/dicts build/mac/hdtrans dicts lines.txt -- --each
+build/mac/hdtrans --each --why --in lines.txt --out /dev/null 2> why.log
+tools/defects.py census why.log
 ```
 
 ## 패스 실험 빌드

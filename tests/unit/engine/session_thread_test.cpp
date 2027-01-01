@@ -519,6 +519,23 @@ HD_TEST(session_trace_collector_forwards_and_offsets) {
     HD_CHECK_EQ(forwarded, count);
 }
 
+HD_TEST(session_trace_collector_forwards_dropped_kana) {
+    hdTrans::Engine engine(false, hdTrans::CacheWrite::Off);
+    HD_REQUIRE(engine.Open({LocalDictionary()}));
+    hdTrans::Session session(engine);
+    hdTrans::internal::TraceCollector collector;
+    std::string dropped;
+    hdTrans::internal::StageObserver downstream;
+    downstream.context = &dropped;
+    downstream.dropped = [](void* context, int, int, const std::vector<std::string>& runs) {
+        for (const std::string& run : runs) *static_cast<std::string*>(context) += run + '\n';
+    };
+    const std::string text = hdTrans::internal::TranslateObserved(session, "学生ぬよ\nお兄様",
+        hdTrans::internal::TraceObserver(collector, downstream));
+    HD_CHECK_EQ(text, "학생님\n오라버니");
+    HD_CHECK_EQ(dropped, "0:6\tぬよ\t生\t\n");
+}
+
 HD_TEST(dictionary_version_follows_base_data_path) {
     DictionaryFolder root("unused");
     HD_REQUIRE(!root.path.empty());
