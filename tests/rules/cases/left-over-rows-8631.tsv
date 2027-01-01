@@ -47,7 +47,7 @@ lookup:left-over-rows	しみしみの大根	has:푹 밴	fix	lookup
 lookup:left-over-rows	もちっとした食感	쫀득한 식감	fix	lookup
 lookup:left-over-rows	これならもちっとした	has:쫀득	fix	lookup
 lookup:left-over-rows	モチッとしてる	has:쫀득하	fix	lookup
-lookup:left-over-rows	もちっとしたら食べる	쫀득해지면 먹는다	fix	lookup
+lookup:left-over-rows	もちっとしたら食べる	쫀득하면 먹는다	fix	lookup
 lookup:left-over-rows	弾力のある、もちっとした生地	탄력이 있는, 쫀득한 옷감	fix	lookup
 lookup:left-over-rows	外側はもちもちっと	has:쫀득쫀득	keep	lookup
 constraint:mochitto-before-mo	何を言われてもちっとも怒らない	무슨 말을 들어도 조금도 화내지 않는다	keep	lookup
@@ -96,7 +96,7 @@ lookup:left-over-rows	ご安心くださりませ	안심해 주십시오	fix	loo
 constraint:kudasarimase-before-n	教えてくださりませんか	가르쳐 주시지 않겠습니까	keep	lookup
 constraint:kudasarimase-before-n	何もしてくださりませぬ	has:해 주시지 않	keep	lookup
 lookup:left-over-rows	いってらっしゃいませご主人様	잘 다녀오세요 주인님	fix	lookup
-constraint:itterasshaimase-before-n	いってらっしゃいませんか	lacks:다녀오세요	keep	lookup
+constraint:itterasshaimase-before-n	いってらっしゃいませんか	has:가시지 않	fix	lookup
 lookup:left-over-rows	引き受けるなんぞ	맡다니	fix	lookup
 lookup:left-over-rows	足りねえなんぞ言われると	부족하다는 말을 들으면	fix	lookup
 lookup:left-over-rows	なんぞ用か	lacks:다니	keep	lookup
@@ -233,3 +233,67 @@ cx:novel-fixes-2:1160	めっちゃくちゃに強い	엄청 강하다	fix	rewrit
 cx:mechakucha-state:10	めっちゃくちゃだめ	엄청 안 돼	fix	rewrites
 cx:mechakucha-state:10	めっちゃくちゃおいしい	엄청 맛있다	fix	rewrites
 lookup:left-over-rows	めっちゃくちゃ食べるよ	엄청 먹어	fix	lookup
+lookup:left-over-rows	もちっとしている	쫀득하다	fix	lookup
+lookup:left-over-rows	もちっとしたので	쫀득했으므로	fix	lookup
+lookup:left-over-rows	モチッとする	쫀득하다	fix	lookup
+lookup:left-over-rows	言わなくともちっとは分かれ	말하지 않아도 조금은 알아라	keep	lookup
+lookup:left-over-rows	高くなくともちっとは	높지 않아도 조금은	keep	lookup
+constraint:mochitto-after-noun	俺もちっとしたら行く	나도 조금 하면 간다	keep	lookup
+lookup:left-over-rows	もちっとした気がする	쫀득한 것 같다	fix	lookup
+constraint:mochitto-before-suru	もちっとしたが固い	쫀득했지만 단단하다	fix	lookup
+constraint:mochitto-before-suru	もちっとしたから	쫀득했으니까	fix	lookup
+constraint:mochitto-before-suru	もちもちっとしたけど	쫀득쫀득했지만	keep	lookup
+constraint:mochitto-before-suru	もちっとしっかりしろ	has:정신차려	keep	lookup
+constraint:mochitto-before-suru	もちっとしずかにしろ	has:조용하게 해라	keep	lookup
+constraint:mochitto-mixed-before-suru	モチっとしてる	쫀득하다	fix	lookup
+constraint:mochitto-kana-before-suru	モチッとしたから	쫀득했으니까	fix	lookup
+constraint:mochitto-kana-before-suru	モチッとしました	쫀득했습니다	fix	lookup
+constraint:mochitto-before-iu	もちっという食感	쫀득하다고 하는 식감	fix	lookup
+constraint:mochitto-before-iu	もちっと言うと	lacks:쫀득	keep	lookup
+constraint:mochitto-mixed-before-iu	モチっという食感	쫀득하다고 하는 식감	fix	lookup
+constraint:mochitto-mixed-before-iu	モチっといった	쫀득하다고 했다	fix	lookup
+constraint:mochitto-kana-before-iu	モチッという食感	쫀득하다고 하는 식감	fix	lookup
+constraint:mochitto-before-iu	もちっといっぱい食べたい	has:많이	keep	lookup
+lookup:left-over-rows	今お使いのより軽い	지금 사용하시는 것보다 가볍다	fix	lookup
+lookup:left-over-rows	今お使いのが壊れたら	지금 사용하시는 것이 망가지면	fix	lookup
+lookup:left-over-rows	お使いのは何ですか	사용하시는 것은 뭐예요	fix	lookup
+lookup:left-over-rows	今お使いのでも大丈夫です	지금 사용하시는 것이라도 괜찮습니다	fix	lookup
+lookup:left-over-rows	お使いのでしたら	사용하시는 것이라면	fix	lookup
+lookup:left-over-rows	お使いのかばん	사용하시는 가방	fix	lookup
+lookup:left-over-rows	お使いのはさみ	사용하시는 가위	fix	lookup
+lookup:left-over-rows	お使いのかたは	사용하시는 분은	fix	lookup
+lookup:left-over-rows	お使いのとおり	사용하시는 대로	fix	lookup
+lookup:left-over-rows	あっつあつのがいい	뜨끈뜨끈한 것이 좋다	fix	lookup
+lookup:left-over-rows	あっつあつのより	뜨끈뜨끈한 것보다	fix	lookup
+lookup:left-over-rows	アッツアツのは	뜨끈뜨끈한 것은	fix	lookup
+lookup:left-over-rows	しみしみのが好き	푹 밴 것이 좋아	fix	lookup
+lookup:left-over-rows	イケイケのは	잘나가는 것은	fix	lookup
+lookup:left-over-rows	けんもほろろのは	냉담한 것은	fix	lookup
+constraint:attsuatsuno-kana-before-formal-noun	アッツアツのり	뜨끈뜨끈 김	fix	lookup
+constraint:otsukaino-uchi-before-wa	お使いのうちわ	사용하시는 부채	fix	lookup
+constraint:otsukaino-uchi-before-wa	お使いのうちは	사용하시는 동안은	fix	lookup
+constraint:kinchoushii-before-i-word	緊張しいつもの力が	긴장해 평소의 힘이	keep	lookup
+constraint:kinchoushii-before-i-word	緊張しいきなり黙った	긴장해 갑자기 입을 다물었다	keep	lookup
+constraint:kinchoushii-before-i-word	緊張しいろいろ失敗した	긴장해 여러 가지 실패했다	keep	lookup
+constraint:kinchoushii-before-i-word	緊張しいたします	긴장하겠습니다	keep	lookup
+constraint:kinchoushii-before-i-word	緊張しいなの	has:긴장 잘하는 사람	fix	lookup
+constraint:yoshitto-before-hiragana	よしっとにかくやってみよう	좋아 어쨌든 해 보자	keep	lookup
+constraint:yoshitto-before-hiragana	よしっともかく行くぞ	좋아 어쨌든 가겠어	keep	lookup
+constraint:yoshitto-before-hiragana	よしっと。	좋아.	keep	lookup
+lookup:left-over-rows	どうだったんだって聞いた	어땠던 거야라고 들었다	fix	lookup
+lookup:left-over-rows	どうだったんだって俺は聞いた	어땠던 거야라고 나는 들었다	fix	lookup
+lookup:left-over-rows	どうだったんだって話	어땠던 거야라는 이야기	fix	lookup
+lookup:left-over-rows	どうだったんだって今日	어땠대 오늘	fix	lookup
+constraint:doudattandatte-before-no	どうだったんだってのは	어땠던 거야라는 것은	fix	lookup
+constraint:doudattandatte-before-no	どうだったんだって、	어땠대,	fix	lookup
+constraint:sounansu-before-su-word	そうなんすずしいね	그런 시원하네	keep	lookup
+constraint:sounansu-before-su-word	そうなんすずっと	has:계속	keep	lookup
+lookup:left-over-rows	学校に行ってらっしゃる	학교에 가신다	fix	lookup
+lookup:left-over-rows	海外に行ってらっしゃったんですよね	해외에 가신 거죠	fix	lookup
+lookup:left-over-rows	啓発を行ってらっしゃる	계발을 하고 계신다	fix	lookup
+lookup:left-over-rows	行ってらっしゃいますか	has:가시	fix	lookup
+constraint:tterasshai-before-masu	行ってらっしゃいませんか	has:가시지 않	fix	lookup
+constraint:tterasshai-before-masu	いってらっしゃいました	가셨습니다	fix	lookup
+constraint:tterasshai-before-masu	いってらっしゃい、気をつけて	잘 다녀와, 조심해	keep	lookup
+constraint:ittera-before-ssha	毎日、行ってらっしゃる	매일, 가신다	fix	lookup
+constraint:ittera-before-ssha	行ってら	다녀와	keep	lookup
