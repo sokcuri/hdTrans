@@ -31,7 +31,7 @@ sound:filler	「えっとですね……」	「음……」	fix	sound
 sound:filler	「えーとですね」	「음」	fix	sound
 sound:filler	「え…はい…ええっとですね…」	「어…네…음…」	fix	sound
 sound:filler	えっと、	음,	keep	sound
-sound:lead-after-ellipsis	「………おい、聞こえてるぞ。人の噂なんかしてないで練習しろ。」	「………어이, 들려. 사람의 소문같은 걸 하지 말고 연습해라.」	fix	sound
+sound:lead-after-ellipsis	「………おい、聞こえてるぞ。人の噂なんかしてないで練習しろ。」	「………어이, 들려. 사람의 소문 같은 걸 하지 말고 연습해라.」	fix	sound
 sound:lead-after-ellipsis	……おい！	……어이!	fix	sound
 sound:lead-after-ellipsis	……ね、聞いて	……저기, 들어	fix	sound
 sound:lead-after-ellipsis	したい…ね？	하고 싶다…?	keep	sound

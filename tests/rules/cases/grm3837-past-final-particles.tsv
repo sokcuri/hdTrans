@@ -15,3 +15,7 @@ lookup:past-final-particle	付き合いだったわけだし……。	교제였�
 lookup:past-final-particle	楽しかったわ	즐거웠어	keep	lookup
 lookup:past-final-particle	行ったわよね	갔지	keep	lookup
 lookup:past-final-particle	そうだったのね	그랬구나	keep	lookup
+lookup:past-final-particle	来たわね、本当に	왔네, 정말	fix	lookup
+lookup:past-final-particle	困ったわねうん	곤란했네 응	fix	lookup
+lookup:past-final-particle	ずいぶん変わったわねえ	has:바뀌었네	fix	lookup
+lookup:past-final-particle	もう終わったわね。	벌써 끝났네.	keep	lookup

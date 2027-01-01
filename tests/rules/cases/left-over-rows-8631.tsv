@@ -1,0 +1,163 @@
+# 규칙: LEX-8631
+rule	input	expected	kind	layer
+lookup:left-over-rows	今お使いの電話	지금 사용하시는 전화	fix	lookup
+lookup:left-over-rows	お使いの際は	사용하실 때는	fix	lookup
+lookup:left-over-rows	お使いを頼まれた	심부름을 부탁받았다	fix	lookup
+lookup:left-over-rows	お使いの途中だ	심부름 도중이다	fix	lookup
+lookup:left-over-rows	お使いに行く	has:심부름	keep	lookup
+lookup:left-over-rows	お使い方	사용법	fix	lookup
+lookup:left-over-rows	お使い頂けます	사용하실 수 있습니다	fix	lookup
+lookup:left-over-rows	振り付けたのは	안무한 것은	fix	lookup
+lookup:left-over-rows	振り付けを覚える	안무를 외운다	keep	lookup
+lookup:left-over-rows	立ち消えた話	사라진 이야기	fix	lookup
+lookup:left-over-rows	綱取りの場所	요코즈나 도전의 장소	fix	lookup
+lookup:left-over-rows	手綱取りがうまい	lacks:요코즈나	keep	lookup
+lookup:left-over-rows	肉マシマシで	고기 듬뿍으로	fix	lookup
+lookup:left-over-rows	待ちかねております	애타게 기다리고 있습니다	fix	lookup
+lookup:left-over-rows	訓練と言えど	훈련이라고 해도	keep	lookup
+lookup:left-over-rows	どうなりますかしら	어떻게 될까요	keep	lookup
+lookup:left-over-rows	来てくれませんかしら？	와 주지 않을까요?	fix	lookup
+lookup:left-over-rows	誰かしら守ってくれる	누군가 지켜 준다	fix	lookup
+lookup:left-over-rows	誰かしら？	has:누구일까	keep	lookup
+lookup:left-over-rows	背中にじんわりと汗をかく	등에 서서히 땀을 흘린다	fix	lookup
+lookup:left-over-rows	その津地検は	has:츠 지검은	fix	lookup
+lookup:left-over-rows	大津地検によると	오츠 지검에 의하면	keep	lookup
+lookup:left-over-rows	ここらへんで休もう	이 근처에서 쉬자	fix	lookup
+lookup:left-over-rows	最後らへんで泣いた	마지막쯤에서 울었다	fix	lookup
+constraint:rahen-not-after-noun	右らへんを狙って	오른쪽쯤을 노려	fix	lookup
+constraint:rahen-not-after-noun	いや いはらへんの？	lacks:쯤	keep	lookup
+constraint:rahen-not-after-noun	つまらへんしな。	lacks:쯤	keep	lookup
+lookup:left-over-rows	かっこつけて言わん	폼 잡아 말하지 않는다	keep	lookup
+lookup:left-over-rows	雨上がりますね	비가 그치네요	fix	lookup
+lookup:left-over-rows	雨上がりの空	비가 갠 뒤의 하늘	keep	lookup
+lookup:left-over-rows	いけいけ！	가라 가라!	fix	lookup
+lookup:left-over-rows	イケイケですね	잘나가고 있네요	fix	lookup
+lookup:left-over-rows	いけいけどんどんの時代	밀어붙이기의 시대	fix	lookup
+lookup:left-over-rows	しみしみの大根	has:푹 밴	fix	lookup
+lookup:left-over-rows	もちっとした食感	쫀득한 식감	fix	lookup
+lookup:left-over-rows	これならもちっとした	has:쫀득	fix	lookup
+lookup:left-over-rows	モチッとしてる	has:쫀득하	fix	lookup
+lookup:left-over-rows	もちっとしたら食べる	쫀득해지면 먹는다	fix	lookup
+lookup:left-over-rows	弾力のある、もちっとした生地	탄력이 있는, 쫀득한 옷감	fix	lookup
+lookup:left-over-rows	外側はもちもちっと	has:쫀득쫀득	keep	lookup
+constraint:mochitto-before-mo	何を言われてもちっとも怒らない	무슨 말을 들어도 조금도 화내지 않는다	keep	lookup
+constraint:mochitto-before-mo	食べてもちっとも太らない	먹어도 조금도 살찌지 않는다	keep	lookup
+lookup:left-over-rows	ちっとも怖くない	조금도 두렵지 않다	keep	lookup
+lookup:left-over-rows	アッツアツの紅茶	뜨끈뜨끈한 홍차	fix	lookup
+lookup:left-over-rows	くっちゃべってると怒られる	수다를 떨고 있으면 혼난다	fix	lookup
+lookup:left-over-rows	おいでなすった	오셨다	fix	lookup
+lookup:left-over-rows	会に参加なすって	has:참가 하셔	fix	lookup
+lookup:left-over-rows	手こずってるみたい	애먹고 있는 것 같다	fix	lookup
+lookup:left-over-rows	返事どころじゃなかった	대답할 경황이 아니었다	fix	lookup
+lookup:left-over-rows	返事どころか	대답은 커녕	keep	lookup
+lookup:left-over-rows	それどころじゃなくなって	그럴 때가 아니게 되어	fix	lookup
+lookup:left-over-rows	それどころか喜んだ	그뿐만 아니라 기뻐했다	keep	lookup
+lookup:left-over-rows	それどころの騒ぎじゃない	그 정도의 소란이 아니다	fix	lookup
+lookup:left-over-rows	ちょっとどころじゃない	조금 정도가 아니다	fix	lookup
+lookup:left-over-rows	酒どころじゃない	술 정도가 아니다	keep	lookup
+lookup:left-over-rows	お茶どころの新茶	차의 명산지의 햇차	keep	lookup
+lookup:left-over-rows	温泉どころとして	온천 곳으로서	fix	lookup
+lookup:left-over-rows	ここは頑張りどころだね	여기는 노력할 때구나	fix	lookup
+lookup:left-over-rows	色々突っ込みどころがある	여러 가지 태클 걸 곳이 있다	fix	lookup
+lookup:left-over-rows	つっこみどころが多い	태클 걸 곳이 많다	fix	lookup
+lookup:left-over-rows	ここが我慢のしどころだ	여기가 참아야 할 때다	fix	lookup
+lookup:left-over-rows	切りどころが分からない	끊을 곳을 모른다	fix	lookup
+lookup:left-over-rows	判断のしどころかなと。	판단을 해야 할 때일까.	fix	lookup
+lookup:left-over-rows	稼ぎどころというのは	돈 벌 곳이라는 것은	fix	lookup
+lookup:left-over-rows	癒やしどころへ。	치유의 장소에.	fix	lookup
+lookup:left-over-rows	当たりどころが悪かった	맞은 곳이 나빴다	fix	lookup
+lookup:left-over-rows	とらえどころのない人間	붙잡을 데가 없는 인간	fix	lookup
+lookup:left-over-rows	ぶつけどころのない不安	풀 곳이 없는 불안	fix	lookup
+lookup:left-over-rows	勝負の分かれどころ	승부의 갈림길	fix	lookup
+lookup:left-over-rows	日本の有力どころ	일본의 유력 후보	fix	lookup
+lookup:left-over-rows	金の出どころか。	돈의 출처인가.	keep	lookup
+lookup:left-over-rows	聞きどころです	lacks: 곳입	keep	lookup
+lookup:left-over-rows	心のよりどころ	마음의 버팀목	keep	lookup
+lookup:left-over-rows	どうかお許しくださりませ	제발 용서해 주십시오	fix	lookup
+lookup:left-over-rows	お任せくださりませ	맡겨 주십시오	fix	lookup
+lookup:left-over-rows	引き受けるなんぞ	맡다니	fix	lookup
+lookup:left-over-rows	足りねえなんぞ言われると	부족하다는 말을 들으면	fix	lookup
+lookup:left-over-rows	なんぞ用か	lacks:다니	keep	lookup
+lookup:left-over-rows	緊張しいなんだ	긴장 잘하는 사람이야	fix	lookup
+lookup:left-over-rows	行き遅れたら困る	혼기를 놓치면 곤란하다	fix	lookup
+lookup:left-over-rows	行き遅れになる	노처녀가 된다	keep	lookup
+lookup:left-over-rows	一応駒得なんです	일단 말 이득입니다	fix	lookup
+lookup:left-over-rows	駒得をした	말 이득을 보았다	keep	lookup
+lookup:left-over-rows	駅ら辺で会おう	역쯤에서 만나자	fix	lookup
+lookup:left-over-rows	そこら辺にいる	그 근처에 있다	keep	lookup
+lookup:left-over-rows	彼ら辺境の民	lacks:쯤	keep	lookup
+lookup:left-over-rows	けんもほろろに断られた	냉담하게 거절당했다	fix	lookup
+lookup:left-over-rows	けんもほろろの対応	냉담한 대응	fix	lookup
+lookup:left-over-rows	ほんだら行きますか？	그렇다면 갑니까?	fix	lookup
+lookup:left-over-rows	このあほんだら	이 멍청이	fix	lookup
+lookup:left-over-rows	アホンダラが！	멍청이가!	fix	lookup
+lookup:left-over-rows	言いすぎてしまった	has:지나치게 말해	fix	lookup
+lookup:left-over-rows	言いすぎだよ	심한 말이야	keep	lookup
+lookup:left-over-rows	格好つけは無駄だ	허세는 쓸데없다	keep	lookup
+lookup:left-over-rows	ごめんてば	미안하다니까	fix	lookup
+lookup:left-over-rows	ごめんよう。	미안해.	fix	lookup
+lookup:left-over-rows	ごめんやす。	실례합니다.	fix	lookup
+lookup:left-over-rows	ごめんください	실례합니다	keep	lookup
+lookup:left-over-rows	木々のうめき	나무들의 신음	fix	lookup
+lookup:left-over-rows	かっこいいとこ見せたい	멋진 모습을 보이고 싶다	fix	lookup
+lookup:left-over-rows	わが党の方針	우리 당의 방침	keep	lookup
+lookup:left-over-rows	本質を見ぬけない	본질을 간파할 수 없다	fix	lookup
+lookup:left-over-rows	見て見ぬふり	has:못 본 척	keep	lookup
+lookup:left-over-rows	地しんがおきた	지진이 일어났다	fix	lookup
+lookup:left-over-rows	起きたわね、えらい	일어났네, 대단하다	fix	lookup
+lookup:left-over-rows	ここで待っててにゃ	여기서 기다리고 있어냥	fix	lookup
+lookup:left-over-rows	見られるんだにゃ	볼 수 있는 거다냥	fix	lookup
+lookup:left-over-rows	二人がかわした約束	두 사람이 주고받은 약속	fix	lookup
+lookup:left-over-rows	かわす約束	주고받을 약속	fix	lookup
+lookup:left-over-rows	攻撃をかわした	공격을 피했다	keep	lookup
+lookup:left-over-rows	うまくかわす言葉	잘 피하는 말	keep	lookup
+lookup:left-over-rows	めっちゃくちゃ高い	엄청 높다	fix	lookup
+lookup:left-over-rows	小盛りでお願いします	소량으로 부탁드립니다	fix	lookup
+lookup:left-over-rows	とびっこいいですね	날치알 좋네요	fix	lookup
+lookup:left-over-rows	ひとつきの取引	한 달의 거래	fix	lookup
+lookup:left-over-rows	ひとつきいてもいい？	하나 물어도 괜찮아?	keep	lookup
+lookup:left-over-rows	なんちゃら協会	어쩌고 협회	fix	lookup
+lookup:left-over-rows	薄手の羽織りもの	얇은 겉옷	fix	lookup
+lookup:left-over-rows	羽織りもせずに	걸치지도 않고	keep	lookup
+lookup:left-over-rows	試合はどうだったんだろう	경기는 어땠을까	fix	lookup
+lookup:left-over-rows	印象はどうだったんでしょうか	인상은 어땠을까요	fix	lookup
+lookup:left-over-rows	試合はどうだったんですか	경기는 어땠어요	keep	lookup
+lookup:left-over-rows	どうだったんじゃない？	어땠던 거 아니야?	fix	lookup
+lookup:left-over-rows	行ってらっしゃい	잘 다녀와	keep	lookup
+lookup:left-over-rows	気をつけていってらっしゃいませ	조심해 잘 다녀오세요	fix	lookup
+lookup:left-over-rows	飲みすぎたんじゃろ	과음한 거겠지	fix	lookup
+lookup:left-over-rows	たんじょう日の歌	생일의 노래	keep	lookup
+lookup:left-over-rows	世をたんじた	세상을 한탄했다	keep	lookup
+constraint:toka-before-sou	仕入れとかそういったもの	매입이라든지 그런 것	fix	lookup
+constraint:toka-before-sou	開けられるかどうかとかそういう点	열릴지 어떨지라든지 그런 점	fix	lookup
+constraint:toka-before-sou	行ってとかしなくていい	lacks:녹	fix	lookup
+constraint:toka-before-sou	絵とか好きなの？	lacks:녹	keep	lookup
+constraint:toka-before-sou	足を上げたりとかすると	has:하면	keep	lookup
+constraint:toka-before-sou	とかすごいいいじゃないですか	lacks:녹	fix	lookup
+constraint:toka-before-sou	水にとかす	물에 녹인다	keep	lookup
+constraint:toka-before-sou	少し とかしてください	조금 녹여 주세요	keep	lookup
+constraint:noyori-before-dokoro	人々のよりどころ	lacks:보다	keep	lookup
+constraint:noyori-before-dokoro	俺のよりどころか	has:것보다는 커녕	keep	lookup
+constraint:noyori-before-dokoro	身のよりどころがない	몸의 근거가 없다	fix	lookup
+constraint:sounan-not-before-suru	そうなんや	그렇구나	keep	lookup
+constraint:sounan-not-before-suru	常識的に考えたらそうなんですけ	lacks:조난	fix	lookup
+constraint:sounan-not-before-suru	そうなんですわ払ってない	lacks:조난	fix	lookup
+constraint:sounan-not-before-suru	そうなんしゃが出た	조난자가 나왔다	keep	lookup
+constraint:nisou-before-nan	その間にそうです	그 사이에 그렇습니다	fix	lookup
+constraint:nisou-before-nan	感じにそうですよね	느낌에 그렇네요	fix	lookup
+constraint:nisou-before-nan	線にそうように	lacks:그렇	keep	lookup
+constraint:nomi-before-dokoro	つぎのみどころ	다음의 볼거리	keep	lookup
+constraint:nomi-before-dokoro	番組のみどころを紹介	프로그램의 볼거리를 소개	keep	lookup
+constraint:chuu-before-shin	花のちゅうしん	꽃의 중심	fix	lookup
+constraint:teko-before-to	てことですか？	lacks:지렛대	fix	lookup
+constraint:teko-before-to	てことが よく分かった	lacks:지렛대	fix	lookup
+constraint:teko-before-to	てこの原理	has:지렛대	keep	lookup
+constraint:akko-before-kore	あっこれだ	lacks:저기	keep	lookup
+constraint:akko-before-kore	あっこやな	저기네	fix	lookup
+constraint:akko-before-kore	あっこに置いといて	저기에 놓아두어	fix	lookup
+constraint:akko-before-kore	あっこの間は	lacks:저기	keep	lookup
+constraint:kashira-before-nai	誰かしらない人	누군가 모르는 사람	keep	lookup
+constraint:kashira-before-nai	誰かしらべてくれ	누군가 조사해 줘	keep	lookup
+constraint:kashira-before-nai	誰かしらの手	누군가의 손	fix	lookup
+constraint:hitotsuki-before-ninaru	ひとつきになることがある	하나 신경 쓰이는 일이 있다	keep	lookup
+constraint:hitotsuki-before-ninaru	ひとつきに一回	한 달에 한 번	fix	lookup
