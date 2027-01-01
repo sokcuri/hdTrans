@@ -183,6 +183,15 @@ bool IsKanji(char32_t r) {
     return (r >= 0x4E00 && r <= 0x9FFF) || (r >= 0x3400 && r <= 0x4DBF) || (r >= 0xF900 && r <= 0xFAFF) || r == U'々';
 }
 
+bool HasKanji(std::string_view s) {
+    for (std::size_t i = 0; i < s.size();) {
+        const text::Rune r = text::DecodeRune(s.substr(i));
+        if (IsKanji(r.cp)) return true;
+        i += std::max<std::size_t>(1, r.size);
+    }
+    return false;
+}
+
 // Hiragana, katakana and ー.
 bool IsKanaRune(char32_t r) { return (r >= U'ぁ' && r <= U'ゖ') || (r >= U'ァ' && r <= U'ヺ') || r == U'ー'; }
 
@@ -649,24 +658,11 @@ bool HadaNounBeforeSuru(const std::vector<ResolvedItem>& items, int i, std::stri
            dict::StartsWithMember(HDTRANS_CLASS("suru.verbal-noun-start"), next.surface) > 0;
 }
 
-// The Korean verbs made nouns that end the Korean of noun rows, and their verbs
-// (builtin/extra/verb_nominals.tsv: 버림 버리다, 깜빡 잊기 잊다).
-const std::map<std::string, std::string, std::less<>>& VerbNominals() {
-    static const std::map<std::string, std::string, std::less<>> table = [] {
-        std::map<std::string, std::string, std::less<>> t;
-        const std::string text = dict::ExtraBuiltinText("verb_nominals.tsv");
-        for (std::size_t at = 0; at < text.size();) {
-            std::size_t end = text.find('\n', at);
-            if (end == std::string::npos) end = text.size();
-            const std::string_view line = std::string_view(text).substr(at, end - at);
-            at = end + 1;
-            const std::size_t tab = line.find('\t');
-            if (line.empty() || line[0] == '#' || tab == std::string_view::npos) continue;
-            t.emplace(line.substr(0, tab), line.substr(tab + 1));
-        }
-        return t;
-    }();
-    return table;
+// The verb that noun, a Korean verb made a noun that ends the Korean of noun rows, is made of
+// (builtin/extra/verb_nominals.tsv: 버림 버리다, 깜빡 잊기 잊다); "" for none.
+std::string_view NominalVerb(std::string_view noun) {
+    static const auto rows = dict::internal::SortedRows("verb_nominals.tsv");
+    return dict::internal::SortedValue(rows, noun);
 }
 
 // Whether the Korean word w ends as an attributive (흐르는, 수줍은, 잰, 갈): a final ㄴ, or a final ㄹ
@@ -724,9 +720,9 @@ std::optional<std::string> VerbNounBeforeSuru(std::vector<ResolvedItem>& items, 
             }
         }
     }
-    const auto verb = VerbNominals().find(t.substr(start));
-    if (verb == VerbNominals().end()) return {};
-    const Conjugated c = StaticConjugating(verb->second, '&', "");
+    const std::string_view verb = NominalVerb(t.substr(start));
+    if (verb.empty()) return {};
+    const Conjugated c = StaticConjugating(verb, '&', "");
     if (!c.error.empty() || c.target.size() < 4) return {};
     const std::size_t family = c.target.size() - 4;
     std::string head(t.substr(0, start));
@@ -735,7 +731,7 @@ std::optional<std::string> VerbNounBeforeSuru(std::vector<ResolvedItem>& items, 
         head += c.target.substr(0, family);
         rest = c.target.substr(family);
     } else if (stem) {
-        head += verb->second.substr(0, verb->second.size() - std::string_view("다").size());
+        head += verb.substr(0, verb.size() - std::string_view("다").size());
         rest = suru.substr(std::string_view("하").size());
     } else {
         const std::string_view form = LookupSource(c.target.substr(family) + "6", generated);
@@ -1428,6 +1424,39 @@ std::string Composer::WriteCount(int i, std::string text) const {
     return text;
 }
 
+std::vector<std::string> Composer::Dropped() const {
+    // Per token, for each byte of it: u left out and read by no row, r left out though a row reads it, else a space.
+    std::map<int, std::string> marks;
+    const auto mark = [&](const Written& w, int end, char c) {
+        std::string& m = marks[w.token];
+        m.resize(source_[static_cast<size_t>(w.token)].size(), ' ');
+        std::fill(m.begin() + w.start, m.begin() + end, c);
+    };
+    for (const Written& w : written_) {
+        const std::string_view own = std::string_view(source_[static_cast<size_t>(w.token)]).substr(static_cast<size_t>(w.start), static_cast<size_t>(w.end - w.start));
+        if (w.empty && KanaPrefix(own) == own.size()) mark(w, w.end, w.unknown ? 'u' : 'r');
+    }
+    for (const Written& w : written_) {
+        if (w.kept > 0) mark(w, w.kept, ' ');
+    }
+    std::vector<std::string> out;
+    for (const auto& [token, m] : marks) {
+        const std::string_view text = source_[static_cast<size_t>(token)];
+        for (size_t a = m.find_first_not_of(' '), b; a != std::string::npos; a = m.find_first_not_of(' ', b)) {
+            b = std::min(m.find(' ', a), m.size());
+            if (std::string_view(m).substr(a, b - a).find('u') == std::string_view::npos) continue;
+            const std::string_view before = text.substr(0, a), after = text.substr(b);
+            std::string run = std::to_string(token) + ':' + std::to_string(a);
+            for (const std::string_view part : {text.substr(a, b - a), before.substr(DropLastRune(before).size()), after.substr(0, text::DecodeRune(after).size)}) {
+                run += '\t';
+                run += part;
+            }
+            out.push_back(std::move(run));
+        }
+    }
+    return out;
+}
+
 std::string Composer::KeepDropped(int i, std::string translated, std::string_view remainder) {
     const ResolvedItem& item = (*items_)[i];
     const int token = item.tokenIndex, start = item.offset;
@@ -1446,7 +1475,8 @@ std::string Composer::KeepDropped(int i, std::string translated, std::string_vie
         while (k < written_.size() && !at(k)) k++;
         return k;
     };
-    size_t place = find(start, 0);
+    const size_t own = find(start, 0);
+    size_t place = own;
     if (place == written_.size()) written_.emplace_back();
     written_[place] = {token, start, end, blank, empty, unknown};
     if (!empty || KanaPrefix(src.substr(start, end - start)) != static_cast<size_t>(end - start)) return translated;
@@ -1555,6 +1585,7 @@ std::string Composer::KeepDropped(int i, std::string translated, std::string_vie
         (kanjiBefore && HasRune(U"(（《「", before) && HasRune(U")）》」", after))) {
         return translated;
     }
+    written_[own].kept = pos;
     std::string marked;
     for (size_t k = 0; k < run.size();) {
         const auto r = text::DecodeRune(run.substr(k));
@@ -1851,8 +1882,9 @@ std::pair<std::string, bool> Composer::Spacing(int i, std::string t, std::string
             return Result(std::move(t), true);
         }
         if (nextKind == '1' && WidthOf(nextEntry) > 2) return Result(std::move(t), true);
-        // A pronoun in kanji after a name is a word of its own, also of one syllable (ノガッパ 拙者 노갓파 나).
-        if (nextKind == '1' && Code(next).starts_with("12") && IsKanji(FirstRune(next.surface)) &&
+        // A pronoun with a kanji after a name is a word of its own, also of one syllable (ノガッパ 拙者 노갓파 나, 一本木お前が
+        // 잇폰기 네가).
+        if (nextKind == '1' && Code(next).starts_with("12") && HasKanji(next.surface) &&
             !Contains(nextTags, "Z7")) {
             return Result(std::move(t), true);
         }
@@ -1874,10 +1906,12 @@ std::pair<std::string, bool> Composer::Spacing(int i, std::string t, std::string
         if (Contains(tags, "Bh")) return Result(std::move(t), true);
     }
     if (kind == '1' && nextKind == '1' && Contains(tags, "Tm")) return Result(std::move(t), true);
-    // A name suffix written onto the name (짱, 군) ends it: a noun after it in the same token
+    // A name suffix written onto the name (짱, 군) ends it: a noun after it in the same token or in a Korean word span
     // that is no suffix and starts with no particle stands apart (田中ちゃんお仕事 타나카짱 일,
-    // 魅ぃちゃんごめんね 매짱 미안해; not 圭一さんにしては 케이이치 씨치고는).
-    if (kind == '1' && nextKind == '1' && next.tokenIndex == item.tokenIndex && Contains(tags, "Tu") &&
+    // 魅ぃちゃんごめんね 매짱 미안해, 田中君ニヤニヤ 타나카 군 히죽히죽; not 圭一さんにしては 케이이치 씨치고는).
+    const TokenText& token = tokens[next.tokenIndex];
+    const bool koreanSpan = token.type == tokenizer::kTypeProtected && text::Final(FirstRune(token.spanText)) >= 0;
+    if (kind == '1' && nextKind == '1' && (next.tokenIndex == item.tokenIndex || koreanSpan) && Contains(tags, "Tu") &&
         dict::InClass(HDTRANS_CLASS("honorific.candidate"), item.surface) &&
         !Contains(nextTags, "Tu") && !Contains(nextTags, "Z7") && WidthOf(nextEntry) >= 2 &&
         dict::StartsWithMember(HDTRANS_CLASS("particle.after-name"), next.surface) == 0) {
@@ -2003,10 +2037,7 @@ std::pair<std::string, bool> Composer::Spacing(int i, std::string t, std::string
                 return Result(std::move(t), false);
             }
             if (nextFirst == ")") return Result(std::move(t), false);
-            if (Contains(tags, "Wa") || Contains(tags, "Wb")) {
-                const bool space = Contains(tags, "Wb") && nextKind != '1';
-                return Result(std::move(t), space);
-            }
+            if (Contains(tags, "Wa") || Contains(tags, "Wb")) return Result(std::move(t), nextKind != '1');
             // A number joins a counter after it (3개); a noun written on to it was joined above
             // (JoinsNoun), so before other nouns it stands apart.
             if (IsDigit(First(t))) {

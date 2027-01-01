@@ -35,7 +35,7 @@
 //= verb.te-state-aux	Stems of the auxiliaries of state after a て form (いる, おる, しまう, ある): 決まっている is the verb 決まる, not the adverb 決まって (決まって遅刻する).
 //= verb.lookalike-object	Ends of the text before a regular verb stem spelled as the plain form of する, くる or 来る (the くる of くるむ) that mark its object or means, so the regular verb stays (タオルでくるんだ 수건으로 감쌌다); elsewhere the irregular verb reads it (くるんだ 오는 거야; spec LEX-8082).
 //= verb.lookalike-te	Ends of a て form before such a stem, which no object or means of verb.lookalike-object is (読んでくるんだ 읽어 오는 거야).
-//= verb.lookalike-tail	Starts of the text after such a stem that the irregular verb takes with its explanatory ん (くるんだ, くるんです, くるんじゃ, くるんでしょ): only there does the irregular verb take the stem; before a て form in んで (紙にくるんで 종이에 감싸) the regular verb stays.
+//= verb.lookalike-tail	Starts of the text after such a stem that the irregular verb takes with its explanatory ん (くるんだ, くるんです, くるんじゃ, くるんでしょ): only there does the irregular verb take the stem; before a て form in んで (紙にくるんで 종이에 감싸) the regular verb stays. The ん that starts one is no part of the unread kana before it either (spec LEX-8921).
 //= verb.lookalike-target	The に that ends the text before such a stem after a thing of noun.wrapping (毛布にくるんだ 담요에 감싼): the regular verb stays.
 //= noun.wrapping	Things one wraps something with or in (毛布, 布, 紙, タオル, おくるみ), before the に of verb.lookalike-target.
 //= verb.lookalike-past	The past of such a stem in ん (くるんだ), after which a noun it describes keeps the regular verb (くるんだ布 감싼 천).
@@ -127,6 +127,7 @@ aux.stem-only	たい
 //= contraction.n-ru-noda	Starts of the text after a ん that says the る of a verb's dictionary form or potential in kanji before the の said short of んだ (負けんだよ 負けるんだよ, 褒められんだから 褒められるんだから); not before だろ, where the ん may be the negative of old speech.
 //= contraction.n-ru-no	Starts of the text after a ん that says the る of a verb's dictionary form before の (くっつけんのよ くっつけるのよ, 決めつけんの？), not of an ability, which the ん may deny (そうは見えんのよ), but for contraction.n-ru-no-ability.
 //= contraction.n-ru-no-ability	The members of contraction.n-ru-no before which it is the る of an ability too, a question of young speech (飲めんの？ 飲めるの？, 勝てんのかよ 勝てるのかよ).
+//= contraction.n-run-katakana	What after the ん of a verb written in katakana tells るん from the negative, longest first: the note run for るん (ボケんだから ボケるんだから, バレんですよ, モテんじゃん, キレんすか), ru for the る of a prohibition (ナメんなって ナメるなって), negative for the negative of old and western speech (バレんだろう, バレんじゃろ) (spec GRM-3960).
 //= contraction.n-nai	Starts of the text after a ん that says the ら of a godan verb's negative stem, the られ of a potential or the れ that ends an ichidan stem (分かんない 分からない, 信じらんない 信じられない, してくんない してくれない).
 //= contraction.n-nee	The same with ねえ for ない, which is written as ない (変わんねえ 変わらない, やってらんねえ やってられない).
 //= contraction.n-negative	Starts of the text after a ん that is the negative ない after an ichidan or potential stem (負けんぞ 負けないぞ, 忘れんよう 忘れないよう, 許せんから 許せないから, 食べんか 食べないか, 言わんとわからん 言わないとわからない), and but for ぞ, わ and かて after the negative stem of a godan verb with a kanji (待たんか 待たないか, 分からんし 分からないし, 断らんといかん 断らないといかん).
@@ -287,6 +288,7 @@ aux.stem-only	たい
 //= kana.ending-start-only	Kana that start the ending of an end row but no word, so that such an ending is no piece of a katakana run read as words (っしゅ of トリッシュ).
 //= kana.kin-before-chan	The kin, pet and other words before ちゃん the dictionary lacks in hiragana, which are no nickname (にいちゃん, わんちゃん, いっちゃん 一番).
 //= kana.native-katakana	Native words that writers spell in katakana for emphasis and that no katakana row has, KATAKANA=SPELLING: the protect stage reads them in that spelling (サイコー=最高 최고, ソノ=その 그, ドコ=どこ 어디; spec LEX-4823). Only words that are not given names as well (no カナリ, カナタ, ミナ, コヨイ).
+//= kana.native-katakana-noun	Adjectives in katakana that are also the noun of the quality, written so before が with no pause after it (カワイイが止まらない 귀여움이 멈추지 않는다) (spec LEX-8904).
 //= kana.spelled-ending	Polite endings and the copula that robotic or foreign speech spells in katakana right after the word they end (分かりマシタ 알겠습니다, 悪いデスよ, 校舎内ッスよ): read in hiragana there.
 //= kana.mimetic-adverb-frame	The second and fourth kana of a four-kana katakana run, in hiragana, that make it the shape of a native adverb (シッカリ, ヒンヤリ).
 //= ko-root.mimetic-adjective	Roots of Korean 하다 adjectives that the sound stage writes for a mimetic word (ふんわり 폭신, しっとり 촉촉): its している before a noun is the adjective (ふんわりしている髪 폭신한 머리카락).
@@ -357,6 +359,8 @@ aux.stem-only	たい
 //= ending.copies-plain	The Korean endings of that last copy that the copies may recast: the plain 1다 and the exclamative 6.
 //= ending.nominal	The ending rows, as key=ko, that make the word before them a noun (素早さ 재빠름, 重さ 무게): a word that starts with a sign is written on to it as to a noun (素早さ+2 재빠름+2).
 //= adjective.character	Stems of adjectives and adjectival nouns of a trait or an attitude of a person, after which ところ is a side of that person, 면 (傲慢なところ 오만한 면, 優しいところ 다정한 면).
+//= adjective.busy-state	Stems of adjectives of being busy or worn, after which ところ before an apology, thanks or 悪い is the time, 중에 (忙しいところ悪いが 바쁜 중에 미안하지만), not a place (遠いところすみません; spec LEX-8914).
+//= adjective.side-shown	Stems of adjectives and adjectival nouns after which a ところ or とこ that one shows or is seen in is how one looks, 모습 (見苦しいところを見せる 보기 흉한 모습을 보이다), not a place 곳 (spec LEX-8915).
 //= adjective.degree-stem	Stems of すごい and its spoken forms, which in the plain form before a predicate are the degree adverb 엄청 (すっごいおいしかった 엄청 맛있었다).
 //= adjective.ku-greeting	く forms of adjectives that are a greeting of their own, after which ね？ asks for agreement and is no cut negative くない (よろしくね？ 잘 부탁해?; ヤバくね？ 위험하지 않아?).
 //= adjective.ku-request	く forms of adjectives that make a request of their own with ね？ where no topic or subject comes before them in the sentence (そっと、優しくね？ 부드럽게 해?, みんなで楽しくね？); after one they are the cut negative くない (あいつ、優しくね？ 다정하지 않아?).
@@ -551,7 +555,7 @@ aux.stem-only	たい
 //= noun.received-wo-act	Verbal nouns of what someone does to or for another, whose を される with an agent in に or the speaker as subject is what that other receives: 받다 (先生に質問をされた 선생님에게 질문을 받았다, 注意をされる 주의를 받다).
 //= noun.suffered-wo-act	Nouns of a harm someone does to another, whose を される is suffered: 당하다 (意地悪をされた 심술을 당했다, 無視をされる 무시를 당하다).
 //= noun.gossip-wo-act	Nouns of talk about someone behind their back, whose を される is being talked about: 소문에 오르내리다, or with the talkers in に their act 소문을 내다 (噂をされまくる 소문에 마구 오르내리다).
-//= noun.label-role	Speaker labels that name a group, a voice or a role, not a person (みんな, 声, アナウンス, 店員).
+//= noun.label-role	Speaker labels that name a group, a voice, a role, a creature or a sound, not a person (みんな, 声, アナウンス, 店員, きつね, たいこ).
 //= noun.manner-ni	Nouns that make an adverb of manner with に, after which いう is to say, not to go (一括りにいっても 말해도, 端的にいえば 말하면).
 //= noun.market-price	Ends of the nouns of prices, rates and markets: as the subject of 反発 they rebound, 반등 (株価が反発した 주가가 반등했다).
 //= noun.ni-not-goal	Ends of the nouns before に that tell a point in time or what else, not the place or state one goes back to (三時に戻る 3시에 돌아오다, 一時間後に戻る, それ以外に戻る理由).
@@ -682,7 +686,7 @@ aux.stem-only	たい
 //= spelling.paused-word	Words said with a pause inside whose tail is a word of its own, HEAD=TAIL with HEAD what the kana before the pause end in (どう……して どうして, ありがとう、ございます; spec SND-43).
 //= spelling.slurred	Slurred spellings of a demonstrative and its noun, of a casual なる and of すると after そう or こう, FROM=TO, read as TO where no hiragana other than a particle stands before them (そん時はそん時 その時はその時, あん子 あの子, やんなる 嫌になる, そーすっと そうすると; spec LEX-5076).
 //= spelling.slurred-inner	Spellings slurred inside a casual ending or phrase, FROM=TO, read as TO wherever they stand (行かなくっちゃ 行かなくちゃ, 言わなきゃよかった 言わなければよかった, 予感がすんだ 予感がするんだ; spec LEX-5076).
-//= spelling.slurred-initial	Spoken words with their first kana dropped or a くっ doubled, FROM=TO, read as TO only where a clause starts (んだよ、 なんだよ, んだその なんだその, んじゃーね じゃーね, でっか！ でかっ！).
+//= spelling.slurred-initial	Spoken words with their first kana dropped or a くっ doubled, FROM=TO, read as TO only where a clause starts (んだよ、 なんだよ, んだその なんだその, んじゃーね じゃーね, でっか！ でかっ！, ざけんな ふざけんな).
 //= spelling.variant	Spellings of a grammatical word written as its other spelling before lookup, VARIANT=SPELLING, so that both read alike (痛い程に 痛いほどに, 見たとき 見た時).
 //= spelling.variant-after-word	Kanji variants of spelling.variant also respelled after a kanji or katakana, not only after hiragana (子供程 子供ほど).
 //= spelling.variant-after-predicate	Kanji variants of spelling.variant that are the grammatical word only after an inflected word or the particle の as the analysis reads the text before them, and before a word of spelling.variant-after-predicate-next (慌てた様に 慌てたように, 太陽の様な 太陽のような); after a noun or a name they stay (ひなた様に, あなた様に).
@@ -721,7 +725,7 @@ aux.stem-only	たい
 //= verb.goes-and-does	Words before the くる of a てくる that says one goes, does this and comes back (買ってくる, 見てくる, 電話してくる): the speaker's errand, -고 올게 (spec SPC-17), not something that comes toward one (撃ってくる, 聞こえてくる). Besides verb.errand.
 //= verb.promised-act	Dictionary forms of an act that, with no subject, the speaker does for the listener or tells of doing (手伝う, 教える, 連絡する): its dictionary form before よ is a promise, -ㄹ게 (spec SPC-17). Not an act that also happens by itself (出る, 落ちる).
 //= verb.own-act	Dictionary forms of the acts of verb.promised-act that one also does for oneself or from habit (食べる, 見る, 使う, 歌う): with よ they are no promise where the line tells that one does them (constructions.tsv own-act-told: 飲んでるの？飲むよ 마셔; spec SPC-17).
-//= verb.casual-state	Starts of Japanese verbs that state (違う, 似る; 高すぎる after an adjective), whatever their Korean.
+//= verb.casual-state	Starts of Japanese verbs that state (違う, 似る; 高すぎる after an adjective), whatever their Korean, in kanji and in kana (見える, みえる): ね and わ after them promise nothing (spec SPC-5, SPC-17), ぞ presses no will (GRM-3681) and ないか invites to nothing.
 //= verb.chant-volitional	Sino-Japanese verb nouns of a spell or an oath whose せん is the literary volitional, not the old negative of する (浄化せん！, 顕現せん, 召喚せん); the negative reading skips them.
 //= verb.observed-state	Stems of Japanese verbs of a state one perceives, feels or is in (分かる, 見える, 目立つ, 泣ける), whose な at the end of a sentence observes that state instead of forbidding it (分かるな 아는구나).
 //= verb.unwilled	Dictionary forms of verbs of being, knowing, perceiving, ability or a happening that no one does on purpose (ある, 分かる, 見える, できる, 気づく, 降る, 壊れる): a negative question after one asks about a fact; it neither invites (MNG-7) nor orders (MNG-8): 雨が降らないか！ 비가 오지 않는가!
@@ -729,6 +733,7 @@ aux.stem-only	たい
 //= verb.open-shut	Dictionary forms of verbs of opening and shutting a door, a window or a lid, before which a rattling mimetic is the sound of the sliding, 드르륵 (戸をガラガラ開ける 문을 드르륵 연다; LEX-6086).
 //= noun.sliding-door	Ends of nouns of a door, a window or a shutter that slides, after which a rattling mimetic before 引く is the sound of the sliding, 드르륵 (引き戸をガラガラと引いた 미닫이를 드르륵 당겼다; LEX-6086).
 //= noun.thin-thing	Ends of nouns of paper, cloth and other flat things that can be thin, before which ぺらぺらの and ぺらぺらな say thin, 얇은 (ぺらぺらの紙 얇은 종이), where elsewhere they say fluent, 유창한 (LEX-6080).
+//= noun.orchard	Places where a fruit tree stands: one with の right before カキ makes it the persimmon (庭のカキ 뜰의 감; LEX-8904), not a place one eats at (庭でカキを焼く).
 //= noun.rough-surface	Ends of nouns of a road, a floor or another surface, before which ぼこぼこの and ぼこぼこな say bumpy, 울퉁불퉁한 (ぼこぼこの道 울퉁불퉁한 길), where elsewhere they say beaten up, 만신창이가 된 (LEX-6080).
 //= noun.boiling-liquid	Ends of nouns of water, soup or a pot that boils, before which ぼこぼこの says boiling, 부글부글 끓는 (ボコボコのお湯 부글부글 끓는 물; LEX-6080).
 //= verb.janai-state	Stems of ある and いる, before which a sentence-final んじゃない asks or tells what is so and forbids nothing (興味あるんじゃない, そこにいるんじゃない); いる after the て of a て form is ている (spec MNG-6).
@@ -770,7 +775,7 @@ aux.stem-only	たい
 //= verb.naming	Verbs that take what they write or call something with と (呼ぶ, 名乗る).
 //= verb.ni-partner	Verbs whose own argument is a person in に, the one met, beaten, followed or leaned on (勝つ, 会う, 頼る, 逆らう): their potential does not make that person the one who can (私に勝てる 나를 이길 수 있다, not 내가).
 //= verb.notyet	Stems of the verbs of noticing or remembering whose negative takes 못하다 (気づかない 눈치채지 못하다).
-//= verb.perceived	Stems of the verbs of what is seen or heard whose てはいない and てはいません are 하지는 않는다, 않습니다 now (見えてはいません 보이지는 않습니다, 聞こえてはいない 들리지는 않는다), not 하고는 있지 않습니다.
+//= verb.perceived	Stems of the verbs of what is seen, heard or smelled whose てはいない and てはいません are 하지는 않는다, 않습니다 now (見えてはいません 보이지는 않습니다, 聞こえてはいない 들리지는 않는다), not 하고는 있지 않습니다; ぞ after them presses no will (GRM-3681: 臭うぞ 냄새나).
 //= verb.notyet-tewa	Stems of the verbs of understanding or remembering that take 못하다 in their てはいない and てはいません, which are now states (分かってはいない 알지는 못한다, 覚えてはいない 기억하지는 못한다; 分からない stays 모르다).
 //= verb.unattained	Stems of the passives of something one wishes for and does not get (愛され, 報われ, 褒められ), whose negative takes 못하다 (愛されなかった 사랑받지 못했다), not a concession or a condition (愛されなくても 사랑받지 않아도); not a permission refused (許されない 허락되지 않는다).
 //= verb.passive-after-object	Ichidan stems of acts done to someone, whose narrative られた after an object is the passive (決断を命じられた, 罵声を浴びせられた); a conditional of one is passive after its object without a recipient に.
@@ -937,6 +942,7 @@ adverb.degree-feeling	すごく
 adverb.degree-feeling	凄く
 adverb.degree-feeling	すっごく
 adverb.degree-feeling	めちゃくちゃ
+adverb.degree-feeling	めっちゃくちゃ
 
 adverb.at-last	ついに
 adverb.at-last	遂に
@@ -963,6 +969,7 @@ adverb.great-degree	すっごく
 adverb.great-degree	めっちゃ
 adverb.great-degree	めちゃ
 adverb.great-degree	めちゃくちゃ
+adverb.great-degree	めっちゃくちゃ
 adverb.great-degree	むっちゃ
 adverb.great-degree	かなり
 adverb.great-degree	相当
@@ -988,6 +995,7 @@ adverb.gradual	日に日に
 adverb.gradual	少しずつ
 adverb.gradual	みるみる
 adverb.habitual	いつも
+adverb.habitual	いっつも
 adverb.habitual	毎日
 adverb.habitual	毎晩
 adverb.habitual	毎朝
@@ -1014,6 +1022,7 @@ adverb.habit	毎月
 adverb.habit	毎年
 adverb.habit	毎回
 adverb.habit	いつも
+adverb.habit	いっつも
 adverb.habit	普段
 adverb.habit	ふだん
 adverb.habit	普通
@@ -1025,6 +1034,7 @@ adverb.habit	常に
 
 adverb.observation	よく
 adverb.observation	いつも
+adverb.observation	いっつも
 adverb.observation	随分
 adverb.observation	ずいぶん
 adverb.observation	なかなか
@@ -1358,6 +1368,12 @@ casual.ni-naru-stem	馬鹿
 casual.nna-prohibition-stem	触
 casual.nna-prohibition-stem	さわ
 casual.nna-prohibition-stem	殴
+casual.nna-prohibition-stem	ビビ
+casual.nna-prohibition-stem	びび
+casual.nna-prohibition-stem	サボ
+casual.nna-prohibition-stem	さぼ
+casual.nna-prohibition-stem	パク
+casual.nna-prohibition-stem	チク
 
 copula.after-dake	だ
 copula.after-dake	で
@@ -1412,6 +1428,46 @@ contraction.n-ru-no	のって
 contraction.n-ru-no-ability	の？
 contraction.n-ru-no-ability	の?
 contraction.n-ru-no-ability	のかよ
+
+contraction.n-run-katakana	だろう	negative
+contraction.n-run-katakana	じゃろ	negative
+contraction.n-run-katakana	でしょう	negative
+contraction.n-run-katakana	でした	negative
+contraction.n-run-katakana	だ	run
+contraction.n-run-katakana	です	run
+contraction.n-run-katakana	でしょ	run
+contraction.n-run-katakana	じゃ	run
+contraction.n-run-katakana	なって	ru
+contraction.n-run-katakana	なっつ	ru
+contraction.n-run-katakana	なと	ru
+contraction.n-run-katakana	っす	run
+contraction.n-run-katakana	ッス	run
+contraction.n-run-katakana	すか	run
+contraction.n-run-katakana	すよ	run
+contraction.n-run-katakana	すね	run
+contraction.n-run-katakana	すけ	run
+contraction.n-run-katakana	すが	run
+contraction.n-run-katakana	すし	run
+contraction.n-run-katakana	すわ	run
+contraction.n-run-katakana	す。	run
+contraction.n-run-katakana	す、	run
+contraction.n-run-katakana	す！	run
+contraction.n-run-katakana	す？	run
+contraction.n-run-katakana	す…	run
+contraction.n-run-katakana	す」	run
+contraction.n-run-katakana	スか	run
+contraction.n-run-katakana	スよ	run
+contraction.n-run-katakana	スね	run
+contraction.n-run-katakana	スけ	run
+contraction.n-run-katakana	スが	run
+contraction.n-run-katakana	スし	run
+contraction.n-run-katakana	スわ	run
+contraction.n-run-katakana	ス。	run
+contraction.n-run-katakana	ス、	run
+contraction.n-run-katakana	ス！	run
+contraction.n-run-katakana	ス？	run
+contraction.n-run-katakana	ス…	run
+contraction.n-run-katakana	ス」	run
 
 contraction.n-nai	ない
 contraction.n-nai	なかっ
@@ -2375,6 +2431,17 @@ follower.kata-adjective-final	よ
 follower.kata-adjective-final	な
 follower.kata-adjective-final	ね
 follower.kata-adjective-final	わ
+follower.kata-adjective-final	です
+follower.kata-adjective-final	でしょ
+follower.kata-adjective-final	だろ
+follower.kata-adjective-final	やつ
+follower.kata-adjective-final	ヤツ
+follower.kata-adjective-final	と思
+follower.kata-adjective-final	と言
+follower.kata-adjective-final	もの
+follower.kata-adjective-final	モノ
+follower.kata-adjective-final	こと
+follower.kata-adjective-final	コト
 
 follower.kata-adjective-stem	い
 follower.kata-adjective-stem	かっ
@@ -4187,6 +4254,42 @@ kana.native-katakana	ドウシテ=どうして
 kana.native-katakana	ドーシテ=どうして
 kana.native-katakana	ソコ=そこ
 kana.native-katakana	ニオイ=匂い
+kana.native-katakana	ゾウ=象
+kana.native-katakana	ラク=楽
+kana.native-katakana	チョット=ちょっと
+kana.native-katakana	キケン=危険
+kana.native-katakana	ジブン=自分
+kana.native-katakana	ザコ=雑魚
+kana.native-katakana	ナゼ=何故
+kana.native-katakana	センセイ=先生
+kana.native-katakana	ムカツク=ムカつく
+kana.native-katakana	イチバン=一番
+kana.native-katakana	トビラ=扉
+kana.native-katakana	サッパリ=さっぱり
+kana.native-katakana	コッチ=こっち
+kana.native-katakana	ソッチ=そっち
+kana.native-katakana	トクベツ=特別
+kana.native-katakana	カンケー=関係
+kana.native-katakana	マンマン=満々
+kana.native-katakana	フツー=普通
+kana.native-katakana	オメエ=お前
+kana.native-katakana	オメー=お前
+kana.native-katakana	キモチ=気持ち
+kana.native-katakana	ヤバイ=ヤバい
+kana.native-katakana	イイ=いい
+kana.native-katakana	カッコイイ=格好いい
+kana.native-katakana	デカイ=デカい
+kana.native-katakana	デッカイ=でっかい
+kana.native-katakana	カワイイ=可愛い
+kana.native-katakana	キツイ=きつい
+kana.native-katakana	エロイ=エロい
+kana.native-katakana	ケド=けど
+kana.native-katakana	ザンネン=残念
+kana.native-katakana	コロシ=殺し
+kana.native-katakana	スベ=すべ
+kana.native-katakana	ナメ=なめ
+kana.native-katakana	ナンボ=なんぼ
+kana.native-katakana-noun	カワイイ=可愛さ
 kana.spelled-ending	です
 kana.spelled-ending	でした
 kana.spelled-ending	でしょう
@@ -5178,6 +5281,7 @@ word.turn-manner	ああ
 word.turn-manner	どう
 word.turn-manner	いざと
 adverb.habit-clause	いつも
+adverb.habit-clause	いっつも
 adverb.habit-clause	毎日
 adverb.habit-clause	毎晩
 adverb.habit-clause	毎朝
@@ -6618,6 +6722,22 @@ noun.label-role	部員
 noun.label-role	生徒
 noun.label-role	教師
 noun.label-role	医者
+noun.label-role	はかせ
+noun.label-role	てんし
+noun.label-role	にんげん
+noun.label-role	あくま
+noun.label-role	きつね
+noun.label-role	ねずみ
+noun.label-role	からす
+noun.label-role	あひる
+noun.label-role	うぐいす
+noun.label-role	くじら
+noun.label-role	らくだ
+noun.label-role	そうりょ
+noun.label-role	せがれ
+noun.label-role	あにき
+noun.label-role	げんしじん
+noun.label-role	たいこ
 
 noun.manner-ni	一括り
 noun.manner-ni	ひとくくり
@@ -7741,6 +7861,7 @@ question.wonder-not	どこも
 question.wonder-not	どこでも
 question.wonder-not	いつか
 question.wonder-not	いつも
+question.wonder-not	いっつも
 question.wonder-not	いつでも
 question.wonder-not	いつの間
 question.wonder-not	なぜか
@@ -8394,6 +8515,14 @@ spelling.slurred	こーすっと=こうすると
 spelling.slurred	こんだけど=こんだけど
 spelling.slurred	こんだけ=これだけ
 spelling.slurred	そんだけ=それだけ
+spelling.slurred	そんぐらい=そのぐらい
+spelling.slurred	そんくらい=そのくらい
+spelling.slurred	こんぐらい=このぐらい
+spelling.slurred	こんくらい=このくらい
+spelling.slurred	どんぐらい=どのぐらい
+spelling.slurred	どんくらい=どのくらい
+spelling.slurred	あんぐらい=あのぐらい
+spelling.slurred	あんくらい=あのくらい
 spelling.slurred	いけんの？=いけるの？
 spelling.slurred	なれんの？=なれるの？
 spelling.slurred	できんの？=できるの？
@@ -8514,6 +8643,10 @@ spelling.slurred-initial	んじゃー=じゃー
 spelling.slurred-initial	んじゃあ=じゃあ
 spelling.slurred-initial	でっか！=でかっ！
 spelling.slurred-initial	でっか!=でかっ!
+spelling.slurred-initial	ざけん=ふざけん
+spelling.slurred-initial	ざけや=ふざけや
+spelling.slurred-initial	ざけて=ふざけて
+spelling.slurred-initial	ざけた=ふざけた
 spelling.variant	程=ほど
 spelling.variant	位=くらい
 spelling.variant	等=など
@@ -8864,6 +8997,14 @@ verb.casual-state	流行
 verb.casual-state	はや
 verb.casual-state	似合
 verb.casual-state	限
+verb.casual-state	おも
+verb.casual-state	かんじ
+verb.casual-state	みえ
+verb.casual-state	きこえ
+verb.casual-state	つかれ
+verb.casual-state	たすか
+verb.casual-state	ちが
+verb.casual-state	聴こえ
 verb.chant-volitional	召喚
 verb.chant-volitional	召還
 verb.chant-volitional	顕現
@@ -8927,6 +9068,9 @@ verb.observed-state	気にな
 verb.observed-state	始ま
 verb.observed-state	ツイて
 verb.observed-state	ついて
+verb.observed-state	臭
+verb.observed-state	匂
+verb.observed-state	にお
 verb.adnominal-state	優れる
 verb.adnominal-state	すぐれる
 verb.adnominal-state	秀でる
@@ -9110,6 +9254,15 @@ noun.thin-thing	ジャケット
 noun.thin-thing	スカート
 noun.thin-thing	ドレス
 noun.thin-thing	衣装
+noun.orchard	庭
+noun.orchard	裏庭
+noun.orchard	お庭
+noun.orchard	庭先
+noun.orchard	軒先
+noun.orchard	畑
+noun.orchard	園内
+noun.orchard	農園
+noun.orchard	果樹園
 noun.rough-surface	道
 noun.rough-surface	道路
 noun.rough-surface	路面
@@ -9303,6 +9456,9 @@ verb.happening	声をの
 verb.happening	こえをの
 verb.happening	声を呑
 verb.happening	声を吞
+verb.happening	臭
+verb.happening	匂
+verb.happening	にお
 
 verb.stay	待
 verb.stay	見
@@ -9659,6 +9815,9 @@ verb.perceived	見え
 verb.perceived	聞こえ
 verb.perceived	みえ
 verb.perceived	きこえ
+verb.perceived	臭
+verb.perceived	匂
+verb.perceived	にお
 verb.notyet	気づ
 verb.notyet	気付
 verb.notyet	気がつ
@@ -10149,6 +10308,7 @@ adverb.frequency	毎回
 adverb.frequency	毎度
 adverb.frequency	ずっと
 adverb.frequency	いつも
+adverb.frequency	いっつも
 adverb.frequency	よく
 adverb.frequency	時々
 adverb.frequency	たまに
@@ -10385,6 +10545,9 @@ verb.vehicle-travel	退勤
 verb.vehicle-travel	参
 verb.vehicle-travel	出
 verb.vehicle-travel	やって
+verb.vehicle-travel	現れ
+verb.vehicle-travel	現わ
+verb.vehicle-travel	登場
 verb.vehicle-travel	乗
 verb.vehicle-travel	来
 verb.vehicle-travel	帰
@@ -12634,6 +12797,7 @@ adverb.fact-question	まったく
 adverb.fact-question	あまり
 adverb.fact-question	あんまり
 adverb.fact-question	いつも
+adverb.fact-question	いっつも
 adverb.fact-question	普段
 adverb.fact-question	最近
 adverb.fact-question	ずっと
@@ -12661,6 +12825,10 @@ word.kana-before-word	ねんど
 word.kana-before-word	ぱんつ
 word.kana-before-word	あやとり
 word.kana-before-word	がん
+word.kana-before-word	しじみ
+word.kana-before-word	かんきつ
+word.kana-before-word	ざんげ
+word.kana-before-word	さといも
 word.adnominal-before-noun	この
 word.adnominal-before-noun	その
 word.adnominal-before-noun	あの
@@ -12691,6 +12859,7 @@ noun.sensed	目眩
 noun.sensed	頭痛
 noun.sensed	胸騒ぎ
 noun.sensed	音色
+noun.sensed	気ぃ
 noun.felt-ga	気が
 noun.felt-ga	小腹が
 noun.felt-ga	お腹が
@@ -13632,6 +13801,47 @@ adjective.character	怠惰
 adjective.character	勤勉
 adjective.character	献身的
 adjective.character	幼
+adjective.busy-state	忙し
+adjective.busy-state	お忙し
+adjective.busy-state	いそがし
+adjective.busy-state	おいそがし
+adjective.busy-state	眠
+adjective.busy-state	辛
+adjective.busy-state	つら
+adjective.busy-state	苦し
+adjective.busy-state	しんど
+adjective.side-shown	い
+adjective.side-shown	にもい
+adjective.side-shown	でもい
+adjective.side-shown	良
+adjective.side-shown	かっこい
+adjective.side-shown	カッコい
+adjective.side-shown	格好い
+adjective.side-shown	かっこ良
+adjective.side-shown	カッコ良
+adjective.side-shown	格好良
+adjective.side-shown	かっこ悪
+adjective.side-shown	カッコ悪
+adjective.side-shown	格好悪
+adjective.side-shown	みっともな
+adjective.side-shown	見っともな
+adjective.side-shown	見苦し
+adjective.side-shown	お見苦し
+adjective.side-shown	情けな
+adjective.side-shown	なさけな
+adjective.side-shown	恥ずかし
+adjective.side-shown	お恥ずかし
+adjective.side-shown	だらしな
+adjective.side-shown	不甲斐な
+adjective.side-shown	ふがいな
+adjective.side-shown	無様
+adjective.side-shown	ぶざま
+adjective.side-shown	ダサ
+adjective.side-shown	ださ
+adjective.side-shown	弱
+adjective.side-shown	変
+adjective.side-shown	ヘン
+adjective.side-shown	へん
 adjective.degree-stem	すご
 adjective.degree-stem	すっご
 adjective.degree-stem	すんご
@@ -14182,6 +14392,7 @@ adjective.turn-out	深刻
 adjective.turn-out	物騒
 adjective.turn-out	滅茶苦茶
 adjective.turn-out	めちゃくちゃ
+adjective.turn-out	めっちゃくちゃ
 adjective.turn-out	メチャクチャ
 adjective.turn-out	無茶苦茶
 adjective.turn-out	むちゃくちゃ
@@ -14327,6 +14538,31 @@ noun.shikake-snare	夜這い
 noun.shikake-snare	悪戯
 noun.shikake-snare	いたずら
 noun.shikake-snare	罠
+//= adverb.imminent	Adverbs of something about to come (まもなく, もうすぐ, これから): the ところで of their sentence is the moment, 중에, not the place (spec LEX-8917).
+adverb.imminent	まもなく
+adverb.imminent	間もなく
+adverb.imminent	もうすぐ
+adverb.imminent	そろそろ
+adverb.imminent	いよいよ
+adverb.imminent	これから
+adverb.imminent	今から
+//= noun.own-words	Nouns of what a person says, thinks or holds: after 俺の they are what a quotation in って before it describes (勝てるって俺の気持ち; spec GRM-80).
+noun.own-words	言葉
+noun.own-words	ことば
+noun.own-words	台詞
+noun.own-words	セリフ
+noun.own-words	気持ち
+noun.own-words	思い
+noun.own-words	想い
+noun.own-words	考え
+noun.own-words	意見
+noun.own-words	主張
+noun.own-words	感想
+noun.own-words	印象
+noun.own-words	願い
+noun.own-words	夢
+noun.own-words	気付き
+noun.own-words	気づき
 //= pronoun.demonstrative	Demonstrative pronouns of a thing or place (これ, それ, あそこ): before a comma one is what a lone なんだろう asks about (これ、なんだろう 이것, 무엇일까; spec GRM-204).
 pronoun.demonstrative	これ
 pronoun.demonstrative	それ
@@ -14852,6 +15088,7 @@ noun.test-score	平均点
 word.degree-adverb	めっちゃ
 word.degree-adverb	めちゃ
 word.degree-adverb	めちゃくちゃ
+word.degree-adverb	めっちゃくちゃ
 word.degree-adverb	めちゃめちゃ
 word.degree-adverb	むっちゃ
 word.degree-adverb	すごく
@@ -16675,6 +16912,9 @@ name.kana-given-tail-reading	美=み
 name.kana-given-tail-reading	江=え
 name.kana-given-tail-reading	代=よ
 name.kana-given-tail-reading	枝=え
+//= name.kana-label-sound	Nouns in hiragana that end a sound caption after the verb it describes (たたくおと): such a run in a label is no name (spec LEX-8480).
+name.kana-label-sound	おと
+name.kana-label-sound	こえ
 //= name.place-tail	Kana and kanji after a kanji run that make it the name of a place (桜台が丘, 緑ヶ丘), no person (spec LEX-8403).
 name.place-tail	が丘
 name.place-tail	ヶ丘
@@ -17476,20 +17716,26 @@ noun.trouble	ミス
 noun.trouble	後遺症
 noun.trouble	骨折
 //= noun.excess-quality	Katakana nouns of a quality or a kind of person that one can have too much of: right after them すぎる is 지나치다 (イケメンすぎて 미남이 지나쳐), not the 지나다 of a place or a time (spec GRM-8282).
-//= segment.function-word	Adverbs, conjunctions and demonstratives in kana that no ending of a verb or an adjective and no word before them cuts (曇りもしくは 흐림 혹은, 開けるとこんな; constraint function-word-cut, spec LEX-8471).
+//= segment.function-word	Adverbs, conjunctions, demonstratives and everyday nouns and adjectives in kana that no ending of a verb or an adjective and no word before them cuts (曇りもしくは 흐림 혹은, 開けるとこんな, 大きいのですごい 크기 때문에 대단한; constraint function-word-cut, spec LEX-8471). A member that is an entry of segment.function-word-not too cuts nothing and only keeps the words that begin with it whole (ものすごい, which すごい would cut; 人生|とはなにか|を).
 //= adverb.manner-of-saying	The adverbs of そういった, こういった, whose いった starts no いったい (どういったいみ).
-//= particle.before-function-word	Particles that a word of segment.function-word may follow with their kana read into a noun (降る|とこ|んな: と + こんな).
-//= segment.function-word-not	Starts of a longer reading at a member of segment.function-word (しかしない, もしもし), which it leaves alone.
+//= particle.before-function-word	Particles that a word of segment.function-word may follow with their kana read into a noun (降る|とこ|んな: と + こんな; ほら|ねこ|うして: ね + こうして).
+//= segment.function-word-not	Starts of a longer reading at a member of segment.function-word, which it leaves alone: longer words (しかしない, もしもし), the western とる of ている after a verb in も (思っている as おもっ|とります is no もっと), and members that are only to stay whole (ものすご, とはなにか).
 //= follower.quoting-verb	Starts of the verbs of saying, thinking and feeling after a って that quotes a clause ending in a final particle (いいなって思う, 今はっていう).
 //= follower.quoting-noun	Nouns after such a って that the quotation describes, before which it is という (こいよって感じだ, かなって気持ち).
 //= follower.noda-noun	Nouns after んだなって that the quotation describes, besides follower.quoting-noun (行くんだなってことは 가는구나라는 것은, んだなって時); any other word there takes と.
 //= adjective.act-judged	Starts of the words that judge an act named by a clause in って, which is their topic, (다)는 건 (生きるって素晴らしい 산다는 건 훌륭하다; not うるさい or しつこい, said of one who keeps saying it).
+//= adverb.ability-given	Adverbs with which a potential says that one can, not that one cannot (もう一度会えんな, やっと眠れんな): the ん of the potential before な is る unless は or も follows the adverb (もう一度は会えんな; spec LEX-5073).
+//= adverb.marvel	Adverbs by which one marvels at what another can do or dares to (よくそんなこと言えんな, よう 横で踊れんな): the ん of a potential before な after one is る (말할 수 있군; spec LEX-5073).
+//= casual.nna-potential	Potentials with んな whose ん is the negative although the dictionary has the spelling with る or not the verb (言えんな 말할 수 없네), but where the sentence gives the ability (adverb.marvel, adverb.ability-given; spec LEX-5073).
+//= contraction.n-janai-scold	The ends of a scolding after a ん that stands for るん after a verb stem in the え row (ふざけんじゃないよ, 心配させんじゃないわよ; spec LEX-5070), as the rough じゃねえ is.
 //= segment.bound-follower	Words that go on from the predicate before a space, which does not end its phrase there (行きます から, 話します よう).
 //= segment.no-predicate	Words that end like a predicate and are none, before a space.
 //= segment.polite-final	Polite endings that describe no noun: a space after one ends the phrase (分かります イヤホンで, 選びました 20番の).
 //= segment.copula-final	Ends of the copula だ and the explanatory んだ in kana, which describe no noun (助かったんだ もっと, 好きだ もう); not the past of a verb (並んだ, 泳いだ).
+//= segment.guess-final	The casual guess in the Kansai やろ and the western じゃろう, which ends its phrase before any word after a space (分かるやろ お前 알겠지 너, 決まっとるじゃろう お前).
+//= segment.condition-judged	Words after a space that judge the condition なきゃ or なくちゃ before them, which is then no duty (コケなきゃ 大丈夫 넘어지지 않으면 괜찮아).
 //= segment.reply-phrase	Replies and cries of relief that end their phrase when they stand alone before a space (わかった ご苦労).
-//= segment.clause-opener	Words that open a clause after a predicate and a space (行きたい でも, 終わった だから).
+//= segment.clause-opener	Words that open a clause after a predicate and a space (行きたい でも, 終わった だから), and who does alone or by twos what follows (暗い １人で食べてる).
 //= segment.reply-opener	Replies and calls that stand alone after a predicate and a space (やりたい はい).
 //= segment.introduces	Copulas after a noun that introduces who speaks, whom a polite form before a space may describe (横浜から参りました 佐藤です).
 //= segment.naming	Words of naming after a noun, which a polite form before a space describes (司会を務めます 佐藤と申します).
@@ -18609,6 +18855,73 @@ segment.function-word	いったい
 segment.function-word	ちなみに
 segment.function-word	めっちゃ
 segment.function-word	たとえば
+segment.function-word	もっと
+segment.function-word	なんて
+segment.function-word	なんとか
+segment.function-word	なにかを
+segment.function-word	なにかは
+segment.function-word	なにかがあ
+segment.function-word	なにかがな
+segment.function-word	なにかがお
+segment.function-word	なにかがち
+segment.function-word	なにかだっ
+segment.function-word	なにかだろ
+segment.function-word	なにかです
+segment.function-word	とはなにか
+segment.function-word	ぜいたくに
+segment.function-word	ぜいたくだ
+segment.function-word	ぜいたくで
+segment.function-word	ぜいたくを
+segment.function-word	ぜいたくが
+segment.function-word	ぜいたくの
+segment.function-word	ぜいたく三昧
+segment.function-word	すごい
+segment.function-word	すごかっ
+segment.function-word	すごすご
+segment.function-word	ものすご
+segment.function-word	物すご
+segment.function-word	もったいない
+segment.function-word	もったいなく
+segment.function-word	もったいなかっ
+segment.function-word	もったいなさ
+segment.function-word	もったいねえ
+segment.function-word	もったいねぇ
+segment.function-word	もったいねー
+segment.function-word	とんでもない
+segment.function-word	とんでもなく
+segment.function-word	とんでもなかっ
+segment.function-word	とんでもなさ
+segment.function-word	とんでもねえ
+segment.function-word	とんでもねぇ
+segment.function-word	とんでもねー
+segment.function-word	かっこい
+segment.function-word	かっこよ
+segment.function-word	かっこつ
+segment.function-word	かっこ悪
+segment.function-word	かっこわ
+segment.function-word	かっこし
+segment.function-word	みんな
+segment.function-word	でっかい
+segment.function-word	かばんの中
+segment.function-word	かばんの持ち
+segment.function-word	みかんを
+segment.function-word	みかんって
+segment.function-word	みかん、
+segment.function-word	こうして
+segment.function-word	こうしよ
+segment.function-word	こういう
+segment.function-word	こういっ
+segment.function-word	おいしい
+segment.function-word	おいしく
+segment.function-word	おいしかっ
+segment.function-word	おいしけれ
+segment.function-word	おいしさ
+segment.function-word	わたくし
+segment.function-word	ばっちり
+segment.function-word	かんきつ類
+segment.function-word	はちまき
+segment.function-word	はちみつ
+segment.function-word	みょうが
 adverb.manner-of-saying	そう
 adverb.manner-of-saying	こう
 adverb.manner-of-saying	どう
@@ -18625,6 +18938,7 @@ particle.before-function-word	や
 particle.before-function-word	の
 particle.before-function-word	て
 particle.before-function-word	へ
+particle.before-function-word	ね
 segment.function-word-not	いったいい
 segment.function-word-not	いったいっ
 segment.function-word-not	いったいや
@@ -18654,6 +18968,25 @@ segment.function-word-not	これま
 segment.function-word-not	これた
 segment.function-word-not	こんなら
 segment.function-word-not	できるだけの
+segment.function-word-not	すごいっし
+segment.function-word-not	すごいよかっ
+segment.function-word-not	ものすご
+segment.function-word-not	すごすご
+segment.function-word-not	物すご
+segment.function-word-not	とはなにか
+segment.function-word-not	なんてそ
+segment.function-word-not	もっとる
+segment.function-word-not	もっとっ
+segment.function-word-not	もっとん
+segment.function-word-not	もっとりま
+segment.function-word-not	もっとりゃ
+segment.function-word-not	もっとらな
+segment.function-word-not	もっとらん
+segment.function-word-not	もっとらへ
+segment.function-word-not	もっとられ
+segment.function-word-not	もっとれば
+segment.function-word-not	もっとれよ
+segment.function-word-not	もっとろう
 follower.quoting-verb	思
 follower.quoting-verb	感じる
 follower.quoting-verb	感じた
@@ -18807,6 +19140,41 @@ adjective.act-judged	変だ
 adjective.act-judged	変で
 adjective.act-judged	変よ
 adjective.act-judged	変じゃ
+adverb.ability-given	もう一度
+adverb.ability-given	もう一回
+adverb.ability-given	もう１度
+adverb.ability-given	もう１回
+adverb.ability-given	もう1度
+adverb.ability-given	もう1回
+adverb.ability-given	もういちど
+adverb.ability-given	もういっかい
+adverb.ability-given	やっと
+adverb.ability-given	ようやく
+adverb.ability-given	今度こそ
+adverb.ability-given	いつでも
+adverb.ability-given	どこでも
+adverb.ability-given	これで
+adverb.ability-given	これなら
+adverb.marvel	よく
+adverb.marvel	よくも
+adverb.marvel	良く
+adverb.marvel	良くも
+adverb.marvel	よう
+adverb.marvel	ようも
+adverb.marvel	よお
+adverb.marvel	よぉ
+adverb.marvel	よー
+casual.nna-potential	言えんな
+casual.nna-potential	食えんな
+casual.nna-potential	行けんな
+casual.nna-potential	笑えんな
+casual.nna-potential	来れんな
+casual.nna-potential	見れんな
+casual.nna-potential	寝れんな
+casual.nna-potential	食べれんな
+contraction.n-janai-scold	じゃないよ
+contraction.n-janai-scold	じゃないわよ
+contraction.n-janai-scold	じゃないぞ
 segment.bound-follower	から
 segment.bound-follower	った
 segment.bound-follower	よね
@@ -18859,6 +19227,15 @@ segment.no-predicate	それだ
 segment.no-predicate	これだ
 segment.no-predicate	という
 segment.no-predicate	っていう
+segment.no-predicate	このやろ
+segment.no-predicate	そのやろ
+segment.no-predicate	あのやろ
+segment.no-predicate	ばかやろ
+segment.no-predicate	バカやろ
+segment.no-predicate	馬鹿やろ
+segment.no-predicate	くそやろ
+segment.no-predicate	クソやろ
+segment.no-predicate	てやろ
 segment.polite-final	ます
 segment.polite-final	ました
 segment.polite-final	ません
@@ -18886,6 +19263,26 @@ segment.copula-final	ここだ
 segment.copula-final	どこだ
 segment.copula-final	だれだ
 segment.copula-final	ほんとだ
+segment.guess-final	やろ
+segment.guess-final	じゃろう
+segment.guess-final	じゃろ
+segment.condition-judged	大丈夫
+segment.condition-judged	無理
+segment.condition-judged	駄目
+segment.condition-judged	意味
+segment.condition-judged	命
+segment.condition-judged	終わり
+segment.condition-judged	終わる
+segment.condition-judged	分から
+segment.condition-judged	分かん
+segment.condition-judged	始まら
+segment.condition-judged	始まん
+segment.condition-judged	間に合
+segment.condition-judged	損
+segment.condition-judged	困る
+segment.condition-judged	死ぬ
+segment.condition-judged	死ん
+segment.condition-judged	負け
 segment.reply-phrase	わかった
 segment.reply-phrase	分かった
 segment.reply-phrase	判った
@@ -18908,6 +19305,14 @@ segment.clause-opener	だが
 segment.clause-opener	ところで
 segment.clause-opener	とりあえず
 segment.clause-opener	もしかして
+segment.clause-opener	1人で
+segment.clause-opener	１人で
+segment.clause-opener	一人で
+segment.clause-opener	ひとりで
+segment.clause-opener	2人で
+segment.clause-opener	２人で
+segment.clause-opener	二人で
+segment.clause-opener	ふたりで
 segment.reply-opener	はい
 segment.reply-opener	うん
 segment.reply-opener	ええ
@@ -19128,6 +19533,257 @@ verb.na-order	警告
 verb.na-order	忠告
 verb.na-order	釘を刺
 verb.na-order	釘をさ
+//= verb.na-directing	Starts of the words whose quoted content is a direction to another person: to order, ask, advise, urge, warn, forbid, stop, scold or admonish someone, with their passive (命じる, 頼まれる, 注意される, 止められる, 叱られる). Before one a quoted な after an adjective + すぎる forbids (優しすぎるなと叱られた 너무 다정하지 말라고 꾸중들었다); before any other word it is a remark (高すぎるなと言った, 多すぎるなと驚いた). Not 言う, 怒る, nor words of blame and complaint, whose content is what is so, nor 止める but in its passive, since 止めた is as often to stop doing something (spec GRM-8331).
+verb.na-directing	命じ
+verb.na-directing	命ず
+verb.na-directing	命ぜ
+verb.na-directing	命令
+verb.na-directing	厳命
+verb.na-directing	下命
+verb.na-directing	指示
+verb.na-directing	指図
+verb.na-directing	指令
+verb.na-directing	号令
+verb.na-directing	言いつけ
+verb.na-directing	言い付け
+verb.na-directing	言いつか
+verb.na-directing	言い付か
+verb.na-directing	言附
+verb.na-directing	言い渡
+verb.na-directing	申しつけ
+verb.na-directing	申し付け
+verb.na-directing	申し渡
+verb.na-directing	申渡
+verb.na-directing	仰せつけ
+verb.na-directing	仰せ付け
+verb.na-directing	仰せつか
+verb.na-directing	仰せ付か
+verb.na-directing	仰付か
+verb.na-directing	おおせつけ
+verb.na-directing	おおせつか
+verb.na-directing	強要
+verb.na-directing	強制
+verb.na-directing	無理強い
+verb.na-directing	むりじい
+verb.na-directing	頼ま
+verb.na-directing	頼み
+verb.na-directing	頼む
+verb.na-directing	頼ん
+verb.na-directing	頼め
+verb.na-directing	頼も
+verb.na-directing	たのま
+verb.na-directing	たのみ
+verb.na-directing	たのむ
+verb.na-directing	たのん
+verb.na-directing	お願い
+verb.na-directing	依頼
+verb.na-directing	要請
+verb.na-directing	要求
+verb.na-directing	要望
+verb.na-directing	求め
+verb.na-directing	懇願
+verb.na-directing	懇請
+verb.na-directing	哀願
+verb.na-directing	哀訴
+verb.na-directing	嘆願
+verb.na-directing	歎願
+verb.na-directing	泣きつ
+verb.na-directing	泣き付
+verb.na-directing	泣付
+verb.na-directing	なきつ
+verb.na-directing	拝み倒
+verb.na-directing	直訴
+verb.na-directing	陳情
+verb.na-directing	せがま
+verb.na-directing	せがみ
+verb.na-directing	せがむ
+verb.na-directing	せがん
+verb.na-directing	注文をつけ
+verb.na-directing	注文を付け
+verb.na-directing	忠告
+verb.na-directing	注告
+verb.na-directing	勧告
+verb.na-directing	助言
+verb.na-directing	アドバイス
+verb.na-directing	進言
+verb.na-directing	諫言
+verb.na-directing	諌言
+verb.na-directing	諫止
+verb.na-directing	諌止
+verb.na-directing	諫め
+verb.na-directing	諌め
+verb.na-directing	いさめ
+verb.na-directing	勧め
+verb.na-directing	すすめられ
+verb.na-directing	説得
+verb.na-directing	説伏
+verb.na-directing	勧説
+verb.na-directing	説き伏せ
+verb.na-directing	説き付け
+verb.na-directing	説きつけ
+verb.na-directing	説付け
+verb.na-directing	説き勧め
+verb.na-directing	ときつけ
+verb.na-directing	ときふせ
+verb.na-directing	ときすすめ
+verb.na-directing	促
+verb.na-directing	うなが
+verb.na-directing	催促
+verb.na-directing	督促
+verb.na-directing	急か
+verb.na-directing	せかさ
+verb.na-directing	せかし
+verb.na-directing	せかす
+verb.na-directing	急き立て
+verb.na-directing	急きたて
+verb.na-directing	急立て
+verb.na-directing	せき立て
+verb.na-directing	せきたて
+verb.na-directing	せっつ
+verb.na-directing	責付
+verb.na-directing	責立て
+verb.na-directing	迫
+verb.na-directing	せまら
+verb.na-directing	強く迫
+verb.na-directing	呼びかけ
+verb.na-directing	呼び掛け
+verb.na-directing	よびかけ
+verb.na-directing	働きかけ
+verb.na-directing	働き掛け
+verb.na-directing	尻を叩
+verb.na-directing	尻をたた
+verb.na-directing	発破をかけ
+verb.na-directing	発破を掛け
+verb.na-directing	檄を飛ば
+verb.na-directing	けしかけ
+verb.na-directing	唆
+verb.na-directing	そそのか
+verb.na-directing	警告
+verb.na-directing	注意
+verb.na-directing	釘を刺
+verb.na-directing	釘をさ
+verb.na-directing	釘を差
+verb.na-directing	釘を挿
+verb.na-directing	クギを刺
+verb.na-directing	念を押
+verb.na-directing	念をお
+verb.na-directing	ねんを押
+verb.na-directing	だめを押
+verb.na-directing	駄目を押
+verb.na-directing	底を押
+verb.na-directing	脅
+verb.na-directing	おどさ
+verb.na-directing	おどし
+verb.na-directing	おどす
+verb.na-directing	おどかさ
+verb.na-directing	おどかし
+verb.na-directing	威嚇
+verb.na-directing	威迫
+verb.na-directing	威付け
+verb.na-directing	嚇し
+verb.na-directing	凄ん
+verb.na-directing	凄む
+verb.na-directing	凄みをきかせ
+verb.na-directing	凄みを利かせ
+verb.na-directing	ドスを利かせ
+verb.na-directing	ドスを効かせ
+verb.na-directing	牽制
+verb.na-directing	禁じ
+verb.na-directing	禁ず
+verb.na-directing	禁ぜ
+verb.na-directing	禁止
+verb.na-directing	差し止め
+verb.na-directing	差止め
+verb.na-directing	さしとめ
+verb.na-directing	口止め
+verb.na-directing	止められ
+verb.na-directing	とめられ
+verb.na-directing	制止
+verb.na-directing	制し
+verb.na-directing	制さ
+verb.na-directing	押しとどめ
+verb.na-directing	押し止め
+verb.na-directing	押し留め
+verb.na-directing	押止め
+verb.na-directing	押留め
+verb.na-directing	圧しとどめ
+verb.na-directing	圧しとめ
+verb.na-directing	圧し止め
+verb.na-directing	圧し留め
+verb.na-directing	おしとどめ
+verb.na-directing	引き止め
+verb.na-directing	引き留め
+verb.na-directing	引止め
+verb.na-directing	引留め
+verb.na-directing	ひきとめ
+verb.na-directing	慰留
+verb.na-directing	阻止
+verb.na-directing	叱
+verb.na-directing	に叱
+verb.na-directing	しから
+verb.na-directing	にしから
+verb.na-directing	しかりつけ
+verb.na-directing	しっ責
+verb.na-directing	怒られ
+verb.na-directing	おこられ
+verb.na-directing	譴責
+verb.na-directing	けんせき
+verb.na-directing	咎め
+verb.na-directing	とがめ
+verb.na-directing	一喝
+verb.na-directing	怒鳴りつけ
+verb.na-directing	どなりつけ
+verb.na-directing	大目玉を
+verb.na-directing	小言を
+verb.na-directing	こごとを
+verb.na-directing	お叱り
+verb.na-directing	説教
+verb.na-directing	せっきょう
+verb.na-directing	戒め
+verb.na-directing	誡め
+verb.na-directing	警め
+verb.na-directing	いましめ
+verb.na-directing	諭さ
+verb.na-directing	諭し
+verb.na-directing	諭す
+verb.na-directing	諭せ
+verb.na-directing	説諭
+verb.na-directing	訓戒
+verb.na-directing	訓誡
+verb.na-directing	訓示
+verb.na-directing	たしなめ
+verb.na-directing	窘め
+verb.na-directing	言い聞か
+verb.na-directing	言聞か
+verb.na-directing	いいきか
+verb.na-directing	言い含め
+verb.na-directing	因果を含め
+verb.na-directing	指導
+//= verb.na-directing-not	Phrases that start with a word of verb.na-directing and direct no one: to seek, follow or meet an order or a request, and to mind or draw notice (指示を仰ぐ, 忠告に従う, 注意を払う; spec GRM-8331).
+verb.na-directing-not	命令がでてい
+verb.na-directing-not	指導がされ
+verb.na-directing-not	指導を仰
+verb.na-directing-not	指示を仰
+verb.na-directing-not	助言を仰
+verb.na-directing-not	注意が届
+verb.na-directing-not	注意をむけ
+verb.na-directing-not	注意を払
+verb.na-directing-not	注意を怠
+verb.na-directing-not	注意をそら
+verb.na-directing-not	注意を逸ら
+verb.na-directing-not	注意を引
+verb.na-directing-not	注意をひ
+verb.na-directing-not	要求がいれられ
+verb.na-directing-not	要求がすべていれられ
+verb.na-directing-not	要求が全ていれられ
+verb.na-directing-not	要求に添
+verb.na-directing-not	要求にかな
+verb.na-directing-not	要求に適
+verb.na-directing-not	求めに応じ
+verb.na-directing-not	頼みをきいてくだす
+verb.na-directing-not	お願いを聞
+verb.na-directing-not	忠告に従
+verb.na-directing-not	忠告にしたが
 //= noun.na-order	Nouns of an order or a rule that という joins to a quoted prohibition (寝ているなという命令, 座っているなというルール; spec GRM-8331).
 noun.na-order	命令
 noun.na-order	指示
@@ -19445,6 +20101,10 @@ noun.egg-layer	ハエ
 noun.egg-layer	ゴキブリ
 noun.egg-layer	バッタ
 //= noun.cooking-ingredient	Ingredients that the base dictionary gives no food code (A VFd): with the nouns that have it, what a past verb of preparation describes in a recipe (下ゆでした根菜; construction tara-prepared-food).
+//= noun.sauce-kind	Nouns besides foods (VFd) that say what kind of sauce a だれ touching them is (特製だれ, 万能ダレ; spec LEX-8904).
+//= word.motorcycle-cue	What one does with a motorcycle, beside which a カブ is that, 카브, also where food is named (カブで旅して食べる; spec LEX-8904).
+//= word.poor-showing	What goes badly where a さっぱり is said of it, 형편없다 (商売はさっぱりだ; spec LEX-8904), not a taste nor what one cannot tell.
+//= word.turnip-cue	What grows, is cooked or is eaten beside a カブ in its sentence, which is then the turnip, 순무 (カブの葉, カブとダイコン; spec LEX-8904).
 noun.cooking-ingredient	根菜
 noun.cooking-ingredient	具材
 noun.cooking-ingredient	食材
@@ -19513,6 +20173,71 @@ noun.cooking-ingredient	りんご
 noun.cooking-ingredient	いちご
 noun.cooking-ingredient	イチゴ
 noun.cooking-ingredient	生地
+noun.sauce-kind	特製
+noun.sauce-kind	万能
+noun.sauce-kind	極上
+noun.sauce-kind	絶品
+noun.sauce-kind	自家製
+noun.sauce-kind	秘伝
+noun.sauce-kind	手作り
+noun.sauce-kind	濃厚
+noun.sauce-kind	濃縮
+noun.sauce-kind	専用
+noun.sauce-kind	本格
+noun.sauce-kind	基本
+noun.sauce-kind	定番
+noun.sauce-kind	簡単
+noun.sauce-kind	特選
+noun.sauce-kind	黄金
+noun.sauce-kind	旨辛
+noun.sauce-kind	うま辛
+noun.sauce-kind	激辛
+noun.sauce-kind	甘酢
+noun.sauce-kind	黒酢
+noun.sauce-kind	照り焼き
+noun.sauce-kind	蒲焼き
+noun.sauce-kind	焼き鳥
+noun.sauce-kind	梅
+noun.sauce-kind	ニラ
+noun.sauce-kind	クルミ
+noun.sauce-kind	醤油
+noun.sauce-kind	甘醤油
+noun.sauce-kind	ポン酢
+noun.sauce-kind	塩
+noun.sauce-kind	ねぎ塩
+noun.sauce-kind	ネギ塩
+noun.sauce-kind	ねぎ
+noun.sauce-kind	ネギ
+noun.sauce-kind	生ニラ
+noun.sauce-kind	しょうゆ
+noun.sauce-kind	しょう油
+noun.sauce-kind	ショウユ
+noun.sauce-kind	ショウガ
+noun.sauce-kind	しょうが
+noun.sauce-kind	生姜
+noun.sauce-kind	味噌
+noun.sauce-kind	みそ
+noun.sauce-kind	ミソ
+noun.sauce-kind	ごま
+noun.sauce-kind	ゴマ
+noun.sauce-kind	胡麻
+noun.sauce-kind	寿司
+noun.sauce-kind	すし
+noun.sauce-kind	みたらし
+noun.sauce-kind	にんにく
+noun.sauce-kind	ニンニク
+noun.sauce-kind	甘辛
+noun.sauce-kind	ピリ辛
+noun.sauce-kind	甘
+noun.sauce-kind	中華
+noun.sauce-kind	和風
+noun.sauce-kind	照焼き
+noun.sauce-kind	焼肉
+noun.sauce-kind	焼き肉
+noun.sauce-kind	焼鳥
+noun.sauce-kind	天丼
+noun.sauce-kind	うなぎ
+noun.sauce-kind	ウナギ
 segment.introduces	です
 segment.introduces	でした
 segment.introduces	でございます
@@ -19539,3 +20264,216 @@ segment.su-verb	沈
 segment.group-called	みんな
 segment.group-called	皆
 segment.group-called	諸君
+word.motorcycle-cue	乗る
+word.motorcycle-cue	乗り
+word.motorcycle-cue	乗せる
+word.motorcycle-cue	降りる
+word.motorcycle-cue	走る
+word.motorcycle-cue	走らせる
+word.motorcycle-cue	運転
+word.motorcycle-cue	運転する
+word.motorcycle-cue	旅
+word.motorcycle-cue	旅する
+word.motorcycle-cue	縦断
+word.motorcycle-cue	縦断する
+word.motorcycle-cue	横断
+word.motorcycle-cue	横断する
+word.motorcycle-cue	通勤
+word.motorcycle-cue	通学
+word.motorcycle-cue	配達
+word.motorcycle-cue	新聞配達
+word.motorcycle-cue	出前
+word.motorcycle-cue	郵便
+word.motorcycle-cue	郵便屋
+word.motorcycle-cue	郵便局
+word.motorcycle-cue	ツーリング
+word.motorcycle-cue	免許
+word.motorcycle-cue	原付
+word.motorcycle-cue	バイク
+word.motorcycle-cue	オートバイ
+word.motorcycle-cue	二輪
+word.motorcycle-cue	スクーター
+word.motorcycle-cue	ホンダ
+word.motorcycle-cue	エンジン
+word.motorcycle-cue	ガソリン
+word.motorcycle-cue	給油
+word.motorcycle-cue	燃費
+word.motorcycle-cue	荷台
+word.motorcycle-cue	ヘルメット
+word.motorcycle-cue	ナンバー
+word.motorcycle-cue	台数
+word.motorcycle-cue	キー
+word.motorcycle-cue	鍵
+word.motorcycle-cue	カギ
+word.motorcycle-cue	修理
+word.motorcycle-cue	整備
+word.motorcycle-cue	排気量
+word.motorcycle-cue	中古
+word.motorcycle-cue	ベトナム
+word.poor-showing	商売
+word.poor-showing	成績
+word.poor-showing	売り上げ
+word.poor-showing	売上
+word.poor-showing	客
+word.poor-showing	お客
+word.poor-showing	お客さん
+word.poor-showing	客足
+word.poor-showing	景気
+word.poor-showing	結果
+word.poor-showing	業績
+word.poor-showing	収穫
+word.poor-showing	釣果
+word.poor-showing	人気
+word.poor-showing	視聴率
+word.poor-showing	仕事
+word.poor-showing	勉強
+word.poor-showing	恋愛
+word.poor-showing	数学
+word.poor-showing	英語
+word.turnip-cue	葉
+word.turnip-cue	葉っぱ
+word.turnip-cue	皮
+word.turnip-cue	茎
+word.turnip-cue	根菜
+word.turnip-cue	野菜
+word.turnip-cue	冬野菜
+word.turnip-cue	伝統野菜
+word.turnip-cue	青菜
+word.turnip-cue	畑
+word.turnip-cue	農家
+word.turnip-cue	栽培
+word.turnip-cue	収穫
+word.turnip-cue	生育
+word.turnip-cue	産地
+word.turnip-cue	旬
+word.turnip-cue	食材
+word.turnip-cue	品種
+word.turnip-cue	種まき
+word.turnip-cue	間引く
+word.turnip-cue	抜く
+word.turnip-cue	大根
+word.turnip-cue	ダイコン
+word.turnip-cue	だいこん
+word.turnip-cue	人参
+word.turnip-cue	ニンジン
+word.turnip-cue	にんじん
+word.turnip-cue	ネギ
+word.turnip-cue	ねぎ
+word.turnip-cue	長ネギ
+word.turnip-cue	玉ねぎ
+word.turnip-cue	タマネギ
+word.turnip-cue	キャベツ
+word.turnip-cue	白菜
+word.turnip-cue	ハクサイ
+word.turnip-cue	かぼちゃ
+word.turnip-cue	カボチャ
+word.turnip-cue	サツマイモ
+word.turnip-cue	さつまいも
+word.turnip-cue	ジャガイモ
+word.turnip-cue	じゃがいも
+word.turnip-cue	ゴボウ
+word.turnip-cue	ごぼう
+word.turnip-cue	レンコン
+word.turnip-cue	れんこん
+word.turnip-cue	ほうれん草
+word.turnip-cue	ホウレンソウ
+word.turnip-cue	小松菜
+word.turnip-cue	水菜
+word.turnip-cue	ナス
+word.turnip-cue	トマト
+word.turnip-cue	キュウリ
+word.turnip-cue	きゅうり
+word.turnip-cue	アボカド
+word.turnip-cue	エリンギ
+word.turnip-cue	ブロッコリー
+word.turnip-cue	柿
+word.turnip-cue	柚子
+word.turnip-cue	ゆず
+word.turnip-cue	料理
+word.turnip-cue	お料理
+word.turnip-cue	サラダ
+word.turnip-cue	スープ
+word.turnip-cue	汁
+word.turnip-cue	お汁
+word.turnip-cue	品川汁
+word.turnip-cue	味噌汁
+word.turnip-cue	みそ汁
+word.turnip-cue	丼
+word.turnip-cue	鍋
+word.turnip-cue	おでん
+word.turnip-cue	ナゲット
+word.turnip-cue	漬物
+word.turnip-cue	漬け物
+word.turnip-cue	お漬物
+word.turnip-cue	漬け
+word.turnip-cue	漬ける
+word.turnip-cue	漬かる
+word.turnip-cue	千枚漬け
+word.turnip-cue	浅漬け
+word.turnip-cue	甘酢漬け
+word.turnip-cue	こうじ
+word.turnip-cue	こうじ漬け
+word.turnip-cue	煮物
+word.turnip-cue	煮る
+word.turnip-cue	煮込む
+word.turnip-cue	炒める
+word.turnip-cue	揚げる
+word.turnip-cue	茹でる
+word.turnip-cue	ゆでる
+word.turnip-cue	蒸す
+word.turnip-cue	和える
+word.turnip-cue	下味
+word.turnip-cue	火入れ
+word.turnip-cue	みじん切り
+word.turnip-cue	薄切り
+word.turnip-cue	スライス
+word.turnip-cue	むく
+word.turnip-cue	剥く
+word.turnip-cue	皮をむく
+word.turnip-cue	皮を剥く
+word.turnip-cue	刻む
+word.turnip-cue	切る
+word.turnip-cue	切り方
+word.turnip-cue	等分
+word.turnip-cue	甘み
+word.turnip-cue	甘味
+word.turnip-cue	甘さ
+word.turnip-cue	うまみ
+word.turnip-cue	旨み
+word.turnip-cue	ジューシー
+word.turnip-cue	香ばしい
+word.turnip-cue	シャキシャキ
+word.turnip-cue	シャキシャキ感
+word.turnip-cue	食感
+word.turnip-cue	ねっとり感
+word.turnip-cue	生
+word.turnip-cue	新鮮
+word.turnip-cue	おいしい
+word.turnip-cue	美味しい
+word.turnip-cue	うまい
+word.turnip-cue	甘い
+word.turnip-cue	食べる
+word.turnip-cue	食べられる
+word.turnip-cue	噛む
+word.turnip-cue	塩
+word.turnip-cue	砂糖
+word.turnip-cue	出汁
+word.turnip-cue	ふりかけ
+word.turnip-cue	オリーブオイル
+word.turnip-cue	豚肉
+word.turnip-cue	鶏肉
+word.turnip-cue	鶏むね
+word.turnip-cue	鶏むね肉
+word.turnip-cue	牛肉
+word.turnip-cue	ベーコン
+word.turnip-cue	海鮮
+word.turnip-cue	ツナ
+word.turnip-cue	カニ
+word.turnip-cue	マダイ
+word.turnip-cue	お刺身
+word.turnip-cue	刺身
+word.turnip-cue	味噌
+word.turnip-cue	みそ
+verb.result-state	一緒くたにな
+verb.result-state	一しょくたにな
+verb.result-state	いっしょくたにな

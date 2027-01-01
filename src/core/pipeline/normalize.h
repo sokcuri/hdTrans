@@ -217,6 +217,11 @@ struct NegativeTail {
 };
 NegativeTail KansaiNegativeTail(std::string_view rest);
 
+// Whether the e-row kana at pos of s ends the potential of a godan verb of the dictionary (勝て of 勝てん, すめ of すめるんじゃない):
+// the kana in the u row after up to two characters before it spells a verb (勝つ, 住む), and with る it ends no verb of the
+// dictionary itself (止める, 泣かせる). A せ after the あ row is the causative (待たせる). False without runs.verbForm.
+bool PotentialStem(std::string_view s, size_t pos, const RunLookup& runs);
+
 // あれ (also drawn out, あれ～？) and え at the start of a sentence before 、，！？…‥ or a
 // dash with a small っ (あれ、 あれっ、, え―― えっ――, えぇ？ えっ？), but not あれ when a
 // particle follows its …‥ or dash run

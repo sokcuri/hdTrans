@@ -172,8 +172,8 @@ public:
     // and the raw text of the tokens before it; computed once for all tokens.
     int QuoteDepth(int j);
     // The depth of quotes open before byte start of text, the text a word of token j was found
-    // in: QuoteDepth(j) and the 「」『』 of text before start. When text is the raw text of token j,
-    // its marks are found with QuoteDepth, once for all tokens.
+    // in: QuoteDepth(j) and the 「」『』 of text before start. When text is the raw text of token j
+    // or the start of it, its marks are found with QuoteDepth, once for all tokens.
     int QuoteDepthAt(int j, std::string_view text, int start);
     // The quotes before byte start of text as QuoteDepthAt reads them, with the number of quotes
     // opened from depth 0 (settings.quoteCount before the first token): output::QuotesAfter of the
@@ -234,6 +234,7 @@ public:
     bool IchidanPartner(std::string_view stem, std::string_view kana) const;
     bool GodanBase(std::string_view stem) const;
     bool CausativeOfShorter(std::string_view stem) const;
+    bool UnwrittenComma(std::string_view rest) const;
     bool SentenceFinal(std::string_view rest, int token, bool comma) const;
     bool EndingApplies(const Entry& e, std::string_view rest, int token) const;
     // Whether the text of the current token from byte start to byte end, read as one word, crosses a break of
@@ -279,6 +280,7 @@ private:
     // The candidates endings_ was made from: the same candidates make the same records again (an empty query drops
     // none by the text around), so DoLookup gives endings_ without making them.
     std::vector<dict::Candidate> endingsFound_;
+    std::vector<uint32_t> constraintKinds_;  // ApplyConstraints, by candidate
     int endingsFoundCount_ = -1;
 
     void Insert(Item* it);
@@ -417,6 +419,7 @@ private:
     bool AnchorAround(int i) const;
     Item* ProtectedItem(int token);
     Item* HonorificItem(std::string_view full, int cursor, int token, Item* parent);
+    Record* SanBeforeWord(std::string_view full, int cursor, int token, const Item* before);
     // The word that ends where the word at cursor starts: parent, or the last word of the chain
     // when it ends there in the token or is a protected token right before it; else null.
     Item* WordBefore(int cursor, int token, Item* parent) const;

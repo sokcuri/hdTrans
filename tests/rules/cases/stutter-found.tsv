@@ -110,7 +110,7 @@ normalize:question-n	なんなん、ななみ	has:나나미	keep	normalize
 normalize:question-n	なんなんだよ	뭐야	keep	normalize
 normalize:question-n	なんなんすか	has:뭐예요	keep	normalize
 normalize:question-n	なんなんか？	무엇인가?	keep	normalize
-normalize:question-n	そんなん	그런	keep	normalize
+normalize:question-n	そんなん	그런 것	keep	normalize
 normalize:question-n	なんなんとう	남남동	keep	normalize
 local:1810	なんなんあれ	뭐야 저것	fix	local
 local:1810	何なのあれ？	has:뭐야 저것	fix	local

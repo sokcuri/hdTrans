@@ -372,9 +372,17 @@ public:
     std::vector<Record> NameRecords(std::string_view key) const;
     // Whether the name layer has a person record (sem QPN) under key.
     bool NamePerson(std::string_view key) const;
+    // Whether a key of the name layer that is a prefix of text, of least bytes or more, has a person record: one
+    // walk of the keys in place of a look-up for every length.
+    bool NamePersonPrefix(std::string_view text, std::size_t least) const;
+    // No key of the name layer has more characters than this.
+    std::size_t LongestNameKey() const { return names_.LongestKey(); }
     // In order of first occurrence, the respelled place keys in text that have a
     // person spelling of the same sound (霧島: 기리시마 as a place, 키리시마 as a person).
     std::vector<std::string> PersonPlaceKeys(std::string_view text) const;
+    // Whether the person spelling of such a key has another initial than the place's: another reading (카마타 and
+    // 가마타), not another spelling of one (고죠 and 고조).
+    bool PersonReadsOtherwise(std::string_view key) const;
     // The fan reading of the katakana key when the name layer has key as a person
     // written with that sound; empty otherwise.
     std::string NameReading(std::string_view key) const;

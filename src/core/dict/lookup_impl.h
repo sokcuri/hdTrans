@@ -14,7 +14,7 @@ namespace hdTrans::dict {
 
 namespace {
 
-// The queries of modes 1..3 for empty text.
+// The keys of the rows without text of modes 1..3, which only an empty text asks for.
 constexpr std::array<std::string_view, 3> kSentinelKeys = {"D", "I", "V"};
 constexpr int kBucketCount = 26;  // tags 'A'..'Z'
 constexpr int kNil = -1;
@@ -153,13 +153,18 @@ void Snapshot::BaseCandidatesOf(std::string_view text, LookupMode mode, const Lo
 
     std::string_view query = text;
     const int m = static_cast<int>(mode);
-    if (text.empty() && m >= 1 && m <= 3) query = kSentinelKeys[static_cast<std::size_t>(m - 1)];
+    const bool sentinel = text.empty() && m >= 1 && m <= 3;
+    if (sentinel) query = kSentinelKeys[static_cast<std::size_t>(m - 1)];
     std::array<int, 2 * kBucketCount> lists;
     lists.fill(kNil);
     int count = 0;
     base_.Prefixes(query, [&](int k, std::size_t n) {
         std::string_view source = query.substr(0, n);
-        if (std::ranges::find(kSentinelKeys, source) != kSentinelKeys.end()) source = {};
+        if (std::ranges::find(kSentinelKeys, source) != kSentinelKeys.end()) {
+            // The letter in a text is no ending without text.
+            if (!sentinel) return;
+            source = {};
+        }
         const Respelling* sp = Place(source);
         int mList = kNil;
         std::array<int, kBucketCount> insertAfter;

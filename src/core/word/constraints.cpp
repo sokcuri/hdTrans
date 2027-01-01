@@ -3,10 +3,13 @@
 #include <array>
 #include <bit>
 #include <cstddef>
+#include <cstdint>
+#include <initializer_list>
 #include <optional>
 #include <span>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 #include "core/dict/char_readings.h"
@@ -23,6 +26,12 @@
 namespace hdTrans::word {
 
 namespace {
+
+// The forms of する, without the words in hiragana that start alike (したしい, したり顔).
+constexpr std::string_view kSuruForms =
+    "!するする|!したしい|!したしく|!したしか|!したしみ|!したしげ|!したたか|!したり顔|"
+    "した|して|します|しまし|しませ|しない|しなく|しなか|しなけ|しなき|しなさ|しながら|しそう|しちゃ|しちま|しすぎ|しよう|"
+    "しつつ|する|すれ|すん";
 
 constexpr ConstraintRule kRules[] = {
     {"honorific-katakana", ConstraintWord::Katakana, "", ConstraintContext::Honorific, ConstraintReject::NonPerson,
@@ -169,6 +178,8 @@ constexpr ConstraintRule kRules[] = {
      "그런 け 앞에서 ていただ로 끝나는 말도 같다 (していただけ。 해 주셔라 → 하고 있었을 뿐)", {}},
     {"da-before-ke", ConstraintWord::Source, "だ", ConstraintContext::BeforeKe, ConstraintReject::Verbs,
      "け 앞의 だ는 동사(だく의 だけ)로 읽지 않음: 그 だけ는 조사 (一度だけやらせて 한 번 만일 수 있는 시켜 → 한 번만 시켜, オレのだけ？ 내가 만여라? → 내 것만?)", {}},
+    {"itta-no-finite", ConstraintWord::EndsInSource, "いったの", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "그런 것으로 읽는 そういったの는 だ, に, で, 종결 조사와 쉼 앞에서는 쓰지 않음: そう言った일 수 있음 (そういったのに, LEX-8943)", {}, "だ|で|に|か|よ|ね|さ|_"},
     {"sou-itta-predicate", ConstraintWord::Source, "そう言った", ConstraintContext::NotBeforeNoun,
      ConstraintReject::Word, "명사 앞이 아닌 そう言った는 연체사 그런이 아니라 そう言う의 과거 (そう言った。 그런. → 그렇게 말했다.)", {}},
     {"toiu-kotode-opening", ConstraintWord::Source, "とい", ConstraintContext::OpeningKotode, ConstraintReject::Word,
@@ -199,6 +210,96 @@ constexpr ConstraintRule kRules[] = {
      "수 뒤가 아닌 限目는 교시가 아님", "교시"},
     {"teru-after-stem", ConstraintWord::Source, "て", ConstraintContext::TeruAfterStem, ConstraintReject::Verbs,
      "동사 어간이나 가나 낱말 뒤의 てる는 照る가 아니라 ている를 줄인 てる (撃たれてるとこ 격늘어뜨림 비치는 곳 → 총에 맞고 있는 곳). 日がてる는 그대로", {}},
+    {"toka-before-sou", ConstraintWord::Source, "とか", ConstraintContext::BeforeListed, ConstraintReject::Verbs,
+     "そういう, しない, すごい 앞의 とか는 溶かす가 아니라 조사 (学校でとかそういう 학교에서 녹이자 하는 → 학교에서라든지 그런)", {},
+     "しない|しなく|しなか|しなけ|!すごいや|すごい|すごく|すてき|そうい|そうゆ|そーい"},
+    {"noyori-before-dokoro", ConstraintWord::Source, "のより", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "どころ 앞의 のより는 の와 よりどころ (人々のよりどころ 사람들의 근거). 俺のよりどころか는 그대로", {}, "!どころか|どころ"},
+    {"sounan-not-before-suru", ConstraintWord::Source, "そうなん", ConstraintContext::NotBeforeListed, ConstraintReject::Word,
+     "する의 꼴, 者, 信号 앞이 아닌 そうなん은 조난이 아니라 そう와 なん (そうなんや, そうなんさ 그렇구나). そうなんした, そうなんしんごう는 그대로", {},
+     "した|して|しな|しま|しそ|しち|しん|する|すれ|され|させ|せず|者|信|を"},
+    {"nisou-before-nan", ConstraintWord::Source, "にそ", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "うなん, うなの, うです 앞의 にそ는 に沿う가 아니라 に와 そう (会社にそうなんですね 회사에 그렇네요)", {}, "うなん|うなの|うです|うじゃ|うだね|うだよ"},
+    {"nomi-before-dokoro", ConstraintWord::Source, "のみ", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "どころ 앞의 のみ는 만이 아니라 の와 みどころ (つぎのみどころ 다음의 볼거리)", {}, "どころ"},
+    {"mochitto-before-mo", ConstraintWord::Source, "もちっと", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "も 앞의 もちっと는 쫀득이 아니라 も와 ちっとも (言われてもちっとも 들어도 조금도)", {}, "も"},
+    {"mochitto-after-noun", ConstraintWord::Source, "もちっと", ConstraintContext::AfterNounBeforeListed, ConstraintReject::Verbs,
+     "명사 뒤의 もちっと는 する 앞에서도 쫀득하다가 아니다 (俺もちっとしたら 나도 조금 하면)", {}, kSuruForms},
+    {"mochitto-before-suru", ConstraintWord::EndsInSource, "もちっと", ConstraintContext::BeforeListed, ConstraintReject::NonVerbs,
+     "する 앞의 もちっと는 쫀득하다의 줄기 (もちっとしたけど 쫀득했지만). もちっとしっかり, もちっとしずかに는 그대로", {}, kSuruForms},
+    {"mochitto-mixed-before-suru", ConstraintWord::Source, "モチっと", ConstraintContext::BeforeListed, ConstraintReject::NonVerbs,
+     "もちっと와 같다", {}, kSuruForms},
+    {"mochitto-kana-before-suru", ConstraintWord::Source, "モチッと", ConstraintContext::BeforeListed, ConstraintReject::NonVerbs,
+     "もちっと와 같다", {}, kSuruForms},
+    {"mochitto-before-iu", ConstraintWord::EndsInSource, "もちっと", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "言う 앞의 もちっと는 쫀득하게가 아니라 소리와 と (もちっという食感). もちっといっぱい는 그대로", {}, "いう|いった|いって|いっちゃ|いわ|ゆう|言う|言っ|言わ"},
+    {"mochitto-mixed-before-iu", ConstraintWord::Source, "モチっと", ConstraintContext::BeforeListed, ConstraintReject::NonVerbs,
+     "もちっと와 같다 (モチっという食感)", {}, "いう|いった|いって|いっちゃ|いわ|ゆう|言う|言っ|言わ"},
+    {"mochitto-kana-before-iu", ConstraintWord::Source, "モチッと", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "もちっと와 같다", {}, "いう|いった|いって|いっちゃ|いわ|ゆう|言う|言っ|言わ"},
+    {"rahen-not-after-noun", ConstraintWord::Source, "らへん", ConstraintContext::NotAfterNoun, ConstraintReject::Word,
+     "명사 뒤가 아닌 らへん은 쯤이 아니라 부정의 へん (聞いとらへん, つまらへん). 最後らへん은 그대로", {}},
+    {"chuu-before-shin", ConstraintWord::Source, "ちゅう", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "しん 앞의 ちゅう는 沖する가 아니라 ちゅうしん의 앞부분 (花のちゅうしん 꽃의 충천하지 않아 → 꽃의 중심)", {}, "しん"},
+    {"teko-before-to", ConstraintWord::Source, "てこ", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "문장을 받는 ってこと의 てこ는 지렛대가 아니라 て와 こと (特訓てことか 특훈 지렛대와 → 특훈이라는 것인가). てこと滑車, てこの原理는 그대로", {},
+     "とで|とだ|とは|とに|とも|とか|とな|とが|と、|と。|と！|と？|と!|と?|と…|と」|と$"},
+    {"kudasarimase-before-n", ConstraintWord::EndsInSource, "くださりませ", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "ん, ぬ, なんだ 앞의 くださりませ는 청이 아니라 くださる의 부정 (教えてくださりませんか 가르쳐 주시지 않겠습니까)", {}, "ん|ぬ|なんだ"},
+    {"ittera-before-ssha", ConstraintWord::Source, "行ってら", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "어미가 이어지는 っしゃ 앞의 行ってら는 줄인 인사가 아니라 行ってらっしゃる의 앞부분 (毎日、行ってらっしゃる)", {}, "っしゃる|っしゃれ|っしゃら|っしゃろ|っしゃった|っしゃって|っしゃいま|っしゃいそう"},
+    {"itterassha-only-before-ending", ConstraintWord::Source, "行ってらっしゃ", ConstraintContext::NotBeforeListed, ConstraintReject::Word,
+     "어미가 이어지지 않는 行ってらっしゃ는 끊기거나 늘인 인사 (行ってらっしゃ…, 行ってらっしゃあい)", {}, "る|れ|ら|ろ|った|って|いま|いそう"},
+    {"itterasshai-before-masu", ConstraintWord::Source, "行ってらっしゃい", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "ます, ません, ました 앞의 行ってらっしゃい는 인사가 아니라 行っていらっしゃる (行ってらっしゃいませんか 가시지 않겠습니까)", {}, "ます|ません|ませぬ|ました|まして"},
+    {"itterasshaimase-before-n", ConstraintWord::Source, "いってらっしゃいませ", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "ん, ぬ 앞의 いってらっしゃいませ도 인사가 아니라 부정", {}, "ん|ぬ"},
+    {"sounansu-before-su-word", ConstraintWord::Source, "そうなんす", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "す로 시작하는 말 앞의 そうなんす는 そうなんです의 준말이 아니라 そうなん과 그 말 (そうなんすごいね). そうなんすって, そうなんすね는 그대로", {}, "!って|っ|ご|ゴ|い|イ|み|ミ|げ|ゲ|んご|んげ|て|き|こ|ぐ|ば|べ|ま|ッ|でに|なわち|なお|!ずっ|!ずる|!ずい|ず"},
+    {"sounanssu-before-su-word", ConstraintWord::Source, "そうなんっす", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "そうなんす와 같다", {}, "!って|っ|ご|ゴ|い|イ|み|ミ|げ|ゲ|んご|んげ|て|き|こ|ぐ|ば|べ|ま|ッ|でに|なわち|なお|!ずっ|!ずる|!ずい|ず"},
+    {"attsuatsuno-before-formal-noun", ConstraintWord::EndsInSource, "つあつの", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "형식 명사 앞의 꾸미는 말은 の를 뗀 말로 읽는다 (あっつあつのうちに, あっつあつのままで)", {}, "うちに|まま|はず|ため"},
+    {"attsuatsuno-kana-before-formal-noun", ConstraintWord::EndsInSource, "ツアツの", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "あっつあつの와 같다", {}, "うちに|まま|はず|ため|り"},
+    {"shimishimino-before-formal-noun", ConstraintWord::EndsInSource, "しみしみの", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "あっつあつの와 같다", {}, "うちに|まま|はず|ため"},
+    {"ikeikeno-before-formal-noun", ConstraintWord::EndsInSource, "イケイケの", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "あっつあつの와 같다", {}, "うちに|まま|はず|ため"},
+    {"kenmohororono-before-formal-noun", ConstraintWord::EndsInSource, "けんもほろろの", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "あっつあつの와 같다", {}, "うちに|まま|はず|ため"},
+    {"kinchoushii-before-i-word", ConstraintWord::Source, "緊張しい", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "い로 시작하는 말 앞의 緊張しい는 긴장 잘하는 사람이 아니라 緊張し와 그 말 (緊張しいつもの力, 緊張しいきなり). 緊張しいって, 緊張しいちゃん은 그대로", {}, "!って|!っす|!っぽ|っ|つ|き|ろ|!ちゃ|ち|!まで|ま|よいよ|!くん|!くせ|く|!たち|た|て|る|ざ|!けど|け|!すぎ|す|らいら|!じゃ|じ|そい|そが|そぐ|なくな|やな汗|やが|やに|われ|わば|わゆ|!どうし|!どころ|ど|ごこち|ぜん|れ|もうと"},
+    {"yoshitto-before-hiragana", ConstraintWord::Source, "よしっと", ConstraintContext::BeforeHiragana, ConstraintReject::Word,
+     "히라가나 앞의 よしっと는 よしっ과 と로 시작하는 말 (よしっとにかく, よしっところで)", {}},
+    {"doudattandatte-before-no", ConstraintWord::Source, "どうだったんだって", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "の 앞의 どうだったんだって는 전하는 말이 아니라 どうだったんだ와 って (どうだったんだってのは)", {}, "の"},
+    {"otsukaino-uchi-before-wa", ConstraintWord::Source, "お使いのうち", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "わ 앞의 お使いのうち는 うちわ, うちわけ의 앞부분", {}, "わ"},
+    {"otsukaimichi-before-kanji", ConstraintWord::Source, "お使い道", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "道具, 道中의 앞부분 앞의 お使い道는 용도가 아니라 お使い와 그 말", {}, "具|中|路|場|程|順|筋|端"},
+    {"attsuatsu-before-i", ConstraintWord::Source, "あっつあつ", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "い 앞의 あっつあつ는 뜨끈뜨끈이 아니라 あっつ와 あつい (あっつあついお茶). いかが, いい, いただく 앞은 그대로", {}, "!いかが|!いい|!いた|い"},
+    {"akko-before-long-sound", ConstraintWord::Source, "あっこ", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "ーひー 앞의 あっこ는 あすこ가 아니라 あっ과 こーひー", {}, "ーひ"},
+    {"akko-before-kono", ConstraintWord::Source, "あっこ", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "사람이나 그 자리에서 알아차리는 것 앞의 あっこの는 あっ과 この일 수 있으므로 저기로 정하지 않는다 (あっこの人). あっこの店는 그대로", {},
+     "の人|の子|の方|のひと|の男|の女|の奴|のやつ|の曲|の歌|の声|の音|の匂|の味|の顔|の写真"},
+    {"hitotsukiai-before-ai-word", ConstraintWord::Source, "ひとつきあい", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "挨拶, あいつ, 相手, 会いたい의 뒷부분 앞의 ひとつきあい는 人付き合い가 아니다 (ひとつきあいさつ)", {}, "さつ|つ|て|たい|たか|たく"},
+    {"kashira-before-nai", ConstraintWord::EndsInSource, "かしら", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "ない, べる, せる 앞의 かしら는 일까가 아니라 か와 知らない, 調べる, 知らせる (誰かしらない人 누군가 없는 사람 → 누군가 모르는 사람)", {},
+     "ない|なか|なく|なけ|なさ|ねえ|ねぇ|ず|ぬ|ん|べ|せ|けた|けて|ける"},
+    {"hitotsuki-before-ki-idiom", ConstraintWord::Source, "ひとつき", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "気になる, 気がつく 들과 気持ち, 聞かせる, 決める의 꼴 앞의 ひとつき는 한 달이 아니라 一つ, 付き合い 앞에서는 人付き合い (ひとつきになることがある 하나 신경 쓰이는 일이 있다). "
+     "ひとつきに一回, ひとつきが過ぎた는 그대로", {},
+     "にな|にいら|にいり|にいる|にいれ|にいった|にいって|にくわ|にして|にした|にしな|にしま|にする|にすん|にせ|にとめ|にとま|"
+     "がつい|がつか|がつき|がつく|がつけ|がかり|がかわ|がきい|がきか|がきき|がきく|がした|がして|がしな|がしま|がする|がむ|"
+     "をつけ|!をとお|をと|をゆ|!もちこ|もち|あい|あう|あお|あっ|あわ|かせ|かさ|めて|めた|める|めよ"},
+    {"dokoroka-before-mo", ConstraintWord::EndsInSource, "どころか", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "かも, かな의 뒷부분 앞의 どころか는 커녕이 아니라 どころ와 か (頑張りどころかもしれない 노력할 때일지도 모른다). 頑張りどころか失敗だ는 그대로", {},
+     "もしれ|もしん|もしら|もです|もと思|もって思|もって言|もね|もな|もよ|も。|も、|も…|も$|なと|なあ|なぁ|なって|な。|な？|な…|な$"},
     {"counter-cuts-word", ConstraintWord::Kanji, "", ConstraintContext::CounterCutsWord, ConstraintReject::Word,
      "수 바로 뒤에서 조수사로 시작하고 그 뒤가 더 긴 사전 낱말의 머리인 한자 낱말은 쓰지 않고 그 조수사로 읽음 (2500人相手 2500인상손 → 2500명 상대). 一人相撲, 三日月은 그대로", {}},
     {"sonoba-before-sho", ConstraintWord::Source, "その場", ConstraintContext::BeforeListed, ConstraintReject::Word,
@@ -381,6 +482,10 @@ constexpr ConstraintRule kRules[] = {
     {"noun-before-nanda", ConstraintWord::WithKanji, "", ConstraintContext::BeforeListed, ConstraintReject::ActionVerbs,
      "명사이기도 한 1단 동사 어간 뒤의 なんだ는 옛 부정 과거가 아니라 설명의 なんだ다 (そんな感じなんだ 그런 느낌이야; 食べなんだ, 知らなんだ는 그대로)", {},
      "なんだ"},
+    {"katakana-noun-before-nanda", ConstraintWord::Katakana, "", ConstraintContext::BeforeListed, ConstraintReject::ActionVerbs,
+     "가타카나로 쓴 1단 동사 어간도 명사이기도 하면 なんだ 앞에서 명사다 (何のボケなんだ 무슨 바보짓을 하지 않았다 → 무슨 개그야)", {}, "なんだ"},
+    {"kotoba-before-kka", ConstraintWord::Source, "ことば", ConstraintContext::BeforeListed, ConstraintReject::Word,
+     "っか 앞의 ことば는 言葉가 아니라 こと와 ばっか다 (こんなことばっか考えて 이런 말인가 생각해 → 이런 것만 생각해)", {}, "っか"},
     {"function-word-cut", ConstraintWord::Any, "", ConstraintContext::CutsFunctionWord, ConstraintReject::Word,
      "낱말 안에서 segment.function-word의 말이 시작해 낱말 끝을 넘으면, 그 앞까지의 더 짧은 낱말이 있을 때 쓰지 않음 (しめっちゃ寒い 습기차면 춥다 → 엄청 춥다)", {}},
     {"yara-before-negative", ConstraintWord::Source, "やら", ConstraintContext::BeforeListed, ConstraintReject::Word,
@@ -505,51 +610,42 @@ bool PersonNoun(const dict::Codes& c) {
     return false;
 }
 
-// s.ends_with(tail) and s.starts_with(head), the last byte first: most Japanese characters share their first ones.
-bool EndsLike(std::string_view s, std::string_view tail) {
-    return !tail.empty() && s.size() >= tail.size() && s.back() == tail.back() && s.ends_with(tail);
-}
-bool StartsLike(std::string_view s, std::string_view head) {
-    return !head.empty() && s.size() >= head.size() && s[head.size() - 1] == head.back() && s.starts_with(head);
-}
+// A word as the kinds of word (ConstraintWord) read it.
+struct WordShape {
+    std::string_view source, before, after;  // the character right before it and the text after it in its token
+    int beforeClass = kClassOther;
+    std::size_t runes = 0;
+    unsigned classes = 0;  // of its characters, a bit for each NameClass
+    bool AllOf(int cls) const { return classes == 1u << cls; }
+};
 
-// Whether what WordFits reads of a rule is its kind of word alone.
-constexpr bool KindAlone(ConstraintWord word) { return word != ConstraintWord::Source && word != ConstraintWord::EndsInSource; }
-
-// Whether the word source, after the character before, is the kind of word rule is for.
-// beforeClass: NameClassOf(before).
-bool WordFits(const ConstraintRule& rule, std::string_view source, std::string_view before, int beforeClass,
-              const dict::KeySet* cued) {
-    switch (rule.word) {
+// Whether the word is of the kind kWord; Source and EndsInSource are told by the source of the rule.
+template <ConstraintWord kWord>
+bool OfKind(const WordShape& w, const dict::KeySet* cued) {
+    const std::string_view source = w.source;
+    switch (kWord) {
     case ConstraintWord::Cued:
         return cued != nullptr && cued->find(source) != cued->end();
     case ConstraintWord::WithKanji:
-        return text::RuneCount(source) >= 2 && HasKanji(source);
+        return w.runes >= 2 && (w.classes & 1u << kClassKanji) != 0;
     case ConstraintWord::Any:
         return true;
     case ConstraintWord::Katakana:
-        return text::RuneCount(source) >= 2 && AllOfClass(source, kClassKatakana) &&
-               beforeClass != kClassKatakana;
+        return w.runes >= 2 && w.AllOf(kClassKatakana) && w.beforeClass != kClassKatakana;
     case ConstraintWord::Hiragana:
-        return text::RuneCount(source) >= 2 && AllOfClass(source, kClassHiragana) &&
-               beforeClass != kClassHiragana && beforeClass != kClassKanji;
+        return w.runes >= 2 && w.AllOf(kClassHiragana) && w.beforeClass != kClassHiragana && w.beforeClass != kClassKanji;
     case ConstraintWord::HiraganaPart:
-        return text::RuneCount(source) >= 2 && AllOfClass(source, kClassHiragana);
+        return w.runes >= 2 && w.AllOf(kClassHiragana);
     case ConstraintWord::Kanji:
-        return AllOfClass(source, kClassKanji) && beforeClass != kClassKanji && FindHonorificPrefix(before) == -1;
-    case ConstraintWord::Source:
-        return source == rule.source;
-    case ConstraintWord::EndsInSource:
-        return EndsLike(source, rule.source);
+        return w.AllOf(kClassKanji) && w.beforeClass != kClassKanji && FindHonorificPrefix(w.before) == -1;
     case ConstraintWord::EndsInDe:
-        return text::RuneCount(source) >= 2 && source.ends_with("で");
-    case ConstraintWord::OStem: {
-        return source.starts_with("お") && text::RuneCount(source) >= 3 &&
+        return w.runes >= 2 && source.ends_with("で");
+    case ConstraintWord::OStem:
+        return source.starts_with("お") && w.runes >= 3 &&
                NameClassOf(source.substr(source.size() - std::string_view("い").size())) == kClassHiragana &&
                !dict::InClass(HDTRANS_CLASS("word.greeting-o"), source);
-    }
     case ConstraintWord::EndsInKu:
-        return text::RuneCount(source) >= 2 && source.ends_with("く");
+        return w.runes >= 2 && source.ends_with("く");
     case ConstraintWord::IruForm:
         return dict::InClass(HDTRANS_CLASS("word.iru-form"), source);
     case ConstraintWord::SuruCausative: {
@@ -564,13 +660,32 @@ bool WordFits(const ConstraintRule& rule, std::string_view source, std::string_v
     case ConstraintWord::TeVerbWord:
         return source.ends_with("て") && dict::InClass(HDTRANS_CLASS("word.te-verb-word"), source);
     case ConstraintWord::TeVerbStem:
-        return dict::InClass(HDTRANS_CLASS("word.te-verb-stem"), source);
+        return (w.after.starts_with("て") || w.after.starts_with("って")) && dict::InClass(HDTRANS_CLASS("word.te-verb-stem"), source);
     case ConstraintWord::LiarRetort:
         return source.ends_with("け") && dict::InClass(HDTRANS_CLASS("word.liar-retort"), source);
     case ConstraintWord::KansaiNegative:
         return dict::InClass(HDTRANS_CLASS("copula.kansai-negative"), source);
+    case ConstraintWord::Source:
+    case ConstraintWord::EndsInSource:
+        return false;
     }
     return false;
+}
+
+constexpr std::size_t kWordKinds = static_cast<std::size_t>(ConstraintWord::Any) + 1;
+constexpr uint32_t KindBit(ConstraintWord word) { return uint32_t{1} << static_cast<unsigned>(word); }
+
+// The kinds of word that source, which starts query, is: a bit for each.
+uint32_t KindsOf(std::string_view source, std::string_view query, std::string_view before, int beforeClass, const dict::KeySet* cued) {
+    WordShape w{source, before, From(query, static_cast<long>(source.size())), beforeClass};
+    for (std::string_view t = source; !t.empty(); w.runes++) {
+        const std::string_view c = FirstChar(t);
+        w.classes |= 1u << NameClassOf(c);
+        t.remove_prefix(c.size());
+    }
+    return [&]<std::size_t... kKind>(std::index_sequence<kKind...>) {
+        return ((OfKind<static_cast<ConstraintWord>(kKind)>(w, cued) ? KindBit(static_cast<ConstraintWord>(kKind)) : 0) | ...);
+    }(std::make_index_sequence<kWordKinds>{});
 }
 
 // Whether s starts with くん and what follows the honorific of a name: a particle, the copula, a mark or nothing. An adjective in
@@ -582,6 +697,11 @@ bool KunOfName(std::string_view s) {
     if (s.empty() || NameClassOf(FirstChar(s)) == kClassOther) return true;
     return !s.starts_with("とこ") && (dict::StartsWithMember(HDTRANS_CLASS("particle.after-name"), s) > 0 ||
                                     dict::StartsWithMember(HDTRANS_CLASS("follower.after-kun"), s) > 0);
+}
+
+// Whether adjacent, the character right before a word, is a numeral.
+bool AfterNumeral(std::string_view adjacent) {
+    return !adjacent.empty() && kNumerals.find(text::DecodeRune(adjacent).cp) != std::u32string_view::npos;
 }
 
 // Whether s starts with a numeral and has 前 within eight characters, before any break.
@@ -619,14 +739,20 @@ bool EndsInPassedCount(std::string_view s) {
     return lead.ends_with("時") || EndsInQuantity(LastChar(lead));
 }
 
-// Whether one of follows, |-separated, starts after. One that ends in $ is all of after; one that starts with ! and starts
-// after keeps the ones behind it out (!ますます|ます).
-bool StartsWithFollow(std::string_view after, std::string_view follows) {
+bool StartsWithLetter(std::string_view s) { return !s.empty() && text::IsLetter(text::DecodeRune(s).cp); }
+
+// Whether one of follows, |-separated, starts after. One that ends in $ is all of after; one that ends in _ has no letter behind
+// it, where more says whether one stands behind the end of after; one that starts with ! and starts after keeps the ones behind it
+// out (!ますます|ます).
+bool StartsWithFollow(std::string_view after, std::string_view follows, bool more) {
     while (!follows.empty()) {
         const std::size_t bar = follows.find('|');
-        const std::string_view follow = follows.substr(0, bar);
+        std::string_view follow = follows.substr(0, bar);
         if (follow.size() > 1 && follow.front() == '!') {
             if (after.starts_with(follow.substr(1))) return false;
+        } else if (follow.ends_with("_")) {
+            follow.remove_suffix(1);
+            if (after.starts_with(follow) && !(after.size() > follow.size() ? StartsWithLetter(after.substr(follow.size())) : more)) return true;
         } else if (follow.ends_with("$") ? after == follow.substr(0, follow.size() - 1) : after.starts_with(follow)) {
             return true;
         }
@@ -685,10 +811,12 @@ class Lead {
 // token or the token before), preceding the text right before it (its token's head, else
 // the token before), lead the token before and the head.
 bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>& list, std::string_view source,
-                 std::string_view after, std::string_view before, std::string_view previous,
+                 std::string_view after, bool more, std::string_view before, std::string_view previous,
                  std::string_view adjacent, std::string_view preceding, Lead& lead) {
-    const bool exclamation = previous == "！" || previous == "？" || previous == "!" || previous == "?" ||
-                             (previous == "っ" && (lead.EndsWith("！っ") || lead.EndsWith("!っ")));
+    const auto exclamation = [&] {
+        return previous == "！" || previous == "？" || previous == "!" || previous == "?" ||
+               (previous == "っ" && (lead.EndsWith("！っ") || lead.EndsWith("!っ")));
+    };
     switch (rule.context) {
     case ConstraintContext::Honorific:
     case ConstraintContext::FamiliarHonorific:
@@ -700,9 +828,9 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
     case ConstraintContext::AfterMask:
         return !previous.empty() && kMasks.find(text::DecodeRune(previous).cp) != std::u32string_view::npos;
     case ConstraintContext::AfterExclamation:
-        return exclamation && !StartsWithAny(after, kDrawls);
+        return exclamation() && !StartsWithAny(after, kDrawls);
     case ConstraintContext::AfterPause:
-        return (exclamation || previous == "、" || previous == "…" || previous == "‥" || previous == ",") &&
+        return (exclamation() || previous == "、" || previous == "…" || previous == "‥" || previous == ",") &&
                dict::StartsWithMember(HDTRANS_CLASS("noun.quoted"), after) > 0;
     case ConstraintContext::BeforeNumeralAgo:
         return NumeralAgo(after);
@@ -817,10 +945,9 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
     case ConstraintContext::BeforeRassharu:
         return after.starts_with("らっしゃ");
     case ConstraintContext::AfterNumeral:
-        return !adjacent.empty() && kNumerals.find(text::DecodeRune(adjacent).cp) != std::u32string_view::npos;
+        return AfterNumeral(adjacent);
     case ConstraintContext::AfterNumeralBeforeKurai:
-        return !adjacent.empty() && kNumerals.find(text::DecodeRune(adjacent).cp) != std::u32string_view::npos &&
-               (after.starts_with("くらい") || after.starts_with("ぐらい"));
+        return AfterNumeral(adjacent) && (after.starts_with("くらい") || after.starts_with("ぐらい"));
     case ConstraintContext::AfterCountBeforeKanji: {
         if (after.empty() || NameClassOf(FirstChar(after)) != kClassKanji ||
             kNumerals.find(text::DecodeRune(after).cp) != std::u32string_view::npos) {
@@ -832,8 +959,7 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
         return !number.empty() && kNumerals.find(text::DecodeRune(number).cp) != std::u32string_view::npos;
     }
     case ConstraintContext::NameAfterNumeral:
-        return !adjacent.empty() && kNumerals.find(text::DecodeRune(adjacent).cp) != std::u32string_view::npos &&
-               std::all_of(list.begin(), list.end(), [&](const dict::Candidate& c) {
+        return AfterNumeral(adjacent) && std::all_of(list.begin(), list.end(), [&](const dict::Candidate& c) {
                    return c.source != source || c.codes == nullptr || (c.user != nullptr && c.user->nameLayer);
                }) &&
                std::any_of(list.begin(), list.end(), [&](const dict::Candidate& c) {
@@ -843,7 +969,7 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
     case ConstraintContext::TeruAfterStem:  // and Worker::NotAfterNoun, in ApplyConstraints
         return after.starts_with("る");
     case ConstraintContext::CounterCutsWord:  // and Worker::CounterCutsWord, in ApplyConstraints
-        return !adjacent.empty() && kNumerals.find(text::DecodeRune(adjacent).cp) != std::u32string_view::npos;
+        return AfterNumeral(adjacent);
     case ConstraintContext::BeforeTopicTte:  // and Worker::TeAspectAt, in ApplyConstraints
         return after.starts_with("って") && adjacent != "を";
     case ConstraintContext::BeforeKunOfName:
@@ -856,7 +982,7 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
                dict::EndsWithMember(HDTRANS_CLASS("noun.age-unit"), lead.Text()) == 0;
     }
     case ConstraintContext::NotBeforeListed:
-        return !StartsWithFollow(after, rule.follows);
+        return !StartsWithFollow(after, rule.follows, more);
     case ConstraintContext::PassedCountBeforeListed:
         if (!EndsInPassedCount(lead.Text())) return false;
         [[fallthrough]];
@@ -868,7 +994,7 @@ bool ContextFits(const ConstraintRule& rule, const std::vector<dict::Candidate>&
             text::IsKanji(text::DecodeRune(LastChar(lead.Text().substr(0, lead.Text().size() - std::string_view("も").size()))).cp)) {
             return false;
         }
-        if (StartsWithFollow(after, rule.follows)) return true;
+        if (StartsWithFollow(after, rule.follows, more)) return true;
         if (rule.context == ConstraintContext::BeforeListedOrAfterObject) {
             const std::size_t wo = preceding.rfind("を");
             if (wo == std::string_view::npos) return false;
@@ -1097,6 +1223,22 @@ bool SpellingVariant(std::string_view a, std::string_view b) {
     return a.substr(text::DecodeRune(a).size) == b.substr(text::DecodeRune(b).size);
 }
 
+// Whether three kanji or more follow and no word or name of two characters, title or honorific starts in the first
+// eight: one kanji before them is a part of a compound (光 in 光衝招撃), where a surname has a given name or a title after it.
+bool InOpaqueCompound(const dict::Snapshot& snapshot, std::string_view after) {
+    int run = 0;
+    for (std::string_view rest = after; run < 8 && NameClassOf(FirstChar(rest)) == kClassKanji; run++) {
+        const std::size_t one = FirstChar(rest).size();
+        const std::vector<std::size_t> names = snapshot.PersonKeysAt(rest);
+        if (snapshot.WordAt(rest) > one || (!names.empty() && names.back() > one) ||
+            (run > 0 && dict::StartsWithMember(HDTRANS_CLASS("honorific.name"), rest) > 0)) {
+            return false;
+        }
+        rest.remove_prefix(one);
+    }
+    return run >= 3;
+}
+
 struct CuedReading {
     const dict::Codes* codes = nullptr;
     std::string_view target;
@@ -1114,6 +1256,7 @@ CuedReading CuedName(const dict::Snapshot& snapshot, const std::vector<dict::Can
                    (c.source.size() > source.size() ||
                     (c.source.size() == source.size() && InflectsAfter(after, c.codes->part.ClassDigit() == '8')));
         }) ||
+        (text::RuneCount(source) == 1 && AllOfClass(source, kClassKanji) && InOpaqueCompound(snapshot, after)) ||
         // Nor in a longer kanji word that starts with it (光子 미츠코 beside 光ちゃん; spec LEX-5175).
         std::any_of(list.begin(), list.end(), [&](const dict::Candidate& c) {
             return c.codes != nullptr && c.source.size() > source.size() && c.source.starts_with(source) &&
@@ -1385,23 +1528,49 @@ static bool HoldsFunctionWord(std::string_view query, const std::vector<dict::Ca
     return false;
 }
 
-// The rules that may fit a query, by the last byte of its first character: every rule but those whose source starts with
-// a character of another last byte. A query shorter than a kana takes all of them.
+// Rules as a bit for each in table order.
 using RuleSet = std::array<uint64_t, (std::size(kRules) + 63) / 64>;
-static const RuleSet& RulesFor(std::string_view query) {
-    constexpr std::size_t kLast = 64, kKana = 3;
-    static const std::array<RuleSet, kLast + 1> table = [] {
-        std::array<RuleSet, kLast + 1> t{};
+
+static constexpr void Add(RuleSet& to, const RuleSet& rules) {
+    for (std::size_t w = 0; w < to.size(); w++) to[w] |= rules[w];
+}
+
+// The rules by the word they apply to: those of each kind of word, and those of a source by a slot of its last character
+// (and its size, for the word that is the source), which few sources share.
+struct RuleIndex {
+    static constexpr std::size_t kSlots = 256;
+    std::array<RuleSet, kWordKinds> kinds{};
+    std::array<RuleSet, kSlots> sources{}, endings{};
+
+    static constexpr std::size_t Ending(std::string_view s) {
+        const auto low = [&](std::size_t back) { return static_cast<std::size_t>(static_cast<unsigned char>(s[s.size() - back])) & 63; };
+        return s.size() < 2 ? 0 : (low(2) << 6 | low(1)) % kSlots;
+    }
+    static constexpr std::size_t Source(std::string_view s) { return (Ending(s) + s.size() * 37) % kSlots; }
+
+    constexpr RuleIndex() {
         for (std::size_t r = 0; r < std::size(kRules); r++) {
             const ConstraintRule& rule = kRules[r];
-            const bool one = rule.word == ConstraintWord::Source && rule.source.size() >= kKana;
-            for (std::size_t last = 0; last <= kLast; last++) {
-                if (!one || last == kLast || last == (static_cast<unsigned char>(rule.source[kKana - 1]) & (kLast - 1))) t[last][r / 64] |= uint64_t{1} << (r % 64);
-            }
+            RuleSet& set = rule.word == ConstraintWord::Source         ? sources[Source(rule.source)]
+                           : rule.word == ConstraintWord::EndsInSource ? endings[Ending(rule.source)]
+                                                                       : kinds[static_cast<std::size_t>(rule.word)];
+            set[r / 64] |= uint64_t{1} << (r % 64);
         }
-        return t;
-    }();
-    return table[query.size() < kKana ? kLast : static_cast<unsigned char>(query[kKana - 1]) & (kLast - 1)];
+    }
+};
+static constexpr RuleIndex kRuleIndex{};
+// Ending reads two bytes, which a longer word has in common with the source it ends in.
+static_assert(std::ranges::all_of(kRules, [](const ConstraintRule& r) { return r.word != ConstraintWord::EndsInSource || r.source.size() >= 2; }));
+
+// The rules whose context is one of contexts.
+static constexpr RuleSet RulesOf(std::initializer_list<ConstraintContext> contexts) {
+    RuleSet set{};
+    for (std::size_t r = 0; r < std::size(kRules); r++) {
+        for (const ConstraintContext c : contexts) {
+            if (kRules[r].context == c) set[r / 64] |= uint64_t{1} << (r % 64);
+        }
+    }
+    return set;
 }
 
 // Text path, mode 0. For each rule and each source of the candidates that the rule's word
@@ -1427,47 +1596,56 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
     Lead lead(current > 0 ? Tok(current - 1).text : std::string_view(), head);
     std::vector<dict::Candidate>& list = found.list;
     const int beforeClass = NameClassOf(before);
-    // The kinds of word no source of the list is. The rules only take sources from the list: a name they put in it
-    // has the source of the candidates it replaces.
-    // Whether a くん may stand after a source of the list, read no farther than that.
+    // Whether a letter stands behind the query, which ends its token: of the tokens that follow, or of the line past a space.
+    const bool goesOn = following.empty() ? settings.blankAhead : StartsWithLetter(following);
+    // The kinds of word of each candidate, 0 for one no rule applies to, and the rules that apply to some candidate by
+    // its word. The rules only take sources from the list: a name they put in it has the source of the candidates it
+    // replaces.
+    std::vector<uint32_t>& kinds = constraintKinds_;
+    kinds.clear();
+    RuleSet rules{};
+    uint32_t anyKind = 0;
+    // A くん after a source of the list, which is read no farther than that.
     std::size_t reach = 0;
-    for (const dict::Candidate& c : list) reach = std::max(reach, c.source.size());
-    const bool kun = query.substr(0, reach + std::string_view("くん").size()).find("くん") != std::string_view::npos ||
-                     following.starts_with("くん");
-    // The four kinds told by the last kana of the source (け, て, せ), or by the て after it, are settled in one pass.
-    constexpr uint32_t kLiar = uint32_t{1} << static_cast<unsigned>(ConstraintWord::LiarRetort);
-    constexpr uint32_t kTe = uint32_t{1} << static_cast<unsigned>(ConstraintWord::TeVerbWord);
-    constexpr uint32_t kSuru = uint32_t{1} << static_cast<unsigned>(ConstraintWord::SuruCausative);
-    constexpr uint32_t kTeStem = uint32_t{1} << static_cast<unsigned>(ConstraintWord::TeVerbStem);
-    uint32_t unfit = kLiar | kTe | kSuru | kTeStem;
-    for (const dict::Candidate& c : list) {
-        if (c.source.empty()) continue;
-        const char last = c.source.back();
-        if (last == std::string_view("け").back()) unfit &= ~kLiar;
-        else if (last == std::string_view("て").back()) unfit &= ~kTe;
-        else if (last == std::string_view("せ").back()) unfit &= ~kSuru;
-        const std::string_view rest = From(query, static_cast<long>(c.source.size()));
-        if (rest.starts_with("て") || rest.starts_with("って")) unfit &= ~kTeStem;
+    for (std::size_t i = 0; i < list.size(); i++) {
+        const std::string_view source = list[i].source;
+        reach = std::max(reach, source.size());
+        if (source.empty() || list[i].codes == nullptr) {
+            kinds.push_back(0);
+        } else if (i > 0 && kinds[i - 1] != 0 && list[i - 1].source == source) {
+            kinds.push_back(kinds[i - 1]);
+        } else {
+            kinds.push_back(KindsOf(source, query, before, beforeClass, lookupContext.cued));
+            anyKind |= kinds.back();
+            Add(rules, kRuleIndex.sources[RuleIndex::Source(source)]);
+            Add(rules, kRuleIndex.endings[RuleIndex::Ending(source)]);
+        }
     }
-    const RuleSet& rules = RulesFor(query);
+    for (; anyKind != 0; anyKind &= anyKind - 1) Add(rules, kRuleIndex.kinds[static_cast<std::size_t>(std::countr_zero(anyKind))]);
+    const auto drop = [&](const RuleSet& set) {
+        for (std::size_t w = 0; w < rules.size(); w++) rules[w] &= ~set[w];
+    };
+    static constexpr RuleSet kBeforeKun = RulesOf({ConstraintContext::BeforeKunOfName});
+    if (query.substr(0, reach + std::string_view("くん").size()).find("くん") == std::string_view::npos && !following.starts_with("くん")) {
+        drop(kBeforeKun);
+    }
+    static constexpr RuleSet kAfterNumeral = RulesOf({ConstraintContext::AfterNumeral, ConstraintContext::AfterNumeralBeforeKurai,
+                                                      ConstraintContext::NameAfterNumeral, ConstraintContext::CounterCutsWord});
+    if (!AfterNumeral(adjacent)) drop(kAfterNumeral);
     for (std::size_t w = 0; w < rules.size(); w++) for (uint64_t bits = rules[w]; bits != 0; bits &= bits - 1) {
         const ConstraintRule& rule = kRules[w * 64 + static_cast<std::size_t>(std::countr_zero(bits))];
-        // Every candidate source is a prefix of the query, so a rule's source can only match one then.
-        if (rule.word == ConstraintWord::Source && !StartsLike(query, rule.source)) continue;
-        const uint32_t kind = KindAlone(rule.word) ? uint32_t{1} << static_cast<unsigned>(rule.word) : 0;
-        if ((unfit & kind) != 0) continue;
-        if (!kun && rule.context == ConstraintContext::BeforeKunOfName) continue;
+        // Every candidate source is a prefix of the query.
+        if (rule.word == ConstraintWord::Source && !query.starts_with(rule.source)) continue;
         if (rule.context == ConstraintContext::CutsFunctionWord && !HoldsFunctionWord(query, list)) continue;
-        bool fits = false;
         std::size_t i = 0;
         while (i < list.size()) {
             const std::string_view source = list[i].source;
-            // The cheap word test first: most rules name a word that most candidates are not.
-            if (source.empty() || list[i].codes == nullptr || !WordFits(rule, source, before, beforeClass, lookupContext.cued)) {
+            if (kinds[i] == 0 || !(rule.word == ConstraintWord::Source         ? source == rule.source
+                                   : rule.word == ConstraintWord::EndsInSource ? source.ends_with(rule.source)
+                                                                               : (kinds[i] & KindBit(rule.word)) != 0)) {
                 i++;
                 continue;
             }
-            fits = true;
             // Most words with a kanji have no なんだ after them.
             if (rule.reject == ConstraintReject::ActionVerbs &&
                 !(query.size() > source.size() ? query.substr(source.size()) : std::string_view(following)).starts_with(rule.follows)) {
@@ -1478,23 +1656,25 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
                                             [&](const dict::Candidate& c) { return c.source == source; });
             const std::string_view after = query.size() > source.size() ? From(query, static_cast<long>(source.size()))
                                                                          : std::string_view(following);
+            // Whether a letter stands behind the end of after.
+            const bool more = query.size() > source.size() ? goesOn : settings.blankAhead;
             if (!first ||
                 (rule.word == ConstraintWord::SuruCausative && !CausativeOfNoun(list, source)) ||
                 (rule.context == ConstraintContext::NotAfterNoun       ? !NotAfterNoun(head)
                  : rule.context == ConstraintContext::ParticleSplit    ? !ParticleSplit(head, source, query, list)
                  : rule.context == ConstraintContext::TeruAfterStem
-                     ? !ContextFits(rule, list, source, after, before, previous, adjacent, preceding, lead) ||
+                     ? !ContextFits(rule, list, source, after, more, before, previous, adjacent, preceding, lead) ||
                            !TeStemBefore(head)
                  : rule.context == ConstraintContext::CounterCutsWord
-                     ? !ContextFits(rule, list, source, after, before, previous, adjacent, preceding, lead) ||
+                     ? !ContextFits(rule, list, source, after, more, before, previous, adjacent, preceding, lead) ||
                            !CounterCutsWord(source, query, list)
                  : rule.context == ConstraintContext::BeforeTopicTte
-                     ? !ContextFits(rule, list, source, after, before, previous, adjacent, preceding, lead) ||
+                     ? !ContextFits(rule, list, source, after, more, before, previous, adjacent, preceding, lead) ||
                            TeAspectAt(after.substr(std::string_view("って").size()))
                  : rule.context == ConstraintContext::AfterNounBeforeListed
-                     ? !ContextFits(rule, list, source, after, before, previous, adjacent, preceding, lead) ||
+                     ? !ContextFits(rule, list, source, after, more, before, previous, adjacent, preceding, lead) ||
                            !AfterNoun(lead.Text())
-                 : !ContextFits(rule, list, source, after, before, previous, adjacent, preceding, lead))) {
+                 : !ContextFits(rule, list, source, after, more, before, previous, adjacent, preceding, lead))) {
                 i++;
                 continue;
             }
@@ -1699,8 +1879,10 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
                 i++;
                 continue;
             }
+            const uint32_t kindsHere = kinds[i];
             for (auto k = rejected.rbegin(); k != rejected.rend(); ++k) {
                 list.erase(list.begin() + static_cast<std::ptrdiff_t>(*k));
+                kinds.erase(kinds.begin() + static_cast<std::ptrdiff_t>(*k));
             }
             found.count -= static_cast<int>(rejected.size());
             if (nameCodes == nullptr) continue;  // list[i] is the next source now
@@ -1714,18 +1896,20 @@ void Worker::ApplyConstraints(dict::Candidates& found, std::string_view query) {
             e.file = -2;
             e.line = nameId;
             e.name = true;
-            // A name the くん shows stands inside a kana run too, where a row of the name layer does not (KanaBounded).
-            e.nameLayer = rule.reject != ConstraintReject::AdjectiveForName;
+            // A name the くん shows, or a cue shows in place of the word (くるみは), stands inside a kana run too, where a row
+            // of the name layer does not (KanaBounded).
+            e.nameLayer = rule.reject != ConstraintReject::AdjectiveForName &&
+                          !(rule.reject == ConstraintReject::NonCuedName && AllOfClass(source, kClassHiragana));
             dict::Candidate name;
             name.source = e.key;
             name.target = e.target;
             name.codes = e.codes;
             name.user = &e;
             list.insert(list.begin() + static_cast<std::ptrdiff_t>(rejected.front()), name);
+            kinds.insert(kinds.begin() + static_cast<std::ptrdiff_t>(rejected.front()), kindsHere);
             found.count++;
             i++;
         }
-        if (!fits) unfit |= kind;
     }
 }
 

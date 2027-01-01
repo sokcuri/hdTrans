@@ -127,3 +127,37 @@ cx:potential-na-quote:10	混んでいるなと注意を払った。	lacks:말라
 cx:potential-na-quote:10	人が集まっているなと車を止めた。	사람이 모여 있다고 차를 세웠다.	fix	rewrites
 cx:potential-na-quote:10	頑張っているなと褒められた。	힘내고 있다고 칭찬받았다.	fix	rewrites
 cx:potential-na-quote:12	走っているなと言って車を止めた。	달리고 있다고 해 차를 세웠다.	fix	rewrites
+cx:potential-na-quote:10	値段が高すぎるなと思った。	가격이 너무 비싸다고 생각했다.	fix	rewrites
+cx:potential-na-quote:12	静かすぎるなという感じだ。	너무 조용하다는 느낌이다.	fix	rewrites
+cx:potential-na-quote:10	食べすぎるなと言われた。	과식하지 말라는 말을 들었다.	keep	rewrites
+cx:potential-na-quote:10	厳しすぎるなと注意した。	너무 어렵지 말라고 주의했다.	keep	rewrites
+cx:potential-na-quote:10	優しすぎるなと叱られた。	너무 다정하지 말라고 꾸중들었다.	keep	rewrites
+cx:potential-na-quote:10	早すぎるなと止められました。	너무 빠르지 말라고 제지당했습니다.	keep	rewrites
+cx:potential-na-quote:10	甘すぎるなと釘を刺された。	has:너무 달지 말라고	keep	rewrites
+cx:potential-na-quote:10	真面目すぎるなって注意されました。	너무 성실하지 말라고 주의받았습니다.	keep	rewrites
+cx:potential-na-quote:10	優し過ぎるなと母にしかられた。	너무 다정하지 말라고 어머니에게 야단맞았다.	keep	rewrites
+cx:potential-na-quote:10	きびしすぎるなと部下に命じた。	너무 엄격하지 말라고 부하에게 명했다.	keep	rewrites
+cx:potential-na-quote:10	静かすぎるなと厳しく注意を受けた。	has:너무 조용하지 말라고	keep	rewrites
+cx:potential-na-quote:10	優しすぎるなと部下を諭した。	너무 다정하지 말라고 부하를 타일렀다.	keep	rewrites
+cx:potential-na-quote:12	厳しすぎるなという命令だ。	너무 어렵지 말라는 명령이다.	keep	rewrites
+cx:potential-na-quote:10	人が多すぎるなと驚いた。	사람이 너무 많다고 놀랐다.	fix	rewrites
+cx:potential-na-quote:10	遠すぎるなと言った。	너무 멀다고 했다.	fix	rewrites
+cx:potential-na-quote:10	この部屋は寒すぎるなと文句を言った。	이 방은 너무 춥다고 불평했다.	fix	rewrites
+cx:potential-na-quote:10	うるさすぎるなと怒った。	너무 시끄럽다고 화냈다.	fix	rewrites
+cx:potential-na-quote:10	早すぎるなと車を止めた。	너무 빠르다고 차를 세웠다.	fix	rewrites
+cx:potential-na-quote:10	高すぎるなと値下げを求めた。	lacks:말라	fix	rewrites
+cx:potential-na-quote:10	高すぎるなと指示を仰いだ。	lacks:말라	fix	rewrites
+cx:potential-na-quote:10	高すぎるなと思って店員に頼んだ。	lacks:말라	fix	rewrites
+cx:potential-na-quote:12	ちょっと早すぎるなという感覚だ。	조금 너무 빠르다는 감각이다.	fix	rewrites
+cx:potential-na-quote:12	高すぎるなっていう話だ。	lacks:말라	fix	rewrites
+cx:potential-na-quote:14	高すぎるなってば。	너무 높다니까.	fix	rewrites
+cx:potential-na-quote:10	声が大きすぎるなと注意された。	목소리가 너무 크다고 주의받았다.	fix	rewrites
+cx:potential-na-quote:10	遅刻が多すぎるなと叱られた。	지각이 너무 많다고 꾸중들었다.	fix	rewrites
+cx:potential-na-quote:10	字がちょっと汚すぎるなと先生に注意された。	lacks:말라	fix	rewrites
+cx:potential-na-quote:10	歩くのが遅すぎるなと注意された。	lacks:말라	fix	rewrites
+cx:potential-na-quote:10	口が悪すぎるなと注意された。	lacks:말라	fix	rewrites
+cx:potential-na-quote:12	声が大きすぎるなという注意を受けた。	목소리가 너무 크다는 주의를 받았다.	fix	rewrites
+cx:potential-na-quote:10	厳しすぎるなと先生が注意した。	너무 어렵지 말라고 선생님이 주의했다.	keep	rewrites
+cx:potential-na-quote:10	怖いが厳しすぎるなと注意した。	has:너무 어렵지 말라고	keep	rewrites
+cx:potential-na-quote:10	遠すぎるなと止めることにした。	너무 멀다고 멈추기로 했다.	fix	rewrites
+cx:potential-na-quote:10	寒すぎるなと途中で止めた。	너무 춥다고 도중에 멈추었다.	fix	rewrites

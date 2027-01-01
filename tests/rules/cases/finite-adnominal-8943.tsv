@@ -1,0 +1,16 @@
+# 규칙: LEX-8943
+rule	input	expected	kind	layer
+constraint:itta-no-finite	そういったのに聞かない。	lacks:그런 것	fix	lookup
+constraint:itta-no-finite	彼もそういったのだ。	lacks:그런 것	fix	lookup
+constraint:itta-no-finite	そういった人が多い。	그런 사람이 많다.	keep	lookup
+dict:w:49777	そういったのが広がる。	그런 것이 퍼진다.	fix	lookup
+dict:w:49778	こういったのを見て育った。	이런 것을 보고 자랐다.	fix	lookup
+dict:w:49777	そういうのが好きだ。	그런 것을 좋아한다.	keep	lookup
+dict:w:49784	彼は毅然とする。	그는 의연하다.	fix	lookup
+dict:w:49784	毅然とする態度	의연한 태도	keep	lookup
+dict:w:49785	彼は超然としている。	그는 초연하다.	fix	lookup
+dict:w:49785	超然としている人	초연한 사람	keep	lookup
+dict:w:49783	高価につくからね。	비싸게 드니까.	fix	lookup
+dict:w:49783	高価な服	고가의 옷	keep	lookup
+dict:w:49781	あの犬は馬鹿でかいね。	그 개는 엄청나게 크네.	fix	lookup
+dict:w:49781	馬鹿な犬	바보같은 개	keep	lookup

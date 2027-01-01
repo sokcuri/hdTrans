@@ -151,6 +151,12 @@ StageObserver TraceObserver(TraceCollector& collector, const StageObserver& down
             next.composed(next.context, chunk, sentence, pieces);
         };
     }
+    if (downstream.dropped) {
+        out.dropped = [](void* context, int chunk, int sentence, const std::vector<std::string>& runs) {
+            const auto& next = static_cast<TraceCollector*>(context)->downstream;
+            next.dropped(next.context, chunk, sentence, runs);
+        };
+    }
     if (downstream.cleaned) {
         out.cleaned = [](void* context, const output::Pieces& pieces) {
             const auto& next = static_cast<TraceCollector*>(context)->downstream;

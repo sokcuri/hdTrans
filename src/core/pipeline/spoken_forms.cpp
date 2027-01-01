@@ -928,8 +928,11 @@ bool ProhibitionJanai(std::string_view s, size_t pos, Match& m) {
     const std::string_view before = s.substr(0, pos);
     const text::Rune last = pos > 0 ? LastRune(before) : text::Rune{};
     const char32_t b = last.cp;
-    // うん is the answer (うんうんじゃねえよ), not a verb in う.
-    if (m.group[1] == "う" && !IsKanjiClass(b) && (!IsHiraganaRune(b) || In(b, U"うん"))) return false;
+    // うん is the answer (うんうんじゃねえよ), not a verb in う, and そういう is no verb (そういうんじゃない。 그런 것이 아니다).
+    if (m.group[1] == "う" && ((!IsKanjiClass(b) && (!IsHiraganaRune(b) || In(b, U"うん"))) || before.ends_with("そうい") ||
+                               before.ends_with("こうい") || before.ends_with("ああい") || before.ends_with("どうい"))) {
+        return false;
+    }
     // す after two kanji, katakana or a particle is する said す (信用すんじゃねえ, 気にすんじゃねえ); after
     // one kanji it ends a verb (出すんじゃない); after other kana it may be either (落とす, 扱いする).
     const bool suru = m.group[1] == "す" && pos > 0 &&
@@ -999,13 +1002,11 @@ bool ProhibitionJanai(std::string_view s, size_t pos, Match& m) {
             // と closes the quote at the end or before a mark; って, which also explains what is not so (そんな
             // つもりで来るんじゃないって 오는 게 아니라고), only before ！ or a verb of saying.
             Match e;
-            const bool adnominal = m.group[1] == "う" && (before.ends_with("そうい") || before.ends_with("こうい") ||
-                                                          before.ends_with("ああい") || before.ends_with("どうい"));
             const bool closes = quote == "と" ? EndGroup(s, r, U"！!」』", e) : EndGroup(s, r, U"！!", e) && r < s.size();
             // ということ, というの name a fact, not a saying (書くんじゃないということだ 쓰는 게 아니라는 것이다).
             const bool fact = quote == "と" && (rest.starts_with("いうこと") || rest.starts_with("いう事") || rest.starts_with("いうの") ||
                                                 rest.starts_with("いうわけ"));
-            if (!adnominal && !fact && (verb || closes)) {
+            if (!fact && (verb || closes)) {
                 m.group[3] = quote;
                 m.group[2] = verb ? std::string_view() : e.group[2];
                 m.end = verb ? r : e.end;
@@ -1060,7 +1061,9 @@ bool ProhibitionJanai(std::string_view s, size_t pos, Match& m) {
     }
     // The rough rebuke before a word of follower.prohibition-pause (話しかけんじゃねえこのクズども, ふざけんじゃねえぞこの野郎)
     // ends there, with a pause that is not written: group 4 set, and group 5 the particle.
-    if (nee && dict::StartsWithMember(HDTRANS_CLASS("follower.prohibition-pause"), s.substr(q)) > 0) {
+    // So does any rebuke at a half-width space, but for one that a particle or a copula goes on from (来るんじゃない かな).
+    const bool spaced = At(s, q).cp == U' ' && q + 1 < s.size() && !In(At(s, q + 1).cp, U"かのとっでだ");
+    if (spaced || (nee && dict::StartsWithMember(HDTRANS_CLASS("follower.prohibition-pause"), s.substr(q)) > 0)) {
         m.group[2] = Span(s, q, q);
         m.group[4] = m.group[2];
         m.group[5] = Span(s, p, q);
@@ -1454,12 +1457,12 @@ bool KansaiNegative(std::string_view s, size_t pos, Match& m) {
 // これもやろ) or starts a sentence or a clause (よし、やろか), nor the やろ of 野郎 after a
 // demonstrative or ばか (このやろが, バカやろって), nor after the Kansai adverbial う of an
 // adjective of one kanji (景気良うやろか, 早うやろ), which describes a verb. Nor after a polite
-// ます or ません, which takes no copula (なりますやろか), a Kansai negative へん the spoken forms
-// could not read (気ぃつかへん) or a noun quoted by いう without と (平和いうんじゃろうか), which
-// leave the predicate unread.
+// ます or ません, which takes no copula (なりますやろか), or a noun quoted by いう without と
+// (平和いうんじゃろうか), which leaves the predicate unread. The Kansai negative へん of a stem in kana
+// is read after this (バレへんやろか: RewriteKansaiNegativeKana).
 bool BeforeCopula(std::string_view s, size_t pos) {
     const std::string_view head = s.substr(0, pos);
-    if (head.empty() || head.ends_with("へん") || head.ends_with("ます") || head.ends_with("ません")) return false;
+    if (head.empty() || head.ends_with("ます") || head.ends_with("ません")) return false;
     if (head.ends_with("いうん")) {
         const std::string_view quoted = head.substr(0, head.size() - std::string_view("いうん").size());
         if (!quoted.ends_with("と") && !quoted.ends_with("って")) return false;
@@ -1492,16 +1495,20 @@ bool OpenParticleAt(std::string_view s, size_t p) {
     return false;
 }
 
+// Whether a comma that text follows stands at p.
+bool MidComma(std::string_view s, size_t p) { return OneOf(s, p, U"、，") && p < s.size(); }
+
 // The conjecture of the copula (だろう) in Kansai やろ and in the じゃろ(う) of western and old
 // speech, before a particle that leaves the predicate open, after what the copula follows
 // (なんやろか, 増えるやろね, お前やろが書く, あるじゃろうな, もらえんじゃろうか), and そやろ, せやろ,
-// どやろ at the start of a word: the analysis reads them as だろう. A sentence-final one is read
-// by the end rows. Not the volitional of やる (BeforeCopula).
+// どやろ at the start of a word: the analysis reads them as だろう. Before a comma that the sentence
+// goes on after it is the casual だろ (分かるやろ、お前 알겠지, 너; どうやろ、 어떨까,). A sentence-final one
+// is read by the end rows. Not the volitional of やる (BeforeCopula).
 bool KansaiConjecture(std::string_view s, size_t pos, Match& m) {
     size_t p = pos;
     // The ね of the Kansai ねん after ん is the の of んだ (乗ってんねやろな 乗ってんだろうな).
-    if (s.substr(0, pos).ends_with("ん") && Lit(s, p, "ねやろ") && OpenParticleAt(s, p)) {
-        m.group[1] = "だろう";
+    if (size_t q = pos; s.substr(0, pos).ends_with("ん") && Lit(s, p, "ねやろ") && (OpenParticleAt(s, p) || MidComma(s, q = p))) {
+        m.group[1] = q == pos ? "だろう" : "だろ";
         m.end = p;
         return true;
     }
@@ -1518,7 +1525,13 @@ bool KansaiConjecture(std::string_view s, size_t pos, Match& m) {
         if (!Lit(s, p, "じゃろ")) return false;
         if (size_t q = p; Lit(s, q, "う") && OpenParticleAt(s, q)) p = q;
     }
-    if (!OpenParticleAt(s, p)) return false;
+    if (!OpenParticleAt(s, p)) {
+        // Not after the adverb of an adjective, which やろう follows (仲良くやろ、みんな).
+        if (!s.substr(0, p).ends_with("やろ") || !MidComma(s, p) || head.ends_with("く")) return false;
+        // だろう after a past and どう, which the analysis reads before a comma (作ったやろ、これ; どうやろ、これ)
+        const char32_t last = LastRune(head).cp;
+        m.group[2] = last == U'た' || last == U'だ' || head.ends_with("どう") ? "だろう" : "だろ";
+    }
     if (politeNegative) m.group[1] = "でしょう";
     m.end = p;
     return true;
@@ -1526,9 +1539,10 @@ bool KansaiConjecture(std::string_view s, size_t pos, Match& m) {
 
 std::string ReplaceKansaiConjecture(const Match& m) {
     if (!m.group[1].empty()) return std::string(m.group[1]);
+    const std::string_view guess = m.group[2].empty() ? std::string_view("だろう") : m.group[2];
     if (m.group[0].starts_with("ど")) return "どうだろう";
-    if (m.group[0].starts_with("そ") || m.group[0].starts_with("せ")) return "そうだろう";
-    return "だろう";
+    if (m.group[0].starts_with("そ") || m.group[0].starts_with("せ")) return Cat({"そう", guess});
+    return std::string(guess);
 }
 
 std::string ReplaceKansaiNegative(const Match& m) {
@@ -1644,11 +1658,18 @@ bool InterrogativeBefore(std::string_view head) {
 thread_local const RunLookup* toruRuns = nullptr;
 
 // Whether the text before pos ends in the stem of an ichidan verb of the dictionary, whose て form is the stem itself: a kana
-// of the i or e row after a kanji or another kana (なめ, 食べ, 起き), or one kanji (見, 寝). Not one kana alone (め), not a
-// stem a longer word holds (the 来 of 未来, the 治 of 見鏡耕治), and none where a word goes on into the と.
+// of the i or e row after a kanji or another kana (なめ, 食べ, 起き), or one kanji (見, 寝), or a run of katakana that spells
+// one (ナメ, バレ). Not one kana alone (め), not a stem a longer word holds (the 来 of 未来, the 治 of 見鏡耕治), and none where a
+// word goes on into the と.
 bool IchidanStemBefore(std::string_view s, size_t pos) {
     if (toruRuns == nullptr || toruRuns->vowelStem == nullptr || pos == 0) return false;
     const char32_t last = LastRune(s.substr(0, pos)).cp;
+    if (IsKatakanaRune(last)) {
+        size_t from = pos;
+        while (from > 0 && IsKatakanaRune(LastRune(s.substr(0, from)).cp)) from -= LastRune(s.substr(0, from)).size;
+        const std::string_view run = Span(s, from, pos);
+        return text::RuneCount(run) >= 2 && toruRuns->vowelStem(toruRuns->context, KatakanaToHiragana(run));
+    }
     if (!In(last, U"いきしちにひみりぎじびえけせてねへめれげぜでべ") && !IsKanjiClass(last)) return false;
     const auto holds = [&](size_t at, size_t end) { return toruRuns->holds != nullptr && toruRuns->holds(toruRuns->context, s, at, end); };
     // a word that goes on into the と
@@ -2149,7 +2170,15 @@ bool ContractedToru(std::string_view s, size_t pos, Match& m) {
             size_t q = p;
             if (!Lit(s, q, ending)) continue;
             const size_t end = q;
-            if (!OneOf(s, q, U"！!？?。、…‥」』ぞよわがけでなのやっん") && end != s.size()) continue;
+            // the じゃ of じゃないか and じゃん, which the dialect stage writes for やないか and やん, and the だろ of やろ too; the guess
+            // だろう keeps the state (変わっとるやろう 바뀌어 있겠지)
+            const std::string_view after = s.substr(end);
+            const bool guess = after.starts_with("だろ") && !after.starts_with("だろう");
+            if (!OneOf(s, q, U"！!？?。、…‥」』ぞよわがけでなのやっん") && !after.empty() && !after.starts_with("じゃ") && !guess) continue;
+            // Group 4 is set before だろ and the じゃないか or じゃん that ends the sentence, which are read after the casual てる.
+            size_t r = end;
+            const bool closes = (Lit(s, r, "じゃないか") || Lit(s, r, "じゃん")) && (r == s.size() || In(At(s, r).cp, U"。！？!?…‥"));
+            m.group[4] = guess || closes ? after : std::string_view();
             m.group[2] = Span(s, p, end);
             m.group[3] = Span(s, end, q);
             m.end = q;
@@ -2173,7 +2202,7 @@ std::string ReplaceContractedToru(const Match& m) {
     const std::string_view contracted = voiced ? "ど" : "と";
     const std::string_view stem = g.group[1].substr(0, g.group[1].size() - contracted.size());
     std::string_view ending;
-    if (g.group[2] == "る") ending = "いる";
+    if (g.group[2] == "る") ending = m.group[4].empty() ? "いる" : "る";  // スベっとるだろ スベってるだろ
     else if (g.group[2] == "った") ending = "いた";
     else if (g.group[2] == "らん") ending = "いない";
     else if (g.group[2] == "れ") ending = "いろ";
@@ -2868,27 +2897,46 @@ std::string SpokenForms(std::string_view in, bool exclamationNa, bool dialectFor
         // name and honorific of おーしまくんじゃない); a する read from す and a て form of てる are verbs.
         const std::string_view source = text;
         text = ReplaceAll(text, ProhibitionJanai, [&](const Match& m) {
+            const std::string_view stem = source.substr(0, m.begin);
+            const bool teru = m.group[1] == "る" && (stem.ends_with("て") || stem.ends_with("で") ||
+                                                     stem.ends_with("てい") || stem.ends_with("でい"));
+            const bool paused = m.group[4].data() != nullptr;
             if (runs.verb != nullptr && m.group[1] != "する") {
                 // group 1 is the last kana of the verb, at the start of the match
                 const std::string_view verb = source.substr(0, m.begin + m.group[1].size());
-                // What one can do is not forbidden: いけるんじゃない says it seems to work.
-                if (dict::EndsWithMember(HDTRANS_CLASS("verb.can-do"), verb) > 0) return Group1Plus(m, "んじゃないの");
-                const std::string_view stem = verb.substr(0, m.begin);
-                const bool teru = m.group[1] == "る" && (stem.ends_with("て") || stem.ends_with("で") ||
-                                                         stem.ends_with("てい") || stem.ends_with("でい"));
+                // What one can do is not forbidden: いけるんじゃない, 住めるんじゃない say it seems to work.
+                if (dict::EndsWithMember(HDTRANS_CLASS("verb.can-do"), verb) > 0 ||
+                    (m.group[1] == "る" && !stem.empty() && PotentialStem(source, stem.size() - LastRune(stem).size, runs))) {
+                    return paused && At(source, m.end).cp == U' ' ? std::string(m.group[0]) : Group1Plus(m, "んじゃないの");
+                }
                 // A verb spelled in katakana is the verb in hiragana (ナメるんじゃねえ なめる).
                 const std::string kana = KatakanaToHiragana(verb);
                 if (!teru && !runs.verb(runs.context, verb) && (kana == verb || !runs.verb(runs.context, kana))) {
                     return std::string(m.group[0]);
                 }
             }
-            if (!m.group[3].empty()) return Cat({m.group[1], "な", m.group[3], m.group[2]});
-            if (m.group[4].data() != nullptr) {
-                std::string paused = Cat({m.group[1], m.group[5].empty() ? "な、" : "なよ、"});
-                text::AppendRune(paused, output::kSilentComma);
-                return paused;
+            // Two kanji that spell a verb of the dictionary with the す are that verb, not する said short (見逃すんじゃねえぞ; not 自殺すんじゃねえぞ);
+            // so is the second one alone where the two are no word (声出すんじゃないよ; not 提出すんじゃねえぞ).
+            std::string_view end = m.group[1];
+            if (end == "する" && runs.verbForm != nullptr) {
+                const text::Rune last = LastRune(stem);
+                std::string_view head = stem;
+                for (int k = 0; k < 2; k++) head.remove_suffix(LastRune(head).size);
+                const std::string_view two = stem.substr(head.size());
+                if (runs.verbForm(runs.context, Cat({two, "す"})) ||
+                    (IsKanjiClass(last.cp) && runs.word != nullptr && !runs.word(runs.context, two) &&
+                     runs.verbForm(runs.context, Cat({stem.substr(stem.size() - last.size), "す"})))) {
+                    end = "す";
+                }
             }
-            return Group1Plus(m, "なよ");
+            if (!m.group[3].empty()) return Cat({end, "な", m.group[3], m.group[2]});
+            if (paused) {
+                // With よ, as な alone is a remark after a subject (お前が泣くな、 우는구나) and after て (見てるな 보고 있네).
+                std::string out = Cat({end, "なよ、"});
+                text::AppendRune(out, output::kSilentComma);
+                return out;
+            }
+            return Cat({end, "なよ", m.group[2]});
         });
         text = ReplaceAll(text, AppealJanai, [](const Match& m) {
             const Match g = Rematch(m, AppealJanai);

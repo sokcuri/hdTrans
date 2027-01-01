@@ -1,9 +1,11 @@
 # Inputs of the measured sets (tools/measure.sh) that drop text, per set (tools/drops.py --sets; ctest
 # sets.drops). A change that makes more inputs drop text fixes them; one that makes fewer passes and may
 # lower its row (--update), which a release does. A set whose number of inputs differs from its row is not compared and gets a
-# warning: the data changed, and --update with that data writes its row again.
-set	inputs	drops	unplaced
+# warning: the data changed, and --update with that data writes its row again. The rows corpus, sample and
+# examples keep an older count of kana in the column unwritten, which also held runs that are written as
+# heard: an upper bound until their data is counted again.
+set	inputs	drops	unwritten
 corpus	64615	1052	2018
 sample	39999	297	735
-docs	18517	174	369
+docs	18517	174	209
 examples	3635	15	42

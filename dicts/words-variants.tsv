@@ -101,9 +101,9 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 御話し中	말씀 도중	N110			GN							jisjk:165859
 御話中	말씀 도중	N110			GN							jisjk:165859
 御洒落	세련%D5@	G8U0			GN							jisjk:119535
-カチカチ	톡톡	E301			GN							jisjk:117256
+カチカチ	똑딱똑딱	N110			GN							jisjk:117256
 カチカチ	딱딱%A1@	G8U0			GN							jisjk:121414
-カチコチ	톡톡	E301			GN							jisjk:117256
+カチコチ	딱딱	E301			GN							jisjk:117256
 カチコチ	딱딱%A1@	G8U0			GN							jisjk:121414
 カッチカチ	톡톡	E301			GN							jisjk:117256
 カッチカチ	딱딱%A1@	G8U0			GN							jisjk:121414
@@ -702,7 +702,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 エアリア	에리어	N110	VPl		GN							jisjk:44496
 エリアマーケティング	에리어 마케팅	N110			BZ							jisjk:348934
 エル・ドラド	엘도라도	N110	VPl		GN							jisjk:157979
-エルニニョ	엘리뇨	N110	VFr		GN							jisjk:44519
+エルニニョ	엘니뇨	N110	VFr		GN							jisjk:44519
 エレクトロニック・コテージ	재택근무식 주택	N110	VBl		GN							jisjk:152075
 エレクトロニック・ファイル	일렉트로닉 파일	N110	VEl		GN							jisjk:152077
 エレクトロニック・メール	전자 우편	N110			GN							jisjk:157985
@@ -3544,6 +3544,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 意味深重	의미 심장%A1@	G8U0			GN							jisjk:119383
 為てや	해 &CJ@	M428			GN				xxx llm			w:593
 為てや	속&AJ@	M428			GN				llm			w:594
+手こず	애&HU@	M428	SFl		GN							jisjk:144202
 成り手	적격자	I110	VHn		GN							jisjk:41412
 成り手	되려는 사람	I110			GN				xxx llm	1		w:916
 成手	적격자	I110	VHn		GN							jisjk:41412
@@ -3927,7 +3928,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 俄造り	급조	I110			GN							jisjk:41421
 にわか勉強	벼락치기 공부	I110			GN							jisjk:77228
 俄か勉強	벼락치기 공부	I110			GN							jisjk:77228
-わが党	동지	I110	VHn		GN							jisjk:77244
+わが党	우리 당	I110	VHn		GN							jisjk:77244
 我党	동지	I110	VHn		GN							jisjk:77244
 わが事	자기 일	N110			GN							jisjk:256861
 我がもの	내것	I110			GN							jisjk:77245
@@ -4666,10 +4667,10 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 口どめ	입막음	I110		HdHc	GN							jisjk:62796
 口だし	말참견	I110	UTs	Hd	GN							jisjk:62797
 口性な	말이 $D4@	H7N0			GN							jisjk:5401
-口性な	욕이 헤$AA@	H7U0			GN							jisjk:120442
+口性な	욕이 헤$Kt@	H7U0			GN							jisjk:120442
 口性な	수다스$G7@	H7N0	SFlUTs		GN							jisjk:360130
 口性無	말이 $D4@	H7N0			GN							jisjk:5401
-口性無	욕이 헤$AA@	H7U0			GN							jisjk:120442
+口性無	욕이 헤$Kt@	H7U0			GN							jisjk:120442
 口性無	수다스$G7@	H7N0	SFlUTs		GN							jisjk:360130
 口さき	말씨	N110			GN							jisjk:16745
 口なおし	입가심	N110	UTs		GN							jisjk:176092
@@ -5224,7 +5225,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 手前のほう	제 편	I120	VPl		GN							jisjk:75776
 手前味噌	자화자찬	N110			GN							jisjk:153606
 手ばや	재$C1@	H7U0			GN							jisjk:3245
-手ばや	재빠$KP@	H7N0			GN							jisjk:121711
+手ばや	재$C1@	H7N0			GN							jisjk:121711
 手おくれ	뒤늦음	I110			GN							jisjk:75791
 手おくれ	이미 늦음	I110			GN				xxx llm	1		w:16813
 手がら	공훈	N110			GN							jisjk:27218
@@ -8161,7 +8162,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 差出し人	발신인	I110			GN							jisjk:85541
 些事	사소한 일	N110			GN							jisjk:232513
 サバを読	속&AJ@	M445			GN							jisjk:117449
-散散	몹시 나%C9@	G8U0			GN							jisjk:122532
+散散	몹시 나%C8@	G8U0			GN							jisjk:122532
 散散	실컷	E300			GN				xxx llm			w:17455
 散散	호되게	E300			GN				llm			w:17456
 仕あげ	마무리	N110		Hd	GN							jisjk:71750
@@ -9264,8 +9265,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 水くみ	미즈쿠마	N130	QCTVPl		GN							jisjk:330581
 燃えがら	재	N110			GN							jisjk:253627
 木判	목판	N110	VPe		GN							jisjk:21911
-もの哀し	서글$AA@	H7M0			GN							jisjk:5562
-物哀し	서글$AA@	H7M0			GN							jisjk:5562
+もの哀し	서글$Kt@	H7M0			GN							jisjk:5562
+物哀し	서글$Kt@	H7M0			GN							jisjk:5562
 もの乞い	거지	N110	VHn		GN							jisjk:347953
 もの乞い	구걸	N110		Hd	GN							jisjk:356769
 もの思い	생각	N110	UFl	Hd	GN							jisjk:7570
@@ -10206,8 +10207,8 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 ヤジ馬	구경꾼	I110	VHn		GN							jisjk:41755
 野垂死	객사	I110			GN							jisjk:113158
 野曝し	해골	N110			GN							w:24894
-ヤボ用	사무적인 일	N110			GN							jisjk:254328
-やぼ用	사무적인 일	N110			GN							jisjk:254328
+ヤボ用	볼일	N110			GN							jisjk:254328
+やぼ用	볼일	N110			GN							jisjk:254328
 預かり人	보관인	N110	UQf		GN							jisjk:361776
 預かり人	수탁자	N110	UQf		BZ					-1		jisjk:361777
 かけ出し	신출내기	N110	VHn		GN							jisjk:7042
@@ -10727,7 +10728,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 にじり口	다실의 작은 출입문	N110	VBl		GN							jisjk:247905
 躙口	다실의 작은 출입문	N110	VBl		GN							jisjk:247905
 低回趣味	저회 취미	N110		Hd	GN							jisjk:244262
-底気味わる	어쩐지 기분 나$A5@	H7U0			GN							jisjk:5887
+底気味わる	어쩐지 기분 나$AG@	H7U0			GN							jisjk:5887
 との粉	숯돌가루	N110			GN							jisjk:246022
 砥粉	숯돌가루	N110			GN							jisjk:246022
 砥之粉	숯돌가루	N110			GN							jisjk:246022
@@ -10766,7 +10767,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 女もの	여자용품	N110	VQw		GN							jisjk:18205
 女ざかり	한창나이의 여자	N110	VHn		GN							jisjk:166398
 女ぎらい	여자 증오	I110		Hd	GN							jisjk:64305
-如在な	약삭빠$KP@	H7N0	SFl		GN							jisjk:121053
+如在な	약삭$C1@	H7N0	SFl		GN							jisjk:121053
 茹で卵	삶은 달걀	I110			GN							jisjk:106671
 茹で玉子	삶은 달걀	I110			GN							jisjk:106671
 若ハゲ	젊어서 대머리가 짐	N110			GN							jisjk:267926
@@ -12418,7 +12419,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 迷惑を掛け	폐를 끼&AO@	M427		Pn	GN							jisjk:342113
 目が効	분별력이 &HN@	M411		PnMa	GN	687	||1 &&2 U+0== "Lません" D+0= "분별력이 &M9@"	目が利의 어미가 ません으로 시작하면 분별력이 없다 계열로 번역을 바꾼다. (미발동: rare-word)				jisjk:92776
 目がき	분별력이 &HN@	M411		PnMa	GN	687	||1 &&2 U+0== "Lません" D+0= "분별력이 &M9@"	目が利의 어미가 ません으로 시작하면 분별력이 없다 계열로 번역을 바꾼다. (미발동: rare-word)				jisjk:92776
-眼が悪	시력이 나$A5@	H7U0			GN							jisjk:5533
+眼が悪	시력이 나$AG@	H7U0			GN							jisjk:5533
 女波	창녀	N110			GN							jisjk:98070
 目を眩ま	눈을 속&AJ@	M413			GN							jisjk:92784
 目を逸ら	눈을 &C8@	M433			GN							jisjk:92786
@@ -13258,7 +13259,6 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 スモガスボード	스뫼르고스보르드	N110			GN							w:5270
 頼りがい	부탁한 보람	N110			GN							jisjk:241744
 中だし	질내사정	I110		Hd	GN							jisjk:116661
-中田氏	질내사정	I110		Hd	GN							jisjk:116661
 身につ	자기 것이 &C6@	M411			GN							jisjk:93882
 買物客	쇼핑객	N110	VHn		GN							jisjk:160639
 楤の木	두릅나무	N110			GN							w:757
@@ -14209,7 +14209,7 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 うち粉	숫돌 가루	I110	VPe		GN							jisjk:126849
 即急	급속	N110		Dd	GN							jisjk:200801
 うちの者	가족	I110	VHn		GN							jisjk:64156
-気味わる	기분 나$A5@	H7N0	SFl		GN							jisjk:120318
+気味わる	기분 나$AG@	H7N0	SFl		GN							jisjk:120318
 金融引締め	금융긴축	N110	VMo		GN							jisjk:150999
 ハナ金	꽃의 금요일	N110	UMe		GN							jisjk:249905
 花キン	꽃의 금요일	N110	UMe		GN							jisjk:249905
@@ -15058,9 +15058,9 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 赤ひげ	붉은 수염	N110	VBp		GN							jisjk:124008
 山魚狗	자주호반새	N110	VAm		GN							jisjk:254391
 山魚狗	물총새과의 새	N110	VAm		GN							jisjk:254400
-タチが悪	질이 나$A5@	H7N0			GN							jisjk:136928
-質が悪	질이 나$A5@	H7N0			GN							jisjk:136928
-性質が悪	질이 나$A5@	H7N0			GN							jisjk:136928
+タチが悪	질이 나$AG@	H7N0			GN							jisjk:136928
+質が悪	질이 나$AG@	H7N0			GN							jisjk:136928
+性質が悪	질이 나$AG@	H7N0			GN							jisjk:136928
 み堂	불당	N110	VBlUCl		GN							jisjk:252508
 み堂	미도우	N130	QCTVPl		GN							jisjk:331185
 歯に絹着せな	있는 그대로 말$Kz@	H7U0			GN							jisjk:375073
@@ -18188,13 +18188,13 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 御伺い	방문&AV@	M459			GN							jisjk:351315
 御伺い	질문	N110	UTs	Hd	GN	4172	||1 &&2 ||2 S+1== "申し上げ" S+1== "申しあげ" P+1== "4**"	뒤에 申し上げ 또는 申しあげ 동사가 오면 お伺い를 질문으로 고른다. (미발동: rare-context)				jisjk:360154
 御伺い	질문&AV@	M459			GN	4906	||1 &&5 S+1== "た" P+1== "7**" S+2== "こと" S+3== "があ" P+3== "4**"	お伺い는 뒤에 희망 형용사 た와 こと·があ 구문이 이어지면 방문이 아닌 ‘질문하다’로 고른다.				jisjk:374576
-御伺い	&J7@	M459			GN	4929	||1 ||2 S-2== "ご意見" S-2== "意見"	お伺い는 두 단어 앞 표기가 ご意見·意見이면 묻다로 고른다. (미발동: rare-context)				jisjk:374731
+御伺い	&J7@	M459			GN	4929	||2 ||2 S-2== "ご意見" S-2== "意見" &&6 ||2 S-1== "に" S-1== "にも" P-1== "2**" P-2== "1**" A-2== "VHn" S-2!= "お宅" S-2!= "先方"	사람(お宅, 先方 제외) 뒤의 に, にも 다음이나 두 단어 앞 표기가 ご意見, 意見이면 お伺い를 묻다로 고른다.				jisjk:374731
 御伺	방문	N110		Hd	GN							jisjk:40600
 御伺	방문&AV@	M459			GN	2334	||1 &&5 P-1== "2**" S-2== "日" P-2== "1**" P-3== "1**" G-3== "NjNd"	お伺い 앞에 수사·日·조사가 차례로 있으면 방문하다를 고른다. (미발동: rare-context)				jisjk:265485
 御伺	방문&AV@	M459			GN							jisjk:351315
 御伺	질문	N110	UTs	Hd	GN	4172	||1 &&2 ||2 S+1== "申し上げ" S+1== "申しあげ" P+1== "4**"	뒤에 申し上げ 또는 申しあげ 동사가 오면 お伺い를 질문으로 고른다. (미발동: rare-context)				jisjk:360154
 御伺	질문&AV@	M459			GN	4906	||1 &&5 S+1== "た" P+1== "7**" S+2== "こと" S+3== "があ" P+3== "4**"	お伺い는 뒤에 희망 형용사 た와 こと·があ 구문이 이어지면 방문이 아닌 ‘질문하다’로 고른다.				jisjk:374576
-御伺	&J7@	M459			GN	4929	||1 ||2 S-2== "ご意見" S-2== "意見"	お伺い는 두 단어 앞 표기가 ご意見·意見이면 묻다로 고른다. (미발동: rare-context)				jisjk:374731
+御伺	&J7@	M459			GN	4929	||2 ||2 S-2== "ご意見" S-2== "意見" &&6 ||2 S-1== "に" S-1== "にも" P-1== "2**" P-2== "1**" A-2== "VHn" S-2!= "お宅" S-2!= "先方"	사람(お宅, 先方 제외) 뒤의 に, にも 다음이나 두 단어 앞 표기가 ご意見, 意見이면 お伺い를 묻다로 고른다.				jisjk:374731
 中華饅	중화만두	N110	VFd		GN							jisjk:375243
 イメージ・センサー	이미지 센서	N110			GN							jisjk:157255
 イメージ・センサ	이미지 센서	N110			GN							jisjk:157255
@@ -20814,3 +20814,5 @@ key	ko	pos	sem	gram	dict	rule	ctx	note	flags	prio	reading	id
 カンパン	건빵	N110	VFd		GN			LEX-4823: 乾パン				w:41814
 エンガワ	지느러미살	N110	VFd		GN			LEX-4823: 縁側 (생선)				w:41815
 ひっ付け	붙&AJ@	M437			GN			LEX-8060: ひっつける				w:41816
+見ぬ	간파&AV@	M431	USe		GN							jisjk:91804
+地しん	지진	N110	VFr		GN							jisjk:34608

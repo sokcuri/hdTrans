@@ -519,3 +519,13 @@ HD_TEST(userdict_validated_source_rows) {
     HD_REQUIRE(captured.out.errors.size() == 1);
     HD_CHECK_EQ(captured.out.errors[0].line, 9);
 }
+
+// White space goes from both ends, a cut or stray byte of one stays.
+HD_TEST(userdict_trim_space) {
+    const std::string_view cases[][2] = {
+        {"", ""}, {" ", ""}, {"　\t　", ""}, {"가", "가"}, {" a b ", "a b"}, {"\r\n가　나\xE2\x80\x83\xC2\xA0", "가　나"},
+        {"\xC2\x85x\xE1\x9A\x80", "x"}, {"x\xE3\x80", "x\xE3\x80"}, {"x\x80\x80", "x\x80\x80"},
+        {"\x80 x \x80", "\x80 x \x80"}, {"x\xE3　", "x\xE3"}, {"x\xF0\x9F\x98\x80 ", "x\xF0\x9F\x98\x80"},
+    };
+    for (const auto& c : cases) HD_CHECK_EQ(std::string(internal::TrimSpace(c[0])), std::string(c[1]));
+}

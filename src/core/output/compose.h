@@ -138,6 +138,10 @@ public:
     // The composed text of item i, as the composer's marker rules make it (action 0).
     std::string Build(int i);
 
+    // The kana the sentence composed last leaves out, in runs that hold one no row reads (--why, spec LEX-8922): the token
+    // and the byte a run starts at, the run, and the character before and after it in the token, tab-separated.
+    std::vector<std::string> Dropped() const;
+
     // Starts a composition of items without tokens (Build only).
     void Start(std::vector<ResolvedItem>& items, const Settings& settings, const Families& generated);
 
@@ -155,6 +159,7 @@ private:
         bool blank;
         bool empty;
         bool unknown;  // the item is no word of the dictionary (Nm)
+        int kept = 0;  // where the run that KeepDropped writes from here ends, 0 for none
     };
 
     std::string Build(int i, int action, std::string_view mode);

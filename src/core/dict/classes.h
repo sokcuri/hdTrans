@@ -11,8 +11,6 @@
 #include <utility>
 #include <vector>
 
-#include "classes_gen.h"
-
 namespace hdTrans::dict {
 
 namespace internal {
@@ -24,29 +22,9 @@ constexpr std::uint64_t ClassHash(std::string_view s) {
     return h;
 }
 
-constexpr bool KnownClass(std::string_view s) {
-    for (const std::string_view n : kClassNames) {
-        if (n == s) return true;
-    }
-    return false;
-}
-
-// Not constexpr: a name that classes.tsv lacks reaches it while the program is compiled, which
-// fails the compilation.
-void UnknownClassName();
-
 struct WordClass;
 
 }  // namespace internal
-
-// The name of a word class: a string literal of a set of classes.tsv, checked when the program is
-// compiled.
-struct ClassName {
-    std::string_view name;
-    consteval ClassName(const char* s) : name(s) {
-        if (!internal::KnownClass(name)) internal::UnknownClassName();
-    }
-};
 
 // A word class as the code names it: an id the process gives a name on its first use, in the order
 // of first use and never reused, with the class of the builtin table of that name (null for none,
@@ -59,11 +37,11 @@ struct ClassId {
 };
 
 // The ClassId of the set of classes.tsv that the string literal names, found once for the call
-// site.
+// site. The build checks the names (cmake/class_names.cmake): this header does not hold them, so
+// that a new class compiles no user of the classes again.
 #define HDTRANS_CLASS(literal)                                                                        \
     ([]() -> ::hdTrans::dict::ClassId {                                                               \
-        static const ::hdTrans::dict::ClassId id =                                                    \
-            ::hdTrans::dict::ClassId::Of(::hdTrans::dict::ClassName(literal).name);                   \
+        static const ::hdTrans::dict::ClassId id = ::hdTrans::dict::ClassId::Of("" literal);          \
         return id;                                                                                    \
     }())
 
@@ -105,6 +83,9 @@ struct WordClass {
     std::unordered_set<std::string_view> index;
     std::vector<ClassBucket> buckets;  // the members by size, smallest first
     std::u32string runes;              // sorted, when every member is one character; empty otherwise
+    // The first and the last characters of the members, a bit for each by the low bits of its last byte: most texts
+    // have another one and need no look at the members.
+    std::uint64_t firsts = 0, lasts = 0;
 };
 
 struct ClassError {
@@ -130,9 +111,10 @@ ClassTable ParseClasses(std::span<const std::string_view> lines);
 const WordClass* FindClass(const ClassTable& t, std::string_view name, std::uint64_t hash);
 // The parsed builtin classes.tsv.
 const ClassTable& BuiltinClasses();
-// StartsWithMember, EndsWithMember and InClassRune on class c.
-std::size_t MemberAtStart(const WordClass& c, std::string_view s);
-std::size_t MemberAtEnd(const WordClass& c, std::string_view s);
+// InClass, MemberAtStart, MemberAtEnd and InClassRune on class c.
+bool IsMember(const WordClass& c, std::string_view s);
+ClassHit MemberAtStart(const WordClass& c, std::string_view s);
+ClassHit MemberAtEnd(const WordClass& c, std::string_view s);
 bool RuneMember(const WordClass& c, char32_t cp);
 
 }  // namespace internal

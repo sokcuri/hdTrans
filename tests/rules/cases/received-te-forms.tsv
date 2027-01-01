@@ -42,6 +42,7 @@ constraint:te-stem-before-favour	それに比べていただいて、	거기에 
 constraint:te-stem-before-favour	病気がなおっていただいて。	병이 나아 주시고.	fix	lookup
 constraint:te-stem-before-favour	料理をとりわけていただいて。	요리를 나누어 담아 주시고.	fix	lookup
 constraint:te-stem-before-favour	昨日に比べて寒い	어제에 비해 춥다	keep	lookup
+constraint:te-stem-before-favour	前回に比べ ていただける量が多い	has:에 비해	keep	lookup
 constraint:hamukai-before-favour	刃向いていただいて。	거슬려 주시고.	fix	lookup
 constraint:hamukai-before-favour	刃向いはしない	저항은 하지 않는다	keep	lookup
 constraint:suru-causative-before-favour	観客を動転させていただいて。	관객을 놀라게 해 주시고.	keep	lookup

@@ -90,10 +90,10 @@ cx:na-observed:35	まだまだ成長するな あの人	아직도 성장하는�
 cx:na-observed:30	うれしいこと言ってくれるな｡ ああ｡	기쁜 말 해 주는구나. 아.	fix	rewrites
 cx:na-observed:35	けど スゲえ跳ぶな あいつ	하지만 대박 뛰는구나 저 녀석	fix	rewrites
 cx:na-observed:30	できるならばな。 フンッ 言ってくれるな。	할 수 있다면. 흥 말해 주는구나.	fix	rewrites
-cx:na-observed:35	《吐くな あいつ》 《増子：絶対 吐く》	《토하는구나 저 녀석》 《미시코：절대 토한다》	fix	rewrites
+cx:na-observed:35	《吐くな あいつ》 《増子：絶対 吐く》	《토하는구나 저 녀석》 《마스코：절대 토한다》	fix	rewrites
 cx:na-observed:35	来るな あいつ…	오는구나 저 녀석…	fix	rewrites
 cx:na-observed:30	言ってくれるな 羨まし一	말해 주는구나 선해 1	fix	rewrites
-cx:na-observed:30	嬉しいこと言ってくれるな え？ 拓兄さん｡	기쁜 말 해 주는구나? 히로시 형님.	fix	rewrites
+cx:na-observed:30	嬉しいこと言ってくれるな え？ 拓兄さん｡	기쁜 말 해 주는구나? 타쿠 형님.	fix	rewrites
 cx:na-observed:30	よくも まあ ぬけぬけと言ってくれるな。	잘도 뭐 태연히 말해 주는구나.	fix	rewrites
 cx:na-observed:35	《ずいぶん引きつけて打つな この人。	《꽤 끌어당겨 치는구나 이 사람.	fix	rewrites
 cx:na-observed:30	色々やってくれるな	여러 가지 해 주는구나	fix	rewrites
@@ -166,3 +166,5 @@ register:REG-18	「今日は寒いなぁ！」	「오늘은 춥네!」	keep	regi
 register:REG-18	「こだわりないなぁ」	has:없네	keep	register
 register:REG-18	「よく食うなぁ！」	「잘 먹는구나!」	keep	register
 register:REG-18	「きれいだなぁ！」	「예쁘구나!」	keep	register
+cx:na-observed:10	それにしても ますます臭うな	has:냄새나네	fix	rewrites
+cx:na-observed:10	「触るな」	!rule:cx:na-observed:10	keep	rewrites

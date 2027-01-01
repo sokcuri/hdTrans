@@ -488,6 +488,11 @@ constexpr NamedFeature kFeatures[] = {
          return false;
      }, 0},
     {"opens-line", [](Flusher& f, const Item* it) { return OpensLine(f.w, it); }, 0},
+    // OpensLine, and the line before this piece of it, cut at a space, ends a sentence or opens a quote (not 腰が痛うて 大儀じゃ).
+    {"opens-sentence", [](Flusher& f, const Item* it) {
+         const std::string_view before = f.w.settings.before;
+         return OpensLine(f.w, it) && (before.empty() || RuneIn(DecodeLastRune(before).cp, "。．.！？!?「『（(“"));
+     }, 0},
     // A note of mark.note opens the line: its words are sung (♬「ぼくは あるく」).
     {"sung-line",
      [](Flusher& f, const Item*) {
@@ -926,10 +931,13 @@ bool SetField(CxField field) {
            field == CxField::Tail;
 }
 
-// The nodes and atoms of one condition appended to a table.
+// The atoms of a table by their value.
+using AtomsByValue = std::unordered_map<std::string, std::vector<uint32_t>>;
+
+// The nodes of one condition appended to a table, and its atoms that the table lacks.
 class CxSink final : public rules::BodySink {
 public:
-    explicit CxSink(ConstructionTable& t) : t_(t) {}
+    CxSink(ConstructionTable& t, AtomsByValue& atoms) : t_(t), atoms_(atoms) {}
 
     std::size_t List(rules::BodyKind kind, int count) override {
         t_.nodes.push_back({kind, false, static_cast<uint32_t>(count), 0});
@@ -983,14 +991,21 @@ public:
             }
             a.value = std::move(raw);
         }
-        t_.nodes.push_back({rules::BodyKind::Or, true, static_cast<uint32_t>(t_.atoms.size()), 0});
+        std::vector<uint32_t>& alike = atoms_[a.value];
+        const auto found = std::ranges::find_if(alike, [&](uint32_t n) { return t_.atoms[n] == a; });
+        const uint32_t number = found != alike.end() ? *found : static_cast<uint32_t>(t_.atoms.size());
+        if (found == alike.end()) {
+            alike.push_back(number);
+            t_.atoms.push_back(std::move(a));
+        }
+        t_.nodes.push_back({rules::BodyKind::Or, true, number, 0});
         t_.nodes.back().end = static_cast<uint32_t>(t_.nodes.size());
-        t_.atoms.push_back(std::move(a));
         return true;
     }
 
 private:
     ConstructionTable& t_;
+    AtomsByValue& atoms_;
 };
 
 std::string_view Chomp(std::string_view line) {
@@ -1204,19 +1219,12 @@ void NeededAtoms(const ConstructionTable& t, uint32_t i, std::vector<uint32_t>& 
     for (uint32_t k = 0; k < n.count; k++, child = t.nodes[child].end) NeededAtoms(t, child, out);
 }
 
-bool SameAtom(const CxAtom& a, const CxAtom& b) {
-    return a.field == b.field && a.match == b.match && a.delta == b.delta && a.negated == b.negated && a.value == b.value &&
-           a.set == b.set && a.feature == b.feature;
-}
-
 // Fills the atoms all rows of family c need, in the order of its first row.
 void ShareAtoms(const ConstructionTable& t, CxFamily& c) {
     if (c.rows.empty()) return;
     std::vector<uint32_t> shared, needed;
     NeededAtoms(t, t.rows[static_cast<std::size_t>(c.rows.front())].root, shared);
-    const auto in = [&](const std::vector<uint32_t>& atoms, uint32_t a) {
-        return std::ranges::any_of(atoms, [&](uint32_t b) { return SameAtom(t.atoms[a], t.atoms[b]); });
-    };
+    const auto in = [](const std::vector<uint32_t>& atoms, uint32_t a) { return std::ranges::find(atoms, a) != atoms.end(); };
     for (std::size_t k = 1; k < c.rows.size() && !shared.empty(); k++) {
         needed.clear();
         NeededAtoms(t, t.rows[static_cast<std::size_t>(c.rows[k])].root, needed);
@@ -1329,8 +1337,8 @@ std::size_t AnchorCost(const ConstructionTable& t, const std::vector<uint32_t>& 
     std::vector<uint32_t> seen;
     std::size_t cost = 0;
     for (const uint32_t a : atoms) {
-        if (std::ranges::find(seen, t.atoms[a].slot) != seen.end()) continue;
-        seen.push_back(t.atoms[a].slot);
+        if (std::ranges::find(seen, a) != seen.end()) continue;
+        seen.push_back(a);
         cost += AnchorCost(t.atoms[a]);
     }
     return cost;
@@ -1370,36 +1378,32 @@ bool AnchorClauses(const ConstructionTable& t, uint32_t i, std::vector<std::vect
     return found;
 }
 
-// Fills anchors from the cheapest of clauses (AnchorCost), one atom of each slot.
+// v sorted, each number once.
+std::vector<uint32_t> Distinct(std::vector<uint32_t> v) {
+    std::ranges::sort(v);
+    const auto [first, last] = std::ranges::unique(v);
+    v.erase(first, last);
+    return v;
+}
+
+// Fills anchors from the cheapest of clauses (AnchorCost).
 void FillAnchors(const ConstructionTable& t, const std::vector<std::vector<uint32_t>>& clauses, CxAnchors& anchors) {
     anchors = CxAnchors{};
     if (clauses.empty()) return;
-    anchors.atoms = *std::ranges::min_element(clauses, {}, [&t](const auto& c) { return AnchorCost(t, c); });
-    const auto slotOf = [&t](uint32_t a) { return t.atoms[a].slot; };
-    std::ranges::sort(anchors.atoms, {}, slotOf);
-    const auto [first, last] = std::ranges::unique(anchors.atoms, {}, slotOf);
-    anchors.atoms.erase(first, last);
+    anchors.atoms = Distinct(*std::ranges::min_element(clauses, {}, [&t](const auto& c) { return AnchorCost(t, c); }));
     anchors.found = true;
     for (const uint32_t a : anchors.atoms) {
         if (!AnchorFixed(t.atoms[a])) anchors.changing.push_back(a);
     }
 }
 
-// Fills the anchors of family c, once the atoms have slots: the cheapest of the clauses of its guard,
-// the clause with the cheapest clause of each row, and the clauses every row has.
+// Fills the anchors of family c: the cheapest of the clauses of its guard, the clause with the cheapest
+// clause of each row, and the clauses every row has.
 void AnchorFamily(const ConstructionTable& t, CxFamily& c) {
     std::vector<std::vector<uint32_t>> all, common, own;
     if (c.guard != kNoGuard) AnchorClauses(t, c.guard, all);
-    // The slots of a clause, sorted: two clauses with the same are one.
-    const auto slots = [&t](const std::vector<uint32_t>& clause) {
-        std::vector<uint32_t> v;
-        for (const uint32_t a : clause) v.push_back(t.atoms[a].slot);
-        std::ranges::sort(v);
-        const auto [first, last] = std::ranges::unique(v);
-        v.erase(first, last);
-        return v;
-    };
-    std::vector<std::vector<uint32_t>> commonSlots, ownSlots;
+    // Two clauses of the same atoms are one.
+    std::vector<std::vector<uint32_t>> commonAtoms, ownAtoms;
     std::vector<uint32_t> any;
     bool each = !c.rows.empty();
     for (std::size_t k = 0; k < c.rows.size(); k++) {
@@ -1409,16 +1413,16 @@ void AnchorFamily(const ConstructionTable& t, CxFamily& c) {
             common.clear();
             break;
         }
-        ownSlots.clear();
-        for (const auto& clause : own) ownSlots.push_back(slots(clause));
+        ownAtoms.clear();
+        for (const auto& clause : own) ownAtoms.push_back(Distinct(clause));
         if (k == 0) {
             common = own;
-            commonSlots = ownSlots;
+            commonAtoms = ownAtoms;
         } else {
             for (std::size_t j = common.size(); j-- > 0;) {
-                if (std::ranges::find(ownSlots, commonSlots[j]) != ownSlots.end()) continue;
+                if (std::ranges::find(ownAtoms, commonAtoms[j]) != ownAtoms.end()) continue;
                 common.erase(common.begin() + static_cast<std::ptrdiff_t>(j));
-                commonSlots.erase(commonSlots.begin() + static_cast<std::ptrdiff_t>(j));
+                commonAtoms.erase(commonAtoms.begin() + static_cast<std::ptrdiff_t>(j));
             }
         }
         const auto cheapest = std::ranges::min_element(own, {}, [&t](const auto& o) { return AnchorCost(t, o); });
@@ -1510,10 +1514,10 @@ struct TrieBuilder {
 void IndexPasses(ConstructionTable& t) {
     t.passIndex.assign(t.afterPass.size(), {});
     std::vector<std::string_view> strings;
-    // The anchors that are tried on each word, numbered by slot.
+    // The anchors that are tried on each word, numbered.
     std::unordered_map<uint32_t, uint32_t> numbers;
     const auto number = [&](uint32_t atom) {
-        const auto [found, added] = numbers.try_emplace(t.atoms[atom].slot, static_cast<uint32_t>(t.anchorAtoms.size()));
+        const auto [found, added] = numbers.try_emplace(atom, static_cast<uint32_t>(t.anchorAtoms.size()));
         if (added) t.anchorAtoms.push_back(atom);
         return found->second;
     };
@@ -1641,6 +1645,7 @@ bool ExpandNamed(std::string_view text, const std::vector<std::pair<std::string,
 
 ConstructionTable ParseConstructions(std::span<const std::string_view> lines, std::span<const std::string_view> passes) {
     ConstructionTable t;
+    AtomsByValue atoms;
     std::unordered_map<std::string_view, std::size_t> families;
     std::vector<std::string> ids;
     std::vector<std::pair<std::string, std::string>> named;  // //: NAME <TAB> CONDITION, expanded
@@ -1676,7 +1681,7 @@ ConstructionTable ParseConstructions(std::span<const std::string_view> lines, st
                 }
                 guard = static_cast<uint32_t>(t.nodes.size());
                 rules::Tokens tokens(expanded);
-                CxSink sink(t);
+                CxSink sink(t, atoms);
                 if (!rules::ParseBody(tokens, sink, true) || !tokens.AtEnd()) {
                     fail(number, std::string("guard: ") + (tokens.error != nullptr ? tokens.error : "trailing tokens"));
                     continue;
@@ -1735,7 +1740,8 @@ ConstructionTable ParseConstructions(std::span<const std::string_view> lines, st
             }
             // The body is one expression, so that it counts as one operand where it is named.
             ConstructionTable scratch;
-            CxSink sink(scratch);
+            AtomsByValue scratchAtoms;
+            CxSink sink(scratch, scratchAtoms);
             rules::Tokens tokens(expanded);
             if (!rules::ParseBody(tokens, sink, true) || !tokens.AtEnd()) {
                 fail(number, std::string("condition: ") + (tokens.error != nullptr ? tokens.error : "more than one expression"));
@@ -1773,7 +1779,7 @@ ConstructionTable ParseConstructions(std::span<const std::string_view> lines, st
         }
         CxRow row{std::string(id), std::string(f[1]), prio, static_cast<uint32_t>(t.nodes.size()), {}, false, number};
         rules::Tokens tokens(expanded);
-        CxSink sink(t);
+        CxSink sink(t, atoms);
         if (!rules::ParseBody(tokens, sink, true) || !tokens.AtEnd()) {
             fail(number, std::string("condition: ") + (tokens.error != nullptr ? tokens.error : "trailing tokens"));
             continue;
@@ -1816,19 +1822,6 @@ ConstructionTable ParseConstructions(std::span<const std::string_view> lines, st
             if (c.stage == t.families[static_cast<std::size_t>(after[i - 1])].stage) {
                 fail(c.line, "two families run after " + c.after + " at stage " + std::to_string(c.stage) + "; give one another stage");
             }
-        }
-    }
-    // The atoms with one value, by the first of each kind (SameAtom).
-    std::unordered_map<std::string_view, std::vector<uint32_t>> byValue;
-    for (uint32_t i = 0; i < t.atoms.size(); i++) {
-        CxAtom& a = t.atoms[i];
-        std::vector<uint32_t>& same = byValue[a.value];
-        const auto found = std::ranges::find_if(same, [&](uint32_t b) { return SameAtom(a, t.atoms[b]); });
-        if (found != same.end()) {
-            a.slot = t.atoms[*found].slot;
-        } else {
-            a.slot = t.slots++;
-            same.push_back(i);
         }
     }
     for (CxFamily& c : t.families) AnchorFamily(t, c);
@@ -1877,7 +1870,8 @@ namespace {
 // WriteConstructions and ReadConstructions visit every member of each struct in declaration order; the
 // structured bindings stop the build when a member is added without its place here. Integers are LEB128
 // (signed ones zigzag), strings their length and bytes, a word class its name, a feature its place in
-// kFeatures plus one (0 for none).
+// kFeatures plus one (0 for none). A node is written short: most of the table is nodes, and all of it is
+// read at the first line of a run.
 class CxWriter {
 public:
     std::vector<uint8_t> out;
@@ -2034,7 +2028,7 @@ void VisitPairs(IO& io, auto& v) {
 
 template <class IO, CxOf<CxAtom> T>
 void Visit(IO& io, T& a) {
-    auto& [field, match, delta, negated, value, set, feature, slot, reach] = a;
+    auto& [field, match, delta, negated, value, set, feature, reach] = a;
     io.Num(field);
     io.Num(match);
     io.Num(delta);
@@ -2042,18 +2036,30 @@ void Visit(IO& io, T& a) {
     io.Str(value);
     io.Class(set);
     io.Feature(feature);
-    io.Num(slot);
     io.Num(reach);
 }
 
+// The node at place at: an atom is its number alone, its end the next place.
 template <class IO, CxOf<CxNode> T>
-void Visit(IO& io, T& n) {
+void Visit(IO& io, T& n, uint32_t at) {
     auto& [kind, atom, count, end, reach] = n;
-    io.Num(kind);
-    io.Num(atom);
-    io.Num(count);
-    io.Num(end);
-    io.Num(reach);
+    uint32_t head = atom ? count << 1 | 1 : static_cast<uint32_t>(kind) << 1, size = end - at;
+    io.Num(head);
+    const bool list = (head & 1) == 0;
+    if (list) {
+        io.Num(count);
+        io.Num(size);
+        io.Num(reach);
+    }
+    if constexpr (!std::is_const_v<T>) {
+        atom = !list;
+        if (list) {
+            kind = static_cast<rules::BodyKind>(head >> 1);
+        } else {
+            count = head >> 1;
+        }
+        end = at + (list ? size : 1);
+    }
 }
 
 template <class IO, CxOf<CxAction> T>
@@ -2146,14 +2152,13 @@ void Visit(IO& io, T& p) {
 
 template <class IO, CxOf<ConstructionTable> T>
 void Visit(IO& io, T& t) {
-    auto& [rows, families, nodes, atoms, maps, surfaces, slots, anchorAtoms, passIndex, afterPass, errors] = t;
+    auto& [rows, families, nodes, atoms, maps, surfaces, anchorAtoms, passIndex, afterPass, errors] = t;
     io.Vec(rows, [&](auto& r) { Visit(io, r); });
     io.Vec(families, [&](auto& c) { Visit(io, c); });
-    io.Vec(nodes, [&](auto& n) { Visit(io, n); });
+    io.Vec(nodes, [&](auto& n) { Visit(io, n, static_cast<uint32_t>(&n - nodes.data())); });
     io.Vec(atoms, [&](auto& a) { Visit(io, a); });
     io.Vec(maps, [&](auto& m) { Visit(io, m); });
     io.Surfaces(surfaces);
-    io.Num(slots);
     VisitNums(io, anchorAtoms);
     io.Vec(passIndex, [&](auto& p) { Visit(io, p); });
     io.Vec(afterPass, [&](auto& v) { VisitNums(io, v); });
@@ -2218,11 +2223,9 @@ bool MatchesLiteral(std::string_view v, std::string_view literal) {
 bool MatchesValue(const CxAtom& a, std::string_view v) {
     switch (a.match) {
         case CxMatch::Literal: return MatchesLiteral(v, a.value);
-        case CxMatch::Member: return a.set->index.contains(v);
-        case CxMatch::MemberStart:
-            return std::ranges::any_of(a.set->members, [&](std::string_view m) { return v.starts_with(m); });
-        case CxMatch::MemberEnd:
-            return std::ranges::any_of(a.set->members, [&](std::string_view m) { return v.ends_with(m); });
+        case CxMatch::Member: return dict::internal::IsMember(*a.set, v);
+        case CxMatch::MemberStart: return dict::internal::MemberAtStart(*a.set, v).size > 0;
+        case CxMatch::MemberEnd: return dict::internal::MemberAtEnd(*a.set, v).size > 0;
         case CxMatch::Feature: break;
     }
     return false;
@@ -2312,15 +2315,15 @@ bool FieldValue(Flusher& f, const Item* x, CxField field, std::string& own, std:
     }
 }
 
-// Holds, remembered on the word being tried (Flusher::constructions), where nothing changes until a
-// row fires.
-bool Held(Flusher& f, const Item* it, const CxAtom& a) {
+// Holds of the atom of t, remembered on the word being tried (Flusher::constructions), where nothing
+// changes until a row fires.
+bool Held(Flusher& f, const ConstructionTable& t, const Item* it, uint32_t atom) {
     Flusher::Constructions& c = f.constructions;
-    if (it != c.word) return Holds(f, it, a);
-    uint32_t& slot = c.slots[a.slot];
-    if (slot >> 1 == c.stamp) return (slot & 1) != 0;
-    const bool v = Holds(f, it, a);
-    slot = c.stamp << 1 | static_cast<uint32_t>(v);
+    if (it != c.word) return Holds(f, it, t.atoms[atom]);
+    uint32_t& value = c.atomValues[atom];
+    if (value >> 1 == c.stamp) return (value & 1) != 0;
+    const bool v = Holds(f, it, t.atoms[atom]);
+    value = c.stamp << 1 | static_cast<uint32_t>(v);
     return v;
 }
 
@@ -2328,7 +2331,7 @@ bool Held(Flusher& f, const Item* it, const CxAtom& a) {
 void Try(Flusher& f, const Item* it) {
     Flusher::Constructions& c = f.constructions;
     if (++c.stamp == 1u << 31) {
-        std::ranges::fill(c.slots, 0);
+        std::ranges::fill(c.atomValues, 0);
         c.stamp = 1;
     }
     c.word = it;
@@ -2445,7 +2448,7 @@ bool EvalScan(Flusher& f, const ConstructionTable& t, uint32_t i, const Item* it
 
 bool Eval(Flusher& f, const ConstructionTable& t, uint32_t i, const Item* it) {
     const CxNode& n = t.nodes[i];
-    if (n.atom) return Held(f, it, t.atoms[n.count]);
+    if (n.atom) return Held(f, t, it, n.count);
     switch (n.kind) {
         case rules::BodyKind::Not: return !Eval(f, t, i + 1, it);
         case rules::BodyKind::ScanLeft:
@@ -2493,6 +2496,40 @@ const Item* Scanned(Flusher& f, const ConstructionTable& t, uint32_t i, const It
 // The marker a verb written into the word takes: '$' on an i-adjective, whose families conjugate
 // with that sign (しな 하지 $DH@ becomes 하다 $Kz@), else '&'.
 char VerbSigil(const Item* it) { return At(it->Code(it->selected), 0) == '7' ? '$' : '&'; }
+
+// Whether a word holds a stem for an ending to conjugate (부&AA@) after the first n actions of a row.
+bool HoldsStem(Flusher& f, Item* origin, Item* scanned, const internal::CxRow& row, std::size_t n, const Item* word) {
+    while (n-- > 0) {
+        const internal::CxAction& a = row.actions[n];
+        const Item* it = Neighbour(a.scanned ? scanned : origin, a.delta);
+        if (it == nullptr) continue;
+        // The word after took it.
+        if (a.verb == internal::CxVerb::TakePrevTarget && it->prev == word) return false;
+        if (it != word) continue;
+        switch (a.verb) {
+            case internal::CxVerb::SetVerb:
+            case internal::CxVerb::SetBaseVerb: return true;
+            case internal::CxVerb::SetTarget:
+            case internal::CxVerb::TakeTarget: return a.value.ends_with('@');
+            case internal::CxVerb::SetVerbFrom:
+                if (a.value.empty()) return true;
+                break;
+            case internal::CxVerb::TakePrevTarget:
+                return word->prev != nullptr && HoldsStem(f, origin, scanned, row, n, word->prev);
+            default: break;
+        }
+    }
+    return word->selected >= 0 && ItemLemma(f, word, word->selected) != word->EntryText(word->selected);
+}
+
+// Whether a row leaves such a stem on a word of a plain row, which has no ending (a user's する 라자미 in 意地悪をする).
+bool StemWithoutEnding(Flusher& f, Item* origin, Item* scanned, const internal::CxRow& row) {
+    return std::ranges::any_of(row.actions, [&](const internal::CxAction& a) {
+        const Item* it = Neighbour(a.scanned ? scanned : origin, a.delta);
+        return it != nullptr && it->Fixed() && it->DirectGroup() == nullptr &&
+               HoldsStem(f, origin, scanned, row, row.actions.size(), it);
+    });
+}
 
 // An action may change the candidates, targets and endings of words but no surface and no link of the
 // chain: RunConstructions numbers the surfaces of the chain once per pass.
@@ -2743,7 +2780,7 @@ void internal::RunConstructions(Flusher& f, const ConstructionTable& t, std::siz
     // The actions change no surface and no link of the chain.
     internal::BeginCopyRuns();
     Flusher::Constructions& c = f.constructions;
-    if (c.slots.size() < t.slots) c.slots.resize(t.slots);
+    if (c.atomValues.size() < t.atoms.size()) c.atomValues.resize(t.atoms.size());
     constexpr uint32_t kNoSurface = UINT32_MAX;
     c.surfaces.clear();
     c.items.clear();
@@ -2756,9 +2793,9 @@ void internal::RunConstructions(Flusher& f, const ConstructionTable& t, std::siz
     c.lasting = std::ranges::none_of(c.items, [](const Item* x) { return x->w != nullptr && x->w->RubyPart(x->tokenIndex) == 1; });
     c.leaves = std::bit_ceil(std::max<std::size_t>(c.items.size(), 1));
     c.changes.assign(2 * c.leaves, 0);
-    // The epochs: the stretches of this run between rows that fire. The places where the atoms of a
-    // slot hold are found once in an epoch, or once in the run for a slot whose atoms read what no
-    // action changes (FixedField).
+    // The epochs: the stretches of this run between rows that fire. The places where an anchor holds
+    // are found once in an epoch, or once in the run for one that reads what no action changes
+    // (FixedField).
     if (c.slotEpochs.size() < t.anchorAtoms.size()) {
         c.slotEpochs.resize(t.anchorAtoms.size());
         c.slotPlaces.resize(t.anchorAtoms.size());
@@ -2906,19 +2943,20 @@ void internal::RunConstructions(Flusher& f, const ConstructionTable& t, std::siz
             }
             // An atom all rows need that is false here: none fires (rule counts try every row).
             if (tally == nullptr &&
-                !std::ranges::all_of(family.shared, [&](uint32_t a) { return Held(f, it, t.atoms[a]); }))
+                !std::ranges::all_of(family.shared, [&](uint32_t a) { return Held(f, t, it, a); }))
                 return;
             for (const int r : *rows) {
                 const internal::CxRow& row = t.rows[static_cast<std::size_t>(r)];
                 if (skip != nullptr && skip(row.id)) continue;
-                const bool fired = Eval(f, t, row.root, it);
+                bool fired = Eval(f, t, row.root, it);
+                // The chain is the flusher's; the conditions read it through const pointers.
+                Item* found = fired && row.scans ? const_cast<Item*>(Scanned(f, t, row.root, it)) : nullptr;
+                fired = fired && !StemWithoutEnding(f, it, found, row);
                 if (tally != nullptr) {
                     tally->constructionRuns[static_cast<std::size_t>(r)]++;
                     if (fired) tally->constructionFires[static_cast<std::size_t>(r)]++;
                 }
                 if (!fired) continue;
-                // The chain is the flusher's; the conditions read it through const pointers.
-                Item* found = row.scans ? const_cast<Item*>(Scanned(f, t, row.root, it)) : nullptr;
                 for (const internal::CxAction& a : row.actions) Apply(f, t, it, found, a, {Provenance::Rewrite, r});
                 nextEpoch();
                 break;

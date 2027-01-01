@@ -78,3 +78,13 @@ cx:mimetic-state:32	おなかがペコペコになった。	배가 고파졌다.
 cx:mimetic-state:32	店ががらがらになった。	가게가 텅 비었다.	keep	rewrites
 cx:mimetic-state:36	お腹が空いて眠れない。	배가 고파 잘 수 없다.	keep	rewrites
 cx:mimetic-state:41	店ががらがらになった。	가게가 텅 비었다.	keep	rewrites
+sound:mimetic-state	タオルがカチカチに	수건이 딱딱하게	fix	sound
+sound:mimetic-state	かちかちに凍っていますね。	딱딱하게 얼어 있네요.	fix	sound
+sound:mimetic-state	米…カチカチなんだけど。	미…딱딱한데.	fix	sound
+sound:mimetic-state	手がギトギトに	손이 끈적끈적하게	fix	sound
+sound:mimetic-state	ギトギトの油	끈적끈적한 기름	fix	sound
+sound:mimetic-state	ギトギト油汚れ	끈적끈적 기름때	fix	sound
+sound:mimetic-state	体がヘトヘトに。	몸이 녹초로.	fix	sound
+sound:mimetic-state	時計がカチカチと鳴る	시계가 똑딱똑딱 울린다	keep	sound
+sound:mimetic-state	カチカチしたい方は	똑딱똑딱하고 싶은 편은	keep	sound
+sound:mimetic-state	手がベトベトに。	손이 끈적끈적하게.	keep	sound

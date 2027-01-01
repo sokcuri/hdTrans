@@ -1,0 +1,18 @@
+# 규칙: LEX-8930
+rule	input	expected	kind	layer
+dict:jisjk:136928	「一番たちが悪いわ」	「제일 질이 나빠」	fix	lookup
+dict:jisjk:136928	ちょっと卵の質が悪いんで	조금 알의 질이 나빠서	fix	lookup
+dict:jisjk:136928	この店は質が悪い。	has:질이 나쁘다.	keep	lookup
+dict:jisjk:5533	目が悪くて。レンズつけてますけど	has:시력이 나빠서	fix	lookup
+dict:jisjk:5329	間が悪かったな。	운이 나빴네.	fix	lookup
+dict:jisjk:120318	気味悪いや。	기분 나빠.	fix	lookup
+dict:jisjk:120318	気味悪い話だった。	기분 나쁜 이야기였다.	keep	lookup
+dict:jisjk:121204	今日はせわしいよ。	오늘은 바빠.	fix	lookup
+dict:jisjk:121204	せわしい日々。	바쁜 날들.	keep	lookup
+dict:jisjk:344855	両親も不仲になって	부모님도 사이가 나빠져	fix	lookup
+dict:jisjk:344855	二人は不仲ですよ。	두 사람은 사이가 나빠요.	fix	lookup
+dict:jisjk:143914	体がひ弱だった。	has:가냘팠다	fix	lookup
+dict:gram:naru-adj:な	体がひ弱になった。	has:가냘파졌다	fix	local
+dict:jisjk:5562	物悲しくて	서글퍼서	fix	lookup
+dict:jisjk:5562	物悲しい歌。	서글픈 노래.	keep	lookup
+dict:jisjk:121375	足の速くなるコツ	발이 빨라지는 요령	fix	lookup

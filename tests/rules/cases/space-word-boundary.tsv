@@ -90,3 +90,5 @@ lookup:space-boundary	あと50円 安いやつ。	has:앞으로 50엔	keep	looku
 lookup:space-boundary	あら ヤダ…	has:어머나 싫어	keep	lookup
 lookup:space-boundary	えっ	lacks:네	keep	lookup
 lookup:space-boundary	あったな あのくだらん話	has:있었군	keep	lookup
+lookup:space-boundary	イカ ダンゴイカ	오징어 단고이카	fix	lookup
+lookup:space-boundary	イカ ダイコン	오징어 무	fix	lookup

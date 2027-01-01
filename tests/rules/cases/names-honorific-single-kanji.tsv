@@ -2,7 +2,7 @@
 rule	input	expected	kind	layer
 constraint:honorific-kanji-name	歩君は首を傾げる。	has:아유무 군	fix	lookup
 constraint:honorific-kanji-name	「あっ、空さん！」	has:소라 씨	fix	lookup
-constraint:honorific-kanji-name	「光くん、こっち」	has:미츠루 군	fix	lookup
+constraint:honorific-kanji-name	「光くん、こっち」	has:히카루 군	fix	lookup
 constraint:honorific-kanji-name	「望くん、それ……」	has:노조미 군	fix	lookup
 constraint:honorific-kanji-name	「仁くん、おはよう」	has:히토시 군	fix	lookup
 constraint:honorific-kanji-name	「祭ちゃん、待って」	has:마츠리짱	fix	lookup
@@ -44,4 +44,4 @@ constraint:honorific-kanji-name	守君のことは大家さんに任せ、悠夏
 constraint:honorific-kanji-name	値段の安さまで同じだった。	has:쌈까지	keep	lookup
 constraint:honorific-kanji-name	その潔さまで見事だ。	lacks:님	keep	lookup
 constraint:honorific-kanji-name	彼の偉さまでは分からない。	lacks:님	keep	lookup
-constraint:honorific-kanji-name	光ちゃんと届いてる？	has:미츠루짱과	current	lookup
+constraint:honorific-kanji-name	光ちゃんと届いてる？	has:히카루짱과	current	lookup

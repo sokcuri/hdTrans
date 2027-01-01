@@ -1,0 +1,137 @@
+# 규칙: LEX-8482
+rule	input	expected	kind	layer
+names:usual-reading	吉田さんが来た。	요시다 씨가 왔다.	fix	names
+names:usual-reading	松田さんに聞いてみます。	마츠다 씨에게 물어 보겠습니다.	fix	names
+names:usual-reading	安田先生だ。	야스다 선생님이다.	fix	names
+names:usual-reading	岡崎さんがやったんですか？	오카자키 씨가 했습니까?	fix	names
+names:usual-reading	上原様からお電話です。	우에하라 님에게서 전화입니다.	fix	names
+names:usual-reading	野崎が来た。	노자키가 왔다.	fix	names
+names:usual-reading	(高松)はい。	(타카마츠) 네.	fix	names
+names:usual-reading	(田川)失礼します。	(타가와) 실례합니다.	fix	names
+names:usual-reading	難波で降りた。	난바에서 내렸다.	fix	names
+names:usual-reading	八戸で買った。	하치노헤에서 샀다.	fix	names
+names:usual-reading	康平さん	코헤이 씨	fix	names
+names:usual-reading	明美さんがいない。	아케미 씨가 없다.	fix	names
+names:usual-reading	徹子の荷物	테츠코의 짐	fix	names
+names:usual-reading	真央ちゃん、こっち。	마오짱, 이쪽.	fix	names
+names:usual-reading	田中君に近づかない。	타나카 군에게 다가가지 않는다.	fix	names
+names:usual-reading	田中君たちも来た。	타나카 군들도 왔다.	fix	names
+names:usual-reading	田中君の悪いところだ。	타나카 군이 나쁜 곳이다.	fix	names
+names:usual-reading	憲法九条	헌법 9조	fix	names
+names:usual-reading	勝成が来た。	카츠나리가 왔다.	fix	names
+names:usual-reading	宗吉さんが来た。	소키치 씨가 왔다.	fix	names
+names:usual-reading	はい。 (真子)健太！	네. (마코) 켄타!	fix	names
+names:usual-reading	(戸倉)はい。	(토쿠라) 네.	fix	names
+names:usual-reading	戸倉が来た。	토쿠라가 왔다.	fix	names
+names:usual-reading	安野は笑った。	안노는 웃었다.	fix	names
+names:usual-reading	光明寺に行く。	고묘지에 간다.	fix	names
+names:usual-reading	竣平が走った。	슌페이가 달렸다.	fix	names
+names:usual-reading	龍弥さんが来た。	타츠야 씨가 왔다.	fix	names
+names:usual-reading	優吾が来た。	유고가 왔다.	fix	names
+names:usual-reading	八戸にある店	하치노헤에 있는 가게	fix	names
+names:usual-reading	八戸にあった。	하치노헤에 있었다.	fix	names
+names:usual-reading	野崎に追いつく。	노자키를 따라 잡는다.	fix	names
+names:usual-reading	九条を改正する。	9조를 개정한다.	fix	names
+names:usual-reading	九条の会	9조의 회	fix	names
+names:usual-reading	九条の部屋	쿠죠의 방	fix	names
+names:usual-reading	難波駅で会った。	난바역에서 만났다.	keep	names
+names:usual-reading	佐藤くんから聞いた。	사토 군에게서 들었다.	keep	names
+names:usual-reading	田中君と海に来て、	타나카 군과 바다에 와,	fix	names
+names:usual-reading	田中君、君に話がある。	타나카 군, 너에게 이야기가 있다.	keep	names
+names:usual-reading	くんくんする	킁킁한다	keep	names
+names:usual-reading	小泉さん	코이즈미 씨	keep	names
+names:usual-reading	田中さんが来た。	타나카 씨가 왔다.	keep	names
+names:usual-reading	渋谷さんが来た。	시부야 씨가 왔다.	keep	names
+names:usual-reading	麻美さん	마미 씨	keep	names
+names:usual-reading	高松さんが来た。	타카마츠 씨가 왔다.	keep	names
+names:usual-reading	吉田町	요시다정	keep	names
+names:usual-reading	松田駅	마츠다역	keep	names
+names:usual-reading	河北省	하북성	keep	names
+names:usual-reading	第三条	제3조	keep	names
+names:usual-reading	伊豆七島	이즈 칠섬	keep	names
+names:usual-reading	九重連山	구주산	keep	names
+names:usual-reading	但馬牛	다지마 소	keep	names
+names:usual-reading	高松市	다카마츠시	keep	names
+names:usual-reading	高松で会った。	다카마츠에서 만났다.	keep	names
+names:usual-reading	明日香さん	아스카 씨	keep	names
+names:usual-reading	君に話がある。	너에게 이야기가 있다.	keep	names
+names:usual-reading	君たちも来い。	자네들도 와라.	keep	names
+names:usual-reading	高嶺さんが来た。	타카네 씨가 왔다.	keep	names
+names:usual-reading	塩田さんが来た。	시오다 씨가 왔다.	keep	names
+names:usual-reading	前原さんが来た。	마에바라 씨가 왔다.	keep	names
+names:usual-reading	高坂さんが来た。	타카사카 씨가 왔다.	keep	names
+names:usual-reading	(五条)はい。	(고조) 네.	keep	names
+names:usual-reading	五条さん	고죠 씨	keep	names
+names:usual-reading	戸倉温泉に行く。	도구라 온천에 간다.	keep	names
+names:usual-reading	吹越地区	훗코시 지구	keep	names
+names:usual-reading	天道川	덴토강	keep	names
+names:usual-reading	幸田町	고타정	keep	names
+names:usual-reading	正徳元年に生まれた。	쇼토쿠 원년에 태어났다.	keep	names
+names:usual-reading	林家の人々	하야시케의 사람들	keep	names
+names:usual-reading	荻本さん	오기모토 씨	keep	names
+names:usual-reading	法兼さん	노리카네 씨	keep	names
+names:usual-reading	宏田さん	히로타 씨	keep	names
+names:usual-reading	布本さん	누노모토 씨	keep	names
+names:usual-reading	山本にある。	야마모토에게 있다.	keep	names
+names:usual-reading	私にある力	나에게 있는 힘	keep	names
+names:usual-reading	戸倉に笑われた。	토쿠라에게 비웃음을 당했다.	fix	names
+names:usual-reading	世間に笑われる。	세상에 비웃음을 당한다.	keep	names
+names:usual-reading	野崎にある店	노자키에 있는 가게	fix	names
+names:usual-reading	八戸におられる。	하치노헤에 계신다.	fix	names
+names:usual-reading	八戸におられた方に聞いた。	하치노헤에 계신 분에게 들었다.	fix	names
+names:usual-reading	皆口が来た。	미나구치가 왔다.	fix	names
+names:usual-reading	皆 口を揃えて言った。	모두 입을 모아 말했다.	keep	names
+names:usual-reading	皆 口々に言った。	모두 저마다 말했다.	keep	names
+names:usual-reading	鈴屋さんでは売っている。	스즈야에서는 팔고 있다.	fix	names
+names:usual-reading	古関町役場に行く。	후루세키 동사무소에 간다.	keep	names
+names:usual-reading	古関市役所に行く。	후루세키 시청에 간다.	keep	names
+names:usual-reading	戸倉上山田温泉に行く。	도구라 가미야마다 온천에 간다.	keep	names
+names:usual-reading	琉弥さんが来た。	류비 씨가 왔다.	fix	names
+names:usual-reading	晃弥さんが来た。	테루야 씨가 왔다.	fix	names
+names:usual-reading	智弥さんが来た。	토모야 씨가 왔다.	keep	names
+names:usual-reading	祐平さんが来た。	유헤이 씨가 왔다.	fix	names
+names:usual-reading	佑平さんが来た。	유헤이 씨가 왔다.	fix	names
+names:usual-reading	走平さんが来た。	소헤이 씨가 왔다.	fix	names
+names:usual-reading	由光さんが来た。	요시미츠 씨가 왔다.	fix	names
+names:usual-reading	千代光さんが来た。	치요코 씨가 왔다.	fix	names
+names:usual-reading	熊平さんが来た。	쿠마헤이 씨가 왔다.	fix	names
+names:usual-reading	(熊平)はい。	(쿠마헤이) 네.	fix	names
+names:usual-reading	末平さんが来た。	스에히라 씨가 왔다.	fix	names
+names:usual-reading	雅さんが来た。	미야비 씨가 왔다.	fix	names
+names:usual-reading	田中国雅さんが来た。	has:마사 씨	keep	names
+names:usual-reading	清雅が来た。	청아가 왔다.	keep	names
+names:usual-reading	東宮妃候補	동궁비 후보	fix	names
+names:usual-reading	王妃教育	왕비 교육	keep	names
+names:usual-reading	田中さんこはるのどこがいいんですか？	타나카 씨 코하루의 어디가 좋습니까?	fix	names
+names:usual-reading	こはるだけですよ。	코하루뿐이에요.	fix	names
+names:usual-reading	小春日和だ。	따뜻한 날씨다.	keep	names
+names:usual-reading	小春の空	초봄의 하늘	keep	names
+names:usual-reading	広島の繁華街 流川の事情	히로시마의 번화가 나가레카와의 사정	keep	names
+names:usual-reading	流川さんが来た。	루카와 씨가 왔다.	keep	names
+names:usual-reading	菊川市立の小学校	키쿠가와 시립의 초등학교	keep	names
+names:usual-reading	菊川市民会館で会った。	has:키쿠가와 시민	keep	names
+names:usual-reading	菊川さんが来た。	키쿠카와 씨가 왔다.	fix	names
+names:usual-reading	菊川太郎さんが来た。	키쿠카와 타로 씨가 왔다.	fix	names
+names:usual-reading	有田市街地を歩く。	아리다 시가지를 걷는다.	keep	names
+names:usual-reading	有田さんが来た。	아리타 씨가 왔다.	keep	names
+names:usual-reading	神楽駅で降りる。	카구라역에서 내린다.	keep	names
+names:usual-reading	神楽さんが来た。	카구라 씨가 왔다.	fix	names
+names:usual-reading	京町に行く。	교마치에 간다.	fix	names
+names:usual-reading	京町さんが来た。	쿄마치 씨가 왔다.	fix	names
+names:usual-reading	練馬区谷原に住む。	네리마구 야하라에 산다.	keep	names
+names:usual-reading	谷原交差点を曲がる。	야하라 교차점을 돈다.	keep	names
+names:usual-reading	古関町立の小学校	has:후루세키	keep	names
+names:usual-reading	練馬区谷原さんからのお便り	has:타니하라 씨	fix	names
+names:usual-reading	谷原が来た。	타니하라가 왔다.	fix	names
+names:usual-reading	花巻市大迫で会った。	하나마키시 오오하사마에서 만났다.	keep	names
+names:usual-reading	大迫が来た。	오사코가 왔다.	fix	names
+names:usual-reading	大迫害の中心	대박해의 중심	fix	names
+names:usual-reading	真庭市湯原で会った。	마니와시 유바라에서 만났다.	keep	names
+names:usual-reading	湯原が来た。	유하라가 왔다.	fix	names
+names:usual-reading	大洲市新谷で会った。	오즈시 니야에서 만났다.	fix	names
+names:usual-reading	佳子さまに	카코 님에게	fix	names
+names:usual-reading	紀子さまに	키코 님에게	fix	names
+names:usual-reading	木川さん	키카와 씨	keep	names
+names:usual-reading	西潟さん	니시가타 씨	keep	names
+names:usual-reading	住田が来た。	스미타가 왔다.	keep	names
+names:usual-reading	住田さんが来た。	스미다 씨가 왔다.	keep	names

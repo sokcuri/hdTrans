@@ -162,7 +162,8 @@ public:
     // line with each hiragana name of a speaker label at its start written in Hangul by its sound
     // ((のぼる)うん 노보루, ［たまお］はい, ゆう：うん, ひかる「待って」): a run of two to six kana that the
     // dictionaries have as no whole common word, role or sound, read as the katakana names are (spec LEX-5800).
-    std::string ReadKanaLabels(std::string_view line);
+    // So is one inside the line where a turn starts (LEX-8480); kana, when given, gets the count of its characters.
+    std::string ReadKanaLabels(std::string_view line, int* kana = nullptr);
     // line with each given name of two hiragana and one kanji of name.kana-given-tail-reading before an honorific
     // written in Hangul by its sound (とみ子さん 토미코, なつ美ちゃん 나츠미): the name layer has the whole reading
     // as a given name and the dictionaries have no word written so (いい子ちゃん; spec LEX-8312).
@@ -251,6 +252,12 @@ private:
     bool KanaLabelName(std::string_view t, bool bracketed);
     // Whether the dictionaries have the hiragana run t as a word whole (KanaLabelName).
     bool KanaWordRun(std::string_view t);
+    // The row by which the hiragana t spells a word of the base dictionary (とうさん 父さん), that of the layer kana-fallback
+    // too (FallbackWord); null for none.
+    const dict::UserEntry* KanaSpelling(std::string_view t);
+    // The row of the layer kana-fallback of the hiragana t (はくしゅ 拍手), unless the name layer has the kana as a name of that
+    // sound (にぼし 니보시); null for none.
+    const dict::UserEntry* FallbackWord(std::string_view t);
     // Whether the hiragana t is a word of the dictionary and a particle after it (どこまで: どこ まで,
     // それから), which is no name however often the document writes it (spec LEX-4828).
     bool WordThenParticle(std::string_view t);

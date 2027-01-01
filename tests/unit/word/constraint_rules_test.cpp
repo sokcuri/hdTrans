@@ -149,7 +149,12 @@ const dict::Snapshot* Dictionary() {
          "には\t에게는\tP211\t\t\tGN\t141\n"
          "途中で\t도중에\tE300\t\t\tGN\t142\n"
          "途中\t도중\tN110\t\t\tGN\t143\n"
-         "もみ\t전나무\tN110\t\t\tGN\t144\n"},
+         "もみ\t전나무\tN110\t\t\tGN\t144\n"
+         "行\t가&AE@\tM420\t\t\tGN\t145\n"
+         "行ってら\t다녀와\tE310\t\t\tGN\t146\n"
+         "行ってらっしゃ\t가&AE@\tM428\t\t\tGN\t147\n"
+         "そういったの\t그런 것\tA9H0\t\t\tGN\t148\n"
+         "そういった\t그런\tA9D0\t\t\tGN\t149\n"},
         {0, "names.tsv",
          "#! layer=names\n"
          "key\tko\tpos\tsem\tgram\tdict\tid\n"
@@ -204,7 +209,7 @@ void CheckCases(std::initializer_list<Case> cases, std::string_view before = {})
 }  // namespace
 
 HD_TEST(constraint_rules_table) {
-    HD_CHECK_EQ(word::ConstraintRules().size(), size_t{161});
+    HD_CHECK_EQ(word::ConstraintRules().size(), size_t{204});
     for (const word::ConstraintRule& r : word::ConstraintRules()) {
         HD_CHECK(!r.id.empty());
         HD_CHECK(!r.note.empty());
@@ -561,6 +566,20 @@ HD_TEST(constraint_split_before_next_word) {
     });
 }
 
+// 行ってら before っしゃ and an ending is the start of 行ってらっしゃる, and 行ってらっしゃ with no ending after it is the
+// greeting, cut off or drawn out.
+HD_TEST(constraint_itterassha_ending) {
+    CheckCases({
+        {"行ってらっしゃる", "行ってらっしゃる", "行ってら", ""},
+        {"行ってらっしゃる", "行ってらっしゃる", "行ってらっしゃ", "가&AE@"},
+        {"行ってらっしゃいました", "行ってらっしゃいました", "行ってらっしゃ", "가&AE@"},
+        {"行ってらっしゃー", "行ってらっしゃー", "行ってら", "다녀와"},
+        {"行ってらっしゃー", "行ってらっしゃー", "行ってらっしゃ", ""},
+        {"行ってらっしゃ…", "行ってらっしゃ…", "行ってらっしゃ", ""},
+        {"行ってらっしゃあい", "行ってらっしゃあい", "行ってらっしゃ", ""},
+    });
+}
+
 // A word in たら before しい, しく or しかっ leaves its ら to らしい (気付いたらしい: 気付いた + らしい).
 HD_TEST(constraint_tara_before_shii) {
     CheckCases({
@@ -661,6 +680,17 @@ HD_TEST(constraint_toi_before_iku) {
         {"友達といこうか", "といこうか", "とい", ""},
         {"決戦といきましょう", "といきましょう", "とい", ""},
         {"様子見といきたい", "といきたい", "とい", ""},
+    });
+}
+
+// A follow that ends in _ has no letter behind it: そういったの ending the sentence is not the noun 그런 것, before a word it is.
+HD_TEST(constraint_follow_without_letter) {
+    CheckCases({
+        {"そういったの", "そういったの", "そういったの", ""},
+        {"そういったの。", "そういったの。", "そういったの", ""},
+        {"そういったのに", "そういったのに", "そういったの", ""},
+        {"そういったのが", "そういったのが", "そういったの", "그런 것"},
+        {"そういったの選ぶ", "そういったの選ぶ", "そういったの", "그런 것"},
     });
 }
 

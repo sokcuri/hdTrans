@@ -44,7 +44,7 @@ segment:swallowed-verb	雨降り出した。	has:비 내리기 시작	fix	segmen
 segment:swallowed-verb	雨降り始めた。	has:비 내리기 시작	fix	segment
 segment:swallowed-verb	雪降り続いてる。	has:계속 내리	fix	segment
 segment:swallowed-verb	雨降りやまないね。	has:그치지 않	fix	segment
-segment:swallowed-verb	雨上がりますね。	has:비 그치네요	fix	segment
+segment:swallowed-verb	雨上がりますね。	has:비가 그치네요	fix	segment
 segment:swallowed-verb	先行って。	has:먼저 가	fix	segment
 segment:swallowed-verb	先行っていいよ。	has:먼저 가	fix	segment
 segment:swallowed-verb	花咲きますね。	has:꽃 피네요	fix	segment

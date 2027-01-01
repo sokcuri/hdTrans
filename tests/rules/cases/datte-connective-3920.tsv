@@ -4,7 +4,7 @@ segment:datte-space	そんな仲間を 俺は ただの１人だって 見捨て
 segment:datte-space	え… だ… だってロボットじゃん 本気なの!?	어… 그… 그치만 로봇이잖아 진심이야!?	fix	segment
 segment:datte-space	学校がこんなこと考えてたって 分かったら 大人を信じることが できなくなりますよ｡	학교가 이런 것 생각하고 있었다는 걸 알면 어른을 믿을 수가 없게 돼요.	fix	segment
 segment:datte-space	私だって 我慢できることなら我慢します	저도 참을 수 있는 것이라면 참습니다	fix	segment
-segment:datte-space	この前だって 天道と メダルゲームしたんだろ？	일전에도 덴토와 메달 게임한 거지?	fix	segment
+segment:datte-space	この前だって 天道と メダルゲームしたんだろ？	일전에도 텐도와 메달 게임한 거지?	fix	segment
 segment:datte-space	どっちだって 変わんねえっつうの	어느 쪽이라도 변함없다고 해	fix	segment
 segment:datte-space	勝ち目ないの向こうでしょ だって 教師と生徒だよ	승산 없는 것 저쪽이지 그치만 교사와 학생이야	fix	segment
 segment:datte-space	よかっただと⁉ ひぃ～！ だ だ だ… だって 一度 勝ってますし…。	좋았다고!? 히이~! 다다다… 그치만 한 번 이겨 해….	fix	segment
@@ -23,7 +23,7 @@ segment:datte-space	許嫁と結婚したって 幸せにはならないって	�
 segment:datte-space	まだまだ これからだよ！ 今日 負けたって 全部 パワーに変えればいいんだ！ ピカチュ～！	아직도 지금부터야! 오늘 져도 전부 파워로 바꾸면 돼! 피카츄~!	fix	segment
 segment:datte-space	どっちにしたって 間違いなく怒られちゃうよな	어느 쪽으로 해도 틀림없이 혼나버린다	fix	segment
 segment:datte-space	今すぐと言ったって 家内を連れてこなくちゃ…	당장이라고 해도 아내를 데려와야 한다…	fix	segment
-segment:datte-space	なあﾃﾂﾔ 魔王竜っつったって 大した防御力ね～んだから ｻｸｯと倒しちまおうぜ｡	저기 테츠야 마왕용이라고 말해도 대단한 방어력이네 니까 싹둑 쓰러뜨려버리자.	fix	segment
+segment:datte-space	なあﾃﾂﾔ 魔王竜っつったって 大した防御力ね～んだから ｻｸｯと倒しちまおうぜ｡	저기 테츠야 마왕용이라고 말해도 대단한 방어력이네 니까 가볍게 쓰러뜨려버리자.	fix	segment
 segment:datte-space	なくなったって 警察には届けられねえんだから	없어져도 경찰에게는 도착되지 않을 거니까	fix	segment
 segment:datte-space	何やったって 無駄だもん！ 事実上の敗北ですよ？	뭐 해도 쓸데없는걸! 사실상의 패배인데요?	fix	segment
 segment:datte-space	こんな難しい手術 僕に代われって言われたって 無理ですよ｡	has:고 해도 무리예요.	fix	segment
@@ -44,7 +44,7 @@ segment:datte-space	そのとおりだ で こっちの彼女は あんたの上
 segment:datte-space	松吉でおまんな。 そうだ。 確か そいつなら なかなか達者な指使いするやつだって 聞いてます。	마츠요시로 만인. 그래. 분명 그 녀석이라면 꽤 능숙한 손가락 써 하는 녀석이라고 듣고 있습니다.	fix	segment
 segment:datte-space	ルイスはとても元気で いい子にしてたって 言っておくわ	루이스는 무척 건강하고 좋은 아이로 하고 있었다고 해	fix	segment
 segment:datte-space	自分だけで悩んでたって 解決しませんよ｡	자신만으로 고민하고 있었다고 해결하지 않아요.	fix	segment
-segment:datte-space	確かに｡ 範子の いびつな正義が あそこから さらに ｴｽｶﾚｰﾄしてたって 考えたら 悪夢どころじゃない 怖さだよね｡	확실히. 노리코의 찌그러진 정의가 저기에서 더욱 에스컬레이트하고 있었다고 생각하면 악몽어디 가 아닌 무서움이지.	fix	segment
+segment:datte-space	確かに｡ 範子の いびつな正義が あそこから さらに ｴｽｶﾚｰﾄしてたって 考えたら 悪夢どころじゃない 怖さだよね｡	확실히. 노리코의 찌그러진 정의가 저기에서 더욱 에스컬레이트하고 있었다고 생각하면 악몽 정도가 아닌 무서움이지.	fix	segment
 segment:datte-space	都が 俺の親父が来てたって 言うんだけど 見た？	도가 내 아버지가 오고 있었다고 하는데 봤어?	fix	segment
 segment:datte-space	でも いろいろあって強くなるんだって 本人も分かったみたいです。	하지만 여러 가지 있어 강해진다고 본인도 안 것 같습니다.	fix	segment
 segment:datte-space	私たちが 何回インタビューを受けたら どうだって 言うんだ?	우리가 몇 번 인터뷰를 받으면 어때라고 말하는 거야?	fix	segment
@@ -140,7 +140,7 @@ dict:jisjk:260890	何度だって言うけど 私は あなたの…	몇 번이�
 dict:jisjk:260890	何遍だって言っちゃうよ	몇 번이라도 말해버릴 거야	fix	local
 cx:datte-quote:15	何度だって 言わせてもらうさ	몇 번이라도 말하지	fix	rewrites
 dict:jisjk:260890	何度だって言うわよ	몇 번이라도 말할 거야	fix	local
-cx:datte-quote:20	そんなん考えてたって答えは出ないし	그런 생각하고 있어도 대답은 나오지 않고	fix	rewrites
+cx:datte-quote:20	そんなん考えてたって答えは出ないし	그런 것 생각하고 있어도 대답은 나오지 않고	fix	rewrites
 cx:datte-quote:20	正解なくても なくたって答えは僕らの胸の中に 沸騰した思いて掴むんだ	정답 없어도 않아도 대답은 우리의 가슴속에 비등한 생각이라고 잡는 거야	fix	rewrites
 cx:datte-quote:20	考えなくたって答えは出てる	생각하지 않아도 대답은 나오고 있다	fix	rewrites
 cx:datte-quote:20	そうやって かいがいしく 世話を焼いたって答えは出ないわよ	그렇게 바지런하게 보살펴 주어도 대답은 나오지 않아	fix	rewrites
@@ -171,3 +171,11 @@ cx:datte-quote:20	酷いことしたって 自覚してる	심한 일 했다고 
 cx:datte-quote:20	過去から逃げるのはやめたって決めたし	과거부터 도망치는 것은 그만두었다고 결정했고	keep	rewrites
 dict:jisjk:260890	これが自分だって確認をしておかないと、不安になるって言ってたの	이것이 자신이라고 확인을 해 두지 않으면, 불안해진다고 했어	keep	local
 cx:datte-quote:20	ちょっと話して帰ってもらったってミドリさんが説明してくれた	조금 이야기해 돌아갔다고 미도리 씨가 설명해 주었다	keep	rewrites
+cx:datte-quote:50	自転車 盗んだって本当なの？	자전거 훔쳤다는 게 사실이야?	fix	rewrites
+cx:datte-quote:50	ランチ食べにきたって本当？	런치 먹으러 왔다는 게 정말?	fix	rewrites
+cx:datte-quote:50	入院してたってウソやろ お前	입원하고 있었다는 게 거짓말이지 너	fix	rewrites
+cx:datte-quote:50	負けたって本当に悔しい	져도 정말 분하다	keep	rewrites
+cx:datte-quote:50	何を言ったって嘘だ。	lacks:다는 게	keep	rewrites
+cx:datte-quote:55	いも掘りに行ったってウソをついた	has:갔다는 거짓말을	fix	rewrites
+cx:datte-quote:55	つい いも掘りに行ったってウソをついちゃったんだ。	has:갔다는 거짓말을	fix	rewrites
+cx:datte-quote:55	死んだってウソをつくもんか	죽어도 거짓말을 할까 보냐	keep	rewrites

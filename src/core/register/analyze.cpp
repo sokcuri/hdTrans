@@ -120,6 +120,7 @@ std::u32string FixedTail(const std::string& form, bool copula) {
 ParadigmShape MakeShape(const Tables& t, const std::string& pos, bool copula) {
     ParadigmShape shape;
     std::unordered_map<std::string, uint32_t> tailOfForm;
+    std::map<std::vector<std::string>, uint32_t> lists;  // shape.formLists, numbered as they come
     for (std::size_t r = 0; r < t.eomi.size(); r++) {
         const EomiRow& row = t.eomi[r];
         if (row.slot == "hon" || row.slot == "tense" || row.slot == "modal" || row.words) continue;
@@ -152,10 +153,7 @@ ParadigmShape MakeShape(const Tables& t, const std::string& pos, bool copula) {
                     bool honIncl = false;
                     const Level level = b.level == Level::none ? Level::haera : b.level;
                     const std::string form = EndingForm(t, b.node, level, Persona::none, honIncl);
-                    std::vector<std::string> forms = FormsOf(t, b.node, form, honIncl, b.hon);
-                    const auto f = std::find(shape.formLists.begin(), shape.formLists.end(), forms);
-                    c.forms = static_cast<uint32_t>(f - shape.formLists.begin());
-                    if (f == shape.formLists.end()) shape.formLists.push_back(std::move(forms));
+                    c.forms = lists.try_emplace(FormsOf(t, b.node, form, honIncl, b.hon), static_cast<uint32_t>(lists.size())).first->second;
                     auto at = tailOfForm.find(form);
                     if (at == tailOfForm.end()) {
                         const std::u32string tail = FixedTail(form, copula);
@@ -169,6 +167,8 @@ ParadigmShape MakeShape(const Tables& t, const std::string& pos, bool copula) {
                 shape.readings.push_back(c);
             }
     }
+    shape.formLists.resize(lists.size());
+    for (const auto& [forms, number] : lists) shape.formLists[number] = forms;
     return shape;
 }
 

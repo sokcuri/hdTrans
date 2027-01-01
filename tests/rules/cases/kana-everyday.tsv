@@ -1,6 +1,6 @@
 # 규칙: LEX-93, LEX-8195
 rule	input	expected	kind	layer
-lookup:kana	「へそが見えるぞ」	「배꼽이 보이겠어」	fix	lookup
+lookup:kana	「へそが見えるぞ」	「배꼽이 보여」	fix	lookup
 lookup:kana	そう言って、へその下辺りをさする。	has:배꼽의 아래	fix	lookup
 lookup:kana	乳房の代わりに、へそに触れる。	has:배꼽에	fix	lookup
 lookup:kana	おへそを隠す。	배꼽을 숨긴다.	fix	lookup

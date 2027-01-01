@@ -1215,6 +1215,8 @@ bool SoundText::MatchAt(size_t p, SoundMatch& best, bool inChain, bool afterPart
             return false;
         }
     }
+    // A word that ends right before a small っ of the sound does not stand there (ベター in ベターッと 철썩~), but before って (ベターって何).
+    if (user > 0 && user < surface && f_[p + user] == U'ッ' && (p + user + 1 >= f_.size() || f_[p + user + 1] != U'テ')) user = 0;
     return !(base > surface || (base == surface && surface > best.keyLen) || user >= keyLen);
 }
 
@@ -1845,7 +1847,8 @@ bool SoundText::StateWord(const SoundMatch& m) const {
     }
     if (!na) return false;
     if (predicate || In(rs_[m.end], U"だでじな")) return true;
-    return rs_[m.end] == U'に' && m.end + 1 < rs_.size() && rs_[m.end + 1] == U'な';
+    // Its に before なる, or at the end of a clause whose なる or する is left unsaid (タオルがカチカチに).
+    return rs_[m.end] == U'に' && (m.end + 1 == rs_.size() || In(rs_[m.end + 1], U"な。！？!?」』）)＞>"));
 }
 
 // Whether the state mimetic m said as written stands as the predicate that closes its clause after
@@ -4255,6 +4258,22 @@ enum class Says {
     RuNoAbility,    // the same of any verb
 };
 
+// Whether stem and る is a verb that a prohibition takes, not one of ability or of a perceived state (想像できんな is できないな,
+// 見えんな 見えないな).
+bool ProhibitionStem(const std::string& stem, const LineContext& ctx, const dict::Snapshot& snap) {
+    return VerbFormIs(stem + "る", kDictionaryForm, ProhibitedKind, ctx, snap) &&
+           !VerbFormIs(stem + "る", kDictionaryForm, AbilityVerb, ctx, snap) &&
+           !dict::InClass(HDTRANS_CLASS("verb.observed-state"), stem);
+}
+
+// Whether stem says that one can: the られ of an ichidan verb (いられ, not the passive なぐられ of なぐる), or the え of a godan
+// verb that is no verb of its own (ごまかせ, not つづけ).
+bool AbilityStem(const std::string& stem, const LineContext& ctx, const dict::Snapshot& snap) {
+    if (VerbFormIs(stem, kPotential, IchidanOrKuru, ctx, snap)) return true;
+    if (stem.ends_with("られ")) return !VerbFormIs(stem, kPassive, Godan, ctx, snap);
+    return VerbFormIs(stem, kPotential, Godan, ctx, snap) && !VerbFormIs(stem + "る", kDictionaryForm, IchidanKind, ctx, snap);
+}
+
 // The kana that the ん or っ says after stem, a verb's text before it, or "" for none.
 std::string_view ContractedKana(Says says, std::string_view stem, const std::u32string& rs, size_t from,
                                 size_t i, const LineContext& ctx, const dict::Snapshot& snap) {
@@ -4272,9 +4291,12 @@ std::string_view ContractedKana(Says says, std::string_view stem, const std::u32
             (says == Says::RuNoda || says == Says::RuNo || says == Says::RuNoAbility)) {
             return says == Says::RuNoda ? kRun : kRu;
         }
-        // An ichidan verb of three kana or more (くっつけんのよ).
-        if ((says == Says::RuNoda || says == Says::RuNo || says == Says::RuNoAbility) && i - from >= 3 &&
-            RuneIn(rs[i - 1], U"えけせてねへめれげぜでべぺ") && VerbFormIs(s + std::string(kRu), kDictionaryForm, IchidanKind, ctx, snap)) {
+        // An ichidan verb of three kana or more (くっつけんのよ; the prohibition of ふざけんなって). A stem in え before な as often
+        // says what one can do or perceives (わらえんな, きこえんな).
+        const bool prohibited = says == Says::Ru && rs[i - 1] != U'え' && ProhibitionStem(s, ctx, snap) && !AbilityStem(s, ctx, snap);
+        if ((says == Says::RuNoda || says == Says::RuNo || says == Says::RuNoAbility || prohibited) && i - from >= 3 &&
+            RuneIn(rs[i - 1], U"えけせてねへめれげぜでべぺ") &&
+            VerbFormIs(s + std::string(kRu), kDictionaryForm, IchidanKind, ctx, snap)) {
             return says == Says::RuNoda ? kRun : kRu;
         }
         if (says == Says::RuTsu && TeForm(rs, from, i, ctx, snap)) return kRu;
@@ -4282,13 +4304,7 @@ std::string_view ContractedKana(Says says, std::string_view stem, const std::u32
     }
     switch (says) {
         case Says::Ru:
-            // Not after a verb of ability or of a perceived state, which no prohibition takes (想像できんな
-            // is できないな, 見えんな 見えないな).
-            if (VerbFormIs(s + std::string(kRu), kDictionaryForm, ProhibitedKind, ctx, snap) &&
-                !VerbFormIs(s + std::string(kRu), kDictionaryForm, AbilityVerb, ctx, snap) &&
-                !dict::InClass(HDTRANS_CLASS("verb.observed-state"), s)) {
-                return kRu;
-            }
+            if (ProhibitionStem(s, ctx, snap)) return kRu;
             // The potential of a godan verb takes no prohibition either: its ん is the negative (許せんな 許せないな).
             if (VerbFormIs(s, kPotential, Godan, ctx, snap)) return kNai;
             return {};
@@ -4373,7 +4389,7 @@ bool KansaiNegativeStem(std::string_view text, const LineContext& ctx, const dic
 }  // namespace
 
 // The Kansai negative へん after a kana stem the spoken forms leave (足りへん, ならへん, くれへん,
-// もらえへん, 合わせられへん, 格好がつかへん) as ない; KansaiNegativeTail after it reads with it.
+// もらえへん, 合わせられへん, 格好がつかへん) or a stem in katakana (バレへん) as ない; KansaiNegativeTail after it reads with it.
 std::string RewriteKansaiNegativeKana(std::string_view text, const LineContext& ctx, const dict::Snapshot& snap) {
     constexpr std::string_view kHen = "へん";
     if (!ctx.dialectForms || text.find(kHen) == std::string_view::npos) return std::string(text);
@@ -4393,12 +4409,18 @@ std::string RewriteKansaiNegativeKana(std::string_view text, const LineContext& 
         if (dict::MemberAtStart(HDTRANS_CLASS("dialect.after-hen-word"), std::string_view(s).substr(byte[h + 2])).note == "word") continue;
         size_t hs = h;
         while (hs > 0 && h - hs < 12 && IsHiraganaRune(rs[hs - 1])) hs--;
-        if (hs == h) continue;
         size_t ks = hs;
         while (ks > 0 && hs - ks < 3 && IsKanjiRune(rs[ks - 1])) ks--;
+        bool found = false;
+        if (ks == hs) {
+            // A run of katakana, alone or before the kana, spells the stem in the place of its hiragana (バレへん, ハマらへん).
+            size_t run = hs;
+            while (run > 0 && IsKatakanaRune(rs[run - 1])) run--;
+            found = run < hs && run + 1 < h &&
+                    KansaiNegativeStem(KatakanaToHiragana(std::string_view(s).substr(byte[run], byte[h] - byte[run])), ctx, snap);
+        }
         // The verb starts at a kanji before the kana, where the kana start, or after a particle or a て
         // form among them (脱いでくれへん, 格好がつかへん), and spans two characters or more.
-        bool found = false;
         for (size_t st = ks; st + 1 < h && !found; st++) {
             if (st > hs && !In(rs[st - 1], U"がをにはもてでと")) continue;
             found = KansaiNegativeStem(std::string_view(s).substr(byte[st], byte[h] - byte[st]), ctx, snap);
@@ -4467,7 +4489,7 @@ bool NounOverStem(const std::string& s, const std::u32string& rs, const std::vec
 }
 
 // Whether the せ before the ん or ぬ at i of rs (s, with the byte offsets byte) is the old negative stem of する:
-// after は, も or を that follow a word (許しはせん, 何もせん, 支度をせん), after こと or そう (そんなことせん, そうせん), or after a
+// after は, も or を that follow a word (許しはせん, 何もせん, 支度をせん), after こと, そう or そんなん (そんなことせん, そうせん), or after a
 // verb of する of the dictionary (気にせん) or a noun of an act (Hd: 勉強せん, 容赦せぬ) of two characters or more,
 // and before the end, a mark, a kanji or the kana of an ending or particle (せんぞ, せんかった, せんのか). Not a word
 // that goes on in kana (せんせい, せんぱい, せんべい), after one kanji, whose する conjugates otherwise (愛せん), the
@@ -4515,7 +4537,7 @@ bool OldSuruNegative(const std::u32string& rs, const std::string& s, const std::
         return !noun();
     }
     const std::u32string_view before(rs.data(), se);
-    if (before.ends_with(U"こと") || before.ends_with(U"そう")) return !noun();
+    if (before.ends_with(U"こと") || before.ends_with(U"そう") || before.ends_with(U"んなん")) return !noun();  // そんなんせんでええ
     size_t start = se;
     while (start > 0 && se - start < kLongestStem &&
            (IsKanjiRune(rs[start - 1]) || IsKatakanaRune(rs[start - 1]) || rs[start - 1] == U'に')) {
@@ -4794,11 +4816,13 @@ std::string RewriteContractedN(std::string_view text, const LineContext& ctx, co
             }
             // A verb's stem that takes none of these readings ends the search: the kana inside it
             // start no stem (でき of 想像できんな is no き). A stem of kana only, which is read only as a
-            // て form, does not (になる of 練習になんない leaves the な after に).
+            // て form, does not (になる of 練習になんない leaves the な after に), but for one of ability before な (まかせ
+            // of ごまかせんな).
             if (kana.empty() && !kanaOnly && (VerbFormIs(std::string(stem) + "る", kDictionaryForm, AnyKind, ctx, snap) ||
                                  VerbFormIs(stem, kNegativeStem, AnyKind, ctx, snap))) {
                 break;
             }
+            if (kana.empty() && kanaOnly && says == Says::Ru && AbilityStem(std::string(stem), ctx, snap)) break;
         }
         if (kana.empty()) continue;
         // The stem that read the negative ends its て form in that んで (浮かんで): no negative.

@@ -18,11 +18,11 @@ dict:mo-iitokoro:2	ここもいいところだ	여기도 좋은 곳이다	keep	l
 dict:mo-iitokoro:2	京都もいいところだよ	교토도 좋은 곳이야	keep	local
 dict:mo-iitokoro:2	田舎もいいところだ	시골도 좋은 곳이다	keep	local
 dict:mo-iitokoro:2	この町もいいところですね	이 마을도 좋은 곳이네요	keep	local
-dict:jisjk:114834	彼にもいいところがある	그에도 좋은 곳이 있다	keep	defaults
+dict:jisjk:114834	彼にもいいところがある	그에게도 좋은 곳이 있다	keep	defaults
 dict:jisjk:114834	いいところもある	좋은 곳도 있다	keep	defaults
 dict:jisjk:114834	ここはいいところだ	여기는 좋은 곳이다	keep	defaults
 dict:jisjk:114834	いいところで止める	좋은 곳으로 멈춘다	keep	defaults
-dict:jisjk:114834	いいところを見せる	좋은 곳을 보인다	keep	defaults
+dict:jisjk:114834	いいところを見せる	좋은 모습을 보인다	keep	defaults
 dict:jisjk:114834	ちょうどいいところに来た	마침 좋은 곳에 왔다	keep	defaults
 dict:jisjk:114834	いいところだったのに	좋은 곳이었는데	keep	defaults
 dict:jisjk:114834	どこもいいところだ	어디도 좋은 곳이다	keep	defaults

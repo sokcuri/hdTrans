@@ -38,9 +38,9 @@ concurrency:
 
 env:
   SCCACHE_DIR: ${{ github.workspace }}/.sccache
-  SCCACHE_CACHE_SIZE: 1G
+  SCCACHE_CACHE_SIZE: 300M
   CCACHE_DIR: ${{ github.workspace }}/build/ccache
-  CCACHE_MAXSIZE: 1G
+  CCACHE_MAXSIZE: 300M
   EMSDK_VERSION: 4.0.22
   HDTRANS_USER_FILES: hdtrans.config.example.yaml user/userdict.example.txt user/names.example.txt
 
@@ -221,16 +221,25 @@ jobs:
         with:
           disable_annotations: true
       # Only develop and pull requests save compiler caches; main and tags read develop's.
+      # A new runner image can bring another build of the same compiler, and no file of the old
+      # image's cache hits then. Two images run side by side while one is rolled out.
+      - name: Runner image
+        id: image
+        shell: bash
+        run: echo "version=${ImageOS:-none}-${ImageVersion:-none}" >> "$GITHUB_OUTPUT"
+      # A restore key matches by prefix and takes the newest cache, so no job's key may begin as
+      # another's does: a build that takes the sanitizer's cache compiles everything again.
       - name: Restore native compiler cache
         id: native-cache
         if: matrix.preset != 'wasm'
         uses: actions/cache/restore@v6
         with:
           path: ${{ env.SCCACHE_DIR }}
-          key: sccache-${{ runner.os }}-${{ runner.arch }}-${{ matrix.preset }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
+          key: sccache-${{ runner.os }}-${{ runner.arch }}-build-${{ matrix.preset }}-${{ steps.image.outputs.version }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
           restore-keys: |
-            sccache-${{ runner.os }}-${{ runner.arch }}-${{ matrix.preset }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
-            sccache-${{ runner.os }}-${{ runner.arch }}-${{ matrix.preset }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-build-${{ matrix.preset }}-${{ steps.image.outputs.version }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-build-${{ matrix.preset }}-${{ steps.image.outputs.version }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-build-${{ matrix.preset }}-
       - name: Restore WASM compiler cache
         id: wasm-cache
         if: matrix.preset == 'wasm'
@@ -504,15 +513,20 @@ jobs:
         uses: mozilla-actions/sccache-action@v0.0.11
         with:
           disable_annotations: true
+      - name: Runner image
+        id: image
+        shell: bash
+        run: echo "version=${ImageOS:-none}-${ImageVersion:-none}" >> "$GITHUB_OUTPUT"
       - name: Restore sanitizer compiler cache
         id: asan-cache
         uses: actions/cache/restore@v6
         with:
           path: ${{ env.SCCACHE_DIR }}
-          key: sccache-${{ runner.os }}-${{ runner.arch }}-linux-asan-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
+          key: sccache-${{ runner.os }}-${{ runner.arch }}-asan-${{ steps.image.outputs.version }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
           restore-keys: |
-            sccache-${{ runner.os }}-${{ runner.arch }}-linux-asan-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
-            sccache-${{ runner.os }}-${{ runner.arch }}-linux-asan-
+            sccache-${{ runner.os }}-${{ runner.arch }}-asan-${{ steps.image.outputs.version }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-asan-${{ steps.image.outputs.version }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-asan-
       - name: Configure
         run: |
           cmake --preset linux-asan -DCMAKE_CXX_COMPILER_LAUNCHER=sccache -DCMAKE_C_COMPILER_LAUNCHER=sccache
@@ -590,15 +604,20 @@ jobs:
         uses: mozilla-actions/sccache-action@v0.0.11
         with:
           disable_annotations: true
+      - name: Runner image
+        id: image
+        shell: bash
+        run: echo "version=${ImageOS:-none}-${ImageVersion:-none}" >> "$GITHUB_OUTPUT"
       - name: Restore fuzzer compiler cache
         id: fuzz-cache
         uses: actions/cache/restore@v6
         with:
           path: ${{ env.SCCACHE_DIR }}
-          key: sccache-${{ runner.os }}-${{ runner.arch }}-linux-fuzz-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
+          key: sccache-${{ runner.os }}-${{ runner.arch }}-fuzz-${{ steps.image.outputs.version }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
           restore-keys: |
-            sccache-${{ runner.os }}-${{ runner.arch }}-linux-fuzz-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
-            sccache-${{ runner.os }}-${{ runner.arch }}-linux-fuzz-
+            sccache-${{ runner.os }}-${{ runner.arch }}-fuzz-${{ steps.image.outputs.version }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-fuzz-${{ steps.image.outputs.version }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-fuzz-
       - name: Build the fuzzer
         id: build
         continue-on-error: true
@@ -723,15 +742,20 @@ jobs:
         with:
           disable_annotations: true
       # Read only, for a base commit built here.
+      - name: Runner image
+        id: image
+        shell: bash
+        run: echo "version=${ImageOS:-none}-${ImageVersion:-none}" >> "$GITHUB_OUTPUT"
       - name: Restore native compiler cache
         if: steps.download.outcome == 'success'
         uses: actions/cache/restore@v6
         with:
           path: ${{ env.SCCACHE_DIR }}
-          key: sccache-${{ runner.os }}-${{ runner.arch }}-linux-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
+          key: sccache-${{ runner.os }}-${{ runner.arch }}-build-linux-${{ steps.image.outputs.version }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-${{ github.run_id }}
           restore-keys: |
-            sccache-${{ runner.os }}-${{ runner.arch }}-linux-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
-            sccache-${{ runner.os }}-${{ runner.arch }}-linux-
+            sccache-${{ runner.os }}-${{ runner.arch }}-build-linux-${{ steps.image.outputs.version }}-${{ hashFiles('CMakeLists.txt', 'CMakePresets.json') }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-build-linux-${{ steps.image.outputs.version }}-
+            sccache-${{ runner.os }}-${{ runner.arch }}-build-linux-
       - name: Select parallelism
         if: steps.download.outcome == 'success'
         run: |
@@ -782,7 +806,21 @@ jobs:
             rm -rf "$home"
             base="$src/build/linux"
           }
-          args=(--report build/linux/hdtrans build/linux/hdtrans-data/dicts.hdsnap --base "$BASE_SHA")
+          # measure LOG ARGUMENT...: runs the tool and adds its output to the summary.
+          measure() {
+            local log="$1" status
+            shift
+            python3 -I tools/perf-budget.py "$@" 2>&1 | tee "$log"
+            status=${PIPESTATUS[0]}
+            {
+              echo '```text'
+              cat "$log"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            return "$status"
+          }
+          head=(build/linux/hdtrans build/linux/hdtrans-data/dicts.hdsnap)
+          against=()
           base="$RUNNER_TEMP/base"
           if ! python3 -I tools/perf-base.py "$BASE_SHA" "$base" --wait 600; then
             base=
@@ -794,14 +832,9 @@ jobs:
             echo "perf-base: building $BASE_SHA here"
             build_base || { base=; echo "perf-base: the base commit $BASE_SHA could not be built"; }
           fi
-          if [[ -n "$base" ]]; then args+=(--against "$base/hdtrans" "$base/hdtrans-data/dicts.hdsnap"); fi
-          python3 -I tools/perf-budget.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/perf-budget.log"
-          status=${PIPESTATUS[0]}
-          {
-            echo '```text'
-            cat "$RUNNER_TEMP/perf-budget.log"
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ -n "$base" ]]; then against=(--against "$base/hdtrans" "$base/hdtrans-data/dicts.hdsnap"); fi
+          measure "$RUNNER_TEMP/perf-budget.log" --report "${head[@]}" --base "$BASE_SHA" "${against[@]}"
+          status=$?
           if [[ "$status" != 0 ]]; then
             warn "The counts could not be measured (exit $status); nothing was compared."
           elif grep -q '^perf-budget: no base' "$RUNNER_TEMP/perf-budget.log"; then
@@ -809,6 +842,12 @@ jobs:
           fi
           grep '^over: ' "$RUNNER_TEMP/perf-budget.log" | while IFS= read -r line; do
             warn "More than 1% over the base build: ${line#over: }"
+          done
+          measure "$RUNNER_TEMP/perf-growth.log" --growth "${head[@]}" "${against[@]}"
+          status=$?
+          if (( status > 1 )); then warn "The cost of the growing lines could not be measured (exit $status)."; fi
+          grep '^over: ' "$RUNNER_TEMP/perf-growth.log" | while IFS= read -r line; do
+            warn "A longer line costs too much: ${line#over: }"
           done
           exit 0
       - name: Stop sccache

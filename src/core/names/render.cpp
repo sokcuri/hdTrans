@@ -207,7 +207,8 @@ bool Registry::Guessed(std::string_view t) {
     return std::any_of(parts.begin(), parts.end(), [&](const std::string& p) {
         if (!AllRunes(p, IsKanji) || listed_.count(p) > 0 || tables_->fixed.count(p) > 0 || rowParts_.count(p) > 0 || tables_->readings.count(p) > 0) return false;
         const auto r = reading_.find(p);
-        return (r == reading_.end() || r->second.empty()) && Flags(p).records == 0 && Flags(p).layerName.empty() && (internal::NamePart(p) == nullptr || internal::NamePart(p)->one) && NonPlaceLayerReading(p).empty();
+        if (const auto part = internal::NamePart(p); part && !part->one) return false;
+        return (r == reading_.end() || r->second.empty()) && Flags(p).records == 0 && Flags(p).layerName.empty() && NonPlaceLayerReading(p).empty();
     });
 }
 
@@ -264,6 +265,10 @@ std::string Registry::RenderPart(std::string_view t, bool whole, bool chain) {
     if (const auto l = listed_.find(key); l != listed_.end()) return l->second.ko;
     if (const auto f = tables_->fixed.find(key); f != tables_->fixed.end() && !f->second.empty()) return f->second;
     if (const auto r = reading_.find(key); r != reading_.end() && !r->second.empty()) {
+        // A reading in katakana that is a person of the base dictionary keeps its Korean (金(キム) 김).
+        if (snap_ != nullptr && AllRunes(r->second, IsKatakana)) {
+            if (std::string kr = BasePersonReading(r->second); !kr.empty()) return kr;
+        }
         return Written(r->second);
     }
     Accepted();
@@ -366,7 +371,7 @@ std::string Registry::RenderPart(std::string_view t, bool whole, bool chain) {
     // one after it (UnlistedName).
     const DictFlags pf = Flags(t);
     const bool part = (pf.partSurname || pf.partGiven) && framedOnly_.count(key) == 0;
-    if (part && !pf.partOne) return internal::NamePart(t)->ko;
+    if (part && !pf.partOne) return std::string(internal::NamePart(t)->ko);
     if (const auto g = guessedGivens_.find(key); g != guessedGivens_.end() && IsHangulText(g->second)) return g->second;
     // A two-kanji name no dictionary reads takes the readings names give its kanji (千莉 치리).
     if (AllRunes(t, IsKanji) && Flags(t).records == 0 && !GuessedNameBlocked(t) && !OldFormWord(t)) {
@@ -376,7 +381,7 @@ std::string Registry::RenderPart(std::string_view t, bool whole, bool chain) {
             return kr;
         }
     }
-    return part ? internal::NamePart(t)->ko : std::string();
+    return part ? std::string(internal::NamePart(t)->ko) : std::string();
 }
 
 // The reading the name layer gives t (龍鳳 류호, 隼鷹 준요: a ship read on its Chinese readings; 日代

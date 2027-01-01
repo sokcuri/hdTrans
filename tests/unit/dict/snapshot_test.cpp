@@ -235,12 +235,12 @@ HD_TEST(SnapshotFolderLayers) {
                 "[走] 달리&AD@ M428|||GN r0 id13\n"
                 "[走] 뛰&AH@ M428|||GN r0 id3\n"
                 "[走る] 달리다 N110|||GN r0 id21");
-    // Hidden and comment lines are not loaded; the key D is the sentinel of mode 1.
+    // Hidden and comment lines are not loaded; the key D is the sentinel of mode 1, which no text finds.
     HD_CHECK_EQ(Show(s.GetWordInfo("隠", LookupMode::General, none)), "count 0");
     HD_CHECK_EQ(Show(s.GetWordInfo("#注", LookupMode::General, none)), "count 0");
     HD_CHECK_EQ(Show(s.GetWordInfo("", LookupMode::AdjectivalNounEnding, none)), "count 1\n[] 1고 U5I1|||GN r0 id12");
     HD_CHECK_EQ(Show(s.GetWordInfo("Dragon", LookupMode::General, none)), "count 0");
-    HD_CHECK_EQ(Show(s.GetWordInfo("Dragon", LookupMode::AdjectivalNounEnding, none)), "count 1\n[] 1고 U5I1|||GN r0 id12");
+    HD_CHECK_EQ(Show(s.GetWordInfo("Dragon", LookupMode::AdjectivalNounEnding, none)), "count 0");
 
     // Exact lookups return the stored records: tags resolved by the part-of-speech table.
     HD_CHECK_EQ(Show(s.RetrieveRecords("山田", LookupMode::General)), "[山田] 야마다 N130|QPN|Wa|GN r0 id14");
@@ -711,16 +711,16 @@ HD_TEST(SnapshotCompiledPlainDictionaries) {
     HD_CHECK_EQ(s.PlainFiles().size(), size_t{4});
     // The builtin endings come first, then the plain files numbered in order; the
     // base dictionary resolves the る-verb 帰る as godan.
-    HD_CHECK_EQ(CountFile(s.Plain(), -1), size_t{796});
+    HD_CHECK_EQ(CountFile(s.Plain(), -1), size_t{799});
     HD_CHECK_EQ(EntriesOf(s.Plain(), 0), "帰 돌아&A1@ M428 @1.0 | 猫 냥이 N110 @2.0");
     HD_CHECK_EQ(EntriesOf(s.Plain(), 1), "猫 고양이 N110 @1.0");
-    HD_CHECK_EQ(s.Plain().Entries().size(), size_t{799});
+    HD_CHECK_EQ(s.Plain().Entries().size(), size_t{802});
     HD_CHECK(s.Plain().Entries()[0].end);
     // The text path adds the kana spellings, the phrases but the 355 interjections in
     // kana, and the patterns.
     HD_CHECK_EQ(EntriesOf(s.TextPlain(), -2), "あい 사랑 N110 @3.0");
-    HD_CHECK_EQ(CountFile(s.TextPlain(), -1), size_t{3258});
-    HD_CHECK_EQ(s.TextPlain().Entries().size(), size_t{3262});
+    HD_CHECK_EQ(CountFile(s.TextPlain(), -1), size_t{3276});
+    HD_CHECK_EQ(s.TextPlain().Entries().size(), size_t{3280});
     HD_CHECK(s.Senses().contains("腕"));
     const auto better = s.Senses().find("マシ");
     HD_REQUIRE(better != s.Senses().end());

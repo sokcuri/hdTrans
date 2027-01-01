@@ -484,6 +484,10 @@ bool Registry::BaseReading(std::string_view base, std::string_view reading, std:
 }
 
 std::string Registry::CaptionNameReading(std::string_view base, std::string_view reading) {
+    // A reading in katakana that is a person of the base dictionary keeps its Korean (金(キム) 김).
+    if (AllRunes(reading, IsKatakana)) {
+        if (std::string kr = BasePersonReading(reading); !kr.empty()) return kr;
+    }
     const std::string written = text::FromKana(reading, text::Preset::FanShort, true);
     if (written.empty() || RuneCount(base) == 1) return written;
     const auto& names = Accepted();
@@ -1378,7 +1382,7 @@ const std::map<std::string, Name>& Registry::Accepted() {
         if (titled_.count(t) > 0) {
             n.score += 1;
             // A person of the name layer before a title reads as it does before 氏: by its parts where they sound like
-            // its row (田中一郎外相 타나카 이치로), else as its row spells the whole (江藤拓 에토 다쿠, not 히로시).
+            // its row (田中一郎外相 타나카 이치로), else as its row spells the whole (武藤容治 무토 요지).
             // A surname the base dictionary reads in more than one way takes the row's choice (高市早苗 다카이치).
             const auto readings = [&](const std::string& x) {
                 std::set<std::string_view> kr;
@@ -1954,7 +1958,7 @@ std::vector<std::string> Registry::PersonSpellings(std::string_view t) {
             if (c.source == t && IsHangulText(c.target)) out.emplace_back(c.target);
         }
     }
-    if (const internal::Part* p = internal::NamePart(t)) out.push_back(p->ko);
+    if (const auto p = internal::NamePart(t)) out.emplace_back(p->ko);
     return out;
 }
 
@@ -2024,9 +2028,9 @@ bool Registry::PartOnly(std::string_view t) {
 std::string Registry::UnlistedName(std::string_view t) {
     const DictFlags f = Flags(t);
     const bool part = (f.partSurname || f.partGiven) && framedOnly_.count(std::string(t)) == 0;
-    if (part && !f.partOne) return internal::NamePart(t)->ko;
+    if (part && !f.partOne) return std::string(internal::NamePart(t)->ko);
     std::string guessed = internal::GuessedName(t, GuessFallback(t), boxGuess_.count(std::string(t)) != 0);
-    return guessed.empty() && part ? internal::NamePart(t)->ko : guessed;
+    return guessed.empty() && part ? std::string(internal::NamePart(t)->ko) : guessed;
 }
 
 std::pair<std::string, std::string> Registry::GuessedFullName(std::string_view t) {

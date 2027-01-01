@@ -82,3 +82,6 @@ dict:w:28635	「脱がせるからな」	「벗기니까」	fix	lookup
 dict:w:28635	するっと下着を脱がせて、	has:벗기고	fix	lookup
 dict:w:28633	魅音とレナは顔を見合わせクスリと笑い合った。	미온과 레나는 얼굴을 마주 보고 피식 함께 웃었다.	fix	lookup
 dict:w:28634	それが、保健室に担ぎ込まれた直後の体温だった。	그것이, 양호실에 실려 간 직후의 체온이었다.	fix	lookup
+cx:go-not-say:12	100枚いった	100장 갔다	fix	rewrites
+cx:go-not-say:12	これを何個いったんでしたっけ？	이것을 몇 개 갔던가요?	fix	rewrites
+cx:go-not-say:12	何回いっても同じだ	몇 번 말해도 같다	keep	rewrites

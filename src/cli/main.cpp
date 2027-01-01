@@ -1,4 +1,4 @@
-// UTF-8 CLI. The whole input is one session unless --each or --raw is given.
+// UTF-8 CLI. The whole input is one session unless --each, --raw or --documents is given.
 #include <cctype>
 #include <cstdint>
 #include <cstdio>
@@ -39,6 +39,7 @@
 #include "core/word/select.h"
 #include "stage_records.h"
 #include "trace_json.h"
+#include "version_text.h"
 #include "frontend/dictionary_version.h"
 #include "frontend/eztrans_registry.h"
 
@@ -90,7 +91,7 @@ std::string ExecutableDir() {
 }
 
 void Usage(std::FILE* file) {
-    std::fprintf(file, "hdTrans v%s\n", HDTRANS_VERSION_TEXT);
+    std::fprintf(file, "hdTrans v%s\n", hdTrans::cli::VersionText());
     std::fputs("Author: Sokcuri (https://sokcuri.neko.kr/)\n\n"
                "usage: hdtrans [options] [text]\n"
                "  --in FILE, --file FILE  read UTF-8 input (default: stdin)\n"
@@ -119,6 +120,7 @@ void Usage(std::FILE* file) {
                "  --reference, --misread, --no-cg, --cg-learned, --select-shadow\n"
                "  --verify-dicts, --compile-dicts, --compile-snapshot FILE, --no-cache\n"
                "  --stages DIR, --rule-counts FILE, --dump-rules FILE\n"
+               "  --documents            each input line is a document of its own; \\n in it breaks its lines\n"
                "  --show-eztrans         (Windows) show the ezTrans XP folder that host tools read from the registry\n"
                "  --register-eztrans     (Windows) point it at this folder, saving the old value; --force replaces\n"
                "                         another engine\n"
@@ -210,13 +212,25 @@ std::string Decided(const hdTrans::word::Selection& s, bool ending) {
 }
 
 // The split of each Japanese token (docs: --why): token, who decided (search or lattice), the
-// split taken with its cost and the cost terms of each word, and the best other split.
-void WhySplits(void* context, int chunk, const hdTrans::tokenizer::Tokens&, const hdTrans::word::Analysis& analysis) {
+// split taken with its cost and the cost terms of each word, and the best other split. Then the
+// stretches the words leave with a defect.
+void WhyAnalysis(void* context, int chunk, const hdTrans::tokenizer::Tokens&, const hdTrans::word::Analysis& analysis) {
     const auto& why = *static_cast<WhyContext*>(context);
-    for (const std::string& note : analysis.splits) {
-        std::fprintf(stderr, "WHY-SPLIT\t%zu\t%d\t", why.line, chunk);
-        std::fwrite(note.data(), 1, note.size(), stderr);
-        std::fputc('\n', stderr);
+    const auto print = [&](const char* name, const std::vector<std::string>& notes) {
+        for (const std::string& note : notes) {
+            std::fprintf(stderr, "%s\t%zu\t%d\t", name, why.line, chunk);
+            std::fwrite(note.data(), 1, note.size(), stderr);
+            std::fputc('\n', stderr);
+        }
+    };
+    print("WHY-SPLIT", analysis.splits);
+    print("WHY-DEFECT", analysis.defects);
+}
+
+// The kana no word reads that a sentence leaves out.
+void WhyDropped(void* context, int chunk, int sentence, const std::vector<std::string>& runs) {
+    for (const std::string& run : runs) {
+        std::fprintf(stderr, "WHY-DROP\t%zu\t%d\t%d\t%s\n", static_cast<const WhyContext*>(context)->line, chunk, sentence, run.c_str());
     }
 }
 
@@ -419,6 +433,7 @@ int RunMain(int argc, char** argv) {
     std::string stagesDir = dump ? dump : "";
     bool raw = false;
     bool each = false;
+    bool documents = false;
     bool why = false;
     std::string tracePath;
     bool selectShadow = false;
@@ -497,6 +512,7 @@ int RunMain(int argc, char** argv) {
         else if (option == "-dump-rules") dumpRulesPath = *value;
         else if (option == "-raw") raw = true;
         else if (option == "-each") each = true;
+        else if (option == "-documents") documents = true;
         else if (option == "-reference") reference = true;
         else if (option == "-verify-dicts") verifyDicts = true;
         else if (option == "-compile-dicts") compileDicts = true;
@@ -547,6 +563,11 @@ int RunMain(int argc, char** argv) {
     }
     if ((wrapped || !contextPath.empty()) && (each || raw)) {
         std::fputs("hdtrans: --wrapped and --context cannot be combined with --each or --raw\n", stderr);
+        return 2;
+    }
+    if (documents && (each || raw || !contextPath.empty() || proposeNames || !stagesDir.empty())) {
+        std::fputs("hdtrans: --documents cannot be combined with --each, --raw, --context, --propose-names or --stages\n",
+                   stderr);
         return 2;
     }
     if ((!namesPath.empty() && raw) || (proposeNames && (each || raw))) {
@@ -722,7 +743,7 @@ int RunMain(int argc, char** argv) {
     }
     if (version) {
         const std::string dictionaryVersion = hdTrans::frontend::DictionaryVersion(folders);
-        std::printf("hdTrans v%s (native) / dict %s\n", HDTRANS_VERSION_TEXT, dictionaryVersion.c_str());
+        std::printf("hdTrans v%s (native) / dict %s\n", hdTrans::cli::VersionText(), dictionaryVersion.c_str());
         return 0;
     }
 
@@ -854,7 +875,8 @@ int RunMain(int argc, char** argv) {
         observer.line = WhyLine;
         observer.resolved = WhyResolved;
         observer.filterLog = WhyFilterLog;
-        observer.analysis = WhySplits;
+        observer.analysis = WhyAnalysis;
+        observer.dropped = WhyDropped;
         options.splitWhy = true;
     }
     hdTrans::internal::TraceCollector trace;
@@ -914,7 +936,7 @@ int RunMain(int argc, char** argv) {
         return std::fflush(stdout) == 0 ? 0 : 1;
     };
 
-    if (!raw && !each) {
+    if (!raw && !each && !documents) {
         std::vector<std::string> lines;
         const auto addLines = [&lines](const std::string& text) {
             size_t start = 0;
@@ -948,8 +970,26 @@ int RunMain(int argc, char** argv) {
         if (end == std::string::npos) end = input.size();
         const std::string_view line(input.data() + start, end - start);
         std::string out;
+        std::size_t count = 1;
         if (raw) {
             out = hdTrans::internal::TranslateRawLine(*snapshot, *generated, line, observer, options);
+        } else if (documents) {
+            // The line is a document of its own: a backslash and n break its lines, in the output too.
+            std::vector<std::string> lines;
+            for (size_t at = 0;;) {
+                const size_t next = line.find("\\n", at);
+                lines.emplace_back(line.substr(at, next == std::string_view::npos ? next : next - at));
+                if (next == std::string_view::npos) break;
+                at = next + 2;
+            }
+            const std::vector<std::string> translated =
+                hdTrans::internal::TranslateDocument(*snapshot, *generated, lines, observer, options);
+            reportChanges(static_cast<size_t>(whyContext.lineBase));
+            for (size_t i = 0; i < translated.size(); i++) {
+                if (i > 0) out += "\\n";
+                out += translated[i];
+            }
+            count = lines.size();
         } else {
             const std::string lines[] = {std::string(line)};
             out = hdTrans::internal::TranslateDocument(*snapshot, *generated, lines, observer, options).front();
@@ -961,8 +1001,8 @@ int RunMain(int argc, char** argv) {
         }
         emit(out);
         emit("\n");
-        whyContext.lineBase++;
-        trace.lineBase++;
+        whyContext.lineBase += count;
+        trace.lineBase += static_cast<int>(count);
         trace.line = trace.lineBase;
         start = end + 1;
     }

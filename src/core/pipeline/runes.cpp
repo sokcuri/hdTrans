@@ -1,7 +1,9 @@
 #include "core/pipeline/runes.h"
 
 #include <algorithm>
+#include <bit>
 #include <cstdint>
+#include <span>
 
 #include "core/dict/classes.h"
 #include "core/text/unicode.h"
@@ -74,8 +76,8 @@ namespace {
 
 bool IsKanaRune(char32_t r) { return IsHiraganaRune(r) || IsKatakanaRune(r) || (r >= 0xFF66 && r <= 0xFF9F); }
 
-// Whether r is written only in Chinese: in script.chinese-han, or outside Japanese and no old
-// or variant form. Computed once per character of U+3400..U+FAFF into a bitset.
+// Whether the kanji r is written only in Chinese: in script.chinese-han, or outside Japanese and no old
+// or variant form.
 bool ComputeChineseRune(char32_t r) {
     if (dict::InClassRune(HDTRANS_CLASS("script.chinese-han"), r)) return true;
     if (tokenizer::IsJapaneseHan(r)) return false;
@@ -87,27 +89,37 @@ bool ComputeChineseRune(char32_t r) {
 
 constexpr char32_t kBitsFirst = 0x3400, kBitsEnd = 0xFB00;
 
+// ComputeChineseRune for the kanji of U+3400..U+FAFF, a bit each, from the bits of the Japanese ones: the first line
+// asks for the table, and most of its characters are Japanese or no kanji.
+std::vector<uint64_t> ChineseBits() {
+    std::vector<uint64_t> bits((kBitsEnd - kBitsFirst + 63) / 64);
+    const auto set = [&bits](char32_t c, bool chinese) {
+        if (c < kBitsFirst || c >= kBitsEnd) return;
+        const uint64_t bit = uint64_t{1} << ((c - kBitsFirst) % 64);
+        uint64_t& word = bits[(c - kBitsFirst) / 64];
+        word = chinese ? word | bit : word & ~bit;
+    };
+    const auto others = [&set](char32_t first, std::span<const uint64_t> japanese) {
+        for (std::size_t w = 0; w < japanese.size(); w++) {
+            for (uint64_t other = ~japanese[w]; other != 0; other &= other - 1) {
+                const char32_t c = first + static_cast<char32_t>(w * 64) + static_cast<char32_t>(std::countr_zero(other));
+                if (text::IsKanji(c)) set(c, true);
+            }
+        }
+    };
+    others(0x3400, tokenizer::internal::JapaneseHanBmpBits());
+    others(0xF900, tokenizer::internal::JapaneseHanCompatBits());
+    for (const std::string_view pair : dict::ClassMembers(HDTRANS_CLASS("spelling.old-form"))) set(text::DecodeRune(pair).cp, false);
+    for (const std::string_view han : dict::ClassMembers(HDTRANS_CLASS("script.chinese-han"))) set(text::DecodeRune(han).cp, true);
+    return bits;
+}
+
 bool ChineseRune(char32_t r) {
-    static const std::vector<uint64_t> bits = [] {
-        std::vector<uint64_t> v((kBitsEnd - kBitsFirst + 63) / 64);
-        std::vector<char32_t> forms;
-        for (const std::string_view pair : dict::ClassMembers(HDTRANS_CLASS("spelling.old-form"))) {
-            forms.push_back(text::DecodeRune(pair).cp);
-        }
-        std::sort(forms.begin(), forms.end());
-        for (char32_t c = kBitsFirst; c < kBitsEnd; c++) {
-            const bool chinese = dict::InClassRune(HDTRANS_CLASS("script.chinese-han"), c) ||
-                                 (text::IsKanji(c) && !tokenizer::IsJapaneseHan(c) &&
-                                  !std::binary_search(forms.begin(), forms.end(), c));
-            if (chinese) v[(c - kBitsFirst) / 64] |= uint64_t{1} << ((c - kBitsFirst) % 64);
-        }
-        return v;
-    }();
+    static const std::vector<uint64_t> bits = ChineseBits();
     if (r < kBitsFirst) return false;
     if (r < kBitsEnd) return (bits[(r - kBitsFirst) / 64] >> ((r - kBitsFirst) % 64) & 1) != 0;
     return text::IsKanji(r) && ComputeChineseRune(r);
 }
-
 
 // Whether the hiragana r after a kanji run goes on with the word or marks its case (自己的な, 中登場する,
 // 系列中の), not a word in kana of its own after it (這不是ちぃ, 唸作おばさん).

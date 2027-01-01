@@ -1,5 +1,6 @@
 #include "core/userdict/userdict.h"
 
+#include <algorithm>
 #include <cstdint>
 #include <charconv>
 #include <set>
@@ -30,19 +31,20 @@ std::string Utf8(std::u32string_view r) {
 }
 
 std::string_view TrimSpace(std::string_view s) {
-    std::size_t begin = 0;
-    while (begin < s.size()) {
-        const text::Rune r = text::DecodeRune(s.substr(begin));
+    while (!s.empty()) {
+        const text::Rune r = text::DecodeRune(s);
         if (!text::IsSpace(r.cp)) break;
-        begin += r.size;
+        s.remove_prefix(r.size);
     }
-    std::size_t end = begin;
-    for (std::size_t i = begin; i < s.size();) {
-        const text::Rune r = text::DecodeRune(s.substr(i));
-        i += r.size;
-        if (!text::IsSpace(r.cp)) end = i;
+    while (!s.empty()) {
+        // The last character: a white space has three bytes at most.
+        std::size_t start = s.size() - 1;
+        while (start > 0 && s.size() - start < 3 && (static_cast<unsigned char>(s[start]) & 0xC0) == 0x80) start--;
+        const text::Rune r = text::DecodeRune(s.substr(start));
+        if (r.size != s.size() - start || !text::IsSpace(r.cp)) break;
+        s.remove_suffix(r.size);
     }
-    return s.substr(begin, end - begin);
+    return s;
 }
 
 std::vector<std::string_view> Fields(std::string_view s) {
@@ -64,6 +66,7 @@ std::vector<std::string_view> Fields(std::string_view s) {
 
 std::vector<std::string_view> Split(std::string_view s, char sep) {
     std::vector<std::string_view> out;
+    out.reserve(static_cast<std::size_t>(std::count(s.begin(), s.end(), sep)) + 1);
     for (;;) {
         const std::size_t i = s.find(sep);
         out.push_back(s.substr(0, i));

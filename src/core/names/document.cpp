@@ -158,7 +158,11 @@ std::vector<std::string> PersonPlaces(const dict::Snapshot& snap, std::string_vi
     std::vector<std::string> out;
     for (const std::string& k : snap.PersonPlaceKeys(text)) {
         const bool named = registry != nullptr && (registry->Named(k) || (persons != nullptr && persons->count(k) > 0));
-        const bool cued = std::find(cues.begin(), cues.end(), k) != cues.end();
+        bool cued = std::find(cues.begin(), cues.end(), k) != cues.end();
+        const bool tag = !cued && snap.PersonReadsOtherwise(k);
+        for (std::size_t at = text.find(k); tag && !cued && at != std::string_view::npos; at = text.find(k, at + 1)) {
+            cued = names::SpeakerLabelAt(snap, text.substr(0, at), text.substr(at + k.size()));
+        }
         if (named || Titled(text, k) || cued) out.push_back(k);
     }
     return out;
@@ -912,7 +916,7 @@ void DropJunkNames(const dict::Snapshot& snap, std::span<const std::string> line
         }
         std::erase_if(unseen, [&](const std::string& p) {
             return (t.starts_with(p) && !doc.registry->RubyReading(p).empty()) ||
-                   (t.ends_with(p) && ((text::RuneCount(p) == 1 && names::NameOnlyKey(snap, p)) || names::internal::NamePart(p) != nullptr));
+                   (t.ends_with(p) && ((text::RuneCount(p) == 1 && names::NameOnlyKey(snap, p)) || names::internal::NamePart(p).has_value()));
         });
     }
     drop.insert(unseen.begin(), unseen.end());
@@ -1175,7 +1179,7 @@ LineFacts ReadLine(DocumentContext& doc, std::string_view line) {
     std::string cueText;
     const std::string kin = pipeline::internal::WriteKinTerms(line, doc.female, KanjiWordHolds, doc.snap);
     facts.text = r.DropReadings(names::StripRuby(kin), &cueText, &facts.cued);
-    facts.text = r.ReadKanaLabels(facts.text);
+    facts.text = r.ReadKanaLabels(facts.text, &facts.labelKana);
     facts.text = r.ReadKanaGivens(facts.text);
     facts.text = r.ReadBoxNames(facts.text);
     const std::string_view cues = cueText.empty() ? std::string_view(facts.text) : std::string_view(cueText);
@@ -1371,6 +1375,7 @@ LineLookup LookupOf(DocumentContext& doc, const LineFacts& facts) {
     }
     for (const std::string& t : facts.uncued) out.cued.erase(t);
     out.prose = facts.prose;
+    out.labelKana = facts.labelKana;
     return out;
 }
 
@@ -1388,6 +1393,7 @@ LineContext ContextOf(const DocumentContext& doc, const LineLookup& lookup) {
     ctx.lookup.named = &doc.named;
     ctx.prose = &doc.prose;
     ctx.lineProse = &lookup.prose;
+    ctx.labelKana = lookup.labelKana;
     if (doc.names != nullptr && !doc.names->persons.empty()) ctx.listed = &doc.names->persons;
     return ctx;
 }

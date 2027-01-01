@@ -9,7 +9,7 @@ dict:lexical-garbled-words	昔は もっと威勢はよかったがなあ。ふ�
 dict:lexical-garbled-words	「あ、信じてしまいたいのですが、それも引っ込めました。	「아, 믿어버리고 싶습니다만, 그것도 거뒀습니다.	fix	lookup
 dict:lexical-garbled-words	手を引っ込めた	손을 끌어당겼다	keep	lookup
 dict:lexical-garbled-words	一年間も放ったらかしてたんですよ？！	1년간도 내버려 두었는데요?!	fix	lookup
-dict:lexical-garbled-words	藤本放ったらかし。	후지모토내버려 둬.	fix	lookup
+dict:lexical-garbled-words	藤本放ったらかし。	후지모토 내버려 둬.	fix	lookup
 dict:lexical-garbled-words	息も絶え絶えになりながらも、	숨이 끊어질 듯해지면서도,	fix	lookup
 dict:lexical-garbled-words	お茶とケーキが行きわたると、	차와 케이크가 골고루 돌아가면,	fix	lookup
 dict:lexical-garbled-words	匂いが肺の隅々まで行きわたる。	냄새가 폐의 구석구석까지 골고루 돌아간다.	fix	lookup
@@ -31,7 +31,7 @@ sound:filler	「えっとですね……」	「음……」	fix	sound
 sound:filler	「えーとですね」	「음」	fix	sound
 sound:filler	「え…はい…ええっとですね…」	「어…네…음…」	fix	sound
 sound:filler	えっと、	음,	keep	sound
-sound:lead-after-ellipsis	「………おい、聞こえてるぞ。人の噂なんかしてないで練習しろ。」	「………어이, 들려. 사람의 소문같은 걸 하지 말고 연습해라.」	fix	sound
+sound:lead-after-ellipsis	「………おい、聞こえてるぞ。人の噂なんかしてないで練習しろ。」	「………어이, 들려. 사람의 소문 같은 걸 하지 말고 연습해라.」	fix	sound
 sound:lead-after-ellipsis	……おい！	……어이!	fix	sound
 sound:lead-after-ellipsis	……ね、聞いて	……저기, 들어	fix	sound
 sound:lead-after-ellipsis	したい…ね？	하고 싶다…?	keep	sound

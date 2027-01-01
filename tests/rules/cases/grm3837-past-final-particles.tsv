@@ -1,7 +1,7 @@
 # 규칙: GRM-3837
 rule	input	expected	kind	layer
 lookup:past-final-particle	あれは不幸な事故だったわ	그것은 불행한 사고였다	fix	lookup
-lookup:past-final-particle	競りの会場は毎回変わるみたい。もぬけの殻だったわ	경매의 회장은 매번 바뀌는 것 같다. 허물이었다	fix	lookup
+lookup:past-final-particle	競りの会場は毎回変わるみたい。もぬけの殻だったわ	경매의 회장은 매번 바뀌는 것 같다. 텅 빈 상태였다	fix	lookup
 lookup:past-final-particle	「長い一日だったわね」	「긴 하루였네」	fix	lookup
 lookup:past-final-particle	「……姉の家は、銀地町だったわよね？」	「……언니의 집은, 은지마을이었지?」	fix	lookup
 lookup:past-final-particle	カレーの香りを嗅ぎながら空腹に耐える姿は、痛々しいほどだったぞ	카레의 향기를 맡으면서 공복을 견디는 모습은, 안쓰러울 정도였어	fix	lookup
@@ -15,3 +15,7 @@ lookup:past-final-particle	付き合いだったわけだし……。	교제였�
 lookup:past-final-particle	楽しかったわ	즐거웠어	keep	lookup
 lookup:past-final-particle	行ったわよね	갔지	keep	lookup
 lookup:past-final-particle	そうだったのね	그랬구나	keep	lookup
+lookup:past-final-particle	来たわね、本当に	왔네, 정말	fix	lookup
+lookup:past-final-particle	困ったわねえ	곤란했네	fix	lookup
+lookup:past-final-particle	ずいぶん変わったわねえ	has:바뀌었네	fix	lookup
+lookup:past-final-particle	もう終わったわね。	벌써 끝났네.	keep	lookup

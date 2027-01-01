@@ -23,7 +23,8 @@ enum class ConstraintWord : uint8_t {
     KansaiNegative,  // a word of copula.kansai-negative: the Kansai ちゃう of a negative copula (ちゃうわ)
     TeVerbWord,  // a word of word.te-verb-word: an adverb or a particle phrase spelled as the て form of a verb (改めて, に向けて)
     SuruCausative,  // a word whose source is a noun of two kanji or more, or を, and させ (失望させ, 味見をさせ)
-    TeVerbStem,  // a word of word.te-verb-stem: an adverb or a particle phrase spelled as the stem of a verb (に比べ, とりわけ)
+    TeVerbStem,  // a word of word.te-verb-stem, て or って right after it in its token: an adverb or a particle phrase spelled as
+                 // the stem of a verb (に比べ, とりわけ)
     LiarRetort,  // a word of word.liar-retort: the retort "liar!" (嘘つけ, ウソつけ, 嘘こけ)
     Cued,      // a word whose source a cue of the line or its document names (LookupContext::cued)
     WithKanji, // a word of two or more characters with a kanji
@@ -136,7 +137,8 @@ enum class ConstraintContext : uint8_t {
     BeforeListed,       // one of the rule's follows, |-separated, starts the text after the word, and none before it that
                         // ! excludes (ここにきて|います, not ここにきて|ますます: !ますます)
                         // (ことなどできない: など + できない, not などで + きない); a follow that ends in $ is the
-                        // whole text after it (部屋においで: で$)
+                        // whole text after it (部屋においで: で$), one that ends in _ has no letter behind it, past a space
+                        // too (そういったの。: _, not そういったの が)
     NotBeforeListed,    // none of the rule's follows does (かった|そうだ, かった|くつを; not かった|い, かった|くない)
     BeforeListedOrAfterObject,  // BeforeListed, or a を in the text right before the word with no が, は, と, て
                                 // or 、 after it (ゴミを明日出そう; not 目を閉じると涙が出そう)

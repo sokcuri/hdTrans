@@ -16,7 +16,7 @@ compose:potential-negation	ん、何だよ司令、もう食えねぇ…	has:먹
 compose:potential-negation	「おう、そうそう鳥なんて生で食えんだろ」	has:먹을 수 없	fix	compose
 compose:potential-negation	ミドリさんの食生活とか想像できんなそういえばｗ	has:상상할 수 없지	fix	compose
 compose:potential-negation	文章だけで今日もう仕事できん	has:일할 수 없다	keep	compose
-compose:potential-negation	緒戦をお手合わせ願えませんかしら？	has:바랄 수 없습니까	fix	compose
+compose:potential-negation	緒戦をお手合わせ願えませんかしら？	has:바랄 수 없을까요	fix	compose
 compose:potential-negation	これなら聞けるんじゃないかな？	이것이라면 들을 수 있지 않을까?	keep	compose
 compose:potential-negation	次は勝てるんじゃないかな？	다음은 이길 수 있지 않을까?	keep	compose
 compose:potential-negation	暫くは会ってない。そのうち会えるんじゃない？	has:만날 수 있지 않아?	keep	compose

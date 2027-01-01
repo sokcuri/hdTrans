@@ -310,6 +310,18 @@ bool Snapshot::NamePerson(std::string_view key) const {
     return false;
 }
 
+bool Snapshot::NamePersonPrefix(std::string_view text, std::size_t least) const {
+    bool person = false;
+    names_.Prefixes(text, [&](int k, std::size_t length) {
+        if (person || length < least) return;
+        names_.EachRecord(k, [&](const Record& r) {
+            person = r.codes != nullptr && r.codes->sem.HasCode("QPN");
+            return !person;
+        });
+    });
+    return person;
+}
+
 std::vector<std::string> Snapshot::PersonPlaceKeys(std::string_view text) const {
     std::vector<std::string> keys;
     if (names_.Len() == 0 || places_.empty()) return keys;
@@ -322,6 +334,20 @@ std::vector<std::string> Snapshot::PersonPlaceKeys(std::string_view text) const 
         i += DecodeRune(text.substr(i)).size;
     }
     return keys;
+}
+
+bool Snapshot::PersonReadsOtherwise(std::string_view key) const {
+    const Respelling* sp = Place(key);
+    if (!sp) return false;
+    std::string_view person = sp->person, place = sp->ko;
+    while (!person.empty() && !place.empty()) {
+        const text::Rune a = DecodeRune(person), b = DecodeRune(place);
+        const auto x = text::Split(a.cp), y = text::Split(b.cp);
+        if (x && y && x->initial != y->initial) return true;
+        person.remove_prefix(a.size);
+        place.remove_prefix(b.size);
+    }
+    return false;
 }
 
 std::string Snapshot::NameReading(std::string_view key) const {

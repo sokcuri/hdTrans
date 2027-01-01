@@ -587,8 +587,49 @@ std::span<const Form> YaFinalForms() {
     return forms;
 }
 
+bool PastOrStateEnds(std::string_view s, size_t pos);
+
+// Whether やろう after head, with rest after it, is the guess だろう, not a proposal of やる: after the negative ない, へん or ん
+// (来ないやろうって, 知らんやろうけど), a past (良かったやろう), a verb in its dictionary form (使うやろう, あるやろうし) or an adjective
+// (熱いやろうけど), and after そう or どう before けど or な (そうやろうな). After an adverb, a time or an amount one proposes
+// (早くやろう, またやろう, あしたやろう, いっぱいやろう).
+bool GuessAfter(std::string_view head, std::string_view rest) {
+    for (const std::string_view w : {"ない", "へん", "ひん", "った", "いた", "できた"}) {
+        if (head.size() > w.size() && head.ends_with(w)) return true;
+    }
+    if (head.ends_with("そう") || head.ends_with("どう")) return rest.starts_with("けど") || rest.starts_with("な");
+    if (head.empty() || EndsWithAny(head, kKanaNouns)) return false;
+    if (PastOrStateEnds(head, head.size())) return true;
+    // the word right before やろう: kanji and the kana after them, or the run of kana
+    const text::Rune last = LastRune(head);
+    std::string_view word = StemBefore(head, head.size());
+    if (word.empty()) word = head.substr(RunStartBefore(head, head.size(), IsHiraganaClass));
+    if (word.size() <= last.size) return false;
+    const std::string_view stem = word.substr(0, word.size() - last.size);
+    if (last.cp == U'い') return AdjectiveIs(stem);
+    if (last.cp == U'ん') {
+        // the negative of a godan verb: 知らん, 分からん, たまらん
+        static constexpr std::u32string_view kA = U"かがさたなばまらわ";
+        static constexpr std::string_view kU[] = {"く", "ぐ", "す", "つ", "ぬ", "ぶ", "む", "る", "う"};
+        const text::Rune a = LastRune(stem);
+        const size_t row = kA.find(a.cp);
+        const std::string_view verb = stem.substr(0, stem.size() - a.size);
+        return row != std::u32string_view::npos && !verb.empty() && VerbIs(Cat({verb, kU[row]})) && !AddressAfterName(head, head.size() - last.size, verb);
+    }
+    if (!In(last.cp, U"うくすつぬむるぐぶ")) return false;
+    if (VerbIs(word)) return true;
+    if (last.cp != U'る') return false;
+    // a verb in る after other kana (返ってくる, 続けられる): two to four kana
+    size_t at = head.size();
+    for (size_t n = 1; n <= 4 && at > 0 && IsHiraganaClass(LastRune(head.substr(0, at)).cp); n++) {
+        at -= LastRune(head.substr(0, at)).size;
+        if (n >= 2 && VerbIs(head.substr(at))) return true;
+    }
+    return false;
+}
+
 bool YaCopula(std::string_view s, size_t pos, Match& m) {
-    // Every match starts with one of its forms, やと, the やし and やった of YaPast, or やろう after an adjectival noun.
+    // Every match starts with one of its forms, やと, the やし and やった of YaPast, or やろう after an adjectival noun or a predicate.
     if (const std::string_view rest = s.substr(pos); !StartsWithForm(s, pos, kYaAfterPredicate) && !StartsWithForm(s, pos, kYaForms) && !StartsWithForm(s, pos, YaFinalForms()) &&
                                                      !rest.starts_with("やと") && !rest.starts_with("やし") && !rest.starts_with("やった") &&
                                                      !rest.starts_with("やろう")) {
@@ -604,6 +645,14 @@ bool YaCopula(std::string_view s, size_t pos, Match& m) {
         while (start > 0 && IsKatakanaRune(LastRune(s.substr(0, start)).cp)) start -= LastRune(s.substr(0, start)).size;
         const std::string_view run = s.substr(start, pos - start);
         if (run.size() >= 4 * 3 && run.size() % 2 == 0 && run.substr(0, run.size() / 2) == run.substr(run.size() / 2)) return false;
+    }
+    // やろう after a predicate is the guess だろう where the sentence goes on, after a question word too (どうしたらバレへんやろうって 어떻게
+    // 하면 들키지 않을까 하고); the ending rows read the end (食べるやろう。).
+    if (const size_t end = pos + std::string_view("やろう").size(); s.substr(pos).starts_with("やろう") &&
+                                                                    (!EndAt(s, end) || In(At(s, end).cp, U"、，")) && GuessAfter(head, s.substr(end))) {
+        m.group[1] = "だろう";
+        m.end = end;
+        return true;
     }
     // 何やと that starts the sentence and ends it is the retort 何だと (何やと！ 뭐라고!).
     for (const std::string_view w : {"何", "なん"}) {
@@ -2814,6 +2863,20 @@ static bool RequestKunne(std::string_view s, size_t pos, Match& m) {
     return true;
 }
 
+// The request くれ said くんな after the って of ていって (見てってくんな, 飲んでってくんな), before the end, a mark, a space or よ. After
+// another て form くんな is the prohibition 来るな (入ってくんな, 悪口言うてくんな).
+static bool RequestKunna(std::string_view s, size_t pos, Match& m) {
+    const std::string_view head = s.substr(0, pos);
+    if (!head.ends_with("てって") && !head.ends_with("でって")) return false;
+    size_t p = pos;
+    if (!Lit(s, p, "くんな")) return false;
+    size_t q = p;
+    if (!EndAt(s, p) && !OneOf(s, q, U"。、！!？?…‥・」』 　よ")) return false;
+    m.group[1] = "くれ";
+    m.end = p;
+    return true;
+}
+
 // A verb of the dictionary whose stem (the 連用形) ends head at a kana of the i or e row, read from two or three characters
 // back, longest first: a godan verb in the u row of that kana or an ichidan verb in る (戻り 戻る, 笑い 笑う, おり おる, 降り
 // 降る, 見え 見える), and する after a kanji noun (失礼し する). Sets plain to its dictionary form, te to its て form (戻って,
@@ -3652,9 +3715,11 @@ static bool ExplainingYa(std::string_view s, size_t pos, Match& m) {
                 if (!end) continue;
                 break;
             case Tail::Inside: {
-                // before a space or an ellipsis that the sentence goes on after, or before a word; やろ and やろう only after the
-                // どう and the past the ending rows leave (どうなんやろ, どんなんやったんやろう)
+                // before a space or an ellipsis that the sentence goes on after, or before a word; やろ only after the
+                // どう and the past the ending rows leave (どうなんやろ, どんなんやったんやろ)
                 if (f.written.starts_with("やろ")) {
+                    // やろう is the guess wherever the sentence goes (頑張るんやろうけど 노력할 테지만), no proposal of やる.
+                    if (f.written == "やろう") break;
                     if (!end || dict::EndsWithMember(HDTRANS_CLASS("dialect.before-explained-yaro"), head) == 0) return false;
                     break;
                 }
@@ -3774,6 +3839,38 @@ static std::string WithoutSpaces(std::string_view text) {
     return joined;
 }
 
+// The てん PastTen asked about last during a scan, and whether a question word comes before it in its sentence.
+struct TenMemo {
+    unsigned long long scan = 0;
+    size_t pos = 0;
+    bool question = false;
+};
+static thread_local TenMemo gTen;
+
+// Whether w never goes on into a てん.
+static constexpr bool EndsBeforeTen(std::string_view w) { return !w.ends_with("て") && w.find("てん") == std::string_view::npos; }
+
+// QuestionBefore with asking for the てん at pos, over the text without its spaces, which part no sentence and no word there
+// (何 してん). During a scan it goes on from the てん asked about last: no question word or indefinite spans one.
+static_assert(std::ranges::all_of(kQuestionWords, EndsBeforeTen) && std::ranges::all_of(kIndefiniteAfter, EndsBeforeTen));
+static bool QuestionBeforeTen(std::string_view s, size_t pos) {
+    const unsigned long long scan = ScanOver(s);
+    const bool known = scan != 0 && gTen.scan == scan && gTen.pos <= pos;
+    size_t start = pos;
+    while (start > 0 && !(known && start == gTen.pos)) {
+        const text::Rune r = LastRune(s.substr(0, start));
+        if (In(r.cp, U"。！？!?」『「")) break;
+        start -= r.size;
+    }
+    bool question = known && start == gTen.pos && gTen.question;
+    if (!question) {
+        const std::string joined = WithoutSpaces(s.substr(start, pos - start));
+        question = QuestionBefore(joined, joined.size(), true);
+    }
+    if (scan != 0) gTen = {scan, pos, question};
+    return question;
+}
+
 // The Kansai てん of a past that explains at the end of a sentence or before けど (入れててん 入れてたんだ, 気付いてんけど
 // 気付いたんだけど, 冷たかってん 冷たかったんだ): たんだ, and ました after a polite stem (ぶつけてしまいましてん). After a stem in kanji, a
 // て form, the かっ of an adjective or a negative, and おっ, あっ, なっ after what they follow; other kana may spell a noun (がってん, かいてん). After a question word it is the ている of
@@ -3794,14 +3891,15 @@ static bool PastTen(std::string_view s, size_t pos, Match& m) {
     const bool donai = dict::EndsWithMember(HDTRANS_CLASS("dialect.asks-past-ten"), head) != 0;
     bool asked = false;
     for (size_t q = p; q < s.size() && In(At(s, q).cp, U"！!？?"); q += At(s, q).size) asked = asked || In(At(s, q).cp, U"？?");
-    const std::string_view sentence = SentenceBefore(head);
-    const bool asksWhy = asked && std::ranges::any_of(dict::ClassMembers(HDTRANS_CLASS("dialect.asks-why")),
-                                                      [&](std::string_view w) { return sentence.find(w) != std::string_view::npos; });
-    if (!donai) {
-        // A question is as likely about now (怒ってん？), but for one that asks why, and a question word counts across a space.
-        const std::string joined = WithoutSpaces(head);
-        if (QuestionBefore(joined, joined.size(), true) && !asksWhy) return false;
-        if (asked && !asksWhy) return false;
+    if (!donai && asked) {
+        // A question is as likely about now (怒ってん？), but for one that asks why.
+        const std::string_view sentence = SentenceBefore(head);
+        if (std::ranges::none_of(dict::ClassMembers(HDTRANS_CLASS("dialect.asks-why")),
+                                 [&](std::string_view w) { return sentence.find(w) != std::string_view::npos; })) {
+            return false;
+        }
+    } else if (!donai && QuestionBeforeTen(s, pos)) {
+        return false;
     }
     bool past = donai || dict::EndsWithMember(HDTRANS_CLASS("dialect.past-ten-stem"), head) != 0;
     if (head.ends_with("て")) past = TeOfTen(head);
@@ -3917,6 +4015,7 @@ std::string DialectForms(std::string_view in, const RunLookup& runs) {
     if (text::Contains(text, "じゃあ")) text = ReplaceAll(text, DrawnJaNegative, group1);
     if (text::Contains(text, "うん")) text = ReplaceAll(text, ContractedShimauN, group1);
     if (text::Contains(text, "くんね")) text = ReplaceAll(text, RequestKunne, group1);
+    if (text::Contains(text, "ってくんな")) text = ReplaceAll(text, RequestKunna, group1);
     if (text::Contains(text, "やし") || text::Contains(text, "やす") || text::Contains(text, "やせ")) {
         text = ReplaceAll(text, RoughPoliteYasu, group1);
     }
